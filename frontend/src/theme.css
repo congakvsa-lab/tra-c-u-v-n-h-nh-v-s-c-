@@ -1,9 +1,5 @@
 /* Sinh bởi apply-theme.js, sau đó sửa tay bảng màu theo DESIGN.md */
-@import "@fontsource/be-vietnam-pro/400.css";
-@import "@fontsource/be-vietnam-pro/500.css";
-@import "@fontsource/be-vietnam-pro/600.css";
-@import "@fontsource/be-vietnam-pro/700.css";
-@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/roboto";
 
 body[data-style="a"] {
   /* Bảng màu xanh lam, điểm nhấn đỏ và vàng theo ảnh người dùng gửi (sửa tay, không chạy lại apply-theme.js) */
@@ -35,8 +31,8 @@ body[data-style="a"] {
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: #1E4FB8;
   --sidebar-ring: #3B82F6;
-  --app-font: "Noto Sans Variable", system-ui, sans-serif;
-  --app-font-heading: "Be Vietnam Pro", system-ui, sans-serif;
+  --app-font: "Roboto Variable", system-ui, sans-serif;
+  --app-font-heading: "Roboto Variable", system-ui, sans-serif;
   color-scheme: light;
   font-family: var(--app-font);
 }
