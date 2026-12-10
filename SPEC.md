@@ -65,8 +65,6 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R7 (`pin`). Nhập sai mã PIN thì không vào được Biên soạn. Sai 5 lần liền thì khóa 5 phút.
 
 ## Cần xác nhận
-- Nhóm Chung gồm: Tự dùng, Khí nén, Tiêu thấm và tháo cạn, Khẩn cấp toàn nhà máy. (Máy biến áp chính tính theo từng tổ máy: đã xác nhận.)
-- Thời hạn nhắc cập nhật dữ liệu là 7 ngày (R6), sửa được trong Biên soạn.
 - Muốn dùng không mạng trên điện thoại thì địa chỉ ứng dụng phải là địa chỉ bảo mật (https). Trong mạng nội bộ, việc này cần bộ phận IT cấp chứng chỉ, hoặc cài một chứng chỉ tự tạo lên từng điện thoại một lần. Xem Ghi chú kỹ thuật.
 
 ## Dùng AI
@@ -88,7 +86,8 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Ngưỡng ghi theo nhà máy (ví dụ Điều 112 "ĐN3(55oC), ĐN4(70 oC)") giữ nguyên văn cả hai giá trị.
 - Lời các bước giữ nguyên văn quy trình, chỉ tách dòng và đánh số.
 - Lưu ý an toàn chỉ hiện khi quy trình có, hoặc khi người biên soạn bổ sung (ghi rõ "Bổ sung, không có trong quy trình gốc").
-- Máy biến áp chính tính theo từng tổ máy.
+- Máy biến áp chính tính theo từng tổ máy. Nhóm Chung gồm: Tự dùng, Khí nén, Tiêu thấm và tháo cạn, Khẩn cấp toàn nhà máy.
+- Điện thoại không cập nhật dữ liệu quá 7 ngày thì ứng dụng nhắc (R6); số ngày sửa được trong Biên soạn.
 - Điều có bước làm chung xen sau bước có điều kiện (Điều 169, 197) không chia Xử lý ngay / Xử lý tiếp theo.
 - Máy chạy ứng dụng trong nhà máy ra được Internet, AI đọc PDF ngay trên máy đó. Đơn vị cần cho phép gửi nội dung quy trình tới dịch vụ AI.
 
