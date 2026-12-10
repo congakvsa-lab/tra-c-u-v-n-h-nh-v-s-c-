@@ -18,7 +18,7 @@ import { IncidentView } from "./IncidentView"
 
 const TO_MAY: { id: ToMay; label: string }[] = [
   { id: "to-may", label: "TỔ MÁY" },
-  { id: "chung", label: "Chung" },
+  { id: "chung", label: "CHUNG" },
 ]
 
 /** Kết quả tìm từ máy chủ (đợi người dùng ngừng gõ một chút) */
