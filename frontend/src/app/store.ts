@@ -17,7 +17,7 @@ type State = {
 }
 let state: State = {
   data: null, loading: false, error: null, online: navigator.onLine,
-  id: Number(sessionStorage.getItem("su-co-dang-mo")) || null, toMay: "H1", heThong: null, query: "", unlocked: !!getPhien(),
+  id: Number(sessionStorage.getItem("su-co-dang-mo")) || null, toMay: "to-may", heThong: null, query: "", unlocked: !!getPhien(),
 }
 const listeners = new Set<() => void>()
 export const set = (patch: Partial<State>) => {
