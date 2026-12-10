@@ -90,6 +90,10 @@ def test_he_thong(bs):  # F7
     assert h["thuTu"] == 14
     assert bs.put(f"/api/bien-soan/he-thong/{h['id']}", json={"ten": "Cửa nhận nước", "thuoc": "to-may"}).json()["thuoc"] == "to-may"
     assert bs.post("/api/bien-soan/he-thong", json={"ten": " ", "thuoc": "chung"}).status_code == 400
+    # nhóm Trạm phân phối
+    t = bs.post("/api/bien-soan/he-thong", json={"ten": "Đường dây 273", "thuoc": "tram"})
+    assert t.status_code == 200 and t.json()["thuoc"] == "tram"
+    assert bs.post("/api/bien-soan/he-thong", json={"ten": "X", "thuoc": "khac"}).status_code in (400, 422)
 
 
 def test_tai_lieu(bs, tai_lieu):  # F6

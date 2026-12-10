@@ -19,6 +19,7 @@ import { IncidentView } from "./IncidentView"
 const TO_MAY: { id: ToMay; label: string }[] = [
   { id: "to-may", label: "TỔ MÁY" },
   { id: "chung", label: "CHUNG" },
+  { id: "tram", label: "TRẠM PHÂN PHỐI" },
 ]
 
 /** Kết quả tìm từ máy chủ (đợi người dùng ngừng gõ một chút) */
@@ -96,7 +97,7 @@ export function Lookup({ variant }: ScreenProps) {
   const pub = s.data?.suCo ?? []
   const { results, err, busy } = useSearch(s.query, pub)
   const systems = (s.data?.heThong ?? [])
-    .filter((h) => (s.toMay === "chung" ? h.thuoc === "chung" : h.thuoc === "to-may"))
+    .filter((h) => h.thuoc === s.toMay)
     .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id)) }))
   const current = pub.find((i) => i.id === s.id)
   const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))

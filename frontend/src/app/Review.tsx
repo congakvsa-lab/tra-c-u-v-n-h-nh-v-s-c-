@@ -232,7 +232,7 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
                   {heThong.map((h) => (
                     <label key={h.id} className="flex items-center gap-2 text-sm">
                       <Checkbox checked={d.heThong.includes(h.id)} onCheckedChange={(v) => up({ heThong: v ? [...d.heThong, h.id] : d.heThong.filter((x) => x !== h.id) })} />
-                      {h.ten}{h.thuoc === "chung" && <span className="text-muted-foreground text-xs">(Chung)</span>}
+                      {h.ten}{h.thuoc !== "to-may" && <span className="text-muted-foreground text-xs">({h.thuoc === "chung" ? "Chung" : "Trạm"})</span>}
                     </label>
                   ))}
                 </div>

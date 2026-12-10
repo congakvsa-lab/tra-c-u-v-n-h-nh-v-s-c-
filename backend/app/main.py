@@ -402,7 +402,7 @@ def sua_tai_lieu(tl_id: int, body: TaiLieuIn, db: Session = Depends(get_db)):
 
 class HeThongIn(BaseModel):
     ten: str
-    thuoc: Literal["to-may", "chung"]
+    thuoc: Literal["to-may", "chung", "tram"]
     thuTu: int | None = None
 
 
