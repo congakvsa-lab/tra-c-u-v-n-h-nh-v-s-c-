@@ -62,3 +62,10 @@ body[data-style="a"] [data-slot="sidebar-inset"] > header::after {
   content: ""; position: absolute; top: 0; right: 0; width: 220px; height: 100%; pointer-events: none;
   background: linear-gradient(115deg, transparent 0 38%, var(--nhan-do) 38% 46%, transparent 46% 50%, #0D3A9C 50% 100%);
 }
+/* Bo tròn hai góc trên của thanh tiêu đề cho khớp góc bo của khung nội dung (khi có thanh menu bên trái) */
+@media (min-width: 768px) {
+  body[data-style="a"] [data-slot="sidebar-inset"] > header {
+    border-top-left-radius: calc(var(--radius) + 4px);
+    border-top-right-radius: calc(var(--radius) + 4px);
+  }
+}
