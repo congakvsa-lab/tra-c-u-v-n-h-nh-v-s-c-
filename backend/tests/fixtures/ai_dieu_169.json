@@ -1,0 +1,121 @@
+{
+ "la_su_co": true,
+ "ten": "Nhiệt độ Segment ổ đỡ Máy phát tăng cao cấp 1 (1WDX -> 4WDX)",
+ "muc": "bao-dong",
+ "he_thong": [
+  "Ổ trục",
+  "Nước kỹ thuật (làm mát)"
+ ],
+ "tin_hieu": [
+  {
+   "text": "U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH",
+   "nguon": "U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH"
+  },
+  {
+   "text": "1WDX -> 4WDX",
+   "nguon": "1WDX -> 4WDX"
+  }
+ ],
+ "hien_tuong": [
+  {
+   "text": "Nhiệt độ ổ đỡ Máy phát tăng cao cấp 1 ĐN3 (50oC), ĐN4 (65 oC), đồng hồ nhiệt độ dầu ổ đỡ chỉ đến giá trị báo động (tủ Unit Instrument Cabinet);",
+   "nguon": "Nhiệt độ ổ đỡ Máy phát tăng cao cấp 1 ĐN3 (50oC), ĐN4 (65 oC), đồng hồ nhiệt độ dầu ổ đỡ chỉ đến giá trị báo động (tủ Unit Instrument Cabinet);"
+  },
+  {
+   "text": "Báo sự cố “U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH” tại máy tính phòng CCR và tại LCU1(2). Báo còi.",
+   "nguon": "Báo sự cố “U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH” tại máy tính phòng CCR và tại LCU1(2). Báo còi."
+  }
+ ],
+ "nguyen_nhan": [
+  {
+   "text": "Lưu lượng nước làm mát ổ đỡ bị giảm do xì, vật lạ gây nghẹt ống dẫn, van chưa mở hết;",
+   "nguon": "Lưu lượng nước làm mát ổ đỡ bị giảm do xì, vật lạ gây nghẹt ống dẫn, van chưa mở hết;"
+  },
+  {
+   "text": "Các bộ làm mát bẩn làm hiệu suất làm mát bị giảm thấp;",
+   "nguon": "Các bộ làm mát bẩn làm hiệu suất làm mát bị giảm thấp;"
+  },
+  {
+   "text": "Dầu bôi trơn bị lẫn nước, bị bẩn, lượng dầu bị thiếu;",
+   "nguon": "Dầu bôi trơn bị lẫn nước, bị bẩn, lượng dầu bị thiếu;"
+  },
+  {
+   "text": "Cách điện của các segment đỡ bị hỏng;",
+   "nguon": "Cách điện của các segment đỡ bị hỏng;"
+  },
+  {
+   "text": "Do độ di, đảo trục lớn.",
+   "nguon": "Do độ di, đảo trục lớn."
+  }
+ ],
+ "buoc": [
+  {
+   "so": 1,
+   "text": "Xác nhận sự cố, reset còi;",
+   "dieu_kien": "",
+   "nguon": "Xác nhận sự cố, reset còi;"
+  },
+  {
+   "so": 2,
+   "text": "Kiểm tra tại chỗ: Nhiệt độ dầu ổ đỡ, áp lực, lưu lượng nước làm mát;",
+   "dieu_kien": "",
+   "nguon": "Kiểm tra tại chỗ: Nhiệt độ dầu ổ đỡ, áp lực, lưu lượng nước làm mát;"
+  },
+  {
+   "so": 3,
+   "text": "Nếu do nguyên nhân nghẹt van thì thực hiện đảo vài lần van 4 ngã, nếu tốt thì tiếp tục vận hành, nếu không tốt phải có kế hoạch dừng xử lý;",
+   "dieu_kien": "Nghẹt van",
+   "nguon": "Nếu do nguyên nhân nghẹt van thì thực hiện đảo vài lần van 4 ngã, nếu tốt thì tiếp tục vận hành, nếu không tốt phải có kế hoạch dừng xử lý;"
+  },
+  {
+   "so": 4,
+   "text": "Kiểm tra trạng thái mở van hoàn toàn của các van nước liên quan ổ đỡ và tiếp tục theo dõi các thông số;",
+   "dieu_kien": "",
+   "nguon": "Kiểm tra trạng thái mở van hoàn toàn của các van nước liên quan ổ đỡ và tiếp tục theo dõi các thông số;"
+  },
+  {
+   "so": 5,
+   "text": "Phải súc rửa các bộ làm mát nếu đã bẩn nhiều, kiểm tra súc rửa các bộ lọc thô;",
+   "dieu_kien": "",
+   "nguon": "Phải súc rửa các bộ làm mát nếu đã bẩn nhiều, kiểm tra súc rửa các bộ lọc thô;"
+  },
+  {
+   "so": 6,
+   "text": "Báo Phân xưởng Sửa chữa để sớm có kế hoạch sử lý. Trong khi chờ xử lý. Khi nhiệt độ segment có khuynh hướng gia tăng và có thể đến giá trị tác động cấp 2 thì xin A0 cho giảm công suất dừng và án động tổ máy;",
+   "dieu_kien": "Nguyên nhân 3, 4, 5",
+   "nguon": "Báo Phân xưởng Sửa chữa để sớm có kế hoạch sử lý. Trong khi chờ xử lý. Khi nhiệt độ segment có khuynh hướng gia tăng và có thể đến giá trị tác động cấp 2 thì xin A0 cho giảm công suất dừng và án động tổ máy;"
+  },
+  {
+   "so": 7,
+   "text": "Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty.",
+   "dieu_kien": "",
+   "nguon": "Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty."
+  }
+ ],
+ "luu_y": [],
+ "bao_cao": [
+  {
+   "text": "Điều độ viên Quốc gia",
+   "nguon": "Điều độ viên Quốc gia"
+  },
+  {
+   "text": "Lãnh đạo PXVH",
+   "nguon": "Lãnh đạo PXVH"
+  },
+  {
+   "text": "Lãnh đạo PXSC",
+   "nguon": "Lãnh đạo PXSC"
+  },
+  {
+   "text": "Lãnh đạo P KTAT",
+   "nguon": "Lãnh đạo P KTAT"
+  },
+  {
+   "text": "Lãnh đạo Công ty",
+   "nguon": "Lãnh đạo Công ty"
+  }
+ ],
+ "tu_khoa": [
+  "nhiệt độ ổ đỡ cấp 1"
+ ]
+}

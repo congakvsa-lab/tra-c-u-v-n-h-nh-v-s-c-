@@ -66,6 +66,13 @@ class SuCo(Base):
     ngay_duyet: Mapped[date | None] = mapped_column(Date, nullable=True)
     tao_luc: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     sua_luc: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+    # Do AI soạn: chữ gốc để kiểm tra R1–R3
+    do_ai: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    van_ban_goc: Mapped[str | None] = mapped_column(Text, nullable=True)  # đoạn đầu nhóm + chữ của điều
+    chu_trang: Mapped[str | None] = mapped_column(Text, nullable=True)  # chữ các trang được trích
+    so_buoc_goc: Mapped[int | None] = mapped_column(Integer, nullable=True)  # số bước trong mục c) Xử lý
+    nguon: Mapped[dict] = mapped_column(JSON, default=dict, server_default="{}")  # lời dòng -> đoạn nguyên văn
+    da_soat: Mapped[list] = mapped_column(JSON, default=list, server_default="[]")  # mã các dấu đã bấm "Đã soát"
 
     tai_lieu: Mapped[TaiLieu] = relationship()
     he_thong: Mapped[list[HeThong]] = relationship(secondary=su_co_he_thong, order_by=HeThong.thu_tu)
@@ -82,3 +89,19 @@ class Phien(Base):
     __tablename__ = "phien"
     token: Mapped[str] = mapped_column(String(64), primary_key=True)
     het_han: Mapped[datetime] = mapped_column(DateTime)
+
+
+class LanSoan(Base):
+    """Một lượt AI soạn nháp từ file PDF"""
+    __tablename__ = "lan_soan"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    tai_lieu_id: Mapped[int] = mapped_column(ForeignKey("tai_lieu.id"))
+    trang_tu: Mapped[int] = mapped_column(Integer)
+    trang_den: Mapped[int] = mapped_column(Integer)
+    trang_thai: Mapped[str] = mapped_column(String(20), default="dang-chay")  # dang-chay | xong | loi
+    tong: Mapped[int] = mapped_column(Integer, default=0)
+    da_xu_ly: Mapped[int] = mapped_column(Integer, default=0)
+    ket_qua: Mapped[dict] = mapped_column(JSON, default=dict)
+    loi: Mapped[str | None] = mapped_column(Text, nullable=True)
+    bat_dau: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+    ket_thuc: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

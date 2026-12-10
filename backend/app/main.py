@@ -12,9 +12,9 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app import logic
+from app import ai_soan, logic
 from app.database import PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import HeThong, SuCo, TaiLieu
+from app.models import HeThong, LanSoan, SuCo, TaiLieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -23,6 +23,10 @@ TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hi
 async def lifespan(_: FastAPI):
     with SessionLocal() as db:
         logic.tao_mac_dinh(db)
+        # Lượt AI soạn đang chạy dở khi máy chủ tắt: ghi là đã dừng
+        for lan in db.scalars(select(LanSoan).where(LanSoan.trang_thai == "dang-chay")):
+            lan.trang_thai, lan.loi = "loi", "Máy chủ đã khởi động lại giữa chừng. Chạy lại để soạn tiếp các điều còn thiếu."
+        db.commit()
     yield
 
 
@@ -260,6 +264,67 @@ def het_hieu_luc(sc_id: int, db: Session = Depends(get_db)):
 @bs.post("/su-co/{sc_id}/dung-lai")
 def dung_lai(sc_id: int, db: Session = Depends(get_db)):
     return _doi_trang_thai(db, sc_id, ("het-hieu-luc",), "nhap", "Chỉ dùng lại được sự cố Hết hiệu lực")
+
+
+class SoatIn(BaseModel):
+    key: str
+
+
+@bs.post("/su-co/{sc_id}/da-soat")
+def da_soat(sc_id: int, body: SoatIn, db: Session = Depends(get_db)):
+    """Người biên soạn đã đối chiếu dòng bị đánh dấu với bản gốc"""
+    s = _lay(db, sc_id)
+    if body.key not in {d["key"] for d in logic.tinh_dau(s)}:
+        raise HTTPException(400, "Dòng này không còn dấu cần soát (có thể đã sửa). Tải lại trang.")
+    s.da_soat = sorted(set(s.da_soat or []) | {body.key})
+    db.commit()
+    return logic.su_co_json(s)
+
+
+# ---------- AI soạn nháp (F8) ----------
+
+class AiSoanIn(BaseModel):
+    taiLieuId: int
+    tu: int = Field(ge=1)
+    den: int = Field(ge=1)
+
+
+def _lan_json(l: LanSoan) -> dict:
+    return {
+        "id": l.id, "taiLieuId": l.tai_lieu_id, "tu": l.trang_tu, "den": l.trang_den, "trangThai": l.trang_thai,
+        "tong": l.tong, "daXuLy": l.da_xu_ly, "ketQua": l.ket_qua or {}, "loi": l.loi,
+        "batDau": l.bat_dau.isoformat(timespec="seconds"), "ketThuc": l.ket_thuc.isoformat(timespec="seconds") if l.ket_thuc else None,
+    }
+
+
+@bs.post("/ai-soan")
+def ai_soan_bat_dau(body: AiSoanIn, db: Session = Depends(get_db)):
+    tl = db.get(TaiLieu, body.taiLieuId)
+    if not tl:
+        raise HTTPException(400, "Chưa chọn tài liệu gốc")
+    if body.den < body.tu or body.den > tl.so_trang:
+        raise HTTPException(400, f"Khoảng trang phải nằm trong 1–{tl.so_trang}, trang đầu không sau trang cuối")
+    if db.scalar(select(LanSoan.id).where(LanSoan.trang_thai == "dang-chay")):
+        raise HTTPException(409, "Đang có một lượt AI soạn chạy. Đợi lượt đó xong rồi chạy tiếp.")
+    lan = LanSoan(tai_lieu_id=tl.id, trang_tu=body.tu, trang_den=body.den, trang_thai="dang-chay", ket_qua={})
+    db.add(lan)
+    db.commit()
+    ai_soan.bat_dau(lan.id)
+    return _lan_json(lan)
+
+
+@bs.get("/ai-soan/moi-nhat")
+def ai_soan_moi_nhat(db: Session = Depends(get_db)):
+    lan = db.scalar(select(LanSoan).order_by(LanSoan.id.desc()).limit(1))
+    return _lan_json(lan) if lan else None
+
+
+@bs.get("/ai-soan/{lan_id}")
+def ai_soan_xem(lan_id: int, db: Session = Depends(get_db)):
+    lan = db.get(LanSoan, lan_id)
+    if not lan:
+        raise HTTPException(404, "Không tìm thấy lượt soạn")
+    return _lan_json(lan)
 
 
 # ---------- Tài liệu gốc (F6) ----------

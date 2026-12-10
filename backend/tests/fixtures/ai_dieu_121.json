@@ -1,0 +1,112 @@
+{
+ "la_su_co": true,
+ "ten": "Áp lực dầu điều khiển Điều tốc giảm thấp cấp 2 (63Q-3)",
+ "muc": "dung-may",
+ "he_thong": [
+  "Điều tốc và dầu điều tốc"
+ ],
+ "tin_hieu": [
+  {
+   "text": "U1(2) OIL PRESSURE TOO LOW TRIP",
+   "nguon": "U1(2) OIL PRESSURE TOO LOW TRIP"
+  },
+  {
+   "text": "U1(2) GOV OIL PRESSURE LOW",
+   "nguon": "U1(2) GOV OIL PRESSURE LOW"
+  },
+  {
+   "text": "Pressure too low of oil pressure tank",
+   "nguon": "Pressure too low of oil pressure tank"
+  },
+  {
+   "text": "UNIT FAULT",
+   "nguon": "UNIT FAULT"
+  },
+  {
+   "text": "63Q-3",
+   "nguon": "63Q-3"
+  }
+ ],
+ "hien_tuong": [
+  {
+   "text": "Áp lực dầu điều khiển Điều tốc giảm đến 4,7 MPa, (trước đó xảy ra và báo sự cố cấp 1 “U1(2) GOV OIL PRESSURE LOW”;",
+   "nguon": "Áp lực dầu điều khiển Điều tốc giảm đến 4,7 MPa, (trước đó xảy ra và báo sự cố cấp 1 “U1(2) GOV OIL PRESSURE LOW”;"
+  },
+  {
+   "text": "Sáng đèn sự cố nhóm 12 ‘Pressure too low of oil pressure tank’ và đèn ‘Unit faults shutdown’ tại màn hình LCU;",
+   "nguon": "Sáng đèn sự cố nhóm 12 ‘Pressure too low of oil pressure tank’ và đèn ‘Unit faults shutdown’ tại màn hình LCU;"
+  },
+  {
+   "text": "Báo sự cố “U1(2) OIL PRESSURE TOO LOW TRIP” tại máy tính phòng CCR và tại LCU1(2) phòng LCU;",
+   "nguon": "Báo sự cố “U1(2) OIL PRESSURE TOO LOW TRIP” tại máy tính phòng CCR và tại LCU1(2) phòng LCU;"
+  },
+  {
+   "text": "Tác động relay và sáng đèn Sự cố cơ tổ máy “UNIT FAULT” tại tủ LCU1(2) phòng LCU, tổ máy tự động giảm tải về 0 và dừng nhanh. Báo còi.",
+   "nguon": "Tác động relay và sáng đèn Sự cố cơ tổ máy “UNIT FAULT” tại tủ LCU1(2) phòng LCU, tổ máy tự động giảm tải về 0 và dừng nhanh. Báo còi."
+  }
+ ],
+ "nguyen_nhan": [
+  {
+   "text": "Sự cố mạch động lực, điều khiển của hệ thống bơm dầu Điều tốc;",
+   "nguon": "Sự cố mạch động lực, điều khiển của hệ thống bơm dầu Điều tốc;"
+  },
+  {
+   "text": "Áp lực dầu giảm thấp nhưng relay áp lực dầu không hoạt động;",
+   "nguon": "Áp lực dầu giảm thấp nhưng relay áp lực dầu không hoạt động;"
+  },
+  {
+   "text": "Nứt Bể tại các ống dầu điều khiển hoặc bị xì dầu mạnh ở các Servo cánh hướng.",
+   "nguon": "Nứt Bể tại các ống dầu điều khiển hoặc bị xì dầu mạnh ở các Servo cánh hướng."
+  }
+ ],
+ "buoc": [
+  {
+   "so": 1,
+   "text": "Xác nhận sự cố, reset còi. Theo dõi, hỗ trợ quá trình dừng máy. Báo Điều độ viên Quốc gia, báo Phân xưởng Sửa chữa;",
+   "dieu_kien": "",
+   "nguon": "Xác nhận sự cố, reset còi. Theo dõi, hỗ trợ quá trình dừng máy. Báo Điều độ viên Quốc gia, báo Phân xưởng Sửa chữa;"
+  },
+  {
+   "so": 2,
+   "text": "Kiểm tra nguồn động lực, điều khiển và relay áp lực dầu. Nếu Relay nhiệt tác động hoặc relay áp lực dầu không tác động thì tiến hành reset và chạy bơm dầu bằng tay, khôi phục áp lực dầu, đưa tổ máy về dự phòng, báo Điều độ viên Quốc gia tiến hành khởi động hòa lưới tổ máy, đồng thời tiếp tục theo dõi sự làm việc của bơm dầu điều tốc, áp lực dầu tại đồng hồ để hỗ trợ vận hành bơm bằng tay. Báo Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1.",
+   "dieu_kien": "Nguyên nhân 1, 2",
+   "nguon": "Kiểm tra nguồn động lực, điều khiển và relay áp lực dầu. Nếu"
+  },
+  {
+   "so": 3,
+   "text": "Nhanh chóng đóng van dầu tổng 01D63-03(02D63-03), đóng van chính kịp thời nếu điều tốc không đóng hoàn toàn cánh hướng, tìm vị trí sự cố và cô lập vùng sự cố (nếu được). Sau khi máy dừng hoàn toàn, án động Tổ máy. Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1.",
+   "dieu_kien": "Nguyên nhân 3",
+   "nguon": "Nhanh chóng đóng van dầu tổng 01D63-03(02D63-03), đóng van chính kịp thời nếu điều tốc không đóng hoàn toàn cánh hướng, tìm vị trí sự cố và cô lập vùng sự cố (nếu được). Sau khi máy dừng hoàn toàn, án động Tổ máy. Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+  }
+ ],
+ "luu_y": [],
+ "bao_cao": [
+  {
+   "text": "Điều độ viên Quốc gia",
+   "nguon": "Điều độ viên Quốc gia"
+  },
+  {
+   "text": "Lãnh đạo PXVH",
+   "nguon": "Lãnh đạo PXVH"
+  },
+  {
+   "text": "Lãnh đạo PXSC",
+   "nguon": "Lãnh đạo PXSC"
+  },
+  {
+   "text": "Lãnh đạo P KTAT",
+   "nguon": "Lãnh đạo P KTAT"
+  },
+  {
+   "text": "Lãnh đạo Công ty",
+   "nguon": "Lãnh đạo Công ty"
+  },
+  {
+   "text": "Lãnh đạo Genco1",
+   "nguon": "Lãnh đạo Genco1"
+  }
+ ],
+ "tu_khoa": [
+  "áp lực dầu điều tốc"
+ ]
+}

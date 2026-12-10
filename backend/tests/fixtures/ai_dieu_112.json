@@ -1,0 +1,144 @@
+{
+ "la_su_co": true,
+ "ten": "Sự cố Nhiệt độ ổ đỡ Máy phát tăng cao cấp 2 (1WDX –> 4WDX)",
+ "muc": "dung-may",
+ "he_thong": [
+  "Ổ trục",
+  "Nước kỹ thuật (làm mát)"
+ ],
+ "tin_hieu": [
+  {
+   "text": "U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH",
+   "nguon": "U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH"
+  },
+  {
+   "text": "Thrust bearing pad 1 –>4 temperature",
+   "nguon": "Thrust bearing pad 1 –>4 temperature"
+  },
+  {
+   "text": "Unit faults shutdown",
+   "nguon": "Unit faults shutdown"
+  },
+  {
+   "text": "UNIT FAULT",
+   "nguon": "UNIT FAULT"
+  },
+  {
+   "text": "1WDX –> 4WDX",
+   "nguon": "1WDX –> 4WDX"
+  }
+ ],
+ "hien_tuong": [
+  {
+   "text": "Nhiệt độ ổ đỡ Máy phát tăng cao cấp 2: ĐN3(55oC), ĐN4(70 oC) (trước đó có thể xảy ra và báo sự cố cấp 1 “U1(2) THRBRG PAD 1 TEMP HIGH”;",
+   "nguon": "Nhiệt độ ổ đỡ Máy phát tăng cao cấp 2: ĐN3(55oC), ĐN4(70 oC) (trước đó có thể xảy ra và báo sự cố cấp 1 “U1(2) THRBRG PAD 1 TEMP HIGH”;"
+  },
+  {
+   "text": "Sáng đèn sự cố nhóm 8 ‘Thrust bearing pad 1 –>4 temperature’ và đèn ‘Unit faults shutdown’ tại màn hình LCU;",
+   "nguon": "Sáng đèn sự cố nhóm 8 ‘Thrust bearing pad 1 –>4 temperature’ và đèn ‘Unit faults shutdown’ tại màn hình LCU;"
+  },
+  {
+   "text": "Báo sự cố “U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH” tại máy tính phòng CCR và tại LCU1(2);",
+   "nguon": "Báo sự cố “U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH” tại máy tính phòng CCR và tại LCU1(2);"
+  },
+  {
+   "text": "Tác động relay và sáng đèn Sự cố tổ máy “UNIT FAULT” tại tủ LCU1(2) phòng LCU, tổ máy tự động giảm tải về 0 và dừng nhanh. Báo còi.",
+   "nguon": "Tác động relay và sáng đèn Sự cố tổ máy “UNIT FAULT” tại tủ LCU1(2) phòng LCU, tổ máy tự động giảm tải về 0 và dừng nhanh. Báo còi."
+  }
+ ],
+ "nguyen_nhan": [
+  {
+   "text": "Lưu lượng nước làm mát ổ đỡ bị giảm do xì, vật lạ gây nghẹt ống dẫn, van chưa mở hết, đĩa van bị rớt;",
+   "nguon": "Lưu lượng nước làm mát ổ đỡ bị giảm do xì, vật lạ gây nghẹt ống dẫn, van chưa mở hết, đĩa van bị rớt;"
+  },
+  {
+   "text": "Các bộ làm mát bẩn làm hiệu suất làm mát bị giảm thấp;",
+   "nguon": "Các bộ làm mát bẩn làm hiệu suất làm mát bị giảm thấp;"
+  },
+  {
+   "text": "Bơm nước làm mát bị sự cố và Jetpump dự phòng không kịp thời đưa vào;",
+   "nguon": "Bơm nước làm mát bị sự cố và Jetpump dự phòng không kịp thời đưa vào;"
+  },
+  {
+   "text": "Dầu bôi trơn bị lẫn nước, bị bẩn, lượng dầu bị thiếu;",
+   "nguon": "Dầu bôi trơn bị lẫn nước, bị bẩn, lượng dầu bị thiếu;"
+  },
+  {
+   "text": "Cách điện của các segment đỡ bị hỏng;",
+   "nguon": "Cách điện của các segment đỡ bị hỏng;"
+  },
+  {
+   "text": "Do độ di, đảo trục lớn.",
+   "nguon": "Do độ di, đảo trục lớn."
+  }
+ ],
+ "buoc": [
+  {
+   "so": 1,
+   "text": "Xác nhận sự cố, reset còi. Theo dõi, hỗ trợ quá trình dừng máy. Báo Điều độ viên Quốc gia;",
+   "dieu_kien": "",
+   "nguon": "Xác nhận sự cố, reset còi. Theo dõi, hỗ trợ quá trình dừng máy. Báo Điều độ viên Quốc gia;"
+  },
+  {
+   "so": 2,
+   "text": "Kiểm tra tại chỗ: Nhiệt độ dầu ổ đỡ, áp lực, lưu lượng nước làm mát;",
+   "dieu_kien": "",
+   "nguon": "Kiểm tra tại chỗ: Nhiệt độ dầu ổ đỡ, áp lực, lưu lượng nước làm mát;"
+  },
+  {
+   "so": 3,
+   "text": "Cô lập hệ thống nước, kiểm tra xử lý van bị hỏng (rơi cùi van gây nghẹt ống). Kiểm tra các van tay liên quan, mở các van hoàn toàn; Nếu tốt cho phép giải trừ sự cố đưa tổ máy về dự phòng, báo Điều độ viên Quốc gia. Nếu xử lý không được thì án động tổ máy, báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo lãnh đạo Genco1.",
+   "dieu_kien": "Nguyên nhân 1",
+   "nguon": "Cô lập hệ thống nước, kiểm tra xử lý van bị hỏng (rơi cùi van gây nghẹt ống). Kiểm tra các van tay liên quan, mở các van hoàn toàn; Nếu tốt cho phép giải trừ sự cố đưa tổ máy về dự phòng, báo Điều độ viên Quốc gia. Nếu xử lý không được thì án động tổ máy, báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo lãnh đạo Genco1."
+  },
+  {
+   "so": 4,
+   "text": "Phải súc rửa các bộ làm mát nếu đã bẩn nhiều, kiểm tra súc rửa các bộ lọc thô;",
+   "dieu_kien": "Nguyên nhân 2",
+   "nguon": "Phải súc rửa các bộ làm mát nếu đã bẩn nhiều, kiểm tra súc rửa các bộ lọc thô;"
+  },
+  {
+   "so": 5,
+   "text": "Kiểm tra Bơm nước làm mát, reset chạy lại nếu không thành công kiểm tra chạy Jetpump dự phòng. Khi hệ thống nước chạy ổn định đưa tổ máy về dự phòng báo A0. Báo Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo lãnh đạo Genco1.",
+   "dieu_kien": "Nguyên nhân 3",
+   "nguon": "Kiểm tra Bơm nước làm mát, reset chạy lại nếu không thành công kiểm tra chạy Jetpump dự phòng. Khi hệ thống nước chạy ổn định đưa tổ máy về dự phòng báo A0. Báo Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo lãnh đạo Genco1."
+  },
+  {
+   "so": 6,
+   "text": "Sau khi máy dừng hoàn toàn án động Tổ máy. Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1.",
+   "dieu_kien": "Nguyên nhân 4, 5, 6",
+   "nguon": "Sau khi máy dừng hoàn toàn án động Tổ máy. Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+  }
+ ],
+ "luu_y": [],
+ "bao_cao": [
+  {
+   "text": "Điều độ viên Quốc gia",
+   "nguon": "Điều độ viên Quốc gia"
+  },
+  {
+   "text": "Lãnh đạo PXVH",
+   "nguon": "Lãnh đạo PXVH"
+  },
+  {
+   "text": "Lãnh đạo PXSC",
+   "nguon": "Lãnh đạo PXSC"
+  },
+  {
+   "text": "Lãnh đạo P KTAT",
+   "nguon": "Lãnh đạo P KTAT"
+  },
+  {
+   "text": "Lãnh đạo Công ty",
+   "nguon": "Lãnh đạo Công ty"
+  },
+  {
+   "text": "Lãnh đạo Genco1",
+   "nguon": "Lãnh đạo Genco1"
+  }
+ ],
+ "tu_khoa": [
+  "nhiệt độ ổ đỡ",
+  "thrust bearing"
+ ]
+}

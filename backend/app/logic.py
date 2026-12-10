@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.kiem_tra import tinh_dau
 from app.models import CaiDat, HeThong, Phien, SuCo, TaiLieu
 
 HE_THONG_BAN_DAU = [
@@ -181,6 +182,9 @@ def con_thieu(s: SuCo) -> list[str]:
         thieu.append("bước xử lý ngay")
     if not s.trang_tu:
         thieu.append("trang bản gốc")
+    n = sum(1 for d in tinh_dau(s) if not d["daSoat"])
+    if n:
+        thieu.append(f"{n} dòng cần soát chưa bấm \"Đã soát\"")
     return thieu
 
 
@@ -210,4 +214,6 @@ def su_co_json(s: SuCo) -> dict:
         "tuKhoa": s.tu_khoa or [], "trangThai": s.trang_thai, "nguoiDuyet": s.nguoi_duyet,
         "ngayDuyet": s.ngay_duyet.isoformat() if s.ngay_duyet else None,
         "suaLuc": s.sua_luc.isoformat(timespec="seconds") if s.sua_luc else None,
+        "doAi": bool(s.do_ai),
+        "dau": tinh_dau(s),
     }

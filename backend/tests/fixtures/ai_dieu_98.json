@@ -1,0 +1,39 @@
+{
+ "la_su_co": true,
+ "ten": "Sự cố nặng hệ thống kích từ",
+ "muc": "dung-may",
+ "he_thong": [
+  "Kích từ"
+ ],
+ "tin_hieu": [
+  {
+   "text": "U1(2) EXCT MAJOR FAULT TRIP",
+   "nguon": "U1(2) EXCT MAJOR FAULT TRIP"
+  },
+  {
+   "text": "1 COB power fail",
+   "nguon": "1 COB power fail"
+  },
+  {
+   "text": "5 Loss of exc. trip",
+   "nguon": "5 Loss of exc. trip"
+  },
+  {
+   "text": "60 Fieldbus timeout",
+   "nguon": "60 Fieldbus timeout"
+  }
+ ],
+ "hien_tuong": [
+  {
+   "text": "Báo biến sự cố nặng kích từ kèm theo số như bảng liệt kê trên;",
+   "nguon": "Báo biến sự cố nặng kích từ kèm theo số như bảng liệt kê trên;"
+  }
+ ],
+ "nguyen_nhan": [],
+ "buoc": [],
+ "luu_y": [],
+ "bao_cao": [],
+ "tu_khoa": [
+  "lỗi kích từ"
+ ]
+}

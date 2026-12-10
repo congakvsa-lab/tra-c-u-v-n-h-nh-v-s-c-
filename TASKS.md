@@ -12,5 +12,11 @@
 - [x] F4: Xem bản gốc bằng PDF.js, mở đúng trang
 - [x] Build và chạy cả ứng dụng
 
-## GĐ2. AI soạn nháp từ quy trình PDF — chưa làm
+## GĐ2. AI soạn nháp từ quy trình PDF — đang làm
+- [x] F8: Đọc chữ PDF, bỏ tiêu đề trang, chuẩn hóa dấu, tách từng điều, nhóm, trang, số bước gốc
+- [x] F8: Bảng và migration cho lượt soạn, nguồn từng dòng, dòng đã soát
+- [x] R1, R2, R3, R4: Kiểm tra tự động (không thấy trong bản gốc, số liệu lạ, thiếu bước), chặn duyệt khi chưa soát
+- [x] F8: Gọi AI soạn từng điều (chạy nền, báo tiến độ, báo điều bỏ sót), xử lý lỗi AI
+- [ ] F9: Giao diện AI soạn từ PDF, màn hình soát có dấu cần chú ý và nút "Đã soát", lọc dòng cần soát
+- [ ] Chạy thật trên file mẫu (cần khóa AI trong .env), build và chạy cả ứng dụng
 ## GĐ3. Dùng không mạng trên điện thoại và mã QR — chưa làm
