@@ -16,7 +16,7 @@ function Header({ i }: { i: Incident }) {
         <span>·</span>
         <span>{heThongTen(data?.heThong ?? [], i.heThong)}</span>
       </div>
-      <h1 className="text-xl font-semibold leading-tight sm:text-2xl">{i.ten}</h1>
+      <h1 className="text-xl font-semibold leading-tight text-[#0D3A9C] sm:text-2xl">{i.ten}</h1>
       <div className="flex flex-wrap items-center gap-2">
         <MucBadge muc={i.muc} />
         <span className="text-muted-foreground text-xs">{trichDan(i, t)}</span>

@@ -181,7 +181,7 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
         <Button variant="ghost" size="sm" onClick={() => go("bien-soan")}><ArrowLeft /> Biên soạn</Button>
         <div className="min-w-0 flex-1">
           <div className="text-muted-foreground text-sm">Điều {i.dieu}{tl && ` · ${tl.maHieu} lần ${tl.lan}`}</div>
-          <h1 className="text-xl font-semibold leading-tight">{i.ten || "(chưa có tên)"}</h1>
+          <h1 className="text-xl font-semibold leading-tight text-[#0D3A9C]">{i.ten || "(chưa có tên)"}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
             <TrangThaiBadge tt={i.trangThai} />
             {i.nguoiDuyet && <span className="text-muted-foreground">Duyệt: {i.nguoiDuyet}, {fmtNgay(i.ngayDuyet)}</span>}
