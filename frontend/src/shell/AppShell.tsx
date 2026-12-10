@@ -33,7 +33,7 @@ export function AppShell({ config }: { config: AppConfig }) {
   const brand = (
     <div className="flex flex-col gap-3">
       <img src={logo} alt="Logo đơn vị" className="mx-auto h-24 w-auto object-contain" />
-      <div className="leading-tight">
+      <div className="text-center leading-tight">
         <div className="font-semibold">{config.name}</div>
         {config.subtitle && <div className="text-xs opacity-70">{config.subtitle}</div>}
       </div>

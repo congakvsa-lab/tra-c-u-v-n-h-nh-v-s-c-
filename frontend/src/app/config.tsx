@@ -5,8 +5,7 @@ import { Editor } from "./Editor"
 import { Review } from "./Review"
 
 export const config: AppConfig = {
-  name: "Tra cứu sự cố",
-  subtitle: "Tổ máy H1, H2 · QT-VH-09",
+  name: "Tra cứu vận hành và sự cố",
   icon: Siren,
   screens: [
     { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup },
