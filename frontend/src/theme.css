@@ -60,7 +60,10 @@ body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger
 body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger"]:hover { background: rgb(255 255 255 / .15); }
 body[data-style="a"] [data-slot="sidebar-inset"] > header::after {
   content: ""; position: absolute; top: 0; right: 0; width: 220px; height: 100%; pointer-events: none;
-  background: linear-gradient(115deg, transparent 0 38%, var(--nhan-do) 38% 46%, transparent 46% 50%, #0D3A9C 50% 100%);
+  /* lớp trên: đường xanh nhạt nằm ngang từ vệt đỏ kéo thẳng sang mép phải; lớp dưới: vệt đỏ và khối xanh đậm */
+  background:
+    linear-gradient(#9CC3FF, #9CC3FF) right 0 top 42% / 62% 2px no-repeat,
+    linear-gradient(115deg, transparent 0 38%, var(--nhan-do) 38% 46%, transparent 46% 50%, #0D3A9C 50% 100%);
 }
 /* Bo tròn hai góc trên của thanh tiêu đề cho khớp góc bo của khung nội dung (khi có thanh menu bên trái) */
 @media (min-width: 768px) {
