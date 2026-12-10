@@ -1,6 +1,6 @@
 # Việc cần làm
 
-## GĐ1. Tra cứu và biên soạn tay — đang làm
+## GĐ1. Tra cứu và biên soạn tay — xong
 - [x] Dựng khung máy chủ, cơ sở dữ liệu, bảng và migration (tài liệu gốc, hệ thống, sự cố, cài đặt)
 - [x] F5, R7: Mã PIN vào Biên soạn, sai 5 lần khóa 5 phút, đổi PIN, số ngày nhắc cập nhật
 - [x] F5, R4, R5: Thêm, sửa sự cố; duyệt (tên, ngày), thu hồi, hết hiệu lực, dùng lại; chặn trùng điều, chặn duyệt khi thiếu
