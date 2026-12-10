@@ -43,13 +43,13 @@ export function AppShell({ config }: { config: AppConfig }) {
   const deco = (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] select-none">
       {/* ảnh gốc chụp nghiêng khoảng 4,4 độ, xoay lại cho trụ thẳng đứng */}
-      <img src={truDien} alt="" className="absolute bottom-12 left-1/2 h-[85%] w-auto -translate-x-1/2 -rotate-[4.4deg] opacity-40" />
+      <img src={truDien} alt="" className="absolute bottom-8 left-1/2 h-[85%] w-auto -translate-x-1/2 -rotate-[4.4deg] opacity-40" />
       <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full">
-        {/* mỗi dải: [màu, mép trên bên trái, mép trên bên phải, mép dưới bên trái, mép dưới bên phải]; to ở dưới trái, nhỏ dần về phải */}
-        {([["#2F6BE8", 62, 0, 92, 5], ["#E31E24", 92, 5, 124, 10], ["#FFC20E", 124, 10, 160, 15]] as const).map(([c, tl, tr, bl, br]) => (
+        {/* mỗi dải: [màu, mép trên bên trái, mép trên bên phải, mép dưới bên trái, mép dưới bên phải]; to ở dưới trái (phần dưới khung bị cắt), nhỏ dần về phải, sát đáy */}
+        {([["#2F6BE8", 124, 100, 158, 106], ["#E31E24", 158, 106, 194, 112], ["#FFC20E", 194, 112, 234, 118]] as const).map(([c, tl, tr, bl, br]) => (
           <path key={c} fill={c} d={`M0 ${tl} Q 90 ${tr + (tl - tr) * 0.2} 260 ${tr} L260 ${br} Q 90 ${br + (bl - br) * 0.2} 0 ${bl} Z`} />
         ))}
-        <path fill="#0A2F85" d="M0 160 Q 90 44 260 15 L260 160 Z" />
+        <path fill="#0A2F85" d="M0 234 Q 90 141 260 118 L260 160 L0 160 Z" />
       </svg>
     </div>
   )
