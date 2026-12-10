@@ -151,8 +151,8 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
     body: (
       <div className="flex flex-col gap-2 text-sm">
         <p className="font-medium">{trichDan(i, t)}</p>
-        {t && <p className="text-muted-foreground">{t.ten}, hiệu lực {fmtNgay(t.hieuLuc)}</p>}
-        {i.nguoiDuyet && <p className="text-muted-foreground">Đã duyệt: {i.nguoiDuyet}, {fmtNgay(i.ngayDuyet)}</p>}
+        {t && <p className="text-[#0D3A9C]">{t.ten}, hiệu lực {fmtNgay(t.hieuLuc)}</p>}
+        {i.nguoiDuyet && <p className="text-[#0D3A9C]">Đã duyệt: {i.nguoiDuyet}, {fmtNgay(i.ngayDuyet)}</p>}
         <SourceButton i={i} size="sm" className="self-start" />
       </div>
     ),
