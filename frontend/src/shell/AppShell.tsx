@@ -42,12 +42,12 @@ export function AppShell({ config }: { config: AppConfig }) {
   // Trang trí thanh bên: hình trụ điện mờ và các dải màu xanh, đỏ, vàng ở góc dưới.
   // Lấn ra 0,5rem mỗi bên và phía dưới (phần đệm của khung menu) để sát mép màn hình và sát khung nội dung trắng
   const deco = (
-    <div aria-hidden className="pointer-events-none absolute -inset-x-2 -bottom-2 h-[60%] overflow-hidden select-none">
+    <div aria-hidden className="pointer-events-none absolute -inset-x-2 top-0 -bottom-2 overflow-hidden select-none">
       {/* Khung giữ trụ điện ở giữa (tỉ lệ ảnh gốc 360x553), xoay 4,4 độ cho trụ thẳng đứng.
-          Ảnh đã thêm 500 điểm ảnh bên trái, 300 phía trên và 400 bên phải để dây điện kéo dài ra tới mép thanh menu;
-          canh theo góc dưới trái: lùi sang trái 500/360 bề ngang khung. */}
-      <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[85%] -translate-x-1/2 -rotate-[4.4deg] opacity-40">
-        <img src={truDien} alt="" className="absolute bottom-0 left-[-138.89%] h-[154.25%] w-auto max-w-none" />
+          Ảnh đã thêm 700 điểm ảnh bên trái, 700 phía trên và 400 bên phải để dây điện kéo dài ra tới mép thanh menu;
+          canh theo góc dưới trái: lùi sang trái 700/360 bề ngang khung, cao (553+700)/553 khung. */}
+      <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[51%] -translate-x-1/2 -rotate-[4.4deg] opacity-40">
+        <img src={truDien} alt="" className="absolute bottom-0 left-[-194.44%] h-[226.58%] w-auto max-w-none" />
       </div>
       <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full">
         {/* mỗi dải: [màu, mép trên bên trái, mép trên bên phải, mép dưới bên trái, mép dưới bên phải]; to ở dưới trái (phần dưới khung bị cắt), nhỏ dần về phải, sát đáy */}
