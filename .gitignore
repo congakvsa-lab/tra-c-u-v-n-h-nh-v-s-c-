@@ -9,4 +9,4 @@ data/
 backups/
 samples/
 mockup/
-public/pdfjs/
+frontend/public/pdfjs/
