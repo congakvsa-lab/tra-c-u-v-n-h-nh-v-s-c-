@@ -6,6 +6,7 @@ import { Review } from "./Review"
 
 export const config: AppConfig = {
   name: "Tra cứu vận hành và sự cố",
+  subtitle: "Phân xưởng vận hành",
   icon: Siren,
   screens: [
     { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup },

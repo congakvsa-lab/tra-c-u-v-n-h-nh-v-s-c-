@@ -34,8 +34,8 @@ export function AppShell({ config }: { config: AppConfig }) {
     <div className="flex flex-col gap-3">
       <img src={logo} alt="Logo đơn vị" className="mx-auto h-24 w-auto object-contain" />
       <div className="text-center leading-tight">
-        <div className="font-semibold">{config.name}</div>
-        {config.subtitle && <div className="text-xs opacity-70">{config.subtitle}</div>}
+        {/* dưới logo ghi tên đơn vị (subtitle) nếu có, không thì ghi tên ứng dụng */}
+        <div className="font-semibold">{config.subtitle ?? config.name}</div>
       </div>
     </div>
   )
