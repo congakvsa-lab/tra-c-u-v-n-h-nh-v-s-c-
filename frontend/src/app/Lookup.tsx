@@ -116,7 +116,7 @@ export function Lookup({ variant }: ScreenProps) {
             {systems.map((h) => (
               <AccordionItem key={h.id} value={String(h.id)} className="px-3">
                 <AccordionTrigger className="text-[#0D3A9C] [&_svg]:text-[#0D3A9C]"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-[#0D3A9C]">{h.list.length}</Badge></span></AccordionTrigger>
-                <AccordionContent className="-mx-3"><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
+                <AccordionContent><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
