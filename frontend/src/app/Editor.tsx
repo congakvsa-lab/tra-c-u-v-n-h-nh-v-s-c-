@@ -1,75 +1,96 @@
 import { useMemo, useState } from "react"
 import { toast } from "sonner"
-import { FileUp, KeyRound, Lock, MoreHorizontal, Pencil, Plus, Printer, QrCode, Search, Sparkles, TriangleAlert } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { FileUp, KeyRound, Lock, LogOut, MoreHorizontal, Pencil, Plus, RefreshCw, Search } from "lucide-react"
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Progress } from "@/components/ui/progress"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { ScreenProps } from "@/shell/types"
-import { HE_THONG, TAI_LIEU } from "./data"
-import { norm } from "./search"
-import { openReview, set, updateIncident, useStore } from "./store"
-import { TT_LABEL, type Incident, type TrangThai } from "./types"
-import { heThongTen, MucBadge, TrangThaiBadge } from "./common"
-
-const PIN = "1234"
+import { api, ApiError, setPhien } from "./api"
+import { doiTrangThai, handleErr, loadBS, refreshAfterChange, replaceSuCo, useBienSoan, useBS } from "./bienSoan"
+import { bo_dau } from "./text"
+import { openReview, set, useStore } from "./store"
+import { TT_LABEL, type HeThong, type Incident, type TaiLieu, type TrangThai } from "./types"
+import { fmtNgay, heThongTen, MucBadge, TrangThaiBadge } from "./common"
 
 function PinGate() {
   const [pin, setPin] = useState("")
   const [err, setErr] = useState("")
-  const [sai, setSai] = useState(0)
-  const submit = () => {
-    if (pin === PIN) return set({ unlocked: true })
-    const n = sai + 1
-    setSai(n)
-    setErr(n >= 5 ? "Sai 5 lần liền. Khóa 5 phút." : `Mã PIN không đúng (còn ${5 - n} lần thử)`)
-    setPin("")
+  const [busy, setBusy] = useState(false)
+  const submit = async () => {
+    setBusy(true)
+    try {
+      const { token } = await api<{ token: string }>("/pin", { body: { pin } })
+      setPhien(token)
+      set({ unlocked: true })
+    } catch (e) {
+      setErr((e as Error).message)
+      setPin("")
+    } finally {
+      setBusy(false)
+    }
   }
   return (
     <Card className="mx-auto mt-8 w-full max-w-sm">
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Lock className="size-5" /> Phần biên soạn</CardTitle>
-        <CardDescription>Nhập mã PIN của người biên soạn. Bản mẫu dùng mã 1234.</CardDescription>
+        <CardDescription>Nhập mã PIN của người biên soạn.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); submit() }}>
+        <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void submit() }}>
           <Field data-invalid={!!err}>
             <FieldLabel htmlFor="pin">Mã PIN</FieldLabel>
-            <Input id="pin" type="password" inputMode="numeric" autoFocus value={pin} disabled={sai >= 5} onChange={(e) => setPin(e.target.value)} aria-invalid={!!err} />
+            <Input id="pin" type="password" inputMode="numeric" autoFocus value={pin} onChange={(e) => { setPin(e.target.value); setErr("") }} aria-invalid={!!err} />
             {err && <FieldError>{err}</FieldError>}
           </Field>
-          <Button type="submit" disabled={!pin || sai >= 5}>Vào biên soạn</Button>
+          <Button type="submit" disabled={!pin || busy}>{busy && <Spinner />} Vào biên soạn</Button>
         </form>
       </CardContent>
     </Card>
   )
 }
 
-const flagsLeft = (i: Incident) => (i.flags ?? []).filter((f) => !f.daSoat).length
-
 export function Editor(_: ScreenProps) {
   const { unlocked } = useStore()
   if (!unlocked) return <PinGate />
+  return <EditorBody />
+}
+
+function EditorBody() {
+  const s = useBienSoan()
+  const thoat = () => { setPhien(null); set({ unlocked: false }) }
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Biên soạn</h1>
+      <div className="flex items-center gap-2">
+        <h1 className="flex-1 text-2xl font-semibold">Biên soạn</h1>
+        <Button variant="ghost" size="sm" onClick={thoat}><LogOut /> Thoát biên soạn</Button>
+      </div>
+      {s.error && (
+        <Alert>
+          <AlertTitle>Chưa tải được dữ liệu</AlertTitle>
+          <AlertDescription className="flex flex-wrap items-center gap-2">{s.error}<Button size="sm" variant="outline" onClick={() => void loadBS()}><RefreshCw /> Thử lại</Button></AlertDescription>
+        </Alert>
+      )}
       <Tabs defaultValue="su-co">
         <TabsList>
           <TabsTrigger value="su-co">Sự cố</TabsTrigger>
           <TabsTrigger value="tai-lieu">Tài liệu gốc</TabsTrigger>
-          <TabsTrigger value="qr">Mã QR và cài đặt</TabsTrigger>
+          <TabsTrigger value="cai-dat">Hệ thống và cài đặt</TabsTrigger>
         </TabsList>
         <TabsContent value="su-co" className="pt-2"><IncidentsTab /></TabsContent>
         <TabsContent value="tai-lieu" className="pt-2"><DocsTab /></TabsContent>
-        <TabsContent value="qr" className="pt-2"><QrTab /></TabsContent>
+        <TabsContent value="cai-dat" className="pt-2"><SettingsTab /></TabsContent>
       </Tabs>
     </div>
   )
@@ -77,33 +98,29 @@ export function Editor(_: ScreenProps) {
 
 const ALL = "__all"
 function IncidentsTab() {
-  const { incidents } = useStore()
+  const { suCo, heThong, taiLieu, loading } = useBS()
   const [q, setQ] = useState("")
   const [tt, setTt] = useState<string>(ALL)
   const [ht, setHt] = useState<string>(ALL)
-  const [ai, setAi] = useState(false)
   const [add, setAdd] = useState(false)
+  const incidents = useMemo(() => suCo ?? [], [suCo])
   const rows = useMemo(() => {
-    const nq = norm(q.trim())
-    return incidents.filter((i) =>
-      (tt === ALL || (tt === "chu-y" ? flagsLeft(i) > 0 : i.trangThai === tt)) &&
-      (ht === ALL || i.heThong === ht) &&
-      (!nq || norm(`dieu ${i.dieu} ${i.ten}`).includes(nq)))
+    const nq = bo_dau(q.trim())
+    return incidents
+      .filter((i) =>
+        (tt === ALL || i.trangThai === tt) &&
+        (ht === ALL || i.heThong.includes(Number(ht))) &&
+        (!nq || bo_dau(`dieu ${i.dieu} ${i.ten}`).includes(nq)))
+      .sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
   }, [incidents, q, tt, ht])
   const count = (t: TrangThai) => incidents.filter((i) => i.trangThai === t).length
-  const chuY = incidents.filter((i) => flagsLeft(i) > 0).length
+  const tl = (id: number) => taiLieu.find((t) => t.id === id)
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted-foreground text-sm">
-          {count("da-duyet")} đã duyệt · {count("nhap")} nháp · {count("het-hieu-luc")} hết hiệu lực
-          {chuY > 0 && <> · <button type="button" className="text-amber-700 font-medium underline-offset-2 hover:underline" onClick={() => setTt("chu-y")}>{chuY} sự cố có dòng cần soát</button></>}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => setAdd(true)}><Plus /> Thêm sự cố</Button>
-          <Button onClick={() => setAi(true)}><Sparkles /> AI soạn từ PDF</Button>
-        </div>
+        <p className="text-muted-foreground text-sm">{count("da-duyet")} đã duyệt · {count("nhap")} nháp · {count("het-hieu-luc")} hết hiệu lực</p>
+        <Button onClick={() => setAdd(true)}><Plus /> Thêm sự cố</Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <InputGroup className="w-full min-w-48 flex-1 sm:max-w-sm">
@@ -115,148 +132,167 @@ function IncidentsTab() {
           <SelectContent>
             <SelectItem value={ALL}>Mọi trạng thái</SelectItem>
             {(Object.keys(TT_LABEL) as TrangThai[]).map((t) => <SelectItem key={t} value={t}>{TT_LABEL[t]}</SelectItem>)}
-            <SelectItem value="chu-y">Có dòng cần soát</SelectItem>
           </SelectContent>
         </Select>
         <Select value={ht} onValueChange={setHt}>
-          <SelectTrigger className="w-52"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-56"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL}>Mọi hệ thống</SelectItem>
-            {HE_THONG.map((h) => <SelectItem key={h.id} value={h.id}>{h.ten}</SelectItem>)}
+            {heThong.map((h) => <SelectItem key={h.id} value={String(h.id)}>{h.ten}</SelectItem>)}
           </SelectContent>
         </Select>
       </div>
-      <div className="bg-card rounded-xl border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-20">Điều</TableHead>
-              <TableHead>Sự cố</TableHead>
-              <TableHead>Mức</TableHead>
-              <TableHead>Trạng thái</TableHead>
-              <TableHead className="w-10" />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.slice(0, 40).map((i) => (
-              <TableRow key={i.dieu} className="cursor-pointer" onClick={() => openReview(i.dieu)}>
-                <TableCell className="tabular-nums">{i.dieu}</TableCell>
-                <TableCell className="whitespace-normal">
-                  <div className="font-medium leading-snug">{i.ten}</div>
-                  <div className="text-muted-foreground text-xs">{heThongTen(i.heThong)}{i.nguoiDuyet && ` · Duyệt: ${i.nguoiDuyet}, ${i.ngayDuyet}`}</div>
-                </TableCell>
-                <TableCell><MucBadge muc={i.muc} /></TableCell>
-                <TableCell>
-                  <div className="flex flex-col items-start gap-1">
-                    <TrangThaiBadge tt={i.trangThai} />
-                    {flagsLeft(i) > 0 && <span className="flex items-center gap-1 text-xs text-amber-700"><TriangleAlert className="size-3" />{flagsLeft(i)} dòng cần soát</span>}
-                  </div>
-                </TableCell>
-                <TableCell onClick={(e) => e.stopPropagation()}><RowMenu i={i} /></TableCell>
+      {!suCo && loading ? (
+        <Skeleton className="h-64" />
+      ) : incidents.length === 0 ? (
+        <Empty className="border">
+          <EmptyHeader><EmptyTitle>Chưa có sự cố nào</EmptyTitle><EmptyDescription>Bấm "Thêm sự cố" để nhập tay sự cố đầu tiên.</EmptyDescription></EmptyHeader>
+        </Empty>
+      ) : (
+        <div className="bg-card rounded-xl border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-20">Điều</TableHead>
+                <TableHead>Sự cố</TableHead>
+                <TableHead>Mức</TableHead>
+                <TableHead>Trạng thái</TableHead>
+                <TableHead className="w-10" />
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        {rows.length > 40 && <p className="text-muted-foreground border-t p-3 text-center text-sm">Đang hiện 40 / {rows.length} sự cố. Bản thật có chia trang.</p>}
-      </div>
-      <AiDialog open={ai} onOpenChange={setAi} />
+            </TableHeader>
+            <TableBody>
+              {rows.map((i) => (
+                <TableRow key={i.id} className="cursor-pointer" onClick={() => openReview(i.id)}>
+                  <TableCell className="tabular-nums">{i.dieu}</TableCell>
+                  <TableCell className="whitespace-normal">
+                    <div className="font-medium leading-snug">{i.ten}</div>
+                    <div className="text-muted-foreground text-xs">
+                      {[taiLieu.length > 1 && tl(i.taiLieuId) && `${tl(i.taiLieuId)!.maHieu} lần ${tl(i.taiLieuId)!.lan}`, heThongTen(heThong, i.heThong), i.nguoiDuyet && `Duyệt: ${i.nguoiDuyet}, ${fmtNgay(i.ngayDuyet)}`].filter(Boolean).join(" · ")}
+                    </div>
+                  </TableCell>
+                  <TableCell><MucBadge muc={i.muc} /></TableCell>
+                  <TableCell><TrangThaiBadge tt={i.trangThai} /></TableCell>
+                  <TableCell onClick={(e) => e.stopPropagation()}><RowMenu i={i} /></TableCell>
+                </TableRow>
+              ))}
+              {rows.length === 0 && <TableRow><TableCell colSpan={5} className="text-muted-foreground py-6 text-center">Không có sự cố phù hợp bộ lọc</TableCell></TableRow>}
+            </TableBody>
+          </Table>
+        </div>
+      )}
       <AddDialog open={add} onOpenChange={setAdd} />
     </div>
   )
 }
 
-export function RowMenu({ i }: { i: Incident }) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label="Thao tác khác"><MoreHorizontal /></Button></DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onSelect={() => openReview(i.dieu)}><Pencil /> Soát và sửa</DropdownMenuItem>
-        {i.trangThai === "da-duyet" && <DropdownMenuItem onSelect={() => { updateIncident(i.dieu, { trangThai: "nhap", nguoiDuyet: undefined, ngayDuyet: undefined }); toast.success(`Đã thu hồi Điều ${i.dieu} về nháp`) }}>Thu hồi về nháp</DropdownMenuItem>}
-        {i.trangThai !== "het-hieu-luc" ? (
-          <DropdownMenuItem onSelect={() => { updateIncident(i.dieu, { trangThai: "het-hieu-luc" }); toast.success(`Điều ${i.dieu} đã chuyển sang Hết hiệu lực`) }}>Chuyển sang Hết hiệu lực</DropdownMenuItem>
-        ) : (
-          <DropdownMenuItem onSelect={() => { updateIncident(i.dieu, { trangThai: "nhap" }); toast.success(`Điều ${i.dieu} được dùng lại, đang ở bản nháp`) }}>Dùng lại (về nháp)</DropdownMenuItem>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
+const HOI: Record<"thu-hoi" | "het-hieu-luc" | "dung-lai", { title: string; desc: string; ok: string; done: string }> = {
+  "thu-hoi": { title: "Thu hồi về nháp?", desc: "Sự cố sẽ không còn hiện ở phần Tra cứu cho đến khi được duyệt lại.", ok: "Thu hồi", done: "đã thu hồi về nháp" },
+  "het-hieu-luc": { title: "Chuyển sang Hết hiệu lực?", desc: "Sự cố sẽ không còn hiện ở phần Tra cứu, nhưng vẫn giữ trong Biên soạn và có thể cho dùng lại.", ok: "Chuyển sang Hết hiệu lực", done: "đã chuyển sang Hết hiệu lực" },
+  "dung-lai": { title: "Cho dùng lại?", desc: "Sự cố trở về bản nháp; cần duyệt lại để hiện ở phần Tra cứu.", ok: "Dùng lại", done: "được dùng lại, đang ở bản nháp" },
 }
 
-function AiDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const [step, setStep] = useState<"chon" | "dang" | "xong">("chon")
-  const close = (o: boolean) => { onOpenChange(o); if (!o) setStep("chon") }
+/** Các thao tác đổi trạng thái, có hỏi lại */
+export function RowMenu({ i, onDone }: { i: Incident; onDone?: (x: Incident) => void }) {
+  const [ask, setAsk] = useState<keyof typeof HOI | null>(null)
+  const run = async () => {
+    if (!ask) return
+    try {
+      const x = await doiTrangThai(i.id, ask)
+      toast.success(`Điều ${i.dieu} ${HOI[ask].done}`)
+      onDone?.(x)
+    } catch (e) {
+      handleErr(e)
+    }
+    setAsk(null)
+  }
   return (
-    <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">AI soạn nháp từ PDF <Badge variant="secondary">Minh họa</Badge></DialogTitle>
-          <DialogDescription>AI chỉ chép và sắp xếp lại nội dung có trong quy trình. Bản nháp chưa hiện cho anh em tra cứu cho đến khi được duyệt.</DialogDescription>
-        </DialogHeader>
-        {step === "chon" && (
-          <FieldGroup className="gap-4">
-            <Field>
-              <FieldLabel>Tài liệu gốc</FieldLabel>
-              <Select defaultValue="qt"><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="qt">{TAI_LIEU.maHieu} lần {TAI_LIEU.lan} ({TAI_LIEU.soTrang} trang)</SelectItem></SelectContent></Select>
-            </Field>
-            <div className="grid grid-cols-2 gap-3">
-              <Field><FieldLabel htmlFor="tu">Từ trang</FieldLabel><Input id="tu" type="number" defaultValue={83} /></Field>
-              <Field><FieldLabel htmlFor="den">Đến trang</FieldLabel><Input id="den" type="number" defaultValue={162} /></Field>
-            </div>
-            <FieldDescription>Chương VII và VIII: xử lý sự cố và tình huống khẩn cấp. Sự cố đã có (cùng số điều) sẽ được bỏ qua.</FieldDescription>
-          </FieldGroup>
-        )}
-        {step === "dang" && (
-          <div className="flex flex-col gap-2 py-4">
-            <p className="text-sm">Đang đọc trang 118 / 162 · đã soạn 46 sự cố…</p>
-            <Progress value={56} />
-          </div>
-        )}
-        {step === "xong" && (
-          <div className="flex flex-col gap-2 text-sm">
-            <p className="font-medium">Đã soạn 115 bản nháp (Điều 89–195 và 197–204). Không bỏ sót điều nào.</p>
-            <p className="text-muted-foreground">Điều 196 là định nghĩa nên không tạo sự cố. 12 bản nháp có dòng cần soát (không thấy trong bản gốc, số liệu không khớp, có thể thiếu bước).</p>
-          </div>
-        )}
-        <DialogFooter>
-          {step === "chon" && <><Button variant="outline" onClick={() => close(false)}>Hủy</Button><Button onClick={() => setStep("dang")}><Sparkles /> Bắt đầu soạn</Button></>}
-          {step === "dang" && <Button onClick={() => setStep("xong")}>Xem kết quả (minh họa)</Button>}
-          {step === "xong" && <Button onClick={() => close(false)}>Xong</Button>}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label="Thao tác khác"><MoreHorizontal /></Button></DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onSelect={() => openReview(i.id)}><Pencil /> Soát và sửa</DropdownMenuItem>
+          {i.trangThai === "da-duyet" && <DropdownMenuItem onSelect={() => setAsk("thu-hoi")}>Thu hồi về nháp</DropdownMenuItem>}
+          {i.trangThai !== "het-hieu-luc" ? (
+            <DropdownMenuItem onSelect={() => setAsk("het-hieu-luc")}>Chuyển sang Hết hiệu lực</DropdownMenuItem>
+          ) : (
+            <DropdownMenuItem onSelect={() => setAsk("dung-lai")}>Dùng lại (về nháp)</DropdownMenuItem>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <AlertDialog open={!!ask} onOpenChange={(o) => !o && setAsk(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Điều {i.dieu}: {ask && HOI[ask].title}</AlertDialogTitle>
+            <AlertDialogDescription>{ask && HOI[ask].desc}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Hủy</AlertDialogCancel>
+            <AlertDialogAction onClick={() => void run()}>{ask && HOI[ask].ok}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }
 
 function AddDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const { incidents } = useStore()
+  const { taiLieu } = useBS()
+  const [tlId, setTlId] = useState<string>("")
   const [dieu, setDieu] = useState("")
+  const [ten, setTen] = useState("")
   const [err, setErr] = useState("")
-  const save = () => {
+  const [busy, setBusy] = useState(false)
+  const chon = tlId || (taiLieu.length ? String(taiLieu[taiLieu.length - 1].id) : "")
+  const reset = (o: boolean) => { onOpenChange(o); setErr(""); setDieu(""); setTen("") }
+  const save = async () => {
     const n = Number(dieu)
     if (!Number.isInteger(n) || n <= 0) return setErr("Cần nhập số điều")
-    if (incidents.some((i) => i.dieu === n)) return setErr(`Điều ${n} của ${TAI_LIEU.maHieu} lần ${TAI_LIEU.lan} đã có`)
-    toast.info("Minh họa: bản thật mở trang soạn với bản nháp trống")
-    onOpenChange(false)
+    if (!ten.trim()) return setErr("Cần nhập tên sự cố")
+    setBusy(true)
+    try {
+      const x = await api<Incident>("/bien-soan/su-co", { body: { taiLieuId: Number(chon), dieu: n, ten: ten.trim() } })
+      replaceSuCo(x)
+      reset(false)
+      openReview(x.id)
+    } catch (e) {
+      if (e instanceof ApiError && e.status !== 401) setErr(e.message)
+      else handleErr(e)
+    } finally {
+      setBusy(false)
+    }
   }
   return (
-    <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); setErr(""); setDieu("") }}>
+    <Dialog open={open} onOpenChange={reset}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Thêm sự cố nhập tay</DialogTitle>
-          <DialogDescription>Sự cố mới bắt đầu ở bản nháp.</DialogDescription>
+          <DialogDescription>Sự cố mới bắt đầu ở bản nháp. Sau khi tạo, bạn nhập tiếp các mục ở màn hình soát.</DialogDescription>
         </DialogHeader>
-        <FieldGroup className="gap-4">
-          <Field><FieldLabel>Tài liệu gốc</FieldLabel><Input disabled value={`${TAI_LIEU.maHieu} lần ${TAI_LIEU.lan}`} /></Field>
-          <Field data-invalid={!!err}>
-            <FieldLabel htmlFor="dieu">Số điều *</FieldLabel>
-            <Input id="dieu" inputMode="numeric" placeholder="Ví dụ 205" value={dieu} aria-invalid={!!err} onChange={(e) => { setDieu(e.target.value); setErr("") }} />
-            {err && <FieldError>{err}</FieldError>}
-          </Field>
-          <Field><FieldLabel htmlFor="ten">Tên sự cố *</FieldLabel><Input id="ten" /></Field>
-        </FieldGroup>
+        {taiLieu.length === 0 ? (
+          <p className="text-sm">Chưa có tài liệu gốc. Hãy tải file PDF quy trình lên ở thẻ "Tài liệu gốc" trước.</p>
+        ) : (
+          <FieldGroup className="gap-4">
+            <Field>
+              <FieldLabel>Tài liệu gốc</FieldLabel>
+              <Select value={chon} onValueChange={setTlId}>
+                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectContent>{taiLieu.map((t) => <SelectItem key={t.id} value={String(t.id)}>{t.maHieu} lần {t.lan}</SelectItem>)}</SelectContent>
+              </Select>
+            </Field>
+            <Field data-invalid={!!err}>
+              <FieldLabel htmlFor="dieu">Số điều *</FieldLabel>
+              <Input id="dieu" inputMode="numeric" placeholder="Ví dụ 205" value={dieu} aria-invalid={!!err} onChange={(e) => { setDieu(e.target.value); setErr("") }} />
+            </Field>
+            <Field data-invalid={!!err}>
+              <FieldLabel htmlFor="ten">Tên sự cố *</FieldLabel>
+              <Input id="ten" value={ten} onChange={(e) => { setTen(e.target.value); setErr("") }} />
+              {err && <FieldError>{err}</FieldError>}
+            </Field>
+          </FieldGroup>
+        )}
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Hủy</Button>
-          <Button onClick={save}>Tạo bản nháp</Button>
+          <Button variant="outline" onClick={() => reset(false)}>Hủy</Button>
+          {taiLieu.length > 0 && <Button disabled={busy} onClick={() => void save()}>{busy && <Spinner />} Tạo bản nháp</Button>}
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -264,80 +300,228 @@ function AddDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
 }
 
 function DocsTab() {
+  const { taiLieu, loading } = useBS()
+  const [edit, setEdit] = useState<TaiLieu | "new" | null>(null)
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex justify-end"><Button onClick={() => toast.info("Minh họa: chọn file PDF, nhập mã hiệu, lần ban hành, ngày hiệu lực")}><FileUp /> Tải quy trình PDF lên</Button></div>
-      <div className="bg-card rounded-xl border">
-        <Table>
-          <TableHeader><TableRow><TableHead>Tài liệu</TableHead><TableHead>Lần ban hành</TableHead><TableHead>Hiệu lực</TableHead><TableHead>Số trang</TableHead><TableHead>Sự cố</TableHead></TableRow></TableHeader>
-          <TableBody>
-            <TableRow>
-              <TableCell className="whitespace-normal"><div className="font-medium">{TAI_LIEU.maHieu} · {TAI_LIEU.ten}</div><div className="text-muted-foreground text-xs">{TAI_LIEU.file}</div></TableCell>
-              <TableCell>{TAI_LIEU.lan}</TableCell>
-              <TableCell>{TAI_LIEU.hieuLuc}</TableCell>
-              <TableCell>{TAI_LIEU.soTrang}</TableCell>
-              <TableCell>115</TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-      </div>
+      <div className="flex justify-end"><Button onClick={() => setEdit("new")}><FileUp /> Tải quy trình PDF lên</Button></div>
+      {loading && !taiLieu.length ? (
+        <Skeleton className="h-32" />
+      ) : taiLieu.length === 0 ? (
+        <Empty className="border"><EmptyHeader><EmptyTitle>Chưa có tài liệu gốc</EmptyTitle><EmptyDescription>Tải file PDF quy trình lên để bắt đầu nhập sự cố.</EmptyDescription></EmptyHeader></Empty>
+      ) : (
+        <div className="bg-card rounded-xl border">
+          <Table>
+            <TableHeader><TableRow><TableHead>Tài liệu</TableHead><TableHead>Lần ban hành</TableHead><TableHead>Hiệu lực</TableHead><TableHead className="text-right">Số trang</TableHead><TableHead className="text-right">Sự cố</TableHead><TableHead className="w-10" /></TableRow></TableHeader>
+            <TableBody>
+              {taiLieu.map((t) => (
+                <TableRow key={t.id}>
+                  <TableCell className="whitespace-normal"><div className="font-medium">{t.maHieu} · {t.ten}</div><div className="text-muted-foreground text-xs">{t.tenFile}</div></TableCell>
+                  <TableCell>{t.lan}</TableCell>
+                  <TableCell>{fmtNgay(t.hieuLuc)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{t.soTrang}</TableCell>
+                  <TableCell className="text-right tabular-nums">{t.soSuCo ?? 0}</TableCell>
+                  <TableCell><Button variant="ghost" size="icon-sm" aria-label="Sửa thông tin" onClick={() => setEdit(t)}><Pencil /></Button></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+      {edit && <DocDialog doc={edit === "new" ? null : edit} onClose={() => setEdit(null)} />}
     </div>
   )
 }
 
-function QrTab() {
-  const [pinOpen, setPinOpen] = useState(false)
-  const units = HE_THONG.filter((h) => h.thuoc === "to-may")
-  const chung = HE_THONG.filter((h) => h.thuoc === "chung")
-  const labels = [...["H1", "H2"].flatMap((u) => units.map((h) => `${u} – ${h.ten}`)), ...chung.map((h) => `Chung – ${h.ten}`)]
+function DocDialog({ doc, onClose }: { doc: TaiLieu | null; onClose: () => void }) {
+  const [file, setFile] = useState<File | null>(null)
+  const [ten, setTen] = useState(doc?.ten ?? "")
+  const [maHieu, setMaHieu] = useState(doc?.maHieu ?? "")
+  const [lan, setLan] = useState(doc?.lan ?? "")
+  const [hieuLuc, setHieuLuc] = useState(doc?.hieuLuc ?? "")
+  const [err, setErr] = useState("")
+  const [busy, setBusy] = useState(false)
+  const save = async () => {
+    const thieu = [!doc && !file && "file PDF", !ten.trim() && "tên tài liệu", !maHieu.trim() && "mã hiệu", !lan.trim() && "lần ban hành", !hieuLuc && "ngày hiệu lực"].filter(Boolean)
+    if (thieu.length) return setErr(`Còn thiếu: ${thieu.join(", ")}`)
+    setBusy(true)
+    try {
+      if (doc) {
+        await api(`/bien-soan/tai-lieu/${doc.id}`, { method: "PUT", body: { ten, maHieu, lan, hieuLuc } })
+        toast.success("Đã lưu thông tin tài liệu")
+      } else {
+        const f = new FormData()
+        f.append("file", file!)
+        f.append("ten", ten)
+        f.append("ma_hieu", maHieu)
+        f.append("lan", lan)
+        f.append("hieu_luc", hieuLuc)
+        const t = await api<TaiLieu>("/bien-soan/tai-lieu", { form: f })
+        toast.success(`Đã tải lên ${t.maHieu} lần ${t.lan} (${t.soTrang} trang)`)
+      }
+      refreshAfterChange()
+      onClose()
+    } catch (e) {
+      if (e instanceof ApiError && e.status !== 401) setErr(e.message)
+      else handleErr(e)
+    } finally {
+      setBusy(false)
+    }
+  }
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-      <Card className="gap-4">
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{doc ? "Sửa thông tin tài liệu gốc" : "Tải quy trình PDF lên"}</DialogTitle>
+          <DialogDescription>{doc ? doc.tenFile : "Chọn file PDF quy trình (bản có lớp chữ) và ghi thông tin ban hành."}</DialogDescription>
+        </DialogHeader>
+        <FieldGroup className="gap-4">
+          {!doc && <Field><FieldLabel htmlFor="f">File PDF *</FieldLabel><Input id="f" type="file" accept="application/pdf,.pdf" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setErr("") }} /></Field>}
+          <Field><FieldLabel htmlFor="ten-tl">Tên tài liệu *</FieldLabel><Input id="ten-tl" value={ten} onChange={(e) => setTen(e.target.value)} placeholder="Quy trình vận hành và xử lý sự cố tổ máy" /></Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field><FieldLabel htmlFor="mh">Mã hiệu *</FieldLabel><Input id="mh" value={maHieu} onChange={(e) => setMaHieu(e.target.value)} placeholder="QT-VH-09" /></Field>
+            <Field><FieldLabel htmlFor="lan">Lần ban hành *</FieldLabel><Input id="lan" value={lan} onChange={(e) => setLan(e.target.value)} placeholder="04" /></Field>
+          </div>
+          <Field data-invalid={!!err}>
+            <FieldLabel htmlFor="hl">Ngày hiệu lực *</FieldLabel>
+            <Input id="hl" type="date" value={hieuLuc} onChange={(e) => setHieuLuc(e.target.value)} className="w-48" />
+            {err && <FieldError>{err}</FieldError>}
+          </Field>
+        </FieldGroup>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>Hủy</Button>
+          <Button disabled={busy} onClick={() => void save()}>{busy && <Spinner />} {doc ? "Lưu" : "Tải lên"}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function SettingsTab() {
+  const { heThong, soNgayNhac, suCo } = useBS()
+  const [edit, setEdit] = useState<HeThong | "new" | null>(null)
+  const [pinOpen, setPinOpen] = useState(false)
+  const [ngay, setNgay] = useState<string | null>(null)
+  const dem = (id: number) => (suCo ?? []).filter((i) => i.heThong.includes(id)).length
+  const luuNgay = async () => {
+    const n = Number(ngay)
+    if (!Number.isInteger(n) || n < 1 || n > 365) return toast.error("Số ngày phải từ 1 đến 365")
+    try {
+      await api("/bien-soan/cai-dat", { method: "PUT", body: { soNgayNhac: n } })
+      toast.success("Đã lưu số ngày nhắc cập nhật")
+      setNgay(null)
+      refreshAfterChange()
+    } catch (e) {
+      handleErr(e)
+    }
+  }
+  const nhom = (thuoc: HeThong["thuoc"]) => heThong.filter((h) => h.thuoc === thuoc)
+  return (
+    <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+      <Card className="gap-3">
         <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
-          <div><CardTitle>Mã QR dán tại thiết bị</CardTitle><CardDescription>{labels.length} mã: mỗi hệ thống của H1, H2 và của nhóm Chung</CardDescription></div>
-          <Button onClick={() => toast.info("Minh họa: bản thật mở trang in khổ A4, mỗi trang 12 mã")}><Printer /> In mã QR</Button>
+          <div><CardTitle>Danh mục hệ thống</CardTitle><CardDescription>Hệ thống theo từng tổ máy hiện ở cả H1 và H2</CardDescription></div>
+          <Button variant="outline" size="sm" onClick={() => setEdit("new")}><Plus /> Thêm hệ thống</Button>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-          {labels.slice(0, 8).map((l) => (
-            <div key={l} className="flex flex-col items-center gap-2 rounded-lg border p-3 text-center">
-              <QrCode className="size-16" strokeWidth={1.2} />
-              <span className="text-xs font-medium leading-tight">{l}</span>
+        <CardContent className="flex flex-col gap-4 text-sm">
+          {(["to-may", "chung"] as const).map((t) => (
+            <div key={t}>
+              <h3 className="text-muted-foreground mb-1 text-xs font-semibold uppercase tracking-wide">{t === "chung" ? "Chung toàn nhà máy" : "Theo từng tổ máy"}</h3>
+              <div className="divide-y rounded-lg border">
+                {nhom(t).map((h) => (
+                  <div key={h.id} className="flex items-center justify-between gap-2 px-3 py-2">
+                    <span>{h.ten}</span>
+                    <span className="flex items-center gap-2"><span className="text-muted-foreground text-xs">{dem(h.id)} sự cố</span><Button variant="ghost" size="icon-sm" aria-label={`Sửa ${h.ten}`} onClick={() => setEdit(h)}><Pencil /></Button></span>
+                  </div>
+                ))}
+                {nhom(t).length === 0 && <p className="text-muted-foreground px-3 py-2">Chưa có hệ thống</p>}
+              </div>
             </div>
           ))}
-          <div className="text-muted-foreground flex items-center justify-center rounded-lg border border-dashed p-3 text-center text-xs">và {labels.length - 8} mã khác</div>
         </CardContent>
       </Card>
-      <div className="flex flex-col gap-4">
-        <Card className="gap-3">
-          <CardHeader><CardTitle className="text-base">Danh mục hệ thống</CardTitle></CardHeader>
-          <CardContent className="flex flex-col gap-1 text-sm">
-            {HE_THONG.map((h) => (
-              <div key={h.id} className="flex items-center justify-between gap-2 py-1">
-                <span>{h.ten}</span>
-                <span className="flex items-center gap-1"><Badge variant="outline">{h.thuoc === "chung" ? "Chung" : "Từng tổ máy"}</Badge><Button variant="ghost" size="icon-sm" aria-label="Sửa" onClick={() => toast.info("Minh họa: sửa tên, thuộc tổ máy hay nhóm Chung")}><Pencil /></Button></span>
-              </div>
-            ))}
-            <Button variant="outline" size="sm" className="mt-2 self-start" onClick={() => toast.info("Minh họa: thêm hệ thống")}><Plus /> Thêm hệ thống</Button>
-          </CardContent>
-        </Card>
-        <Card className="gap-3">
-          <CardHeader><CardTitle className="text-base">Cài đặt</CardTitle></CardHeader>
-          <CardContent className="flex flex-col gap-3 text-sm">
-            <Field><FieldLabel htmlFor="ngay">Nhắc cập nhật dữ liệu trên điện thoại sau (ngày)</FieldLabel><Input id="ngay" type="number" defaultValue={7} className="w-24" /></Field>
-            <Button variant="outline" size="sm" className="self-start" onClick={() => setPinOpen(true)}><KeyRound /> Đổi mã PIN</Button>
-          </CardContent>
-        </Card>
-      </div>
-      <Dialog open={pinOpen} onOpenChange={setPinOpen}>
-        <DialogContent className="sm:max-w-sm">
-          <DialogHeader><DialogTitle>Đổi mã PIN biên soạn</DialogTitle></DialogHeader>
-          <FieldGroup className="gap-3">
-            <Field><FieldLabel htmlFor="p1">Mã PIN hiện tại</FieldLabel><Input id="p1" type="password" /></Field>
-            <Field><FieldLabel htmlFor="p2">Mã PIN mới</FieldLabel><Input id="p2" type="password" /></Field>
-          </FieldGroup>
-          <DialogFooter><Button variant="outline" onClick={() => setPinOpen(false)}>Hủy</Button><Button onClick={() => { setPinOpen(false); toast.success("Đã đổi mã PIN (minh họa)") }}>Lưu</Button></DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <Card className="gap-3 self-start">
+        <CardHeader><CardTitle className="text-base">Cài đặt</CardTitle></CardHeader>
+        <CardContent className="flex flex-col gap-4 text-sm">
+          <Field>
+            <FieldLabel htmlFor="ngay">Nhắc cập nhật dữ liệu trên điện thoại sau (ngày)</FieldLabel>
+            <div className="flex items-center gap-2">
+              <Input id="ngay" type="number" min={1} max={365} value={ngay ?? soNgayNhac} onChange={(e) => setNgay(e.target.value)} className="w-24" />
+              {ngay !== null && <Button size="sm" onClick={() => void luuNgay()}>Lưu</Button>}
+            </div>
+          </Field>
+          <Button variant="outline" size="sm" className="self-start" onClick={() => setPinOpen(true)}><KeyRound /> Đổi mã PIN</Button>
+        </CardContent>
+      </Card>
+      {edit && <SystemDialog h={edit === "new" ? null : edit} onClose={() => setEdit(null)} />}
+      {pinOpen && <PinDialog onClose={() => setPinOpen(false)} />}
     </div>
   )
 }
+
+function SystemDialog({ h, onClose }: { h: HeThong | null; onClose: () => void }) {
+  const [ten, setTen] = useState(h?.ten ?? "")
+  const [thuoc, setThuoc] = useState<HeThong["thuoc"]>(h?.thuoc ?? "to-may")
+  const [thuTu, setThuTu] = useState(h ? String(h.thuTu) : "")
+  const [err, setErr] = useState("")
+  const save = async () => {
+    if (!ten.trim()) return setErr("Cần nhập tên hệ thống")
+    try {
+      const body = { ten: ten.trim(), thuoc, thuTu: thuTu ? Number(thuTu) : null }
+      await api(h ? `/bien-soan/he-thong/${h.id}` : "/bien-soan/he-thong", { method: h ? "PUT" : "POST", body })
+      toast.success(h ? "Đã lưu hệ thống" : "Đã thêm hệ thống")
+      refreshAfterChange()
+      onClose()
+    } catch (e) {
+      handleErr(e)
+    }
+  }
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader><DialogTitle>{h ? "Sửa hệ thống" : "Thêm hệ thống"}</DialogTitle></DialogHeader>
+        <FieldGroup className="gap-4">
+          <Field data-invalid={!!err}><FieldLabel htmlFor="ht-ten">Tên hệ thống *</FieldLabel><Input id="ht-ten" value={ten} onChange={(e) => { setTen(e.target.value); setErr("") }} />{err && <FieldError>{err}</FieldError>}</Field>
+          <Field>
+            <FieldLabel>Thuộc</FieldLabel>
+            <Select value={thuoc} onValueChange={(v) => setThuoc(v as HeThong["thuoc"])}>
+              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent><SelectItem value="to-may">Từng tổ máy (H1, H2)</SelectItem><SelectItem value="chung">Chung toàn nhà máy</SelectItem></SelectContent>
+            </Select>
+          </Field>
+          <Field><FieldLabel htmlFor="ht-tt">Thứ tự hiện</FieldLabel><Input id="ht-tt" type="number" value={thuTu} onChange={(e) => setThuTu(e.target.value)} className="w-24" /><FieldDescription>Số nhỏ hiện trước. Để trống thì xếp cuối.</FieldDescription></Field>
+        </FieldGroup>
+        <DialogFooter><Button variant="outline" onClick={onClose}>Hủy</Button><Button onClick={() => void save()}>Lưu</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function PinDialog({ onClose }: { onClose: () => void }) {
+  const [cu, setCu] = useState("")
+  const [moi, setMoi] = useState("")
+  const [err, setErr] = useState("")
+  const save = async () => {
+    try {
+      await api("/bien-soan/doi-pin", { body: { pinCu: cu, pinMoi: moi } })
+      toast.success("Đã đổi mã PIN")
+      onClose()
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 400) setErr(e.message)
+      else handleErr(e)
+    }
+  }
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader><DialogTitle>Đổi mã PIN biên soạn</DialogTitle><DialogDescription>Mã PIN dùng chung cho mọi người biên soạn.</DialogDescription></DialogHeader>
+        <FieldGroup className="gap-3">
+          <Field><FieldLabel htmlFor="p1">Mã PIN hiện tại</FieldLabel><Input id="p1" type="password" value={cu} onChange={(e) => { setCu(e.target.value); setErr("") }} /></Field>
+          <Field data-invalid={!!err}><FieldLabel htmlFor="p2">Mã PIN mới (ít nhất 4 ký tự)</FieldLabel><Input id="p2" type="password" value={moi} onChange={(e) => { setMoi(e.target.value); setErr("") }} />{err && <FieldError>{err}</FieldError>}</Field>
+        </FieldGroup>
+        <DialogFooter><Button variant="outline" onClick={onClose}>Hủy</Button><Button disabled={!cu || !moi} onClick={() => void save()}>Lưu</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+

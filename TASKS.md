@@ -8,9 +8,9 @@
 - [x] F7: Sửa danh mục hệ thống (danh mục ban đầu theo đặc tả)
 - [x] F1, F2, F3: Dữ liệu tra cứu (chỉ bản đã duyệt), tìm có dấu/không dấu, xếp hạng
 - [x] Nhập 6 sự cố thử (Điều 89, 112, 121, 133, 169, 187) và file PDF mẫu
-- [ ] Giao diện: nối Tra cứu, Sự cố, Biên soạn, Soát và duyệt với máy chủ
-- [ ] F4: Xem bản gốc bằng PDF.js, mở đúng trang
-- [ ] Build và chạy cả ứng dụng
+- [x] Giao diện: nối Tra cứu, Sự cố, Biên soạn, Soát và duyệt với máy chủ
+- [x] F4: Xem bản gốc bằng PDF.js, mở đúng trang
+- [x] Build và chạy cả ứng dụng
 
 ## GĐ2. AI soạn nháp từ quy trình PDF — chưa làm
 ## GĐ3. Dùng không mạng trên điện thoại và mã QR — chưa làm

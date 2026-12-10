@@ -2,44 +2,59 @@ export type Muc = "dung-may" | "khong-tai" | "bao-dong" | "khan-cap"
 export type TrangThai = "nhap" | "da-duyet" | "het-hieu-luc"
 export type ToMay = "H1" | "H2" | "chung"
 
-export type HeThong = { id: string; ten: string; thuoc: "to-may" | "chung" }
+export type HeThong = { id: number; ten: string; thuoc: "to-may" | "chung"; thuTu: number }
 
-export type ListItem = {
-  dieu: number
+export type TaiLieu = {
+  id: number
   ten: string
-  nhom: string
-  muc: Muc
-  heThong: string
-  tu: number
-  den: number
+  maHieu: string
+  lan: string
+  hieuLuc: string // yyyy-mm-dd
+  soTrang: number
+  tenFile: string
+  soSuCo?: number
 }
 
 export type Buoc = { so: number; text: string; dieuKien?: string }
+export type LuuY = { text: string; boSung?: boolean }
 
-export type Detail = {
+/** Các mục người biên soạn nhập; gửi lên máy chủ khi lưu */
+export type SuCoNhap = {
+  taiLieuId: number
+  dieu: number
+  ten: string
+  nhom: string
+  muc: Muc | null
+  heThong: number[]
+  tu: number | null
+  den: number | null
   tinHieu: string[]
   hienTuong: string[]
   nguyenNhan: string[]
   xuLyNgay: Buoc[]
   xuLyTiep: Buoc[]
   /** Không chia Xử lý ngay / tiếp theo: mọi bước nằm trong xuLyNgay, hiện tên "Xử lý" */
-  khongTach?: boolean
-  dienBienNhom?: string[]
-  luuY?: string[]
+  khongTach: boolean
+  dienBienNhom: string[]
+  luuY: LuuY[]
   baoCao: string[]
-  tuKhoa?: string[]
+  tuKhoa: string[]
 }
 
-/** Dấu cần chú ý trên một dòng của bản nháp (R1–R3) */
-export type Flag = { field: string; index?: number; kind: "khong-nguon" | "so-lieu" | "thieu-buoc"; note: string; daSoat?: boolean }
-
-export type Incident = ListItem & {
-  heThongPhu?: string[]
-  detail?: Detail
+export type Incident = SuCoNhap & {
+  id: number
   trangThai: TrangThai
-  nguoiDuyet?: string
-  ngayDuyet?: string
-  flags?: Flag[]
+  nguoiDuyet: string | null
+  ngayDuyet: string | null
+  suaLuc: string | null
+}
+
+export type TraCuu = {
+  taiLieu: TaiLieu[]
+  heThong: HeThong[]
+  suCo: Incident[]
+  capNhat: string
+  soNgayNhac: number
 }
 
 export const MUC_LABEL: Record<Muc, string> = {
@@ -48,12 +63,6 @@ export const MUC_LABEL: Record<Muc, string> = {
   "bao-dong": "Báo động",
   "khan-cap": "Khẩn cấp",
 }
-export const MUC_ORDER: Muc[] = ["khan-cap", "dung-may", "khong-tai", "bao-dong"]
+export const MUC_ORDER: Muc[] = ["dung-may", "khong-tai", "bao-dong", "khan-cap"]
 
 export const TT_LABEL: Record<TrangThai, string> = { nhap: "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực" }
-
-export const FLAG_LABEL: Record<Flag["kind"], string> = {
-  "khong-nguon": "Không thấy trong bản gốc",
-  "so-lieu": "Số liệu không khớp bản gốc",
-  "thieu-buoc": "Có thể thiếu bước",
-}

@@ -1,44 +1,57 @@
+import { useEffect, useMemo, useState } from "react"
 import { ArrowLeft, Search, X } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { ScreenProps } from "@/shell/types"
 import { cn } from "@/lib/utils"
-import { HE_THONG } from "./data"
-import { search } from "./search"
-import { openIncident, set, usePublished, useStore } from "./store"
+import { api } from "./api"
+import { openIncident, pick, set, useStore, useTraCuu } from "./store"
 import { MUC_LABEL, MUC_ORDER, type Incident, type ToMay } from "./types"
 import { IncidentRow, SyncBar } from "./common"
 import { IncidentView } from "./IncidentView"
 
 const TO_MAY: { id: ToMay; label: string }[] = [
-  { id: "H1", label: "Tổ máy H1" },
-  { id: "H2", label: "Tổ máy H2" },
-  { id: "chung", label: "Chung toàn nhà máy" },
+  { id: "H1", label: "H1" },
+  { id: "H2", label: "H2" },
+  { id: "chung", label: "Chung" },
 ]
 const VI_DU = ["nhiệt độ ổ", "mất kích từ", "áp lực dầu thấp", "87G"]
 
-const thuoc = (i: Incident, id: string) => i.heThong === id || !!i.heThongPhu?.includes(id)
-
-function useLookup() {
-  const s = useStore()
-  const pub = usePublished()
-  const systems = HE_THONG.filter((h) => (s.toMay === "chung" ? h.thuoc === "chung" : h.thuoc === "to-may")).map((h) => ({ ...h, n: pub.filter((i) => thuoc(i, h.id)).length }))
-  const results = s.query.trim() ? search(pub, s.query) : null
-  const inSystem = s.heThong ? pub.filter((i) => thuoc(i, s.heThong!)) : []
-  return { ...s, pub, systems, results, inSystem }
+/** Kết quả tìm từ máy chủ (đợi người dùng ngừng gõ một chút) */
+function useSearch(query: string, list: Incident[]) {
+  const [ids, setIds] = useState<number[] | null>(null)
+  const [err, setErr] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    const q = query.trim()
+    if (!q) { setIds(null); setErr(null); return }
+    let alive = true
+    setBusy(true)
+    const t = setTimeout(() => {
+      api<{ ketQua: number[] }>(`/tra-cuu/tim?q=${encodeURIComponent(q)}`).then(
+        (r) => { if (alive) { setIds(r.ketQua); setErr(null); setBusy(false) } },
+        (e: Error) => { if (alive) { setErr(e.message); setBusy(false) } },
+      )
+    }, 250)
+    return () => { alive = false; clearTimeout(t) }
+  }, [query])
+  const results = useMemo(() => (ids ? ids.map((id) => list.find((i) => i.id === id)).filter((x): x is Incident => !!x) : null), [ids, list])
+  return { results, err, busy }
 }
 
-function SearchBox({ big }: { big?: boolean }) {
+function SearchBox() {
   const { query } = useStore()
   return (
     <div className="flex flex-col gap-2">
-      <InputGroup className={cn(big && "h-12")}>
+      <InputGroup className="h-12">
         <InputGroupAddon><Search /></InputGroupAddon>
-        <InputGroupInput className={cn(big && "text-base")} placeholder="Gõ tín hiệu báo động: nhiệt độ ổ, mất kích từ, 87G…" value={query} onChange={(e) => set({ query: e.target.value })} />
+        <InputGroupInput className="text-base" placeholder="Gõ tín hiệu báo động: nhiệt độ ổ, mất kích từ, 87G…" value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
       {!query && (
@@ -52,16 +65,17 @@ function SearchBox({ big }: { big?: boolean }) {
 }
 
 /** Danh sách sự cố nhóm theo mức */
-function Grouped({ list, onPick, activeDieu }: { list: Incident[]; onPick: (i: Incident) => void; activeDieu?: number }) {
+function Grouped({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Incident) => void; activeId?: number | null }) {
+  if (!list.length) return <p className="text-muted-foreground px-3 pb-2 text-sm">Hệ thống này chưa có sự cố đã duyệt.</p>
   return (
     <div className="flex flex-col gap-4">
       {MUC_ORDER.map((m) => {
-        const items = list.filter((i) => i.muc === m)
+        const items = list.filter((i) => i.muc === m).sort((a, b) => a.dieu - b.dieu)
         if (!items.length) return null
         return (
           <div key={m}>
             <h3 className="text-muted-foreground mb-1 px-1 text-xs font-semibold uppercase tracking-wide">{MUC_LABEL[m]} ({items.length})</h3>
-            <div className="bg-card divide-y rounded-xl border">{items.map((i) => <IncidentRow key={i.dieu} i={i} active={i.dieu === activeDieu} onClick={() => onPick(i)} />)}</div>
+            <div className="bg-card divide-y rounded-xl border">{items.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} />)}</div>
           </div>
         )
       })}
@@ -69,7 +83,7 @@ function Grouped({ list, onPick, activeDieu }: { list: Incident[]; onPick: (i: I
   )
 }
 
-function Results({ list, onPick, activeDieu }: { list: Incident[]; onPick: (i: Incident) => void; activeDieu?: number }) {
+function Results({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Incident) => void; activeId?: number | null }) {
   if (!list.length)
     return (
       <Empty className="border">
@@ -79,63 +93,72 @@ function Results({ list, onPick, activeDieu }: { list: Incident[]; onPick: (i: I
   return (
     <div className="flex flex-col gap-2">
       <p className="text-muted-foreground px-1 text-sm">{list.length} sự cố phù hợp</p>
-      <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.dieu} i={i} active={i.dieu === activeDieu} onClick={() => onPick(i)} />)}</div>
+      <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} />)}</div>
     </div>
   )
 }
 
-
+/** M1: tìm kiếm và cây tổ máy → hệ thống → sự cố; màn hình rộng hiện nội dung sự cố bên phải */
 export function Lookup({ variant }: ScreenProps) {
-  const L = useLookup()
+  const s = useTraCuu()
+  const pub = s.data?.suCo ?? []
+  const { results, err, busy } = useSearch(s.query, pub)
+  const systems = (s.data?.heThong ?? [])
+    .filter((h) => (s.toMay === "chung" ? h.thuoc === "chung" : h.thuoc === "to-may"))
+    .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id)) }))
+  const current = pub.find((i) => i.id === s.id)
+  const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))
 
-  // C: chia đôi, danh sách bên trái, nội dung sự cố bên phải (màn hình rộng)
-  // Chia đôi: danh sách bên trái, nội dung sự cố bên phải (màn hình rộng); điện thoại mở trang riêng
-    const current = L.pub.find((i) => i.dieu === L.dieu)
-    const pickC = (i: Incident) => (window.innerWidth >= 1024 ? set({ dieu: i.dieu }) : openIncident(i.dieu))
-    return (
-      <div className="flex flex-col gap-3">
-        <SyncBar />
-        <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
-          <div className="flex flex-col gap-3">
-            <SearchBox />
-            {L.results ? (
-              <Results list={L.results} onPick={pickC} activeDieu={L.dieu} />
-            ) : (
-              <>
-                <Tabs value={L.toMay} onValueChange={(v) => set({ toMay: v as ToMay, heThong: null })}>
-                  <TabsList className="w-full">{TO_MAY.map((t) => <TabsTrigger key={t.id} value={t.id}>{t.id === "chung" ? "Chung" : t.id}</TabsTrigger>)}</TabsList>
-                </Tabs>
-                <Accordion type="single" collapsible value={L.heThong ?? ""} onValueChange={(v) => set({ heThong: v || null })} className="bg-card rounded-xl border">
-                  {L.systems.map((h) => (
-                    <AccordionItem key={h.id} value={h.id} className="px-3">
-                      <AccordionTrigger><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary">{h.n}</Badge></span></AccordionTrigger>
-                      <AccordionContent className="-mx-3">
-                        <Grouped list={L.pub.filter((i) => thuoc(i, h.id))} onPick={pickC} activeDieu={L.dieu} />
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </>
-            )}
-          </div>
-          <div className="hidden min-w-0 lg:block">
-            {current ? <IncidentView i={current} variant={variant} /> : <p className="text-muted-foreground">Chọn một sự cố bên trái.</p>}
-          </div>
+  let left
+  if (!s.data) left = s.loading || !s.error ? <div className="flex flex-col gap-2"><Skeleton className="h-9" /><Skeleton className="h-64" /></div> : null
+  else if (s.query.trim())
+    left = err ? <p className="text-sm text-red-800">{err}</p> : !results || busy ? <div className="flex justify-center py-6"><Spinner /></div> : <Results list={results} onPick={onPick} activeId={s.id} />
+  else
+    left = (
+      <>
+        <Tabs value={s.toMay} onValueChange={(v) => set({ toMay: v as ToMay, heThong: null })}>
+          <TabsList className="w-full">{TO_MAY.map((t) => <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>)}</TabsList>
+        </Tabs>
+        {systems.length ? (
+          <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
+            {systems.map((h) => (
+              <AccordionItem key={h.id} value={String(h.id)} className="px-3">
+                <AccordionTrigger><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary">{h.list.length}</Badge></span></AccordionTrigger>
+                <AccordionContent className="-mx-3"><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        ) : (
+          <p className="text-muted-foreground text-sm">Chưa có hệ thống nào trong nhóm này.</p>
+        )}
+      </>
+    )
+
+  return (
+    <div className="flex flex-col gap-3">
+      <SyncBar />
+      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+        <div className="flex flex-col gap-3">
+          <SearchBox />
+          {left}
+        </div>
+        <div className="hidden min-w-0 lg:block">
+          {current ? <IncidentView i={current} variant={variant} /> : s.data && <p className={cn("text-muted-foreground")}>Chọn một sự cố bên trái.</p>}
         </div>
       </div>
-    )
+    </div>
+  )
 }
 
 /** M2: trang một sự cố */
 export function IncidentPage({ variant }: ScreenProps) {
-  const { dieu, incidents } = useStore()
-  const i = incidents.find((x) => x.dieu === dieu)
+  const s = useTraCuu()
+  const i = s.data?.suCo.find((x) => x.id === s.id)
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
       <Button variant="ghost" size="sm" className="self-start" onClick={() => (history.length > 1 ? history.back() : (location.hash = "tra-cuu"))}><ArrowLeft /> Quay lại</Button>
       <SyncBar />
-      {i ? <IncidentView i={i} variant={variant} /> : <p>Không tìm thấy sự cố.</p>}
+      {i ? <IncidentView i={i} variant={variant} /> : s.data ? <p>Không tìm thấy sự cố, hoặc sự cố này chưa được duyệt.</p> : s.loading && <Skeleton className="h-64" />}
     </div>
   )
 }
-
