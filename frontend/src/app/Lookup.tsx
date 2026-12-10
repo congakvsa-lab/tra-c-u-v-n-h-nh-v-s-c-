@@ -116,13 +116,13 @@ export function Lookup({ variant }: ScreenProps) {
     left = (
       <>
         <Tabs value={s.toMay} onValueChange={(v) => set({ toMay: v as ToMay, heThong: null })}>
-          <TabsList className="w-full">{TO_MAY.map((t) => <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>)}</TabsList>
+          <TabsList className="w-full">{TO_MAY.map((t) => <TabsTrigger key={t.id} value={t.id} className="text-[#0D3A9C]/70 hover:text-[#0D3A9C] data-active:text-[#0D3A9C]">{t.label}</TabsTrigger>)}</TabsList>
         </Tabs>
         {systems.length ? (
           <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
             {systems.map((h) => (
               <AccordionItem key={h.id} value={String(h.id)} className="px-3">
-                <AccordionTrigger><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary">{h.list.length}</Badge></span></AccordionTrigger>
+                <AccordionTrigger className="text-[#0D3A9C] [&_svg]:text-[#0D3A9C]"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-[#0D3A9C]">{h.list.length}</Badge></span></AccordionTrigger>
                 <AccordionContent className="-mx-3"><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
               </AccordionItem>
             ))}
