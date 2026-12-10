@@ -42,7 +42,7 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
       </nav>
       <section id="xu-ly-ngay" className="border-primary/40 bg-primary/[0.06] rounded-xl border-2 p-4">
         <h2 className="text-primary mb-3 flex items-center gap-2 text-lg font-semibold"><Zap className="size-5" /> {tenXuLy}</h2>
-        {i.khongTach && <p className="text-muted-foreground -mt-2 mb-3 text-xs">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
+        {i.khongTach && <p className="text-muted-foreground -mt-2 mb-3 text-[15px]">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
         <Steps steps={i.xuLyNgay} big />
       </section>
       {secs.map((s) => (

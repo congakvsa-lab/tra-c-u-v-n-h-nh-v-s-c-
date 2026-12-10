@@ -93,9 +93,9 @@ export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
     <ol className="flex flex-col gap-3">
       {steps.map((b, k) => (
         <li key={k} className="flex gap-3">
-          <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", big ? "size-7 text-sm" : "size-6 text-xs")}>{b.so}</span>
+          <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", big ? "size-7 text-[15px]" : "size-6 text-xs")}>{b.so}</span>
           <div className={cn("min-w-0", big ? "text-[15px] leading-relaxed" : "text-sm leading-relaxed")}>
-            {b.dieuKien && <Badge variant="secondary" className="mb-1">{b.dieuKien}</Badge>}
+            {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[15px]")}>{b.dieuKien}</Badge>}
             <p>{b.text}</p>
           </div>
         </li>
