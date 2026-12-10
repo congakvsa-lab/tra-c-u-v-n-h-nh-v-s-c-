@@ -64,8 +64,12 @@ body[data-style="a"] [data-slot="sidebar-inset"] > header::after {
 }
 /* Bo tròn hai góc trên của thanh tiêu đề cho khớp góc bo của khung nội dung (khi có thanh menu bên trái) */
 @media (min-width: 768px) {
+  body[data-style="a"] { --bo-goc: 1.5rem; }
+  body[data-style="a"] [data-slot="sidebar-inset"] { border-radius: var(--bo-goc); }
   body[data-style="a"] [data-slot="sidebar-inset"] > header {
-    border-top-left-radius: calc(var(--radius) + 4px);
-    border-top-right-radius: calc(var(--radius) + 4px);
+    border-top-left-radius: var(--bo-goc);
+    border-top-right-radius: var(--bo-goc);
+    /* thêm lề trái để nút menu không sát góc bo */
+    padding-left: 1.5rem;
   }
 }
