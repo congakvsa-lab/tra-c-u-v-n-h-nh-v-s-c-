@@ -43,9 +43,10 @@ export function AppShell({ config }: { config: AppConfig }) {
   const deco = (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] select-none">
       {/* Khung giữ trụ điện ở giữa (tỉ lệ ảnh gốc 360x553), xoay 4,4 độ cho trụ thẳng đứng.
-          Ảnh đã thêm 500 điểm ảnh bên trái và 300 phía trên để dây điện kéo dài ra tới mép thanh menu. */}
+          Ảnh đã thêm 500 điểm ảnh bên trái, 300 phía trên và 400 bên phải để dây điện kéo dài ra tới mép thanh menu;
+          canh theo góc dưới trái: lùi sang trái 500/360 bề ngang khung. */}
       <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[85%] -translate-x-1/2 -rotate-[4.4deg] opacity-40">
-        <img src={truDien} alt="" className="absolute right-0 bottom-0 h-[154.25%] w-auto max-w-none" />
+        <img src={truDien} alt="" className="absolute bottom-0 left-[-138.89%] h-[154.25%] w-auto max-w-none" />
       </div>
       <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full">
         {/* mỗi dải: [màu, mép trên bên trái, mép trên bên phải, mép dưới bên trái, mép dưới bên phải]; to ở dưới trái (phần dưới khung bị cắt), nhỏ dần về phải, sát đáy */}
