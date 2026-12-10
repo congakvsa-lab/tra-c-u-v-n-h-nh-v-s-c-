@@ -1,0 +1,412 @@
+[
+ {
+  "dieu": 89,
+  "ten": "Bảo vệ So lệch máy phát (87G)",
+  "nhom": "I. NHÓM SỰ CỐ NẶNG VỀ ĐIỆN CỦA TỔ MÁY",
+  "muc": "dung-may",
+  "heThong": [
+   "may-phat"
+  ],
+  "tu": 83,
+  "den": 83,
+  "tinHieu": [
+   "U1(2) RJ1A 87G ACTION",
+   "U1(2) ELECTRIC TRIP",
+   "87G",
+   "GCB TRIP",
+   "FIELD CB TRIP",
+   "SHUT DOWN"
+  ],
+  "hienTuong": [
+   "Tác động, sáng đèn sự cố ‘GCB TRIP’, ‘FIELD CB TRIP’ và ‘SHUT DOWN’ của Relay REG670 tại tủ bảo vệ RJ1A phòng LCU;",
+   "Sáng đèn sự cố nhóm 101 ‘Electric fault’ tại màn hình LCU;",
+   "Báo biến sự cố “U1(2) RJ1A 87G ACTION”, “U1(2) ELECTRIC TRIP” tại máy tính phòng CCR và tại màn hình LCU1(2);",
+   "Tổ máy tự động dừng nhanh. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Chạm đất cuộn dây Stator máy phát;",
+   "Ngắn mạch giữa các cuộn dây Stator Máy phát;",
+   "Chạm đất, ngắn mạch thanh dẫn 15,75 kV nằm trong vùng bảo vệ của relay so lệch máy phát 87G."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi và hỗ trợ quá trình dừng Tổ máy. Báo Điều độ viên Quốc gia;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tình trạng Máy phát, thanh dẫn dòng 15,75 kV và các biến dòng liên quan nằm trong vùng bảo vệ so lệch;"
+   },
+   {
+    "so": 3,
+    "text": "Sau khi dừng hoàn toàn án động Tổ máy. Báo Điều độ viên Quốc gia; Phân xưởng Sửa chữa. Lãnh đạo phân xưởng Vận hành, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+   },
+   {
+    "so": 4,
+    "text": "Chỉ tái lập sau khi đã tiến hành các thử nghiệm đạt yêu cầu & được sự chấp thuận của Phó giám đốc kỹ thuật."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": false,
+  "dienBienNhom": [
+   "Máy cắt đầu cực máy phát 901 (902): cắt;",
+   "Máy cắt kích từ FCB: cắt;",
+   "Tác động Điều tốc: Tác động van Emergency EV14;",
+   "Dừng tổ máy."
+  ],
+  "luuY": [],
+  "baoCao": [
+   "Điều độ viên Quốc gia (A0)",
+   "Phân xưởng Sửa chữa",
+   "Lãnh đạo PXVH",
+   "Lãnh đạo PXSC",
+   "Lãnh đạo P.KTAT",
+   "Lãnh đạo Công ty",
+   "Lãnh đạo Genco1"
+  ],
+  "tuKhoa": [
+   "so lệch máy phát",
+   "differential"
+  ]
+ },
+ {
+  "dieu": 112,
+  "ten": "Sự cố Nhiệt độ ổ đỡ Máy phát tăng cao cấp 2 (1WDX –> 4WDX)",
+  "nhom": "III. NHÓM SỰ CỐ NẶNG PHẦN CƠ TỔ MÁY",
+  "muc": "dung-may",
+  "heThong": [
+   "o-truc",
+   "nuoc"
+  ],
+  "tu": 100,
+  "den": 101,
+  "tinHieu": [
+   "U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH",
+   "Thrust bearing pad 1 –>4 temperature",
+   "Unit faults shutdown",
+   "UNIT FAULT",
+   "1WDX –> 4WDX"
+  ],
+  "hienTuong": [
+   "Nhiệt độ ổ đỡ Máy phát tăng cao cấp 2: ĐN3(55oC), ĐN4(70 oC) (trước đó có thể xảy ra và báo sự cố cấp 1 “U1(2) THRBRG PAD 1 TEMP HIGH”;",
+   "Sáng đèn sự cố nhóm 8 ‘Thrust bearing pad 1 –>4 temperature’ và đèn ‘Unit faults shutdown’ tại màn hình LCU;",
+   "Báo sự cố “U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH” tại máy tính phòng CCR và tại LCU1(2);",
+   "Tác động relay và sáng đèn Sự cố tổ máy “UNIT FAULT” tại tủ LCU1(2) phòng LCU, tổ máy tự động giảm tải về 0 và dừng nhanh. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Lưu lượng nước làm mát ổ đỡ bị giảm do xì, vật lạ gây nghẹt ống dẫn, van chưa mở hết, đĩa van bị rớt;",
+   "Các bộ làm mát bẩn làm hiệu suất làm mát bị giảm thấp;",
+   "Bơm nước làm mát bị sự cố và Jetpump dự phòng không kịp thời đưa vào;",
+   "Dầu bôi trơn bị lẫn nước, bị bẩn, lượng dầu bị thiếu;",
+   "Cách điện của các segment đỡ bị hỏng;",
+   "Do độ di, đảo trục lớn."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi, hỗ trợ quá trình dừng máy. Báo Điều độ viên Quốc gia;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tại chỗ: Nhiệt độ dầu ổ đỡ, áp lực, lưu lượng nước làm mát;"
+   }
+  ],
+  "xuLyTiep": [
+   {
+    "so": 3,
+    "dieuKien": "Nguyên nhân 1",
+    "text": "Cô lập hệ thống nước, kiểm tra xử lý van bị hỏng (rơi cùi van gây nghẹt ống). Kiểm tra các van tay liên quan, mở các van hoàn toàn; Nếu tốt cho phép giải trừ sự cố đưa tổ máy về dự phòng, báo Điều độ viên Quốc gia. Nếu xử lý không được thì án động tổ máy, báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo lãnh đạo Genco1."
+   },
+   {
+    "so": 4,
+    "dieuKien": "Nguyên nhân 2",
+    "text": "Phải súc rửa các bộ làm mát nếu đã bẩn nhiều, kiểm tra súc rửa các bộ lọc thô;"
+   },
+   {
+    "so": 5,
+    "dieuKien": "Nguyên nhân 3",
+    "text": "Kiểm tra Bơm nước làm mát, reset chạy lại nếu không thành công kiểm tra chạy Jetpump dự phòng. Khi hệ thống nước chạy ổn định đưa tổ máy về dự phòng báo A0. Báo Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo lãnh đạo Genco1."
+   },
+   {
+    "so": 6,
+    "dieuKien": "Nguyên nhân 4, 5, 6",
+    "text": "Sau khi máy dừng hoàn toàn án động Tổ máy. Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+   }
+  ],
+  "khongTach": false,
+  "dienBienNhom": [
+   "Bộ Điều tốc turbine: Dừng nhanh điều tốc bằng van dừng khẩn cấp “EV14”;",
+   "Khi Cánh hướng đóng hoàn toàn: Máy cắt đầu cực máy phát 901 (902): cắt; Máy cắt kích từ FCB: cắt;",
+   "Tổ máy tiếp tục dừng."
+  ],
+  "luuY": [],
+  "baoCao": [
+   "Điều độ viên Quốc gia (A0)",
+   "Lãnh đạo PXVH",
+   "Lãnh đạo PXSC",
+   "Lãnh đạo P.KTAT",
+   "Lãnh đạo Công ty",
+   "Lãnh đạo Genco1"
+  ],
+  "tuKhoa": [
+   "nhiệt độ ổ đỡ",
+   "thrust bearing"
+  ]
+ },
+ {
+  "dieu": 121,
+  "ten": "Áp lực dầu điều khiển Điều tốc giảm thấp cấp 2 (63Q-3)",
+  "nhom": "III. NHÓM SỰ CỐ NẶNG PHẦN CƠ TỔ MÁY",
+  "muc": "dung-may",
+  "heThong": [
+   "dieu-toc"
+  ],
+  "tu": 110,
+  "den": 111,
+  "tinHieu": [
+   "U1(2) OIL PRESSURE TOO LOW TRIP",
+   "U1(2) GOV OIL PRESSURE LOW",
+   "Pressure too low of oil pressure tank",
+   "UNIT FAULT",
+   "63Q-3"
+  ],
+  "hienTuong": [
+   "Áp lực dầu điều khiển Điều tốc giảm đến 4,7 MPa, (trước đó xảy ra và báo sự cố cấp 1 “U1(2) GOV OIL PRESSURE LOW”;",
+   "Sáng đèn sự cố nhóm 12 ‘Pressure too low of oil pressure tank’ và đèn ‘Unit faults shutdown’ tại màn hình LCU;",
+   "Báo sự cố “U1(2) OIL PRESSURE TOO LOW TRIP” tại máy tính phòng CCR và tại LCU1(2) phòng LCU;",
+   "Tác động relay và sáng đèn Sự cố cơ tổ máy “UNIT FAULT” tại tủ LCU1(2) phòng LCU, tổ máy tự động giảm tải về 0 và dừng nhanh. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Sự cố mạch động lực, điều khiển của hệ thống bơm dầu Điều tốc;",
+   "Áp lực dầu giảm thấp nhưng relay áp lực dầu không hoạt động;",
+   "Nứt Bể tại các ống dầu điều khiển hoặc bị xì dầu mạnh ở các Servo cánh hướng."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi, hỗ trợ quá trình dừng máy. Báo Điều độ viên Quốc gia, báo Phân xưởng Sửa chữa;"
+   }
+  ],
+  "xuLyTiep": [
+   {
+    "so": 2,
+    "dieuKien": "Nguyên nhân 1, 2",
+    "text": "Kiểm tra nguồn động lực, điều khiển và relay áp lực dầu. Nếu Relay nhiệt tác động hoặc relay áp lực dầu không tác động thì tiến hành reset và chạy bơm dầu bằng tay, khôi phục áp lực dầu, đưa tổ máy về dự phòng, báo Điều độ viên Quốc gia tiến hành khởi động hòa lưới tổ máy, đồng thời tiếp tục theo dõi sự làm việc của bơm dầu điều tốc, áp lực dầu tại đồng hồ để hỗ trợ vận hành bơm bằng tay. Báo Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+   },
+   {
+    "so": 3,
+    "dieuKien": "Nguyên nhân 3",
+    "text": "Nhanh chóng đóng van dầu tổng 01D63-03(02D63-03), đóng van chính kịp thời nếu điều tốc không đóng hoàn toàn cánh hướng, tìm vị trí sự cố và cô lập vùng sự cố (nếu được). Sau khi máy dừng hoàn toàn, án động Tổ máy. Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+   }
+  ],
+  "khongTach": false,
+  "dienBienNhom": [
+   "Bộ Điều tốc turbine: Dừng nhanh điều tốc bằng van dừng khẩn cấp “EV14”;",
+   "Khi Cánh hướng đóng hoàn toàn: Máy cắt đầu cực máy phát 901 (902): cắt; Máy cắt kích từ FCB: cắt;",
+   "Tổ máy tiếp tục dừng."
+  ],
+  "luuY": [],
+  "baoCao": [
+   "Điều độ viên Quốc gia (A0)",
+   "Phân xưởng Sửa chữa",
+   "Lãnh đạo PXVH",
+   "Lãnh đạo PXSC",
+   "Lãnh đạo P.KTAT",
+   "Lãnh đạo Công ty",
+   "Lãnh đạo Genco1"
+  ],
+  "tuKhoa": [
+   "áp lực dầu điều tốc"
+  ]
+ },
+ {
+  "dieu": 133,
+  "ten": "Kích từ máy phát giảm thấp (40)",
+  "nhom": "VII. NHÓM SỰ CỐ ĐƯA TỔ MÁY VỀ NOLOAD",
+  "muc": "khong-tai",
+  "heThong": [
+   "kich-tu"
+  ],
+  "tu": 118,
+  "den": 119,
+  "tinHieu": [
+   "U1(2) RJ1A 40 ACTION",
+   "U1(2) RJ1B 40 ACTION",
+   "GCB TRIP",
+   "(40)"
+  ],
+  "hienTuong": [
+   "Do dòng điện kích thích Máy phát đột nhiên giảm thấp hoặc mất hẳn. Máy phát nhận công suất vô công rất nhiều. Máy phát mất đồng bộ;",
+   "Tác động, sáng đèn sự cố ‘GCB TRIP’ của relay REG670 tại 2 tủ bảo vệ RJ1A và RJ1B phòng LCU;",
+   "Báo biến sự cố “U1(2) RJ1A 40 ACTION” và “U1(2) RJ1B 40 ACTION” tại máy tính phòng CCR và tại LCU1(2);",
+   "Cắt máy cắt 901 (902), tổ máy trở về trạng thái không tải có kích từ. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do dao động lưới;",
+   "Hư hỏng hệ thống kích từ."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi tình trạng tổ máy. Báo Điều độ viên Quốc gia;"
+   }
+  ],
+  "xuLyTiep": [
+   {
+    "so": 2,
+    "dieuKien": "Nguyên nhân 1",
+    "text": "Báo điều độ cho phép hòa lại tổ máy vào lưới, theo dõi chặt chẽ các thông số tổ máy;"
+   },
+   {
+    "so": 3,
+    "dieuKien": "Nguyên nhân 2",
+    "text": "Báo Điều độ viên Quốc gia xin dừng và án động tổ máy. Báo Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+   }
+  ],
+  "khongTach": false,
+  "dienBienNhom": [
+   "Máy cắt đầu cực máy phát 901(902): cắt."
+  ],
+  "luuY": [],
+  "baoCao": [
+   "Điều độ viên Quốc gia (A0)",
+   "Lãnh đạo PXVH",
+   "Lãnh đạo PXSC",
+   "Lãnh đạo P.KTAT",
+   "Lãnh đạo Công ty",
+   "Lãnh đạo Genco1"
+  ],
+  "tuKhoa": [
+   "mất kích từ",
+   "loss of excitation",
+   "thiếu kích từ"
+  ]
+ },
+ {
+  "dieu": 169,
+  "ten": "Nhiệt độ Segment ổ đỡ Máy phát tăng cao cấp 1 (1WDX -> 4WDX)",
+  "nhom": "B. NHÓM SỰ CỐ BÁO ĐỘNG VỀ CƠ",
+  "muc": "bao-dong",
+  "heThong": [
+   "o-truc",
+   "nuoc"
+  ],
+  "tu": 137,
+  "den": 138,
+  "tinHieu": [
+   "U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH",
+   "1WDX -> 4WDX"
+  ],
+  "hienTuong": [
+   "Nhiệt độ ổ đỡ Máy phát tăng cao cấp 1 ĐN3 (50oC), ĐN4 (65 oC), đồng hồ nhiệt độ dầu ổ đỡ chỉ đến giá trị báo động (tủ Unit Instrument Cabinet);",
+   "Báo sự cố “U1(2) THRBRG PAD 1 (2, 3, 4) TEMP HIGH” tại máy tính phòng CCR và tại LCU1(2). Báo còi."
+  ],
+  "nguyenNhan": [
+   "Lưu lượng nước làm mát ổ đỡ bị giảm do xì, vật lạ gây nghẹt ống dẫn, van chưa mở hết;",
+   "Các bộ làm mát bẩn làm hiệu suất làm mát bị giảm thấp;",
+   "Dầu bôi trơn bị lẫn nước, bị bẩn, lượng dầu bị thiếu;",
+   "Cách điện của các segment đỡ bị hỏng;",
+   "Do độ di, đảo trục lớn."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tại chỗ: Nhiệt độ dầu ổ đỡ, áp lực, lưu lượng nước làm mát;"
+   },
+   {
+    "so": 3,
+    "dieuKien": "Nghẹt van",
+    "text": "Nếu do nguyên nhân nghẹt van thì thực hiện đảo vài lần van 4 ngã, nếu tốt thì tiếp tục vận hành, nếu không tốt phải có kế hoạch dừng xử lý;"
+   },
+   {
+    "so": 4,
+    "text": "Kiểm tra trạng thái mở van hoàn toàn của các van nước liên quan ổ đỡ và tiếp tục theo dõi các thông số;"
+   },
+   {
+    "so": 5,
+    "text": "Phải súc rửa các bộ làm mát nếu đã bẩn nhiều, kiểm tra súc rửa các bộ lọc thô;"
+   },
+   {
+    "so": 6,
+    "dieuKien": "Nguyên nhân 3, 4, 5",
+    "text": "Báo Phân xưởng Sửa chữa để sớm có kế hoạch sử lý. Trong khi chờ xử lý. Khi nhiệt độ segment có khuynh hướng gia tăng và có thể đến giá trị tác động cấp 2 thì xin A0 cho giảm công suất dừng và án động tổ máy;"
+   },
+   {
+    "so": 7,
+    "text": "Báo Điều độ viên Quốc gia; Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [
+   "Điều độ viên Quốc gia (A0)",
+   "Phân xưởng Sửa chữa",
+   "Lãnh đạo PXVH",
+   "Lãnh đạo PXSC",
+   "Lãnh đạo P.KTAT",
+   "Lãnh đạo Công ty"
+  ],
+  "tuKhoa": [
+   "nhiệt độ ổ đỡ cấp 1"
+  ]
+ },
+ {
+  "dieu": 187,
+  "ten": "Áp lực bình dầu điều khiển điều tốc giảm thấp cấp 1",
+  "nhom": "B. NHÓM SỰ CỐ BÁO ĐỘNG VỀ CƠ",
+  "muc": "bao-dong",
+  "heThong": [
+   "dieu-toc"
+  ],
+  "tu": 151,
+  "den": 152,
+  "tinHieu": [
+   "U1(2) GOV OIL PRESSURE LOW"
+  ],
+  "hienTuong": [
+   "Đồng hồ áp lực bình dầu điều khiển áp lực hệ thống điều tốc giảm thấp hơn 5.3 Mpa;",
+   "Báo sự cố “U1(2) GOV OIL PRESSURE LOW” tại máy tính phòng CCR và tại Unit LCU1(2) phòng LCU. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Trục trặc relay áp lực dầu;",
+   "Trục trặc bơm dầu hoặc hệ điều chỉnh áp lực tự động của bơm đang vận hành;",
+   "Xì dầu điều khiển qua hệ thống ống dẫn, van."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Kiểm tra áp lực chỉ bởi đồng hồ tại Bình dầu điều khiển áp lực, nếu bình thường thì relay bị hỏng hoặc van tay bị khóa. nếu trục trặc relay này cho phép tiếp tục vận hành;"
+   }
+  ],
+  "xuLyTiep": [
+   {
+    "so": 2,
+    "dieuKien": "Nguyên nhân 1, 2",
+    "text": "nhanh chóng chạy bơm dầu bằng tay, theo dõi thường xuyên mức dầu và áp lực để hổ trợ vận hành bằng tay;"
+   },
+   {
+    "so": 3,
+    "dieuKien": "Nguyên nhân 3",
+    "text": "nhanh chóng cô lập điểm xì dầu, Nếu cô lập ảnh hưởng đến sự cận hành của tổ máy thì Dừng ngay tổ máy và báo Điều độ viên Quốc gia. Báo Lãnh đạo PXVH, Lãnh đạo PXSC, Lãnh đạo P KTAT, Lãnh đạo Công ty. Báo cáo Lãnh đạo Genco1."
+   }
+  ],
+  "khongTach": false,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [
+   "Điều độ viên Quốc gia (A0)",
+   "Lãnh đạo PXVH",
+   "Lãnh đạo PXSC",
+   "Lãnh đạo P.KTAT",
+   "Lãnh đạo Công ty",
+   "Lãnh đạo Genco1"
+  ],
+  "tuKhoa": []
+ }
+]

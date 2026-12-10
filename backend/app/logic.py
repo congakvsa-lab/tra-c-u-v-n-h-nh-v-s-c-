@@ -1,0 +1,213 @@
+"""Nghiệp vụ: cài đặt, mã PIN, tìm kiếm, kiểm tra trước khi duyệt, chuyển dữ liệu ra JSON"""
+import hashlib
+import os
+import re
+import secrets
+import unicodedata
+from datetime import datetime, timedelta
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models import CaiDat, HeThong, Phien, SuCo, TaiLieu
+
+HE_THONG_BAN_DAU = [
+    ("Tuabin và van chính", "to-may"),
+    ("Ổ trục", "to-may"),
+    ("Máy phát", "to-may"),
+    ("Kích từ", "to-may"),
+    ("Điều tốc và dầu điều tốc", "to-may"),
+    ("Máy biến áp chính", "to-may"),
+    ("Máy cắt đầu cực", "to-may"),
+    ("Bảo vệ và điều khiển", "to-may"),
+    ("Nước kỹ thuật (làm mát)", "to-may"),
+    ("Tự dùng", "chung"),
+    ("Khí nén cao áp và hạ áp", "chung"),
+    ("Tiêu thấm và tháo cạn", "chung"),
+    ("Khẩn cấp toàn nhà máy", "chung"),
+]
+
+PIN_SAI_TOI_DA = 5
+PIN_KHOA_PHUT = 5
+PHIEN_GIO = 12
+
+
+def now() -> datetime:
+    """Giờ hiện tại (test thay hàm này để thử khóa 5 phút)"""
+    return datetime.now()
+
+
+# ---------- Cài đặt ----------
+
+def _bam_pin(pin: str, muoi: str) -> str:
+    return hashlib.pbkdf2_hmac("sha256", pin.encode(), muoi.encode(), 100_000).hex()
+
+
+def ma_hoa_pin(pin: str) -> str:
+    muoi = secrets.token_hex(8)
+    return f"{muoi}${_bam_pin(pin, muoi)}"
+
+
+def dung_pin(pin: str, luu: str) -> bool:
+    muoi, _, bam = luu.partition("$")
+    return secrets.compare_digest(_bam_pin(pin, muoi), bam)
+
+
+def get_cd(db: Session, khoa: str, mac_dinh: str = "") -> str:
+    row = db.get(CaiDat, khoa)
+    return row.gia_tri if row else mac_dinh
+
+
+def set_cd(db: Session, khoa: str, gia_tri: str) -> None:
+    row = db.get(CaiDat, khoa)
+    if row:
+        row.gia_tri = gia_tri
+    else:
+        db.add(CaiDat(khoa=khoa, gia_tri=gia_tri))
+
+
+def danh_dau_cap_nhat(db: Session) -> None:
+    """Ghi thời điểm dữ liệu tra cứu thay đổi"""
+    set_cd(db, "du_lieu_cap_nhat", now().isoformat(timespec="seconds"))
+
+
+def tao_mac_dinh(db: Session) -> None:
+    """Danh mục hệ thống ban đầu, mã PIN ban đầu, số ngày nhắc cập nhật"""
+    if not db.scalar(select(HeThong.id).limit(1)):
+        for k, (ten, thuoc) in enumerate(HE_THONG_BAN_DAU):
+            db.add(HeThong(ten=ten, thuoc=thuoc, thu_tu=k + 1))
+    if not db.get(CaiDat, "pin"):
+        set_cd(db, "pin", ma_hoa_pin(os.getenv("PIN_BAN_DAU") or "1234"))
+    if not db.get(CaiDat, "so_ngay_nhac"):
+        set_cd(db, "so_ngay_nhac", "7")
+    if not db.get(CaiDat, "du_lieu_cap_nhat"):
+        danh_dau_cap_nhat(db)
+    db.commit()
+
+
+# ---------- Mã PIN (R7) ----------
+
+class LoiPin(Exception):
+    def __init__(self, status: int, message: str):
+        self.status, self.message = status, message
+
+
+def thu_pin(db: Session, pin: str) -> str:
+    """Đúng PIN thì trả mã phiên; sai thì đếm, sai 5 lần liền khóa 5 phút"""
+    khoa_den = get_cd(db, "pin_khoa_den")
+    if khoa_den and now() < datetime.fromisoformat(khoa_den):
+        con = datetime.fromisoformat(khoa_den) - now()
+        phut = max(1, -(-int(con.total_seconds()) // 60))
+        raise LoiPin(423, f"Đã nhập sai {PIN_SAI_TOI_DA} lần liền. Thử lại sau {phut} phút.")
+    if dung_pin(pin, get_cd(db, "pin")):
+        set_cd(db, "pin_sai", "0")
+        set_cd(db, "pin_khoa_den", "")
+        token = secrets.token_hex(24)
+        db.add(Phien(token=token, het_han=now() + timedelta(hours=PHIEN_GIO)))
+        db.commit()
+        return token
+    sai = int(get_cd(db, "pin_sai", "0") or 0) + 1
+    if sai >= PIN_SAI_TOI_DA:
+        set_cd(db, "pin_sai", "0")
+        set_cd(db, "pin_khoa_den", (now() + timedelta(minutes=PIN_KHOA_PHUT)).isoformat(timespec="seconds"))
+        db.commit()
+        raise LoiPin(423, f"Đã nhập sai {PIN_SAI_TOI_DA} lần liền. Khóa {PIN_KHOA_PHUT} phút.")
+    set_cd(db, "pin_sai", str(sai))
+    db.commit()
+    raise LoiPin(401, f"Mã PIN không đúng (còn {PIN_SAI_TOI_DA - sai} lần thử).")
+
+
+def phien_hop_le(db: Session, token: str | None) -> bool:
+    if not token:
+        return False
+    p = db.get(Phien, token)
+    return bool(p and p.het_han > now())
+
+
+# ---------- Tìm kiếm (F1) ----------
+
+def bo_dau(s: str) -> str:
+    """'Nhiệt độ ổ' -> 'nhiet do o'"""
+    s = unicodedata.normalize("NFD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return s.replace("đ", "d").replace("Đ", "d").lower()
+
+
+def cac_chu(s: str) -> list[str]:
+    return [w for w in re.split(r"[^a-z0-9]+", bo_dau(s)) if w]
+
+
+def _khop(tokens: list[str], text: str) -> bool:
+    """Mọi chữ gõ vào đều có trong đoạn: chữ ngắn (1–2 ký tự) khớp nguyên chữ, chữ dài khớp đầu chữ"""
+    w = cac_chu(text)
+    return all(any(x == t if len(t) <= 2 else x.startswith(t) for x in w) for t in tokens)
+
+
+def tim(ds: list[SuCo], q: str) -> list[SuCo]:
+    """Xếp hạng: từ khóa > tên > tín hiệu (kể cả mã bảo vệ) > hiện tượng"""
+    tokens = cac_chu(q)
+    if not tokens:
+        return []
+    kq = []
+    for s in ds:
+        if any(_khop(tokens, k) for k in s.tu_khoa or []):
+            diem = 4
+        elif _khop(tokens, f"Điều {s.dieu} {s.ten}"):
+            diem = 3
+        elif any(_khop(tokens, t) for t in s.tin_hieu or []) or _khop(tokens, " ".join(s.tin_hieu or [])):
+            diem = 2
+        elif any(_khop(tokens, t) for t in s.hien_tuong or []):
+            diem = 1
+        else:
+            continue
+        kq.append((diem, s))
+    kq.sort(key=lambda x: (-x[0], x[1].dieu))
+    return [s for _, s in kq]
+
+
+# ---------- Kiểm tra trước khi duyệt (R4) ----------
+
+def con_thieu(s: SuCo) -> list[str]:
+    thieu = []
+    if not s.dieu:
+        thieu.append("số điều")
+    if not (s.ten or "").strip():
+        thieu.append("tên sự cố")
+    if not s.he_thong:
+        thieu.append("hệ thống")
+    if not s.muc:
+        thieu.append("mức")
+    if not any((b.get("text") or "").strip() for b in s.xu_ly_ngay or []):
+        thieu.append("bước xử lý ngay")
+    if not s.trang_tu:
+        thieu.append("trang bản gốc")
+    return thieu
+
+
+# ---------- Chuyển ra JSON ----------
+
+def tai_lieu_json(t: TaiLieu, so_su_co: int | None = None) -> dict:
+    d = {
+        "id": t.id, "ten": t.ten, "maHieu": t.ma_hieu, "lan": t.lan,
+        "hieuLuc": t.hieu_luc.isoformat(), "soTrang": t.so_trang, "tenFile": t.ten_file,
+    }
+    if so_su_co is not None:
+        d["soSuCo"] = so_su_co
+    return d
+
+
+def he_thong_json(h: HeThong) -> dict:
+    return {"id": h.id, "ten": h.ten, "thuoc": h.thuoc, "thuTu": h.thu_tu}
+
+
+def su_co_json(s: SuCo) -> dict:
+    return {
+        "id": s.id, "taiLieuId": s.tai_lieu_id, "dieu": s.dieu, "ten": s.ten, "nhom": s.nhom,
+        "muc": s.muc, "heThong": [h.id for h in s.he_thong], "tu": s.trang_tu, "den": s.trang_den,
+        "tinHieu": s.tin_hieu or [], "hienTuong": s.hien_tuong or [], "nguyenNhan": s.nguyen_nhan or [],
+        "xuLyNgay": s.xu_ly_ngay or [], "xuLyTiep": s.xu_ly_tiep or [], "khongTach": s.khong_tach,
+        "dienBienNhom": s.dien_bien_nhom or [], "luuY": s.luu_y or [], "baoCao": s.bao_cao or [],
+        "tuKhoa": s.tu_khoa or [], "trangThai": s.trang_thai, "nguoiDuyet": s.nguoi_duyet,
+        "ngayDuyet": s.ngay_duyet.isoformat() if s.ngay_duyet else None,
+        "suaLuc": s.sua_luc.isoformat(timespec="seconds") if s.sua_luc else None,
+    }

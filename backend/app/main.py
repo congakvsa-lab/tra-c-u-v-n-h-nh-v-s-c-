@@ -1,0 +1,418 @@
+import uuid
+from contextlib import asynccontextmanager
+from datetime import date
+from typing import Literal
+
+import pymupdf as fitz
+from fastapi import APIRouter, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, Field
+from sqlalchemy import func, select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from app import logic
+from app.database import PDF_DIR, ROOT, SessionLocal, get_db
+from app.models import HeThong, SuCo, TaiLieu
+
+TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    with SessionLocal() as db:
+        logic.tao_mac_dinh(db)
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+DIST = (ROOT / "frontend" / "dist").resolve()
+
+
+@app.exception_handler(RequestValidationError)
+def loi_du_lieu(_: Request, exc: RequestValidationError):
+    cho = ", ".join(str(e["loc"][-1]) for e in exc.errors())
+    return JSONResponse({"detail": f"Dữ liệu gửi lên chưa đúng ({cho})."}, status_code=422)
+
+
+@app.exception_handler(SQLAlchemyError)
+def loi_csdl(_: Request, __: SQLAlchemyError):
+    return JSONResponse({"detail": "Lỗi cơ sở dữ liệu, chưa lưu được. Dữ liệu đã nhập vẫn còn trên màn hình, hãy thử lại."}, status_code=500)
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True}
+
+
+# ---------- Tra cứu (không cần PIN) ----------
+
+def _da_duyet(db: Session) -> list[SuCo]:
+    return list(db.scalars(select(SuCo).where(SuCo.trang_thai == "da-duyet").order_by(SuCo.dieu)))
+
+
+@app.get("/api/tra-cuu")
+def du_lieu_tra_cuu(db: Session = Depends(get_db)):
+    """Mọi sự cố đã duyệt kèm danh mục: đủ để tra cứu trên máy"""
+    return {
+        "taiLieu": [logic.tai_lieu_json(t) for t in db.scalars(select(TaiLieu).order_by(TaiLieu.id))],
+        "heThong": [logic.he_thong_json(h) for h in db.scalars(select(HeThong).order_by(HeThong.thu_tu, HeThong.id))],
+        "suCo": [logic.su_co_json(s) for s in _da_duyet(db)],
+        "capNhat": logic.get_cd(db, "du_lieu_cap_nhat"),
+        "soNgayNhac": int(logic.get_cd(db, "so_ngay_nhac", "7")),
+    }
+
+
+@app.get("/api/tra-cuu/tim")
+def tim_kiem(q: str = "", db: Session = Depends(get_db)):
+    return {"ketQua": [s.id for s in logic.tim(_da_duyet(db), q)]}
+
+
+@app.get("/api/tai-lieu/{tl_id}/pdf")
+def file_pdf(tl_id: int, db: Session = Depends(get_db)):
+    t = db.get(TaiLieu, tl_id)
+    if not t or not (PDF_DIR / t.file_pdf).is_file():
+        raise HTTPException(404, "Không tìm thấy file PDF của tài liệu này")
+    return FileResponse(PDF_DIR / t.file_pdf, media_type="application/pdf")
+
+
+# ---------- Mã PIN ----------
+
+class PinIn(BaseModel):
+    pin: str
+
+
+@app.post("/api/pin")
+def nhap_pin(body: PinIn, db: Session = Depends(get_db)):
+    try:
+        return {"token": logic.thu_pin(db, body.pin)}
+    except logic.LoiPin as e:
+        raise HTTPException(e.status, e.message)
+
+
+def can_phien(x_phien: str | None = Header(default=None), db: Session = Depends(get_db)):
+    if not logic.phien_hop_le(db, x_phien):
+        raise HTTPException(401, "Cần nhập mã PIN để vào phần Biên soạn")
+
+
+bs = APIRouter(prefix="/api/bien-soan", dependencies=[Depends(can_phien)])
+
+
+# ---------- Sự cố ----------
+
+class Buoc(BaseModel):
+    so: int | None = None
+    text: str = ""
+    dieuKien: str | None = None
+
+
+class LuuY(BaseModel):
+    text: str = ""
+    boSung: bool = False
+
+
+class SuCoIn(BaseModel):
+    taiLieuId: int
+    dieu: int = Field(gt=0)
+    ten: str = ""
+    nhom: str = ""
+    muc: Literal["dung-may", "khong-tai", "bao-dong", "khan-cap"] | None = None
+    heThong: list[int] = []
+    tu: int | None = None
+    den: int | None = None
+    tinHieu: list[str] = []
+    hienTuong: list[str] = []
+    nguyenNhan: list[str] = []
+    xuLyNgay: list[Buoc] = []
+    xuLyTiep: list[Buoc] = []
+    khongTach: bool = False
+    dienBienNhom: list[str] = []
+    luuY: list[LuuY] = []
+    baoCao: list[str] = []
+    tuKhoa: list[str] = []
+    # Sửa một sự cố đã duyệt thì phải duyệt lại: gửi kèm tên người duyệt lại
+    duyetLaiBoi: str | None = None
+
+
+def _dong(ds: list[str]) -> list[str]:
+    return [x.strip() for x in ds if x and x.strip()]
+
+
+def _buoc(ds: list[Buoc], bat_dau: int) -> list[dict]:
+    kq, so = [], bat_dau
+    for b in ds:
+        if not b.text.strip():
+            continue
+        so = b.so if b.so else so + 1
+        kq.append({"so": so, "text": b.text.strip(), **({"dieuKien": b.dieuKien.strip()} if b.dieuKien and b.dieuKien.strip() else {})})
+    return kq
+
+
+def _ghi(db: Session, s: SuCo, body: SuCoIn) -> None:
+    tl = db.get(TaiLieu, body.taiLieuId)
+    if not tl:
+        raise HTTPException(400, "Chưa chọn tài liệu gốc")
+    trung = db.scalar(select(SuCo).where(SuCo.tai_lieu_id == tl.id, SuCo.dieu == body.dieu, SuCo.id != (s.id or 0)))
+    if trung:  # R5
+        raise HTTPException(409, f"Điều {body.dieu} đã có trong {tl.ma_hieu} lần {tl.lan} ({TT_TEN[trung.trang_thai]}). Không lưu được vì trùng.")
+    for p in (body.tu, body.den):
+        if p is not None and not 1 <= p <= tl.so_trang:
+            raise HTTPException(400, f"Số trang phải từ 1 đến {tl.so_trang}")
+    if body.tu and body.den and body.den < body.tu:
+        raise HTTPException(400, "Trang kết thúc phải sau trang bắt đầu")
+    he = list(db.scalars(select(HeThong).where(HeThong.id.in_(body.heThong)))) if body.heThong else []
+    ngay = _buoc(body.xuLyNgay, 0)
+    tiep = _buoc(body.xuLyTiep, ngay[-1]["so"] if ngay else 0)
+    if body.khongTach:
+        ngay, tiep = ngay + tiep, []
+    s.tai_lieu_id, s.dieu, s.ten, s.nhom, s.muc = tl.id, body.dieu, body.ten.strip(), body.nhom.strip(), body.muc
+    s.he_thong = he
+    s.trang_tu, s.trang_den = body.tu, body.den or body.tu
+    s.tin_hieu, s.hien_tuong, s.nguyen_nhan = _dong(body.tinHieu), _dong(body.hienTuong), _dong(body.nguyenNhan)
+    s.xu_ly_ngay, s.xu_ly_tiep, s.khong_tach = ngay, tiep, body.khongTach
+    s.dien_bien_nhom, s.bao_cao, s.tu_khoa = _dong(body.dienBienNhom), _dong(body.baoCao), _dong(body.tuKhoa)
+    s.luu_y = [{"text": x.text.strip(), "boSung": x.boSung} for x in body.luuY if x.text.strip()]
+    s.sua_luc = logic.now()
+
+
+def _lay(db: Session, sc_id: int) -> SuCo:
+    s = db.get(SuCo, sc_id)
+    if not s:
+        raise HTTPException(404, "Không tìm thấy sự cố")
+    return s
+
+
+def _duyet(s: SuCo, nguoi: str | None) -> None:
+    thieu = logic.con_thieu(s)
+    if thieu:  # R4
+        raise HTTPException(400, "Chưa duyệt được, còn thiếu: " + ", ".join(thieu) + ".")
+    if not (nguoi or "").strip():
+        raise HTTPException(400, "Cần gõ tên người duyệt")
+    s.trang_thai, s.nguoi_duyet, s.ngay_duyet = "da-duyet", nguoi.strip(), logic.now().date()
+
+
+@bs.get("/su-co")
+def ds_su_co(db: Session = Depends(get_db)):
+    return [logic.su_co_json(s) for s in db.scalars(select(SuCo).order_by(SuCo.tai_lieu_id, SuCo.dieu))]
+
+
+@bs.post("/su-co")
+def them_su_co(body: SuCoIn, db: Session = Depends(get_db)):
+    s = SuCo(trang_thai="nhap")
+    _ghi(db, s, body)
+    db.add(s)
+    db.commit()
+    return logic.su_co_json(s)
+
+
+@bs.put("/su-co/{sc_id}")
+def sua_su_co(sc_id: int, body: SuCoIn, db: Session = Depends(get_db)):
+    s = _lay(db, sc_id)
+    da_duyet = s.trang_thai == "da-duyet"
+    if da_duyet and not (body.duyetLaiBoi or "").strip():
+        raise HTTPException(400, "Sự cố này đã duyệt: sửa thì cần gõ tên người duyệt lại")
+    _ghi(db, s, body)
+    if da_duyet:
+        _duyet(s, body.duyetLaiBoi)
+        logic.danh_dau_cap_nhat(db)
+    db.commit()
+    return logic.su_co_json(s)
+
+
+class DuyetIn(BaseModel):
+    nguoi: str = ""
+
+
+@bs.post("/su-co/{sc_id}/duyet")
+def duyet(sc_id: int, body: DuyetIn, db: Session = Depends(get_db)):
+    s = _lay(db, sc_id)
+    if s.trang_thai != "nhap":
+        raise HTTPException(400, f"Chỉ duyệt được bản nháp (sự cố đang ở trạng thái {TT_TEN[s.trang_thai]})")
+    _duyet(s, body.nguoi)
+    logic.danh_dau_cap_nhat(db)
+    db.commit()
+    return logic.su_co_json(s)
+
+
+def _doi_trang_thai(db: Session, sc_id: int, tu: tuple[str, ...], den: str, loi: str) -> dict:
+    s = _lay(db, sc_id)
+    if s.trang_thai not in tu:
+        raise HTTPException(400, loi)
+    s.trang_thai = den
+    if den == "nhap":
+        s.nguoi_duyet, s.ngay_duyet = None, None
+    logic.danh_dau_cap_nhat(db)
+    db.commit()
+    return logic.su_co_json(s)
+
+
+@bs.post("/su-co/{sc_id}/thu-hoi")
+def thu_hoi(sc_id: int, db: Session = Depends(get_db)):
+    return _doi_trang_thai(db, sc_id, ("da-duyet",), "nhap", "Chỉ thu hồi được sự cố đã duyệt")
+
+
+@bs.post("/su-co/{sc_id}/het-hieu-luc")
+def het_hieu_luc(sc_id: int, db: Session = Depends(get_db)):
+    return _doi_trang_thai(db, sc_id, ("nhap", "da-duyet"), "het-hieu-luc", "Sự cố đã ở trạng thái Hết hiệu lực")
+
+
+@bs.post("/su-co/{sc_id}/dung-lai")
+def dung_lai(sc_id: int, db: Session = Depends(get_db)):
+    return _doi_trang_thai(db, sc_id, ("het-hieu-luc",), "nhap", "Chỉ dùng lại được sự cố Hết hiệu lực")
+
+
+# ---------- Tài liệu gốc (F6) ----------
+
+def _ngay(s: str) -> date:
+    s = s.strip()
+    try:
+        if "/" in s:
+            d, m, y = (int(x) for x in s.split("/"))
+            return date(y, m, d)
+        return date.fromisoformat(s)
+    except ValueError:
+        raise HTTPException(400, "Ngày hiệu lực chưa đúng (ví dụ 29/08/2025)")
+
+
+def _bat_buoc(**kv: str) -> None:
+    ten = {"ten": "tên tài liệu", "ma_hieu": "mã hiệu", "lan": "lần ban hành", "hieu_luc": "ngày hiệu lực"}
+    thieu = [ten[k] for k, v in kv.items() if not (v or "").strip()]
+    if thieu:
+        raise HTTPException(400, "Còn thiếu: " + ", ".join(thieu))
+
+
+@bs.get("/tai-lieu")
+def ds_tai_lieu(db: Session = Depends(get_db)):
+    dem = dict(db.execute(select(SuCo.tai_lieu_id, func.count()).group_by(SuCo.tai_lieu_id)).all())
+    return [logic.tai_lieu_json(t, dem.get(t.id, 0)) for t in db.scalars(select(TaiLieu).order_by(TaiLieu.id))]
+
+
+@bs.post("/tai-lieu")
+async def tai_len(
+    file: UploadFile = File(...), ten: str = Form(""), ma_hieu: str = Form(""), lan: str = Form(""),
+    hieu_luc: str = Form(""), db: Session = Depends(get_db),
+):
+    _bat_buoc(ten=ten, ma_hieu=ma_hieu, lan=lan, hieu_luc=hieu_luc)
+    ngay = _ngay(hieu_luc)
+    noi_dung = await file.read()
+    if not noi_dung.startswith(b"%PDF"):
+        raise HTTPException(400, "File tải lên không phải PDF")
+    try:
+        with fitz.open(stream=noi_dung, filetype="pdf") as pdf:
+            so_trang = pdf.page_count
+    except Exception:
+        raise HTTPException(400, "Không mở được file PDF này")
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
+    ten_luu = f"{uuid.uuid4().hex}.pdf"
+    (PDF_DIR / ten_luu).write_bytes(noi_dung)
+    t = TaiLieu(ten=ten.strip(), ma_hieu=ma_hieu.strip(), lan=lan.strip(), hieu_luc=ngay, so_trang=so_trang,
+                file_pdf=ten_luu, ten_file=file.filename or ten_luu)
+    db.add(t)
+    logic.danh_dau_cap_nhat(db)
+    db.commit()
+    return logic.tai_lieu_json(t, 0)
+
+
+class TaiLieuIn(BaseModel):
+    ten: str
+    maHieu: str
+    lan: str
+    hieuLuc: str
+
+
+@bs.put("/tai-lieu/{tl_id}")
+def sua_tai_lieu(tl_id: int, body: TaiLieuIn, db: Session = Depends(get_db)):
+    t = db.get(TaiLieu, tl_id)
+    if not t:
+        raise HTTPException(404, "Không tìm thấy tài liệu")
+    _bat_buoc(ten=body.ten, ma_hieu=body.maHieu, lan=body.lan, hieu_luc=body.hieuLuc)
+    t.ten, t.ma_hieu, t.lan, t.hieu_luc = body.ten.strip(), body.maHieu.strip(), body.lan.strip(), _ngay(body.hieuLuc)
+    logic.danh_dau_cap_nhat(db)
+    db.commit()
+    return logic.tai_lieu_json(t)
+
+
+# ---------- Danh mục hệ thống (F7) ----------
+
+class HeThongIn(BaseModel):
+    ten: str
+    thuoc: Literal["to-may", "chung"]
+    thuTu: int | None = None
+
+
+def _ghi_he_thong(db: Session, h: HeThong, body: HeThongIn) -> dict:
+    if not body.ten.strip():
+        raise HTTPException(400, "Cần nhập tên hệ thống")
+    h.ten, h.thuoc = body.ten.strip(), body.thuoc
+    if body.thuTu is not None:
+        h.thu_tu = body.thuTu
+    elif not h.thu_tu:
+        h.thu_tu = (db.scalar(select(func.max(HeThong.thu_tu))) or 0) + 1
+    db.add(h)
+    logic.danh_dau_cap_nhat(db)
+    db.commit()
+    return logic.he_thong_json(h)
+
+
+@bs.post("/he-thong")
+def them_he_thong(body: HeThongIn, db: Session = Depends(get_db)):
+    return _ghi_he_thong(db, HeThong(thu_tu=0), body)
+
+
+@bs.put("/he-thong/{ht_id}")
+def sua_he_thong(ht_id: int, body: HeThongIn, db: Session = Depends(get_db)):
+    h = db.get(HeThong, ht_id)
+    if not h:
+        raise HTTPException(404, "Không tìm thấy hệ thống")
+    return _ghi_he_thong(db, h, body)
+
+
+# ---------- Cài đặt ----------
+
+class CaiDatIn(BaseModel):
+    soNgayNhac: int = Field(ge=1, le=365)
+
+
+@bs.get("/cai-dat")
+def xem_cai_dat(db: Session = Depends(get_db)):
+    return {"soNgayNhac": int(logic.get_cd(db, "so_ngay_nhac", "7"))}
+
+
+@bs.put("/cai-dat")
+def sua_cai_dat(body: CaiDatIn, db: Session = Depends(get_db)):
+    logic.set_cd(db, "so_ngay_nhac", str(body.soNgayNhac))
+    db.commit()
+    return {"soNgayNhac": body.soNgayNhac}
+
+
+class DoiPinIn(BaseModel):
+    pinCu: str
+    pinMoi: str
+
+
+@bs.post("/doi-pin")
+def doi_pin(body: DoiPinIn, db: Session = Depends(get_db)):
+    if not logic.dung_pin(body.pinCu, logic.get_cd(db, "pin")):
+        raise HTTPException(400, "Mã PIN hiện tại không đúng")
+    if len(body.pinMoi.strip()) < 4:
+        raise HTTPException(400, "Mã PIN mới cần ít nhất 4 ký tự")
+    logic.set_cd(db, "pin", logic.ma_hoa_pin(body.pinMoi.strip()))
+    db.commit()
+    return {"ok": True}
+
+
+app.include_router(bs)
+
+
+# Giữ route này ở cuối file: trả file tĩnh, còn lại trả index.html để tải lại trang con không lỗi
+@app.get("/{path:path}", include_in_schema=False)
+def frontend(path: str):
+    if path == "api" or path.startswith("api/"):
+        raise HTTPException(404, "Không tìm thấy")
+    file = (DIST / path).resolve()
+    if file.is_file() and file.is_relative_to(DIST):
+        return FileResponse(file)
+    if (DIST / "index.html").is_file():
+        return FileResponse(DIST / "index.html")
+    raise HTTPException(404, "Giao diện chưa được build")
