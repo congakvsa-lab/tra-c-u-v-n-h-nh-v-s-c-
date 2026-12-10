@@ -42,8 +42,11 @@ export function AppShell({ config }: { config: AppConfig }) {
   // Trang trí thanh bên: hình trụ điện mờ và các dải màu xanh, đỏ, vàng ở góc dưới
   const deco = (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] select-none">
-      {/* ảnh gốc chụp nghiêng khoảng 4,4 độ, xoay lại cho trụ thẳng đứng */}
-      <img src={truDien} alt="" className="absolute bottom-8 left-1/2 h-[85%] w-auto -translate-x-1/2 -rotate-[4.4deg] opacity-40" />
+      {/* Khung giữ trụ điện ở giữa (tỉ lệ ảnh gốc 360x553), xoay 4,4 độ cho trụ thẳng đứng.
+          Ảnh đã thêm 500 điểm ảnh bên trái và 300 phía trên để dây điện kéo dài ra tới mép thanh menu. */}
+      <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[85%] -translate-x-1/2 -rotate-[4.4deg] opacity-40">
+        <img src={truDien} alt="" className="absolute right-0 bottom-0 h-[154.25%] w-auto max-w-none" />
+      </div>
       <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full">
         {/* mỗi dải: [màu, mép trên bên trái, mép trên bên phải, mép dưới bên trái, mép dưới bên phải]; to ở dưới trái (phần dưới khung bị cắt), nhỏ dần về phải, sát đáy */}
         {([["#2F6BE8", 124, 100, 158, 106], ["#E31E24", 158, 106, 194, 112], ["#FFC20E", 194, 112, 234, 118]] as const).map(([c, tl, tr, bl, br]) => (
