@@ -40,18 +40,13 @@ body[data-style="a"] :is(h1, h2, h3, [data-slot$="title"]) {
   font-family: var(--app-font-heading);
 }
 
-/* Thanh bên xanh lam đậm dần, mục đang chọn có vạch đỏ, góc dưới có dải đỏ và vàng */
+/* Thanh bên xanh lam đậm dần, mục đang chọn có vạch đỏ; trụ điện và dải màu vẽ trong AppShell */
 body[data-style="a"] [data-slot="sidebar-wrapper"],
 body[data-style="a"] [data-sidebar="sidebar"] {
   background: linear-gradient(180deg, #0D3A9C 0%, #0A2F85 100%);
 }
 body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: hidden; }
-body[data-style="a"] [data-sidebar="sidebar"]::after {
-  content: ""; position: absolute; left: -20%; right: -20%; bottom: -60px; height: 120px;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  border-top: 14px solid var(--nhan-do); box-shadow: 0 -12px 0 0 var(--nhan-vang) inset;
-  transform: rotate(-8deg); pointer-events: none; opacity: .95;
-}
+
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: .95rem; }
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
   background: #2563EB; box-shadow: inset 4px 0 0 var(--nhan-do);

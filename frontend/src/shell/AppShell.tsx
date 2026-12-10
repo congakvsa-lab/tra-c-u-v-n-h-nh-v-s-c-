@@ -6,6 +6,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig } from "./types"
 import logo from "@/assets/logo.png"
+import truDien from "@/assets/tru-dien.png"
 
 // Khung trang dùng chung: không chứa nghiệp vụ. Nội dung khai báo trong src/app/config.tsx
 export function AppShell({ config }: { config: AppConfig }) {
@@ -38,6 +39,17 @@ export function AppShell({ config }: { config: AppConfig }) {
       </div>
     </div>
   )
+  // Trang trí thanh bên: hình trụ điện mờ và các dải màu xanh, đỏ, vàng ở góc dưới
+  const deco = (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] select-none">
+      <img src={truDien} alt="" className="absolute bottom-10 left-1/2 h-[85%] w-auto -translate-x-1/2 opacity-40" />
+      <svg viewBox="0 0 260 140" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-28 w-full">
+        {[["#2F6BE8", 0], ["#E31E24", 16], ["#FFC20E", 30], ["#0A2F85", 44]].map(([c, k]) => (
+          <path key={c} fill={c as string} d={`M0 ${70 + (k as number)} Q 110 ${20 + (k as number)} 260 ${-6 + (k as number)} L260 140 L0 140 Z`} />
+        ))}
+      </svg>
+    </div>
+  )
   const body = <main className="@container/main flex min-w-0 flex-1 flex-col gap-6 p-4 lg:p-6"><screen.component variant={variant} /></main>
 
   // Nút đổi phong cách nằm trên đầu trang để không che nội dung
@@ -55,8 +67,9 @@ export function AppShell({ config }: { config: AppConfig }) {
       {variant.layout === "sidebar" ? (
         <SidebarProvider>
           <Sidebar variant="inset">
-            <SidebarHeader className="p-3">{brand}</SidebarHeader>
-            <SidebarContent>
+            <SidebarHeader className="relative z-10 p-3">{brand}</SidebarHeader>
+            {deco}
+            <SidebarContent className="relative z-10">
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 {menu.map((s) => (
                   <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
