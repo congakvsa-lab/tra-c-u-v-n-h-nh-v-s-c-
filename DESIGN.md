@@ -14,6 +14,7 @@ Trạng thái: **đã chọn** (phương án C).
 - Tình trạng **chỉ** thể hiện bằng nhãn (`badge`) có chữ: không tô nền dòng hay thẻ, không thêm vạch màu ở mép.
 - Mục không có giá trị thì không hiện (thẻ, danh sách) hoặc để trống (bảng); không viết "Ngày trả: —".
 - Màu nhãn: đạt `bg-green-100 text-green-800`, cảnh báo `bg-amber-100 text-amber-900`, lỗi `bg-red-100 text-red-800`.
+- Riêng nhãn mức sự cố dùng nền đậm (theo yêu cầu người dùng): Dừng máy, Khẩn cấp `bg-red-600 text-white`; Về không tải, Báo động `bg-amber-400 text-amber-950`.
 - Mỗi trang một nút hành động chính. Xóa thì hỏi lại.
 - Có trạng thái đang tải, chưa có dữ liệu, báo lỗi.
 - Tiếng Việt, không thuật ngữ. Ngày `dd/mm/yyyy`, số kiểu `1.234,5`.

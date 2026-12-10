@@ -11,10 +11,11 @@ import { loadTraCuu, useStore } from "./store"
 import { MUC_LABEL, TT_LABEL, type Buoc, type HeThong, type Incident, type Muc, type TaiLieu, type TrangThai } from "./types"
 
 const MUC_TONE: Record<Muc, string> = {
-  "khan-cap": "bg-red-100 text-red-800",
-  "dung-may": "bg-red-100 text-red-800",
-  "khong-tai": "bg-amber-100 text-amber-900",
-  "bao-dong": "bg-amber-100 text-amber-900",
+  // nền đậm theo yêu cầu người dùng để mức sự cố nổi bật
+  "khan-cap": "bg-red-600 text-white",
+  "dung-may": "bg-red-600 text-white",
+  "khong-tai": "bg-amber-400 text-amber-950",
+  "bao-dong": "bg-amber-400 text-amber-950",
 }
 export function MucBadge({ muc }: { muc: Muc | null }) {
   if (!muc) return null
