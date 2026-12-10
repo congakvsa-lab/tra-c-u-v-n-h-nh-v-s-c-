@@ -19,7 +19,7 @@ function Header({ i }: { i: Incident }) {
       <h1 className="text-center text-xl font-semibold leading-tight text-[#0D3A9C] sm:text-2xl">{i.ten}</h1>
       <div className="flex flex-wrap items-center gap-2">
         <MucBadge muc={i.muc} />
-        <span className="text-muted-foreground text-xs">{trichDan(i, t)}</span>
+        <span className="text-muted-foreground text-xs">{trichDan(i, t, false)}</span>
         <SourceButton i={i} size="sm" className="ml-auto" />
       </div>
     </div>

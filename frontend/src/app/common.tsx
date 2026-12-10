@@ -37,8 +37,8 @@ export const fmtLuc = (iso: string | null | undefined) => (iso ? `${iso.slice(11
 
 export const heThongTen = (ds: HeThong[], ids: number[]) => ids.map((id) => ds.find((h) => h.id === id)?.ten).filter(Boolean).join(", ")
 export const trangText = (i: Incident) => (i.tu ? (i.den && i.den !== i.tu ? `${i.tu}–${i.den}` : `${i.tu}`) : "")
-export const trichDan = (i: Incident, t?: TaiLieu) =>
-  [t && `${t.maHieu} lần ${t.lan}`, `Điều ${i.dieu}`, i.tu && `trang ${trangText(i)}`].filter(Boolean).join(" · ")
+export const trichDan = (i: Incident, t?: TaiLieu, coDieu = true) =>
+  [t && `${t.maHieu} lần ${t.lan}`, coDieu && `Điều ${i.dieu}`, i.tu && `trang ${trangText(i)}`].filter(Boolean).join(" · ")
 
 /** Dòng trạng thái dữ liệu: thời điểm cập nhật và nhãn mất mạng */
 export function SyncBar({ className }: { className?: string }) {
