@@ -98,7 +98,7 @@ function EditorBody() {
 }
 
 const ALL = "__all"
-const canSoat = (i: Incident) => i.dau.filter((d) => !d.daSoat).length
+const canSoat = (i: Incident) => (i.dau ?? []).filter((d) => !d.daSoat).length
 function IncidentsTab() {
   const { suCo, heThong, taiLieu, loading } = useBS()
   const [q, setQ] = useState("")

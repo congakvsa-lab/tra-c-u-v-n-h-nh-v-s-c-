@@ -165,7 +165,7 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
 
   const n = soNgayCua(d)
   const khongTach = khongTachCua(d)
-  const conSoat = i.dau.filter((f) => !f.daSoat).length
+  const conSoat = (i.dau ?? []).filter((f) => !f.daSoat).length
   const soat = async (f: Flag) => {
     try {
       replaceSuCo(await api<Incident>(`/bien-soan/su-co/${i.id}/da-soat`, { body: { key: f.key } }))
@@ -204,7 +204,7 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
       </div>
 
       {dirty && i.doAi && <p className="text-muted-foreground text-sm">Có thay đổi chưa lưu. Dấu cần soát được kiểm lại sau khi bấm "Lưu nháp".</p>}
-      <FlagCtx.Provider value={{ flags: i.dau, soat: (f) => void soat(f), stale: dirty }}>
+      <FlagCtx.Provider value={{ flags: i.dau ?? [], soat: (f) => void soat(f), stale: dirty }}>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-4">
           <Block title="Thông tin chung">
@@ -242,7 +242,7 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
           <Block title="Tín hiệu báo động">
             <Textarea rows={4} value={d.tinHieu.join("\n")} onChange={(e) => up({ tinHieu: e.target.value.split("\n") })} className="font-mono text-xs" />
             <p className="text-muted-foreground mt-1 text-xs">Mỗi tín hiệu một dòng, giữ nguyên chữ trên màn hình. Mã bảo vệ (ví dụ 87G) cũng ghi ở đây.</p>
-            {i.tinHieu.map((t, k) => flagsAt(i.dau, "tinHieu", k).length > 0 && <div key={k} className="mt-2"><p className="text-xs font-medium">Dòng {k + 1}: <code>{t}</code></p><FlagBox field="tinHieu" index={k} /></div>)}
+            {i.tinHieu.map((t, k) => flagsAt(i.dau ?? [], "tinHieu", k).length > 0 && <div key={k} className="mt-2"><p className="text-xs font-medium">Dòng {k + 1}: <code>{t}</code></p><FlagBox field="tinHieu" index={k} /></div>)}
           </Block>
           <Block title="Hiện tượng"><Lines field="hienTuong" items={d.hienTuong} onChange={(hienTuong) => up({ hienTuong })} /></Block>
           <Block title="Nguyên nhân có thể"><Lines field="nguyenNhan" items={d.nguyenNhan} onChange={(nguyenNhan) => up({ nguyenNhan })} /></Block>
