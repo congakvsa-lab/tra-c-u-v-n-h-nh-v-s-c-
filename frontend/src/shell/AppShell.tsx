@@ -5,6 +5,7 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHead
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig } from "./types"
+import logo from "@/assets/logo.png"
 
 // Khung trang dùng chung: không chứa nghiệp vụ. Nội dung khai báo trong src/app/config.tsx
 export function AppShell({ config }: { config: AppConfig }) {
@@ -29,8 +30,8 @@ export function AppShell({ config }: { config: AppConfig }) {
   }, [variant.id, config.name])
 
   const brand = (
-    <div className="flex items-center gap-2.5">
-      <div className="text-primary ring-primary/20 flex size-10 items-center justify-center rounded-full bg-white ring-2"><config.icon className="size-5" /></div>
+    <div className="flex flex-col gap-3">
+      <div className="rounded-xl bg-white p-2 shadow-sm"><img src={logo} alt="Logo đơn vị" className="mx-auto h-16 w-auto object-contain" /></div>
       <div className="leading-tight">
         <div className="font-semibold">{config.name}</div>
         {config.subtitle && <div className="text-xs opacity-70">{config.subtitle}</div>}
