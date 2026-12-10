@@ -20,7 +20,6 @@ const TO_MAY: { id: ToMay; label: string }[] = [
   { id: "to-may", label: "TỔ MÁY" },
   { id: "chung", label: "Chung" },
 ]
-const VI_DU = ["nhiệt độ ổ", "mất kích từ", "áp lực dầu thấp", "87G"]
 
 /** Kết quả tìm từ máy chủ (đợi người dùng ngừng gõ một chút) */
 function useSearch(query: string, list: Incident[]) {
@@ -53,12 +52,6 @@ function SearchBox() {
         <InputGroupInput className="text-base" placeholder="Gõ tín hiệu báo động: nhiệt độ ổ, mất kích từ, 87G…" value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
-      {!query && (
-        <div className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
-          Thử:
-          {VI_DU.map((v) => <button key={v} type="button" onClick={() => set({ query: v })} className="bg-muted hover:bg-accent rounded-full px-2.5 py-1">{v}</button>)}
-        </div>
-      )}
     </div>
   )
 }
