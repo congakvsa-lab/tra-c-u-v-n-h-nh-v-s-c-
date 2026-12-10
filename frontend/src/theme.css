@@ -1,0 +1,42 @@
+/* Sinh bởi apply-theme.js, không sửa tay */
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource-variable/noto-sans";
+
+body[data-style="a"] {
+  --background: #ECFEFF;
+  --foreground: #164E63;
+  --card: #FFFFFF;
+  --card-foreground: #164E63;
+  --popover: #FFFFFF;
+  --popover-foreground: #164E63;
+  --primary: #0891B2;
+  --primary-foreground: #000000;
+  --secondary: #E8F1F6;
+  --secondary-foreground: #164E63;
+  --muted: #E8F1F6;
+  --muted-foreground: #475569;
+  --accent: #E8F1F6;
+  --accent-foreground: #164E63;
+  --border: #A5F3FC;
+  --input: #A5F3FC;
+  --ring: #0891B2;
+  --destructive: #DC2626;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #164E63;
+  --sidebar-primary: #0891B2;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #E8F1F6;
+  --sidebar-accent-foreground: #164E63;
+  --sidebar-border: #A5F3FC;
+  --sidebar-ring: #0891B2;
+  --app-font: "Noto Sans Variable", system-ui, sans-serif;
+  --app-font-heading: "Be Vietnam Pro", system-ui, sans-serif;
+  color-scheme: light;
+  font-family: var(--app-font);
+}
+body[data-style="a"] :is(h1, h2, h3, [data-slot$="title"]) {
+  font-family: var(--app-font-heading);
+}

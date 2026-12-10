@@ -1,0 +1,18 @@
+import { FilePenLine, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
+import type { AppConfig } from "@/shell/types"
+import { IncidentPage, Lookup } from "./Lookup"
+import { Editor } from "./Editor"
+import { Review } from "./Review"
+
+export const config: AppConfig = {
+  name: "Tra cứu sự cố",
+  subtitle: "Tổ máy H1, H2 · QT-VH-09",
+  icon: Siren,
+  screens: [
+    { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup },
+    { id: "su-co", label: "Xử lý sự cố", icon: TriangleAlert, component: IncidentPage, parent: "tra-cuu" },
+    { id: "bien-soan", label: "Biên soạn", icon: FilePenLine, component: Editor },
+    { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
+  ],
+  variants: [{ id: "a", label: "Chia đôi danh sách", layout: "sidebar" }],
+}
