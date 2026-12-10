@@ -1,5 +1,4 @@
 /* Sinh bởi apply-theme.js, sau đó sửa tay bảng màu theo DESIGN.md */
-@import "@fontsource-variable/open-sans";
 
 body[data-style="a"] {
   /* Bảng màu xanh lam, điểm nhấn đỏ và vàng theo ảnh người dùng gửi (sửa tay, không chạy lại apply-theme.js) */
@@ -31,8 +30,8 @@ body[data-style="a"] {
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: #1E4FB8;
   --sidebar-ring: #3B82F6;
-  --app-font: "Open Sans Variable", system-ui, sans-serif;
-  --app-font-heading: "Open Sans Variable", system-ui, sans-serif;
+  --app-font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --app-font-heading: Arial, "Helvetica Neue", Helvetica, sans-serif;
   color-scheme: light;
   font-family: var(--app-font);
 }
