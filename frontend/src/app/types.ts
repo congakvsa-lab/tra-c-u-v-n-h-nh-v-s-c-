@@ -41,8 +41,40 @@ export type SuCoNhap = {
   tuKhoa: string[]
 }
 
+/** Dấu cần chú ý trên một dòng của bản nháp do AI soạn (R1–R3) */
+export type Flag = {
+  key: string
+  kind: "khong_co_nguon" | "so_lieu_la" | "thieu_buoc"
+  field: string // tinHieu, hienTuong, nguyenNhan, buoc, dienBienNhom, luuY, baoCao
+  index: number | null
+  note: string
+  daSoat: boolean
+}
+
+export const FLAG_LABEL: Record<Flag["kind"], string> = {
+  khong_co_nguon: "Không thấy trong bản gốc",
+  so_lieu_la: "Số liệu không khớp bản gốc",
+  thieu_buoc: "Có thể thiếu bước",
+}
+
+export type LanSoan = {
+  id: number
+  taiLieuId: number
+  tu: number
+  den: number
+  trangThai: "dang-chay" | "xong" | "loi"
+  tong: number
+  daXuLy: number
+  ketQua: { soan?: number[]; da_co?: number[]; khong_phai_su_co?: number[]; bo_sot?: { dieu: number; ly_do: string }[]; tim_thay?: number[] }
+  loi: string | null
+  batDau: string
+  ketThuc: string | null
+}
+
 export type Incident = SuCoNhap & {
   id: number
+  doAi: boolean
+  dau: Flag[]
   trangThai: TrangThai
   nguoiDuyet: string | null
   ngayDuyet: string | null

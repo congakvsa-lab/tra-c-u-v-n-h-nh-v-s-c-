@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import { toast } from "sonner"
-import { FileUp, KeyRound, Lock, LogOut, MoreHorizontal, Pencil, Plus, RefreshCw, Search } from "lucide-react"
+import { FileUp, KeyRound, Lock, LogOut, MoreHorizontal, Pencil, Plus, RefreshCw, Search, Sparkles, TriangleAlert } from "lucide-react"
+import { AiDialog } from "./AiDialog"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -97,30 +98,39 @@ function EditorBody() {
 }
 
 const ALL = "__all"
+const canSoat = (i: Incident) => i.dau.filter((d) => !d.daSoat).length
 function IncidentsTab() {
   const { suCo, heThong, taiLieu, loading } = useBS()
   const [q, setQ] = useState("")
   const [tt, setTt] = useState<string>(ALL)
   const [ht, setHt] = useState<string>(ALL)
   const [add, setAdd] = useState(false)
+  const [ai, setAi] = useState(false)
   const incidents = useMemo(() => suCo ?? [], [suCo])
   const rows = useMemo(() => {
     const nq = bo_dau(q.trim())
     return incidents
       .filter((i) =>
-        (tt === ALL || i.trangThai === tt) &&
+        (tt === ALL || (tt === "chu-y" ? canSoat(i) > 0 : i.trangThai === tt)) &&
         (ht === ALL || i.heThong.includes(Number(ht))) &&
         (!nq || bo_dau(`dieu ${i.dieu} ${i.ten}`).includes(nq)))
       .sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
   }, [incidents, q, tt, ht])
   const count = (t: TrangThai) => incidents.filter((i) => i.trangThai === t).length
   const tl = (id: number) => taiLieu.find((t) => t.id === id)
+  const chuY = incidents.filter((i) => canSoat(i) > 0).length
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted-foreground text-sm">{count("da-duyet")} đã duyệt · {count("nhap")} nháp · {count("het-hieu-luc")} hết hiệu lực</p>
-        <Button onClick={() => setAdd(true)}><Plus /> Thêm sự cố</Button>
+        <p className="text-muted-foreground text-sm">
+          {count("da-duyet")} đã duyệt · {count("nhap")} nháp · {count("het-hieu-luc")} hết hiệu lực
+          {chuY > 0 && <> · <button type="button" className="font-medium text-amber-700 underline-offset-2 hover:underline" onClick={() => setTt("chu-y")}>{chuY} sự cố có dòng cần soát</button></>}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => setAdd(true)}><Plus /> Thêm sự cố</Button>
+          <Button onClick={() => setAi(true)}><Sparkles /> AI soạn từ PDF</Button>
+        </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <InputGroup className="w-full min-w-48 flex-1 sm:max-w-sm">
@@ -132,6 +142,7 @@ function IncidentsTab() {
           <SelectContent>
             <SelectItem value={ALL}>Mọi trạng thái</SelectItem>
             {(Object.keys(TT_LABEL) as TrangThai[]).map((t) => <SelectItem key={t} value={t}>{TT_LABEL[t]}</SelectItem>)}
+            <SelectItem value="chu-y">Có dòng cần soát</SelectItem>
           </SelectContent>
         </Select>
         <Select value={ht} onValueChange={setHt}>
@@ -146,7 +157,7 @@ function IncidentsTab() {
         <Skeleton className="h-64" />
       ) : incidents.length === 0 ? (
         <Empty className="border">
-          <EmptyHeader><EmptyTitle>Chưa có sự cố nào</EmptyTitle><EmptyDescription>Bấm "Thêm sự cố" để nhập tay sự cố đầu tiên.</EmptyDescription></EmptyHeader>
+          <EmptyHeader><EmptyTitle>Chưa có sự cố nào</EmptyTitle><EmptyDescription>Bấm "AI soạn từ PDF" để AI soạn nháp từ quy trình, hoặc "Thêm sự cố" để nhập tay.</EmptyDescription></EmptyHeader>
         </Empty>
       ) : (
         <div className="bg-card rounded-xl border">
@@ -171,7 +182,12 @@ function IncidentsTab() {
                     </div>
                   </TableCell>
                   <TableCell><MucBadge muc={i.muc} /></TableCell>
-                  <TableCell><TrangThaiBadge tt={i.trangThai} /></TableCell>
+                  <TableCell>
+                    <div className="flex flex-col items-start gap-1">
+                      <TrangThaiBadge tt={i.trangThai} />
+                      {canSoat(i) > 0 && <span className="flex items-center gap-1 text-xs text-amber-700"><TriangleAlert className="size-3" />{canSoat(i)} dòng cần soát</span>}
+                    </div>
+                  </TableCell>
                   <TableCell onClick={(e) => e.stopPropagation()}><RowMenu i={i} /></TableCell>
                 </TableRow>
               ))}
@@ -181,6 +197,7 @@ function IncidentsTab() {
         </div>
       )}
       <AddDialog open={add} onOpenChange={setAdd} />
+      <AiDialog open={ai} onOpenChange={setAi} />
     </div>
   )
 }

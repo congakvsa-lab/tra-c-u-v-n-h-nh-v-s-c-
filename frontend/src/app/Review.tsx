@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { toast } from "sonner"
-import { ArrowDown, ArrowLeft, ArrowUp, CheckCheck, Plus, Save, Trash2 } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowUp, Check, CheckCheck, Plus, Save, Trash2, TriangleAlert } from "lucide-react"
+import { createContext, useContext } from "react"
+import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -17,9 +19,30 @@ import { api, ApiError } from "./api"
 import { doiTrangThai, handleErr, replaceSuCo, useBienSoan } from "./bienSoan"
 import { PdfViewer } from "./PdfViewer"
 import { useStore } from "./store"
-import { MUC_LABEL, MUC_ORDER, type Buoc, type HeThong, type Incident, type LuuY, type Muc, type SuCoNhap } from "./types"
+import { FLAG_LABEL, MUC_LABEL, MUC_ORDER, type Buoc, type Flag, type HeThong, type Incident, type LuuY, type Muc, type SuCoNhap } from "./types"
 import { fmtNgay, TrangThaiBadge } from "./common"
 import { RowMenu } from "./Editor"
+
+/** Dấu cần soát của sự cố đang mở (đã lưu) và thao tác "Đã soát" */
+const FlagCtx = createContext<{ flags: Flag[]; soat: (f: Flag) => void; stale: boolean }>({ flags: [], soat: () => undefined, stale: false })
+const flagsAt = (flags: Flag[], field: string, index: number | null) => flags.filter((f) => f.field === field && f.index === index)
+const coDau = (flags: Flag[], field: string, index: number | null) => flagsAt(flags, field, index).some((f) => !f.daSoat)
+
+function FlagBox({ field, index }: { field: string; index: number | null }) {
+  const { flags, soat, stale } = useContext(FlagCtx)
+  return (
+    <>
+      {flagsAt(flags, field, index).map((f) => (
+        <div key={f.key} className={cn("mt-1 flex flex-wrap items-center gap-2 rounded-md px-2 py-1.5 text-xs", f.daSoat ? "bg-muted text-muted-foreground" : "bg-amber-100 text-amber-900")}>
+          <TriangleAlert className="size-3.5" />
+          <span className="font-medium">{FLAG_LABEL[f.kind]}</span>
+          <span>· {f.note}</span>
+          {f.daSoat ? <span className="ml-auto flex items-center gap-1"><Check className="size-3" /> Đã soát</span> : <Button size="xs" variant="outline" className="ml-auto" disabled={stale} title={stale ? "Lưu nháp trước" : undefined} onClick={() => soat(f)}>Đã soát</Button>}
+        </div>
+      ))}
+    </>
+  )
+}
 
 /** Bản đang soạn: mọi bước trong một danh sách, chia Xử lý ngay / tiếp theo bằng số bước đầu */
 type Draft = Omit<SuCoNhap, "xuLyNgay" | "xuLyTiep" | "khongTach"> & {
@@ -142,6 +165,15 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
 
   const n = soNgayCua(d)
   const khongTach = khongTachCua(d)
+  const conSoat = i.dau.filter((f) => !f.daSoat).length
+  const soat = async (f: Flag) => {
+    try {
+      replaceSuCo(await api<Incident>(`/bien-soan/su-co/${i.id}/da-soat`, { body: { key: f.key } }))
+    } catch (e) {
+      handleErr(e)
+    }
+  }
+  const thieu = [...conThieu(body), ...(conSoat ? [`${conSoat} dòng cần soát chưa bấm "Đã soát"`] : [])]
 
   return (
     <div className="flex flex-col gap-4">
@@ -154,6 +186,8 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
             <TrangThaiBadge tt={i.trangThai} />
             {i.nguoiDuyet && <span className="text-muted-foreground">Duyệt: {i.nguoiDuyet}, {fmtNgay(i.ngayDuyet)}</span>}
             {dirty && <Badge className="bg-amber-100 text-amber-900">Chưa lưu</Badge>}
+            {i.doAi && <Badge variant="secondary">AI soạn</Badge>}
+            {conSoat > 0 && <Badge className="bg-amber-100 text-amber-900"><TriangleAlert /> {conSoat} dòng cần soát</Badge>}
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -169,6 +203,8 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
         </div>
       </div>
 
+      {dirty && i.doAi && <p className="text-muted-foreground text-sm">Có thay đổi chưa lưu. Dấu cần soát được kiểm lại sau khi bấm "Lưu nháp".</p>}
+      <FlagCtx.Provider value={{ flags: i.dau, soat: (f) => void soat(f), stale: dirty }}>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-4">
           <Block title="Thông tin chung">
@@ -206,9 +242,10 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
           <Block title="Tín hiệu báo động">
             <Textarea rows={4} value={d.tinHieu.join("\n")} onChange={(e) => up({ tinHieu: e.target.value.split("\n") })} className="font-mono text-xs" />
             <p className="text-muted-foreground mt-1 text-xs">Mỗi tín hiệu một dòng, giữ nguyên chữ trên màn hình. Mã bảo vệ (ví dụ 87G) cũng ghi ở đây.</p>
+            {i.tinHieu.map((t, k) => flagsAt(i.dau, "tinHieu", k).length > 0 && <div key={k} className="mt-2"><p className="text-xs font-medium">Dòng {k + 1}: <code>{t}</code></p><FlagBox field="tinHieu" index={k} /></div>)}
           </Block>
-          <Block title="Hiện tượng"><Lines items={d.hienTuong} onChange={(hienTuong) => up({ hienTuong })} /></Block>
-          <Block title="Nguyên nhân có thể"><Lines items={d.nguyenNhan} onChange={(nguyenNhan) => up({ nguyenNhan })} /></Block>
+          <Block title="Hiện tượng"><Lines field="hienTuong" items={d.hienTuong} onChange={(hienTuong) => up({ hienTuong })} /></Block>
+          <Block title="Nguyên nhân có thể"><Lines field="nguyenNhan" items={d.nguyenNhan} onChange={(nguyenNhan) => up({ nguyenNhan })} /></Block>
           <Block title={khongTach ? "Xử lý (không chia, giữ thứ tự gốc)" : "Xử lý ngay và Xử lý tiếp theo"}>
             <div className="mb-4 flex flex-col gap-3 rounded-md border p-3">
               <label className="flex items-center gap-2 text-sm">
@@ -232,9 +269,9 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
             </div>
             <StepsEdit steps={d.buoc} split={khongTach ? null : n} onChange={(buoc) => up({ buoc })} />
           </Block>
-          <Block title="Diễn biến tự động của nhóm"><Lines items={d.dienBienNhom} onChange={(dienBienNhom) => up({ dienBienNhom })} /></Block>
+          <Block title="Diễn biến tự động của nhóm"><Lines field="dienBienNhom" items={d.dienBienNhom} onChange={(dienBienNhom) => up({ dienBienNhom })} /></Block>
           <Block title="Lưu ý an toàn"><LuuYEdit items={d.luuY} onChange={(luuY) => up({ luuY })} /></Block>
-          <Block title="Báo cáo cho"><Lines items={d.baoCao} onChange={(baoCao) => up({ baoCao })} placeholder="Ví dụ Điều độ viên Quốc gia (A0)" /></Block>
+          <Block title="Báo cáo cho"><Lines field="baoCao" items={d.baoCao} onChange={(baoCao) => up({ baoCao })} placeholder="Ví dụ Điều độ viên Quốc gia (A0)" /></Block>
           <Block title="Từ khóa tìm kiếm">
             <Input value={d.tuKhoa.join(", ")} onChange={(e) => up({ tuKhoa: e.target.value.split(",") })} placeholder="Ví dụ: mất kích từ, loss of excitation" />
             <p className="text-muted-foreground mt-1 text-xs">Cách nhau bằng dấu phẩy. Sự cố khớp từ khóa xếp lên đầu kết quả tìm.</p>
@@ -245,8 +282,9 @@ function Form({ i, heThong, taiLieu, soTrang }: { i: Incident; heThong: HeThong[
           <PdfViewer taiLieuId={d.taiLieuId} page={d.tu || 1} className="h-[70svh] lg:h-[calc(100svh-120px)]" />
         </div>
       </div>
+      </FlagCtx.Provider>
 
-      {approve && <ApproveDialog dieu={d.dieu} lai={daDuyet} thieu={conThieu(body)} busy={busy} onClose={() => setApprove(false)} onApprove={(n) => void doApprove(n)} />}
+      {approve && <ApproveDialog dieu={d.dieu} lai={daDuyet} thieu={thieu} busy={busy} onClose={() => setApprove(false)} onApprove={(n) => void doApprove(n)} />}
     </div>
   )
 }
@@ -268,14 +306,18 @@ const move = <T,>(a: T[], k: number, by: number) => {
 }
 
 /** Danh sách đánh số: mỗi dòng một ô */
-function Lines({ items, onChange, placeholder }: { items: string[]; onChange: (v: string[]) => void; placeholder?: string }) {
+function Lines({ field, items, onChange, placeholder }: { field: string; items: string[]; onChange: (v: string[]) => void; placeholder?: string }) {
+  const { flags } = useContext(FlagCtx)
   return (
     <div className="flex flex-col gap-2">
       {items.map((t, k) => (
-        <div key={k} className="flex gap-2">
-          <span className="text-muted-foreground w-5 pt-2 text-right text-xs tabular-nums">{k + 1}.</span>
-          <Textarea rows={2} value={t} placeholder={placeholder} onChange={(e) => onChange(items.map((x, j) => (j === k ? e.target.value : x)))} className="min-h-0 text-sm" />
-          <Button variant="ghost" size="icon-sm" aria-label="Xóa dòng" onClick={() => onChange(items.filter((_, j) => j !== k))}><Trash2 /></Button>
+        <div key={k}>
+          <div className="flex gap-2">
+            <span className="text-muted-foreground w-5 pt-2 text-right text-xs tabular-nums">{k + 1}.</span>
+            <Textarea rows={2} value={t} placeholder={placeholder} onChange={(e) => onChange(items.map((x, j) => (j === k ? e.target.value : x)))} className={cn("min-h-0 text-sm", coDau(flags, field, k) && "border-amber-500")} />
+            <Button variant="ghost" size="icon-sm" aria-label="Xóa dòng" onClick={() => onChange(items.filter((_, j) => j !== k))}><Trash2 /></Button>
+          </div>
+          <div className="pr-9 pl-7"><FlagBox field={field} index={k} /></div>
         </div>
       ))}
       {items.length === 0 && <p className="text-muted-foreground text-sm">Chưa có. Bản gốc không có mục này thì để trống.</p>}
@@ -285,6 +327,7 @@ function Lines({ items, onChange, placeholder }: { items: string[]; onChange: (v
 }
 
 function LuuYEdit({ items, onChange }: { items: LuuY[]; onChange: (v: LuuY[]) => void }) {
+  const { flags } = useContext(FlagCtx)
   const set = (k: number, p: Partial<LuuY>) => onChange(items.map((x, j) => (j === k ? { ...x, ...p } : x)))
   return (
     <div className="flex flex-col gap-3">
@@ -292,7 +335,8 @@ function LuuYEdit({ items, onChange }: { items: LuuY[]; onChange: (v: LuuY[]) =>
         <div key={k} className="flex gap-2">
           <span className="text-muted-foreground w-5 pt-2 text-right text-xs tabular-nums">{k + 1}.</span>
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <Textarea rows={2} value={l.text} onChange={(e) => set(k, { text: e.target.value })} className="min-h-0 text-sm" />
+            <Textarea rows={2} value={l.text} onChange={(e) => set(k, { text: e.target.value })} className={cn("min-h-0 text-sm", coDau(flags, "luuY", k) && "border-amber-500")} />
+            <FlagBox field="luuY" index={k} />
             <label className="flex items-center gap-2 text-xs"><Checkbox checked={!!l.boSung} onCheckedChange={(v) => set(k, { boSung: !!v })} /> Bổ sung, không có trong quy trình gốc</label>
           </div>
           <Button variant="ghost" size="icon-sm" aria-label="Xóa dòng" onClick={() => onChange(items.filter((_, j) => j !== k))}><Trash2 /></Button>
@@ -306,9 +350,11 @@ function LuuYEdit({ items, onChange }: { items: LuuY[]; onChange: (v: LuuY[]) =>
 
 /** Các bước xử lý theo thứ tự gốc; `split` là số bước thuộc Xử lý ngay (null: không chia) */
 function StepsEdit({ steps, split, onChange }: { steps: Buoc[]; split: number | null; onChange: (v: Buoc[]) => void }) {
+  const { flags } = useContext(FlagCtx)
   const set = (k: number, p: Partial<Buoc>) => onChange(steps.map((x, j) => (j === k ? { ...x, ...p } : x)))
   return (
     <div className="flex flex-col gap-3">
+      <FlagBox field="buoc" index={null} />
       {split !== null && <h3 className="text-primary text-sm font-semibold">Xử lý ngay ({split} bước)</h3>}
       {steps.map((b, k) => (
         <div key={k} className="flex flex-col gap-3">
@@ -317,7 +363,8 @@ function StepsEdit({ steps, split, onChange }: { steps: Buoc[]; split: number | 
             <Input type="number" aria-label="Số bước" value={b.so} onChange={(e) => set(k, { so: Number(e.target.value) })} className="h-8 w-14 px-2 text-center text-xs" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <Input value={b.dieuKien ?? ""} onChange={(e) => set(k, { dieuKien: e.target.value })} placeholder="Điều kiện, ví dụ Nguyên nhân 1 (để trống nếu làm cho mọi trường hợp)" className="h-8 text-xs" />
-              <Textarea rows={3} value={b.text} onChange={(e) => set(k, { text: e.target.value })} className="text-sm" />
+              <Textarea rows={3} value={b.text} onChange={(e) => set(k, { text: e.target.value })} className={cn("text-sm", coDau(flags, "buoc", k) && "border-amber-500")} />
+              <FlagBox field="buoc" index={k} />
             </div>
             <div className="flex flex-col">
               <Button variant="ghost" size="icon-sm" aria-label="Lên" disabled={k === 0} onClick={() => onChange(move(steps, k, -1))}><ArrowUp /></Button>
