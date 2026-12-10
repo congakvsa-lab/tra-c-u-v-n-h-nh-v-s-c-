@@ -30,7 +30,7 @@ export function AppShell({ config }: { config: AppConfig }) {
 
   const brand = (
     <div className="flex items-center gap-2.5">
-      <div className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-lg"><config.icon className="size-5" /></div>
+      <div className="text-primary ring-primary/20 flex size-10 items-center justify-center rounded-full bg-white ring-2"><config.icon className="size-5" /></div>
       <div className="leading-tight">
         <div className="font-semibold">{config.name}</div>
         {config.subtitle && <div className="text-xs opacity-70">{config.subtitle}</div>}

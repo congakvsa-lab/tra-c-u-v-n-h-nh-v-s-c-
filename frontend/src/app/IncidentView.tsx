@@ -37,10 +37,10 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
       <nav className="bg-background/95 sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto px-1 py-2">
         <a href="#xu-ly-ngay" onClick={(e) => jump(e, "xu-ly-ngay")} className="bg-primary text-primary-foreground shrink-0 rounded-full px-3 py-1 text-xs font-medium">{tenXuLy}</a>
         {secs.map((s) => (
-          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-muted shrink-0 rounded-full px-3 py-1 text-xs font-medium">{s.title}</a>
+          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-xs font-medium">{s.title}</a>
         ))}
       </nav>
-      <section id="xu-ly-ngay" className="border-primary rounded-xl border-2 p-4">
+      <section id="xu-ly-ngay" className="border-primary/40 bg-primary/[0.06] rounded-xl border-2 p-4">
         <h2 className="text-primary mb-3 flex items-center gap-2 text-lg font-semibold"><Zap className="size-5" /> {tenXuLy}</h2>
         {i.khongTach && <p className="text-muted-foreground -mt-2 mb-3 text-xs">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
         <Steps steps={i.xuLyNgay} big />

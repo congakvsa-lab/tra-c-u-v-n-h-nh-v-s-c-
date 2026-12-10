@@ -6,32 +6,34 @@
 @import "@fontsource-variable/noto-sans";
 
 body[data-style="a"] {
-  /* Bảng màu người dùng chọn: #0F172A #1E40AF #3B82F6 #E2E8F0 #F8FAFC (sửa tay, không chạy lại apply-theme.js) */
-  --background: #F8FAFC;
+  /* Bảng màu xanh lam, điểm nhấn đỏ và vàng theo ảnh người dùng gửi (sửa tay, không chạy lại apply-theme.js) */
+  --nhan-do: #E31E24;
+  --nhan-vang: #FFC20E;
+  --background: #EEF3FB;
   --foreground: #0F172A;
   --card: #FFFFFF;
   --card-foreground: #0F172A;
   --popover: #FFFFFF;
   --popover-foreground: #0F172A;
-  --primary: #1E40AF;
+  --primary: #1D4ED8;
   --primary-foreground: #FFFFFF;
-  --secondary: #E2E8F0;
+  --secondary: #E3EBF8;
   --secondary-foreground: #0F172A;
-  --muted: #F1F5F9;
+  --muted: #F1F5FB;
   --muted-foreground: #475569;
-  --accent: #E2E8F0;
+  --accent: #E3EBF8;
   --accent-foreground: #0F172A;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
+  --border: #D8E2F1;
+  --input: #CBD7EA;
   --ring: #3B82F6;
   --destructive: #DC2626;
-  --sidebar: #0F172A;
-  --sidebar-foreground: #E2E8F0;
-  --sidebar-primary: #3B82F6;
+  --sidebar: #0D3A9C;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #2563EB;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #1E40AF;
+  --sidebar-accent: #2563EB;
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #1E293B;
+  --sidebar-border: #1E4FB8;
   --sidebar-ring: #3B82F6;
   --app-font: "Noto Sans Variable", system-ui, sans-serif;
   --app-font-heading: "Be Vietnam Pro", system-ui, sans-serif;
@@ -40,4 +42,28 @@ body[data-style="a"] {
 }
 body[data-style="a"] :is(h1, h2, h3, [data-slot$="title"]) {
   font-family: var(--app-font-heading);
+}
+
+/* Thanh bên xanh lam đậm dần, mục đang chọn có vạch đỏ, góc dưới có dải đỏ và vàng */
+body[data-style="a"] [data-slot="sidebar-wrapper"],
+body[data-style="a"] [data-sidebar="sidebar"] {
+  background: linear-gradient(180deg, #0D3A9C 0%, #0A2F85 100%);
+}
+body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: hidden; }
+body[data-style="a"] [data-sidebar="sidebar"]::after {
+  content: ""; position: absolute; left: -20%; right: -20%; bottom: -60px; height: 120px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border-top: 14px solid var(--nhan-do); box-shadow: 0 -12px 0 0 var(--nhan-vang) inset;
+  transform: rotate(-8deg); pointer-events: none; opacity: .95;
+}
+body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: .95rem; }
+body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
+  background: #2563EB; box-shadow: inset 4px 0 0 var(--nhan-do);
+}
+body[data-style="a"] [data-sidebar="menu-button"]:not([data-active="true"]):hover { background: rgb(255 255 255 / .1); }
+/* Đầu trang có vệt đỏ và xanh ở góc phải */
+body[data-style="a"] [data-slot="sidebar-inset"] > header { position: relative; overflow: hidden; background: #fff; }
+body[data-style="a"] [data-slot="sidebar-inset"] > header::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 220px; height: 100%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 0 38%, var(--nhan-do) 38% 46%, transparent 46% 50%, #0D3A9C 50% 100%);
 }
