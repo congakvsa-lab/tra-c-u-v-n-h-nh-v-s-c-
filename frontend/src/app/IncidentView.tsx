@@ -50,8 +50,8 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
           <Card id={s.id} className="group/muc gap-3 py-4">
             <CardHeader className="px-4">
               <CollapsibleTrigger className="flex w-full items-center gap-2 text-left">
-                <CardTitle className="flex flex-1 items-center gap-2 text-base">{s.icon}{s.title}</CardTitle>
-                <ChevronDown className="text-muted-foreground size-4 transition-transform group-data-[state=closed]/muc:-rotate-90" />
+                <CardTitle className="flex flex-1 items-center gap-2 text-base text-[#0D3A9C]">{s.icon}{s.title}</CardTitle>
+                <ChevronDown className="size-4 text-[#0D3A9C] transition-transform group-data-[state=closed]/muc:-rotate-90" />
               </CollapsibleTrigger>
             </CardHeader>
             <CollapsibleContent><CardContent className="px-4">{s.body}</CardContent></CollapsibleContent>
