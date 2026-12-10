@@ -1,4 +1,4 @@
-/* Sinh bởi apply-theme.js, không sửa tay */
+/* Sinh bởi apply-theme.js, sau đó sửa tay bảng màu theo DESIGN.md */
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/500.css";
 @import "@fontsource/be-vietnam-pro/600.css";
@@ -6,32 +6,33 @@
 @import "@fontsource-variable/noto-sans";
 
 body[data-style="a"] {
-  --background: #ECFEFF;
-  --foreground: #164E63;
+  /* Bảng màu người dùng chọn: #0F172A #1E40AF #3B82F6 #E2E8F0 #F8FAFC (sửa tay, không chạy lại apply-theme.js) */
+  --background: #F8FAFC;
+  --foreground: #0F172A;
   --card: #FFFFFF;
-  --card-foreground: #164E63;
+  --card-foreground: #0F172A;
   --popover: #FFFFFF;
-  --popover-foreground: #164E63;
-  --primary: #0891B2;
-  --primary-foreground: #000000;
-  --secondary: #E8F1F6;
-  --secondary-foreground: #164E63;
-  --muted: #E8F1F6;
+  --popover-foreground: #0F172A;
+  --primary: #1E40AF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E2E8F0;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
   --muted-foreground: #475569;
-  --accent: #E8F1F6;
-  --accent-foreground: #164E63;
-  --border: #A5F3FC;
-  --input: #A5F3FC;
-  --ring: #0891B2;
+  --accent: #E2E8F0;
+  --accent-foreground: #0F172A;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #3B82F6;
   --destructive: #DC2626;
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #164E63;
-  --sidebar-primary: #0891B2;
-  --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #E8F1F6;
-  --sidebar-accent-foreground: #164E63;
-  --sidebar-border: #A5F3FC;
-  --sidebar-ring: #0891B2;
+  --sidebar: #0F172A;
+  --sidebar-foreground: #E2E8F0;
+  --sidebar-primary: #3B82F6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1E40AF;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #1E293B;
+  --sidebar-ring: #3B82F6;
   --app-font: "Noto Sans Variable", system-ui, sans-serif;
   --app-font-heading: "Be Vietnam Pro", system-ui, sans-serif;
   color-scheme: light;

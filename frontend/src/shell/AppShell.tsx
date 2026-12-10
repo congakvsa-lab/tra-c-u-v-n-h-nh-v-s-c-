@@ -33,7 +33,7 @@ export function AppShell({ config }: { config: AppConfig }) {
       <div className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-lg"><config.icon className="size-5" /></div>
       <div className="leading-tight">
         <div className="font-semibold">{config.name}</div>
-        {config.subtitle && <div className="text-muted-foreground text-xs">{config.subtitle}</div>}
+        {config.subtitle && <div className="text-xs opacity-70">{config.subtitle}</div>}
       </div>
     </div>
   )
