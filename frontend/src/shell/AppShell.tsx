@@ -39,9 +39,10 @@ export function AppShell({ config }: { config: AppConfig }) {
       </div>
     </div>
   )
-  // Trang trí thanh bên: hình trụ điện mờ và các dải màu xanh, đỏ, vàng ở góc dưới
+  // Trang trí thanh bên: hình trụ điện mờ và các dải màu xanh, đỏ, vàng ở góc dưới.
+  // Lấn ra 0,5rem mỗi bên và phía dưới (phần đệm của khung menu) để sát mép màn hình và sát khung nội dung trắng
   const deco = (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] select-none">
+    <div aria-hidden className="pointer-events-none absolute -inset-x-2 -bottom-2 h-[60%] overflow-hidden select-none">
       {/* Khung giữ trụ điện ở giữa (tỉ lệ ảnh gốc 360x553), xoay 4,4 độ cho trụ thẳng đứng.
           Ảnh đã thêm 500 điểm ảnh bên trái, 300 phía trên và 400 bên phải để dây điện kéo dài ra tới mép thanh menu;
           canh theo góc dưới trái: lùi sang trái 500/360 bề ngang khung. */}

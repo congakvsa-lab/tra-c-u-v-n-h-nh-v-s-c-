@@ -45,7 +45,7 @@ body[data-style="a"] [data-slot="sidebar-wrapper"],
 body[data-style="a"] [data-sidebar="sidebar"] {
   background: linear-gradient(180deg, #0D3A9C 0%, #0A2F85 100%);
 }
-body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: hidden; }
+body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: visible; } /* phần trang trí tự cắt gọn bên trong */
 
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: .95rem; }
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
