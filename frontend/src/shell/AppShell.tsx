@@ -52,7 +52,7 @@ export function AppShell({ config }: { config: AppConfig }) {
       </div>
       <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full">
         {/* mỗi dải: [màu, mép trên bên trái, mép trên bên phải, mép dưới bên trái, mép dưới bên phải]; to ở dưới trái (phần dưới khung bị cắt), nhỏ dần về phải, sát đáy */}
-        {([["#2F6BE8", 124, 100, 158, 106], ["#E31E24", 158, 106, 194, 112], ["#FFC20E", 194, 112, 234, 118]] as const).map(([c, tl, tr, bl, br]) => (
+        {([["#2F6BE8", 124, 100, 158, 106], ["#EE3138", 158, 106, 194, 112], ["#FFC20E", 194, 112, 234, 118]] as const).map(([c, tl, tr, bl, br]) => (
           <path key={c} fill={c} d={`M0 ${tl} Q 90 ${tr + (tl - tr) * 0.2} 260 ${tr} L260 ${br} Q 90 ${br + (bl - br) * 0.2} 0 ${bl} Z`} />
         ))}
         <path fill="#0A2F85" d="M0 234 Q 90 141 260 118 L260 160 L0 160 Z" />
