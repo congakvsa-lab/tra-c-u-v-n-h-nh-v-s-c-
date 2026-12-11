@@ -49,7 +49,8 @@ body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: vi
 
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: .95rem; }
 /* Mục con dưới "Tra cứu" (Tổ máy, Chung, Trạm phân phối) */
-body[data-style="a"] [data-sidebar="menu-sub"] { border-color: rgb(255 255 255 / .25); margin-top: .25rem; }
+body[data-style="a"] [data-sidebar="menu-sub"] { border-left: 0; margin-top: .25rem; margin-right: 0; padding-right: 0; }
+body[data-style="a"] [data-sidebar="menu-sub-button"] > span { white-space: normal; overflow: visible; }
 body[data-style="a"] [data-sidebar="menu-sub-button"] { height: auto; min-height: 2.25rem; font-size: .9rem; color: rgb(255 255 255 / .85); }
 body[data-style="a"] [data-sidebar="menu-sub-button"]:hover { background: rgb(255 255 255 / .1); color: #fff; }
 body[data-style="a"] [data-sidebar="menu-sub-button"][data-active="true"] {
