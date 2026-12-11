@@ -8,7 +8,6 @@ import { Review } from "./Review"
 export const config: AppConfig = {
   name: "Tra cứu vận hành và sự cố",
   subtitle: "Phân xưởng vận hành",
-  subnote: "Nhà máy Thủy điện Đồng Nai 3, 4",
   icon: Siren,
   screens: [
     { id: "tra-cuu", label: "Tra cứu sự cố", icon: Search, component: Lookup, submenu: LookupSubmenu, submenuTitle: "PHÂN HỆ", headerExtra: SyncStatus },
