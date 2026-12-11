@@ -36,7 +36,7 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
       <Header i={i} />
       <nav className="bg-background/95 sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <a href="#xu-ly-ngay" onClick={(e) => jump(e, "xu-ly-ngay")} className="bg-primary text-primary-foreground shrink-0 rounded-full px-3 py-1 text-[13px] font-medium">{tenXuLy}</a>
-        {secs.map((s) => (
+        {secs.filter((s) => s.id !== "trich-dan").map((s) => (
           <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium">{s.short ?? s.title}</a>
         ))}
       </nav>
