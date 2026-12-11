@@ -11,11 +11,11 @@ import { loadTraCuu, useStore } from "./store"
 import { MUC_LABEL, TT_LABEL, type Buoc, type HeThong, type Incident, type Muc, type TaiLieu, type TrangThai } from "./types"
 
 const MUC_TONE: Record<Muc, string> = {
-  // nền đậm theo yêu cầu người dùng để mức sự cố nổi bật
-  "khan-cap": "bg-red-600 text-white",
-  "dung-may": "bg-red-600 text-white",
-  "khong-tai": "bg-amber-400 text-amber-950",
-  "bao-dong": "bg-amber-400 text-amber-950",
+  // bảng màu Công nghiệp – Năng lượng: đỏ cảnh báo HMI, vàng hổ phách
+  "khan-cap": "border-[#FCA5A5] bg-[#FEE2E2] text-[#B91C1C]",
+  "dung-may": "border-[#FCA5A5] bg-[#FEE2E2] text-[#B91C1C]",
+  "khong-tai": "border-[#FCD34D] bg-[#FEF3C7] text-[#B45309]",
+  "bao-dong": "border-[#FCD34D] bg-[#FEF3C7] text-[#B45309]",
 }
 export function MucBadge({ muc }: { muc: Muc | null }) {
   if (!muc) return null
@@ -47,8 +47,8 @@ export function SyncStatus() {
   const { data, online, loading } = useStore()
   return (
     <div className="text-muted-foreground flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-[12px] font-normal">
-      <span className={cn("inline-flex items-center gap-1.5 font-medium", online ? "text-green-700" : "text-red-700")}>
-        <span className={cn("size-2 rounded-full", online ? "bg-green-600" : "bg-red-600")} />
+      <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-medium", online ? "bg-[#DCFCE7] text-[#15803D]" : "bg-[#FEE2E2] text-[#B91C1C]")}>
+        <span className={cn("size-2 rounded-full", online ? "bg-[#16A34A]" : "bg-[#DC2626]")} />
         {online ? "Có kết nối" : "Không có mạng"}
       </span>
       {data && <span>Dữ liệu cập nhật lúc {fmtLuc(data.capNhat)} · {data.suCo.length} sự cố đã duyệt</span>}
@@ -103,8 +103,8 @@ export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
       {steps.map((b, k) => (
         <li key={k} className="flex gap-3">
           <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", big ? "size-8 text-[17px]" : "size-7 text-base")}>{b.so}</span>
-          <div className={cn("min-w-0", big ? "text-[17px] leading-relaxed text-[#0D3A9C]" : "text-base leading-relaxed")}>
-            {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[13px] text-[#0D3A9C]")}>{b.dieuKien}</Badge>}
+          <div className={cn("min-w-0", big ? "text-[17px] leading-relaxed text-foreground" : "text-base leading-relaxed")}>
+            {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[13px] text-foreground")}>{b.dieuKien}</Badge>}
             <p className="whitespace-pre-line">{b.text}</p>
           </div>
         </li>
@@ -160,8 +160,8 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
     body: (
       <div className="flex flex-col gap-2 text-[13px]">
         <p className="font-medium">{trichDan(i, t)}</p>
-        {t && <p className="text-[#0D3A9C]">{t.ten}, hiệu lực {fmtNgay(t.hieuLuc)}</p>}
-        {i.nguoiDuyet && <p className="text-[#0D3A9C]">Đã duyệt: {i.nguoiDuyet}, {fmtNgay(i.ngayDuyet)}</p>}
+        {t && <p className="text-foreground">{t.ten}, hiệu lực {fmtNgay(t.hieuLuc)}</p>}
+        {i.nguoiDuyet && <p className="text-foreground">Đã duyệt: {i.nguoiDuyet}, {fmtNgay(i.ngayDuyet)}</p>}
         <SourceButton i={i} size="sm" className="self-start" />
       </div>
     ),

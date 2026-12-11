@@ -138,11 +138,11 @@ export function Lookup({ variant }: ScreenProps) {
     left = (
       <>
         <div className="flex flex-col gap-2">
-          <h2 className="text-lg font-bold text-[#0D3A9C]">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
+          <h2 className="text-lg font-bold text-foreground">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
           <div className="flex flex-nowrap gap-1.5" role="group" aria-label="Lọc theo mức sự cố">
             {LOC.map((l) => (
               <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
-                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px]", s.loc !== l.id && "text-[#0D3A9C]")} onClick={() => set({ loc: l.id, heThong: null })}>
+                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px]", s.loc !== l.id && "text-foreground")} onClick={() => set({ loc: l.id, heThong: null })}>
                 {l.label}
               </Button>
             ))}
@@ -152,7 +152,7 @@ export function Lookup({ variant }: ScreenProps) {
           <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
             {systems.map((h) => (
               <AccordionItem key={h.id} value={String(h.id)} className="px-3">
-                <AccordionTrigger className="text-[15px] text-[#0D3A9C] [&_svg]:text-[#0D3A9C]"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-[#0D3A9C]">{h.list.length}</Badge></span></AccordionTrigger>
+                <AccordionTrigger className="text-[15px] text-foreground [&_svg]:text-foreground"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-foreground">{h.list.length}</Badge></span></AccordionTrigger>
                 <AccordionContent><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
               </AccordionItem>
             ))}

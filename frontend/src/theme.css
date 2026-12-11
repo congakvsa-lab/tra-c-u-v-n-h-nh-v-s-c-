@@ -2,34 +2,34 @@
 @import "@fontsource-variable/roboto";
 
 body[data-style="a"] {
-  /* Bảng màu xanh lam, điểm nhấn đỏ và vàng theo ảnh người dùng gửi (sửa tay, không chạy lại apply-theme.js) */
+  /* Bảng phối màu Công nghiệp – Năng lượng theo bảng người dùng gửi (sửa tay, không chạy lại apply-theme.js) */
   --nhan-do: #E31E24;
   --nhan-vang: #FFC20E;
-  --background: #EEF3FB;
-  --foreground: #0D3A9C;
+  --background: #F1F5F9;
+  --foreground: #0F172A;
   --card: #FFFFFF;
-  --card-foreground: #0D3A9C;
+  --card-foreground: #0F172A;
   --popover: #FFFFFF;
-  --popover-foreground: #0D3A9C;
-  --primary: #1D4ED8;
+  --popover-foreground: #0F172A;
+  --primary: #1D56B8;
   --primary-foreground: #FFFFFF;
-  --secondary: #E3EBF8;
-  --secondary-foreground: #0D3A9C;
-  --muted: #F1F5FB;
+  --secondary: #E8EEF7;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
   --muted-foreground: #475569;
-  --accent: #E3EBF8;
-  --accent-foreground: #0D3A9C;
-  --border: #D8E2F1;
-  --input: #CBD7EA;
-  --ring: #3B82F6;
+  --accent: #E8EEF7;
+  --accent-foreground: #0F172A;
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #1D56B8;
   --destructive: #DC2626;
-  --sidebar: #0D3A9C;
+  --sidebar: #0F295E;
   --sidebar-foreground: #FFFFFF;
-  --sidebar-primary: #2563EB;
+  --sidebar-primary: #1D56B8;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #2563EB;
+  --sidebar-accent: #1D56B8;
   --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #1E4FB8;
+  --sidebar-border: #24427F;
   --sidebar-ring: #3B82F6;
   --app-font: "Roboto Variable", Arial, sans-serif;
   --app-font-heading: "Roboto Variable", Arial, sans-serif;
@@ -40,23 +40,25 @@ body[data-style="a"] :is(h1, h2, h3, [data-slot$="title"]) {
   font-family: var(--app-font-heading);
 }
 
-/* Thanh bên xanh lam đậm dần, mục đang chọn có vạch đỏ; trụ điện và dải màu vẽ trong AppShell */
+/* Thanh bên xanh navy EVN, gradient dọc nhẹ, mục đang chọn có vạch đỏ; trụ điện và dải màu vẽ trong AppShell */
 body[data-style="a"] [data-slot="sidebar-wrapper"],
 body[data-style="a"] [data-sidebar="sidebar"] {
-  background: linear-gradient(180deg, #0D3A9C 0%, #0A2F85 100%);
+  background: linear-gradient(180deg, #0F295E 0%, #173B82 100%);
 }
 body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: visible; } /* phần trang trí tự cắt gọn bên trong */
 
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: .95rem; }
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
-  background: #2563EB; box-shadow: inset 4px 0 0 var(--nhan-do);
+  background: #1D56B8; box-shadow: inset 4px 0 0 var(--nhan-do);
 }
 body[data-style="a"] [data-sidebar="menu-button"]:not([data-active="true"]):hover { background: rgb(255 255 255 / .1); }
 /* Đầu trang nền trắng, viền dưới mảnh; màu xanh thương hiệu chỉ ở thanh menu trái */
 body[data-style="a"] [data-slot="sidebar-inset"] > header {
-  position: relative; background: #FFFFFF; color: #0D3A9C; border-bottom: 1px solid #E2E8F0;
+  position: relative; background: #FFFFFF; color: #0F172A; border-bottom: 1px solid #E2E8F0; box-shadow: 0 1px 2px rgb(15 23 42 / .04);
 }
-body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger"] { color: #0D3A9C; }
+body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger"] { color: #0F172A; }
+/* Thẻ nội dung trắng, viền mảnh, bóng rất nhẹ */
+body[data-style="a"] [data-slot="card"] { border-color: #E2E8F0; box-shadow: 0 1px 2px rgb(15 23 42 / .04); }
 /* Bo tròn hai góc trên của thanh tiêu đề cho khớp góc bo của khung nội dung (khi có thanh menu bên trái) */
 @media (min-width: 768px) {
   body[data-style="a"] { --bo-goc: 1.5rem; }

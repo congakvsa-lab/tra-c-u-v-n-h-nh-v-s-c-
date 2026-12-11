@@ -16,7 +16,7 @@ function Header({ i }: { i: Incident }) {
         <span>·</span>
         <span>{heThongTen(data?.heThong ?? [], i.heThong)}</span>
       </div>
-      <h1 className="text-left text-[25px] font-semibold leading-tight text-[#0D3A9C]">{i.ten}</h1>
+      <h1 className="text-left text-[25px] font-semibold leading-tight text-foreground">{i.ten}</h1>
       <div className="flex flex-wrap items-center gap-2">
         <MucBadge muc={i.muc} />
         <span className="text-muted-foreground text-[13px]">{trichDan(i, t, false)}</span>
@@ -40,9 +40,9 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
           <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium">{s.short ?? s.title}</a>
         ))}
       </nav>
-      <section id="xu-ly-ngay" className="border-primary/40 bg-primary/[0.06] rounded-xl border-2 p-4">
+      <section id="xu-ly-ngay" className="rounded-xl border-l-4 border-l-[#1D56B8] bg-[#EFF6FF] p-4">
         <h2 className="text-primary mb-3 flex items-center gap-2 text-lg font-semibold"><Zap className="size-5" /> {tenXuLy}</h2>
-        {i.khongTach && <p className="-mt-2 mb-3 text-[13px] text-[#0D3A9C]">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
+        {i.khongTach && <p className="-mt-2 mb-3 text-[13px] text-foreground">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
         <Steps steps={i.xuLyNgay} big />
       </section>
       {secs.map((s) => (
@@ -50,8 +50,8 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
           <Card id={s.id} className="group/muc gap-3 py-4">
             <CardHeader className="px-4">
               <CollapsibleTrigger className="flex w-full items-center gap-2 text-left">
-                <CardTitle className="flex flex-1 items-center gap-2 text-base text-[#0D3A9C]">{s.icon}{s.title}</CardTitle>
-                <ChevronDown className="size-4 text-[#0D3A9C] transition-transform group-data-[state=closed]/muc:-rotate-90" />
+                <CardTitle className="flex flex-1 items-center gap-2 text-base text-foreground">{s.icon}{s.title}</CardTitle>
+                <ChevronDown className="size-4 text-foreground transition-transform group-data-[state=closed]/muc:-rotate-90" />
               </CollapsibleTrigger>
             </CardHeader>
             <CollapsibleContent><CardContent className="px-4">{s.body}</CardContent></CollapsibleContent>
