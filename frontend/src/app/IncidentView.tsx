@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState } from "react"
 import { ChevronDown, Zap } from "lucide-react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Variant } from "@/shell/types"
+import { cn } from "@/lib/utils"
 import { useStore } from "./store"
 import type { Incident } from "./types"
 import { heThongTen, MucBadge, sections, SourceButton, Steps, trichDan } from "./common"
@@ -31,13 +33,37 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
   const t = useStore().data?.taiLieu.find((x) => x.id === i.taiLieuId)
   const secs = sections(i, t)
   const tenXuLy = i.khongTach ? "Xử lý" : "Xử lý ngay"
+  const tabs = [{ id: "xu-ly-ngay", label: tenXuLy }, ...secs.filter((s) => s.id !== "trich-dan").map((s) => ({ id: s.id, label: s.short ?? s.title }))]
+  // Nút đang sáng: mục vừa bấm, hoặc mục đang ở đầu vùng nhìn khi cuộn
+  const [active, setActive] = useState("xu-ly-ngay")
+  const khoa = useRef(0) // tạm không theo dõi cuộn ngay sau khi bấm, để nút vừa bấm giữ sáng
+  const ids = tabs.map((x) => x.id).join(",")
+  useEffect(() => {
+    setActive("xu-ly-ngay")
+    const els = ids.split(",").map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x)
+    const obs = new IntersectionObserver((entries) => {
+      if (Date.now() < khoa.current) return
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+      if (vis[0]) setActive(vis[0].target.id)
+    }, { rootMargin: "-90px 0px -55% 0px" })
+    els.forEach((el) => obs.observe(el))
+    return () => obs.disconnect()
+  }, [i.id, ids])
+  const bam = (e: React.MouseEvent, id: string) => {
+    khoa.current = Date.now() + 900
+    setActive(id)
+    jump(e, id)
+  }
   return (
     <div className="flex flex-col gap-4">
       <Header i={i} />
       <nav className="bg-background/95 sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <a href="#xu-ly-ngay" onClick={(e) => jump(e, "xu-ly-ngay")} className="bg-primary text-primary-foreground shrink-0 rounded-full px-3 py-1 text-[13px] font-medium">{tenXuLy}</a>
-        {secs.filter((s) => s.id !== "trich-dan").map((s) => (
-          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium">{s.short ?? s.title}</a>
+        {tabs.map((x) => (
+          <a key={x.id} href={`#${x.id}`} onClick={(e) => bam(e, x.id)} aria-current={active === x.id ? "true" : undefined}
+            className={cn("shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium transition-colors",
+              active === x.id ? "bg-primary text-primary-foreground border-primary" : "bg-card text-primary hover:bg-accent")}>
+            {x.label}
+          </a>
         ))}
       </nav>
       <section id="xu-ly-ngay" className="rounded-xl border-l-4 border-l-[#1D56B8] bg-[#EFF6FF] p-4">
