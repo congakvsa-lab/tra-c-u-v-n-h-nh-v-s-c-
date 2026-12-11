@@ -182,6 +182,11 @@ def tao_ban_nhap(tl: TaiLieu, dieu: Dieu, ai: dict, he_thong: dict[str, HeThong]
         buoc.append({"so": b.get("so") or len(buoc) + 1, "text": t, **({"dieuKien": b["dieu_kien"].strip()} if (b.get("dieu_kien") or "").strip() else {})})
         if (b.get("nguon") or "").strip():
             nguon[t] = b["nguon"].strip()
+    gon = [logic.bo_lap_dieu_kien(b) for b in buoc]  # bỏ "Nếu do nguyên nhân N:" lặp lại nhãn
+    for cu, moi in zip(buoc, gon):
+        if cu["text"] != moi["text"] and cu["text"] in nguon:
+            nguon[moi["text"]] = nguon.pop(cu["text"])
+    buoc = gon
     ngay, tiep, khong_tach = _so_ngay(buoc)
     dien_bien = list(dieu.dien_bien_nhom)
     return SuCo(

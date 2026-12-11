@@ -112,3 +112,14 @@ def test_tai_lieu(bs, tai_lieu):  # F6
 
 def test_du_lieu_mau_day_du():
     assert sorted(x["dieu"] for x in GD1) == [89, 112, 121, 133, 169, 187]
+
+
+def test_bo_lap_dieu_kien():
+    from app.logic import bo_lap_dieu_kien as f
+    assert f({"so": 2, "text": "Nếu do nguyên nhân 1: kiểm tra CB.", "dieuKien": "Nguyên nhân 1"})["text"] == "Kiểm tra CB."
+    assert f({"so": 3, "text": "Nguyên nhân 2, 3 và 4: Kiểm tra đường truyền", "dieuKien": "Nguyên nhân 2, 3 và 4"})["text"] == "Kiểm tra đường truyền"
+    assert f({"so": 5, "text": "Nếu do nguyên nhân 6. Báo PXSC.", "dieuKien": "Nguyên nhân 6"})["text"] == "Báo PXSC."
+    # không có nhãn, hoặc không có dấu ngắt sau số: giữ nguyên
+    assert f({"so": 1, "text": "Nếu do nguyên nhân 1: kiểm tra."})["text"] == "Nếu do nguyên nhân 1: kiểm tra."
+    assert f({"so": 1, "text": "Nếu do nguyên nhân 1 cho dừng máy.", "dieuKien": "Nguyên nhân 1"})["text"] == "Nếu do nguyên nhân 1 cho dừng máy."
+    assert f({"so": 1, "text": "Nếu do nguyên nhân nghẹt van thì đảo van.", "dieuKien": "Nghẹt van"})["text"] == "Nếu do nguyên nhân nghẹt van thì đảo van."

@@ -67,6 +67,21 @@ def set_cd(db: Session, khoa: str, gia_tri: str) -> None:
         db.add(CaiDat(khoa=khoa, gia_tri=gia_tri))
 
 
+# Đầu bước lặp lại nhãn điều kiện, ví dụ "Nếu do nguyên nhân 1: ..." khi nhãn đã là "Nguyên nhân 1"
+_LAP_NN = re.compile(
+    r"^\s*(?:Nếu do |Nếu |Trường hợp )?(?:các )?nguyên nhân\s+\d+[\d\s,&\-]*(?:(?:và|hoặc)\s+\d+\s*)*[:.;]\s*", re.I)
+
+
+def bo_lap_dieu_kien(buoc: dict) -> dict:
+    """Bỏ phần đầu lặp nhãn "Nguyên nhân …" (từ dấu ":" về trước) trong nội dung bước có nhãn đó"""
+    dk, t = (buoc.get("dieuKien") or "").strip(), buoc.get("text") or ""
+    m = _LAP_NN.match(t) if dk.lower().startswith("nguyên nhân") else None
+    if not m or not t[m.end():].strip():
+        return buoc
+    con = t[m.end():].lstrip()
+    return {**buoc, "text": con[:1].upper() + con[1:]}
+
+
 def danh_dau_cap_nhat(db: Session) -> None:
     """Ghi thời điểm dữ liệu tra cứu thay đổi"""
     set_cd(db, "du_lieu_cap_nhat", now().isoformat(timespec="seconds"))
