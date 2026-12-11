@@ -7,8 +7,8 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/u
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { ScreenProps } from "@/shell/types"
+import { SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from "@/components/ui/sidebar"
+import { go, type ScreenProps } from "@/shell/types"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { openIncident, pick, set, useStore, useTraCuu } from "./store"
@@ -21,6 +21,24 @@ const TO_MAY: { id: ToMay; label: string }[] = [
   { id: "chung", label: "CHUNG" },
   { id: "tram", label: "TRẠM PHÂN PHỐI" },
 ]
+
+/** Ba mục con của "Tra cứu" trên menu trái: bấm mục nào thì danh sách hệ thống của nhóm đó hiện ở trang Tra cứu */
+export function LookupSubmenu() {
+  const s = useStore()
+  // chỉ tô sáng khi đang ở trang Tra cứu hoặc trang xem sự cố (không tô khi đang ở Biên soạn)
+  const dangTraCuu = ["", "tra-cuu", "su-co"].includes(location.hash.slice(1))
+  return (
+    <SidebarMenuSub>
+      {TO_MAY.map((t) => (
+        <SidebarMenuSubItem key={t.id}>
+          <SidebarMenuSubButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { set({ toMay: t.id, heThong: null, query: "" }); go("tra-cuu") }}>
+            <span>{t.label}</span>
+          </SidebarMenuSubButton>
+        </SidebarMenuSubItem>
+      ))}
+    </SidebarMenuSub>
+  )
+}
 
 /** Kết quả tìm từ máy chủ (đợi người dùng ngừng gõ một chút) */
 function useSearch(query: string, list: Incident[]) {
@@ -109,9 +127,7 @@ export function Lookup({ variant }: ScreenProps) {
   else
     left = (
       <>
-        <Tabs value={s.toMay} onValueChange={(v) => set({ toMay: v as ToMay, heThong: null })}>
-          <TabsList className="w-full">{TO_MAY.map((t) => <TabsTrigger key={t.id} value={t.id} className="text-[#0D3A9C]/70 hover:text-[#0D3A9C] data-active:text-[#0D3A9C]">{t.label}</TabsTrigger>)}</TabsList>
-        </Tabs>
+        <h2 className="text-lg font-bold text-[#0D3A9C]">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
         {systems.length ? (
           <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
             {systems.map((h) => (

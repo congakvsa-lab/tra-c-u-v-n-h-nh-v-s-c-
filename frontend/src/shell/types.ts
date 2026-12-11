@@ -10,6 +10,8 @@ export type Screen = {
   parent?: string
   /** Không lên menu (ví dụ đăng nhập) */
   hidden?: boolean
+  /** Mục con hiện ngay dưới mục này trên menu (thành phần do màn hình cung cấp) */
+  submenu?: ComponentType
 }
 export type AppConfig = { name: string; subtitle?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[] }
 

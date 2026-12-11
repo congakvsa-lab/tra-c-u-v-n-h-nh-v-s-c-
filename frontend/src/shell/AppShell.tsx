@@ -80,7 +80,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             <SidebarContent className="relative z-10">
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 {menu.map((s) => (
-                  <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
+                  <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId && !s.submenu} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton>{s.submenu && <s.submenu />}</SidebarMenuItem>
                 ))}
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
             </SidebarContent>
