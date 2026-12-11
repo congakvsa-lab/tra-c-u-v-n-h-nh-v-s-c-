@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react"
 import { api, getPhien, type ApiError } from "./api"
-import type { ToMay, TraCuu } from "./types"
+import type { Muc, ToMay, TraCuu } from "./types"
 import { go } from "@/shell/types"
 
 // Trạng thái dùng chung giữa các màn hình
@@ -13,11 +13,12 @@ type State = {
   toMay: ToMay
   heThong: number | null
   query: string
+  loc: Muc | "tat-ca" // lọc danh sách hệ thống theo mức sự cố
   unlocked: boolean
 }
 let state: State = {
   data: null, loading: false, error: null, online: navigator.onLine,
-  id: Number(sessionStorage.getItem("su-co-dang-mo")) || null, toMay: "to-may", heThong: null, query: "", unlocked: !!getPhien(),
+  id: Number(sessionStorage.getItem("su-co-dang-mo")) || null, toMay: "to-may", heThong: null, query: "", loc: "tat-ca", unlocked: !!getPhien(),
 }
 const listeners = new Set<() => void>()
 export const set = (patch: Partial<State>) => {

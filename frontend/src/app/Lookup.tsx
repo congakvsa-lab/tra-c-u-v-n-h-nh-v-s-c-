@@ -12,7 +12,7 @@ import { go, type ScreenProps } from "@/shell/types"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { loadTraCuu, openIncident, pick, set, useStore, useTraCuu } from "./store"
-import { MUC_LABEL, MUC_ORDER, type Incident, type ToMay } from "./types"
+import { MUC_LABEL, MUC_ORDER, type Incident, type Muc, type ToMay } from "./types"
 import { IncidentRow, SyncBar } from "./common"
 import { IncidentView } from "./IncidentView"
 
@@ -20,6 +20,14 @@ const TO_MAY: { id: ToMay; label: string }[] = [
   { id: "to-may", label: "TỔ MÁY" },
   { id: "chung", label: "CHUNG" },
   { id: "tram", label: "TRẠM PHÂN PHỐI" },
+]
+
+/** Nút lọc danh sách theo mức sự cố, cạnh tên nhóm */
+const LOC: { id: Muc | "tat-ca"; label: string }[] = [
+  { id: "tat-ca", label: "Tất cả" },
+  { id: "khan-cap", label: "Khẩn cấp" },
+  { id: "dung-may", label: "Dừng máy" },
+  { id: "bao-dong", label: "Báo động" },
 ]
 
 /** Ba mục con của "Tra cứu" trên menu trái: bấm mục nào thì danh sách hệ thống của nhóm đó hiện ở trang Tra cứu */
@@ -116,7 +124,8 @@ export function Lookup({ variant }: ScreenProps) {
   const { results, err, busy } = useSearch(s.query, pub)
   const systems = (s.data?.heThong ?? [])
     .filter((h) => h.thuoc === s.toMay)
-    .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id)) }))
+    .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id) && (s.loc === "tat-ca" || i.muc === s.loc)) }))
+    .filter((h) => s.loc === "tat-ca" || h.list.length)
   const current = pub.find((i) => i.id === s.id)
   const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))
 
@@ -127,7 +136,17 @@ export function Lookup({ variant }: ScreenProps) {
   else
     left = (
       <>
-        <h2 className="text-lg font-bold text-[#0D3A9C]">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h2 className="text-lg font-bold text-[#0D3A9C]">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo mức sự cố">
+            {LOC.map((l) => (
+              <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
+                className={cn("h-8 rounded-full px-3 text-[13px]", s.loc !== l.id && "text-[#0D3A9C]")} onClick={() => set({ loc: l.id, heThong: null })}>
+                {l.label}
+              </Button>
+            ))}
+          </div>
+        </div>
         {systems.length ? (
           <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
             {systems.map((h) => (
@@ -138,7 +157,7 @@ export function Lookup({ variant }: ScreenProps) {
             ))}
           </Accordion>
         ) : (
-          <p className="text-muted-foreground text-sm">Chưa có hệ thống nào trong nhóm này.</p>
+          <p className="text-muted-foreground text-sm">{s.loc === "tat-ca" ? "Chưa có hệ thống nào trong nhóm này." : `Nhóm này không có sự cố mức “${MUC_LABEL[s.loc]}”.`}</p>
         )}
       </>
     )
