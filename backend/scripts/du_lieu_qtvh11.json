@@ -1,0 +1,1784 @@
+[
+ {
+  "dieu": 9,
+  "ten": "Sự cố khi khởi động",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 17,
+  "den": 18,
+  "tinHieu": [
+   "Engine fails to start"
+  ],
+  "hienTuong": [
+   "Khi có lệnh khởi động nhưng máy không hoạt động được.",
+   "Sáng đèn “Engine fails to start” tại màn hình điều khiển."
+  ],
+  "nguyenNhan": [
+   "Chưa giải trừ sự cố.",
+   "Nút dừng bị kẹt tiếp điểm không giải trừ.",
+   "Hết dầu.",
+   "Điện áp acquy không đủ."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra khóa chọn lựa khi chạy máy có đúng vị trí chưa (chạy tại chỗ ở vị trí RUN, chạy từ xa ở vị trí AUTO)."
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra và giải trừ các sự cố - Diesel sẵn sàng (ready).",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra và giải trừ nút dừng khẩn cấp.",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 5,
+    "text": "Nếu do nguyên nhân 3: Kiểm tra mức dầu, bổ xung dầu nếu thiếu.",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 6,
+    "text": "Nếu do nguyên nhân 4: Kiểm tra điện áp acquy, nếu thấy không đủ 24±1.2V, kiểm tra MCCB cấp nguồn DC cho acquy.",
+    "dieuKien": "Nguyên nhân 4"
+   },
+   {
+    "so": 7,
+    "text": "Sau khi kiểm tra và khắc phục các sự cố nêu trên nhân viên vận hành cho chạy lại máy"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 10,
+  "ten": "Mức nhiên liệu thấp – “Alarm for low fuel level”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 18,
+  "den": 18,
+  "tinHieu": [
+   "Alarm for low fuel level",
+   "low fuel level"
+  ],
+  "hienTuong": [
+   "Cảnh báo đèn led “low fuel level”."
+  ],
+  "nguyenNhan": [
+   "Thiếu dầu."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra bồn nhiên liệu và bổ sung nếu thiếu."
+   },
+   {
+    "so": 3,
+    "text": "Nếu hết nhiên liệu cho dừng máy."
+   },
+   {
+    "so": 4,
+    "text": "Nếu sau khi bổ sung nhiên liệu mà máy vẫn không khởi động được tiến hành xả khí và bơm dầu bằng tay."
+   },
+   {
+    "so": 5,
+    "text": "Báo PXSC kiểm tra và xử lý"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 11,
+  "ten": "Nhiệt độ nước làm mát cao - “Alarm for high coolant temperate”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 18,
+  "den": 18,
+  "tinHieu": [
+   "Alarm for high coolant temperate",
+   "high coolant temperatel"
+  ],
+  "hienTuong": [
+   "Cảnh báo đèn led “high coolant temperatel”.",
+   "Nhiệt độ dầu, nước làm mát của máy gia tăng."
+  ],
+  "nguyenNhan": [
+   "Mức nước làm mát giảm thấp",
+   "Bộ trao đổi nhiệt bị hỏng làm giảm hiệu suất làm mát của máy"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tình tình trạng bộ trao đổi nhiệt còn tốt hay không. Siết chặt các mặt bích nếu thấy nước làm mát bị rò rỉ, báo SC."
+   },
+   {
+    "so": 3,
+    "text": "Nếu nhiệt độ tiếp tục gia tăng đến giới hạn cho phép (từ 98-105), tiến hành dừng máy."
+   },
+   {
+    "so": 4,
+    "text": "Báo PXSC kiểm tra và xử lý kiểm tra và xử lý"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 12,
+  "ten": "Máy phát không mang tải – “Generating set does not go on load”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 18,
+  "den": 19,
+  "tinHieu": [
+   "Generating set does not go on load"
+  ],
+  "hienTuong": [
+   "Máy chạy nhưng công suất không tăng."
+  ],
+  "nguyenNhan": [
+   "Các MCCB đầu cực máy phát hoặc các MCCB cấp tải chưa đóng.",
+   "Do bộ điều tốc bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra MCCB đầu cực máy phát và các MCCB cấp tải.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Báo PXSC kiểm tra và xử lý.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 13,
+  "ten": "Máy không dừng được bằng tay",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 19,
+  "den": 19,
+  "tinHieu": [],
+  "hienTuong": [
+   "Báo alarm generating set is running after being switch off.",
+   "Máy tiếp tục chạy sau khi đã chuyển khóa điều khiển sang vị trí OFF."
+  ],
+  "nguyenNhan": [
+   "Nút dừng bị sự cố không đóng được tiếp điểm.",
+   "Thời gian làm nguội chưa hết."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Nhấn và kiểm tra lại nút dừng nếu vẫn không dừng được, nhấn nút Emergency. Báo PXSC kiểm tra và xử lý.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Máy dừng khi thời gian làm nguội đã hết hoặc nhấn nút Enter để bỏ qua thời gian làm nguội.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 14,
+  "ten": "Dừng động cơ vì áp lực dầu giảm – “Engine stops due to low oil pressure”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 19,
+  "den": 19,
+  "tinHieu": [
+   "Engine stops due to low oil pressure",
+   "low oil pressure"
+  ],
+  "hienTuong": [
+   "Đèn đỏ sáng “low oil pressure”."
+  ],
+  "nguyenNhan": [
+   "Bơm dầu bôi trơn hỏng.",
+   "Mức dầu bôi trơn thấp."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Nếu nguyên nhân 1: Kiểm tra toàn bộ Diesel: nhiệt độ, đồng hồ áp suất dầu.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Kiểm tra mức dầu bôi trơn nếu thiếu thì bổ sung. Tiến hành chạy lại máy.",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 15,
+  "ten": "Máy dừng vì vượt tốc – “Engine stops due to overspeed”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 19,
+  "den": 20,
+  "tinHieu": [
+   "Engine stops due to overspeed",
+   "overspeed"
+  ],
+  "hienTuong": [
+   "Đèn đỏ sự cố sáng cảnh báo “overspeed”."
+  ],
+  "nguyenNhan": [
+   "Tốc độ máy tăng cao do cắt tải đột ngột.",
+   "Bộ điều chỉnh tốc độ bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1 cho dừng bằng nút khẩn cấp.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Dừng máy và Báo PXSC kiểm tra và xử lý.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 16,
+  "ten": "Máy dừng vì mức nước làm mát giảm thấp – “Engine stops due to low coolant level”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 20,
+  "den": 20,
+  "tinHieu": [
+   "Engine stops due to low coolant level",
+   "low coolant level"
+  ],
+  "hienTuong": [
+   "Sáng đèn đỏ cảnh báo “low coolant level”."
+  ],
+  "nguyenNhan": [
+   "Mức nước làm mát giảm thấp do rò rỉ lâu ngày mà không bổ sung theo định kỳ.",
+   "Bộ trao đổi nhiệt hay đường ống nước vào, nước ra sự cố."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Nếu nguyên nhân 1: Bổ sung nước làm mát.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Kiểm tra bộ trao đổi nhiệt, đường ống nước vào, ra nếu sự cố thì, Báo PXSC kiểm tra và xử lý kiểm tra và xử lý",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 17,
+  "ten": "Máy dừng vì mức nhiên liệu giảm thấp – “Engine stops due to low fuel level”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 20,
+  "den": 20,
+  "tinHieu": [
+   "Engine stops due to low fuel level",
+   "low fuel level"
+  ],
+  "hienTuong": [
+   "Sáng đèn đỏ cảnh báo “low fuel level”."
+  ],
+  "nguyenNhan": [
+   "Mức dầu trong thùng dầu giảm thấp."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra mức dầu trong bồn dầu - nạp bổ sung nếu thiếu."
+   },
+   {
+    "so": 3,
+    "text": "Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 18,
+  "ten": "Máy dừng vì nhiệt độ dầu bôi trơn tăng cao – “Engine stops due to high lube oil temp”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 20,
+  "den": 21,
+  "tinHieu": [
+   "Engine stops due to high lube oil temp",
+   "high lube oil temp"
+  ],
+  "hienTuong": [
+   "Đèn đỏ sáng cảnh báo.",
+   "Ghi sự kiện cảnh báo: “high lube oil temp”."
+  ],
+  "nguyenNhan": [
+   "Mức dầu bôi trơn thấp.",
+   "Chất lượng dầu bôi trơn không tốt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Nếu nguyên nhân 1: Bổ sung dầu bôi trơn nếu thiếu.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Thay dầu bôi trơn nếu thấy chất lượng không tốt.",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 19,
+  "ten": "Bảo vệ sự cố chạm đất",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 21,
+  "den": 21,
+  "tinHieu": [
+   "Earth fault",
+   "DG common warning"
+  ],
+  "hienTuong": [
+   "Dòng điện một trong 3 pha tăng cao đến giá trị tác động.",
+   "Đèn đỏ sáng cảnh báo và ghi sự kiện “Earth fault” tại LCD Display.",
+   "Báo còi và ghi sự kiện “DG common warning” tại OPS.",
+   "Dừng máy phát khẩn cấp."
+  ],
+  "nguyenNhan": [
+   "Chạm đất một trong ba pha stator máy phát hoặc thanh dẫn 400V."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra rơ le bảo vệ chạm đất dò tìm điểm chạm đất khắc phục sự cố, khởi động lại máy phát để kiểm tra."
+   },
+   {
+    "so": 3,
+    "text": "Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 20,
+  "ten": "Điện áp bình Acquy giảm thấp – “Alarm for low battery voltage”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 21,
+  "den": 21,
+  "tinHieu": [
+   "Alarm for low battery voltage",
+   "low battery voltage"
+  ],
+  "hienTuong": [
+   "Sáng đèn vàng cảnh báo.",
+   "Ghi sự kiện cảnh báo: “low battery voltage”."
+  ],
+  "nguyenNhan": [
+   "Cầu chì cấp nguồn cho bộ nạp bị off.",
+   "Bộ nạp bị hỏng.",
+   "Bình acquy bị hỏng.",
+   "Thời gian nạp không đủ."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra cầu chì cấp nguồn cho bộ nạp.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Kiểm tra bộ nạp và theo dõi điện áp, nếu điện áp tiếp tục giảm thì dừng máy phát Diesel.",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu nguyên nhân 3: Kiểm tra bình acquy.",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 5,
+    "text": "Nếu nguyên nhân 4: Tăng thời gian chạy Diesel, kiểm tra điện áp.",
+    "dieuKien": "Nguyên nhân 4"
+   },
+   {
+    "so": 6,
+    "text": "Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "Acquy"
+  ]
+ },
+ {
+  "dieu": 21,
+  "ten": "Nhiệt độ máy tăng cao – “Alarm for approaching high engine temp”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 21,
+  "den": 22,
+  "tinHieu": [
+   "Alarm for approaching high engine temp",
+   "approaching high engine temp"
+  ],
+  "hienTuong": [
+   "Sáng đèn vàng cảnh báo.",
+   "Ghi sự kiện cảnh báo: “approaching high engine temp”."
+  ],
+  "nguyenNhan": [
+   "Máy phát làm việc quá tải trong thời gian dài.",
+   "Bộ trao đổi nhiệt hoạt động không hiệu quả.",
+   "Thiếu nhớt hoặc chất lượng nhớt không đạt.",
+   "Chạm chập hay ngắn mạch giữa các vòng dây."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Nếu nguyên nhân 1: Cắt giảm bớt phụ tải, theo dõi nhiệt độ.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Kiểm tra bộ trao đổi nhiệt.",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu nguyên nhân 3: Kiểm tra mức nhớt, chất lượng nhớt.",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 5,
+    "text": "Nếu nhiệt độ tiếp tục tăng cao đến giới hạn an toàn, cho dừng máy."
+   },
+   {
+    "so": 6,
+    "text": "Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 22,
+  "ten": "Cảnh báo bộ nạp bình bị lỗi – “Alarm for battery charger failure”",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 22,
+  "den": 22,
+  "tinHieu": [
+   "Alarm for battery charger failure",
+   "Battery charger failure"
+  ],
+  "hienTuong": [
+   "Sáng đèn vàng cảnh báo.",
+   "Ghi sự kiện cảnh báo: “Battery charger failure”."
+  ],
+  "nguyenNhan": [
+   "Cầu chì, MCCB cấp nguồn cho bộ nạp bị bật.",
+   "Bộ nạp hoặc bình Acquy bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra cầu chì, MCCB cấp nguồn cho bộ nạp.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra bộ nạp, thông số bình Acquy, nếu máy hoạt động trong thời gian ngắn tiếp tục cho vận hành, sửa chữa bộ nạp sau khi dừng.",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu điện áp ra của bộ nạp giảm thấp cho dừng máy. Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "charger"
+  ]
+ },
+ {
+  "dieu": 23,
+  "ten": "Máy dừng không được ở chế độ chạy tự động",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 22,
+  "den": 22,
+  "tinHieu": [],
+  "hienTuong": [
+   "Máy tiếp tục chạy sau khi có tín hiệu dừng tự động."
+  ],
+  "nguyenNhan": [
+   "Lỗi đường truyền tín hiệu từ xa hoặc mạch điều khiển máy phát."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Dừng bằng tay tại máy phát."
+   },
+   {
+    "so": 2,
+    "text": "Nếu vẫn không dừng được thì nhấn nút Emergency."
+   },
+   {
+    "so": 3,
+    "text": "Báo PXSC kiểm tra và xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 24,
+  "ten": "Nhiệt độ nước làm mát cho động cơ tăng cao",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 22,
+  "den": 23,
+  "tinHieu": [
+   "High Engine Coolant Temperature Shutdown"
+  ],
+  "hienTuong": [
+   "Nhiệt độ nước làm mát tăng cao đến giá trị tác động 107℃.",
+   "Sáng đèn “High Engine Coolant Temperature Shutdown” tại LCD Display."
+  ],
+  "nguyenNhan": [
+   "Mức nước làm mát giảm thấp do lâu ngày không châm nước hoặc do rò rỉ ống dẫn, thùng chứa.",
+   "Chất lượng dầu bôi trơn không tốt, mức dầu bôi trơn thấp làm nhiệt độ dầu bôi trơn tăng cao."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Nếu nguyên nhân 1: Châm nước làm mát nếu thiếu, tiến hành chạy lại máy. Nếu kiểm tra các đường ống, thùng chứa nếu phát hiện rò rỉ. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Châm thêm dầu bôi trơn, thay dầu bôi trơn nếu thiếu. Tiến hành chạy lại máy.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 25,
+  "ten": "Bảo vệ kém tần số",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 23,
+  "den": 23,
+  "tinHieu": [],
+  "hienTuong": [
+   "Tần số máy phát giảm thấp.",
+   "Báo arlam under frequency."
+  ],
+  "nguyenNhan": [
+   "Phụ tải tăng đột ngột bộ điều tốc không đáp ứng kịp.",
+   "Bộ điều tốc máy phát bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Cho chạy lại máy không tải và theo dõi tần số, nếu tốt cho cấp tải. Nếu không tốt thì do bộ điều tốc, báo PXSC. Nếu trong quá trình làm việc tần số giảm có thể cắt bớt một số phụ tải không quan trọng."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 26,
+  "ten": "Bảo vệ quá tần số",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 23,
+  "den": 23,
+  "tinHieu": [],
+  "hienTuong": [
+   "Tần số máy phát tăng cao.",
+   "Báo arlam over frequency."
+  ],
+  "nguyenNhan": [
+   "Do mất tải đột ngột từ hệ thống tự dùng.",
+   "Bộ điều tốc máy phát bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Nếu nguyên nhân 1: Khi khắc phục xong sự cố ở hệ thống tự dùng cho chạy lại máy.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Báo PXSC kiểm tra và xử lý.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 27,
+  "ten": "Bảo vệ kém áp",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 23,
+  "den": 24,
+  "tinHieu": [],
+  "hienTuong": [
+   "Điện áp máy phát giảm thấp đến giá trị tác động 360V (90% Uđm).",
+   "Báo arlam undervoltage."
+  ],
+  "nguyenNhan": [
+   "Quá tải máy phát.",
+   "Bộ AVR máy phát bị lỗi.",
+   "Chạm chập hoặc ngắn mạch stator máy phát và phía thanh dẫn 400V."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Nếu nguyên nhân 1: Cắt bớt một số phụ tải không quan trọng, cho chạy lại máy.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nguyên nhân 2: Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu nguyên nhân 3: Kiểm tra dòng điện, điện áp lúc sự cố, dò tìm điểm sự cố. Nếu phát hiện khắc phục xong sự cố chạy lại máy phát. Nếu không phát hiện. Báo SC.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 28,
+  "ten": "Bảo vệ quá áp",
+  "nhom": "Chương II. VẬN HÀNH HỆ THỐNG TỰ DÙNG – C. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "muc": "bao-dong",
+  "tu": 24,
+  "den": 24,
+  "tinHieu": [],
+  "hienTuong": [
+   "Điện áp máy phát tăng cao đến giá trị tác động 440V (110% Uđm).",
+   "Báo arlam overvoltage."
+  ],
+  "nguyenNhan": [
+   "Do mất tải đột ngột bộ AVR không đáp ứng kịp.",
+   "Bộ AVR máy phát bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo."
+   },
+   {
+    "so": 2,
+    "text": "Cho chạy lại máy không tải và theo dõi điện áp, nếu tốt cho cấp tải. Nếu không tốt do bộ AVR. Báo PXSC"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 35,
+  "ten": "Sự cố role hơi cấp 2 MBA BFT01 (96-2)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – A. NGUỒN TỰ DÙNG NHÀ MÁY ĐANG NHẬN TỪ LƯỚI 22KV",
+  "muc": "khan-cap",
+  "tu": 27,
+  "den": 27,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng nhà máy, máy cắt 483 (485), QBF4 bật",
+   "Sáng đèn “TRIP” trên Relay REX 521."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch, chạm đất cuộn dây MBA.",
+   "Ngắn mạch, chạm đất đoạn cáp từ máy cắt 483 (485) đến máy cắt QFB4.",
+   "Do sự cố quá tải."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi. Tái lập tự dùng."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tổng thể MBA, đoạn cáp từ máy cắt 483 (485) đến máy cắt QFB4 và relay hơi."
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1 & 2: Cô lập MBA Báo PXSC kiểm tra và xử lý. Báo lãnh đạo PXVH, Phó Giám Đốc để cấp điện tự dùng nhà máy từ máy phát diesel. Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó giám đốc.",
+    "dieuKien": "Nguyên nhân 1 & 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 3: Cho phép đóng máy cắt 483 (485) lại. Nếu đóng lại mà máy cắt tiếp tục bật. Án động MBA Báo PXSC kiểm tra và xử lý. Báo lãnh đạo PXVH, Phó Giám Đốc để cấp điện tự dùng nhà máy từ máy phát Diesel.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "96-2",
+   "BFT01",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 36,
+  "ten": "Sự cố quá nhiệt độ dầu MBA BFT01 (26O-2)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – A. NGUỒN TỰ DÙNG NHÀ MÁY ĐANG NHẬN TỪ LƯỚI 22KV",
+  "muc": "khan-cap",
+  "tu": 27,
+  "den": 28,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ tự dùng nhà máy trong trường hợp đang nhận điện từ lưới 22kV. máy cắt 483 (485), QBF4 bật.",
+   "Sáng đèn “TRIP” trên Relay REX 521."
+  ],
+  "nguyenNhan": [
+   "Quá tải MBA trong thời gian dài."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Sa thải bớt phụ tải không quan trọng."
+   },
+   {
+    "so": 3,
+    "text": "Báo Lãnh đạo PXVH, Phó Giám Đốc Công ty để tái lập tự dùng."
+   },
+   {
+    "so": 4,
+    "text": "Theo dõi giới hạn tự dùng và theo dõi thường xuyên nhiệt độ dầu MBA. Nếu phụ tải thấp mà nhiệt độ tăng nhanh gần đến giá trị tác động thì Cô lập MBA Báo PXSC kiểm tra và xử lý. Báo lãnh đạo PXVH, Phó Giám Đốc để cấp điện tự dùng nhà máy từ máy phát Diesel. Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó Giám Đốc."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "26O-2",
+   "BFT01",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 37,
+  "ten": "Van phòng nổ tác động MBA BFT01(63)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – A. NGUỒN TỰ DÙNG NHÀ MÁY ĐANG NHẬN TỪ LƯỚI 22KV",
+  "muc": "khan-cap",
+  "tu": 28,
+  "den": 28,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng nhà máy. Máy cắt 483 (485), QBF4 bật.",
+   "Sáng đèn “TRIP” trên Relay REX 521.",
+   "Báo biến sự cố trên màn hình máy tính P.ĐKTT."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch, chạm đất cuộn dây MBA.",
+   "Hư hỏng cách điện gông từ, cuộn dây gây phóng điện.",
+   "Chất lượng dầu kém gây phóng điện.",
+   "Mạch bảo vệ tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tổng thể MBA và áp lực dầu."
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1,2,3:\n• Cô lập MBA, Báo lãnh đạo PXVH, Phó Giám Đốc để cấp điện tự dùng nhà máy từ máy phát Diesel. Báo PXSC kiểm tra và xử lý.\n• Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó giám đốc.",
+    "dieuKien": "Nguyên nhân 1,2,3"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 4: Báo PXSC kiểm tra và xử lý kiểm tra. Báo Phó Giám Đốc tái lập MBA và tự dùng nhà máy.",
+    "dieuKien": "Nguyên nhân 4"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [
+   {
+    "text": "Nguyên nhân: Áp lực dầu trong máy biến áp tăng cao do:",
+    "boSung": false
+   }
+  ],
+  "baoCao": [],
+  "tuKhoa": [
+   "63",
+   "BFT01",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 38,
+  "ten": "Sự cố quá dòng MBA BFT01 (50/51)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – A. NGUỒN TỰ DÙNG NHÀ MÁY ĐANG NHẬN TỪ LƯỚI 22KV",
+  "muc": "khan-cap",
+  "tu": 28,
+  "den": 29,
+  "tinHieu": [],
+  "hienTuong": [
+   "Máy cắt 483 (485), QFB4 trip.",
+   "Mất tự dùng 22kV cấp cho nhà máy.",
+   "Sáng đèn “TRIP” trên rơ le REX 521."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch cuộn dây MBA BFT01.",
+   "Ngắn mạch đoạn cáp từ MC 483 (485) đến MC QFB4.",
+   "Máy biến áp làm việc quá tải."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Kiểm tra MBA, kiểm tra đoạn cáp từ MC 483 (485) đến MC QFB4, nếu không có bất thường thì báo Lãnh đạo Công ty, Lãnh đạo phân xưởng cho khôi phục lại tự dùng. Nếu phát hiện chạm chập hoặc khi đóng lại không thành công thì báo Lãnh đạo Công ty, Lãnh đạo phân xưởng cho phép cô lập MBA BFT01 và cấp tự dùng từ máy phát Diesel. Báo Phân xưởng Sửa chữa kiểm tra xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50/51",
+   "BFT01",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 39,
+  "ten": "Sự cố đứt chì LBFCO 400-5 (400-6, 400-7,400-8) Nhà Máy Đồng Nai 3",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – A. NGUỒN TỰ DÙNG NHÀ MÁY ĐANG NHẬN TỪ LƯỚI 22KV",
+  "muc": "khan-cap",
+  "tu": 29,
+  "den": 29,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng nhà máy."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch, chạm đất đoạn đường cáp 22KV từ LBFCO400-5(400-6, 400-7, 400-8) đến máy cắt 483;",
+   "Ngắn mạch, chạm đất MBA hoặc đoạn cáp từ máy cắt 483 đến máy cắt QFB4 mà máy cắt 483 không tác động;",
+   "Do sự cố quá tải."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1, 2: Cô lập MBA Báo PXSC kiểm tra và xử lý. Tái lập tự dùng nhà máy bằng máy phát Diesel. Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó giám đốc;",
+    "dieuKien": "Nguyên nhân 1, 2"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 3: Báo PXSC kiểm tra và xử lý thay chì. Tái lập tự dùng từ lưới 22KV.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "400-6, 400-7,400-8"
+  ]
+ },
+ {
+  "dieu": 40,
+  "ten": "Sự cố đứt chì LB FCO 400-8 (400-11, 400-12, 400-13) Nhà Máy Đồng Nai 4",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – A. NGUỒN TỰ DÙNG NHÀ MÁY ĐANG NHẬN TỪ LƯỚI 22KV",
+  "muc": "khan-cap",
+  "tu": 29,
+  "den": 29,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng nhà máy."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch, chạm đất đoạn đường cáp 22kV từ LB FCO 400-8 đến máy cắt 485.",
+   "Ngắn mạch, chạm đất MBA hoặc đoạn cáp từ máy cắt 485 đến máy cắt QFB4 mà máy cắt 485 không tác động.",
+   "Ngắn mạch, chạm đất trên đường dây 22kV các đoạn đường dây từ LB FCO (400-11, 400-12, 400-13) đên máy cắt 485 mà các máy cắt bảo vệ đường dây không tác động.",
+   "Do sự cố quá tải."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1, 2: Cô lập MBA Báo PXSC kiểm tra và xử lý. Tái lập tự dùng nhà máy bằng máy phát Diesel. Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó giám đốc.",
+    "dieuKien": "Nguyên nhân 1, 2"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 3,4: Báo PXSC kiểm tra đường dây, khắc phục sự cố và xử lý thay chì. Tái lập tự dùng từ lưới 22kV.",
+    "dieuKien": "Nguyên nhân 3,4"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "400-11, 400-12, 400-13"
+  ]
+ },
+ {
+  "dieu": 41,
+  "ten": "Sự cố đứt chì LB FCO 400-10 Nhà Máy Đồng Nai 4",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – A. NGUỒN TỰ DÙNG NHÀ MÁY ĐANG NHẬN TỪ LƯỚI 22KV",
+  "muc": "khan-cap",
+  "tu": 29,
+  "den": 30,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng nhà máy, đập tràn, cửa nhận nước."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch, chạm đất đoạn đường dây 22kV từ LBFCO400-10 đến máy cắt 485.",
+   "Ngắn mạch, chạm đất MBA hoặc đoạn cáp từ máy cắt 485 đến máy cắt QFB4 mà máy căt 485 và LBFCO 400-8 không tác động.",
+   "Do sự cố quá tải."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, báo điều độ viên B45, báo Lãnh đạo Công ty."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1 & 2: Cô lập MBA Báo PXSC kiểm tra và xử lý. Tái lập tự dùng nhà máy bằng máy phát Diesel. Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó Giám Đốc và có đề nghị đóng điện trở lại đến điều độ viên B45.",
+    "dieuKien": "Nguyên nhân 1 & 2"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 3: Báo PXSC kiểm tra và xử lý phối hợp với điều độ viên B45 thay chì",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": []
+ },
+ {
+  "dieu": 42,
+  "ten": "Sự cố mất một trong hai nguồn cấp chính từ MBA TD91 hoặc TD92 do sự cố cụm MBA T1, TD91 hoặc MBA T2, TD92 khi tổ máy đang vận hành",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – B. SỰ CỐ MBA TỰ DÙNG TD91, TD92, THANH CÁI TỰ DÙNG",
+  "muc": "dung-may",
+  "tu": 30,
+  "den": 31,
+  "tinHieu": [],
+  "hienTuong": [
+   "Tổ máy H1 (H2) dừng sự cố.",
+   "Trip máy cắt 271, 273, QFB1, 901 (272, 274, QFB2, 902).",
+   "Mất toàn bộ điện tự dùng tổ máy H1(H2).",
+   "Báo biến các sự cố tại máy tính trung tâm."
+  ],
+  "nguyenNhan": [
+   "Sự cố cụm MBA T1, TD91 hoặc MBA T2, TD92."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset chuông báo;"
+   },
+   {
+    "so": 2,
+    "text": "Báo cáo ngay cho A2 các thông tin sau: Tên máy biến áp bị sự cố, rơ le bảo vệ tác động theo tín hiệu chỉ thị tại phòng điều khiển trung tâm."
+   },
+   {
+    "so": 3,
+    "text": "Theo dõi, hỗ trợ dừng các tổ máy (lưu ý Trong qúa trình hỗ trợ dừng tổ máy phải thực hiện cấp ngay nước làm mát lại cho tổ máy thông qua Jetpum, trước khi reset đưa tổ máy về dự phòng cần chụp hình lại các thông tin sự kiện);"
+   },
+   {
+    "so": 4,
+    "text": "Chuyển đổi tự dùng cho TC1 (2) thông qua MC QFB5."
+   },
+   {
+    "so": 5,
+    "text": "Báo cáo sự cố tổ máy cho A0, xác thực lệnh DIM; chụp hình lại các sự kiện diễn ra."
+   },
+   {
+    "so": 6,
+    "text": "Kiểm tra tình trạng thiết bị cụm MBA T1, TD91 (MBA T2, TD92), căn cứ vào tình trạng thiết bị bị cắt khỏi hệ thống và các chức năng bảo vệ tác động khoanh vùng sự cố và báo cáo cấp điều độ có quyền điều khiển cô lập thiết bị bị sự cố ra sửa chữa."
+   },
+   {
+    "so": 7,
+    "text": "Báo cáo Lãnh đạo PXVH, Lãnh đạo Công ty, PXSC, PKT-AT. Thực hiện nhắn tin báo cáo Lãnh đạo TCT và cập nhật thông tin sự cố lên PMIS."
+   },
+   {
+    "so": 8,
+    "text": "Làm báo cáo nhanh gửi đơn vị điều độ có quyền điều khiển và TCT."
+   },
+   {
+    "so": 9,
+    "text": "Thực hiện báo cáo tường trình sự cố gửi Lãnh đạo Công ty, PXVH, PXSC, PKT-AT"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "TD91",
+   "TD92",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 43,
+  "ten": "Sự cố chạm chập thanh cái tự dùng TC1 (TC2) trong trường hợp các tổ máy đang vận hành",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – B. SỰ CỐ MBA TỰ DÙNG TD91, TD92, THANH CÁI TỰ DÙNG",
+  "muc": "khan-cap",
+  "tu": 31,
+  "den": 31,
+  "tinHieu": [],
+  "hienTuong": [
+   "Máy cắt QFB1 (QFB2) mở ra, thanh cái tự dùng TC1 (TC2) mất áp và báo còi;",
+   "Gửi tín hiệu trip các máy cắt lên máy tính P.ĐKTT."
+  ],
+  "nguyenNhan": [
+   "Sự cố ngắn mạch thanh cái tự dùng TC1 (TC2)."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset chuông báo;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra các lỗi mất nguồn thiết bị phụ của tổ máy, trong trường hợp các bộ ATS không tự động chuyển đổi sang lấy nguồn tự thanh cái tự dùng TC2 (TC1) thì nhanh chóng chuyển đổi nguồn bằng tay; kiểm tra hệ thống nước làm mát đảm bảo cung cấp từ Jetpum hoặc từ bơm và các hệ thống khác đảm bảo duy trì vận hành của tổ máy."
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra tình hình thiết bị thực tế tại thanh cái tự dùng TC2 (TC1)."
+   },
+   {
+    "so": 4,
+    "text": "Khi nhận được báo cáo Trưởng ca phân tích xác định sự cố thanh cái tự dùng TC1 (TC2), tiến hành cố lập thanh cái bị sự cố, chuẩn bị các biện pháp an toàn để bàn giao sửa chữa kiểm tra khắc phục."
+   },
+   {
+    "so": 5,
+    "text": "Báo Lãnh đạo PXVH, Lãnh đạo Công ty, PXSC, PKT-AT"
+   },
+   {
+    "so": 6,
+    "text": "Thực hiện báo cáo tường trình sự cố gửi Lãnh đạo Công ty, PXVH, PXSC, PKT-AT."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "TC2"
+  ]
+ },
+ {
+  "dieu": 44,
+  "ten": "Sự cố mất hoàn toàn nguồn tự dùng chính cấp cho nhà máy từ các MBA TD91, TD92 trong trường hợp các tổ máy đang vận hành",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – B. SỰ CỐ MBA TỰ DÙNG TD91, TD92, THANH CÁI TỰ DÙNG",
+  "muc": "dung-may",
+  "tu": 31,
+  "den": 32,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất điện toàn trạm điện phân phối 220kV;",
+   "Máy biến áp T1, T2 mất điện;",
+   "Các tổ máy mất tải đột ngột, gầm lớn và rung;",
+   "Các tổ máy H1, H2 dừng sự cố vượt tốc điện;",
+   "Mất hoàn toàn điện tự dùng AC 400V Nhà máy, các đèn sự cố bật sáng;",
+   "Tủ điều tốc điện báo lỗi mất tín hiệu PT lưới;",
+   "Tại màn hình trung tâm, LCU-1,2 báo lỗi mất nguồn các hệ thống phụ dịch của tổ máy;",
+   "Tại màn hình trung tâm báo mất nguồn đường dây 273, 274."
+  ],
+  "nguyenNhan": [
+   "Do sự cố lưới làm nhảy các máy cắt phía trạm 500kV ĐăkNông (275, 276 đối với Đồng Nai 3; 278, 279 đối với Đồng Nai 4);",
+   "Do ngắn mạch cùng lúc cả hai mạch đường dây 273, 274 (do ngã trụ, đứt dây, cháy rừng …)."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset chuông báo;"
+   },
+   {
+    "so": 2,
+    "text": "Theo dõi, hỗ trợ dừng các tổ máy;"
+   },
+   {
+    "so": 3,
+    "text": "Thực hiện đóng các MC QFB9 để cấp điện tự dùng TC1 và đóng MC QFB10 cấp điện tự dùng TC2 từ lưới 22kV địa phương. Trường hợp lưới 22kV địa phương cũng bị sự cố thì tiến hành khởi động MF Diesel để cấp nguồn tự dùng nhà máy. Sau đó thực hiện cắt các máy cắt phía trạm 220kV (MC 271, 272, 273, 274);"
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo A0, A2 tình hình thiết bị, xác nhận sự cố trên DIM;"
+   },
+   {
+    "so": 5,
+    "text": "Báo cáo Lãnh đạo PXVH, Lãnh đạo Công ty, PXSC, PKT-AT; Nhắn tin báo cáo Lãnh đạo TCT Phát điện 1, nhập thông tin sự cố lên PMIS;"
+   },
+   {
+    "so": 6,
+    "text": "Kiến nghị PXSC kiểm tra toàn bộ máy phát khi có tác động lồng tốc;"
+   },
+   {
+    "so": 7,
+    "text": "Kiểm tra các MBA chính, thiết bị trạm 220kV, ghi nhận lỗi và reset các tín hiệu sự cố phía trạm 220kV để chuẩn bị cho đóng điện lại trạm 220kV;"
+   },
+   {
+    "so": 8,
+    "text": "Sau khi khôi phục tự dùng (lấy nguồn từ lưới địa phương hoặc Diesel), hỗ trợ dừng các tổ máy hoàn toàn, thực hiện chụp lại các sự kiện và reset tín hiệu lỗi các tổ máy;"
+   },
+   {
+    "so": 9,
+    "text": "Nắm bắt các thông tin sự cố thông qua trạm 500kV ĐăkNông, điều độ A2 để biết thông tin sự cố và có hướng cấp nguồn tự dùng từ lưới điện 22kV địa phương trong trường hợp thời gian đóng điện lại trạm kéo dài."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "TD91",
+   "TD92",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 45,
+  "ten": "Sự cố vĩnh cửu ngoài đường dây 22kV",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – B. SỰ CỐ MBA TỰ DÙNG TD91, TD92, THANH CÁI TỰ DÙNG",
+  "muc": "khan-cap",
+  "tu": 32,
+  "den": 32,
+  "tinHieu": [],
+  "hienTuong": [
+   "Sự cố vĩnh cửu ngoài đường dây 22kV như: Thiên tai, cây đổ làm gãy cột điện hoặc đứt dây truyền tải."
+  ],
+  "nguyenNhan": [],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Trong quá trình vận hành nếu xảy ra các sự cố vĩnh cửu ngoài đường dây 22kV như: Thiên tai, cây đổ làm gãy cột điện hoặc đứt dây truyền tải. Trưởng ca phải báo ngay cho điều độ viên B45 về sự cố, Báo lãnh đạo PXSC, Lãnh đạo PXVH, Lãnh đạo công ty để nhanh chóng phối hợp khắc phục sự cố tránh để mất điện trong thời gian dài."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "22kV"
+  ]
+ },
+ {
+  "dieu": 46,
+  "ten": "Relay hơi cấp 2 MBA BFT01 (96-2)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – C. NGUỒN CẤP TỪ NHÀ MÁY LÊN ĐẬP TRÀN – CỬA NHẬN NƯỚC",
+  "muc": "khan-cap",
+  "tu": 32,
+  "den": 33,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng đập tràn, cửa nhận nước. Bật máy cắt QBF4, 485 (483);",
+   "Sáng đèn “TRIP” trên Relay REX 521;",
+   "Báo biến tại máy tính P.ĐKTT."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch, chạm đất cuộn dây MBA;",
+   "Relay hơi tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tổng thể MBA và relay hơi;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1:\n• Cô lập MBA, báo điều độ viên B45 tái lập điện tự dùng đập tràn, cửa nhận nước từ lưới 22kV địa phương, Báo PXSC kiểm tra và xử lý;\n• Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó Giám Đốc;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: Báo PXSC kiểm tra và xử lý kiểm tra. Báo Quản đốc PXVH, Phó Giám Đốc để tái lập MBA sau khi đã khắc phục lỗi mạch bảo vệ.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "96-2",
+   "BFT01",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 47,
+  "ten": "Relay nhiệt độ dầu cấp 2 MBA BFT01 (26O-2)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – C. NGUỒN CẤP TỪ NHÀ MÁY LÊN ĐẬP TRÀN – CỬA NHẬN NƯỚC",
+  "muc": "khan-cap",
+  "tu": 33,
+  "den": 33,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng đập tràn, cửa nhận nước. Bật máy cắt QBF4, 485 (483).",
+   "Sáng đèn “TRIP” trên Relay REX 521."
+  ],
+  "nguyenNhan": [
+   "Quá tải MBA trong thời gian dài."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Báo Quản đốc PXVH, Phó Giám Đốc Công ty để tái lập tự dùng."
+   },
+   {
+    "so": 3,
+    "text": "Theo dõi giới hạn tự dùng và theo dõi thường xuyên nhiệt độ dầu MBA. Nếu phụ tải thấp mà nhiệt độ tăng nhanh gần đến giá trị tác động thì Cô lập MBA Báo PXSC kiểm tra và xử lý. Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó Giám Đốc."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "26O-2",
+   "BFT01",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 48,
+  "ten": "Van phòng nổ tác động (63)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – C. NGUỒN CẤP TỪ NHÀ MÁY LÊN ĐẬP TRÀN – CỬA NHẬN NƯỚC",
+  "muc": "khan-cap",
+  "tu": 33,
+  "den": 33,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng đập tràn, cửa nhận nước. Bật máy cắt QBF4, 485 (483);",
+   "Sáng đèn “TRIP” trên Relay REX 521;",
+   "Báo biến sự cố trên màn hình máy tính P.ĐKTT."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch, chạm đất cuộn dây MBA;",
+   "Hư hỏng cách điện gông từ, cuộn dây gây phóng điện;",
+   "Chất lượng dầu kém gây phóng điện;",
+   "Mạch bảo vệ tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tổng thể MBA và áp lực dầu;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1,2,3:\n• Cô lập MBA, báo điều độ viên B45 tái lập điện tự dùng đập tràn, cửa nhận nước từ lưới 22kV địa phương, Báo PXSC kiểm tra và xử lý kiểm tra sự cố;\n• Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó Giám Đốc;",
+    "dieuKien": "Nguyên nhân 1,2,3"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 4: Báo PXSC kiểm tra và xử lý kiểm tra. Báo Quản đốc PXVH, Phó Giám đốc để tái lập MBA sau khi đã khắc phục lỗi mạch bảo vệ.",
+    "dieuKien": "Nguyên nhân 4"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "63"
+  ]
+ },
+ {
+  "dieu": 49,
+  "ten": "Sự cố quá dòng MBA BFT01 (50/51)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – C. NGUỒN CẤP TỪ NHÀ MÁY LÊN ĐẬP TRÀN – CỬA NHẬN NƯỚC",
+  "muc": "khan-cap",
+  "tu": 33,
+  "den": 34,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng đập tràn, cửa nhận nước. Bật máy cắt QBF4 và 485 (483);",
+   "Sáng đèn “TRIP” trên Relay REX 521."
+  ],
+  "nguyenNhan": [
+   "Ngắn mạch ngoài đường dây 22kV;",
+   "Mạch bảo vệ tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Nếu do nguyên nhân 1: Báo Lãnh đạo PXVH, báo Phó Giám đốc kỹ thuật. Báo PXSC kiểm tra và xử lý kiểm tra xử lý.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 2,
+    "text": "Chỉ tái lập đường dây sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó Giám Đốc."
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: báo pxsc kiểm tra và xử lý kiểm tra. Báo Quản Đốc PXVH, Phó Giám Đốc để tái lập MBA sau khi đã khắc phục lỗi mạch bảo vệ.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50/51",
+   "BFT01",
+   "MBA"
+  ]
+ },
+ {
+  "dieu": 50,
+  "ten": "Bảo vệ quá dòng điện thứ tự không (50N/51N)",
+  "nhom": "Chương IV. XỬ LÝ SỰ CỐ TỰ DÙNG – C. NGUỒN CẤP TỪ NHÀ MÁY LÊN ĐẬP TRÀN – CỬA NHẬN NƯỚC",
+  "muc": "khan-cap",
+  "tu": 34,
+  "den": 34,
+  "tinHieu": [],
+  "hienTuong": [
+   "Mất toàn bộ điện tự dùng đập tràn, cửa nhận nước. Bật máy cắt 483 (485), QFB4.",
+   "Sáng đèn “TRIP” trên Relay REX 521."
+  ],
+  "nguyenNhan": [
+   "Chạm đất phía hạ thế MBA.",
+   "Mạch bảo vệ tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tổng thể MBA, phần cáp và thanh cái hạ thế."
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1:\n• Cô lập MBA, báo điều độ viên B45 tái lập điện tự dùng đập tràn, cửa nhận nước từ lưới 22kV địa phương, Báo PXSC kiểm tra và xử lý.\n• Chỉ tái lập MBA sau khi đã đo kiểm, thử nghiệm xong và được sự cho phép của Phó Giám Đốc.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: Báo PXSC kiểm tra và xử lý kiểm tra. Báo Quản đốc PXVH, Phó Giám Đốc để tái lập MBA sau khi đã khắc phục lỗi mạch bảo vệ.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50N/51N"
+  ]
+ },
+ {
+  "dieu": 56,
+  "ten": "Xử lý sự cố thường gặp của bộ charger",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ HỆ THỐNG DC",
+  "muc": "bao-dong",
+  "tu": 41,
+  "den": 42,
+  "tinHieu": [
+   "AC FAULT",
+   "RECTIFIER MODULE FAULT"
+  ],
+  "hienTuong": [
+   "Lỗi nguồn 400Vac cấp cho các bộ charger:\n– Báo biến “AC FAULT” tại máy tính trung tâm và tại màn hình HMI bộ PSM-E20/ bộ điều khiển SLICRU.\n– Đèn ALM tại các bộ charger sáng",
+   "Sự cố quá nhiệt bộ charger:\n– Bộ charger lỗi bị shutdown.\n– Báo lỗi bộ charger bị sự cố tại màn hình HMI bộ PSM-E20/ bộ điều khiển SLICRU.",
+   "Lỗi module giám sát bộ charger:\n– Báo biến “RECTIFIER MODULE FAULT” tại máy tính trung tâm và tại màn hình HMI bộ PSM-E20\n– Không xem được các thông số các bộ charger.\n– Báo còi"
+  ],
+  "nguyenNhan": [
+   "Lỗi nguồn 400Vac cấp cho các bộ charger:\n1) Do chạm chập, ngắn mạch gây Trip MCB cấp nguồn.\n2) Lỗi quá điện áp/ kém áp đầu vào bộ charger đến giá trị cài đặt.\n3) Do lỗi module giám sát áp.",
+   "Sự cố quá nhiệt bộ charger:\n1) Hiệu suất làm mát kém do vận hành lâu ngày bụi bẩn\n2) Lỗi bộ giám sát nhiệt độ trong bộ PSM-E20/ bộ điều khiển SLICRU. dẫn đến quạt làm mát không chạy",
+   "Lỗi module giám sát bộ charger:\n1) Tiếp điểm giữa module và jack cắm bị lỏng\n2) Hư hỏng module giám sát"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "– Kiểm tra MCB cấp nguồn. Nếu Trip thì cho phép ON lại 01 lần\n• Nếu tốt: Tiếp tục vận hành và thường xuyên theo dõi\n• Nếu không tốt. Tiến hành cô lập. Chuyển sang dùng nguồn Acquy để cấp nguồn cho phụ tải DC. Báo PXSC kiểm tra và xử lý kiểm tra và xử lý.\n– Do điện áp tự dùng cấp vào các bộ charger tăng hoặc giảm quá giá trị cài đặt. Chuyển sang dùng nguồn từ Acquy cấp cho phụ tải DC. Khi điện áp tự dùng bình thường, tiến hành OFFnguồn rồi ON để reset các bộ charger.\n– Dùng đồng hồ đo kiểm tra lại điện áp 3 pha. Nếu bình thường thì xác định do lỗi module nguồn. Tiếp tục vận hành và Báo PXSC kiểm tra và xử lý.",
+    "dieuKien": "Lỗi nguồn 400Vac cấp cho các bộ charger"
+   },
+   {
+    "so": 2,
+    "text": "– Tháo quạt làm mát, tấm chắn bụi vệ sinh sạch sẽ. Bộ charger tự động reset khi nhiệt độ bình thường. Vận hành theo dõi sự làm việc của charger\n– Nguyên nhân 2. Kiểm tra giá trị cài đặt của bộ giám sát nhiệt độ trong bộ PSM-E20/ bộ điều khiển SLICRU., cài đặt lại giá trị thích hợp. Báo PXSC kiểm tra và xử lý.",
+    "dieuKien": "Sự cố quá nhiệt bộ charger"
+   },
+   {
+    "so": 3,
+    "text": "– Nguyên nhân 1: Kiểm tra tiếp điểm giữ jack cắm và module. Nếu lỏng thì tiến hành cắm lại. Nếu tốt tiếp tục vận hành.\n– Nguyên nhân 2: Báo PXSC kiểm tra và xử lý kiểm tra và thay thế module giám sát.",
+    "dieuKien": "Lỗi module giám sát bộ charger"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "charger"
+  ]
+ },
+ {
+  "dieu": 57,
+  "ten": "Sự cố mất nguồn cấp cho một thanh cái TC DC1 (TC DC2) do sự cố tủ chỉnh lưu sô 1 và dàn bình ắc quy số 1 đang tách ra sửa chữa hoặc sự cố tủ chỉnh lưu sô 2 và dàn bình ắc quy số 2 tách ra sửa chữa",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ HỆ THỐNG DC",
+  "muc": "khan-cap",
+  "tu": 42,
+  "den": 43,
+  "tinHieu": [],
+  "hienTuong": [
+   "Báo lỗi mất nguồn TC DC1 (TC DC2) và báo còi;",
+   "Báo lỗi tủ cầu chỉnh lưu số 1 hoặc số 2;",
+   "Báo lỗi nguồn DC tủ rơ le bảo vệ lấy từ TC DC1 (TC DC2);",
+   "Báo lỗi nguồn DC các tủ thiết bị phụ lấy nguồn từ TC DC1 (TC DC2) trong trường hợp các bộ chuyển đổi nguồn AC/DC tại tủ điều khiển bị hỏng"
+  ],
+  "nguyenNhan": [
+   "Lỗi tủ chỉnh lưu số 1 hoặc số 2;",
+   "Sự cố nguồn cấp đầu vào cho tủ chỉnh lưu số 1 hoặc số 2."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố và reset chuông báo;"
+   },
+   {
+    "so": 2,
+    "text": "Tiến hành kiểm tra lỗi nguồn DC các hệ thống của tổ máy đó và kịp thời báo cáo lại trưởng ca;"
+   },
+   {
+    "so": 3,
+    "text": "Nhanh chóng thao tác chuyển nguồn cấp cho TC DC1 hoặc TC DC2."
+   },
+   {
+    "so": 4,
+    "text": "Kiểm tra nguồn DC cấp cho thiết bị nếu có trở lại thì thực hiện reset các lỗi hiện hữu; trong trường hợp sau khi chuyển đổi thanh cái mà nguồn không có trở lại thì thực hiện chuyển nguồn DC cho các hệ thống tại các tủ phân phối nguồn DC APDC5, 1APG5, 2APG5;"
+   },
+   {
+    "so": 5,
+    "text": "Thao tác cô lập tủ chỉnh lưu số 1 hoặc số 2 ra để sửa chữa tiến hành kiểm tra;"
+   },
+   {
+    "so": 6,
+    "text": "Báo cáo Lãnh đạo PXVH, Lãnh đạo Công ty, PXSC, PKT-AT;"
+   },
+   {
+    "so": 7,
+    "text": "Thực hiện báo cáo tường trình sự cố gửi Lãnh đạo Công ty, Lãnh đạo các Phòng/PX và nhập thông tin sự cố lên PMIS."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "TC DC2",
+   "chỉnh lưu",
+   "ắc quy",
+   "TC DC1"
+  ]
+ },
+ {
+  "dieu": 58,
+  "ten": "Sự cố hoàn toàn hai tủ chỉnh lưu trong thời gian lâu dẫn tới nguồn cấp từ bình ắc quy bị suy giảm dần",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ HỆ THỐNG DC",
+  "muc": "khan-cap",
+  "tu": 43,
+  "den": 44,
+  "tinHieu": [],
+  "hienTuong": [
+   "Các tủ chỉnh lưu số 1, số 2 đang được cô lập;",
+   "Dàn bình ắc quy số 1, số 2 báo điện áp giảm thấp."
+  ],
+  "nguyenNhan": [
+   "Quá trình khôi phục lại các dàn tủ chỉnh lưu kéo dài;",
+   "Các dàn bình cấp với tải lớn trong thời gian dài."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Tính toán và xác định thời gian duy trì còn lại của giàn bình, kiểm tra các tải đang cấp nguồn;"
+   },
+   {
+    "so": 2,
+    "text": "Thực hiện cắt các phụ tải DC không cần thiết: Máy tính cấp nguồn từ UPS, đèn sự cố sử dụng DC, nguồn DC cho các tủ khí nén …"
+   },
+   {
+    "so": 3,
+    "text": "Dựa trên thời gian duy trì của nguồn bình tính toán, kiến nghị PXSC, PKT-AT, PKH-VT tập trung nguồn lực xử lý kịp thời đưa các tủ sạc trở lại làm việc sớm nhất trong thời gian dự tính mà bình có khả năng cung cấp;"
+   },
+   {
+    "so": 4,
+    "text": "Thực hiện kiểm tra tình trạng làm việc của tất cả các bộ chuyển đổi nguồn AC/DC tại các tủ điều khiển thiết bị phụ để báo cáo đưa ra phương án thay thế;"
+   },
+   {
+    "so": 5,
+    "text": "Trong trường hợp các tổ máy vẫn đang vận hành, nguồn từ các giàn bình báo thấp mà các tủ sạc vẫn chưa thể đưa vào thì báo cáo A0 xin dừng các tổ máy;"
+   },
+   {
+    "so": 6,
+    "text": "Trưởng ca báo cáo Lãnh đạo PXVH, Lãnh đạo Công ty, PXSC, PKT-AT; nhắn tin báo cáo Lãnh đạo TCT Phát điện 1;"
+   },
+   {
+    "so": 7,
+    "text": "Xác thực lệnh DIM, cập nhật thông tin lên PMIS và làm báo cáo nhanh gửi A0;"
+   },
+   {
+    "so": 8,
+    "text": "Làm bản tường trình gửi Lãnh đạo PXVH, Lãnh đạo Công ty và các Phòng/PX."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "chỉnh lưu",
+   "ắc quy"
+  ]
+ }
+]
