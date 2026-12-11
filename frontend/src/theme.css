@@ -1,8 +1,5 @@
 /* Sinh bởi apply-theme.js, sau đó sửa tay bảng màu theo DESIGN.md */
-@import "@fontsource/be-vietnam-pro/400.css";
-@import "@fontsource/be-vietnam-pro/500.css";
-@import "@fontsource/be-vietnam-pro/600.css";
-@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource-variable/roboto";
 @import "@fontsource-variable/jetbrains-mono";
 
 body[data-style="a"] {
@@ -35,8 +32,8 @@ body[data-style="a"] {
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: #24427F;
   --sidebar-ring: #3B82F6;
-  --app-font: "Be Vietnam Pro", Arial, sans-serif;
-  --app-font-heading: "Be Vietnam Pro", Arial, sans-serif;
+  --app-font: "Roboto Variable", Arial, sans-serif;
+  --app-font-heading: "Roboto Variable", Arial, sans-serif;
   --app-font-mono: "JetBrains Mono Variable", Consolas, monospace;
   color-scheme: light;
   font-family: var(--app-font);
