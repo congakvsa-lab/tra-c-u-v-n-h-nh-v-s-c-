@@ -46,11 +46,14 @@ body[data-style="a"] :is(h1, h2, h3, [data-slot$="title"]) {
 }
 
 /* Thanh bên xanh navy EVN, gradient dọc nhẹ, mục đang chọn có vạch đỏ; trụ điện và dải màu vẽ trong AppShell */
-body[data-style="a"] [data-slot="sidebar-wrapper"],
-body[data-style="a"] [data-sidebar="sidebar"] {
-  background: linear-gradient(180deg, #0F295E 0%, #173B82 100%);
+/* Chỉ tô nền ở khung ngoài (cao bằng màn hình); thanh menu trong suốt để màu liền một mảng tới sát khung nội dung trắng */
+body[data-style="a"] [data-slot="sidebar-wrapper"] {
+  background: linear-gradient(180deg, #0F295E 0%, #173B82 100%) fixed;
 }
-body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: visible; } /* phần trang trí tự cắt gọn bên trong */
+body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: visible; }
+body[data-style="a"] [data-slot="sidebar-inner"] { background: transparent; }
+/* Trên điện thoại menu trượt ra riêng: tự tô nền */
+body[data-style="a"] [data-sidebar="sidebar"][data-mobile="true"] { background: linear-gradient(180deg, #0F295E 0%, #173B82 100%); } /* phần trang trí tự cắt gọn bên trong */
 
 /* Menu: 14px, Medium; mục đang chọn SemiBold, nền trắng mờ 14% */
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: 14px; font-weight: 500; line-height: 1.4; }
