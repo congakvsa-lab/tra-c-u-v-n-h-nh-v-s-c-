@@ -12,6 +12,8 @@ export type Screen = {
   hidden?: boolean
   /** Mục con hiện ngay dưới mục này trên menu (thành phần do màn hình cung cấp) */
   submenu?: ComponentType
+  /** Tiêu đề nhóm của mục con (mục con hiện thành nhóm riêng dưới menu chính) */
+  submenuTitle?: string
   /** Thông tin nhỏ hiện ở bên phải thanh tiêu đề khi đang mở màn hình này */
   headerExtra?: ComponentType
 }

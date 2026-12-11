@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { Toaster } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarSeparator, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig } from "./types"
@@ -46,7 +46,7 @@ export function AppShell({ config }: { config: AppConfig }) {
       {/* Khung giữ trụ điện ở giữa (tỉ lệ ảnh gốc 360x553), xoay 4,4 độ cho trụ thẳng đứng.
           Ảnh đã thêm 700 điểm ảnh bên trái, 700 phía trên và 400 bên phải để dây điện kéo dài ra tới mép thanh menu;
           canh theo góc dưới trái: lùi sang trái 700/360 bề ngang khung, cao (553+700)/553 khung. */}
-      <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[51%] -translate-x-1/2 -rotate-[4.4deg] opacity-40">
+      <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[51%] -translate-x-1/2 -rotate-[4.4deg] opacity-[0.06]">
         <img src={truDien} alt="" className="absolute bottom-0 left-[-194.44%] h-[226.58%] w-auto max-w-none" />
       </div>
       <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full">
@@ -73,20 +73,31 @@ export function AppShell({ config }: { config: AppConfig }) {
   return (
     <TooltipProvider>
       {variant.layout === "sidebar" ? (
-        <SidebarProvider>
+        <SidebarProvider style={{ "--sidebar-width": "240px" } as CSSProperties}>
           <Sidebar variant="inset">
             <SidebarHeader className="relative z-10 p-3">{brand}</SidebarHeader>
             {deco}
             <SidebarContent className="relative z-10">
+              {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 {menu.map((s) => (
-                  <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId && !s.submenu} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton>{s.submenu && <s.submenu />}</SidebarMenuItem>
+                  <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                 ))}
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
+              {/* Nhóm 2: mục con của màn hình (ví dụ các phân hệ thiết bị), ngăn bằng đường kẻ mảnh */}
+              {menu.filter((s) => s.submenu).map((s) => s.submenu && (
+                <div key={s.id}>
+                  <SidebarSeparator className="mx-2 bg-white/[0.12]" />
+                  <SidebarGroup>
+                    {s.submenuTitle && <SidebarGroupLabel className="text-[11px] tracking-wider text-white/60">{s.submenuTitle}</SidebarGroupLabel>}
+                    <SidebarGroupContent><s.submenu /></SidebarGroupContent>
+                  </SidebarGroup>
+                </div>
+              ))}
             </SidebarContent>
           </Sidebar>
           <SidebarInset className="min-w-0">
-            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-2 lg:px-6"><SidebarTrigger /><h1 className="text-lg font-bold sm:text-xl">{config.name}</h1>{switcher}{screen.headerExtra && <div className="-mb-1 ml-auto self-end pr-20"><screen.headerExtra /></div>}</header>
+            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><h1 className="text-lg font-bold sm:text-xl">{config.name}</h1>{switcher}{screen.headerExtra && <div className="ml-auto"><screen.headerExtra /></div>}</header>
             {body}
           </SidebarInset>
         </SidebarProvider>

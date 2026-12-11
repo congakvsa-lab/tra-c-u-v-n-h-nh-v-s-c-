@@ -48,28 +48,15 @@ body[data-style="a"] [data-sidebar="sidebar"] {
 body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: visible; } /* phần trang trí tự cắt gọn bên trong */
 
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: .95rem; }
-/* Mục con dưới "Tra cứu" (Tổ máy, Chung, Trạm phân phối) */
-body[data-style="a"] [data-sidebar="menu-sub"] { border-left: 0; margin-top: .25rem; margin-right: 0; padding-right: 0; }
-body[data-style="a"] [data-sidebar="menu-sub-button"] > span { white-space: normal; overflow: visible; }
-body[data-style="a"] [data-sidebar="menu-sub-button"] { height: auto; min-height: 2.25rem; font-size: .9rem; color: rgb(255 255 255 / .85); }
-body[data-style="a"] [data-sidebar="menu-sub-button"]:hover { background: rgb(255 255 255 / .1); color: #fff; }
-body[data-style="a"] [data-sidebar="menu-sub-button"][data-active="true"] {
-  background: #2563EB; color: #fff; font-weight: 600; box-shadow: inset 4px 0 0 var(--nhan-do);
-}
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
   background: #2563EB; box-shadow: inset 4px 0 0 var(--nhan-do);
 }
 body[data-style="a"] [data-sidebar="menu-button"]:not([data-active="true"]):hover { background: rgb(255 255 255 / .1); }
-/* Đầu trang nền xanh trùng dải xanh ở thanh menu, chữ trắng, vệt đỏ và xanh đậm ở góc phải */
+/* Đầu trang nền trắng, viền dưới mảnh; màu xanh thương hiệu chỉ ở thanh menu trái */
 body[data-style="a"] [data-slot="sidebar-inset"] > header {
-  position: relative; overflow: hidden; background: #2F6BE8; color: #fff; border-color: #2F6BE8;
+  position: relative; background: #FFFFFF; color: #0D3A9C; border-bottom: 1px solid #E2E8F0;
 }
-body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger"] { color: #fff; }
-body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger"]:hover { background: rgb(255 255 255 / .15); }
-body[data-style="a"] [data-slot="sidebar-inset"] > header::after {
-  content: ""; position: absolute; top: 0; right: 0; width: 80px; height: 100%; pointer-events: none;
-  background: linear-gradient(115deg, transparent 0 30%, var(--nhan-do) 30% 51%, transparent 51% 61%, #0D3A9C 61% 100%);
-}
+body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger"] { color: #0D3A9C; }
 /* Bo tròn hai góc trên của thanh tiêu đề cho khớp góc bo của khung nội dung (khi có thanh menu bên trái) */
 @media (min-width: 768px) {
   body[data-style="a"] { --bo-goc: 1.5rem; }

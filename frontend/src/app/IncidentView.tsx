@@ -16,7 +16,7 @@ function Header({ i }: { i: Incident }) {
         <span>·</span>
         <span>{heThongTen(data?.heThong ?? [], i.heThong)}</span>
       </div>
-      <h1 className="text-center text-[25px] font-semibold leading-tight text-[#0D3A9C]">{i.ten}</h1>
+      <h1 className="text-left text-[25px] font-semibold leading-tight text-[#0D3A9C]">{i.ten}</h1>
       <div className="flex flex-wrap items-center gap-2">
         <MucBadge muc={i.muc} />
         <span className="text-muted-foreground text-[13px]">{trichDan(i, t, false)}</span>
@@ -34,10 +34,10 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
   return (
     <div className="flex flex-col gap-4">
       <Header i={i} />
-      <nav className="bg-background/95 sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto px-1 py-2">
+      <nav className="bg-background/95 sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <a href="#xu-ly-ngay" onClick={(e) => jump(e, "xu-ly-ngay")} className="bg-primary text-primary-foreground shrink-0 rounded-full px-3 py-1 text-[13px] font-medium">{tenXuLy}</a>
         {secs.map((s) => (
-          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium">{s.title}</a>
+          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium">{s.short ?? s.title}</a>
         ))}
       </nav>
       <section id="xu-ly-ngay" className="border-primary/40 bg-primary/[0.06] rounded-xl border-2 p-4">

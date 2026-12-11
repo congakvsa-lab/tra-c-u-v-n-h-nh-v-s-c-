@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { BookOpen, ChevronRight, CloudOff, FileText, Megaphone, RefreshCw, ShieldAlert, Wifi } from "lucide-react"
+import { BookOpen, ChevronRight, FileText, Megaphone, RefreshCw, ShieldAlert } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -46,9 +46,10 @@ export const trichDan = (i: Incident, t?: TaiLieu, coDieu = true) =>
 export function SyncStatus() {
   const { data, online, loading } = useStore()
   return (
-    <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-[11px] font-normal text-white/90">
-      <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 font-medium text-white">
-        {online ? <><Wifi className="size-3" /> Có kết nối</> : <><CloudOff className="size-3" /> Không có mạng</>}
+    <div className="text-muted-foreground flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-[12px] font-normal">
+      <span className={cn("inline-flex items-center gap-1.5 font-medium", online ? "text-green-700" : "text-red-700")}>
+        <span className={cn("size-2 rounded-full", online ? "bg-green-600" : "bg-red-600")} />
+        {online ? "Có kết nối" : "Không có mạng"}
       </span>
       {data && <span>Dữ liệu cập nhật lúc {fmtLuc(data.capNhat)} · {data.suCo.length} sự cố đã duyệt</span>}
       {loading && <Spinner className="size-3" />}
@@ -121,13 +122,13 @@ export function NumList({ items }: { items: string[] }) {
 }
 
 /** Các mục của trang sự cố, theo thứ tự trong đặc tả */
-export type Section = { id: string; title: string; icon?: ReactNode; body: ReactNode }
+export type Section = { id: string; title: string; short?: string; icon?: ReactNode; body: ReactNode }
 export function sections(i: Incident, t?: TaiLieu): Section[] {
   const s: Section[] = []
   if (i.tinHieu.length || i.hienTuong.length)
     s.push({
       id: "hien-tuong",
-      title: "Tín hiệu và hiện tượng",
+      title: "Tín hiệu và hiện tượng", short: "Tín hiệu",
       body: (
         <div className="flex flex-col gap-3">
           {i.tinHieu.length > 0 && (
@@ -137,10 +138,10 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
         </div>
       ),
     })
-  if (i.nguyenNhan.length) s.push({ id: "nguyen-nhan", title: "Nguyên nhân có thể", body: <NumList items={i.nguyenNhan} /> })
+  if (i.nguyenNhan.length) s.push({ id: "nguyen-nhan", title: "Nguyên nhân có thể", short: "Nguyên nhân", body: <NumList items={i.nguyenNhan} /> })
   if (!i.khongTach && i.xuLyTiep.length) s.push({ id: "tiep-theo", title: "Xử lý tiếp theo", body: <Steps steps={i.xuLyTiep} /> })
   if (i.dienBienNhom.length)
-    s.push({ id: "dien-bien", title: "Diễn biến tự động của nhóm", body: <>{i.nhom && <p className="text-muted-foreground mb-2 text-[13px]">{i.nhom}</p>}<ul className="flex list-disc flex-col gap-1 pl-5 text-[15px]">{i.dienBienNhom.map((x, k) => <li key={k}>{x}</li>)}</ul></> })
+    s.push({ id: "dien-bien", title: "Diễn biến tự động của nhóm", short: "Diễn biến", body: <>{i.nhom && <p className="text-muted-foreground mb-2 text-[13px]">{i.nhom}</p>}<ul className="flex list-disc flex-col gap-1 pl-5 text-[15px]">{i.dienBienNhom.map((x, k) => <li key={k}>{x}</li>)}</ul></> })
   if (i.luuY.length)
     s.push({
       id: "luu-y", title: "Lưu ý an toàn", icon: <ShieldAlert className="size-4" />,
@@ -154,7 +155,7 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
     s.push({ id: "bao-cao", title: "Báo cáo cho", icon: <Megaphone className="size-4" />, body: <ol className="flex flex-wrap gap-1.5">{i.baoCao.map((b, k) => <li key={k}><Badge variant="outline" className="h-auto py-1">{k + 1}. {b}</Badge></li>)}</ol> })
   s.push({
     id: "trich-dan",
-    title: "Trích dẫn quy trình gốc",
+    title: "Trích dẫn quy trình gốc", short: "Trích dẫn",
     icon: <FileText className="size-4" />,
     body: (
       <div className="flex flex-col gap-2 text-[13px]">

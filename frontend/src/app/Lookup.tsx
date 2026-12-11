@@ -7,7 +7,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/u
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
-import { SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from "@/components/ui/sidebar"
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
 import { go, type ScreenProps } from "@/shell/types"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
@@ -17,9 +17,9 @@ import { IncidentRow, SyncBar } from "./common"
 import { IncidentView } from "./IncidentView"
 
 const TO_MAY: { id: ToMay; label: string }[] = [
-  { id: "to-may", label: "TỔ MÁY" },
-  { id: "chung", label: "CHUNG" },
-  { id: "tram", label: "TRẠM PHÂN PHỐI" },
+  { id: "to-may", label: "Tổ máy (H1, H2)" },
+  { id: "chung", label: "Hệ thống chung" },
+  { id: "tram", label: "Trạm phân phối" },
 ]
 
 /** Nút lọc danh sách theo mức sự cố, cạnh tên nhóm */
@@ -37,15 +37,15 @@ export function LookupSubmenu() {
   // chỉ tô sáng khi đang ở trang Tra cứu hoặc trang xem sự cố (không tô khi đang ở Biên soạn)
   const dangTraCuu = ["", "tra-cuu", "su-co"].includes(location.hash.slice(1))
   return (
-    <SidebarMenuSub>
+    <SidebarMenu>
       {TO_MAY.map((t) => (
-        <SidebarMenuSubItem key={t.id}>
-          <SidebarMenuSubButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { set({ toMay: t.id, heThong: null, query: "" }); go("tra-cuu"); void loadTraCuu() }}>
+        <SidebarMenuItem key={t.id}>
+          <SidebarMenuButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { set({ toMay: t.id, heThong: null, query: "" }); go("tra-cuu"); void loadTraCuu() }}>
             <span>{t.label}</span>
-          </SidebarMenuSubButton>
-        </SidebarMenuSubItem>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       ))}
-    </SidebarMenuSub>
+    </SidebarMenu>
   )
 }
 
@@ -137,12 +137,12 @@ export function Lookup({ variant }: ScreenProps) {
   else
     left = (
       <>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex flex-col gap-2">
           <h2 className="text-lg font-bold text-[#0D3A9C]">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo mức sự cố">
+          <div className="flex flex-nowrap gap-1.5" role="group" aria-label="Lọc theo mức sự cố">
             {LOC.map((l) => (
               <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
-                className={cn("h-8 rounded-full px-3 text-[13px]", s.loc !== l.id && "text-[#0D3A9C]")} onClick={() => set({ loc: l.id, heThong: null })}>
+                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px]", s.loc !== l.id && "text-[#0D3A9C]")} onClick={() => set({ loc: l.id, heThong: null })}>
                 {l.label}
               </Button>
             ))}
@@ -166,7 +166,7 @@ export function Lookup({ variant }: ScreenProps) {
   return (
     <div className="flex flex-col gap-3">
       <SyncBar />
-      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[370px_minmax(0,960px)]">
         <div className="flex flex-col gap-3">
           <SearchBox />
           {left}
