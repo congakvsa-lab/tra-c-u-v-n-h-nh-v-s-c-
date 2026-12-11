@@ -46,7 +46,7 @@ export const trichDan = (i: Incident, t?: TaiLieu, coDieu = true) =>
 export function SyncStatus() {
   const { data, online, loading } = useStore()
   return (
-    <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-[12px] font-normal text-white/90">
+    <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-[11px] font-normal text-white/90">
       <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 font-medium text-white">
         {online ? <><Wifi className="size-3" /> Có kết nối</> : <><CloudOff className="size-3" /> Không có mạng</>}
       </span>
