@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react"
 import { Toaster } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarSeparator, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig } from "./types"
@@ -85,12 +85,11 @@ export function AppShell({ config }: { config: AppConfig }) {
                   <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                 ))}
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
-              {/* Nhóm 2: mục con của màn hình (ví dụ các phân hệ thiết bị), ngăn bằng đường kẻ mảnh */}
+              {/* Nhóm 2: mục con của màn hình (ví dụ các phân hệ thiết bị), có tiêu đề nhóm nhỏ */}
               {menu.filter((s) => s.submenu).map((s) => s.submenu && (
                 <div key={s.id}>
-                  <SidebarSeparator className="mx-2 bg-white/[0.12]" />
                   <SidebarGroup>
-                    {s.submenuTitle && <SidebarGroupLabel className="text-[11px] tracking-wider text-white/60">{s.submenuTitle}</SidebarGroupLabel>}
+                    {s.submenuTitle && <SidebarGroupLabel className="text-[11px] font-bold tracking-wider text-white/80">{s.submenuTitle}</SidebarGroupLabel>}
                     <SidebarGroupContent><s.submenu /></SidebarGroupContent>
                   </SidebarGroup>
                 </div>
