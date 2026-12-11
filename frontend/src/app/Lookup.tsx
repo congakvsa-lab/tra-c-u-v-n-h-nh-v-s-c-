@@ -27,7 +27,7 @@ const LOC: { id: Muc | "tat-ca"; label: string }[] = [
   { id: "tat-ca", label: "Tất cả" },
   { id: "khan-cap", label: "Khẩn cấp" },
   { id: "dung-may", label: "Dừng máy" },
-  { id: "khong-tai", label: "Noload" },
+  { id: "khong-tai", label: "Không tải" },
 ]
 
 /** Ba mục con của "Tra cứu" trên menu trái: bấm mục nào thì danh sách hệ thống của nhóm đó hiện ở trang Tra cứu */
