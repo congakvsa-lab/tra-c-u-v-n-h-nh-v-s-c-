@@ -47,7 +47,7 @@ export function AppShell({ config }: { config: AppConfig }) {
       {/* Khung giữ trụ điện ở giữa (tỉ lệ ảnh gốc 360x553), xoay 4,4 độ cho trụ thẳng đứng.
           Ảnh đã thêm 700 điểm ảnh bên trái, 700 phía trên và 400 bên phải để dây điện kéo dài ra tới mép thanh menu;
           canh theo góc dưới trái: lùi sang trái 700/360 bề ngang khung, cao (553+700)/553 khung. */}
-      <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[51%] -translate-x-1/2 -rotate-[4.4deg] opacity-[0.06]">
+      <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[51%] -translate-x-1/2 -rotate-[4.4deg] opacity-30">
         <img src={truDien} alt="" className="absolute bottom-0 left-[-194.44%] h-[226.58%] w-auto max-w-none" />
       </div>
       <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full">
