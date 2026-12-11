@@ -17,7 +17,7 @@ export type Screen = {
   /** Thông tin nhỏ hiện ở bên phải thanh tiêu đề khi đang mở màn hình này */
   headerExtra?: ComponentType
 }
-export type AppConfig = { name: string; subtitle?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[] }
+export type AppConfig = { name: string; subtitle?: string; subnote?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[] }
 
 /** Chuyển màn hình từ bất kỳ đâu */
 export const go = (screenId: string) => { location.hash = screenId }

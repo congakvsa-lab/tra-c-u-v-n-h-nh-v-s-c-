@@ -33,9 +33,10 @@ export function AppShell({ config }: { config: AppConfig }) {
   const brand = (
     <div className="flex flex-col gap-3">
       <img src={logo} alt="Logo đơn vị" className="mx-auto h-24 w-auto object-contain" />
-      <div className="text-center leading-tight">
-        {/* dưới logo ghi tên đơn vị (subtitle) nếu có, không thì ghi tên ứng dụng */}
-        <div className="font-semibold">{config.subtitle ?? config.name}</div>
+      <div className="px-1 text-left">
+        {/* dưới logo ghi tên đơn vị (subtitle) nếu có, không thì ghi tên ứng dụng; dòng phụ nhỏ màu xanh nhạt */}
+        <div className="text-[14px] leading-[1.3] font-bold">{config.subtitle ?? config.name}</div>
+        {config.subnote && <div className="mt-0.5 text-[12px] leading-[1.3] text-[#93C5FD]">{config.subnote}</div>}
       </div>
     </div>
   )
@@ -97,7 +98,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             </SidebarContent>
           </Sidebar>
           <SidebarInset className="min-w-0">
-            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><h1 className="text-lg font-bold sm:text-xl">{config.name}</h1>{switcher}{screen.headerExtra && <div className="ml-auto"><screen.headerExtra /></div>}</header>
+            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><h1 className="text-[16px] leading-[1.4] font-semibold text-[#0F172A]">{config.name}</h1>{switcher}{screen.headerExtra && <div className="ml-auto"><screen.headerExtra /></div>}</header>
             {body}
           </SidebarInset>
         </SidebarProvider>

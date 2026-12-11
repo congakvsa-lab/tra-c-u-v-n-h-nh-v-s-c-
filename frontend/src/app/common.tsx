@@ -102,8 +102,8 @@ export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
     <ol className="flex flex-col gap-3">
       {steps.map((b, k) => (
         <li key={k} className="flex gap-3">
-          <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", big ? "size-8 text-[17px]" : "size-7 text-base")}>{b.so}</span>
-          <div className={cn("min-w-0", big ? "text-[17px] leading-relaxed text-foreground" : "text-base leading-relaxed")}>
+          <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", "size-7 text-[14px]")}>{b.so}</span>
+          <div className={cn("min-w-0", "text-[15px] leading-[1.6] font-normal text-foreground")}>
             {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[13px] text-foreground")}>{b.dieuKien}</Badge>}
             <p className="whitespace-pre-line">{b.text}</p>
           </div>
@@ -132,7 +132,7 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
       body: (
         <div className="flex flex-col gap-3">
           {i.tinHieu.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">{i.tinHieu.map((x, k) => <code key={k} className="bg-muted rounded px-1.5 py-0.5 text-[13px]">{x}</code>)}</div>
+            <div className="flex flex-wrap gap-1.5">{i.tinHieu.map((x, k) => <code key={k} className="rounded-[6px] border border-[#CBD5E1] bg-[#F1F5F9] px-1.5 py-0.5 font-[family-name:var(--app-font-mono)] text-[12.5px] leading-[1.4] font-medium">{x}</code>)}</div>
           )}
           {i.hienTuong.length > 0 && <NumList items={i.hienTuong} />}
         </div>

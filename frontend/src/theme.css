@@ -1,5 +1,9 @@
 /* Sinh bởi apply-theme.js, sau đó sửa tay bảng màu theo DESIGN.md */
-@import "@fontsource-variable/roboto";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource-variable/jetbrains-mono";
 
 body[data-style="a"] {
   /* Bảng phối màu Công nghiệp – Năng lượng theo bảng người dùng gửi (sửa tay, không chạy lại apply-theme.js) */
@@ -31,8 +35,9 @@ body[data-style="a"] {
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: #24427F;
   --sidebar-ring: #3B82F6;
-  --app-font: "Roboto Variable", Arial, sans-serif;
-  --app-font-heading: "Roboto Variable", Arial, sans-serif;
+  --app-font: "Be Vietnam Pro", Arial, sans-serif;
+  --app-font-heading: "Be Vietnam Pro", Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono Variable", Consolas, monospace;
   color-scheme: light;
   font-family: var(--app-font);
 }
@@ -47,9 +52,10 @@ body[data-style="a"] [data-sidebar="sidebar"] {
 }
 body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: visible; } /* phần trang trí tự cắt gọn bên trong */
 
-body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: .95rem; }
+/* Menu: 14px, Medium; mục đang chọn SemiBold, nền trắng mờ 14% */
+body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: 14px; font-weight: 500; line-height: 1.4; }
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
-  background: #1D56B8; box-shadow: inset 4px 0 0 var(--nhan-do);
+  font-weight: 600; background: rgb(255 255 255 / .14); box-shadow: inset 4px 0 0 var(--nhan-do);
 }
 body[data-style="a"] [data-sidebar="menu-button"]:not([data-active="true"]):hover { background: rgb(255 255 255 / .1); }
 /* Đầu trang nền trắng, viền dưới mảnh; màu xanh thương hiệu chỉ ở thanh menu trái */
