@@ -42,19 +42,26 @@ export const trichDan = (i: Incident, t?: TaiLieu, coDieu = true) =>
   [t && `${t.maHieu} lần ${t.lan}`, coDieu && `Điều ${i.dieu}`, i.tu && `trang ${trangText(i)}`].filter(Boolean).join(" · ")
 
 /** Dòng trạng thái dữ liệu: thời điểm cập nhật và nhãn mất mạng */
+/** Trạng thái mạng và thời điểm dữ liệu, chữ nhỏ trên thanh tiêu đề xanh */
+export function SyncStatus() {
+  const { data, online, loading } = useStore()
+  return (
+    <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-[12px] font-normal text-white/90">
+      <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 font-medium text-white">
+        {online ? <><Wifi className="size-3" /> Có kết nối</> : <><CloudOff className="size-3" /> Không có mạng</>}
+      </span>
+      {data && <span>Dữ liệu cập nhật lúc {fmtLuc(data.capNhat)} · {data.suCo.length} sự cố đã duyệt</span>}
+      {loading && <Spinner className="size-3" />}
+    </div>
+  )
+}
+
+/** Báo lỗi tải dữ liệu (trạng thái mạng nằm trên thanh tiêu đề) */
 export function SyncBar({ className }: { className?: string }) {
-  const { data, online, loading, error } = useStore()
+  const { loading, error } = useStore()
+  if (!error || loading) return null
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
-        {online ? (
-          <Badge variant="secondary" className="gap-1"><Wifi /> Có kết nối</Badge>
-        ) : (
-          <Badge variant="outline" className="gap-1"><CloudOff /> Không có mạng</Badge>
-        )}
-        {data && <span>Dữ liệu cập nhật lúc {fmtLuc(data.capNhat)} · {data.suCo.length} sự cố đã duyệt</span>}
-        {loading && <Spinner className="size-3.5" />}
-      </div>
       {error && !loading && (
         <Alert>
           <AlertTitle>Chưa tải được dữ liệu</AlertTitle>

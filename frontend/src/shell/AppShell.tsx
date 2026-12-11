@@ -86,7 +86,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             </SidebarContent>
           </Sidebar>
           <SidebarInset className="min-w-0">
-            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-2 lg:px-6"><SidebarTrigger /><h1 className="text-lg font-bold sm:text-xl">{config.name}</h1>{switcher}</header>
+            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-2 lg:px-6"><SidebarTrigger /><h1 className="text-lg font-bold sm:text-xl">{config.name}</h1>{switcher}{screen.headerExtra && <div className="ml-auto pr-20"><screen.headerExtra /></div>}</header>
             {body}
           </SidebarInset>
         </SidebarProvider>

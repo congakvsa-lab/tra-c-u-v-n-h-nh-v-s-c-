@@ -1,6 +1,7 @@
 import { FilePenLine, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu } from "./Lookup"
+import { SyncStatus } from "./common"
 import { Editor } from "./Editor"
 import { Review } from "./Review"
 
@@ -9,8 +10,8 @@ export const config: AppConfig = {
   subtitle: "Phân xưởng vận hành",
   icon: Siren,
   screens: [
-    { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup, submenu: LookupSubmenu },
-    { id: "su-co", label: "Xử lý sự cố", icon: TriangleAlert, component: IncidentPage, parent: "tra-cuu" },
+    { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup, submenu: LookupSubmenu, headerExtra: SyncStatus },
+    { id: "su-co", label: "Xử lý sự cố", icon: TriangleAlert, component: IncidentPage, parent: "tra-cuu", headerExtra: SyncStatus },
     { id: "bien-soan", label: "Biên soạn", icon: FilePenLine, component: Editor },
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
   ],

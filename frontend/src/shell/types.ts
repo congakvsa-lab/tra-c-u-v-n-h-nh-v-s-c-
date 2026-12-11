@@ -12,6 +12,8 @@ export type Screen = {
   hidden?: boolean
   /** Mục con hiện ngay dưới mục này trên menu (thành phần do màn hình cung cấp) */
   submenu?: ComponentType
+  /** Thông tin nhỏ hiện ở bên phải thanh tiêu đề khi đang mở màn hình này */
+  headerExtra?: ComponentType
 }
 export type AppConfig = { name: string; subtitle?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[] }
 
