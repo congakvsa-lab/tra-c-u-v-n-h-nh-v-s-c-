@@ -11,7 +11,7 @@ import { SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from "@/comp
 import { go, type ScreenProps } from "@/shell/types"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
-import { openIncident, pick, set, useStore, useTraCuu } from "./store"
+import { loadTraCuu, openIncident, pick, set, useStore, useTraCuu } from "./store"
 import { MUC_LABEL, MUC_ORDER, type Incident, type ToMay } from "./types"
 import { IncidentRow, SyncBar } from "./common"
 import { IncidentView } from "./IncidentView"
@@ -31,7 +31,7 @@ export function LookupSubmenu() {
     <SidebarMenuSub>
       {TO_MAY.map((t) => (
         <SidebarMenuSubItem key={t.id}>
-          <SidebarMenuSubButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { set({ toMay: t.id, heThong: null, query: "" }); go("tra-cuu") }}>
+          <SidebarMenuSubButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { set({ toMay: t.id, heThong: null, query: "" }); go("tra-cuu"); void loadTraCuu() }}>
             <span>{t.label}</span>
           </SidebarMenuSubButton>
         </SidebarMenuSubItem>

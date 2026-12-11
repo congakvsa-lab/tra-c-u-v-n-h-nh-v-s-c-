@@ -29,6 +29,8 @@ export const getState = () => state
 
 window.addEventListener("online", () => { set({ online: true }); void loadTraCuu() })
 window.addEventListener("offline", () => set({ online: false }))
+// Quay lại cửa sổ ứng dụng thì tải lại dữ liệu, để sự cố vừa duyệt ở nơi khác hiện ngay
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !state.loading) void loadTraCuu() })
 
 export async function loadTraCuu() {
   set({ loading: true, error: null })
