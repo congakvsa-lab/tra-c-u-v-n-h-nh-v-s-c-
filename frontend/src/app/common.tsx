@@ -97,7 +97,7 @@ export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
           <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", big ? "size-7 text-[15px]" : "size-6 text-xs")}>{b.so}</span>
           <div className={cn("min-w-0", big ? "text-[15px] leading-relaxed text-[#0D3A9C]" : "text-sm leading-relaxed")}>
             {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[15px] text-[#0D3A9C]")}>{b.dieuKien}</Badge>}
-            <p>{b.text}</p>
+            <p className="whitespace-pre-line">{b.text}</p>
           </div>
         </li>
       ))}
@@ -108,7 +108,7 @@ export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
 export function NumList({ items }: { items: string[] }) {
   return (
     <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
-      {items.map((t, k) => <li key={k}>{t}</li>)}
+      {items.map((t, k) => <li key={k} className="whitespace-pre-line">{t}</li>)}
     </ol>
   )
 }

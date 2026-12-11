@@ -1,0 +1,2674 @@
+[
+ {
+  "dieu": 52,
+  "ten": "Sự cố So lệch dòng điện (87L), đường dây 273",
+  "nhom": "Chương V. MỤC III. ĐƯỜNG DÂY 273 - ĐẮK NÔNG 1",
+  "muc": "khan-cap",
+  "tu": 25,
+  "den": 26,
+  "tinHieu": [
+   "APR1 DIFF OPERATE",
+   "APR1 TRIP L1",
+   "APR1 TRIP L2",
+   "APR1 TRIP L3",
+   "RD11 DIFF OPERATE",
+   "RD11 TRIP L1",
+   "RD11 TRIP L2",
+   "RD11 TRIP L3"
+  ],
+  "hienTuong": [
+   "Pha bị sự cố bị bật ra (cả MC 272 & 273).",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR1 DIFF OPERATE”, 2 hoặc 3 “APR1 TRIP L1”, “APR1 TRIP L2”, “APR1 TRIP L3”; Đồng Nai 4: “RD11 DIFF OPERATE”, “RD11 TRIP L1” hoặc “RD11 TRIP L2” hoặc “RD11 TRIP L3” hoặc cả ba biến",
+   "Sau một thời gian pha bị sự cố sẽ tự động đóng lặp lại:\n– Nếu thành công sẽ sáng đèn AR Close tại Relay REC670;\n– Nếu không thành công, sẽ tự động bật 3 pha và sáng đèn trip L1, L2, L3 tại relay RED670, REC670. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do nứt sứ hoặc sét đánh trên đường dây gây chạm đất;",
+   "Dây dẫn điện hoặc dây chống sét đứt gây chạm đất;",
+   "Tác động từ bên ngoài như cây cối, phương tiện di chuyển hay cháy rừng gây chạm đất."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu Máy cắt đóng lại thành công, ghi nhận diễn biến sự cố và báo Điều độ SSO;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu Máy cắt đóng lại không thành công, gây trip cả 3 pha của MC 272&273;\n– Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO\n– Đóng thử đường dây 1 lần. Nếu tốt cho đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 273-Đắk Nông 1."
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "87L",
+   "đường dây 273"
+  ]
+ },
+ {
+  "dieu": 53,
+  "ten": "Sự cố khoảng cách vùng 1 (21/21N), đường dây 273",
+  "nhom": "Chương V. MỤC III. ĐƯỜNG DÂY 273 - ĐẮK NÔNG 1",
+  "muc": "khan-cap",
+  "tu": 26,
+  "den": 27,
+  "tinHieu": [
+   "APR2 IMP OPERATE",
+   "APR2 TRIP L1",
+   "APR2 TRIP L2",
+   "APR2 TRIP L3",
+   "RD12 IMP OPERATE",
+   "RD12 TRIP L1",
+   "RD12 TRIP L2",
+   "RD12 TRIP L3"
+  ],
+  "hienTuong": [
+   "Pha bị sự cố sẽ bị bật (MC 272 & 273);",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR2 IMP OPERATE”, “APR2 TRIP L1” hoặc “APR2 TRIP L2” hoặc “APR2 TRIP L3”; Đồng Nai 4: “RD12 IMP OPERATE”, “RD12 TRIP L1” hoặc “RD12 TRIP L2” hoặc “RD12 TRIP L3” hoặc cả 2 hoặc 3 biến\n– Báo đèn sự cố và pha sự cố tại relay REL670. Chức năng bảo vệ so lệch 87L không hoạt động hoặc sự cố nằm ngoài vùng bảo vệ so lệch 87L của relay RED670. Sau thời gian t = 1s pha bị sự cố sẽ tự động đóng lặp lại:\n– Nếu thành công sẽ sáng đèn AR Close tại Relay REC670;\n– Nếu không thành công sáng đèn trip L1, L2, L3 tại relay REL670. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do nứt sứ hoặc sét đánh trên đường dây gây ngắn mạch;",
+   "Dây dẫn điện hoặc dây chống sét đứt gây chạm đất;",
+   "Tác động từ bên ngoài như cây cối, phương tiện di chuyển hoặc cháy rừng gây chạm đất."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Kiểm tra chức năng bảo vệ 87L của relay RED670;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu Máy cắt đóng lại thành công, ghi nhận diễn biến sự cố và báo Điều độ SSO;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu Máy cắt đóng lại không thành công, gây trip cả 3 pha của MC 272&273:\n– Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO\n– Đóng thử đường dây 1 lần. Nếu tốt cho đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 273-Đắk Nông 1."
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "21/21N",
+   "đường dây 273"
+  ]
+ },
+ {
+  "dieu": 54,
+  "ten": "Sự cố khoảng cách ngoài vùng 1 (21/21N), đường dây 273",
+  "nhom": "Chương V. MỤC III. ĐƯỜNG DÂY 273 - ĐẮK NÔNG 1",
+  "muc": "khan-cap",
+  "tu": 27,
+  "den": 27,
+  "tinHieu": [
+   "APR2 IMP OPERATE",
+   "APR2 TRIP L1",
+   "APR2 TRIP L2",
+   "APR2 TRIP L3",
+   "RD12 IMP OPERATE",
+   "RD12 TRIP L1",
+   "RD12 TRIP L2",
+   "RD12 TRIP L3"
+  ],
+  "hienTuong": [
+   "Bật cả 3 pha của MC 272&273;",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR2 IMP OPERATE”, “APR2 TRIP L1” hoặc “APR2 TRIP L2” hoặc “APR2 TRIP L3”; Đồng Nai 4: “RD12 IMP OPERATE”, “RD12 TRIP L1”, “RD12 TRIP L2”, “RD12 TRIP L3”",
+   "Báo đèn sự cố và pha sự cố tại relay REL670;",
+   "Trip 272 &273 tại relay REL670, Báo còi;"
+  ],
+  "nguyenNhan": [
+   "Do sét đánh gây ngắn mạch 2 hay 3 pha;",
+   "Dây dẫn điện hoặc dây chống sét đứt gây ngắn mạch trên các pha;",
+   "Do tác động từ bên ngoài như cây cối, phương tiện di chuyển, cháy rừng gây ngắn mạch trên các pha."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO. Đóng thử đường dây 1 lần. Nếu tốt cho phép đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 273-Đắk Nông 1;"
+   },
+   {
+    "so": 3,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [
+   {
+    "text": "Nguyên nhân: Do các sự cố ngoài vùng 1 sau:",
+    "boSung": false
+   }
+  ],
+  "baoCao": [],
+  "tuKhoa": [
+   "21/21N",
+   "đường dây 273"
+  ]
+ },
+ {
+  "dieu": 55,
+  "ten": "Sự cố Quá dòng/Quá dòng chạm đất có hướng (67/67N), đường dây 273",
+  "nhom": "Chương V. MỤC III. ĐƯỜNG DÂY 273 - ĐẮK NÔNG 1",
+  "muc": "khan-cap",
+  "tu": 28,
+  "den": 28,
+  "tinHieu": [
+   "APR1 DIRETIION EF O/C OPERATED",
+   "APR1 TRIP L1",
+   "APR1 TRIP L2",
+   "APR1 TRIP L3",
+   "APR2 DIRETIION EF O/C OPERATED",
+   "APR2 TRIP L1",
+   "APR2 TRIP L2",
+   "APR2 TRIP L3",
+   "RD11 DIRECTION EF O/C OPERATED",
+   "RD11 TRIP L1",
+   "RD11 TRIP L2",
+   "RD11 TRIP L3",
+   "RD12 DIRECTION EF O/C OPERATED",
+   "RD12 TRIP L1",
+   "RD12 TRIP L2",
+   "RD12 TRIP L3"
+  ],
+  "hienTuong": [
+   "Bật MC 272 và 273;",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR1 DIRETIION EF O/C OPERATED”, “APR1 TRIP L1”, “APR1 TRIP L2”, “APR1 TRIP L3” hoặc “APR2 DIRETIION EF O/C OPERATED”, “APR2 TRIP L1”, “APR2 TRIP L2”, “APR2 TRIP L3”; Đồng Nai 4: “RD11 DIRECTION EF O/C OPERATED”, “RD11 TRIP L1”, “RD11 TRIP L2”, “RD11 TRIP L3” hoặc “RD12 DIRECTION EF O/C OPERATED”, “RD12 TRIP L1”, “RD12 TRIP L2”, “RD12 TRIP L3”",
+   "Báo đèn pha sự cố tại relay RED670 hoặc REL670;"
+  ],
+  "nguyenNhan": [
+   "Do ngắn mạch, chạm đất trên đường dây, mà các chức năng bảo vệ 87L hoặc 21/21N không tác động."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Kiểm tra chức năng bảo vệ 87L và 21/21N;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO;"
+   },
+   {
+    "so": 3,
+    "text": "Đóng thử đường dây tối đa 2 lần. Nếu tốt cho đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 273;"
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "67/67N",
+   "đường dây 273"
+  ]
+ },
+ {
+  "dieu": 56,
+  "ten": "Sự cố Quá Điện áp (59), đường dây 273",
+  "nhom": "Chương V. MỤC III. ĐƯỜNG DÂY 273 - ĐẮK NÔNG 1",
+  "muc": "khan-cap",
+  "tu": 28,
+  "den": 29,
+  "tinHieu": [
+   "APR2 TOV TRIP",
+   "APR2 TRIP L1",
+   "APR2 TRIP L2",
+   "APR2 TRIP L3",
+   "RD12 OVER VOLT OPERATE",
+   "RD12 TRIP L1",
+   "RD12 TRIP L2",
+   "RD12 TRIP L3"
+  ],
+  "hienTuong": [
+   "Điện áp đường dây 273 tăng 121%Uđm (266.2 kV) kéo dài 1.5s hoặc điện áp tăng 160% Udm (352 kV) kéo dài 0.9s;",
+   "Bật MC 272 và 273;",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR2 TOV TRIP”, “APR2 TRIP L1” hoặc “APR2 TRIP L2” hoặc “APR2 TRIP L3”; Đồng Nai 4: “RD12 OVER VOLT OPERATE”, “RD12 TRIP L1” hoặc “RD12 TRIP L2” hoặc “RD12 TRIP L3”",
+   "Báo đèn và pha sự cố tại relay REL670."
+  ],
+  "nguyenNhan": [
+   "Do sự cố mất tải đột ngột làm cho điện áp lưới tăng vọt;",
+   "Do dao động lưới."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO cho phép tái lập đường dây;"
+   },
+   {
+    "so": 3,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "59",
+   "đường dây 273"
+  ]
+ },
+ {
+  "dieu": 57,
+  "ten": "Sự cố So lệch dòng điện (87L), đường dây 274",
+  "nhom": "Chương V. MỤC IV. ĐƯỜNG DÂY 274 - ĐẮK NÔNG 2",
+  "muc": "khan-cap",
+  "tu": 29,
+  "den": 30,
+  "tinHieu": [
+   "APR3 DIFF OPERATE",
+   "APR3 TRIP L1",
+   "APR3 TRIP L2",
+   "APR3 TRIP L3",
+   "RD21 DIFF OPERATE",
+   "RD21 TRIP L1",
+   "RD21 TRIP L2",
+   "RD21 TRIP L3"
+  ],
+  "hienTuong": [
+   "Pha bị sự cố bị bật ra (cả MC 271 & 274);",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR3 DIFF OPERATE”, 2 hoặc 3 “APR3 TRIP L1”, “APR3 TRIP L2”, “APR3 TRIP L3”; Đồng Nai 4: “RD21 DIFF OPERATE”, “RD21 TRIP L1” hoặc “RD21 TRIP L2” hoặc “RD21 TRIP L3” hoặc cả ba biến",
+   "Báo đèn sự cố và pha sự cố tại relay RED670. Sau một thời gian pha bị sự cố sẽ tự động đóng lặp lại:\n– Nếu thành công sẽ sáng đèn AR Close tại Relay REC670\n– Nếu không thành công, sẽ tự động bật 3 pha và sáng đèn trip L1, L2, L3 tại relay RED670, REC670, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do nứt sứ hoặc sét đánh trên đường dây gây chạm đất;",
+   "Dây dẫn điện hoặc dây chống sét đứt gây chạm đất;",
+   "Tác động từ bên ngoài như cây cối, phương tiện di chuyển hay cháy rừng gây chạm đất."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu Máy cắt đóng lại thành công, ghi nhận diễn biến sự cố và báo Điều độ SSO;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu Máy cắt đóng lại không thành công, gây trip cả 3 pha của MC 271&274:\n– Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO;\n– Đóng thử đường dây 1 lần. Nếu tốt cho đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 274-Đắk Nông 2."
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "87L",
+   "đường dây 274"
+  ]
+ },
+ {
+  "dieu": 58,
+  "ten": "Sự cố khoảng cách vùng 1 (21/21N), đường dây 274",
+  "nhom": "Chương V. MỤC IV. ĐƯỜNG DÂY 274 - ĐẮK NÔNG 2",
+  "muc": "khan-cap",
+  "tu": 30,
+  "den": 31,
+  "tinHieu": [
+   "APR4 IMP OPERATE",
+   "APR4 TRIP L1",
+   "APR4 TRIP L2",
+   "APR4 TRIP L3",
+   "RD22 IMP OPERATE",
+   "RD22 TRIP L1",
+   "RD22 TRIP L2",
+   "RD22 TRIP L3"
+  ],
+  "hienTuong": [
+   "Pha bị sự cố sẽ bị bật (MC 271 & 274);",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR4 IMP OPERATE”, “APR4 TRIP L1” hoặc “APR4 TRIP L2” hoặc “APR4 TRIP L3”; Đồng Nai 4: “RD22 IMP OPERATE”, “RD22 TRIP L1” hoặc “RD22 TRIP L2” hoặc “RD22 TRIP L3” hoặc cả 2 hoặc 3 biến",
+   "Báo đèn sự cố và pha sự cố tại relay REL670. Chức năng bảo vệ so lệch 87L không hoạt động hoặc sự cố nằm ngoài vùng bảo vệ so lệch 87L của relay RED670. Sau thời gian t = 1s pha bị sự cố sẽ tự động đóng lặp lại:\n– Nếu thành công sẽ sáng đèn AR Close tại Relay REC670;\n– Nếu không thành công sáng đèn trip L1, L2, L3 tại relay REL670. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do nứt sứ hoặc sét đánh trên đường dây gây ngắn mạch;",
+   "Dây dẫn điện hoặc dây chống sét đứt gây chạm đất;",
+   "Tác động từ bên ngoài như cây cối, phương tiện di chuyển hoặc cháy rừng gây chạm đất."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Kiểm tra chức năng bảo vệ 87L của relay RED670;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu Máy cắt đóng lại thành công, ghi nhận diễn biến sự cố và báo Điều độ SSO;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu Máy cắt đóng lại không thành công, gây trip cả 3 pha của MC 271&274:\n– Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO;\n– Đóng thử đường dây 1 lần. Nếu tốt cho đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 274-Đắk Nông 2."
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "21/21N",
+   "đường dây 274"
+  ]
+ },
+ {
+  "dieu": 59,
+  "ten": "Sự cố khoảng cách ngoài vùng 1 (21/21N), đường dây 274",
+  "nhom": "Chương V. MỤC IV. ĐƯỜNG DÂY 274 - ĐẮK NÔNG 2",
+  "muc": "khan-cap",
+  "tu": 31,
+  "den": 31,
+  "tinHieu": [
+   "APR4 IMP OPERATE",
+   "APR4 TRIP L1",
+   "APR4 TRIP L2",
+   "APR4 TRIP L3",
+   "RD22 IMP OPERATE",
+   "RD22 TRIP L1",
+   "RD22 TRIP L2",
+   "RD22 TRIP L3"
+  ],
+  "hienTuong": [
+   "Bật cả 3 pha của MC 271&274.",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR4 IMP OPERATE”, “APR4 TRIP L1” hoặc “APR4 TRIP L2” hoặc “APR4 TRIP L3”; Đồng Nai 4: “RD22 IMP OPERATE”, “RD22 TRIP L1”, “RD22 TRIP L2”, “RD22 TRIP L3”",
+   "Báo đèn sự cố và pha sự cố tại relay REL670.",
+   "Trip 271 &274 tại relay REL670. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do sét đánh gây ngắn mạch 2 hay 3 pha;",
+   "Dây dẫn điện hoặc dây chống sét đứt gây ngắn mạch trên các pha;",
+   "Do tác động từ bên ngoài như cây cối, phương tiện di chuyển, cháy rừng gây ngắn mạch trên các pha."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO. Đóng thử đường dây 1 lần. Nếu tốt cho phép đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 274-Đắk Nông 2;"
+   },
+   {
+    "so": 3,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [
+   {
+    "text": "Nguyên nhân: Do các sự cố ngoài vùng 1 sau:",
+    "boSung": false
+   }
+  ],
+  "baoCao": [],
+  "tuKhoa": [
+   "21/21N",
+   "đường dây 274"
+  ]
+ },
+ {
+  "dieu": 60,
+  "ten": "Sự cố Quá dòng/Quá dòng chạm đất có hướng (67/67N), đường dây 274",
+  "nhom": "Chương V. MỤC IV. ĐƯỜNG DÂY 274 - ĐẮK NÔNG 2",
+  "muc": "khan-cap",
+  "tu": 31,
+  "den": 32,
+  "tinHieu": [
+   "APR3 DIRETIION EF O/C OPERATED",
+   "APR3 TRIP L1",
+   "APR3 TRIP L2",
+   "APR3 TRIP L3",
+   "APR4 DIRETIION EF O/C OPERATED",
+   "APR4 TRIP L1",
+   "APR4 TRIP L2",
+   "APR4 TRIP L3",
+   "RD21 DIRECTION EF O/C OPERATED",
+   "RD21 TRIP L1",
+   "RD21 TRIP L2",
+   "RD21 TRIP L3",
+   "RD22 DIRECTION EF O/C OPERATED",
+   "RD22 TRIP L1",
+   "RD22 TRIP L2",
+   "RD22 TRIP L3"
+  ],
+  "hienTuong": [
+   "Bật MC 271 và 274;",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR3 DIRETIION EF O/C OPERATED”, “APR3 TRIP L1”, “APR3 TRIP L2”, “APR3 TRIP L3” hoặc “APR4 DIRETIION EF O/C OPERATED”, “APR4 TRIP L1”, “APR4 TRIP L2”, “APR4 TRIP L3”; Đồng Nai 4: “RD21 DIRECTION EF O/C OPERATED”, “RD21 TRIP L1”, “RD21 TRIP L2”, “RD21 TRIP L3” hoặc “RD22 DIRECTION EF O/C OPERATED”, “RD22 TRIP L1”, “RD22 TRIP L2”, “RD22 TRIP L3”",
+   "Báo đèn pha sự cố tại relay RED670 hoặc REL670."
+  ],
+  "nguyenNhan": [
+   "Do ngắn mạch, chạm đất trên đường dây, mà các chức năng bảo vệ 87L hoặc 21/21N không tác động."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Kiểm tra chức năng bảo vệ 87L và 21/21N;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO và thực hiện đóng thử đường dây theo lệnh Điều độ SSO;"
+   },
+   {
+    "so": 3,
+    "text": "Đóng thử đường dây tối đa 2 lần. Nếu tốt cho đường dây tiếp tục vận hành. Nếu đóng thử không tốt, báo Điều độ SSO cô lập đường dây 274–Đăk Nông 2;"
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "67/67N",
+   "đường dây 274"
+  ]
+ },
+ {
+  "dieu": 61,
+  "ten": "Sự cố Quá Điện áp (59), đường dây 274",
+  "nhom": "Chương V. MỤC IV. ĐƯỜNG DÂY 274 - ĐẮK NÔNG 2",
+  "muc": "khan-cap",
+  "tu": 32,
+  "den": 32,
+  "tinHieu": [
+   "APR4 TOV TRIP",
+   "APR4 TRIP L1",
+   "APR4 TRIP L2",
+   "APR4 TRIP L3",
+   "RD22 OVER VOLT OPERATE",
+   "RD22 TRIP L1",
+   "RD22 TRIP L2",
+   "RD22 TRIP L3"
+  ],
+  "hienTuong": [
+   "Điện áp đường dây 274 tăng 121%Uđm (266.2 kV) kéo dài 1.8s hoặc điện áp tăng 160% Udm (352 kV) kéo dài 0.1s;",
+   "Bật MC 271 và 274;",
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR4 TOV TRIP”, “APR4 TRIP L1” hoặc “APR4 TRIP L2” hoặc “APR4 TRIP L3”; Đồng Nai 4: “RD22 OVER VOLT OPERATE”, “RD22 TRIP L1” hoặc “RD22 TRIP L2” hoặc “RD22 TRIP L3”",
+   "Báo đèn và pha sự cố tại relay REL670."
+  ],
+  "nguyenNhan": [
+   "Do sự cố mất tải đột ngột làm cho điện áp lưới tăng vọt;",
+   "Do dao động lưới."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO cho phép tái lập đường dây."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "59",
+   "đường dây 274"
+  ]
+ },
+ {
+  "dieu": 62,
+  "ten": "Sự cố quá dòng đoạn đường dây ngắn (50S)",
+  "nhom": "Chương V. MỤC IV. ĐƯỜNG DÂY 274 - ĐẮK NÔNG 2",
+  "muc": "khan-cap",
+  "tu": 33,
+  "den": 33,
+  "tinHieu": [
+   "APR7 STUB LINE 2 OPERATE"
+  ],
+  "hienTuong": [
+   "Bật MC 271&274;",
+   "Báo sự cố “ APR7 STUB LINE 2 OPERATE ” tại màn hình điều khiển máy tính và tại màn hình HMI tại tủ LCU5, báo đèn pha sự cố tại relay RAHL401. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Khi đã cô lập đường dây (274-7 đã cắt) mà bị quá tải, ngắn mạch trong vùng giữa TI 271, TI 274 đến DCL 274-7."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra toàn bộ đoạn dây giữa 2 TI đến DCL 274-7;"
+   },
+   {
+    "so": 3,
+    "text": "Báo điều độ viên SSO;"
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo sự cố cho các cấp Lãnh đạo và đơn vị theo Điều 47 QT này."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50S"
+  ]
+ },
+ {
+  "dieu": 63,
+  "ten": "Sự cố so lệch thanh cái C21 (87BT) trạm phân phối Đồng Nai 3",
+  "nhom": "Chương V. MỤC V. BẢO VỆ THANH CÁI TRẠM ĐỒNG NAI 3",
+  "muc": "dung-may",
+  "tu": 33,
+  "den": 34,
+  "tinHieu": [
+   "APR7(RSS1) 87BT Operated",
+   "Gen trip",
+   "DIFF TRIP",
+   "SHUT DOWN"
+  ],
+  "hienTuong": [
+   "Bật các MC 901, 271 và 273;",
+   "Tổ máy H1 dừng khẩn cấp;",
+   "Báo sự cố “APR7(RSS1) 87BT Operated” tại màn hình điều khiển máy tính và tại màn hình LCU tại tủ LCU5;",
+   "Tại relay RED670 (RSS) K1 trạm báo đèn “Trip” và “Gen trip”;",
+   "Tại relay RED670 nhà máy báo đèn “Trip”, “DIFF TRIP ”, “SHUT DOWN”, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do sự cố chạm đất hay ngắn mạch thanh cái C21 hoặc đoạn đường dây trong vùng bảo vệ của các TI (TI máy cắt 271, 273 và TI cao thế MBA T1)."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Theo dõi quá trình dừng máy, tái lập tự dùng;"
+   },
+   {
+    "so": 3,
+    "text": "Báo NSMO, SSO, PXSC;"
+   },
+   {
+    "so": 4,
+    "text": "Kiểm tra thanh cái C21 và đoạn đường dây từ MBA T1 nhà máy đến trạm."
+   },
+   {
+    "so": 5,
+    "text": "Nếu không có hiện tượng bất thường, xin phép Phó Giám đốc KT, điều độ viên SSO cho phép đóng lại MBA T1;"
+   },
+   {
+    "so": 6,
+    "text": "Nếu phát hiện sự cố thì cô lập thiết bị và đoạn đường dây bị sự cố. Báo điều độ viên SSO, PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "87BT",
+   "thanh cái C21"
+  ]
+ },
+ {
+  "dieu": 64,
+  "ten": "Sự cố so lệch đường thanh cái C22 (87BT) trạm phân phối Đồng Nai 3",
+  "nhom": "Chương V. MỤC V. BẢO VỆ THANH CÁI TRẠM ĐỒNG NAI 3",
+  "muc": "dung-may",
+  "tu": 34,
+  "den": 35,
+  "tinHieu": [
+   "APR7(RSS2) 87BT Operated",
+   "Gen trip",
+   "DIFF TRIP",
+   "SHUT DOWN"
+  ],
+  "hienTuong": [
+   "Bật các MC 902, 272 và 274;",
+   "Tổ máy H2 dừng khẩn cấp;",
+   "Báo sự cố “APR7(RSS2) 87BT Operated” tại màn hình điều khiển máy tính và tại màn hình LCU tại tủ LCU5-CNSMO1;",
+   "Tại relay RED670 (RSS) K2 trạm báo đèn “Trip” và “Gen trip”;",
+   "Tại relay RED670 nhà máy báo đèn “Trip”, “DIFF TRIP”, “SHUT DOWN”. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do sự cố chạm đất hay ngắn mạch thanh cái C22 hoặc đoạn đường dây trong vùng bảo vệ của các TI (TI máy cắt 272, 274 và TI cao thế MBA T2)."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Theo dõi quá trình dừng máy, tái lập tự dùng;"
+   },
+   {
+    "so": 3,
+    "text": "Báo NSMO, SSO, PXSC;"
+   },
+   {
+    "so": 4,
+    "text": "Kiểm tra thanh cái C22 và đoạn đường dây từ MBA T2 nhà máy đến trạm."
+   },
+   {
+    "so": 5,
+    "text": "Nếu không có hiện tượng bất thường, xin phép Phó Giám đốc KT, điều độ viên SSO cho phép đóng lại MBA T1;"
+   },
+   {
+    "so": 6,
+    "text": "Nếu phát hiện sự cố thì cô lập thiết bị và đoạn đường dây bị sự cố. Báo điều độ viên SSO, Lãnh đạo công ty và Lãnh đạo PXVH, PXSC. "
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "87BT",
+   "thanh cái C22"
+  ]
+ },
+ {
+  "dieu": 65,
+  "ten": "Sự cố Trip MC 271 không thành công (50BF)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "dung-may",
+  "tu": 35,
+  "den": 35,
+  "tinHieu": [
+   "APR6 (CB 271) BFR TRIPED",
+   "TRIP L1",
+   "TRIP L2",
+   "TRIP L3",
+   "BFP TRBU"
+  ],
+  "hienTuong": [
+   "Do relay RED670 hoặc relay REL670 hoặc các chức năng bảo vệ MBA chính T1 tác động nhưng MC 271 không cắt;",
+   "Sau khi gởi tín hiệu Re-trip mà MC 271 vẫn không cắt thì sau thời gian t2= 0,2s, báo sự cố “APR6 (CB 271) BFR TRIPED” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5, báo đèn “Trip”, “TRIP L1”, “TRIP L2”, “TRIP L3” và “BFP TRBU”, tại relay REC670. Tác động cắt MC271, 274, 273, 901, QFB1, FCB và dừng tổ máy H1, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Hư hỏng đồng thời cả 2 cuộn Trip của Máy cắt do: mất nguồn cung cấp hay bị đứt mạch cuộn Trip (trước đó có thể báo sự cố Mạch giám sát cuộn Trip);",
+   "Các tiếp điểm phụ của relay hoặc của Máy cắt hoạt động không tốt hoặc do Máy cắt bị kẹt cơ khí;",
+   "Do áp lực khí SF6 giảm thấp cấp 2."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi quá trình dừng máy, kiểm tra tại relay REC670 chức năng Giám sát cuộn Trip để xác định tình trạng của các cuộn Trip;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: báo Điều độ SSO cô lập MC 271 (mở DCL271-1, 271-4 bằng tay quay tại chỗ), tái lập điện đường dây Đắk Nông 1 và báo Điều độ NSMO chạy lại tổ máy H1, hoà lưới. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: báo Điều độ SSO cô lập MC 271, tái lập điện đường dây Đắk Nông 1 và báo Điều độ NSMO hòa Tổ máy. Đóng mở thử máy cắt bằng điện tại chỗ, nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 3: Xử lý theo sự cố khí SF6 giảm thấp cấp 2",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50BF",
+   "MC 271"
+  ]
+ },
+ {
+  "dieu": 66,
+  "ten": "Sự cố Trip MC 272 không thành công (50BF)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "dung-may",
+  "tu": 36,
+  "den": 36,
+  "tinHieu": [
+   "APR6 (CB272) BFR TRIPED",
+   "TRIP L1",
+   "TRIP L2",
+   "TRIP L3",
+   "BFP TRBU"
+  ],
+  "hienTuong": [
+   "Do relay RED670 hoặc relay REL670 hoặc các chức năng bảo vệ MBA chính T2 tác động nhưng MC 272 không cắt;",
+   "Sau khi gởi tín hiệu Re-trip mà MC 272 vẫn không cắt thì sau thời gian t2= 0,2s, báo sự cố “APR6 (CB272) BFR TRIPED” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5-CNSMO1, báo đèn “Trip”, “TRIP L1”, “TRIP L2”, “TRIP L3” và “BFP TRBU”, tại relay REC670. Tác động cắt MC272, 273, 274, 902, QFB2, FCB và dừng tổ máy H2, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Hư hỏng đồng thời cả 2 cuộn Trip của Máy cắt do: mất nguồn cung cấp hay bị đứt mạch cuộn Trip (trước đó có thể báo sự cố Mạch giám sát cuộn Trip);",
+   "Các tiếp điểm phụ của relay hoặc của Máy cắt hoạt động không tốt hoặc do Máy cắt bị kẹt cơ khí;",
+   "Do áp lực khí SF6 giảm thấp cấp 2."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi quá trình dừng máy, kiểm tra tại relay REC670 chức năng Giám sát cuộn Trip để xác định tình trạng của các cuộn Trip;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: báo Điều độ SSO cô lập MC 272 (mở DCL272-2, 272-3 bằng tay quay tại chỗ), tái lập điện đường dây Đắk Nông 2 và báo Điều độ NSMO chạy lại tổ máy H2, hoà lưới. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: báo Điều độ SSO cô lập MC 272, tái lập điện đường dây Đắk Nông 2 và báo Điều độ NSMO hòa Tổ máy. Đóng mở thử máy cắt bằng điện chỗ, nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 3: Xử lý theo sự cố khí SF6 giảm thấp cấp 2.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50BF",
+   "MC 272"
+  ]
+ },
+ {
+  "dieu": 67,
+  "ten": "Sự cố Trip MC 273 không thành công (50BF)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "dung-may",
+  "tu": 36,
+  "den": 37,
+  "tinHieu": [
+   "APR6 (CB273) BFR TRIPED",
+   "TRIP L1",
+   "TRIP L2",
+   "TRIP L3",
+   "BFP TRBU"
+  ],
+  "hienTuong": [
+   "Do relay RED670 hoặc relay REL670 hoặc các chức năng bảo vệ MBA chính T1 tác động nhưng MC 273 không cắt;",
+   "Sau khi gởi tín hiệu Re-trip mà MC 273 vẫn không cắt thì sau thời gian t2= 0,2s, báo sự cố “APR6 (CB273) BFR TRIPED” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5-CNSMO1, báo đèn “Trip”, “TRIP L1”, “TRIP L2”, “TRIP L3” và “BFP TRBU”, tại relay REC670. Tác động cắt MC273, 271, 272, 901, QFB1, FCB và dừng tổ máy H1, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Hư hỏng đồng thời cả 2 cuộn Trip của Máy cắt do: mất nguồn cung cấp hay bị đứt mạch cuộn Trip (trước đó có thể báo sự cố Mạch giám sát cuộn Trip);",
+   "Các tiếp điểm phụ của relay hoặc của Máy cắt hoạt động không tốt hoặc do Máy cắt bị kẹt cơ khí;",
+   "Do áp lực khí SF6 giảm thấp cấp 2."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi quá trình dừng máy, kiểm tra tại relay REC670 chức năng Giám sát cuộn Trip để xác định tình trạng của các cuộn Trip;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: báo Điều độ SSO cô lập MC 273 (mở DCL273-1, 273-3 bằng tay quay tại chỗ), tái lập điện đường dây Đắk Nông 1 và báo NSMO chạy lại tổ máy H1, hoà lưới. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: báo Điều độ SSO cô lập MC 273, tái lập điện đường dây Đắk Nông 1 và báo Điều độ NSMO hòa Tổ máy. Đóng mở thử máy cắt bằng điện chỗ, nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 3: Xử lý theo sự cố khí SF6 giảm thấp cấp 2.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50BF",
+   "MC 273"
+  ]
+ },
+ {
+  "dieu": 68,
+  "ten": "Sự cố Trip MC 274 không thành công (50BF)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "dung-may",
+  "tu": 37,
+  "den": 38,
+  "tinHieu": [
+   "APR6 (CB274) BFR TRIPED",
+   "TRIP L1",
+   "TRIP L2",
+   "TRIP L3",
+   "BFP TRBU"
+  ],
+  "hienTuong": [
+   "Do relay RED670 hoặc relay REL670 hoặc các chức năng bảo vệ MBA chính T2 tác động nhưng MC 274 không Cắt;",
+   "Sau khi gởi tín hiệu Re-trip mà MC 274 vẫn không cắt thì sau thời gian t2= 0,2s, báo sự cố “APR6 (CB274) BFR TRIPED” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5-CNSMO1, báo đèn “Trip”, “TRIP L1”, “TRIP L2”, “TRIP L3” và “BFP TRBU”, tại relay REC670. Tác động cắt MC274, 271, 272, 902, QFB2, FCB và dừng tổ máy H2, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Hư hỏng đồng thời cả 2 cuộn Trip của Máy cắt do: mất nguồn cung cấp hay bị đứt mạch cuộn Trip (trước đó có thể báo sự cố mạch giám sát cuộn Trip);",
+   "Các tiếp điểm phụ của relay hoặc của Máy cắt hoạt động không tốt hoặc do Máy cắt bị kẹt cơ khí;",
+   "Do áp lực khí SF6 giảm thấp cấp 2;"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi. Theo dõi quá trình dừng máy, kiểm tra tại relay REC670 chức năng Giám sát cuộn Trip để xác định tình trạng của các cuộn Trip;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: báo Điều độ SSO cô lập MC 274 (mở DCL274-2, 274-4 bằng tay quay tại chỗ), tái lập điện đường dây Đắk Nông 2 và báo Điều độ NSMO chạy lại tổ máy H2, hoà lưới. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: báo Điều độ SSO cô lập MC 274, tái lập điện đường dây Đắk Nông 2 và báo Điều độ NSMO hòa Tổ máy. Đóng mở thử máy cắt bằng điện tại chỗ, nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 3: Xử lý theo sự cố khí SF6 giảm thấp cấp 2.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "50BF",
+   "MC 274"
+  ]
+ },
+ {
+  "dieu": 69,
+  "ten": "Sự cố MC 271 đóng cắt không đồng pha (47)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 38,
+  "den": 38,
+  "tinHieu": [
+   "APR6 (CB271) POLE DISC PROT TRIP",
+   "PD TRIP"
+  ],
+  "hienTuong": [
+   "Báo sự cố “APR6 (CB271) POLE DISC PROT TRIP” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5-CNSMO1. MC 271 đóng hoặc cắt không đồng pha;",
+   "Báo đèn “Trip”, “PD TRIP” tại relay REC670 của Máy cắt bị sự cố;",
+   "Trip MC 271, Báo còi;"
+  ],
+  "nguyenNhan": [
+   "Do mạch điều khiển cuộn đóng/ cắt của 1 hoặc 2 pha bị đứt hoặc tiếp điểm phụ của Máy cắt tiếp xúc không tốt hoặc không hoạt động (trước đó có thể báo sự cố mạch Giám sát cuộn đóng của Máy cắt);",
+   "Do bộ phận cơ khí của 1 hoặc 2 pha của Máy cắt bị kẹt, hỏng."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO cô lập MC 271 (mở DCL271-1, 271-4). Kiểm tra và đóng/mở thử máy cắt bằng điện tại chỗ. Nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "47",
+   "MC 271"
+  ]
+ },
+ {
+  "dieu": 70,
+  "ten": "Sự cố MC 272 đóng cắt không đồng pha (47)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 38,
+  "den": 39,
+  "tinHieu": [
+   "APR6 (CB272) POLE DISC PROT TRIP",
+   "PD TRIP"
+  ],
+  "hienTuong": [
+   "Báo sự cố “APR6 (CB272) POLE DISC PROT TRIP” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5-CNSMO1. MC 272 đóng hoặc cắt không đồng pha;",
+   "Báo đèn “Trip”, “PD TRIP” tại relay REC670 của Máy cắt bị sự cố;",
+   "Trip MC 272, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mạch điều khiển cuộn đóng/ cắt của 1 hoặc 2 pha bị đứt hoặc tiếp điểm phụ của Máy cắt tiếp xúc không tốt hoặc không hoạt động (trước đó có thể báo sự cố mạch Giám sát cuộn đóng của Máy cắt);",
+   "Do bộ phận cơ khí của 1 hoặc 2 pha của Máy cắt bị kẹt, hỏng."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO cô lập MC 272 (mở DCL272-2, 272-3). Kiểm tra và đóng/mở thử máy cắt bằng điện tại chỗ. Nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "47",
+   "MC 272"
+  ]
+ },
+ {
+  "dieu": 71,
+  "ten": "Sự cố MC 273 đóng cắt không đồng pha (47)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 39,
+  "den": 39,
+  "tinHieu": [
+   "APR6 (CB273) POLE DISC PROT TRIP",
+   "PD TRIP"
+  ],
+  "hienTuong": [
+   "Báo sự cố “APR6 (CB273) POLE DISC PROT TRIP” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5-CNSMO1. MC 273 đóng hoặc cắt không đồng pha;",
+   "Báo đèn “Trip”, “PD TRIP” tại relay REC670 của Máy cắt bị sự cố.",
+   "Trip MC 273, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mạch điều khiển cuộn đóng/ cắt của 1 hoặc 2 pha bị đứt hoặc tiếp điểm phụ của Máy cắt tiếp xúc không tốt hoặc không hoạt động (trước đó có thể báo sự cố mạch Giám sát cuộn đóng của Máy cắt).",
+   "Do bộ phận cơ khí của 1 hoặc 2 pha của Máy cắt bị kẹt, hỏng."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO cô lập MC 273 (mở DCL273-1, 273-3). Kiểm tra và đóng/mở thử máy cắt bằng điện tại chỗ. Nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "47",
+   "MC 273"
+  ]
+ },
+ {
+  "dieu": 72,
+  "ten": "Sự cố MC 274 đóng cắt không đồng pha (47)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 39,
+  "den": 40,
+  "tinHieu": [
+   "APR6 (CB274) POLE DISC PROT TRIP",
+   "PD TRIP"
+  ],
+  "hienTuong": [
+   "Báo sự cố “APR6 (CB274) POLE DISC PROT TRIP” tại màn hình điều khiển máy tính và tại màn hình LCU tủ LCU5-CNSMO1. MC 274 đóng hoặc cắt không đồng pha;",
+   "Báo đèn “Trip”, “PD TRIP” tại relay REC670 của Máy cắt bị sự cố.",
+   "Trip MC 274, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mạch điều khiển cuộn đóng/ cắt của 1 hoặc 2 pha bị đứt hoặc tiếp điểm phụ của Máy cắt tiếp xúc không tốt hoặc không hoạt động (trước đó có thể báo sự cố mạch Giám sát cuộn đóng của Máy cắt);",
+   "Do bộ phận cơ khí của 1 hoặc 2 pha của Máy cắt bị kẹt, hỏng."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Báo Điều độ SSO cô lập MC 274 (mở DCL274-2, 274-4). Kiểm tra và đóng/mở thử máy cắt bằng điện tại chỗ. Nếu tốt báo Điều độ SSO tái lập lại máy cắt, nếu không tốt báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "47",
+   "MC 274"
+  ]
+ },
+ {
+  "dieu": 73,
+  "ten": "Sự cố Áp suất khí SF6 MC 271 giảm thấp cấp 2",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 40,
+  "den": 41,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-2ND STAGE(CB271)",
+   "LOW SF6 PRESSURE-1NDSTAGE(CB271)"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,61 MPa báo sự cố “LOW SF6 PRESSURE-2ND STAGE(CB271)”, tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1;",
+   "Tại relay REC670 của MC 271 sáng đèn, trước đó áp suất SF6 của Máy cắt giảm thấp cấp 1: “LOW SF6 PRESSURE-1NDSTAGE(CB271)”;\n– Giá trị cài đặt SF6 (Đồng Nai 3 và Đồng Nai 4): giảm thấp cấp 1: 0,65 MPa; giảm thấp cấp 2: 0,61 MPa.",
+   "Khóa mạch đóng/ cắt của MC 271, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì mạnh qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Báo NSMO xin dừng H1, nếu thời thao tác lâu hơn 1 chu kỳ (30 phút) chào giá thì báo tổ thị trường điện. Báo SSO cô lập MC 271 bằng cách:\n– Cắt MC 273;\n– Cắt MC 274;\n– Kiểm tra MC đường dây phía Đăk Nông đã mở;\n– Cắt DCL 271-1;\n– Cắt DCL 271-4;\n– Đóng DTĐ 271-45 hoặc DTĐ 271-15;\n– Kiểm tra MC đường dây phía trạm Đắk Nông đã đóng;\n– Đóng MC 273;\n– Đóng MC 274.\n– Báo NSMO H1 khả dụng.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Lãnh đạo Công ty và Lãnh đạo PXVH, PXSC."
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo SSO tiến hành cô lập MC 271 như nguyên nhân 1.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 271",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 74,
+  "ten": "Sự cố Áp suất khí SF6 MC 272 giảm thấp cấp 2",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 41,
+  "den": 42,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-2ND STAGE (CB272)",
+   "LOW SF6 PRESSURE-1ND STAGE(CB272)"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,61 MPa báo sự cố “LOW SF6 PRESSURE-2ND STAGE (CB272)”, tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1;",
+   "Tại relay REC670 của MC 272 sáng đèn, trước đó áp suất SF6 của Máy cắt giảm thấp cấp 1:“LOW SF6 PRESSURE-1ND STAGE(CB272)”.\n– Giá trị cài đặt SF6 (Đồng Nai 3 và Đồng Nai 4): giảm thấp cấp 1: 0,65 MPa; giảm thấp cấp 2: 0,61 MPa.",
+   "Khóa mạch đóng/ cắt của MC 272. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì mạnh qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác;"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Báo NSMO xin dừng H2, nếu thời thao tác lâu hơn 1 chu kỳ (30 phút) chào giá thì báo tổ thị trường điện. Báo SSO cô lập MC 272 bằng cách:\n– Cắt MC 273;\n– Cắt MC 274;\n– Kiểm tra MC đường dây phía Đăk Nông đã mở;\n– Cắt DCL 272-2;\n– Cắt DCL 272-3;\n– Đóng DTĐ 272-25 hoặc DTĐ 272-35;\n– Kiểm tra MC đường dây phía trạm Đắk Nông đã đóng;\n– Đóng MC 273;\n– Đóng MC 274;\n– Báo NSMO H2 khả dụng;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Lãnh đạo Công ty và Lãnh đạo PXVH, PXSC;"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo SSO tiến hành cô lập MC 272 như nguyên nhân 1.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 272",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 75,
+  "ten": "Sự cố Áp suất khí SF6 MC 273 giảm thấp cấp 2",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 42,
+  "den": 43,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-2ND STAGE(CB273)",
+   "LOW SF6 PRESSURE-1ND STAGE(CB273)"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,61 MPa báo sự cố “LOW SF6 PRESSURE-2ND STAGE(CB273)”, tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1;",
+   "Tại relay REC670 của MC 273 sáng đèn, trước đó áp suất SF6 của Máy cắt giảm thấp cấp 1: “LOW SF6 PRESSURE-1ND STAGE(CB273)”.\n– Giá trị cài đặt SF6 (Đồng Nai 3 và Đồng Nai 4): giảm thấp cấp 1: 0,65 MPa; giảm thấp cấp 2: 0,61 MPa.",
+   "Khóa mạch đóng/ cắt của MC 273, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì mạnh qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Báo NSMO xin dừng H1, nếu thời thao tác lâu hơn 1 chu kỳ (30 phút) chào giá thì báo tổ thị trường điện. Báo SSO cô lập MC 273 bằng cách:\n– Cắt MC 271;\n– Cắt MC 272;\n– Kiểm tra MC đường dây phía ĐăkNông đã mở;\n– Cắt DCL 273-1;\n– Cắt DCL 273-3;\n– Đóng DTĐ 273-15 hoặc DTĐ 273-35;\n– Kiểm tra MC đường dây phía trạm Đắk Nông đã đóng;\n– Đóng MC 271;\n– Đóng MC 272;\n– Báo NSMO H1 khả dụng.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Lãnh đạo Công ty và Lãnh đạo PXVH, PXSC."
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo SSO tiến hành cô lập MC 273 như nguyên nhân 1.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 273",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 76,
+  "ten": "Sự cố Áp suất khí SF6 MC 274 giảm thấp cấp 2",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – A. SỰ CỐ TRIP",
+  "muc": "khan-cap",
+  "tu": 43,
+  "den": 45,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-2ND STAGE(CB274)",
+   "LOW SF6 PRESSURE-1ND STAGE(CB274)"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,61 MPa báo sự cố “LOW SF6 PRESSURE-2ND STAGE(CB274)”, tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1;",
+   "Tại relay REC670 của MC 274 sáng đèn, trước đó áp suất SF6 của Máy cắt giảm thấp cấp 1: “LOW SF6 PRESSURE-1ND STAGE(CB274)”.\n– Giá trị cài đặt SF6 (Đồng Nai 3 và Đồng Nai 4): giảm thấp cấp 1: 0,65 MPa; giảm thấp cấp 2: 0,61 MPa.",
+   "Khóa mạch đóng/ cắt của MC 274, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì mạnh qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Báo NSMO xin dừng H2, nếu thời thao tác lâu hơn 1 chu kỳ (30 phút) chào giá thì báo tổ thị trường điện. Báo SSO cô lập MC 274 bằng cách:\n– Cắt MC 271;\n– Cắt MC 272;\n– Kiểm tra MC đường dây phía ĐăkNông đã mở;\n– Cắt DCL 274-2;\n– Cắt DCL 274-4;\n– Đóng DTĐ 274-25 hoặc DTĐ 274-45;\n– Kiểm tra MC đường dây phía trạm Đắk Nông đã đóng;\n– Đóng MC 271;\n– Đóng MC 272;\n– Báo NSMO H2 khả dụng.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Lãnh đạo Công ty và Lãnh đạo PXVH, PXSC."
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo SSO tiến hành cô lập MC 274 như nguyên nhân 1. ",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 274",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 77,
+  "ten": "Sự cố Mạch giám sát các cuộn Trip của MC 271 (74-TCS)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 45,
+  "den": 45,
+  "tinHieu": [
+   "CB271 TC1 SUPERVISION OPERATED",
+   "CB271 TC2 SUPERVISION OPERATED",
+   "TCS TC1 OP",
+   "TCS TC2 OP"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố “CB271 TC1 SUPERVISION OPERATED” hoặc “CB271 TC2 SUPERVISION OPERATED” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn “TCS TC1 OP” hoặc “TCS TC2 OP” tại relay REC670 của MC 271;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Mất nguồn 220 VDC cung cấp hoặc hư hỏng 1 hoặc cả 2 cuộn Trip Máy cắt;",
+   "Do các tiếp điểm phụ của Máy cắt tiếp xúc không tốt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Khẩn trương kiểm tra MCB nguồn cấp cho các cuộn Trip tại tủ “Switchyard DC Distribution Board”. Nếu các MCB bị Off thì được phép đóng lại. Nếu bị Trip, kiểm tra cách điện trước khi đóng, nếu đóng không được, báo cáo PXSC:\n– Nếu bị một cuộn Trip 1: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị một cuộn Trip 2: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị đồng thời cả hai cuộn trip, báo Điều độ SSO cô lập MC 271 tương tự: Sự cố áp suất khí SF6 MC 271 (CB21) giảm thấp cấp 2. Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "74-TCS",
+   "MC 271"
+  ]
+ },
+ {
+  "dieu": 78,
+  "ten": "Sự cố Mạch giám sát các cuộn Trip của MC 272 (74-TCS)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 45,
+  "den": 46,
+  "tinHieu": [
+   "CB272 TC1 SUPERVIION OPERATED",
+   "CB272 TC2 SUPERVIION OPERATED",
+   "TCS TC1 OP",
+   "TCS TC2 OP"
+  ],
+  "hienTuong": [
+   "Báo sự cố “CB272 TC1 SUPERVIION OPERATED” hoặc “CB272 TC2 SUPERVIION OPERATED” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn “TCS TC1 OP” hoặc “TCS TC2 OP” tại relay REC670 của MC 272;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Mất nguồn 220VDC cung cấp hoặc hư hỏng 1 hoặc cả 2 cuộn Trip Máy cắt;",
+   "Do các tiếp điểm phụ của Máy cắt tiếp xúc không tốt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Khẩn trương kiểm tra MCB nguồn cấp cho các cuộn Trip tại tủ “Switchyard DC Distribution Board”. Nếu các MCB bị Off thì được phép đóng lại. Nếu bị Trip, kiểm tra cách điện trước khi đóng, nếu đóng không được, báo cáo PXSC:\n– Nếu bị một cuộn Trip 1: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị một cuộn Trip 2: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị đồng thời cả hai cuộn trip, báo Điều độ SSO cô lập MC 272 tương tự: Sự cố áp suất khí SF6 MC 272 (CB12) giảm thấp cấp 2. Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "74-TCS",
+   "MC 272"
+  ]
+ },
+ {
+  "dieu": 79,
+  "ten": "Sự cố Mạch giám sát các cuộn Trip của MC 273 (74-TCS)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 46,
+  "den": 46,
+  "tinHieu": [
+   "CB273 TC1 SUPERVIION OPERATED",
+   "CB273 TC2 SUPERVIION OPERATED",
+   "TCS TC1 OP",
+   "TCS TC2 OP"
+  ],
+  "hienTuong": [
+   "Báo sự cố “CB273 TC1 SUPERVIION OPERATED” hoặc “CB273 TC2 SUPERVIION OPERATED” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn “TCS TC1 OP” hoặc “TCS TC2 OP” tại relay REC670 của MC 273;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Mất nguồn 220VDC cung cấp hoặc hư hỏng 1 hoặc cả 2 cuộn Trip Máy cắt;",
+   "Do các tiếp điểm phụ của Máy cắt tiếp xúc không tốt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Khẩn trương kiểm tra MCB nguồn cấp cho các cuộn Trip tại tủ “Switchyard DC Distribution Board”. Nếu các MCB bị Off thì được phép đóng lại. Nếu bị Trip, kiểm tra cách điện trước khi đóng, nếu đóng không được, báo cáo PXSC:\n– Nếu bị một cuộn Trip 1: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị một cuộn Trip 2: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị đồng thời cả hai cuộn trip, báo Điều độ SSO cô lập MC 273 tương tự: Sự cố áp suất khí SF6 MC 273 (CB11) giảm thấp cấp 2. Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "74-TCS",
+   "MC 273"
+  ]
+ },
+ {
+  "dieu": 80,
+  "ten": "Sự cố Mạch giám sát các cuộn Trip của MC 274 (74-TCS)",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 46,
+  "den": 47,
+  "tinHieu": [
+   "CB273 TC1 SUPERVIION OPERATED",
+   "CB274 TC2 SUPERVIION OPERATED",
+   "TCS TC1 OP",
+   "TCS TC2 OP"
+  ],
+  "hienTuong": [
+   "Báo sự cố “CB273 TC1 SUPERVIION OPERATED” hoặc “CB274 TC2 SUPERVIION OPERATED” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn “TCS TC1 OP” hoặc “TCS TC2 OP” tại relay REC670 của MC 274;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Mất nguồn 220VDC cung cấp hoặc hư hỏng 1 hoặc cả 2 cuộn Trip Máy cắt;",
+   "Do các tiếp điểm phụ của Máy cắt tiếp xúc không tốt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Khẩn trương kiểm tra MCB nguồn cấp cho các cuộn Trip tại tủ “Switchyard DC Distribution Board”. Nếu các MCB bị Off thì được phép đóng lại. Nếu bị Trip, kiểm tra cách điện trước khi đóng, nếu đóng không được, báo cáo PXSC:\n– Nếu bị một cuộn Trip 1: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị một cuộn Trip 2: cho phép Máy cắt tiếp tục vận hành. Báo PXSC;\n– Nếu bị đồng thời cả hai cuộn trip, báo Điều độ SSO cô lập MC 274 tương tự: Sự cố áp suất khí SF6 MC 274 (CB22) giảm thấp cấp 2. Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "74-TCS",
+   "MC 274"
+  ]
+ },
+ {
+  "dieu": 81,
+  "ten": "Sự cố Áp lực khí SF6 MC 271 giảm thấp cấp 1",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 47,
+  "den": 47,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-1ND STAGE(CB271)",
+   "LOW PRESS"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,65MPA;",
+   "Báo sự cố “LOW SF6 PRESSURE-1ND STAGE(CB271)” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn sự cố “LOW PRESS” tại relay REC670 của Máy cắt 271;",
+   "Khóa mạch cuộn đóng của máy cắt. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra tổng quát tại Máy cắt, nếu độ xì khí SF6 có thể ảnh hưởng đến vận hành của thiết bị thì nhanh chóng Báo cáo Điều độ SSO xin cắt cô lập MC 271 (bằng điện). Tạm thời vận hành Trạm với 3 Máy cắt;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo Điều độ SSO tiến hành cô lập MC 271 như nguyên nhân 1;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo Lãnh đạo công ty và Lãnh đạo PXVH, PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 271",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 82,
+  "ten": "Sự cố Áp lực khí SF6 MC 272 giảm thấp cấp 1",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 48,
+  "den": 48,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-1ND STAGE (CB272)",
+   "LOW PRESS"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,65MPA;",
+   "Báo sự cố “LOW SF6 PRESSURE-1ND STAGE (CB272)” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn sự cố “LOW PRESS” tại relay REC670 của Máy cắt 272.",
+   "Khóa mạch cuộn đóng của máy cắt. Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;Nếu do nguyên nhân 1: Kiểm tra tổng quát tại Máy cắt, nếu độ xì khí SF6 có thể ảnh hưởng đến vận hành của thiết bị thì nhanh chóng Báo cáo Điều độ SSO xin cắt cô lập MC 272 (bằng điện). Tạm thời vận hành Trạm với 3 Máy cắt;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo Điều độ SSO tiến hành cô lập MC 272 như nguyên nhân 1;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 3,
+    "text": "Báo Lãnh đạo Công ty và Lãnh đạo PXVH, PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 272",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 83,
+  "ten": "Sự cố Áp lực khí SF6 MC 273 giảm thấp cấp 1",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 48,
+  "den": 49,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-1ND STAGE (CB273)",
+   "LOW PRESS"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,65MPA;",
+   "Báo sự cố “LOW SF6 PRESSURE-1ND STAGE (CB273)” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn sự cố “LOW PRESS” tại relay REC670 của Máy cắt 273;",
+   "Khóa mạch cuộn đóng của máy cắt, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra tổng quát tại Máy cắt, nếu độ xì khí SF6 có thể ảnh hưởng đến vận hành của thiết bị thì nhanh chóng Báo cáo Điều độ SSO xin cắt cô lập MC 273 (bằng điện). Tạm thời vận hành Trạm với 3 Máy cắt;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo Điều độ SSO tiến hành cô lập MC 273 như nguyên nhân 1;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo Lãnh đạo Công ty và Lãnh đạo PXVH, PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 273",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 84,
+  "ten": "Sự cố Áp lực khí SF6 MC 274 giảm thấp cấp 1",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 49,
+  "den": 49,
+  "tinHieu": [
+   "LOW SF6 PRESSURE-1ND STAGE (CB274)",
+   "LOW PRESS"
+  ],
+  "hienTuong": [
+   "Áp suất khí SF6 của Máy cắt giảm thấp đến 0,65MPA;",
+   "Báo sự cố “LOW SF6 PRESSURE-1ND STAGE (CB274)” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1, sáng đèn sự cố “LOW PRESS” tại relay REC670 của Máy cắt 274;",
+   "Khóa mạch cuộn đóng của máy cắt, Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do khí SF6 bị xì qua các khớp nối, gioăng làm kín;",
+   "Do relay áp lực khí SF6 của Máy cắt làm việc không chính xác."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra tổng quát tại Máy cắt, nếu độ xì khí SF6 có thể ảnh hưởng đến vận hành của thiết bị thì nhanh chóng Báo cáo Điều độ SSO xin cắt cô lập MC 274 (bằng điện). Tạm thời vận hành Trạm với 3 Máy cắt;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra tổng quát tại Máy cắt, đồng hồ áp suất. Nếu xử lý giải trừ được sự cố thì cho phép máy cắt tiếp tục vận hành. Nếu xử lý không được, thì báo Điều độ SSO tiến hành cô lập MC 274 như nguyên nhân 1;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo Lãnh đạo Công ty và Lãnh đạo PXVH, PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "MC 274",
+   "SF6"
+  ]
+ },
+ {
+  "dieu": 85,
+  "ten": "Sự cố relay RED670 của đường dây 273 - Đắk Nông 1",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 49,
+  "den": 50,
+  "tinHieu": [
+   "APR1 RED670 DC FAILURE",
+   "APR1 DTT-CR",
+   "APR1 DTT-CS",
+   "APR1 DIFF COM FAIL",
+   "APR1 FUSE FAILURE",
+   "APR1 RED670 INTERNAL FAIL",
+   "RD11 RED670 DC FAILURE",
+   "RD11 DTT-CR",
+   "RD11 DTT-CS",
+   "RD11 DIFF COM FAIL",
+   "RD11 FUSE FAIL",
+   "RD11 RED670 INTERNAL FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR1 RED670 DC FAILURE”, “APR1 DTT-CR”, “APR1 DTT-CS”, “APR1 DIFF COM FAIL”, “APR1 FUSE FAILURE” hoặc “APR1 RED670 INTERNAL FAIL”; Đồng Nai 4: “RD11 RED670 DC FAILURE”, “RD11 DTT-CR”, “RD11 DTT-CS”, “RD11 DIFF COM FAIL”, “RD11 FUSE FAIL” hoặc “RD11 RED670 INTERNAL FAIL”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay.",
+   "Mất tín hiệu nhận từ đường truyền;",
+   "Mất tín hiệu gởi;",
+   "Do lỗi tín hiệu truyền quang;",
+   "Do đứt chì nguồn cho relay;",
+   "Lỗi bên trong nội bộ của relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép on lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nguyên nhân 2, 3 và 4: Kiểm tra đường truyền tín hiệu quang;",
+    "dieuKien": "Nguyên nhân 2, 3 và 4"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 5: Kiểm tra lại chì của relay;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 5,
+    "text": "Nếu do nguyên nhân 6. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đường dây 273",
+   "RED670"
+  ]
+ },
+ {
+  "dieu": 86,
+  "ten": "Sự cố relay RED670 của đường dây 274-Đắk nông 2",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 51,
+  "den": 51,
+  "tinHieu": [
+   "APR3 RED670 DC FAILURE",
+   "APR3 DTT-CR",
+   "APR3 DTT-CS",
+   "APR3 DIFF COM FAIL",
+   "APR3 FUSE FAILURE",
+   "APR3 RED670 INTERNAL FAIL",
+   "RD21 RED670 DC FAILURE",
+   "RD21 DTT-CR",
+   "RD21 DTT-CS",
+   "RD21 DIFF COM FAIL",
+   "RD21 FUSE FAIL",
+   "RD21 RED670 INTERNAL FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR3 RED670 DC FAILURE”, “APR3 DTT-CR”, “APR3 DTT-CS”, “APR3 DIFF COM FAIL”, “APR3 FUSE FAILURE” hoặc “APR3 RED670 INTERNAL FAIL”; Đồng Nai 4: “RD21 RED670 DC FAILURE”, “RD21 DTT-CR”, “RD21 DTT-CS”, “RD21 DIFF COM FAIL”, “RD21 FUSE FAIL” hoặc “RD21 RED670 INTERNAL FAIL”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Mất tín hiệu nhận từ đường truyền;",
+   "Mất tín hiệu gởi;",
+   "Do lỗi tín hiệu truyền quang;",
+   "Do đứt chì nguồn cho relay;",
+   "Lỗi bên trong nội bộ của relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép on lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nguyên nhân 2, 3 và 4: Kiểm tra đường truyền tín hiệu quang;",
+    "dieuKien": "Nguyên nhân 2, 3 và 4"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 5: Kiểm tra lại chì của relay;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 5,
+    "text": "Nếu do nguyên nhân 6. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đường dây 274",
+   "RED670"
+  ]
+ },
+ {
+  "dieu": 87,
+  "ten": "Sự cố relay REL670 của đường dây 273-Đắk nông 1",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 51,
+  "den": 52,
+  "tinHieu": [
+   "APR2 REL670 DC FAILURE",
+   "APR2 DTT-CR",
+   "APR2 DTT-CS",
+   "APR2 IMP COM FAIL",
+   "APR2 FUSE FAILURE",
+   "RD12 REL670 INTERNAL FAIL",
+   "RD12 REL670 DC FAILURE",
+   "RD12 DTT-CR",
+   "RD12 DTT-CS",
+   "RD12 DIFF COM FAIL",
+   "RD12 FUSE FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR2 REL670 DC FAILURE”, “APR2 DTT-CR”, “APR2 DTT-CS”, “APR2 IMP COM FAIL”, “APR2 FUSE FAILURE” hoặc “RD12 REL670 INTERNAL FAIL”; Đồng Nai 4: “RD12 REL670 DC FAILURE”, “RD12 DTT-CR”, “RD12 DTT-CS”, “RD12 DIFF COM FAIL”, “RD12 FUSE FAIL” hoặc “RD12 REL670 INTERNAL FAIL”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Mất tín hiệu nhận từ đường truyền;",
+   "Mất tín hiệu nhận từ đường truyền;",
+   "Do lỗi tín hiệu truyền quang;",
+   "Do đứt chì nguồn cho relay;",
+   "Lỗi bên trong nội bộ của relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép on lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nguyên nhân 2, 3 và 4: Kiểm tra đường truyền tín hiệu quang;",
+    "dieuKien": "Nguyên nhân 2, 3 và 4"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 5: Kiểm tra lại chì của relay;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 5,
+    "text": "Nếu do nguyên nhân 6. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đường dây 273",
+   "REL670"
+  ]
+ },
+ {
+  "dieu": 88,
+  "ten": "Sự cố relay REL670 của đường dây 274-Đắk nông 2",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 52,
+  "den": 53,
+  "tinHieu": [
+   "APR4 REL670 DC FAILURE",
+   "APR4 DTT-CR",
+   "APR4 DTT-CS",
+   "APR4 DIFF COM FAIL",
+   "APR4 FUSE FAILURE",
+   "APR4 REL670 INTERNAL FAIL",
+   "RD22 REL670 DC FAILURE",
+   "RD22 DTT-CR",
+   "RD22 DTT-CS",
+   "RD22 DIFF COM FAIL",
+   "RD22 FUSE FAIL",
+   "RD22 REL670 INTERNAL FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR4 REL670 DC FAILURE”, “APR4 DTT-CR”, “APR4 DTT-CS”, “APR4 DIFF COM FAIL”, “APR4 FUSE FAILURE” hoặc “APR4 REL670 INTERNAL FAIL”; Đồng Nai 4: “RD22 REL670 DC FAILURE”, “RD22 DTT-CR”, “RD22 DTT-CS”, “RD22 DIFF COM FAIL”, “RD22 FUSE FAIL” hoặc “RD22 REL670 INTERNAL FAIL”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Mất tín hiệu nhận từ đường truyền;",
+   "Mất tín hiệu nhận từ đường truyền;",
+   "Do lỗi tín hiệu truyền quang;",
+   "Do đứt chì nguồn cho relay;",
+   "Lỗi bên trong nội bộ của relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép on lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nguyên nhân 2, 3 và 4: Kiểm tra đường truyền tín hiệu quang;",
+    "dieuKien": "Nguyên nhân 2, 3 và 4"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 5: Kiểm tra lại chì của relay;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 5,
+    "text": "Nếu do nguyên nhân 6. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đường dây 274",
+   "REL670"
+  ]
+ },
+ {
+  "dieu": 89,
+  "ten": "Sự cố relay RAHL401 của đoạn đường dây 273-Đắk nông 1",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 53,
+  "den": 53,
+  "tinHieu": [
+   "APR7 RAHL401 1 DC FAILURE",
+   "APR7 RAHL401 1 INTERNAL FAIL",
+   "RG1 RAHL401 DC FAILURE",
+   "RG1 RAHL401 INTERNAL FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR7 RAHL401 1 DC FAILURE” hoặc “APR7 RAHL401 1 INTERNAL FAIL”; Đồng Nai 4: “RG1 RAHL401 DC FAILURE” hoặc “RG1 RAHL401 INTERNAL FAIL”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Lỗi bên trong nội bộ của relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đường dây 273",
+   "RAHL401"
+  ]
+ },
+ {
+  "dieu": 90,
+  "ten": "Sự cố relay RAHL401 của đoạn đường dây 274-Đắk nông 2",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 53,
+  "den": 54,
+  "tinHieu": [
+   "APR7 RAHL401 2 DC FAILURE",
+   "APR7 RAHL401 1 INTERNAL FAIL",
+   "RG2 RAHL401 DC FAILURE",
+   "RG2 RAHL401 INTERNAL FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR7 RAHL401 2 DC FAILURE” hoặc “APR7 RAHL401 1 INTERNAL FAIL”; Đồng Nai 4: “RG2 RAHL401 DC FAILURE” hoặc “RG2 RAHL401 INTERNAL FAIL”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Lỗi bên trong nội bộ của relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đường dây 274",
+   "RAHL401"
+  ]
+ },
+ {
+  "dieu": 91,
+  "ten": "Sự cố relay REC670 của Máy cắt 271",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 54,
+  "den": 55,
+  "tinHieu": [
+   "APR6 (CB23) REC670 DC FAILURE",
+   "APR6 (CB23) REC670 INTERNAL FAIL",
+   "APR6 (CB23) LINE MCB FAIL",
+   "APR6 (CB23) AR OFF/OR LOCK",
+   "APR6 (CB23) FUSE FAIL",
+   "RG2 (CB21) REC670 DC FAILURE",
+   "RG2 (CB21) INTERNAL FAIL",
+   "RG2 (CB21) LINE MCB FAIL",
+   "RG2 (CB21) BUS MCB FAIL",
+   "RG2 (CB21) AR OFF/OR LOCK"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR6 (CB23) REC670 DC FAILURE”, “APR6 (CB23) REC670 INTERNAL FAIL”, “APR6 (CB23) LINE MCB FAIL”, “APR6 (CB23) AR OFF/OR LOCK” hoặc “APR6 (CB23) FUSE FAIL”; Đồng Nai 4: “RG2 (CB21) REC670 DC FAILURE”, “RG2 (CB21) INTERNAL FAIL”, “RG2 (CB21) LINE MCB FAIL”, “RG2 (CB21) BUS MCB FAIL”, “RG2 (CB21) AR OFF/OR LOCK”",
+   "Báo đèn: Tại REC670 của máy cắt 271 sáng đèn tương ứng;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Lỗi bên trong nội bộ của relay;",
+   "Mất tín hiệu áp từ đường dây;",
+   "Mất tín hiệu áp từ thanh cái;",
+   "Chức năng tự đóng lặp lại không sẵn sàng;",
+   "Do đứt chì nguồn cho relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3 & 4: Kiểm tra CB và phương thức kết lưới;",
+    "dieuKien": "Nguyên nhân 3 & 4"
+   },
+   {
+    "so": 5,
+    "text": "Nguyên nhân 5: Kiểm tra nút lựa chọn chức năng tự đóng lại;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 6,
+    "text": "Nguyên nhân 6: Kiểm tra chì relay.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "Máy cắt 271",
+   "REC670"
+  ]
+ },
+ {
+  "dieu": 92,
+  "ten": "Sự cố relay REC670 của Máy cắt 272",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 55,
+  "den": 56,
+  "tinHieu": [
+   "APR5 (CB14) REC670 DC FAILURE",
+   "APR5 (CB14) REC670 INTERNAL FAIL",
+   "APR5 (CB14) LINE MCB FAIL",
+   "APR5 (CB14) BUS MCB FAIL",
+   "APR5 (CB14) AR OFF/OR LOCK",
+   "APR5 (CB14) FUSE FAIL",
+   "RG1 (CB12) REC670 DC FAILURE",
+   "RG1 (CB12) INTERNAL FAIL",
+   "RG1 (CB12) LINE MCB FAIL",
+   "RG1 (CB12) BUS MCB FAIL",
+   "RG1 (CB12) AR OFF/OR LOCK",
+   "RG1 FUSE FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR5 (CB14) REC670 DC FAILURE”, “APR5 (CB14) REC670 INTERNAL FAIL”, “APR5 (CB14) LINE MCB FAIL”, “APR5 (CB14) BUS MCB FAIL”, “APR5 (CB14) AR OFF/OR LOCK” hoặc “APR5 (CB14) FUSE FAIL”; Đồng Nai 4: “RG1 (CB12) REC670 DC FAILURE”, “RG1 (CB12) INTERNAL FAIL”, “RG1 (CB12) LINE MCB FAIL”, “RG1 (CB12) BUS MCB FAIL”, “RG1 (CB12) AR OFF/OR LOCK” hoặc “RG1 FUSE FAIL”",
+   "Báo đèn: Tại REC670 của máy cắt 272 sáng đèn tương ứng.",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Lỗi bên trong nội bộ của relay;",
+   "Mất tín hiệu áp từ đường dây;",
+   "Mất tín hiệu áp từ thanh cái;",
+   "Chức năng tự đóng lặp lại không sẵn sàng;",
+   "Do đứt chì nguồn cho relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3 & 4: Kiểm tra CB và phương thức kết lưới;",
+    "dieuKien": "Nguyên nhân 3 & 4"
+   },
+   {
+    "so": 5,
+    "text": "Nguyên nhân 5: Kiểm tra nút lựa chọn chức năng tự đóng lại;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 6,
+    "text": "Nguyên nhân 6: Kiểm tra chì relay.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "Máy cắt 272",
+   "REC670"
+  ]
+ },
+ {
+  "dieu": 93,
+  "ten": "Sự cố relay REC670 của Máy cắt 273",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 56,
+  "den": 56,
+  "tinHieu": [
+   "APR5 (CB13) REC670 DC FAILURE",
+   "APR5 (CB13) REC670 INTERNAL FAIL",
+   "APR5 (CB13) LINE MCB FAIL",
+   "APR5 (CB13) BUS MCB FAIL",
+   "APR5 (CB13) AR OFF/OR LOCK",
+   "APR5 (CB13) FUSE FAIL",
+   "RG1 (CB11) REC670 DC FAILURE",
+   "RG1 (CB11) INTERNAL FAIL",
+   "RG1 (CB11) LINE MCB FAIL",
+   "RG1 (CB11) BUS MCB FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR5 (CB13) REC670 DC FAILURE”, “APR5 (CB13) REC670 INTERNAL FAIL”, “APR5 (CB13) LINE MCB FAIL”, “APR5 (CB13) BUS MCB FAIL”, “APR5 (CB13) AR OFF/OR LOCK” hoặc “APR5 (CB13) FUSE FAIL”; Đồng Nai 4: “RG1 (CB11) REC670 DC FAILURE”, “RG1 (CB11) INTERNAL FAIL”, “RG1 (CB11) LINE MCB FAIL”, “RG1 (CB11) BUS MCB FAIL”, “RG1… (bản gốc bị cắt chữ ở cuối ô)",
+   "Báo đèn: Tại REC670 của máy cắt 273 sáng đèn tương ứng;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Lỗi bên trong nội bộ của relay;",
+   "Mất tín hiệu áp từ đường dây;",
+   "Mất tín hiệu áp từ thanh cái;",
+   "Chức năng tự đóng lặp lại không sẵn sàng;",
+   "Do đứt chì nguồn cho relay."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3 & 4: Kiểm tra CB và phương thức kết lưới;",
+    "dieuKien": "Nguyên nhân 3 & 4"
+   },
+   {
+    "so": 5,
+    "text": "Nguyên nhân 5: Kiểm tra nút lựa chọn chức năng tự đóng lại;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 6,
+    "text": "Nguyên nhân 6: Kiểm tra chì relay.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "Máy cắt 273",
+   "REC670"
+  ]
+ },
+ {
+  "dieu": 94,
+  "ten": "Sự cố relay REC670 của Máy cắt 274",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 56,
+  "den": 57,
+  "tinHieu": [
+   "APR6 (CB24) REC670 DC FAILURE",
+   "APR6 (CB24) REC670 INTERNAL FAIL",
+   "APR6 (CB24) LINE MCB FAIL",
+   "APR6 (CB24) BUS MCB FAIL",
+   "APR6 (CB24) AR OFF/OR LOCK",
+   "APR6 (CB24) FUSE FAIL",
+   "RG2 (CB22) REC670 DC FAILURE",
+   "RG2 (CB22) INTERNAL FAIL",
+   "RG2 (CB22) LINE MCB FAIL",
+   "RG2 (CB22) BUS MCB FAIL"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “APR6 (CB24) REC670 DC FAILURE”, “APR6 (CB24) REC670 INTERNAL FAIL”, “APR6 (CB24) LINE MCB FAIL”, “APR6 (CB24) BUS MCB FAIL”, “APR6 (CB24) AR OFF/OR LOCK” hoặc “APR6 (CB24) FUSE FAIL”; Đồng Nai 4: “RG2 (CB22) REC670 DC FAILURE”, “RG2 (CB22) INTERNAL FAIL”, “RG2 (CB22) LINE MCB FAIL”, “RG2 (CB22) BUS MCB FAIL”, “RG2 (CB22)… (bản gốc bị cắt chữ ở cuối ô)",
+   "Báo đèn: Tại relay REC670 của máy cắt 274 sáng đèn tương ứng;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn nuôi cho relay;",
+   "Lỗi bên trong nội bộ của relay;",
+   "Mất tín hiệu áp từ đường dây;",
+   "Mất tín hiệu áp từ thanh cái;",
+   "Chức năng tự đóng lặp lại không sẵn sàng;",
+   "Do đứt chì nguồn cho relay;"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi."
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra CB cấp nguồn cho relay. Nếu bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3 & 4: Kiểm tra CB và phương thức kết lưới;",
+    "dieuKien": "Nguyên nhân 3 & 4"
+   },
+   {
+    "so": 5,
+    "text": "Nguyên nhân 5: Kiểm tra nút lựa chọn chức năng tự đóng lại;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 6,
+    "text": "Nguyên nhân 6: Kiểm tra chì relay. Nếu do nguyên nhân 2. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 6"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "Máy cắt 274",
+   "REC670"
+  ]
+ },
+ {
+  "dieu": 95,
+  "ten": "Sự cố nhẹ máy cắt 271",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 57,
+  "den": 58,
+  "tinHieu": [
+   "(CB23) Motor failure pole 1",
+   "(CB23) Motor failure pole 2",
+   "(CB23) Motor failure pole 3",
+   "(CB23) AC voltage failure",
+   "(CB23) T1 voltage failure",
+   "(CB23) T2 voltage faire",
+   "(CB23) Excess operation of motor",
+   "(CB21) Motor failure pole 1",
+   "(CB21) Motor failure pole 2",
+   "(CB21) Motor failure pole 3",
+   "(CB21) AC voltage failure",
+   "(CB21) T1 voltage failure",
+   "(CB21) Excess operation of motor"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “(CB23) Motor failure pole 1”, “(CB23) Motor failure pole 2” hoặc “(CB23) Motor failure pole 3”; “(CB23) AC voltage failure”, “(CB23) T1 voltage failure”, “(CB23) T2 voltage faire”; “(CB23) Excess operation of motor”; Đồng Nai 4: “(CB21) Motor failure pole 1”, “(CB21) Motor failure pole 2” hoặc “(CB21) Motor failure pole 3”; “(CB21) AC voltage failure”, “(CB21) T1 voltage failure”, “(CB21) T1 voltage failure”; “(CB21) Excess operation of motor”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do động cơ bị quá nhiệt, quá tải, chạm chập ngắn mạch dẫn đến Trip MCB làm bật MCB nguồn cho Động cơ - Lò xo;",
+   "Do mất nguồn cung cấp các cuộn đóng và trip của máy cắt;",
+   "Động cơ nạp tải vận hành quá giới hạn."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra động cơ. Nếu MCB bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra nguồn điều khiển, MCB cấp cho cuộn đóng (Q13) và cuộn trip 1 (Q14) và trip 2 (Q15). Nếu MCB bị trip cho phép ON lại một lần (khi sự cố 1 cuộn trip vẫn cho phép máy cắt vận hành);",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3: Kiểm tra tiếp điểm giới hạn hành trình của động cơ. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "máy cắt 271"
+  ]
+ },
+ {
+  "dieu": 96,
+  "ten": "Sự cố nhẹ máy cắt 272",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 58,
+  "den": 59,
+  "tinHieu": [
+   "(CB14) Motor failure pole 1",
+   "(CB14) Motor failure pole 2",
+   "(CB14) Motor failure pole 3",
+   "(CB14) AC voltage failure",
+   "(CB14) T1 voltage failure",
+   "(CB14) T2 voltage failure",
+   "(CB14) Excess operation of motor",
+   "(CB12) Motor failure pole 1",
+   "(CB12) Motor failure pole 2",
+   "(CB12) Motor failure pole 3",
+   "(CB12) AC voltage failure",
+   "(CB12) T1 voltage failure",
+   "(CB12) Excess operation of motor"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “(CB14) Motor failure pole 1”, “(CB14) Motor failure pole 2” hoặc “(CB14) Motor failure pole 3”; “(CB14) AC voltage failure”, “(CB14) T1 voltage failure”, “(CB14) T2 voltage failure”; “(CB14) Excess operation of motor”; Đồng Nai 4: “(CB12) Motor failure pole 1”, “(CB12) Motor failure pole 2” hoặc “(CB12) Motor failure pole 3”; “(CB12) AC voltage failure”, “(CB12) T1 voltage failure”, “(CB12) T1 voltage failure”; “(CB12) Excess operation of motor”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do động cơ bị quá nhiệt, quá tải, chạm chập ngắn mạch dẫn đến Trip MCB làm bật MCB nguồn cho Động cơ - Lò xo;",
+   "Do mất nguồn cung cấp các cuộn đóng và trip của máy cắt;",
+   "Động cơ nạp tải vận hành quá giới hạn."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra động cơ. Nếu MCB bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra nguồn điều khiển, MCB cấp cho cuộn đóng (Q13) và cuộn trip 1 (Q14) và trip 2 (Q15). Nếu MCB bị trip cho phép ON lại một lần (khi sự cố 1 cuộn trip vẫn cho phép máy cắt vận hành);",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3: Kiểm tra tiếp điểm giới hạn hành trình của động cơ. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "máy cắt 272"
+  ]
+ },
+ {
+  "dieu": 97,
+  "ten": "Sự cố nhẹ máy cắt 273",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 60,
+  "den": 60,
+  "tinHieu": [
+   "(CB13) Motor failure pole 1",
+   "(CB13) Motor failure pole 2",
+   "(CB13) Motor failure pole 3",
+   "(CB13) AC voltage failure",
+   "(CB13) T1 voltage failure",
+   "(CB13) T2 voltage failure",
+   "(CB13) Excess operation of motor",
+   "(CB11) Motor failure pole 1",
+   "(CB11) Motor failure pole 2",
+   "(CB11) Motor failure pole 3",
+   "(CB11) AC voltage failure",
+   "(CB11) T1 voltage failure",
+   "(CB11) Excess operation of motor"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “(CB13) Motor failure pole 1”, “(CB13) Motor failure pole 2” hoặc “(CB13) Motor failure pole 3”; “(CB13) AC voltage failure”, “(CB13) T1 voltage failure”, “(CB13) T2 voltage failure”; “(CB13) Excess operation of motor”; Đồng Nai 4: “(CB11) Motor failure pole 1”, “(CB11) Motor failure pole 2” hoặc “(CB11) Motor failure pole 3”; “(CB11) AC voltage failure”, “(CB11) T1 voltage failure”, “(CB11) T1 voltage failure”; “(CB11) Excess operation of motor”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do động cơ bị quá nhiệt, quá tải, chạm chập ngắn mạch dẫn đến Trip MCB làm bật MCB nguồn cho Động cơ - Lò xo;",
+   "Do mất nguồn cung cấp các cuộn đóng và trip của máy cắt;",
+   "Động cơ nạp tải vận hành quá giới hạn;"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra động cơ. Nếu MCB bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra nguồn điều khiển, MCB cấp cho cuộn đóng (Q13) và cuộn trip 1 (Q14) và trip 2 (Q15). Nếu MCB bị trip cho phép ON lại một lần (khi sự cố 1 cuộn trip vẫn cho phép máy cắt vận hành);",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3: Kiểm tra tiếp điểm giới hạn hành trình của động cơ. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "máy cắt 273"
+  ]
+ },
+ {
+  "dieu": 98,
+  "ten": "Sự cố nhẹ máy cắt 274",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 60,
+  "den": 61,
+  "tinHieu": [
+   "(CB24) Motor failure pole 1",
+   "(CB24) Motor failure pole 2",
+   "(CB24) Motor failure pole 3",
+   "(CB24) AC voltage failure",
+   "(CB24) T1 voltage failure",
+   "(CB24) T2 voltage failure",
+   "(CB24) Excess operation of motor",
+   "(CB22) Motor failure pole 1",
+   "(CB22) Motor failure pole 2",
+   "(CB22) Motor failure pole 3",
+   "(CB22) AC voltage failure",
+   "(CB22) T1 voltage failure",
+   "(CB22) Excess operation of motor"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố tại trung tâm và LCU5 – Đồng Nai 3: “(CB24) Motor failure pole 1”, “(CB24) Motor failure pole 2” hoặc “(CB24) Motor failure pole 3”; “(CB24) AC voltage failure”, “(CB24) T1 voltage failure”, “(CB24) T2 voltage failure”; “(CB24) Excess operation of motor”; Đồng Nai 4: “(CB22) Motor failure pole 1”, “(CB22) Motor failure pole 2” hoặc “(CB22) Motor failure pole 3”; “(CB22) AC voltage failure”, “(CB22) T1 voltage failure”, “(CB22) T1 voltage failure”; “(CB22) Excess operation of motor”",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Do động cơ bị quá nhiệt, quá tải, chạm chập ngắn mạch dẫn đến Trip MCB làm bật MCB nguồn cho Động cơ - Lò xo;",
+   "Do mất nguồn cung cấp các cuộn đóng và trip của máy cắt;",
+   "Động cơ nạp tải vận hành quá giới hạn."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1: Kiểm tra động cơ. Nếu MCB bị Trip cho phép ON lại một lần. Nếu ON MCB vẫn bị Trip. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 2: Kiểm tra nguồn điều khiển, MCB cấp cho cuộn đóng (Q13) và cuộn trip 1 (Q14) và trip 2 (Q15). Nếu MCB bị trip cho phép ON lại một lần (khi sự cố 1 cuộn trip vẫn cho phép máy cắt vận hành);",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Nguyên nhân 3: Kiểm tra tiếp điểm giới hạn hành trình của động cơ. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "máy cắt 274"
+  ]
+ },
+ {
+  "dieu": 99,
+  "ten": "Sự cố Mạch tín hiệu Điện áp cho đo lường",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 61,
+  "den": 62,
+  "tinHieu": [
+   "PT EVT3 Secondary winding open"
+  ],
+  "hienTuong": [
+   "Báo biến sự cố “PT EVT3 Secondary winding open” tại màn hình điều khiển máy tính và tại màn hình MMI tủ LCU5-CNSMO1;",
+   "Báo còi."
+  ],
+  "nguyenNhan": [
+   "Bị hở mạch tín hiệu điện áp của các Biến điện áp;",
+   "MCB tại đầu thứ cấp các biến điện áp bị OFF hoặc bị Trip do quá dòng hoặc ngắn mạch;",
+   "Do các Biến điện áp bị hỏng."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Tạm thời vận hành trạm bị mất các thông số, theo dõi các thông số đường dây qua các đầu phía Đắk Nông (thời gian ngắn);"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1: kiểm tra các đầu nối cáp ra của các Biến điện áp;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2: các MCB bị OFF hay Trip được cho phép ON lại một lần;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 5,
+    "text": "Nếu do nguyên nhân 3: Kiểm tra tình trạng tại các biến điện áp, nếu sự cố biến điện áp báo Điều độ SSO xin cô lập xuất tuyến;",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 6,
+    "text": "Báo cáo Điều độ SSO và PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đo lường"
+  ]
+ },
+ {
+  "dieu": 100,
+  "ten": "Sự cố mất nguồn DC 220V trạm 220 kV Nhà máy Đồng Nai 3, 4",
+  "nhom": "Chương VI. XỬ LÝ SỰ CỐ MÁY CẮT – B. SỰ CỐ BÁO CÒI",
+  "muc": "bao-dong",
+  "tu": 62,
+  "den": 63,
+  "tinHieu": [],
+  "hienTuong": [
+   "Báo lỗi mất nguồn TC DC1 (TC DC2) và báo còi;",
+   "Báo lỗi nguồn DC tủ rơ le bảo vệ lấy từ TC DC1 (TC DC2);",
+   "Báo lỗi nguồn DC cấp cho điều khiển máy cắt, dao cách ly liên quan."
+  ],
+  "nguyenNhan": [
+   "Do mất nguồn AC 400V đầu vào cấp cho bộ charger 1 hoặc 2 mà hệ thống giàn acquy 1 hoặc 2 không đưa vào làm việc.",
+   "Do hư hỏng tất cả các bộ charger tủ nạp 1 khi đang cô lập giàn bình acquy 1 để sửa chữa",
+   "Do hư hỏng tất cả các bộ charger DC2 khi đang cô lập giàn bình acquy 2 để sửa chữa",
+   "Do hư hỏng hoặc sự cố nặng dẫn đến mất hết toàn bộ nguồn tự dùng 400V cấp cho trạm 220 kV dẫn tới nguồn cấp từ bình acquy bị suy giảm dần"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, reset còi;"
+   },
+   {
+    "so": 2,
+    "text": "Nhanh chóng kiểm tra tổng thể hiện trạng tại hệ thống cung cấp nguồn 220Vdc"
+   },
+   {
+    "so": 3,
+    "text": "Nếu do nguyên nhân 1 tiến hành kiểm tra MCB tổng cấp cho các bộ charger tủ nạp số 1 hoặc 2 và xử lý cấp lại nguồn AC 400V. Kiểm tra MCB 1QF5 (2QF5) cấp nguồn từ các giàn acquy đã on chưa và tiến hành đưa lại làm việc bình thường.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 4,
+    "text": "Nếu do nguyên nhân 2 tiến hành đóng nguồn cho TC1 từ TC2 và nhanh chóng đưa lại giàn acquy 1 vào vận hành và báo Lãnh đạo Công ty, PXSC nhanh chóng thay thế các bộ charger;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 5,
+    "text": "Nếu do nguyên nhân 3 tiến hành đóng nguồn cho TC2 từ TC1 và nhanh chóng đưa lại giàn acquy 2 vào vận hành và báo PXSC nhanh chóng thay thế các bộ charger;",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 6,
+    "text": "Nếu do nguyên nhân 4:\n– Khi sử dụng hoàn toàn nguồn DC từ các dàn bình Trưởng ca xác định tổng phụ tải cần thiết, tính thời gian duy trì của giàn bình;\n– Dựa trên thời gian duy trì của nguồn bình tạm tính, báo cáo Lãnh đạo công ty, kiến nghi PXSC, PKTAT tập trung nguồn lực xử lý kịp thời đưa các tủ sạc trở lại làm việc sớm nhất trong thời gian dự tính mà bình có khả năng cung cấp;\n– Trong trường hợp nguồn từ các giàn bình báo thấp mà các tủ sạc vẫn chưa thể đưa vào thì Trưởng ca báo cáo NSMO xin giảm tải và dừng các tổ máy, báo SSO xin cô lập trạm 220 kV;\n– Trưởng ca báo cáo Lãnh đạo PXVH, Lãnh đạo Công ty, PXSC, P KTAT;\n– Xác thực lệnh DIM, cập nhật thông tin lên PMIS và làm bao cáo nhanh gửi NSMO, SSO;\n– Làm bản tường trình gửi Lãnh đạo PXVH, Lãnh đạo Công ty và các Phòng/PX. ",
+    "dieuKien": "Nguyên nhân 4"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "DC 220V"
+  ]
+ }
+]
