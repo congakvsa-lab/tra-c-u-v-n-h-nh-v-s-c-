@@ -11,15 +11,15 @@ function Header({ i }: { i: Incident }) {
   const t = data?.taiLieu.find((x) => x.id === i.taiLieuId)
   return (
     <div className="flex flex-col gap-2">
-      <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
+      <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-[13px]">
         <span className="tabular-nums">Điều {i.dieu}</span>
         <span>·</span>
         <span>{heThongTen(data?.heThong ?? [], i.heThong)}</span>
       </div>
-      <h1 className="text-center text-xl font-semibold leading-tight text-[#0D3A9C] sm:text-2xl">{i.ten}</h1>
+      <h1 className="text-center text-[25px] font-semibold leading-tight text-[#0D3A9C]">{i.ten}</h1>
       <div className="flex flex-wrap items-center gap-2">
         <MucBadge muc={i.muc} />
-        <span className="text-muted-foreground text-xs">{trichDan(i, t, false)}</span>
+        <span className="text-muted-foreground text-[13px]">{trichDan(i, t, false)}</span>
         <SourceButton i={i} size="sm" className="ml-auto" />
       </div>
     </div>
@@ -35,14 +35,14 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
     <div className="flex flex-col gap-4">
       <Header i={i} />
       <nav className="bg-background/95 sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto px-1 py-2">
-        <a href="#xu-ly-ngay" onClick={(e) => jump(e, "xu-ly-ngay")} className="bg-primary text-primary-foreground shrink-0 rounded-full px-3 py-1 text-xs font-medium">{tenXuLy}</a>
+        <a href="#xu-ly-ngay" onClick={(e) => jump(e, "xu-ly-ngay")} className="bg-primary text-primary-foreground shrink-0 rounded-full px-3 py-1 text-[13px] font-medium">{tenXuLy}</a>
         {secs.map((s) => (
-          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-xs font-medium">{s.title}</a>
+          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} className="bg-card text-primary shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium">{s.title}</a>
         ))}
       </nav>
       <section id="xu-ly-ngay" className="border-primary/40 bg-primary/[0.06] rounded-xl border-2 p-4">
         <h2 className="text-primary mb-3 flex items-center gap-2 text-lg font-semibold"><Zap className="size-5" /> {tenXuLy}</h2>
-        {i.khongTach && <p className="-mt-2 mb-3 text-[15px] text-[#0D3A9C]">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
+        {i.khongTach && <p className="-mt-2 mb-3 text-[13px] text-[#0D3A9C]">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
         <Steps steps={i.xuLyNgay} big />
       </section>
       {secs.map((s) => (

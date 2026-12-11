@@ -85,7 +85,7 @@ function Grouped({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Inc
         if (!items.length) return null
         return (
           <div key={m}>
-            <h3 className="text-muted-foreground mb-1 px-1 text-xs font-semibold uppercase tracking-wide">{MUC_LABEL[m]} ({items.length})</h3>
+            <h3 className="text-muted-foreground mb-1 px-1 text-[13px] font-semibold uppercase tracking-wide">{MUC_LABEL[m]} ({items.length})</h3>
             <div className="bg-card divide-y rounded-xl border">{items.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} />)}</div>
           </div>
         )
@@ -103,7 +103,7 @@ function Results({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Inc
     )
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-muted-foreground px-1 text-sm">{list.length} sự cố phù hợp</p>
+      <p className="text-muted-foreground px-1 text-[13px]">{list.length} sự cố phù hợp</p>
       <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} />)}</div>
     </div>
   )
@@ -132,7 +132,7 @@ export function Lookup({ variant }: ScreenProps) {
           <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
             {systems.map((h) => (
               <AccordionItem key={h.id} value={String(h.id)} className="px-3">
-                <AccordionTrigger className="text-[#0D3A9C] [&_svg]:text-[#0D3A9C]"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-[#0D3A9C]">{h.list.length}</Badge></span></AccordionTrigger>
+                <AccordionTrigger className="text-[15px] text-[#0D3A9C] [&_svg]:text-[#0D3A9C]"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-[#0D3A9C]">{h.list.length}</Badge></span></AccordionTrigger>
                 <AccordionContent><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
               </AccordionItem>
             ))}

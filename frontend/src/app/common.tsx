@@ -46,7 +46,7 @@ export function SyncBar({ className }: { className?: string }) {
   const { data, online, loading, error } = useStore()
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+      <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
         {online ? (
           <Badge variant="secondary" className="gap-1"><Wifi /> Có kết nối</Badge>
         ) : (
@@ -94,9 +94,9 @@ export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
     <ol className="flex flex-col gap-3">
       {steps.map((b, k) => (
         <li key={k} className="flex gap-3">
-          <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", big ? "size-7 text-[15px]" : "size-6 text-xs")}>{b.so}</span>
-          <div className={cn("min-w-0", big ? "text-[15px] leading-relaxed text-[#0D3A9C]" : "text-sm leading-relaxed")}>
-            {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[15px] text-[#0D3A9C]")}>{b.dieuKien}</Badge>}
+          <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", big ? "size-8 text-[17px]" : "size-7 text-base")}>{b.so}</span>
+          <div className={cn("min-w-0", big ? "text-[17px] leading-relaxed text-[#0D3A9C]" : "text-base leading-relaxed")}>
+            {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[13px] text-[#0D3A9C]")}>{b.dieuKien}</Badge>}
             <p className="whitespace-pre-line">{b.text}</p>
           </div>
         </li>
@@ -107,7 +107,7 @@ export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
 
 export function NumList({ items }: { items: string[] }) {
   return (
-    <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
+    <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed marker:text-muted-foreground">
       {items.map((t, k) => <li key={k} className="whitespace-pre-line">{t}</li>)}
     </ol>
   )
@@ -124,7 +124,7 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
       body: (
         <div className="flex flex-col gap-3">
           {i.tinHieu.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">{i.tinHieu.map((x, k) => <code key={k} className="bg-muted rounded px-1.5 py-0.5 text-xs">{x}</code>)}</div>
+            <div className="flex flex-wrap gap-1.5">{i.tinHieu.map((x, k) => <code key={k} className="bg-muted rounded px-1.5 py-0.5 text-[13px]">{x}</code>)}</div>
           )}
           {i.hienTuong.length > 0 && <NumList items={i.hienTuong} />}
         </div>
@@ -133,13 +133,13 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
   if (i.nguyenNhan.length) s.push({ id: "nguyen-nhan", title: "Nguyên nhân có thể", body: <NumList items={i.nguyenNhan} /> })
   if (!i.khongTach && i.xuLyTiep.length) s.push({ id: "tiep-theo", title: "Xử lý tiếp theo", body: <Steps steps={i.xuLyTiep} /> })
   if (i.dienBienNhom.length)
-    s.push({ id: "dien-bien", title: "Diễn biến tự động của nhóm", body: <>{i.nhom && <p className="text-muted-foreground mb-2 text-sm">{i.nhom}</p>}<ul className="flex list-disc flex-col gap-1 pl-5 text-sm">{i.dienBienNhom.map((x, k) => <li key={k}>{x}</li>)}</ul></> })
+    s.push({ id: "dien-bien", title: "Diễn biến tự động của nhóm", body: <>{i.nhom && <p className="text-muted-foreground mb-2 text-[13px]">{i.nhom}</p>}<ul className="flex list-disc flex-col gap-1 pl-5 text-[15px]">{i.dienBienNhom.map((x, k) => <li key={k}>{x}</li>)}</ul></> })
   if (i.luuY.length)
     s.push({
       id: "luu-y", title: "Lưu ý an toàn", icon: <ShieldAlert className="size-4" />,
       body: (
-        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
-          {i.luuY.map((l, k) => <li key={k}>{l.text}{l.boSung && <span className="text-muted-foreground block text-xs">Bổ sung, không có trong quy trình gốc</span>}</li>)}
+        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed marker:text-muted-foreground">
+          {i.luuY.map((l, k) => <li key={k}>{l.text}{l.boSung && <span className="text-muted-foreground block text-[13px]">Bổ sung, không có trong quy trình gốc</span>}</li>)}
         </ol>
       ),
     })
@@ -150,7 +150,7 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
     title: "Trích dẫn quy trình gốc",
     icon: <FileText className="size-4" />,
     body: (
-      <div className="flex flex-col gap-2 text-sm">
+      <div className="flex flex-col gap-2 text-[13px]">
         <p className="font-medium">{trichDan(i, t)}</p>
         {t && <p className="text-[#0D3A9C]">{t.ten}, hiệu lực {fmtNgay(t.hieuLuc)}</p>}
         {i.nguoiDuyet && <p className="text-[#0D3A9C]">Đã duyệt: {i.nguoiDuyet}, {fmtNgay(i.ngayDuyet)}</p>}
@@ -165,8 +165,8 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
 export function IncidentRow({ i, onClick, active }: { i: Incident; onClick: () => void; active?: boolean }) {
   return (
     <button type="button" onClick={onClick} className={cn("hover:bg-muted/60 flex w-full items-center gap-3 px-3 py-3 text-left", active && "bg-muted")}>
-      <span className="text-muted-foreground w-12 shrink-0 text-xs tabular-nums">Điều {i.dieu}</span>
-      <span className="min-w-0 flex-1 text-sm leading-snug font-medium">{i.ten}</span>
+      <span className="text-muted-foreground w-14 shrink-0 text-[13px] tabular-nums">Điều {i.dieu}</span>
+      <span className="min-w-0 flex-1 text-[15px] leading-snug font-medium">{i.ten}</span>
       <MucBadge muc={i.muc} />
       <ChevronRight className="text-muted-foreground size-4 shrink-0" />
     </button>
