@@ -27,6 +27,7 @@ const LOC: { id: Muc | "tat-ca"; label: string }[] = [
   { id: "tat-ca", label: "Tất cả" },
   { id: "khan-cap", label: "Khẩn cấp" },
   { id: "dung-may", label: "Dừng máy" },
+  { id: "khong-tai", label: "Noload" },
   { id: "bao-dong", label: "Báo động" },
 ]
 
