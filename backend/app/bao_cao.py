@@ -148,14 +148,20 @@ def _ten(chu: str, ten_file: str) -> str:
     for k, d in enumerate(dong):
         t = d.strip()
         if t.startswith("BÁO CÁO"):
-            phan = [t]
-            for tiep in dong[k + 1:k + 3]:
-                u = tiep.strip()
-                if u and u == u.upper() and any(c.isalpha() for c in u):
-                    phan.append(u)
+            # Tiêu đề lớn: các dòng chữ in hoa, rồi dòng "Về việc …" (và dòng tiếp chữ thường) nếu có
+            hoa, thuong = [t], []
+            for u in [x.strip() for x in dong[k + 1:k + 10] if x.strip()][:4]:
+                if not thuong and u == u.upper() and any(c.isalpha() for c in u):
+                    hoa.append(u)
+                elif re.match(r"(Về việc|V/v)\b", u, re.I) or (thuong and u[0].islower()):
+                    thuong.append(u)
                 else:
                     break
-            return _cau_chu_thuong(" ".join(phan))
+            ten = _cau_chu_thuong(" ".join(hoa))
+            if thuong:
+                vv = " ".join(thuong)
+                ten = f"{ten} {vv[:1].lower()}{vv[1:]}"
+            return re.sub(r"\s+", " ", ten).strip()
     return PurePath(ten_file or "Báo cáo").stem
 
 
@@ -170,7 +176,8 @@ def doc_thong_tin(chu: str, ten_file: str) -> ThongTin:
     tt = ThongTin(ten=_ten(chu, ten_file))
     so = re.findall(r"Số\s*:\s*(\d+[\w/.\-–]*)", chu)
     tt.so_van_ban = so[0] if so else None
-    if (m := _RE_NGAY_CHU.search(chu)):
+    # Ngày báo cáo: dòng "<nơi>, ngày … tháng … năm …" (không lấy ngày trong dòng thời điểm sự cố)
+    if (m := re.search(r",\s*" + _RE_NGAY_CHU.pattern, chu, re.I)):
         tt.ngay_bao_cao = _ngay(*m.groups())
     xr = _dong_sau_nhan(chu, r"Thời (?:điểm|gian) (?:xuất hiện|xảy ra) sự cố")
     tt.ngay_xay_ra = _ngay_dau(xr) if xr else None

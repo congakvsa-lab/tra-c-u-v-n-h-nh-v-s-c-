@@ -198,3 +198,17 @@ def test_file_mau_that():
     tt = bc.doc_thong_tin(d.chu, f.name)
     assert (tt.ten, tt.so_van_ban, str(tt.ngay_xay_ra), tt.thiet_bi, tt.nha_may, tt.to_may) == \
         (TEN_MAU, "1237/KT", "2025-09-22", "Công tơ 232M – NMTĐ Đồng Nai 4", "ĐN4", [])
+
+
+def test_tieu_de_hai_dong_ve_viec():
+    """Báo cáo viết 'BÁO CÁO' rồi dòng 'Về việc …': tên lấy đủ; ngày báo cáo là ngày ký, không phải ngày sự cố"""
+    chu = "\n".join([
+        "TỔNG CÔNG TY PHÁT ĐIỆN 1", "Số:      /BC-TĐĐN", "Lâm Đồng, ngày      tháng 09 năm 2025",
+        "BÁO CÁO ", "Về việc sự cố máy biến áp TD91 NMTĐ Đồng Nai 3 ", "Kính gửi: Tổng công ty Phát điện 1 ",
+        "Thời điểm xuất hiện sự cố: 14h08 ngày 17 tháng 09 năm 2025. ", "Phần tử bị sự cố ", "         : Máy biến áp tự dùng TD91 ",
+        "Số: 957/BC-TĐĐN", "Lâm Đồng, ngày 18 tháng 9 năm 2025",
+    ])
+    tt = bc.doc_thong_tin(chu, "x.pdf")
+    assert tt.ten == "Báo cáo về việc sự cố máy biến áp TD91 NMTĐ Đồng Nai 3"
+    assert (str(tt.ngay_xay_ra), str(tt.ngay_bao_cao)) == ("2025-09-17", "2025-09-18")
+    assert (tt.so_van_ban, tt.thiet_bi, tt.nha_may) == ("957/BC-TĐĐN", "Máy biến áp tự dùng TD91", "ĐN3")
