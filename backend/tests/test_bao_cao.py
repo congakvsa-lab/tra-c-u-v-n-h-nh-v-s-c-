@@ -111,6 +111,10 @@ def test_c19_bo_sung_to_may_va_loc(client, pdf232):
     assert b["ngayXayRa"].endswith("/09/2025") and "dn4-h1" in b["toMay"]
     assert client.put(f"/api/bao-cao/{pdf232['id']}", json={**sua, "toMay": ["h9"]}).status_code == 400
     assert client.put(f"/api/bao-cao/{pdf232['id']}", json={**sua, "ngayXayRa": "31/02/2025"}).status_code == 400
+    # chọn "Trạm 220kV" và "Khác" cùng lúc, lưu theo đúng thứ tự trên màn hình
+    r = client.put(f"/api/bao-cao/{pdf232['id']}", json={**sua, "toMay": ["khac", "chung"]})
+    assert r.status_code == 200, r.text
+    assert r.json()["toMay"] == ["chung", "khac"]
 
 
 def test_c20_tim_theo_noi_dung(client, pdf232):

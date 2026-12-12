@@ -14,7 +14,7 @@ from app.logic import _khop, cac_chu
 from app.pdf_text import chuan_hoa_dau
 
 TOI_DA = 30 * 1024 * 1024  # 30 MB
-TO_MAY = ("dn3-h1", "dn3-h2", "dn4-h1", "dn4-h2", "chung")
+TO_MAY = ("dn3-h1", "dn3-h2", "dn4-h1", "dn4-h2", "chung", "khac")
 
 
 class KhongNhan(Exception):

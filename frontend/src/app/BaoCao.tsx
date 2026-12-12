@@ -17,13 +17,14 @@ import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { PdfViewer } from "./PdfViewer"
 
-type ToMayBC = "dn3-h1" | "dn3-h2" | "dn4-h1" | "dn4-h2" | "chung"
+type ToMayBC = "dn3-h1" | "dn3-h2" | "dn4-h1" | "dn4-h2" | "chung" | "khac"
 const TO_MAY_BC: { id: ToMayBC; label: string }[] = [
   { id: "dn3-h1", label: "ĐN3 – H1" },
   { id: "dn3-h2", label: "ĐN3 – H2" },
   { id: "dn4-h1", label: "ĐN4 – H1" },
   { id: "dn4-h2", label: "ĐN4 – H2" },
-  { id: "chung", label: "Chung / Trạm phân phối" },
+  { id: "chung", label: "Trạm 220kV" },
+  { id: "khac", label: "Khác" },
 ]
 
 type BaoCaoSuCo = {

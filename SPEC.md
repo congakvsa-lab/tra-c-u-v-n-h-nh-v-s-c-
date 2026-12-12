@@ -51,7 +51,7 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 | | Số văn bản, ngày báo cáo | Không | Ví dụ: 1237/KT, ngày 07/10/2025 |
 | | Ngày xảy ra sự cố | Thiếu thông tin nếu không có | Ngày đầu tiên ở dòng "Thời điểm xuất hiện sự cố". Ví dụ: "Từ 15h30 ngày 22/9/2025 đến 01h30 ngày 29/9/2025" → 22/09/2025. Dùng để lọc năm, tháng |
 | | Thiết bị | Không | Dòng "Phần tử bị sự cố". Ví dụ: "Công tơ 232M – NMTĐ Đồng Nai 4" |
-| | Nhà máy và tổ máy | Thiếu thông tin nếu không có | Chọn một hoặc nhiều: ĐN3 – H1, ĐN3 – H2, ĐN4 – H1, ĐN4 – H2, Chung / Trạm phân phối |
+| | Nhà máy và tổ máy | Thiếu thông tin nếu không có | Chọn một hoặc nhiều: ĐN3 – H1, ĐN3 – H2, ĐN4 – H1, ĐN4 – H2, Trạm 220kV, Khác |
 | | File gốc | Có | PDF hoặc Word (.docx), tối đa 30 MB. Giữ nguyên file để tải về |
 | | Nội dung chữ | Tự lấy | Chữ đọc ra từ file, dùng để tìm và để hiện file Word trên web |
 | | Người tải lên, ngày tải lên | Ngày: tự ghi | Người tải lên gõ tên nếu muốn |
