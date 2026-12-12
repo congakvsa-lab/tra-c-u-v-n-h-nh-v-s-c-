@@ -16,7 +16,9 @@ export function AppShell({ config }: { config: AppConfig }) {
   const variant = config.variants.find((v) => v.id === variantId) ?? config.variants[0]
   const screen = config.screens.find((s) => s.id === hash) ?? config.screens[0]
 
-  const menu = config.screens.filter((s) => !s.hidden && !s.parent)
+  const menu = config.screens.filter((s) => !s.hidden && !s.parent && !s.menuGroup)
+  // các nhóm menu riêng (ví dụ TÀI LIỆU → Báo cáo sự cố), theo thứ tự khai báo
+  const groups = [...new Set(config.screens.filter((s) => !s.hidden && !s.parent && s.menuGroup).map((s) => s.menuGroup as string))]
   const activeId = screen.parent ?? screen.id
 
   useEffect(() => {
@@ -93,6 +95,17 @@ export function AppShell({ config }: { config: AppConfig }) {
                     <SidebarGroupContent><s.submenu /></SidebarGroupContent>
                   </SidebarGroup>
                 </div>
+              ))}
+              {/* Nhóm 3 trở đi: các nhóm menu riêng, cùng kiểu với PHÂN HỆ THIẾT BỊ */}
+              {groups.map((g) => (
+                <SidebarGroup key={g}>
+                  <SidebarGroupLabel className="text-[11px] font-bold tracking-wider text-white/80">{g}</SidebarGroupLabel>
+                  <SidebarGroupContent><SidebarMenu>
+                    {config.screens.filter((s) => s.menuGroup === g && !s.hidden && !s.parent).map((s) => (
+                      <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} className="cursor-pointer" onClick={() => go(s.id)}><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
+                    ))}
+                  </SidebarMenu></SidebarGroupContent>
+                </SidebarGroup>
               ))}
             </SidebarContent>
           </Sidebar>

@@ -16,6 +16,8 @@ export type Screen = {
   submenuTitle?: string
   /** Thông tin nhỏ hiện ở bên phải thanh tiêu đề khi đang mở màn hình này */
   headerExtra?: ComponentType
+  /** Hiện trên menu trong một nhóm riêng có tiêu đề này (ví dụ "TÀI LIỆU"), không nằm ở nhóm chức năng */
+  menuGroup?: string
 }
 export type AppConfig = { name: string; subtitle?: string; subnote?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[] }
 

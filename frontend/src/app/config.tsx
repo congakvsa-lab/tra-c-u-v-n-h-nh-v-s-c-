@@ -1,9 +1,10 @@
-import { FilePenLine, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
+import { FilePenLine, FileText, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu } from "./Lookup"
 import { SyncStatus } from "./common"
 import { Editor } from "./Editor"
 import { Review } from "./Review"
+import { BaoCao } from "./BaoCao"
 
 export const config: AppConfig = {
   name: "Tra cứu vận hành và sự cố",
@@ -14,6 +15,7 @@ export const config: AppConfig = {
     { id: "su-co", label: "Xử lý sự cố", icon: TriangleAlert, component: IncidentPage, parent: "tra-cuu", headerExtra: SyncStatus },
     { id: "bien-soan", label: "Biên soạn quy trình", icon: FilePenLine, component: Editor },
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
+    { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU" },
   ],
   variants: [{ id: "a", label: "Chia đôi danh sách", layout: "sidebar" }],
 }
