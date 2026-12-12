@@ -90,7 +90,6 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
       </nav>
       <section id="xu-ly-ngay" className={cn("scroll-mt-16 rounded-l-none rounded-r-xl border-l-4 p-4", toneKhung(i.muc).box)}>
         <h2 className={cn("mb-3 flex items-center gap-2 text-[16px] leading-[1.4] font-bold", toneKhung(i.muc).title)}><Zap className="size-5" /> {tenXuLy}</h2>
-        {i.khongTach && <p className="-mt-2 mb-3 text-[13px] text-foreground">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
         <Steps steps={i.xuLyNgay} big soClass={toneKhung(i.muc).so} />
       </section>
       {secs.map((s) => (
