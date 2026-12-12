@@ -76,7 +76,7 @@ function SearchBox() {
     <div className="flex flex-col gap-2">
       <InputGroup className="h-12">
         <InputGroupAddon><Search /></InputGroupAddon>
-        <InputGroupInput className="text-base" placeholder="Gõ tín hiệu báo động: nhiệt độ ổ, mất kích từ, 87G…" value={query} onChange={(e) => set({ query: e.target.value })} />
+        <InputGroupInput className="text-base" placeholder="Tìm tín hiệu, mã bảo vệ: 87G, SF6…" value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
     </div>
