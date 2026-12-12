@@ -97,8 +97,9 @@ export function SourceButton({ i, size = "default", variant = "outline", classNa
   )
 }
 
-/** Chỉ khi hiển thị: bỏ dấu ";" ở cuối mỗi dòng (chép từ quy trình gốc); dữ liệu lưu giữ nguyên */
-export const boChamPhay = (t: string) => t.replace(/[ \t]*;[ \t]*$/gm, "")
+/** Chỉ khi hiển thị (dữ liệu lưu giữ nguyên như quy trình gốc):
+ *  bỏ dấu ";" ở cuối mỗi dòng, và đổi ngoặc đơn ‘…’ thành ngoặc kép “…” cho thống nhất */
+export const boChamPhay = (t: string) => t.replace(/[ \t]*;[ \t]*$/gm, "").replace(/‘([^‘’\n]*)’/g, "“$1”")
 
 export function Steps({ steps, big, soClass }: { steps: Buoc[]; big?: boolean; soClass?: string }) {
   return (
