@@ -97,12 +97,12 @@ export function SourceButton({ i, size = "default", variant = "outline", classNa
   )
 }
 
-export function Steps({ steps, big }: { steps: Buoc[]; big?: boolean }) {
+export function Steps({ steps, big, soClass }: { steps: Buoc[]; big?: boolean; soClass?: string }) {
   return (
     <ol className="flex flex-col gap-3">
       {steps.map((b, k) => (
         <li key={k} className="flex gap-3">
-          <span className={cn("bg-primary text-primary-foreground flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums", "size-7 text-[14px]")}>{b.so}</span>
+          <span className={cn("bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold tabular-nums", soClass)}>{b.so}</span>
           <div className={cn("min-w-0", "text-[15px] leading-[1.6] font-normal text-foreground")}>
             {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[13px] text-foreground")}>{b.dieuKien}</Badge>}
             <p className="whitespace-pre-line">{b.text}</p>

@@ -8,6 +8,15 @@ import { useStore } from "./store"
 import type { Incident } from "./types"
 import { heThongTen, MucBadge, sections, SourceButton, Steps, trichDan } from "./common"
 
+/** Màu khung Xử lý ngay theo mức sự cố, cùng tông với nhãn mức: đỏ cho dừng máy / khẩn cấp, vàng cho về không tải / báo động */
+const KHUNG: Record<string, { box: string; title: string; so: string }> = {
+  do: { box: "border-l-[#B91C1C] bg-[#FEF2F2]", title: "text-[#B91C1C]", so: "bg-[#B91C1C]" },
+  vang: { box: "border-l-[#D97706] bg-[#FFFBEB]", title: "text-[#B45309]", so: "bg-[#D97706]" },
+  xanh: { box: "border-l-[#1D56B8] bg-[#EFF6FF]", title: "text-[#1E3A8A]", so: "" },
+}
+const toneKhung = (muc: Incident["muc"]) =>
+  KHUNG[muc === "dung-may" || muc === "khan-cap" ? "do" : muc === "khong-tai" || muc === "bao-dong" ? "vang" : "xanh"]
+
 function Header({ i }: { i: Incident }) {
   const { data } = useStore()
   const t = data?.taiLieu.find((x) => x.id === i.taiLieuId)
@@ -79,10 +88,10 @@ export function IncidentView({ i }: { i: Incident; variant?: Variant }) {
           </a>
         ))}
       </nav>
-      <section id="xu-ly-ngay" className="scroll-mt-16 rounded-xl border-l-4 border-l-[#1D56B8] bg-[#EFF6FF] p-4">
-        <h2 className="mb-3 flex items-center gap-2 text-[16px] leading-[1.4] font-bold text-[#1E3A8A]"><Zap className="size-5" /> {tenXuLy}</h2>
+      <section id="xu-ly-ngay" className={cn("scroll-mt-16 rounded-xl border-l-4 p-4", toneKhung(i.muc).box)}>
+        <h2 className={cn("mb-3 flex items-center gap-2 text-[16px] leading-[1.4] font-bold", toneKhung(i.muc).title)}><Zap className="size-5" /> {tenXuLy}</h2>
         {i.khongTach && <p className="-mt-2 mb-3 text-[13px] text-foreground">Giữ nguyên thứ tự các bước như quy trình gốc</p>}
-        <Steps steps={i.xuLyNgay} big />
+        <Steps steps={i.xuLyNgay} big soClass={toneKhung(i.muc).so} />
       </section>
       {secs.map((s) => (
         <Collapsible key={s.id} defaultOpen asChild>
