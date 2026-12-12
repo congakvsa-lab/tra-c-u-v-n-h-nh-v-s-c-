@@ -138,7 +138,7 @@ export function BaoCao() {
           </NativeSelect>
         </div>
         <div className="flex items-center gap-2 text-[13px]">
-          <Button size="sm" variant={chiCanBoSung ? "default" : "outline"} className="h-auto rounded-full px-2.5 py-1" onClick={() => setChiCanBoSung((v) => !v)}>Cần bổ sung ({soCanBoSung})</Button>
+          {(soCanBoSung > 0 || chiCanBoSung) && <Button size="sm" variant={chiCanBoSung ? "default" : "outline"} className="h-auto rounded-full px-2.5 py-1" onClick={() => setChiCanBoSung((v) => !v)}>Thiếu thông tin ({soCanBoSung})</Button>}
           {ds && <span className="text-muted-foreground ml-auto">{list.length} báo cáo</span>}
         </div>
         {tk.err && <Alert variant="destructive"><AlertDescription>{tk.err}</AlertDescription></Alert>}
@@ -164,7 +164,7 @@ export function BaoCao() {
                     <span>{b.ngayXayRa ?? "Chưa có ngày"}</span>
                     {b.soVanBan && <span>· {b.soVanBan}</span>}
                     <span>· {b.loai === "pdf" ? "PDF" : "Word"}</span>
-                    {b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">Cần bổ sung</Badge>}
+                    {b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">Thiếu thông tin</Badge>}
                   </span>
                   <span className="mt-0.5 block text-[15px] leading-snug font-medium">{b.ten}</span>
                   {(b.thietBi || b.toMay.length > 0) && <span className="block text-[13px] text-[#475569]">{[b.thietBi, nhanToMay(b.toMay)].filter(Boolean).join(" · ")}</span>}
@@ -240,7 +240,7 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
       </div>
       {b.canBoSung && (
         <Alert className="border-[#FCD34D] bg-[#FFFBEB]">
-          <AlertTitle>Cần bổ sung</AlertTitle>
+          <AlertTitle>Thiếu thông tin</AlertTitle>
           <AlertDescription>{[!b.ngayXayRa && "chưa có ngày xảy ra sự cố", b.toMay.length === 0 && "chưa chọn tổ máy"].filter(Boolean).join(", ")}. Điền ở phần Thông tin bên dưới rồi bấm Lưu.</AlertDescription>
         </Alert>
       )}

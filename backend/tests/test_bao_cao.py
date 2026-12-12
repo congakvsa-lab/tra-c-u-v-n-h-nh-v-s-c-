@@ -212,3 +212,8 @@ def test_tieu_de_hai_dong_ve_viec():
     assert tt.ten == "Báo cáo về việc sự cố máy biến áp TD91 NMTĐ Đồng Nai 3"
     assert (str(tt.ngay_xay_ra), str(tt.ngay_bao_cao)) == ("2025-09-17", "2025-09-18")
     assert (tt.so_van_ban, tt.thiet_bi, tt.nha_may) == ("957/BC-TĐĐN", "Máy biến áp tự dùng TD91", "ĐN3")
+
+
+def test_vv_xuong_dong_bat_dau_bang_so():
+    chu = "V/v báo cáo sự cố Trip máy cắt 271, \n273 Đồng Nai 3 ngày 16/5/2024. \nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM \n"
+    assert bc.doc_thong_tin(chu, "x.pdf").ten == "Báo cáo sự cố Trip máy cắt 271, 273 Đồng Nai 3 ngày 16/5/2024"

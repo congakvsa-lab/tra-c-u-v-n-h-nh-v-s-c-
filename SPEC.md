@@ -17,7 +17,7 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 - F8. AI đọc file PDF và soạn nháp toàn bộ các sự cố (Chương VII, VIII). Mỗi sự cố được tách đủ các mục ở F3, kèm hệ thống, mức, từ khóa gợi ý và đoạn nguyên văn làm nguồn cho từng dòng. Soạn xong báo đã soạn những điều nào và bỏ sót những điều nào.
 - F9. Màn hình soát và duyệt: bản nháp bên trái, trang PDF gốc bên phải. Các dòng bị kiểm tra tự động đánh dấu (R1–R3) được tô dấu cần chú ý.
 - F10. Dùng trên điện thoại khi không có mạng. Khi vào wifi nội bộ, ứng dụng tự tải và lưu toàn bộ sự cố đã duyệt cùng file PDF gốc vào máy. Luôn hiện thời điểm dữ liệu trên máy được cập nhật lần cuối.
-- F12. Lưu trữ báo cáo sự cố: ai cũng tải lên được, chọn một hoặc nhiều file cùng lúc, nhận file PDF và Word (.docx). Ứng dụng tự đọc các thông tin trong báo cáo (tên, số văn bản, ngày xảy ra sự cố, thiết bị, nhà máy) và lưu ngay; ai cũng sửa lại được các thông tin này. Báo cáo thiếu ngày xảy ra hoặc chưa chọn tổ máy có nhãn "Cần bổ sung".
+- F12. Lưu trữ báo cáo sự cố: ai cũng tải lên được, chọn một hoặc nhiều file cùng lúc, nhận file PDF và Word (.docx). Ứng dụng tự đọc các thông tin trong báo cáo (tên, số văn bản, ngày xảy ra sự cố, thiết bị, nhà máy) và lưu ngay; ai cũng sửa lại được các thông tin này. Báo cáo thiếu ngày xảy ra hoặc chưa chọn tổ máy có nhãn "Thiếu thông tin".
 - F13. Tra cứu báo cáo sự cố: lọc theo năm, tháng (theo ngày xảy ra sự cố), theo nhà máy và tổ máy; gõ tìm chữ bất kỳ, có dấu hay không dấu đều được, tìm trong tên, thiết bị và toàn bộ nội dung báo cáo.
 - F14. Đọc báo cáo ngay trên web: PDF hiện đúng như bản in; Word hiện phần chữ và bảng (ảnh trong file Word không hiện). Có nút "Tải bản gốc" tải về đúng file đã đưa lên.
 - F15. Xóa báo cáo: ai cũng xóa được, có hỏi lại trước khi xóa; xóa là mất hẳn cả file.
@@ -49,9 +49,9 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 | | Người duyệt, ngày duyệt | Khi duyệt | Người duyệt gõ tên khi bấm Duyệt |
 | Báo cáo sự cố | Tên báo cáo | Có | Lấy từ dòng "V/v …", không có thì lấy tiêu đề lớn, không có nữa thì lấy tên file. Ví dụ: "Báo cáo sự cố đo đếm điện năng điểm đo 232M – NMTĐ Đồng Nai 4" |
 | | Số văn bản, ngày báo cáo | Không | Ví dụ: 1237/KT, ngày 07/10/2025 |
-| | Ngày xảy ra sự cố | Cần bổ sung nếu thiếu | Ngày đầu tiên ở dòng "Thời điểm xuất hiện sự cố". Ví dụ: "Từ 15h30 ngày 22/9/2025 đến 01h30 ngày 29/9/2025" → 22/09/2025. Dùng để lọc năm, tháng |
+| | Ngày xảy ra sự cố | Thiếu thông tin nếu không có | Ngày đầu tiên ở dòng "Thời điểm xuất hiện sự cố". Ví dụ: "Từ 15h30 ngày 22/9/2025 đến 01h30 ngày 29/9/2025" → 22/09/2025. Dùng để lọc năm, tháng |
 | | Thiết bị | Không | Dòng "Phần tử bị sự cố". Ví dụ: "Công tơ 232M – NMTĐ Đồng Nai 4" |
-| | Nhà máy và tổ máy | Cần bổ sung nếu thiếu | Chọn một hoặc nhiều: ĐN3 – H1, ĐN3 – H2, ĐN4 – H1, ĐN4 – H2, Chung / Trạm phân phối |
+| | Nhà máy và tổ máy | Thiếu thông tin nếu không có | Chọn một hoặc nhiều: ĐN3 – H1, ĐN3 – H2, ĐN4 – H1, ĐN4 – H2, Chung / Trạm phân phối |
 | | File gốc | Có | PDF hoặc Word (.docx), tối đa 30 MB. Giữ nguyên file để tải về |
 | | Nội dung chữ | Tự lấy | Chữ đọc ra từ file, dùng để tìm và để hiện file Word trên web |
 | | Người tải lên, ngày tải lên | Ngày: tự ghi | Người tải lên gõ tên nếu muốn |
@@ -65,7 +65,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M1. **Tra cứu** (trang đầu, thiết kế cho điện thoại): ô tìm lớn ở trên. Bên dưới chọn tổ máy H1 / H2 / Chung, chọn xong hiện lưới các hệ thống kèm số sự cố của mỗi hệ thống, bấm vào hệ thống thì ra danh sách sự cố nhóm theo mức. Mỗi dòng gồm điều, tên, nhãn mức. Trên cùng có dòng "Dữ liệu cập nhật lúc …" và nhãn "Không có mạng" khi mất kết nối.
 - M2. **Sự cố** (mở từ M1 hoặc từ mã QR): tên, nhãn mức, nút "Xem bản gốc", rồi các mục theo F3. Mục "Xử lý ngay" luôn mở sẵn và chữ to; các mục khác thu gọn được.
 - M3. **Biên soạn** (nhập PIN): ba thẻ. Thẻ "Sự cố": danh sách mọi sự cố, lọc theo trạng thái và hệ thống, có số dòng cần chú ý; nút chính "AI soạn từ PDF" và nút "Thêm sự cố". Thẻ "Tài liệu gốc": danh sách file PDF và nút tải lên. Thẻ "Mã QR và cài đặt": sửa danh mục hệ thống, xem và in mã QR, đổi mã PIN, sửa số ngày nhắc cập nhật (R6).
-- M5. **Báo cáo sự cố** (menu TÀI LIỆU → Báo cáo sự cố): ô tìm ở trên; hàng lọc Năm, Tháng, Tổ máy và nút "Cần bổ sung"; nút chính "Tải báo cáo lên". Danh sách mỗi dòng gồm tên, số văn bản, ngày xảy ra, thiết bị, tổ máy, loại file (PDF/Word), nhãn "Cần bổ sung" nếu có. Bấm vào một báo cáo thì bên phải (trên điện thoại: trang riêng) hiện thông tin (sửa được), nút "Tải bản gốc", nút "Xóa", và nội dung báo cáo để đọc.
+- M5. **Báo cáo sự cố** (menu TÀI LIỆU → Báo cáo sự cố): ô tìm ở trên; hàng lọc Năm, Tháng, Tổ máy và nút "Thiếu thông tin" (ẩn khi không có báo cáo nào thiếu); nút chính "Tải báo cáo lên". Danh sách mỗi dòng gồm tên, số văn bản, ngày xảy ra, thiết bị, tổ máy, loại file (PDF/Word), nhãn "Thiếu thông tin" nếu có. Bấm vào một báo cáo thì bên phải (trên điện thoại: trang riêng) hiện thông tin (sửa được), nút "Tải bản gốc", nút "Xóa", và nội dung báo cáo để đọc.
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
 
 ## Quy tắc kiểm tra
@@ -97,7 +97,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Điều 98 có bảng mã lỗi nặng hệ thống kích từ (ví dụ "5 Loss of exc. trip"). Khi tách chữ, bảng bị vỡ thành từng dòng; AI phải ghép lại thành từng mã lỗi và đưa vào Tín hiệu báo động để tìm được.
 - Tìm kiếm chạy ngay trên điện thoại, không cần máy chủ, nhờ toàn bộ sự cố đã duyệt được lưu sẵn trong máy (khoảng 115 sự cố, vài trăm KB, cộng file PDF 4,4 MB).
 - Báo cáo sự cố (file mẫu `samples/bao-cao/20251007_KT_…232M Dong Nai 4.pdf`): 3 trang, **có lớp chữ**, đọc chữ trực tiếp được, không cần AI. Các thông tin nằm ở dòng có nhãn cố định: "V/v …" (tên, có thể xuống dòng), "Số: …", "…, ngày … tháng … năm …" (ngày báo cáo), "Thời điểm xuất hiện sự cố: …", "Phần tử bị sự cố: …". Ô "Số:" có hai lớp chữ (bản trống "/KT" và số đã điền "1237/KT"); lấy lớp có chữ số. Ảnh chụp bảng trong báo cáo không đọc chữ được; vẫn hiện khi xem PDF.
-- Nhà máy đoán từ tên và dòng "Phần tử bị sự cố" ("Đồng Nai 4" → ĐN4). Tổ máy chỉ đoán khi hai dòng này ghi rõ H1 hoặc H2; không đoán từ phần thân vì thân báo cáo thường nhắc cả hai tổ máy (file mẫu nhắc cả H1 và H2; người dùng xác nhận báo cáo này thuộc ĐN4 – H1). Không đoán được thì để trống và gắn nhãn "Cần bổ sung".
+- Nhà máy đoán từ tên và dòng "Phần tử bị sự cố" ("Đồng Nai 4" → ĐN4). Tổ máy chỉ đoán khi hai dòng này ghi rõ H1 hoặc H2; không đoán từ phần thân vì thân báo cáo thường nhắc cả hai tổ máy (file mẫu nhắc cả H1 và H2; người dùng xác nhận báo cáo này thuộc ĐN4 – H1). Không đoán được thì để trống và gắn nhãn "Thiếu thông tin".
 - File Word đọc phần chữ và bảng ngay trên máy chủ, đổi sang dạng trang web để xem. Không cần cài thêm phần mềm.
 - Tìm theo nội dung dùng cùng cách tìm có dấu/không dấu như phần sự cố.
 - Mã QR chứa địa chỉ ứng dụng kèm tổ máy và hệ thống. Camera điện thoại mở địa chỉ đó; nếu ứng dụng đã được lưu vào máy thì mở được cả khi không có mạng.
@@ -133,8 +133,8 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C16. Duyệt sửa một sự cố trên máy tính, điện thoại vào lại wifi thì tự cập nhật và báo "Đã cập nhật".
 - [ ] C17. In trang mã QR, quét mã "H1 – Ổ trục" bằng camera điện thoại thì mở danh sách sự cố Ổ trục của H1, kể cả khi điện thoại đang không có mạng.
 
-- [ ] C18. Tải file báo cáo mẫu (PDF 232M) lên: danh sách có thêm một dòng tên "Báo cáo sự cố đo đếm điện năng điểm đo 232M – NMTĐ Đồng Nai 4", số 1237/KT, ngày xảy ra 22/09/2025, thiết bị "Công tơ 232M – NMTĐ Đồng Nai 4", nhà máy ĐN4, tổ máy để trống và có nhãn "Cần bổ sung".
-- [ ] C19. Chọn tổ máy ĐN4 – H1 cho báo cáo đó và lưu: nhãn "Cần bổ sung" mất. Lọc Năm 2025, Tháng 9, ĐN4 – H1 thì thấy báo cáo; đổi sang Tháng 10 thì không thấy.
+- [ ] C18. Tải file báo cáo mẫu (PDF 232M) lên: danh sách có thêm một dòng tên "Báo cáo sự cố đo đếm điện năng điểm đo 232M – NMTĐ Đồng Nai 4", số 1237/KT, ngày xảy ra 22/09/2025, thiết bị "Công tơ 232M – NMTĐ Đồng Nai 4", nhà máy ĐN4, tổ máy để trống và có nhãn "Thiếu thông tin".
+- [ ] C19. Chọn tổ máy ĐN4 – H1 cho báo cáo đó và lưu: nhãn "Thiếu thông tin" mất. Lọc Năm 2025, Tháng 9, ĐN4 – H1 thì thấy báo cáo; đổi sang Tháng 10 thì không thấy.
 - [ ] C20. Gõ "cau chi" (không dấu) thì ra báo cáo 232M (nội dung có "Cầu chì cấp nguồn"); gõ "232M" cũng ra.
 - [ ] C21. Mở báo cáo 232M: đọc được đủ 3 trang trên web, thấy cả ảnh bảng số liệu. Bấm "Tải bản gốc" thì tải về file PDF đúng tên và đúng dung lượng file đã đưa lên.
 - [ ] C22. Tải lại đúng file mẫu một lần nữa: báo "File này đã có", danh sách không thêm dòng.

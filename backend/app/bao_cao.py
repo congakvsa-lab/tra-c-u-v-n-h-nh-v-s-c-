@@ -137,12 +137,13 @@ def _ten(chu: str, ten_file: str) -> str:
         if m:
             phan = [m.group(1).strip()]
             # dòng tiếp của V/v bắt đầu bằng chữ thường (bỏ qua dòng trống: file Word cách đoạn bằng dòng trống)
+            # dòng tiếp bắt đầu bằng chữ thường hoặc chữ số, hoặc dòng trước dừng ở dấu phẩy, gạch nối
             for tiep in [x.strip() for x in dong[k + 1:k + 8] if x.strip()][:3]:
-                if tiep[0].islower():
+                if tiep[0].islower() or tiep[0].isdigit() or phan[-1].rstrip().endswith((",", "–", "-")):
                     phan.append(tiep)
                 else:
                     break
-            s = " ".join(p for p in phan if p)
+            s = " ".join(p for p in phan if p).rstrip(" .,;:")
             if s:
                 return s[:1].upper() + s[1:]
     for k, d in enumerate(dong):
