@@ -22,7 +22,7 @@
 ## GĐ3. Lưu trữ và tra cứu báo cáo sự cố — đang làm
 - [x] F12, R8, R9, R10: Bảng báo cáo, tải lên nhiều file PDF/.docx, đọc thông tin, chặn trùng và file không nhận
 - [x] F13: Tìm theo nội dung (có dấu/không dấu), lọc năm, tháng, tổ máy, Cần bổ sung
-- [ ] F14, F15: Xem PDF/Word trên web, tải bản gốc, sửa thông tin, xóa
-- [ ] Giao diện: nối trang Báo cáo sự cố với máy chủ
+- [x] F14, F15: Xem PDF/Word trên web, tải bản gốc, sửa thông tin, xóa
+- [x] Giao diện: nối trang Báo cáo sự cố với máy chủ
 
 ## GĐ4. Dùng không mạng trên điện thoại và mã QR — chưa làm

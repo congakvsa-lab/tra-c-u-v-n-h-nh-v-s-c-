@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react"
-import { ChevronRight, Download, FileText, FileType2, Search, Trash2, Upload, X } from "lucide-react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { ArrowLeft, ChevronRight, Download, FileText, FileType2, Search, Trash2, Upload, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -12,84 +12,159 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
-import { bo_dau } from "./text"
-import { BAO_CAO, TO_MAY_BC, canBoSung, type BaoCaoSuCo, type ToMayBC } from "./mockBaoCao"
+import { api } from "./api"
+import { PdfViewer } from "./PdfViewer"
+
+type ToMayBC = "dn3-h1" | "dn3-h2" | "dn4-h1" | "dn4-h2" | "chung"
+const TO_MAY_BC: { id: ToMayBC; label: string }[] = [
+  { id: "dn3-h1", label: "ĐN3 – H1" },
+  { id: "dn3-h2", label: "ĐN3 – H2" },
+  { id: "dn4-h1", label: "ĐN4 – H1" },
+  { id: "dn4-h2", label: "ĐN4 – H2" },
+  { id: "chung", label: "Chung / Trạm phân phối" },
+]
+
+type BaoCaoSuCo = {
+  id: number
+  ten: string
+  soVanBan: string | null
+  ngayBaoCao: string | null // dd/mm/yyyy
+  ngayXayRa: string | null
+  thietBi: string | null
+  nhaMay: "ĐN3" | "ĐN4" | null
+  toMay: ToMayBC[]
+  loai: "pdf" | "docx"
+  tenFile: string
+  kichThuoc: number
+  soTrang: number | null
+  coChu: boolean
+  nguoiTai: string | null
+  ngayTai: string
+  canBoSung: boolean
+}
+type ChiTietBC = BaoCaoSuCo & { html: string | null }
+type KetQuaTai = { file: string; trangThai: "da-luu" | "trung" | "khong-nhan"; lyDo?: string; id?: number }
 
 const nam = (d: string | null) => d?.slice(6) ?? ""
 const thang = (d: string | null) => (d ? String(Number(d.slice(3, 5))) : "")
 const nhanToMay = (ids: ToMayBC[]) => ids.map((id) => TO_MAY_BC.find((t) => t.id === id)?.label).join(", ")
+const fileUrl = (id: number, tai = false) => `/api/bao-cao/${id}/file${tai ? "?tai=1" : ""}`
 
-function khop(b: BaoCaoSuCo, q: string) {
-  const chu = [b.ten, b.soVanBan, b.thietBi, ...b.noiDung.flatMap((n) => [n.tieuDe ?? "", ...n.doan])].join(" ")
-  return bo_dau(chu).includes(bo_dau(q.trim()))
+/** Tìm theo nội dung trên máy chủ, đợi người dùng ngừng gõ một chút */
+function useTim(q: string) {
+  const [ids, setIds] = useState<number[] | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  useEffect(() => {
+    const s = q.trim()
+    if (!s) { setIds(null); setErr(null); return }
+    let alive = true
+    setBusy(true)
+    const t = setTimeout(() => {
+      api<{ ketQua: number[] }>(`/bao-cao/tim?q=${encodeURIComponent(s)}`).then(
+        (r) => { if (alive) { setIds(r.ketQua); setErr(null) } },
+        (e: Error) => alive && setErr(e.message),
+      ).finally(() => alive && setBusy(false))
+    }, 250)
+    return () => { alive = false; clearTimeout(t) }
+  }, [q])
+  return { ids, busy, err }
 }
 
-/** Báo cáo sự cố: GIAO DIỆN MẪU, dữ liệu giả trong mockBaoCao.ts (chưa nối máy chủ) */
 export function BaoCao() {
-  const [ds, setDs] = useState<BaoCaoSuCo[]>(BAO_CAO)
+  const [ds, setDs] = useState<BaoCaoSuCo[] | null>(null)
+  const [loi, setLoi] = useState<string | null>(null)
   const [q, setQ] = useState("")
   const [locNam, setLocNam] = useState("")
   const [locThang, setLocThang] = useState("")
   const [locToMay, setLocToMay] = useState("")
   const [chiCanBoSung, setChiCanBoSung] = useState(false)
-  const [id, setId] = useState<number | null>(1)
+  const [id, setId] = useState<number | null>(null)
   const [taiLen, setTaiLen] = useState(false)
+  const tk = useTim(q)
 
-  const cacNam = [...new Set(ds.map((b) => nam(b.ngayXayRa)).filter(Boolean))].sort().reverse()
-  const list = useMemo(() => ds.filter((b) =>
-    (!q.trim() || khop(b, q)) &&
-    (!locNam || nam(b.ngayXayRa) === locNam) &&
-    (!locThang || thang(b.ngayXayRa) === locThang) &&
-    (!locToMay || b.toMay.includes(locToMay as ToMayBC)) &&
-    (!chiCanBoSung || canBoSung(b))), [ds, q, locNam, locThang, locToMay, chiCanBoSung])
-  const soCanBoSung = ds.filter(canBoSung).length
-  const cur = ds.find((b) => b.id === id) ?? null
-  const sua = (b: BaoCaoSuCo) => setDs((xs) => xs.map((x) => (x.id === b.id ? b : x)))
+  const tai = useCallback(() => {
+    setLoi(null)
+    api<BaoCaoSuCo[]>("/bao-cao").then(setDs, (e: Error) => setLoi(e.message))
+  }, [])
+  useEffect(() => { tai() }, [tai])
+
+  const cacNam = [...new Set((ds ?? []).map((b) => nam(b.ngayXayRa)).filter(Boolean))].sort().reverse()
+  const list = useMemo(() => {
+    let xs = ds ?? []
+    if (tk.ids) {
+      const thuTu = new Map(tk.ids.map((x, i) => [x, i]))
+      xs = xs.filter((b) => thuTu.has(b.id)).sort((a, b) => thuTu.get(a.id)! - thuTu.get(b.id)!)
+    }
+    return xs.filter((b) =>
+      (!locNam || nam(b.ngayXayRa) === locNam) &&
+      (!locThang || thang(b.ngayXayRa) === locThang) &&
+      (!locToMay || b.toMay.includes(locToMay as ToMayBC)) &&
+      (!chiCanBoSung || b.canBoSung))
+  }, [ds, tk.ids, locNam, locThang, locToMay, chiCanBoSung])
+  const soCanBoSung = (ds ?? []).filter((b) => b.canBoSung).length
+  const cur = ds?.find((b) => b.id === id) ?? null
+
+  const daSua = (b: BaoCaoSuCo) => setDs((xs) => xs?.map((x) => (x.id === b.id ? b : x)) ?? null)
+  const daXoa = (bid: number) => { setDs((xs) => xs?.filter((x) => x.id !== bid) ?? null); setId(null) }
 
   return (
-    <div className="flex flex-col gap-4">
-      <Alert><AlertTitle>Giao diện mẫu</AlertTitle><AlertDescription>Trang này đang dùng dữ liệu thử để bạn duyệt cách trình bày. Tải lên, đọc file và tải bản gốc là minh họa, sẽ làm thật sau khi đặc tả được duyệt.</AlertDescription></Alert>
-      <div className="grid gap-6 lg:grid-cols-[370px_minmax(0,960px)]">
-        <div className="flex min-w-0 flex-col gap-3">
-          <InputGroup className="h-12">
-            <InputGroupAddon><Search /></InputGroupAddon>
-            <InputGroupInput className="text-base" placeholder="Tìm tên, thiết bị, nội dung…" value={q} onChange={(e) => setQ(e.target.value)} />
-            {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
-          </InputGroup>
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[20px] leading-tight font-semibold">Báo cáo sự cố</h2>
-            <Button onClick={() => setTaiLen(true)}><Upload /> Tải báo cáo lên</Button>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            <NativeSelect aria-label="Năm" value={locNam} onChange={(e) => setLocNam(e.target.value)}>
-              <NativeSelectOption value="">Mọi năm</NativeSelectOption>
-              {cacNam.map((n) => <NativeSelectOption key={n} value={n}>{n}</NativeSelectOption>)}
-            </NativeSelect>
-            <NativeSelect aria-label="Tháng" value={locThang} onChange={(e) => setLocThang(e.target.value)}>
-              <NativeSelectOption value="">Mọi tháng</NativeSelectOption>
-              {Array.from({ length: 12 }, (_, i) => <NativeSelectOption key={i} value={String(i + 1)}>Tháng {i + 1}</NativeSelectOption>)}
-            </NativeSelect>
-            <NativeSelect aria-label="Tổ máy" value={locToMay} onChange={(e) => setLocToMay(e.target.value)}>
-              <NativeSelectOption value="">Mọi tổ máy</NativeSelectOption>
-              {TO_MAY_BC.map((t) => <NativeSelectOption key={t.id} value={t.id}>{t.label}</NativeSelectOption>)}
-            </NativeSelect>
-          </div>
-          <div className="flex items-center gap-2 text-[13px]">
-            <Button size="sm" variant={chiCanBoSung ? "default" : "outline"} className="h-auto rounded-full px-2.5 py-1" onClick={() => setChiCanBoSung((v) => !v)}>Cần bổ sung ({soCanBoSung})</Button>
-            <span className="text-muted-foreground ml-auto">{list.length} báo cáo</span>
-          </div>
+    <div className="grid gap-6 lg:grid-cols-[370px_minmax(0,960px)]">
+      <div className={cn("flex min-w-0 flex-col gap-3", cur && "hidden lg:flex")}>
+        <InputGroup className="h-12">
+          <InputGroupAddon><Search /></InputGroupAddon>
+          <InputGroupInput className="text-base" placeholder="Tìm tên, thiết bị, nội dung…" value={q} onChange={(e) => setQ(e.target.value)} />
+          {tk.busy && <InputGroupAddon align="inline-end"><Spinner /></InputGroupAddon>}
+          {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
+        </InputGroup>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-[20px] leading-tight font-semibold">Báo cáo sự cố</h2>
+          <Button onClick={() => setTaiLen(true)}><Upload /> Tải báo cáo lên</Button>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <NativeSelect aria-label="Năm" value={locNam} onChange={(e) => setLocNam(e.target.value)}>
+            <NativeSelectOption value="">Mọi năm</NativeSelectOption>
+            {cacNam.map((n) => <NativeSelectOption key={n} value={n}>{n}</NativeSelectOption>)}
+          </NativeSelect>
+          <NativeSelect aria-label="Tháng" value={locThang} onChange={(e) => setLocThang(e.target.value)}>
+            <NativeSelectOption value="">Mọi tháng</NativeSelectOption>
+            {Array.from({ length: 12 }, (_, i) => <NativeSelectOption key={i} value={String(i + 1)}>Tháng {i + 1}</NativeSelectOption>)}
+          </NativeSelect>
+          <NativeSelect aria-label="Tổ máy" value={locToMay} onChange={(e) => setLocToMay(e.target.value)}>
+            <NativeSelectOption value="">Mọi tổ máy</NativeSelectOption>
+            {TO_MAY_BC.map((t) => <NativeSelectOption key={t.id} value={t.id}>{t.label}</NativeSelectOption>)}
+          </NativeSelect>
+        </div>
+        <div className="flex items-center gap-2 text-[13px]">
+          <Button size="sm" variant={chiCanBoSung ? "default" : "outline"} className="h-auto rounded-full px-2.5 py-1" onClick={() => setChiCanBoSung((v) => !v)}>Cần bổ sung ({soCanBoSung})</Button>
+          {ds && <span className="text-muted-foreground ml-auto">{list.length} báo cáo</span>}
+        </div>
+        {tk.err && <Alert variant="destructive"><AlertDescription>{tk.err}</AlertDescription></Alert>}
+        {loi ? (
+          <Alert variant="destructive">
+            <AlertTitle>Chưa tải được danh sách báo cáo</AlertTitle>
+            <AlertDescription className="flex flex-col items-start gap-2">{loi}<Button size="sm" variant="outline" onClick={tai}>Thử lại</Button></AlertDescription>
+          </Alert>
+        ) : !ds ? (
+          <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
+        ) : (
           <Card className="gap-0 overflow-hidden py-0">
-            {list.length === 0 && <p className="text-muted-foreground p-4 text-[15px]">Không có báo cáo nào khớp.</p>}
+            {list.length === 0 && (
+              <p className="text-muted-foreground p-4 text-[15px]">
+                {ds.length === 0 ? "Chưa có báo cáo nào. Bấm \"Tải báo cáo lên\" để thêm." : "Không có báo cáo nào khớp."}
+              </p>
+            )}
             {list.map((b) => (
-              <button key={b.id} type="button" onClick={() => setId(b.id)}
+              <button key={b.id} type="button" onClick={() => setId(b.id)} aria-current={b.id === id ? "true" : undefined}
                 className={cn("flex w-full items-center gap-2 border-b px-3 py-2 text-left last:border-b-0", b.id === id ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#1D56B8]" : "hover:bg-muted/60")}>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#64748B]">
                     <span>{b.ngayXayRa ?? "Chưa có ngày"}</span>
                     {b.soVanBan && <span>· {b.soVanBan}</span>}
-                    <span className="uppercase">· {b.loai === "pdf" ? "PDF" : "Word"}</span>
-                    {canBoSung(b) && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">Cần bổ sung</Badge>}
+                    <span>· {b.loai === "pdf" ? "PDF" : "Word"}</span>
+                    {b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">Cần bổ sung</Badge>}
                   </span>
                   <span className="mt-0.5 block text-[15px] leading-snug font-medium">{b.ten}</span>
                   {(b.thietBi || b.toMay.length > 0) && <span className="block text-[13px] text-[#475569]">{[b.thietBi, nhanToMay(b.toMay)].filter(Boolean).join(" · ")}</span>}
@@ -98,46 +173,95 @@ export function BaoCao() {
               </button>
             ))}
           </Card>
-        </div>
-        <div className="min-w-0">
-          {cur ? <ChiTiet key={cur.id} b={cur} onSua={sua} onXoa={() => { setDs((xs) => xs.filter((x) => x.id !== cur.id)); setId(null); toast.success("Đã xóa báo cáo") }} />
-            : <p className="text-muted-foreground">Chọn báo cáo</p>}
-        </div>
+        )}
       </div>
-      <TaiLenMinhHoa open={taiLen} onOpenChange={setTaiLen} />
+      <div className={cn("min-w-0", !cur && "hidden lg:block")}>
+        {cur ? <ChiTiet key={cur.id} b={cur} onBack={() => setId(null)} onSua={daSua} onXoa={() => daXoa(cur.id)} />
+          : <p className="text-muted-foreground">Chọn báo cáo</p>}
+      </div>
+      <TaiLen open={taiLen} onOpenChange={setTaiLen}
+        onXong={(kq) => { tai(); const luu = kq.find((k) => k.trangThai === "da-luu"); if (luu?.id) setId(luu.id) }}
+        onMo={(bid) => { setTaiLen(false); setId(bid) }} />
     </div>
   )
 }
 
-function ChiTiet({ b, onSua, onXoa }: { b: BaoCaoSuCo; onSua: (b: BaoCaoSuCo) => void; onXoa: () => void }) {
+function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => void; onSua: (b: BaoCaoSuCo) => void; onXoa: () => void }) {
+  const [ct, setCt] = useState<ChiTietBC | null>(null)
+  const [loi, setLoi] = useState<string | null>(null)
   const [f, setF] = useState(b)
+  const [luu, setLuu] = useState(false)
   const [hoiXoa, setHoiXoa] = useState(false)
-  const doi = f !== b
+  const [xoa, setXoa] = useState(false)
+
+  useEffect(() => {
+    if (b.loai !== "docx") return
+    api<ChiTietBC>(`/bao-cao/${b.id}`).then(setCt, (e: Error) => setLoi(e.message))
+  }, [b.id, b.loai])
+
+  const doi = JSON.stringify([f.ten, f.soVanBan, f.ngayBaoCao, f.ngayXayRa, f.thietBi, f.toMay]) !==
+    JSON.stringify([b.ten, b.soVanBan, b.ngayBaoCao, b.ngayXayRa, b.thietBi, b.toMay])
   const bat = (t: ToMayBC) => setF({ ...f, toMay: f.toMay.includes(t) ? f.toMay.filter((x) => x !== t) : [...f.toMay, t] })
+
+  const luuLai = async () => {
+    setLuu(true)
+    try {
+      const moi = await api<BaoCaoSuCo>(`/bao-cao/${b.id}`, { method: "PUT", body: { ten: f.ten, soVanBan: f.soVanBan, ngayBaoCao: f.ngayBaoCao, ngayXayRa: f.ngayXayRa, thietBi: f.thietBi, toMay: f.toMay } })
+      onSua(moi)
+      setF(moi)
+      toast.success("Đã lưu thông tin")
+    } catch (e) {
+      toast.error((e as Error).message)
+    } finally { setLuu(false) }
+  }
+  const xoaHan = async () => {
+    setXoa(true)
+    try {
+      await api(`/bao-cao/${b.id}`, { method: "DELETE" })
+      toast.success("Đã xóa báo cáo")
+      onXoa()
+    } catch (e) {
+      toast.error((e as Error).message)
+      setXoa(false)
+    }
+  }
+
   return (
     <div className="flex flex-col gap-4">
+      <Button variant="ghost" size="sm" className="self-start lg:hidden" onClick={onBack}><ArrowLeft /> Danh sách báo cáo</Button>
       <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#64748B]">
-        <span>{b.loai === "pdf" ? `PDF · ${b.soTrang} trang` : "Word (.docx)"}</span><span>· tải lên {b.ngayTai}{b.nguoiTai ? ` bởi ${b.nguoiTai}` : ""}</span>
+        <span>{b.loai === "pdf" ? `PDF${b.soTrang ? ` · ${b.soTrang} trang` : ""}` : "Word (.docx)"}</span>
+        <span>· tải lên {b.ngayTai}{b.nguoiTai ? ` bởi ${b.nguoiTai}` : ""}</span>
       </div>
       <h1 className="text-[22px] leading-[1.35] font-bold">{b.ten}</h1>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => toast.info(`Minh họa: tải về "${b.tenFile}"`)}><Download /> Tải bản gốc</Button>
+        <Button variant="outline" asChild><a href={fileUrl(b.id, true)} download={b.tenFile}><Download /> Tải bản gốc</a></Button>
         <Button variant="outline" className="text-destructive" onClick={() => setHoiXoa(true)}><Trash2 /> Xóa</Button>
       </div>
-      {canBoSung(b) && <Alert className="border-[#FCD34D] bg-[#FFFBEB]"><AlertTitle>Cần bổ sung</AlertTitle><AlertDescription>{[!b.ngayXayRa && "chưa có ngày xảy ra sự cố", b.toMay.length === 0 && "chưa chọn tổ máy"].filter(Boolean).join(", ")}. Điền ở phần Thông tin bên dưới rồi bấm Lưu.</AlertDescription></Alert>}
-      {!b.coChu && <Alert><AlertTitle>Không tìm được theo nội dung</AlertTitle><AlertDescription>File này là bản scan hoặc bản chụp, ứng dụng không đọc được chữ. Vẫn xem và tải được; các thông tin bên dưới cần tự nhập.</AlertDescription></Alert>}
+      {b.canBoSung && (
+        <Alert className="border-[#FCD34D] bg-[#FFFBEB]">
+          <AlertTitle>Cần bổ sung</AlertTitle>
+          <AlertDescription>{[!b.ngayXayRa && "chưa có ngày xảy ra sự cố", b.toMay.length === 0 && "chưa chọn tổ máy"].filter(Boolean).join(", ")}. Điền ở phần Thông tin bên dưới rồi bấm Lưu.</AlertDescription>
+        </Alert>
+      )}
+      {!b.coChu && (
+        <Alert>
+          <AlertTitle>Không tìm được theo nội dung</AlertTitle>
+          <AlertDescription>File này là bản scan hoặc bản chụp, ứng dụng không đọc được chữ. Vẫn xem và tải được; các thông tin bên dưới cần tự nhập.</AlertDescription>
+        </Alert>
+      )}
 
       <Card>
         <CardHeader><CardTitle className="text-[16px] font-bold text-[#1E3A8A]">Thông tin</CardTitle></CardHeader>
         <CardContent>
           <FieldGroup className="gap-3">
-            <Field><FieldLabel>Tên báo cáo</FieldLabel><Input value={f.ten} onChange={(e) => setF({ ...f, ten: e.target.value })} /></Field>
+            <Field><FieldLabel htmlFor="bc-ten">Tên báo cáo</FieldLabel><Input id="bc-ten" value={f.ten} onChange={(e) => setF({ ...f, ten: e.target.value })} /></Field>
             <div className="grid gap-3 sm:grid-cols-3">
-              <Field><FieldLabel>Ngày xảy ra sự cố</FieldLabel><Input placeholder="dd/mm/yyyy" value={f.ngayXayRa ?? ""} onChange={(e) => setF({ ...f, ngayXayRa: e.target.value || null })} /></Field>
-              <Field><FieldLabel>Số văn bản</FieldLabel><Input value={f.soVanBan ?? ""} onChange={(e) => setF({ ...f, soVanBan: e.target.value || null })} /></Field>
-              <Field><FieldLabel>Ngày báo cáo</FieldLabel><Input placeholder="dd/mm/yyyy" value={f.ngayBaoCao ?? ""} onChange={(e) => setF({ ...f, ngayBaoCao: e.target.value || null })} /></Field>
+              <Field><FieldLabel htmlFor="bc-xr">Ngày xảy ra sự cố</FieldLabel><Input id="bc-xr" placeholder="dd/mm/yyyy" value={f.ngayXayRa ?? ""} onChange={(e) => setF({ ...f, ngayXayRa: e.target.value || null })} /></Field>
+              <Field><FieldLabel htmlFor="bc-so">Số văn bản</FieldLabel><Input id="bc-so" value={f.soVanBan ?? ""} onChange={(e) => setF({ ...f, soVanBan: e.target.value || null })} /></Field>
+              <Field><FieldLabel htmlFor="bc-nbc">Ngày báo cáo</FieldLabel><Input id="bc-nbc" placeholder="dd/mm/yyyy" value={f.ngayBaoCao ?? ""} onChange={(e) => setF({ ...f, ngayBaoCao: e.target.value || null })} /></Field>
             </div>
-            <Field><FieldLabel>Thiết bị (phần tử bị sự cố)</FieldLabel><Input value={f.thietBi ?? ""} onChange={(e) => setF({ ...f, thietBi: e.target.value || null })} /></Field>
+            <Field><FieldLabel htmlFor="bc-tb">Thiết bị (phần tử bị sự cố)</FieldLabel><Input id="bc-tb" value={f.thietBi ?? ""} onChange={(e) => setF({ ...f, thietBi: e.target.value || null })} /></Field>
             <Field>
               <FieldLabel>Tổ máy</FieldLabel>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
@@ -147,23 +271,25 @@ function ChiTiet({ b, onSua, onXoa }: { b: BaoCaoSuCo; onSua: (b: BaoCaoSuCo) =>
               </div>
               {b.nhaMay && b.toMay.length === 0 && <p className="text-[13px] text-[#475569]">Ứng dụng đọc được nhà máy {b.nhaMay}, chưa rõ tổ máy nào.</p>}
             </Field>
-            <div><Button disabled={!doi} onClick={() => { onSua(f); toast.success("Đã lưu thông tin") }}>Lưu</Button></div>
+            <div><Button disabled={!doi || luu || !f.ten.trim()} onClick={luuLai}>{luu && <Spinner />} Lưu</Button></div>
           </FieldGroup>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader><CardTitle className="flex items-center gap-2 text-[16px] font-bold text-[#1E3A8A]">{b.loai === "pdf" ? <FileText className="size-4" /> : <FileType2 className="size-4" />} Nội dung báo cáo</CardTitle></CardHeader>
-        <CardContent className="flex flex-col gap-3 text-[15px] leading-[1.6]">
-          {b.loai === "pdf" && <p className="rounded-md border border-dashed p-3 text-[13px] text-[#475569]">Minh họa: bản thật hiện trang PDF y như bản in ({b.soTrang} trang, kể cả ảnh và chữ ký). Dưới đây là phần chữ đọc được.</p>}
-          {b.loai === "docx" && <p className="rounded-md border border-dashed p-3 text-[13px] text-[#475569]">File Word: hiện phần chữ và bảng; ảnh trong file không hiện. Muốn xem đúng bản in thì bấm "Tải bản gốc".</p>}
-          {b.noiDung.length === 0 && <p className="text-muted-foreground">Không có chữ để hiện.</p>}
-          {b.noiDung.map((n, i) => (
-            <div key={i}>
-              {n.tieuDe && <p className="font-semibold">{n.tieuDe}</p>}
-              {n.doan.map((d, j) => <p key={j}>{d}</p>)}
-            </div>
-          ))}
+        <CardContent className="flex flex-col gap-3">
+          {b.loai === "pdf" ? (
+            <PdfViewer url={fileUrl(b.id)} page={1} className="h-[80vh]" />
+          ) : (
+            <>
+              <p className="text-[13px] text-[#475569]">File Word: hiện phần chữ và bảng; ảnh trong file không hiện. Muốn xem đúng bản in thì bấm "Tải bản gốc".</p>
+              {loi ? <Alert variant="destructive"><AlertDescription>{loi}</AlertDescription></Alert>
+                : !ct ? <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
+                : ct.html ? <div className="noi-dung-word text-[15px] leading-[1.6] [&_h1]:text-[18px] [&_h1]:font-bold [&_h2]:font-bold [&_h3]:font-semibold [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-2 [&_table]:my-2 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[14px] [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_td]:align-top [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_ul]:list-disc" dangerouslySetInnerHTML={{ __html: ct.html }} />
+                : <p className="text-muted-foreground">Không có chữ để hiện.</p>}
+            </>
+          )}
         </CardContent>
       </Card>
 
@@ -174,8 +300,8 @@ function ChiTiet({ b, onSua, onXoa }: { b: BaoCaoSuCo; onSua: (b: BaoCaoSuCo) =>
             <AlertDialogDescription>"{b.ten}" và file gốc sẽ bị xóa hẳn, không lấy lại được.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Không xóa</AlertDialogCancel>
-            <AlertDialogAction className="bg-destructive text-white" onClick={onXoa}>Xóa hẳn</AlertDialogAction>
+            <AlertDialogCancel disabled={xoa}>Không xóa</AlertDialogCancel>
+            <AlertDialogAction className="bg-destructive text-white" disabled={xoa} onClick={(e) => { e.preventDefault(); void xoaHan() }}>{xoa && <Spinner />} Xóa hẳn</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -183,31 +309,76 @@ function ChiTiet({ b, onSua, onXoa }: { b: BaoCaoSuCo; onSua: (b: BaoCaoSuCo) =>
   )
 }
 
-/** Minh họa kết quả một lượt tải lên nhiều file */
-function TaiLenMinhHoa({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
-  const kq = [
-    { file: "Bao cao su co MBA T1.pdf", tt: "Đã lưu", ghi: "Đọc được tên, ngày xảy ra 03/02/2026, thiết bị MBA T1", tone: "text-[#15803D]" },
-    { file: "20251007_KT_Bao cao su co … 232M Dong Nai 4.pdf", tt: "Trùng", ghi: "File này đã có: Báo cáo sự cố đo đếm điện năng điểm đo 232M – NMTĐ Đồng Nai 4", tone: "text-[#B45309]" },
-    { file: "Bao cao cu.doc", tt: "Không nhận", ghi: "File .doc đời cũ. Mở bằng Word, chọn Lưu thành .docx rồi tải lại", tone: "text-[#B91C1C]" },
-  ]
+const TT: Record<KetQuaTai["trangThai"], { nhan: string; tone: string }> = {
+  "da-luu": { nhan: "Đã lưu", tone: "text-[#15803D]" },
+  trung: { nhan: "Trùng", tone: "text-[#B45309]" },
+  "khong-nhan": { nhan: "Không nhận", tone: "text-[#B91C1C]" },
+}
+
+/** Tải lên một hoặc nhiều file; hiện kết quả từng file */
+function TaiLen({ open, onOpenChange, onXong, onMo }: { open: boolean; onOpenChange: (v: boolean) => void; onXong: (kq: KetQuaTai[]) => void; onMo: (id: number) => void }) {
+  const [nguoi, setNguoi] = useState(() => localStorage.getItem("nguoi-tai-bao-cao") ?? "")
+  const [busy, setBusy] = useState(false)
+  const [kq, setKq] = useState<KetQuaTai[] | null>(null)
+  const [loi, setLoi] = useState<string | null>(null)
+  const [keo, setKeo] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
+
+  useEffect(() => { if (open) { setKq(null); setLoi(null) } }, [open])
+
+  const gui = async (files: FileList | File[]) => {
+    const ds = Array.from(files)
+    if (!ds.length) return
+    const form = new FormData()
+    ds.forEach((f) => form.append("files", f))
+    form.append("nguoi", nguoi.trim())
+    localStorage.setItem("nguoi-tai-bao-cao", nguoi.trim())
+    setBusy(true)
+    setLoi(null)
+    try {
+      const r = await api<{ ketQua: KetQuaTai[] }>("/bao-cao", { form })
+      setKq(r.ketQua)
+      onXong(r.ketQua)
+      const n = r.ketQua.filter((k) => k.trangThai === "da-luu").length
+      if (n) toast.success(`Đã lưu ${n} báo cáo`)
+    } catch (e) {
+      setLoi((e as Error).message)
+    } finally {
+      setBusy(false)
+      if (input.current) input.current.value = ""
+    }
+  }
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(v) => !busy && onOpenChange(v)}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Tải báo cáo lên</DialogTitle>
           <DialogDescription>Chọn một hoặc nhiều file PDF hoặc Word (.docx), mỗi file tối đa 30 MB. Ứng dụng tự đọc thông tin và lưu ngay; sửa lại được sau.</DialogDescription>
         </DialogHeader>
-        <div className="rounded-md border border-dashed p-6 text-center text-[15px] text-[#475569]"><Upload className="mx-auto mb-2 size-6" />Kéo file vào đây hoặc bấm để chọn (minh họa)</div>
-        <div className="flex flex-col gap-2">
-          <p className="text-[13px] font-medium text-[#64748B]">Ví dụ kết quả sau khi tải 3 file:</p>
-          {kq.map((k) => (
-            <div key={k.file} className="rounded-md border p-2 text-[13px]">
-              <div className="flex items-center gap-2"><span className="min-w-0 flex-1 truncate font-medium">{k.file}</span><span className={cn("shrink-0 font-semibold", k.tone)}>{k.tt}</span></div>
-              <div className="text-[#475569]">{k.ghi}</div>
-            </div>
-          ))}
-        </div>
-        <DialogFooter><Button onClick={() => onOpenChange(false)}>Đóng</Button></DialogFooter>
+        <Field><FieldLabel htmlFor="bc-nguoi">Người tải lên (không bắt buộc)</FieldLabel><Input id="bc-nguoi" value={nguoi} onChange={(e) => setNguoi(e.target.value)} /></Field>
+        <input ref={input} type="file" multiple accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="hidden" onChange={(e) => e.target.files && void gui(e.target.files)} />
+        <button type="button" disabled={busy}
+          onClick={() => input.current?.click()}
+          onDragOver={(e) => { e.preventDefault(); setKeo(true) }}
+          onDragLeave={() => setKeo(false)}
+          onDrop={(e) => { e.preventDefault(); setKeo(false); void gui(e.dataTransfer.files) }}
+          className={cn("rounded-md border border-dashed p-6 text-center text-[15px] text-[#475569]", keo && "border-primary bg-[#EFF6FF]")}>
+          {busy ? <><Spinner className="mx-auto mb-2 size-6" />Đang tải lên và đọc file…</> : <><Upload className="mx-auto mb-2 size-6" />Kéo file vào đây hoặc bấm để chọn</>}
+        </button>
+        {loi && <Alert variant="destructive"><AlertDescription>{loi}</AlertDescription></Alert>}
+        {kq && (
+          <div className="flex max-h-64 flex-col gap-2 overflow-auto">
+            {kq.map((k, i) => (
+              <div key={i} className="rounded-md border p-2 text-[13px]">
+                <div className="flex items-center gap-2"><span className="min-w-0 flex-1 truncate font-medium">{k.file}</span><span className={cn("shrink-0 font-semibold", TT[k.trangThai].tone)}>{TT[k.trangThai].nhan}</span></div>
+                {k.lyDo && <div className="text-[#475569]">{k.lyDo}</div>}
+                {k.id && k.trangThai !== "khong-nhan" && <Button size="sm" variant="link" className="h-auto p-0" onClick={() => onMo(k.id!)}>Mở báo cáo</Button>}
+              </div>
+            ))}
+          </div>
+        )}
+        <DialogFooter><Button variant="outline" disabled={busy} onClick={() => onOpenChange(false)}>Đóng</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   )

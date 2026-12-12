@@ -11,26 +11,28 @@ import { pdfUrl } from "./api"
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
 
 // Mỗi file chỉ tải một lần trong phiên
-const docs = new Map<number, Promise<PDFDocumentProxy>>()
-function loadDoc(id: number) {
-  let p = docs.get(id)
+const docs = new Map<string, Promise<PDFDocumentProxy>>()
+function loadDoc(url: string) {
+  let p = docs.get(url)
   if (!p) {
     p = pdfjs.getDocument({
-      url: pdfUrl(id),
+      url,
       standardFontDataUrl: "/pdfjs/standard_fonts/",
       cMapUrl: "/pdfjs/cmaps/",
       cMapPacked: true,
       wasmUrl: "/pdfjs/wasm/",
       iccUrl: "/pdfjs/iccs/",
     }).promise
-    p.catch(() => docs.delete(id))
-    docs.set(id, p)
+    p.catch(() => docs.delete(url))
+    docs.set(url, p)
   }
   return p
 }
 
-/** Xem file PDF gốc, mở sẵn ở trang `page`, có nút sang trang trước / sau */
-export function PdfViewer({ taiLieuId, page, className }: { taiLieuId: number; page: number; className?: string }) {
+/** Xem file PDF gốc, mở sẵn ở trang `page`, có nút sang trang trước / sau.
+ *  Truyền `taiLieuId` (quy trình) hoặc `url` (file khác, ví dụ báo cáo sự cố) */
+export function PdfViewer({ taiLieuId, url, page, className }: { taiLieuId?: number; url?: string; page: number; className?: string }) {
+  const src = url ?? pdfUrl(taiLieuId ?? 0)
   const [p, setP] = useState(page)
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null)
   const [err, setErr] = useState<string | null>(null)
@@ -39,18 +41,18 @@ export function PdfViewer({ taiLieuId, page, className }: { taiLieuId: number; p
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
 
-  useEffect(() => setP(page), [page, taiLieuId])
+  useEffect(() => setP(page), [page, src])
 
   useEffect(() => {
     let alive = true
     setDoc(null)
     setErr(null)
-    loadDoc(taiLieuId).then(
+    loadDoc(src).then(
       (d) => alive && setDoc(d),
       () => alive && setErr("Không mở được file PDF gốc. Kiểm tra kết nối rồi thử lại."),
     )
     return () => { alive = false }
-  }, [taiLieuId])
+  }, [src])
 
   useEffect(() => {
     const el = box.current
@@ -91,7 +93,7 @@ export function PdfViewer({ taiLieuId, page, className }: { taiLieuId: number; p
         <Button size="icon-sm" variant="ghost" aria-label="Trang sau" disabled={!total || p >= total} onClick={() => setP(p + 1)}><ChevronRight /></Button>
         {p !== page && <Button size="sm" variant="ghost" onClick={() => setP(page)}>Về trang {page}</Button>}
         <Button size="sm" variant="ghost" className="ml-auto" asChild>
-          <a href={`${pdfUrl(taiLieuId)}#page=${p}`} target="_blank" rel="noreferrer"><ExternalLink /> Mở cả file</a>
+          <a href={`${src}#page=${p}`} target="_blank" rel="noreferrer"><ExternalLink /> Mở cả file</a>
         </Button>
       </div>
       <div ref={box} className="relative min-h-0 flex-1 overflow-auto">
