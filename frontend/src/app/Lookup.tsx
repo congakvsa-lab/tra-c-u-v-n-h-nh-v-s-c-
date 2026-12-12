@@ -201,7 +201,7 @@ export function Lookup({ variant }: ScreenProps) {
           {left}
         </div>
         <div className="hidden min-w-0 lg:block">
-          {current ? <IncidentView i={current} variant={variant} /> : s.data && <p className={cn("text-muted-foreground")}>Chọn một sự cố bên trái.</p>}
+          {current ? <IncidentView i={current} variant={variant} /> : s.data && <p className={cn("text-muted-foreground")}>Chọn sự cố</p>}
         </div>
       </div>
     </div>
