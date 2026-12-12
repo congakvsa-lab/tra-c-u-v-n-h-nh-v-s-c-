@@ -1,4 +1,4 @@
-"""Sao lưu cơ sở dữ liệu SQLite và thư mục PDF vào backups/<thời điểm>/"""
+"""Sao lưu cơ sở dữ liệu SQLite, thư mục PDF quy trình và thư mục báo cáo sự cố vào backups/<thời điểm>/"""
 import shutil
 import sqlite3
 import sys
@@ -24,7 +24,8 @@ def database_path():
 
 db = database_path()
 pdfs = ROOT / "data" / "pdfs"
-if not db.exists() and not pdfs.exists():
+bao_cao = ROOT / "data" / "bao-cao"
+if not db.exists() and not pdfs.exists() and not bao_cao.exists():
     print("Chưa có dữ liệu để sao lưu.")
     sys.exit(0)
 
@@ -38,4 +39,6 @@ if db.exists():
     source.close()
 if pdfs.exists():
     shutil.copytree(pdfs, target / "pdfs")
+if bao_cao.exists():
+    shutil.copytree(bao_cao, target / "bao-cao")
 print(f"Đã sao lưu vào: {target}")
