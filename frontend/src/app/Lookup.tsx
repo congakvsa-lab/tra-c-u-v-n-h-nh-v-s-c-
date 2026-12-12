@@ -17,7 +17,7 @@ import { IncidentRow, SyncBar } from "./common"
 import { IncidentView } from "./IncidentView"
 
 const TO_MAY: { id: ToMay; label: string }[] = [
-  { id: "to-may", label: "Tổ máy (H1, H2)" },
+  { id: "to-may", label: "Tổ máy" },
   { id: "chung", label: "Hệ thống chung" },
   { id: "tram", label: "Trạm phân phối" },
 ]
