@@ -124,15 +124,15 @@ export function BaoCao() {
           <Button onClick={() => setTaiLen(true)}><Upload /> Tải báo cáo lên</Button>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          <NativeSelect aria-label="Năm" value={locNam} onChange={(e) => setLocNam(e.target.value)}>
+          <NativeSelect className="w-full" aria-label="Năm" value={locNam} onChange={(e) => setLocNam(e.target.value)}>
             <NativeSelectOption value="">Mọi năm</NativeSelectOption>
             {cacNam.map((n) => <NativeSelectOption key={n} value={n}>{n}</NativeSelectOption>)}
           </NativeSelect>
-          <NativeSelect aria-label="Tháng" value={locThang} onChange={(e) => setLocThang(e.target.value)}>
+          <NativeSelect className="w-full" aria-label="Tháng" value={locThang} onChange={(e) => setLocThang(e.target.value)}>
             <NativeSelectOption value="">Mọi tháng</NativeSelectOption>
             {Array.from({ length: 12 }, (_, i) => <NativeSelectOption key={i} value={String(i + 1)}>Tháng {i + 1}</NativeSelectOption>)}
           </NativeSelect>
-          <NativeSelect aria-label="Tổ máy" value={locToMay} onChange={(e) => setLocToMay(e.target.value)}>
+          <NativeSelect className="w-full" aria-label="Tổ máy" value={locToMay} onChange={(e) => setLocToMay(e.target.value)}>
             <NativeSelectOption value="">Mọi tổ máy</NativeSelectOption>
             {TO_MAY_BC.map((t) => <NativeSelectOption key={t.id} value={t.id}>{t.label}</NativeSelectOption>)}
           </NativeSelect>
