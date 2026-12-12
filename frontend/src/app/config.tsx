@@ -15,7 +15,7 @@ export const config: AppConfig = {
     { id: "su-co", label: "Xử lý sự cố", icon: TriangleAlert, component: IncidentPage, parent: "tra-cuu", headerExtra: SyncStatus },
     { id: "bien-soan", label: "Biên soạn quy trình", icon: FilePenLine, component: Editor },
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
-    { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU" },
+    { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU", headerExtra: SyncStatus },
   ],
   variants: [{ id: "a", label: "Chia đôi danh sách", layout: "sidebar" }],
 }
