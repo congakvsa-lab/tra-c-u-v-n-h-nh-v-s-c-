@@ -152,6 +152,10 @@ def _ten(chu: str, ten_file: str) -> str:
             # Tiêu đề lớn: các dòng chữ in hoa, rồi dòng "Về việc …" (và dòng tiếp chữ thường) nếu có
             hoa, thuong = [t], []
             for u in [x.strip() for x in dong[k + 1:k + 10] if x.strip()][:4]:
+                if not thuong and u.startswith("(") and u.rstrip().endswith(")"):
+                    # mẫu BM-QT-VH-09-02: "BÁO CÁO" rồi "(Sự cố bật máy cắt …)"
+                    thuong.append(u.strip().strip("()").strip())
+                    break
                 if not thuong and u == u.upper() and any(c.isalpha() for c in u):
                     hoa.append(u)
                 elif re.match(r"(Về việc|V/v)\b", u, re.I) or (thuong and u[0].islower()):
@@ -180,8 +184,12 @@ def doc_thong_tin(chu: str, ten_file: str) -> ThongTin:
     # Ngày báo cáo: dòng "<nơi>, ngày … tháng … năm …" (không lấy ngày trong dòng thời điểm sự cố)
     if (m := re.search(r",\s*" + _RE_NGAY_CHU.pattern, chu, re.I)):
         tt.ngay_bao_cao = _ngay(*m.groups())
-    xr = _dong_sau_nhan(chu, r"Thời (?:điểm|gian) (?:xuất hiện|xảy ra) sự cố")
+    xr = _dong_sau_nhan(chu, r"Thời (?:điểm|gian) (?:xuất hiện|xảy ra) sự cố") \
+        or _dong_sau_nhan(chu, r"Thời gian,? địa điểm")
     tt.ngay_xay_ra = _ngay_dau(xr) if xr else None
+    # Không đọc được ngày xảy ra sự cố thì lấy ngày báo cáo (người tải lên sửa lại được)
+    if tt.ngay_xay_ra is None:
+        tt.ngay_xay_ra = tt.ngay_bao_cao
     tt.thiet_bi = _dong_sau_nhan(chu, r"(?:Phần tử|Thiết bị) bị sự cố")
     # Nhà máy, tổ máy: chỉ đoán từ tên và dòng thiết bị, không đoán từ phần thân
     noi = f"{tt.ten} \n {tt.thiet_bi or ''}"

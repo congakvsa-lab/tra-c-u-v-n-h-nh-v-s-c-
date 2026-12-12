@@ -221,3 +221,22 @@ def test_tieu_de_hai_dong_ve_viec():
 def test_vv_xuong_dong_bat_dau_bang_so():
     chu = "V/v báo cáo sự cố Trip máy cắt 271, \n273 Đồng Nai 3 ngày 16/5/2024. \nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM \n"
     assert bc.doc_thong_tin(chu, "x.pdf").ten == "Báo cáo sự cố Trip máy cắt 271, 273 Đồng Nai 3 ngày 16/5/2024"
+
+
+def test_mau_pxvh_thoi_gian_dia_diem_va_tieu_de_ngoac():
+    """Mẫu BM-QT-VH-09-02: tên trong ngoặc dưới 'BÁO CÁO'; ngày sự cố ở dòng sau '1. Thời gian, địa điểm:'"""
+    chu = "\n".join([
+        "PHÂN XƯỞNG VẬN HÀNH ", "Số:     /BC-PXVH ", "Lâm Đồng, ngày 17 tháng 05 năm 2024 ", " ",
+        "BÁO CÁO  ", "(Sự cố bật máy cắt 271, 273 trạm 220k Nhà máy Đồng Nai 3)  ", " ",
+        "A. Quá trình phát hiện và xử lý sự cố: ", "1. Thời gian, địa điểm: ",
+        "08 giờ 08 phút ngày 16/05/2024 tại Nhà máy thủy điện Đồng Nai 3. ", "Số: 57/VHDN3",
+    ])
+    tt = bc.doc_thong_tin(chu, "x.pdf")
+    assert tt.ten == "Báo cáo sự cố bật máy cắt 271, 273 trạm 220k Nhà máy Đồng Nai 3"
+    assert (str(tt.ngay_xay_ra), str(tt.ngay_bao_cao), tt.so_van_ban) == ("2024-05-16", "2024-05-17", "57/VHDN3")
+
+
+def test_khong_co_ngay_su_co_thi_lay_ngay_bao_cao():
+    chu = "Bảo Lộc, ngày 17 tháng 05 năm 2024\nBÁO CÁO\nNội dung không ghi thời điểm sự cố.\n"
+    tt = bc.doc_thong_tin(chu, "x.pdf")
+    assert str(tt.ngay_xay_ra) == str(tt.ngay_bao_cao) == "2024-05-17"

@@ -1,5 +1,5 @@
 """Đọc lại tên, số văn bản, ngày báo cáo, nhà máy của các báo cáo đã lưu (sau khi sửa cách đọc).
-Giữ nguyên tổ máy, thiết bị và ngày xảy ra nếu người dùng đã điền. Chỉ đổi tên khi tên cũ ngắn hơn tên đọc lại."""
+Giữ nguyên tổ máy, thiết bị và ngày xảy ra nếu người dùng đã điền (ngày xảy ra trống thì điền). Chỉ đổi tên khi tên cũ ngắn hơn tên đọc lại."""
 import sys
 from pathlib import Path
 
@@ -18,6 +18,8 @@ with SessionLocal() as db:
             b.ten = tt.ten; doi.append("tên")
         if tt.ngay_bao_cao and tt.ngay_bao_cao != b.ngay_bao_cao:
             b.ngay_bao_cao = tt.ngay_bao_cao; doi.append("ngày báo cáo")
+        if tt.ngay_xay_ra and not b.ngay_xay_ra:
+            b.ngay_xay_ra = tt.ngay_xay_ra; doi.append("ngày xảy ra")
         if tt.so_van_ban and not b.so_van_ban:
             b.so_van_ban = tt.so_van_ban; doi.append("số")
         if tt.nha_may and not b.nha_may:
