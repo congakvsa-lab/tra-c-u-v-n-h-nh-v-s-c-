@@ -264,9 +264,9 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
             <Field><FieldLabel htmlFor="bc-tb">Thiết bị (phần tử bị sự cố)</FieldLabel><Input id="bc-tb" value={f.thietBi ?? ""} onChange={(e) => setF({ ...f, thietBi: e.target.value || null })} /></Field>
             <Field>
               <FieldLabel>Tổ máy</FieldLabel>
-              <div className="flex flex-wrap gap-x-3 gap-y-2">
+              <div className="flex flex-wrap gap-x-2 gap-y-2">
                 {TO_MAY_BC.map((t) => (
-                  <label key={t.id} className="flex items-center gap-1.5 whitespace-nowrap text-[14px]"><Checkbox checked={f.toMay.includes(t.id)} onCheckedChange={() => bat(t.id)} />{t.label}</label>
+                  <label key={t.id} className="flex items-center gap-1 whitespace-nowrap text-[14px] tracking-[-0.01em]"><Checkbox checked={f.toMay.includes(t.id)} onCheckedChange={() => bat(t.id)} />{t.label}</label>
                 ))}
               </div>
               {b.nhaMay && b.toMay.length === 0 && <p className="text-[13px] text-[#475569]">Ứng dụng đọc được nhà máy {b.nhaMay}, chưa rõ tổ máy nào.</p>}
