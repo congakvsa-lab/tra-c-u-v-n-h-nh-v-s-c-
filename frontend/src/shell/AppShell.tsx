@@ -80,7 +80,7 @@ export function AppShell({ config }: { config: AppConfig }) {
           <Sidebar variant="inset">
             <SidebarHeader className="relative z-10 p-3">{brand}</SidebarHeader>
             {deco}
-            <SidebarContent className="relative z-10">
+            <SidebarContent className="relative z-10 pb-28">
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 {menu.map((s) => (

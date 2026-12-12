@@ -47,7 +47,8 @@ body[data-style="a"] :is(h1, h2, h3, [data-slot$="title"]) {
 body[data-style="a"] [data-slot="sidebar-wrapper"] {
   background: #0F295E;
 }
-body[data-style="a"] [data-sidebar="sidebar"] { position: relative; overflow: visible; }
+body[data-style="a"] [data-sidebar="sidebar"]:not([data-mobile="true"]) { position: relative; overflow: visible; }
+body[data-style="a"] [data-sidebar="sidebar"][data-mobile="true"] { overflow: hidden; } /* trên điện thoại: giữ khung trượt cố định, menu cuộn được bên trong */
 body[data-style="a"] [data-slot="sidebar-inner"] { background: transparent; }
 /* Trên điện thoại menu trượt ra riêng: tự tô nền */
 body[data-style="a"] [data-sidebar="sidebar"][data-mobile="true"] { background: #0F295E; } /* phần trang trí tự cắt gọn bên trong */
