@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -17,6 +17,10 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 - F8. AI đọc file PDF và soạn nháp toàn bộ các sự cố (Chương VII, VIII). Mỗi sự cố được tách đủ các mục ở F3, kèm hệ thống, mức, từ khóa gợi ý và đoạn nguyên văn làm nguồn cho từng dòng. Soạn xong báo đã soạn những điều nào và bỏ sót những điều nào.
 - F9. Màn hình soát và duyệt: bản nháp bên trái, trang PDF gốc bên phải. Các dòng bị kiểm tra tự động đánh dấu (R1–R3) được tô dấu cần chú ý.
 - F10. Dùng trên điện thoại khi không có mạng. Khi vào wifi nội bộ, ứng dụng tự tải và lưu toàn bộ sự cố đã duyệt cùng file PDF gốc vào máy. Luôn hiện thời điểm dữ liệu trên máy được cập nhật lần cuối.
+- F12. Lưu trữ báo cáo sự cố: ai cũng tải lên được, chọn một hoặc nhiều file cùng lúc, nhận file PDF và Word (.docx). Ứng dụng tự đọc các thông tin trong báo cáo (tên, số văn bản, ngày xảy ra sự cố, thiết bị, nhà máy) và lưu ngay; ai cũng sửa lại được các thông tin này. Báo cáo thiếu ngày xảy ra hoặc chưa chọn tổ máy có nhãn "Cần bổ sung".
+- F13. Tra cứu báo cáo sự cố: lọc theo năm, tháng (theo ngày xảy ra sự cố), theo nhà máy và tổ máy; gõ tìm chữ bất kỳ, có dấu hay không dấu đều được, tìm trong tên, thiết bị và toàn bộ nội dung báo cáo.
+- F14. Đọc báo cáo ngay trên web: PDF hiện đúng như bản in; Word hiện phần chữ và bảng (ảnh trong file Word không hiện). Có nút "Tải bản gốc" tải về đúng file đã đưa lên.
+- F15. Xóa báo cáo: ai cũng xóa được, có hỏi lại trước khi xóa; xóa là mất hẳn cả file.
 - F11. Mã QR: in mã cho từng cặp tổ máy và hệ thống (ví dụ "H1 – Điều tốc"), và cho từng hệ thống của nhóm Chung. Quét bằng camera điện thoại thì mở ra danh sách sự cố của thiết bị đó.
 
 ## Dữ liệu
@@ -43,6 +47,14 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 | | Nguồn từng dòng | Có khi AI soạn | Đoạn nguyên văn trong PDF ứng với dòng đó (dùng cho R1) |
 | | Trạng thái | Có | Nháp / Đã duyệt / Hết hiệu lực |
 | | Người duyệt, ngày duyệt | Khi duyệt | Người duyệt gõ tên khi bấm Duyệt |
+| Báo cáo sự cố | Tên báo cáo | Có | Lấy từ dòng "V/v …", không có thì lấy tiêu đề lớn, không có nữa thì lấy tên file. Ví dụ: "Báo cáo sự cố đo đếm điện năng điểm đo 232M – NMTĐ Đồng Nai 4" |
+| | Số văn bản, ngày báo cáo | Không | Ví dụ: 1237/KT, ngày 07/10/2025 |
+| | Ngày xảy ra sự cố | Cần bổ sung nếu thiếu | Ngày đầu tiên ở dòng "Thời điểm xuất hiện sự cố". Ví dụ: "Từ 15h30 ngày 22/9/2025 đến 01h30 ngày 29/9/2025" → 22/09/2025. Dùng để lọc năm, tháng |
+| | Thiết bị | Không | Dòng "Phần tử bị sự cố". Ví dụ: "Công tơ 232M – NMTĐ Đồng Nai 4" |
+| | Nhà máy và tổ máy | Cần bổ sung nếu thiếu | Chọn một hoặc nhiều: ĐN3 – H1, ĐN3 – H2, ĐN4 – H1, ĐN4 – H2, Chung / Trạm phân phối |
+| | File gốc | Có | PDF hoặc Word (.docx), tối đa 30 MB. Giữ nguyên file để tải về |
+| | Nội dung chữ | Tự lấy | Chữ đọc ra từ file, dùng để tìm và để hiện file Word trên web |
+| | Người tải lên, ngày tải lên | Ngày: tự ghi | Người tải lên gõ tên nếu muốn |
 | Cài đặt | Mã PIN biên soạn | Có | Đổi được trong phần Biên soạn |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
@@ -53,6 +65,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M1. **Tra cứu** (trang đầu, thiết kế cho điện thoại): ô tìm lớn ở trên. Bên dưới chọn tổ máy H1 / H2 / Chung, chọn xong hiện lưới các hệ thống kèm số sự cố của mỗi hệ thống, bấm vào hệ thống thì ra danh sách sự cố nhóm theo mức. Mỗi dòng gồm điều, tên, nhãn mức. Trên cùng có dòng "Dữ liệu cập nhật lúc …" và nhãn "Không có mạng" khi mất kết nối.
 - M2. **Sự cố** (mở từ M1 hoặc từ mã QR): tên, nhãn mức, nút "Xem bản gốc", rồi các mục theo F3. Mục "Xử lý ngay" luôn mở sẵn và chữ to; các mục khác thu gọn được.
 - M3. **Biên soạn** (nhập PIN): ba thẻ. Thẻ "Sự cố": danh sách mọi sự cố, lọc theo trạng thái và hệ thống, có số dòng cần chú ý; nút chính "AI soạn từ PDF" và nút "Thêm sự cố". Thẻ "Tài liệu gốc": danh sách file PDF và nút tải lên. Thẻ "Mã QR và cài đặt": sửa danh mục hệ thống, xem và in mã QR, đổi mã PIN, sửa số ngày nhắc cập nhật (R6).
+- M5. **Báo cáo sự cố** (menu TÀI LIỆU → Báo cáo sự cố): ô tìm ở trên; hàng lọc Năm, Tháng, Tổ máy và nút "Cần bổ sung"; nút chính "Tải báo cáo lên". Danh sách mỗi dòng gồm tên, số văn bản, ngày xảy ra, thiết bị, tổ máy, loại file (PDF/Word), nhãn "Cần bổ sung" nếu có. Bấm vào một báo cáo thì bên phải (trên điện thoại: trang riêng) hiện thông tin (sửa được), nút "Tải bản gốc", nút "Xóa", và nội dung báo cáo để đọc.
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
 
 ## Quy tắc kiểm tra
@@ -62,6 +75,9 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R4 (`chan_duyet`). Còn dòng bị đánh dấu ở R1–R3 chưa bấm "Đã soát", hoặc thiếu tên, điều, hệ thống, mức hay bước xử lý ngay: chặn Duyệt và chỉ ra chỗ thiếu.
 - R5 (`trung_dieu`). Trong cùng một tài liệu gốc đã có sự cố mang số điều này: chặn lưu, báo trùng.
 - R6 (`du_lieu_cu`). Dữ liệu trên điện thoại cập nhật đã quá 7 ngày: hiện nhắc "Vào wifi nội bộ để cập nhật". Có mạng mà máy chủ đang có bản mới hơn: tự cập nhật và báo "Đã cập nhật".
+- R8 (`trung_bao_cao`). Tải lên một file giống hệt (cùng nội dung) file đã có thì không lưu, báo "File này đã có: <tên báo cáo>" kèm nút mở báo cáo đó. Các file khác trong cùng lượt vẫn lưu.
+- R9 (`loai_file`). File không phải PDF hoặc .docx (ví dụ .doc đời cũ, ảnh), hoặc lớn hơn 30 MB thì không nhận và nói lý do. Với .doc: "Mở file bằng Word, chọn Lưu thành .docx rồi tải lại".
+- R10 (`khong_co_chu`). PDF không đọc được chữ (bản scan, bản chụp) vẫn lưu, xem và tải được, nhưng có nhãn "Không tìm được theo nội dung" và mọi thông tin phải tự nhập.
 - R7 (`pin`). Nhập sai mã PIN thì không vào được Biên soạn. Sai 5 lần liền thì khóa 5 phút.
 
 ## Cần xác nhận
@@ -80,6 +96,10 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Đầu mỗi nhóm có đoạn mô tả trình tự tự động (ví dụ nhóm III: "Bộ điều tốc dừng nhanh bằng van EV14; cánh hướng đóng hoàn toàn thì cắt 901 (902), cắt FCB"). Đoạn này gắn vào mục "Diễn biến tự động của nhóm" cho mọi sự cố trong nhóm.
 - Điều 98 có bảng mã lỗi nặng hệ thống kích từ (ví dụ "5 Loss of exc. trip"). Khi tách chữ, bảng bị vỡ thành từng dòng; AI phải ghép lại thành từng mã lỗi và đưa vào Tín hiệu báo động để tìm được.
 - Tìm kiếm chạy ngay trên điện thoại, không cần máy chủ, nhờ toàn bộ sự cố đã duyệt được lưu sẵn trong máy (khoảng 115 sự cố, vài trăm KB, cộng file PDF 4,4 MB).
+- Báo cáo sự cố (file mẫu `samples/bao-cao/20251007_KT_…232M Dong Nai 4.pdf`): 3 trang, **có lớp chữ**, đọc chữ trực tiếp được, không cần AI. Các thông tin nằm ở dòng có nhãn cố định: "V/v …" (tên, có thể xuống dòng), "Số: …", "…, ngày … tháng … năm …" (ngày báo cáo), "Thời điểm xuất hiện sự cố: …", "Phần tử bị sự cố: …". Ô "Số:" có hai lớp chữ (bản trống "/KT" và số đã điền "1237/KT"); lấy lớp có chữ số. Ảnh chụp bảng trong báo cáo không đọc chữ được; vẫn hiện khi xem PDF.
+- Nhà máy đoán từ tên và dòng "Phần tử bị sự cố" ("Đồng Nai 4" → ĐN4). Tổ máy chỉ đoán khi hai dòng này ghi rõ H1 hoặc H2; không đoán từ phần thân vì thân báo cáo thường nhắc cả hai tổ máy (file mẫu nhắc cả H1 và H2, trong khi sự cố thuộc H2). Không đoán được thì để trống và gắn nhãn "Cần bổ sung".
+- File Word đọc phần chữ và bảng ngay trên máy chủ, đổi sang dạng trang web để xem. Không cần cài thêm phần mềm.
+- Tìm theo nội dung dùng cùng cách tìm có dấu/không dấu như phần sự cố.
 - Mã QR chứa địa chỉ ứng dụng kèm tổ máy và hệ thống. Camera điện thoại mở địa chỉ đó; nếu ứng dụng đã được lưu vào máy thì mở được cả khi không có mạng.
 
 ### Đã thống nhất với người dùng
@@ -89,6 +109,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Máy biến áp chính tính theo từng tổ máy. Nhóm Chung gồm: Tự dùng, Khí nén, Tiêu thấm và tháo cạn, Khẩn cấp toàn nhà máy.
 - Điện thoại không cập nhật dữ liệu quá 7 ngày thì ứng dụng nhắc (R6); số ngày sửa được trong Biên soạn.
 - Điều có bước làm chung xen sau bước có điều kiện (Điều 169, 197) không chia Xử lý ngay / Xử lý tiếp theo.
+- Báo cáo sự cố: lọc năm, tháng theo ngày xảy ra sự cố; File Word hiện chữ và bảng, tải được bản gốc; ai cũng tải lên và xóa được (có hỏi lại); tải trùng file thì báo trùng, không lưu.
 - Máy chạy ứng dụng trong nhà máy ra được Internet, AI đọc PDF ngay trên máy đó. Đơn vị cần cho phép gửi nội dung quy trình tới dịch vụ AI.
 
 ## Tiêu chí chấp nhận
@@ -112,6 +133,15 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C16. Duyệt sửa một sự cố trên máy tính, điện thoại vào lại wifi thì tự cập nhật và báo "Đã cập nhật".
 - [ ] C17. In trang mã QR, quét mã "H1 – Ổ trục" bằng camera điện thoại thì mở danh sách sự cố Ổ trục của H1, kể cả khi điện thoại đang không có mạng.
 
+- [ ] C18. Tải file báo cáo mẫu (PDF 232M) lên: danh sách có thêm một dòng tên "Báo cáo sự cố đo đếm điện năng điểm đo 232M – NMTĐ Đồng Nai 4", số 1237/KT, ngày xảy ra 22/09/2025, thiết bị "Công tơ 232M – NMTĐ Đồng Nai 4", nhà máy ĐN4, tổ máy để trống và có nhãn "Cần bổ sung".
+- [ ] C19. Chọn tổ máy ĐN4 – H2 cho báo cáo đó và lưu: nhãn "Cần bổ sung" mất. Lọc Năm 2025, Tháng 9, ĐN4 – H2 thì thấy báo cáo; đổi sang Tháng 10 thì không thấy.
+- [ ] C20. Gõ "cau chi" (không dấu) thì ra báo cáo 232M (nội dung có "Cầu chì cấp nguồn"); gõ "232M" cũng ra.
+- [ ] C21. Mở báo cáo 232M: đọc được đủ 3 trang trên web, thấy cả ảnh bảng số liệu. Bấm "Tải bản gốc" thì tải về file PDF đúng tên và đúng dung lượng file đã đưa lên.
+- [ ] C22. Tải lại đúng file mẫu một lần nữa: báo "File này đã có", danh sách không thêm dòng.
+- [ ] C23. Tải một báo cáo Word (.docx; dữ liệu thử: nội dung file mẫu 232M lưu sang Word): ứng dụng đọc được các thông tin như C18; mở ra đọc được chữ và bảng; gõ "cau chi" ra cả báo cáo này; "Tải bản gốc" ra file .docx.
+- [ ] C24. Bấm Xóa báo cáo Word ở C23: hỏi lại; đồng ý thì báo cáo biến khỏi danh sách và tìm "cau chi" chỉ còn ra báo cáo PDF.
+- [ ] C25. Tải một file .doc đời cũ hoặc một ảnh: không lưu, báo lý do và cách lưu sang .docx.
+
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -121,7 +151,11 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - Chức năng: F8, F9
 - Hoàn thành khi: C11, C12, C13, C14
 
-### GĐ3. Dùng không mạng trên điện thoại và mã QR
+### GĐ3. Lưu trữ và tra cứu báo cáo sự cố
+- Chức năng: F12, F13, F14, F15
+- Hoàn thành khi: C18, C19, C20, C21, C22, C23, C24, C25
+
+### GĐ4. Dùng không mạng trên điện thoại và mã QR
 - Chức năng: F10, F11
 - Hoàn thành khi: C15, C16, C17
 
@@ -130,4 +164,5 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - Ghi nhận các lần sự cố thực tế để rút kinh nghiệm.
 - Tài khoản riêng cho từng người, phân quyền.
 - Tra cứu các phần vận hành (Chương III–VI: khởi động, dừng máy, vận hành phụ dịch), thông số kỹ thuật (Chương II), phụ lục sơ đồ.
+- Báo cáo sự cố: đọc chữ trong bản scan, bản chụp; gắn báo cáo với sự cố trong quy trình (ví dụ trang Điều 112 hiện "Báo cáo đã xảy ra"); xem file Word giống hệt bản in kèm ảnh; đưa báo cáo vào phần dùng không mạng.
 - Khi có quy trình lần ban hành mới: so sánh với lần cũ và chỉ ra sự cố nào thay đổi.
