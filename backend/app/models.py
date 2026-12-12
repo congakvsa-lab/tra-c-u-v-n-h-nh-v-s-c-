@@ -105,3 +105,27 @@ class LanSoan(Base):
     loi: Mapped[str | None] = mapped_column(Text, nullable=True)
     bat_dau: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     ket_thuc: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class BaoCao(Base):
+    """Báo cáo sự cố (GĐ3): file PDF hoặc Word lưu trữ để tra cứu"""
+    __tablename__ = "bao_cao"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ten: Mapped[str] = mapped_column(String(500))
+    so_van_ban: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    ngay_bao_cao: Mapped[date | None] = mapped_column(Date, nullable=True)
+    ngay_xay_ra: Mapped[date | None] = mapped_column(Date, nullable=True)
+    thiet_bi: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    nha_may: Mapped[str | None] = mapped_column(String(10), nullable=True)  # ĐN3 | ĐN4
+    to_may: Mapped[list] = mapped_column(JSON, default=list)  # dn3-h1 | dn3-h2 | dn4-h1 | dn4-h2 | chung
+    loai: Mapped[str] = mapped_column(String(10))  # pdf | docx
+    file_luu: Mapped[str] = mapped_column(String(100))  # tên file trong BAO_CAO_DIR
+    ten_file: Mapped[str] = mapped_column(String(300))  # tên file lúc tải lên
+    kich_thuoc: Mapped[int] = mapped_column(Integer)
+    so_trang: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    co_chu: Mapped[bool] = mapped_column(Boolean, default=True)
+    noi_dung: Mapped[str] = mapped_column(Text, default="")  # chữ đọc được, để tìm
+    html: Mapped[str | None] = mapped_column(Text, nullable=True)  # Word: nội dung dạng trang web
+    ma_bam: Mapped[str] = mapped_column(String(64), unique=True)  # để phát hiện file trùng (R8)
+    nguoi_tai: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    tao_luc: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)

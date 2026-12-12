@@ -19,9 +19,9 @@
 - [x] F8: Gọi AI soạn từng điều (chạy nền, báo tiến độ, báo điều bỏ sót), xử lý lỗi AI
 - [x] F9: Giao diện AI soạn từ PDF, màn hình soát có dấu cần chú ý và nút "Đã soát", lọc dòng cần soát
 - [ ] Chạy thật trên file mẫu (cần khóa AI trong .env), build và chạy cả ứng dụng
-## GĐ3. Lưu trữ và tra cứu báo cáo sự cố — chưa làm
-- [ ] F12, R8, R9, R10: Bảng báo cáo, tải lên nhiều file PDF/.docx, đọc thông tin, chặn trùng và file không nhận
-- [ ] F13: Tìm theo nội dung (có dấu/không dấu), lọc năm, tháng, tổ máy, Cần bổ sung
+## GĐ3. Lưu trữ và tra cứu báo cáo sự cố — đang làm
+- [x] F12, R8, R9, R10: Bảng báo cáo, tải lên nhiều file PDF/.docx, đọc thông tin, chặn trùng và file không nhận
+- [x] F13: Tìm theo nội dung (có dấu/không dấu), lọc năm, tháng, tổ máy, Cần bổ sung
 - [ ] F14, F15: Xem PDF/Word trên web, tải bản gốc, sửa thông tin, xóa
 - [ ] Giao diện: nối trang Báo cáo sự cố với máy chủ
 

@@ -12,9 +12,9 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app import ai_soan, logic
-from app.database import PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import HeThong, LanSoan, SuCo, TaiLieu
+from app import ai_soan, bao_cao, logic
+from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
+from app.models import BaoCao, HeThong, LanSoan, SuCo, TaiLieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -79,6 +79,137 @@ def file_pdf(tl_id: int, db: Session = Depends(get_db)):
     if not t or not (PDF_DIR / t.file_pdf).is_file():
         raise HTTPException(404, "Không tìm thấy file PDF của tài liệu này")
     return FileResponse(PDF_DIR / t.file_pdf, media_type="application/pdf")
+
+
+# ---------- Báo cáo sự cố (GĐ3, không cần PIN) ----------
+
+def _ngay_vn(d: date | None) -> str | None:
+    return d.strftime("%d/%m/%Y") if d else None
+
+
+def bao_cao_json(b: BaoCao, day_du: bool = False) -> dict:
+    j = {
+        "id": b.id, "ten": b.ten, "soVanBan": b.so_van_ban, "ngayBaoCao": _ngay_vn(b.ngay_bao_cao),
+        "ngayXayRa": _ngay_vn(b.ngay_xay_ra), "thietBi": b.thiet_bi, "nhaMay": b.nha_may, "toMay": b.to_may or [],
+        "loai": b.loai, "tenFile": b.ten_file, "kichThuoc": b.kich_thuoc, "soTrang": b.so_trang, "coChu": b.co_chu,
+        "nguoiTai": b.nguoi_tai, "ngayTai": _ngay_vn(b.tao_luc.date()),
+        "canBoSung": not b.ngay_xay_ra or not b.to_may,
+    }
+    if day_du:
+        j["html"] = b.html
+        j["noiDung"] = b.noi_dung if b.loai == "docx" else None
+    return j
+
+
+def _lay_bc(db: Session, bc_id: int) -> BaoCao:
+    b = db.get(BaoCao, bc_id)
+    if not b:
+        raise HTTPException(404, "Không tìm thấy báo cáo này (có thể đã bị xóa)")
+    return b
+
+
+@app.get("/api/bao-cao")
+def ds_bao_cao(db: Session = Depends(get_db)):
+    ds = db.scalars(select(BaoCao).order_by(BaoCao.ngay_xay_ra.desc().nulls_first(), BaoCao.id.desc()))
+    return [bao_cao_json(b) for b in ds]
+
+
+@app.get("/api/bao-cao/tim")
+def tim_bao_cao(q: str = "", db: Session = Depends(get_db)):
+    return {"ketQua": [b.id for b in bao_cao.tim(list(db.scalars(select(BaoCao))), q)]}
+
+
+@app.post("/api/bao-cao")
+async def tai_bao_cao(files: list[UploadFile] = File(...), nguoi: str = Form(""), db: Session = Depends(get_db)):
+    """Tải lên một hoặc nhiều file; mỗi file một kết quả, file lỗi không chặn file khác"""
+    BAO_CAO_DIR.mkdir(parents=True, exist_ok=True)
+    kq = []
+    for f in files:
+        ten_file = f.filename or "bao-cao"
+        noi_dung = await f.read()
+        try:
+            doc = bao_cao.doc_file(noi_dung, ten_file)
+        except bao_cao.KhongNhan as e:
+            kq.append({"file": ten_file, "trangThai": "khong-nhan", "lyDo": str(e)})
+            continue
+        bam = bao_cao.ma_bam(noi_dung)
+        cu = db.scalar(select(BaoCao).where(BaoCao.ma_bam == bam))
+        if cu:
+            kq.append({"file": ten_file, "trangThai": "trung", "lyDo": f"File này đã có: {cu.ten}", "id": cu.id})
+            continue
+        tt = bao_cao.doc_thong_tin(doc.chu, ten_file) if doc.co_chu else bao_cao.ThongTin(ten=bao_cao.PurePath(ten_file).stem)
+        ten_luu = f"{uuid.uuid4().hex}.{doc.loai}"
+        (BAO_CAO_DIR / ten_luu).write_bytes(noi_dung)
+        b = BaoCao(ten=tt.ten[:500], so_van_ban=tt.so_van_ban, ngay_bao_cao=tt.ngay_bao_cao, ngay_xay_ra=tt.ngay_xay_ra,
+                   thiet_bi=tt.thiet_bi, nha_may=tt.nha_may, to_may=tt.to_may, loai=doc.loai, file_luu=ten_luu,
+                   ten_file=ten_file, kich_thuoc=len(noi_dung), so_trang=doc.so_trang, co_chu=doc.co_chu,
+                   noi_dung=doc.chu, html=doc.html, ma_bam=bam, nguoi_tai=nguoi.strip() or None)
+        db.add(b)
+        db.commit()
+        kq.append({"file": ten_file, "trangThai": "da-luu", "id": b.id, "baoCao": bao_cao_json(b)})
+    return {"ketQua": kq}
+
+
+@app.get("/api/bao-cao/{bc_id}")
+def xem_bao_cao(bc_id: int, db: Session = Depends(get_db)):
+    return bao_cao_json(_lay_bc(db, bc_id), day_du=True)
+
+
+class BaoCaoIn(BaseModel):
+    ten: str
+    soVanBan: str | None = None
+    ngayBaoCao: str | None = None
+    ngayXayRa: str | None = None
+    thietBi: str | None = None
+    toMay: list[str] = []
+
+
+def _ngay_hoac_trong(s: str | None, ten: str) -> date | None:
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:
+        return _ngay(s)
+    except HTTPException:
+        raise HTTPException(400, f"{ten} chưa đúng dạng ngày/tháng/năm, ví dụ 22/09/2025")
+
+
+@app.put("/api/bao-cao/{bc_id}")
+def sua_bao_cao(bc_id: int, body: BaoCaoIn, db: Session = Depends(get_db)):
+    b = _lay_bc(db, bc_id)
+    if not body.ten.strip():
+        raise HTTPException(400, "Chưa có tên báo cáo")
+    sai = [t for t in body.toMay if t not in bao_cao.TO_MAY]
+    if sai:
+        raise HTTPException(400, "Tổ máy không đúng danh sách")
+    b.ten = body.ten.strip()[:500]
+    b.so_van_ban = (body.soVanBan or "").strip() or None
+    b.ngay_bao_cao = _ngay_hoac_trong(body.ngayBaoCao, "Ngày báo cáo")
+    b.ngay_xay_ra = _ngay_hoac_trong(body.ngayXayRa, "Ngày xảy ra sự cố")
+    b.thiet_bi = (body.thietBi or "").strip() or None
+    b.to_may = [t for t in bao_cao.TO_MAY if t in body.toMay]
+    db.commit()
+    return bao_cao_json(b, day_du=True)
+
+
+@app.delete("/api/bao-cao/{bc_id}")
+def xoa_bao_cao(bc_id: int, db: Session = Depends(get_db)):
+    b = _lay_bc(db, bc_id)
+    f = BAO_CAO_DIR / b.file_luu
+    db.delete(b)
+    db.commit()
+    f.unlink(missing_ok=True)
+    return {"ok": True}
+
+
+@app.get("/api/bao-cao/{bc_id}/file")
+def file_bao_cao(bc_id: int, tai: int = 0, db: Session = Depends(get_db)):
+    b = _lay_bc(db, bc_id)
+    f = BAO_CAO_DIR / b.file_luu
+    if not f.is_file():
+        raise HTTPException(404, "Không tìm thấy file gốc của báo cáo này")
+    mt = "application/pdf" if b.loai == "pdf" else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    return FileResponse(f, media_type=mt, filename=b.ten_file, content_disposition_type="attachment" if tai else "inline")
 
 
 # ---------- Mã PIN ----------

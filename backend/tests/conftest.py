@@ -6,6 +6,7 @@ from pathlib import Path
 _tmp = Path(tempfile.mkdtemp())
 os.environ["DATABASE_URL"] = "sqlite:///" + (_tmp / "test.db").as_posix()
 os.environ["PDF_DIR"] = str(_tmp / "pdfs")
+os.environ["BAO_CAO_DIR"] = str(_tmp / "bao-cao")
 os.environ["PIN_BAN_DAU"] = "1234"
 
 import pymupdf as fitz  # noqa: E402

@@ -18,6 +18,8 @@ SessionLocal = sessionmaker(bind=engine)
 
 # Thư mục lưu file PDF quy trình (test đặt PDF_DIR sang thư mục tạm)
 PDF_DIR = Path(os.getenv("PDF_DIR") or ROOT / "data" / "pdfs")
+# Thư mục lưu file báo cáo sự cố
+BAO_CAO_DIR = Path(os.getenv("BAO_CAO_DIR") or ROOT / "data" / "bao-cao")
 
 
 class Base(DeclarativeBase):
