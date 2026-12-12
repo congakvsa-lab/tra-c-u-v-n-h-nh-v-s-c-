@@ -54,5 +54,7 @@ export function useTraCuu() {
 
 /** Nhớ sự cố đang mở để tải lại trang vẫn đúng */
 export const pick = (id: number) => { sessionStorage.setItem("su-co-dang-mo", String(id)); set({ id }) }
+/** Bỏ chọn sự cố đang xem */
+export const unpick = () => { sessionStorage.removeItem("su-co-dang-mo"); set({ id: null }) }
 export const openIncident = (id: number) => { pick(id); go("su-co") }
 export const openReview = (id: number) => { pick(id); go("soat") }

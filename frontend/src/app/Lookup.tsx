@@ -11,7 +11,7 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui
 import { go, type ScreenProps } from "@/shell/types"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
-import { loadTraCuu, openIncident, pick, set, useStore, useTraCuu } from "./store"
+import { getState, loadTraCuu, openIncident, pick, set, unpick, useStore, useTraCuu } from "./store"
 import { MUC_LABEL, MUC_ORDER, type Incident, type Muc, type ToMay } from "./types"
 import { IncidentRow, SyncBar } from "./common"
 import { IncidentView } from "./IncidentView"
@@ -30,6 +30,16 @@ const LOC: { id: Muc | "tat-ca"; label: string }[] = [
   { id: "khong-tai", label: "Không tải" },
 ]
 
+/** Đổi phân hệ hoặc mức lọc ở cột giữa mà vẫn giữ cột giữa và cột phải cùng ngữ cảnh:
+ *  sự cố đang xem còn nằm trong danh sách mới thì mở sẵn nhóm hệ thống chứa nó, không thì bỏ chọn */
+function doiNguCanh(toMay: ToMay, loc: Muc | "tat-ca") {
+  const { data, id } = getState()
+  const cur = data?.suCo.find((x) => x.id === id)
+  const he = cur && (loc === "tat-ca" || cur.muc === loc) ? data?.heThong.find((h) => h.thuoc === toMay && cur.heThong.includes(h.id)) : undefined
+  if (cur && !he) unpick()
+  set({ toMay, loc, heThong: he?.id ?? null, query: "" })
+}
+
 /** Ba mục con của "Tra cứu" trên menu trái: bấm mục nào thì danh sách hệ thống của nhóm đó hiện ở trang Tra cứu */
 export function LookupSubmenu() {
   const s = useStore()
@@ -39,7 +49,7 @@ export function LookupSubmenu() {
     <SidebarMenu>
       {TO_MAY.map((t) => (
         <SidebarMenuItem key={t.id}>
-          <SidebarMenuButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { set({ toMay: t.id, heThong: null, query: "" }); go("tra-cuu"); void loadTraCuu() }}>
+          <SidebarMenuButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { doiNguCanh(t.id, s.loc); go("tra-cuu"); void loadTraCuu() }}>
             <span>{t.label}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -117,17 +127,10 @@ function Results({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Inc
   )
 }
 
-/** M1: tìm kiếm và cây tổ máy → hệ thống → sự cố; màn hình rộng hiện nội dung sự cố bên phải */
-export function Lookup({ variant }: ScreenProps) {
-  const s = useTraCuu()
-  const pub = s.data?.suCo ?? []
-  const { results, err, busy } = useSearch(s.query, pub)
-  const systems = (s.data?.heThong ?? [])
-    .filter((h) => h.thuoc === s.toMay)
-    .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id) && (s.loc === "tat-ca" || i.muc === s.loc)) }))
-    .filter((h) => s.loc === "tat-ca" || h.list.length)
-  const current = pub.find((i) => i.id === s.id)
-  // Mở sẵn nhóm hệ thống chứa sự cố đang xem (đổi phân hệ hoặc bỏ lọc mức nếu cần), chỉ khi đổi sự cố
+/** Mở sẵn phân hệ và nhóm hệ thống chứa sự cố đang xem (bỏ lọc mức nếu cần), chỉ khi đổi sự cố:
+ *  dùng cho cả trang Tra cứu và trang một sự cố, để menu trái và cột giữa cùng ngữ cảnh với sự cố đang mở */
+function useDongBoNhom(current: Incident | undefined) {
+  const s = useStore()
   useEffect(() => {
     if (!current || !s.data) return
     const hs = s.data.heThong.filter((h) => current.heThong.includes(h.id))
@@ -141,6 +144,19 @@ export function Lookup({ variant }: ScreenProps) {
     if (Object.keys(patch).length) set(patch)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?.id, !!s.data])
+}
+
+/** M1: tìm kiếm và cây tổ máy → hệ thống → sự cố; màn hình rộng hiện nội dung sự cố bên phải */
+export function Lookup({ variant }: ScreenProps) {
+  const s = useTraCuu()
+  const pub = s.data?.suCo ?? []
+  const { results, err, busy } = useSearch(s.query, pub)
+  const systems = (s.data?.heThong ?? [])
+    .filter((h) => h.thuoc === s.toMay)
+    .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id) && (s.loc === "tat-ca" || i.muc === s.loc)) }))
+    .filter((h) => s.loc === "tat-ca" || h.list.length)
+  const current = pub.find((i) => i.id === s.id)
+  useDongBoNhom(current)
   const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))
 
   let left
@@ -155,7 +171,7 @@ export function Lookup({ variant }: ScreenProps) {
           <div className="flex flex-nowrap gap-1.5" role="group" aria-label="Lọc theo mức sự cố">
             {LOC.map((l) => (
               <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
-                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px]", s.loc !== l.id && "text-foreground")} onClick={() => set({ loc: l.id, heThong: null })}>
+                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px]", s.loc !== l.id && "text-foreground")} onClick={() => doiNguCanh(s.toMay, l.id)}>
                 {l.label}
               </Button>
             ))}
@@ -196,6 +212,7 @@ export function Lookup({ variant }: ScreenProps) {
 export function IncidentPage({ variant }: ScreenProps) {
   const s = useTraCuu()
   const i = s.data?.suCo.find((x) => x.id === s.id)
+  useDongBoNhom(i)
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
       <Button variant="ghost" size="sm" className="self-start" onClick={() => (history.length > 1 ? history.back() : (location.hash = "tra-cuu"))}><ArrowLeft /> Quay lại</Button>
