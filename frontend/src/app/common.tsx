@@ -97,6 +97,9 @@ export function SourceButton({ i, size = "default", variant = "outline", classNa
   )
 }
 
+/** Chỉ khi hiển thị: bỏ dấu ";" ở cuối mỗi dòng (chép từ quy trình gốc); dữ liệu lưu giữ nguyên */
+export const boChamPhay = (t: string) => t.replace(/[ \t]*;[ \t]*$/gm, "")
+
 export function Steps({ steps, big, soClass }: { steps: Buoc[]; big?: boolean; soClass?: string }) {
   return (
     <ol className="flex flex-col gap-3">
@@ -105,7 +108,7 @@ export function Steps({ steps, big, soClass }: { steps: Buoc[]; big?: boolean; s
           <span className={cn("bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold tabular-nums", soClass)}>{b.so}</span>
           <div className={cn("min-w-0", "text-[15px] leading-[1.6] font-normal text-foreground")}>
             {b.dieuKien && <Badge variant="secondary" className={cn("mb-1", big && "h-auto text-[13px] text-foreground")}>{b.dieuKien}</Badge>}
-            <p className="whitespace-pre-line">{b.text}</p>
+            <p className="whitespace-pre-line">{boChamPhay(b.text)}</p>
           </div>
         </li>
       ))}
@@ -116,7 +119,7 @@ export function Steps({ steps, big, soClass }: { steps: Buoc[]; big?: boolean; s
 export function NumList({ items }: { items: string[] }) {
   return (
     <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed marker:text-muted-foreground">
-      {items.map((t, k) => <li key={k} className="whitespace-pre-line">{t}</li>)}
+      {items.map((t, k) => <li key={k} className="whitespace-pre-line">{boChamPhay(t)}</li>)}
     </ol>
   )
 }
@@ -141,13 +144,13 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
   if (i.nguyenNhan.length) s.push({ id: "nguyen-nhan", title: "Nguyên nhân có thể", short: "Nguyên nhân", body: <NumList items={i.nguyenNhan} /> })
   if (!i.khongTach && i.xuLyTiep.length) s.push({ id: "tiep-theo", title: "Xử lý tiếp theo", body: <Steps steps={i.xuLyTiep} /> })
   if (i.dienBienNhom.length)
-    s.push({ id: "dien-bien", title: "Diễn biến tự động của nhóm", short: "Diễn biến", body: <>{i.nhom && <p className="text-muted-foreground mb-2 text-[13px]">{i.nhom}</p>}<ul className="flex list-disc flex-col gap-1 pl-5 text-[15px]">{i.dienBienNhom.map((x, k) => <li key={k}>{x}</li>)}</ul></> })
+    s.push({ id: "dien-bien", title: "Diễn biến tự động của nhóm", short: "Diễn biến", body: <>{i.nhom && <p className="text-muted-foreground mb-2 text-[13px]">{i.nhom}</p>}<ul className="flex list-disc flex-col gap-1 pl-5 text-[15px]">{i.dienBienNhom.map((x, k) => <li key={k}>{boChamPhay(x)}</li>)}</ul></> })
   if (i.luuY.length)
     s.push({
       id: "luu-y", title: "Lưu ý an toàn", icon: <ShieldAlert className="size-4" />,
       body: (
         <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed marker:text-muted-foreground">
-          {i.luuY.map((l, k) => <li key={k}>{l.text}{l.boSung && <span className="text-muted-foreground block text-[13px]">Bổ sung, không có trong quy trình gốc</span>}</li>)}
+          {i.luuY.map((l, k) => <li key={k}>{boChamPhay(l.text)}{l.boSung && <span className="text-muted-foreground block text-[13px]">Bổ sung, không có trong quy trình gốc</span>}</li>)}
         </ol>
       ),
     })
