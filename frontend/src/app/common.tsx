@@ -17,9 +17,9 @@ const MUC_TONE: Record<Muc, string> = {
   "khong-tai": "border-[#FCD34D] bg-[#FEF3C7] text-[#B45309]",
   "bao-dong": "border-[#FCD34D] bg-[#FEF3C7] text-[#B45309]",
 }
-export function MucBadge({ muc }: { muc: Muc | null }) {
+export function MucBadge({ muc, className }: { muc: Muc | null; className?: string }) {
   if (!muc) return null
-  return <Badge className={cn(MUC_TONE[muc], "font-medium")}>{MUC_LABEL[muc]}</Badge>
+  return <Badge className={cn(MUC_TONE[muc], "font-medium", className)}>{MUC_LABEL[muc]}</Badge>
 }
 
 const TT_TONE: Record<TrangThai, string> = { nhap: "bg-amber-100 text-amber-900", "da-duyet": "bg-green-100 text-green-800", "het-hieu-luc": "" }
@@ -183,10 +183,12 @@ export function IncidentRow({ i, onClick, active }: { i: Incident; onClick: () =
       className={cn("flex w-full items-center gap-2 px-3 py-2 text-left", active ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#1D56B8]" : "hover:bg-muted/60")}>
       {/* số điều chữ nhỏ màu xám nằm trên tên, để tên dùng hết chiều ngang */}
       <span className="min-w-0 flex-1">
-        <span className="block text-[12px] leading-tight text-[#64748B] tabular-nums">Điều {i.dieu}</span>
-        <span className="block text-[15px] leading-snug font-medium">{i.ten}</span>
+        <span className="flex items-center gap-2">
+          <span className="text-[12px] leading-tight text-[#64748B] tabular-nums">Điều {i.dieu}</span>
+          <MucBadge muc={i.muc} className="px-1.5 py-0 text-[11px] leading-4" />
+        </span>
+        <span className="mt-0.5 block text-[15px] leading-snug font-medium">{i.ten}</span>
       </span>
-      <MucBadge muc={i.muc} />
       <ChevronRight className="text-muted-foreground size-4 shrink-0" />
     </button>
   )
