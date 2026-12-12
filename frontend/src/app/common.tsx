@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { BookOpen, ChevronRight, FileText, Megaphone, RefreshCw, ShieldAlert } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -171,8 +171,12 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
 
 /** Một dòng sự cố trong danh sách */
 export function IncidentRow({ i, onClick, active }: { i: Incident; onClick: () => void; active?: boolean }) {
+  // sự cố đang xem: tô nền xanh nhạt, vạch xanh bên trái, và cuộn tới nếu đang khuất
+  const ref = useRef<HTMLButtonElement>(null)
+  useEffect(() => { if (active) ref.current?.scrollIntoView({ block: "nearest" }) }, [active])
   return (
-    <button type="button" onClick={onClick} className={cn("hover:bg-muted/60 flex w-full items-center gap-3 px-3 py-3 text-left", active && "bg-muted")}>
+    <button ref={ref} type="button" onClick={onClick} aria-current={active ? "true" : undefined}
+      className={cn("flex w-full items-center gap-3 px-3 py-3 text-left", active ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#1D56B8]" : "hover:bg-muted/60")}>
       <span className="text-muted-foreground w-14 shrink-0 text-[13px] tabular-nums">Điều {i.dieu}</span>
       <span className="min-w-0 flex-1 text-[15px] leading-snug font-medium">{i.ten}</span>
       <MucBadge muc={i.muc} />

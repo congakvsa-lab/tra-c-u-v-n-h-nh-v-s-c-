@@ -127,6 +127,20 @@ export function Lookup({ variant }: ScreenProps) {
     .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id) && (s.loc === "tat-ca" || i.muc === s.loc)) }))
     .filter((h) => s.loc === "tat-ca" || h.list.length)
   const current = pub.find((i) => i.id === s.id)
+  // Mở sẵn nhóm hệ thống chứa sự cố đang xem (đổi phân hệ hoặc bỏ lọc mức nếu cần), chỉ khi đổi sự cố
+  useEffect(() => {
+    if (!current || !s.data) return
+    const hs = s.data.heThong.filter((h) => current.heThong.includes(h.id))
+    const trong = hs.filter((h) => h.thuoc === s.toMay)
+    const dich = trong.find((h) => h.id === s.heThong) ?? trong[0] ?? hs[0]
+    if (!dich) return
+    const patch: Partial<typeof s> = {}
+    if (dich.thuoc !== s.toMay) patch.toMay = dich.thuoc
+    if (dich.id !== s.heThong) patch.heThong = dich.id
+    if (s.loc !== "tat-ca" && current.muc !== s.loc) patch.loc = "tat-ca"
+    if (Object.keys(patch).length) set(patch)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.id, !!s.data])
   const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))
 
   let left
