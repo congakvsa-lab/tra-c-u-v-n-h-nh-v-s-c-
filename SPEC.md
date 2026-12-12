@@ -97,7 +97,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Điều 98 có bảng mã lỗi nặng hệ thống kích từ (ví dụ "5 Loss of exc. trip"). Khi tách chữ, bảng bị vỡ thành từng dòng; AI phải ghép lại thành từng mã lỗi và đưa vào Tín hiệu báo động để tìm được.
 - Tìm kiếm chạy ngay trên điện thoại, không cần máy chủ, nhờ toàn bộ sự cố đã duyệt được lưu sẵn trong máy (khoảng 115 sự cố, vài trăm KB, cộng file PDF 4,4 MB).
 - Báo cáo sự cố (file mẫu `samples/bao-cao/20251007_KT_…232M Dong Nai 4.pdf`): 3 trang, **có lớp chữ**, đọc chữ trực tiếp được, không cần AI. Các thông tin nằm ở dòng có nhãn cố định: "V/v …" (tên, có thể xuống dòng), "Số: …", "…, ngày … tháng … năm …" (ngày báo cáo), "Thời điểm xuất hiện sự cố: …", "Phần tử bị sự cố: …". Ô "Số:" có hai lớp chữ (bản trống "/KT" và số đã điền "1237/KT"); lấy lớp có chữ số. Ảnh chụp bảng trong báo cáo không đọc chữ được; vẫn hiện khi xem PDF.
-- Nhà máy đoán từ tên và dòng "Phần tử bị sự cố" ("Đồng Nai 4" → ĐN4). Tổ máy chỉ đoán khi hai dòng này ghi rõ H1 hoặc H2; không đoán từ phần thân vì thân báo cáo thường nhắc cả hai tổ máy (file mẫu nhắc cả H1 và H2, trong khi sự cố thuộc H2). Không đoán được thì để trống và gắn nhãn "Cần bổ sung".
+- Nhà máy đoán từ tên và dòng "Phần tử bị sự cố" ("Đồng Nai 4" → ĐN4). Tổ máy chỉ đoán khi hai dòng này ghi rõ H1 hoặc H2; không đoán từ phần thân vì thân báo cáo thường nhắc cả hai tổ máy (file mẫu nhắc cả H1 và H2; người dùng xác nhận báo cáo này thuộc ĐN4 – H1). Không đoán được thì để trống và gắn nhãn "Cần bổ sung".
 - File Word đọc phần chữ và bảng ngay trên máy chủ, đổi sang dạng trang web để xem. Không cần cài thêm phần mềm.
 - Tìm theo nội dung dùng cùng cách tìm có dấu/không dấu như phần sự cố.
 - Mã QR chứa địa chỉ ứng dụng kèm tổ máy và hệ thống. Camera điện thoại mở địa chỉ đó; nếu ứng dụng đã được lưu vào máy thì mở được cả khi không có mạng.
@@ -109,7 +109,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Máy biến áp chính tính theo từng tổ máy. Nhóm Chung gồm: Tự dùng, Khí nén, Tiêu thấm và tháo cạn, Khẩn cấp toàn nhà máy.
 - Điện thoại không cập nhật dữ liệu quá 7 ngày thì ứng dụng nhắc (R6); số ngày sửa được trong Biên soạn.
 - Điều có bước làm chung xen sau bước có điều kiện (Điều 169, 197) không chia Xử lý ngay / Xử lý tiếp theo.
-- Báo cáo sự cố: lọc năm, tháng theo ngày xảy ra sự cố; File Word hiện chữ và bảng, tải được bản gốc; ai cũng tải lên và xóa được (có hỏi lại); tải trùng file thì báo trùng, không lưu.
+- Báo cáo sự cố: lọc năm, tháng theo ngày xảy ra sự cố, lấy ngày đầu khi ghi "từ … đến …" (file mẫu: tháng 9/2025); tên lấy từ dòng "V/v" hoặc tiêu đề chính; tổ máy không ghi rõ thì để trống, người tải lên chọn (file mẫu: ĐN4 – H1); File Word hiện chữ và bảng, tải được bản gốc; ai cũng tải lên và xóa được (có hỏi lại); tải trùng file thì báo trùng, không lưu.
 - Máy chạy ứng dụng trong nhà máy ra được Internet, AI đọc PDF ngay trên máy đó. Đơn vị cần cho phép gửi nội dung quy trình tới dịch vụ AI.
 
 ## Tiêu chí chấp nhận
@@ -134,7 +134,7 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C17. In trang mã QR, quét mã "H1 – Ổ trục" bằng camera điện thoại thì mở danh sách sự cố Ổ trục của H1, kể cả khi điện thoại đang không có mạng.
 
 - [ ] C18. Tải file báo cáo mẫu (PDF 232M) lên: danh sách có thêm một dòng tên "Báo cáo sự cố đo đếm điện năng điểm đo 232M – NMTĐ Đồng Nai 4", số 1237/KT, ngày xảy ra 22/09/2025, thiết bị "Công tơ 232M – NMTĐ Đồng Nai 4", nhà máy ĐN4, tổ máy để trống và có nhãn "Cần bổ sung".
-- [ ] C19. Chọn tổ máy ĐN4 – H2 cho báo cáo đó và lưu: nhãn "Cần bổ sung" mất. Lọc Năm 2025, Tháng 9, ĐN4 – H2 thì thấy báo cáo; đổi sang Tháng 10 thì không thấy.
+- [ ] C19. Chọn tổ máy ĐN4 – H1 cho báo cáo đó và lưu: nhãn "Cần bổ sung" mất. Lọc Năm 2025, Tháng 9, ĐN4 – H1 thì thấy báo cáo; đổi sang Tháng 10 thì không thấy.
 - [ ] C20. Gõ "cau chi" (không dấu) thì ra báo cáo 232M (nội dung có "Cầu chì cấp nguồn"); gõ "232M" cũng ra.
 - [ ] C21. Mở báo cáo 232M: đọc được đủ 3 trang trên web, thấy cả ảnh bảng số liệu. Bấm "Tải bản gốc" thì tải về file PDF đúng tên và đúng dung lượng file đã đưa lên.
 - [ ] C22. Tải lại đúng file mẫu một lần nữa: báo "File này đã có", danh sách không thêm dòng.
