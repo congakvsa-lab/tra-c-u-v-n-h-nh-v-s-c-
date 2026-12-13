@@ -68,3 +68,12 @@ def test_tra_cuu_khong_can_pin_va_chi_ban_da_duyet(client, gd1):
     data = client.get("/api/tra-cuu").json()
     assert len(data["suCo"]) == 6 and all(s["trangThai"] == "da-duyet" for s in data["suCo"])
     assert data["capNhat"]
+
+
+def test_tu_khoa_lay_tu_ten_su_co():
+    """Từ khóa có các cụm kỹ thuật trong tên sự cố; từ khóa cũ giữ nguyên, không trùng"""
+    from app.logic import gop_tu_khoa, tu_khoa_tu_ten
+    ten = "Nhiệt độ nước làm mát tăng cao “Alarm for high coolant temperate”"
+    assert tu_khoa_tu_ten(ten) == ["nhiệt độ", "nước làm mát", "tăng cao", "Alarm for high coolant temperate"]
+    assert tu_khoa_tu_ten("Sự cố Trip MC 271 không thành công (50BF)") == ["không thành công"]
+    assert gop_tu_khoa(["Diesel", "Nhiệt độ"], ten)[:3] == ["Diesel", "Nhiệt độ", "nước làm mát"]

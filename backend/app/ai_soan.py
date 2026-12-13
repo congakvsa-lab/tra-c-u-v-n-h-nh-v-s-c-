@@ -198,7 +198,7 @@ def tao_ban_nhap(tl: TaiLieu, dieu: Dieu, ai: dict, he_thong: dict[str, HeThong]
         xu_ly_ngay=ngay, xu_ly_tiep=tiep, khong_tach=khong_tach, dien_bien_nhom=dien_bien,
         luu_y=[{"text": t, "boSung": False} for t in _dong(ai.get("luu_y", []), nguon)],
         bao_cao=_dong(ai.get("bao_cao", []), nguon),
-        tu_khoa=[t.strip() for t in ai.get("tu_khoa", []) if t.strip()],
+        tu_khoa=logic.gop_tu_khoa([t.strip() for t in ai.get("tu_khoa", []) if t.strip()], ai.get("ten") or dieu.ten),
         trang_thai="nhap", do_ai=True, nguon=nguon, da_soat=[], so_buoc_goc=dieu.so_buoc_goc,
         van_ban_goc="\n".join(dien_bien) + "\n" + dieu.nhom + "\n" + dieu.van_ban, chu_trang=chu_trang,
         sua_luc=logic.now(),

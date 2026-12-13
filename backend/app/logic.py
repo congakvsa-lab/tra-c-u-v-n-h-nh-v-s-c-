@@ -82,6 +82,52 @@ def bo_lap_dieu_kien(buoc: dict) -> dict:
     return {**buoc, "text": con[:1].upper() + con[1:]}
 
 
+# Cụm từ kỹ thuật hay gõ khi tìm; dài trước ngắn sau để lấy cụm dài nhất
+_CUM_TU = sorted({
+    "nhiệt độ", "tăng cao", "giảm thấp", "quá nóng", "không bình thường", "không thành công",
+    "nước làm mát", "dầu bôi trơn", "nhiên liệu", "mức dầu", "mức nước", "mực nước", "áp lực", "áp suất",
+    "dầu thủy lực", "dầu điều khiển", "thùng dầu", "thùng chứa dầu", "bình dầu", "bộ lọc", "dầu hồi",
+    "máy phát", "máy biến áp", "máy cắt", "máy cắt đầu cực", "máy nén khí", "cao áp", "hạ áp",
+    "kích từ", "điều tốc", "van chính", "tổ máy", "nhà máy", "đường dây", "thanh cái", "tự dùng",
+    "ổ đỡ", "ổ hướng", "ổ hướng trên", "ổ hướng dưới", "ổ hướng turbine", "segment", "gió ra", "gió vào",
+    "bộ làm mát", "làm mát", "nước kỹ thuật", "tiêu thấm", "tháo cạn", "nước lẫn trong dầu", "đệm kín trục",
+    "so lệch", "chạm đất", "quá dòng", "quá áp", "kém áp", "quá điện áp", "kém điện áp", "điện áp",
+    "quá tần số", "kém tần số", "tần số", "quá tải", "quá từ thông", "công suất ngược", "mất đồng bộ",
+    "thứ tự nghịch", "thứ tự không", "dòng điện", "dòng điện trục", "vượt tốc", "khoảng cách",
+    "relay hơi", "role hơi", "van phòng nổ", "cuộn dây", "nguồn điều khiển", "nguồn cung cấp", "mất nguồn",
+    "mất điện", "nguồn", "động cơ", "bơm dầu", "bơm", "plc", "chữa cháy", "khí sf6", "sf6",
+    "chốt cắt", "cánh hướng", "độ rung", "đảo", "cửa van cung", "cửa van", "đập tràn", "acquy", "ắc quy",
+    "bộ sạc", "bộ nạp", "charger", "tủ chỉnh lưu", "chỉnh lưu", "đứt chì", "chạm chập", "ngắn mạch",
+    "chiếu sáng", "không lên nước", "không mang tải", "không dừng được", "khởi động", "dừng máy",
+    "máy dừng", "diesel", "mạch giám sát", "cuộn trip", "đồng pha", "đo lường", "mất kích từ",
+    "cháy rừng", "tai nạn", "mưa lớn", "nước tràn", "xì nước", "sạt lở", "vật lạ",
+}, key=len, reverse=True)
+
+
+def tu_khoa_tu_ten(ten: str) -> list[str]:
+    """Các cụm từ kỹ thuật có trong tên sự cố (phần tiếng Việt), vd 'Nhiệt độ nước làm mát tăng cao'
+    -> ['nhiệt độ', 'nước làm mát', 'tăng cao']; cụm trong ngoặc kép (tín hiệu tiếng Anh) giữ nguyên"""
+    t = " " + re.sub(r"\s+", " ", (ten or "").lower()) + " "
+    tim_thay: list[tuple[int, str]] = []
+    for c in _CUM_TU:
+        for m in re.finditer(r"(?<=[\s(,–\-/])" + re.escape(c) + r"(?=[\s),.;:–\-/])", t):
+            if not any(a <= m.start() < a + len(b) for a, b in tim_thay):  # không lấy cụm ngắn nằm trong cụm dài
+                tim_thay.append((m.start(), c))
+    kq = [c for _, c in sorted(tim_thay)]
+    kq += [x.strip() for x in re.findall(r"[“\"]([^”\"]+)[”\"]", ten or "") if x.strip()]
+    return list(dict.fromkeys(kq))
+
+
+def gop_tu_khoa(cu: list[str], ten: str) -> list[str]:
+    """Từ khóa đã có giữ nguyên, thêm các cụm lấy từ tên (không trùng, không phân biệt hoa thường)"""
+    kq, da = [], set()
+    for k in list(cu or []) + tu_khoa_tu_ten(ten):
+        if k.strip() and k.strip().lower() not in da:
+            da.add(k.strip().lower())
+            kq.append(k.strip())
+    return kq
+
+
 def danh_dau_cap_nhat(db: Session) -> None:
     """Ghi thời điểm dữ liệu tra cứu thay đổi"""
     set_cd(db, "du_lieu_cap_nhat", now().isoformat(timespec="seconds"))
