@@ -83,7 +83,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             <SidebarContent className="relative z-10 pb-28">
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
-                {menu.map((s) => (
+                {menu.filter((s) => !s.menuBottom).map((s) => (
                   <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                 ))}
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
@@ -107,6 +107,14 @@ export function AppShell({ config }: { config: AppConfig }) {
                   </SidebarMenu></SidebarGroupContent>
                 </SidebarGroup>
               ))}
+              {/* Cuối cùng: các mục đặt dưới cùng menu (ví dụ Biên soạn quy trình) */}
+              {menu.some((s) => s.menuBottom) && (
+                <SidebarGroup><SidebarGroupContent><SidebarMenu>
+                  {menu.filter((s) => s.menuBottom).map((s) => (
+                    <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
+                  ))}
+                </SidebarMenu></SidebarGroupContent></SidebarGroup>
+              )}
             </SidebarContent>
           </Sidebar>
           <SidebarInset className="min-w-0">

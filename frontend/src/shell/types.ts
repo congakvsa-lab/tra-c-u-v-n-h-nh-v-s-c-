@@ -18,6 +18,8 @@ export type Screen = {
   headerExtra?: ComponentType
   /** Hiện trên menu trong một nhóm riêng có tiêu đề này (ví dụ "TÀI LIỆU"), không nằm ở nhóm chức năng */
   menuGroup?: string
+  /** Đặt mục này ở dưới cùng thanh menu, sau mọi nhóm */
+  menuBottom?: boolean
 }
 export type AppConfig = { name: string; subtitle?: string; subnote?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[] }
 
