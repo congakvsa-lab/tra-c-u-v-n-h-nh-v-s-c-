@@ -7,7 +7,7 @@ from app.database import Base
 
 MUC = ("dung-may", "khong-tai", "bao-dong", "khan-cap")
 TRANG_THAI = ("nhap", "da-duyet", "het-hieu-luc")
-THUOC = ("to-may", "chung", "tram")  # tram: Trạm phân phối
+THUOC = ("to-may", "chung", "tram", "dap-tran")  # tram: Trạm phân phối; dap-tran: Đập tràn
 
 
 class TaiLieu(Base):
@@ -28,7 +28,7 @@ class HeThong(Base):
     __tablename__ = "he_thong"
     id: Mapped[int] = mapped_column(primary_key=True)
     ten: Mapped[str] = mapped_column(String(200))
-    thuoc: Mapped[str] = mapped_column(String(10))  # to-may | chung | tram
+    thuoc: Mapped[str] = mapped_column(String(10))  # to-may | chung | tram | dap-tran
     thu_tu: Mapped[int] = mapped_column(Integer, default=0)
 
 

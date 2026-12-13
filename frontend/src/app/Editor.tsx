@@ -97,7 +97,7 @@ function EditorBody() {
   )
 }
 
-const THUOC_TEN = { "to-may": "Theo từng tổ máy", chung: "Chung toàn nhà máy", tram: "Trạm phân phối" } as const
+const THUOC_TEN = { "to-may": "Theo từng tổ máy", chung: "Chung toàn nhà máy", tram: "Trạm phân phối", "dap-tran": "Đập tràn" } as const
 const ALL = "__all"
 const canSoat = (i: Incident) => (i.dau ?? []).filter((d) => !d.daSoat).length
 function IncidentsTab() {
@@ -442,7 +442,7 @@ function SettingsTab() {
           <Button variant="outline" size="sm" onClick={() => setEdit("new")}><Plus /> Thêm hệ thống</Button>
         </CardHeader>
         <CardContent className="flex flex-col gap-4 text-sm">
-          {(["to-may", "chung", "tram"] as const).map((t) => (
+          {(["to-may", "chung", "tram", "dap-tran"] as const).map((t) => (
             <div key={t}>
               <h3 className="text-muted-foreground mb-1 text-xs font-semibold uppercase tracking-wide">{THUOC_TEN[t]}</h3>
               <div className="divide-y rounded-lg border">
@@ -504,7 +504,7 @@ function SystemDialog({ h, onClose }: { h: HeThong | null; onClose: () => void }
             <FieldLabel>Thuộc</FieldLabel>
             <Select value={thuoc} onValueChange={(v) => setThuoc(v as HeThong["thuoc"])}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
-              <SelectContent><SelectItem value="to-may">Từng tổ máy (H1, H2)</SelectItem><SelectItem value="chung">Chung toàn nhà máy</SelectItem><SelectItem value="tram">Trạm phân phối</SelectItem></SelectContent>
+              <SelectContent><SelectItem value="to-may">Từng tổ máy (H1, H2)</SelectItem><SelectItem value="chung">Chung toàn nhà máy</SelectItem><SelectItem value="tram">Trạm phân phối</SelectItem><SelectItem value="dap-tran">Đập tràn</SelectItem></SelectContent>
             </Select>
           </Field>
           <Field><FieldLabel htmlFor="ht-tt">Thứ tự hiện</FieldLabel><Input id="ht-tt" type="number" value={thuTu} onChange={(e) => setThuTu(e.target.value)} className="w-24" /><FieldDescription>Số nhỏ hiện trước. Để trống thì xếp cuối.</FieldDescription></Field>

@@ -1,0 +1,1641 @@
+[
+ {
+  "dieu": 20,
+  "ten": "Nhiệt độ dầu thùng chứa dầu tăng cao",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – I. Xử lý các sự cố nhẹ",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "bao-dong",
+  "tu": 13,
+  "den": 13,
+  "tinHieu": [
+   "HIGH OIL TEMPERATURE"
+  ],
+  "hienTuong": [
+   "Sáng đèn “HIGH OIL TEMPERATURE” tại tủ điều khiển tại chỗ và tủ điều khiển đập tràn. Báo còi;",
+   "Nhiệt độ dầu tại thùng dầu thủy lực tăng đến giá trị 60 °C."
+  ],
+  "nguyenNhan": [
+   "Do bơm dầu vận hành liên tục trong thời gian dài;",
+   "Do rơ le nhiệt độ dầu TS1 tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset đèn và còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Báo Trưởng ca cho dừng vận hành cửa và chuyển vận hành cửa khác theo thứ tự quy định;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Trưởng ca cho chạy lại bơm. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 21,
+  "ten": "Mức dầu thùng chứa dầu giảm thấp",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – I. Xử lý các sự cố nhẹ",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "bao-dong",
+  "tu": 13,
+  "den": 13,
+  "tinHieu": [
+   "LOW OIL LEVEL"
+  ],
+  "hienTuong": [
+   "Sáng đèn “LOW OIL LEVEL” tại tủ điều khiển tại chỗ và tủ điều khiển đập tràn. Báo còi;",
+   "Mức dầu tại thùng chứa dầu thuỷ lực xuống thấp đến giá trị tác động."
+  ],
+  "nguyenNhan": [
+   "Hệ thống dầu bị rò rỉ nhiều qua các khớp nối, gioăng làm kín hoặc hư hỏng các ống nối mềm;",
+   "Rơ le báo mức dầu thùng dầu thuỷ lực OL1 tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset đèn và còi báo. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Nhấn nút khẩn cấp (EMERGENCY STOP) dừng bơm dầu thủy lực, kiểm tra hệ thống dầu thủy lực, cô lập vùng sự cố bằng các tay van liên quan tại bồn dầu;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Trưởng ca cho chạy lại bơm. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 22,
+  "ten": "Mức dầu thùng chứa dầu tăng cao",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – I. Xử lý các sự cố nhẹ",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "bao-dong",
+  "tu": 13,
+  "den": 14,
+  "tinHieu": [
+   "HIGH OIL LEVEL"
+  ],
+  "hienTuong": [
+   "Sáng đèn “HIGH OIL LEVEL” tại tủ điều khiển tại chỗ và tủ điều khiển đập tràn. Báo còi;",
+   "Mức dầu tại thùng chứa dầu thuỷ lực tăng đến giá trị tác động."
+  ],
+  "nguyenNhan": [
+   "Nạp dầu vào thùng dầu quá nhiều khi cửa van đang ở vị trí đóng hoàn toàn;",
+   "Rơ le báo mức dầu thùng dầu thuỷ lực OL2 tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset đèn và còi báo. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Nhấn nút khẩn cấp (EMERGENCY STOP) dừng bơm dầu thủy lực, xả bớt dầu trong thùng dầu;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Trưởng ca cho chạy lại bơm. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 23,
+  "ten": "Tắc bộ lọc của bơm lọc dầu",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – I. Xử lý các sự cố nhẹ",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "bao-dong",
+  "tu": 14,
+  "den": 14,
+  "tinHieu": [
+   "STUCK OIL FILTER PUMP"
+  ],
+  "hienTuong": [
+   "Sáng đèn “STUCK OIL FILTER PUMP” tại tủ điều khiển tại chỗ và tủ điều khiển đập tràn. Báo còi;",
+   "Rơ le chênh áp đường dầu hồi F3 tác động."
+  ],
+  "nguyenNhan": [
+   "Trong quá trình vận hành bộ lọc bị nghẹt làm áp lực trước bộ lọc tăng cao tác động;",
+   "Rơ le báo chênh áp đường dầu hồi F3 tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset đèn và còi báo. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Tiếp tục theo dõi bơm lọc dầu;"
+   },
+   {
+    "so": 3,
+    "text": "Báo cáo Trưởng ca đương phiên. Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực",
+   "bơm"
+  ]
+ },
+ {
+  "dieu": 24,
+  "ten": "Sự cố nguồn cung cấp",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – II. Xử lý các sự cố nặng",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 14,
+  "den": 15,
+  "tinHieu": [
+   "POWER FAULT"
+  ],
+  "hienTuong": [
+   "Sáng đèn đỏ “POWER FAULT” tại tủ điều khiển tại chỗ và phòng điều khiển Đập tràn - Báo còi;",
+   "Bơm và cửa sẽ dừng nếu đang vận hành."
+  ],
+  "nguyenNhan": [
+   "Sự cố đường dây 22 kV;",
+   "Sự cố Máy biến áp BFT03/BFT04, rớt FCO Đập tràn;",
+   "Chạm chập, ngắn mạch bên trong các tủ phân phối;",
+   "Do chạm chập bên trong tủ điều khiển tại chỗ hoặc trong động cơ."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Xác nhận sự cố, Reset đèn và còi báo. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "a. Chưa cần nguồn ngay: Cắt MCB tổng đầu vào, chờ khi có điện lưới 22kV (Kiểm tra bằng tín hiệu đèn) thì đóng lại MCB tổng.\nb. Cần có nguồn ngay để vận hành cửa: Chuyển nguồn cấp sang Diesel (OFF MCB tổng, đóng MCB từ Diesel), sau đó chạy Diesel.",
+    "dieuKien": "Nguyên nhân 1 hoặc 2"
+   },
+   {
+    "so": 3,
+    "text": "Cắt MCB tổng, kiểm tra bên trong các tủ phân phối. Nếu MCB bị Trip thì treo biển cấm thao tác tại MCB bị sự cố. Báo Trưởng ca đương phiên. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 4,
+    "text": "Nếu MCB bị Trip thì treo biển cấm thao tác tại MCB sự cố. Báo Trưởng ca đương phiên. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 4"
+   },
+   {
+    "so": 5,
+    "text": "Báo cáo Trưởng ca đương phiên."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 25,
+  "ten": "Sự cố quá tải động cơ bơm dầu số 1 hoặc số 2",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – II. Xử lý các sự cố nặng",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 15,
+  "den": 15,
+  "tinHieu": [
+   "OVERLOAD OIL PUMP1",
+   "OVERLOAD OIL PUMP2"
+  ],
+  "hienTuong": [
+   "Sáng đèn đỏ “OVERLOAD OIL PUMP1” hoặc “OVERLOAD OIL PUMP2” tại tủ điều khiển tại chỗ và tại phòng điều khiển đập tràn. Báo còi;",
+   "Bơm và cửa sẽ dừng nếu đang vận hành."
+  ],
+  "nguyenNhan": [
+   "Do quá tải động cơ trong quá trình vận hành cửa van cung;",
+   "Do kém điện áp làm dòng động cơ tăng cao dẫn đến Rơ le nhiệt tác động cắt mạch điện động cơ."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset đèn và còi báo. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tình trạng của động cơ – bơm, tình trạng làm việc của xilanh – piston và cửa van. Reset rơ le nhiệt, chạy lại các động cơ, nếu không tốt thì chuyển đổi bơm;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Nếu không tăng ngay điện áp lưới được thì chuyển sang nguồn Diesel. Báo Trưởng ca đương phiên.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực",
+   "bơm"
+  ]
+ },
+ {
+  "dieu": 26,
+  "ten": "Áp suất dầu cao",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – II. Xử lý các sự cố nặng",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 15,
+  "den": 15,
+  "tinHieu": [
+   "HIGH OIL PRESSURE"
+  ],
+  "hienTuong": [
+   "Sáng đèn “HIGH OIL PRESSURE”, hiển thị cảnh báo trên tủ tại chỗ và tại tủ điều khiển đập tràn - Báo còi;",
+   "Áp lực sau van solenoid (điều khiển đóng/mở cửa van cung) lên đến giá trị 220 bar, cắt mạch điện điều khiển động cơ."
+  ],
+  "nguyenNhan": [
+   "Trong quá trình vận hành mở cửa van cung bị nghẹt van giảm áp gây quá áp lực;",
+   "Do rơ le áp suất PS1.1 tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset đèn và còi báo. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tình trạng cửa van cung, xylanh – piston. Kiểm tra trạng thái các tay van liên quan. Điều chỉnh van điều áp và theo dõi áp lực khoảng 180 bar.",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra áp lực trên các đồng hồ áp lực ở trạm dầu, nếu tác động nhầm. Reset sự cố cho tiếp tục vận hành cửa van, ngược lại cô lập;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo Trưởng ca đương phiên."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 27,
+  "ten": "Áp suất dầu thủy lực thấp",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – II. Xử lý các sự cố nặng",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 15,
+  "den": 16,
+  "tinHieu": [
+   "LOW OIL PRESSURE"
+  ],
+  "hienTuong": [
+   "Sáng đèn “LOW OIL PRESSURE” tại điều khiển tại chỗ và tại tủ điều khiển Đập tràn. Báo còi;",
+   "Áp lực sau van solenoid giảm đến trị số 30 bar, cắt mạch điện điều khiển động cơ;"
+  ],
+  "nguyenNhan": [
+   "Khi Động cơ – Bơm dầu hoạt động bị bể ống dầu;",
+   "Bị thiếu dầu, hở đầu bơm hoặc hỏng van một chiều đầu bơm;",
+   "Van solenoid không làm việc sau thời gian đặt;",
+   "Do rơ le áp suất dầu PS1.2 tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Cô lập mạch dầu;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Châm thêm dầu nếu như bị thiếu dầu. Nếu không bị thiếu dầu thì chuyển bơm. Báo Trưởng ca đương phiên. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo Trưởng ca đương phiên. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 3 hoặc 4"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 28,
+  "ten": "Tắc bộ lọc của đường dầu hồi",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – II. Xử lý các sự cố nặng",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 16,
+  "den": 16,
+  "tinHieu": [
+   "STUCK OIL PUMP"
+  ],
+  "hienTuong": [
+   "Sáng đèn “STUCK OIL PUMP” tại tủ điều khiển tại chỗ và tại phòng điều khiển đập tràn. Ngắt mạch điều khiển. Báo còi;",
+   "Rơ le chênh áp đường dầu hồi F2 tác động."
+  ],
+  "nguyenNhan": [
+   "Trong quá trình vận hành bộ lọc bị nghẹt làm áp lực trước bộ lọc tăng cao tác động;",
+   "Rơ le chênh áp đường dầu hồi F2 tác động nhầm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố, Reset đèn và còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Cho phép Reset sự cố và tiếp tục vận hành. Báo Trưởng ca đương phiên. Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 29,
+  "ten": "Bơm thủy lực chạy bằng xăng hoạt động nhưng không đủ áp suất vận hành",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – II. Xử lý các sự cố nặng",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 16,
+  "den": 16,
+  "tinHieu": [],
+  "hienTuong": [
+   "Bơm thủy lực chạy nhưng áp lực không đủ để vận hành cửa van cung"
+  ],
+  "nguyenNhan": [
+   "Chưa lắp nắp thông hơi bình dầu;",
+   "Mức dầu thấp;",
+   "Van xả áp điều chỉnh sai;",
+   "Rò rỉ dầu ngoài hệ thống."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Tháo tấm chắn tạm thời và lắp nắp thông hơi;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Tiến hành châm thêm dầu;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Điều chỉnh lại áp suất van xả.",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 5,
+    "text": "Dừng hệ thống, báo PXSC xử lý.",
+    "dieuKien": "Nguyên nhân 4"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực",
+   "Bơm"
+  ]
+ },
+ {
+  "dieu": 30,
+  "ten": "Bơm thủy lực chạy bằng xăng quá nóng khi hoạt động",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – II. Xử lý các sự cố nặng",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 17,
+  "den": 17,
+  "tinHieu": [],
+  "hienTuong": [
+   "Bơm thủy lực chạy phát nóng quá mức trong quá trình vận hành"
+  ],
+  "nguyenNhan": [
+   "Mức dầu thấp;",
+   "Dòng ra hoặc dòng hồi bị hạn chế;",
+   "Rò rỉ dầu cao áp tại bơm."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Tiến hành châm thêm dầu;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra đầu nối (nếu có) để đảm bảo kết nối đầy đủ;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Dừng hệ thống, báo PXSC xử lý.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực",
+   "Bơm"
+  ]
+ },
+ {
+  "dieu": 31,
+  "ten": "Sự cố cửa van cung không di chuyển được",
+  "nhom": "Phần II. XỬ LÝ SỰ CỐ THIẾT BỊ ĐẬP TRÀN – III. Xử lý các sự cố không có mạch bảo vệ",
+  "heThong": "Cửa van cung và dầu thủy lực",
+  "muc": "khan-cap",
+  "tu": 17,
+  "den": 18,
+  "tinHieu": [],
+  "hienTuong": [
+   "Khi vận hành cửa van có tiếng ồn lớn;",
+   "Khe hở hai bên mép cửa van không đều;",
+   "Cửa van dừng lại khi đang nâng/hạ."
+  ],
+  "nguyenNhan": [
+   "Cửa bị kẹt do nghiêng cửa;",
+   "Van tiết lưu chỉnh không đều;",
+   "Van một chiều bị nghẹt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố. Báo Trưởng ca đương phiên;"
+   },
+   {
+    "so": 2,
+    "text": "Cho dừng cửa, kiểm tra các van tay và đóng cửa lại một đoạn sau đó nâng cửa trở lại;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo Trưởng ca đương phiên. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2 hoặc 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "cửa van cung",
+   "dầu thủy lực"
+  ]
+ },
+ {
+  "dieu": 40,
+  "ten": "Sự cố khi khởi động",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 23,
+  "den": 23,
+  "tinHieu": [
+   "Engine fails to start"
+  ],
+  "hienTuong": [
+   "Khi có lệnh khởi động nhưng máy không hoạt động được;",
+   "Sáng đèn “Engine fails to start” tại màn hình điều khiển."
+  ],
+  "nguyenNhan": [
+   "Chưa giải trừ sự cố;",
+   "Nút dừng bị kẹt tiếp điểm không giải trừ;",
+   "Hết dầu hoặc bơm dầu không lên;",
+   "Động cơ bị sự cố."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra và giải trừ các sự cố - Diesel sẵn sàng;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra và giải trừ nút dừng khẩn cấp;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Kiểm tra mức dầu, bổ xung dầu nếu thiếu, nếu không khởi động được, báo Phân xưởng sửa chữa;",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 5,
+    "text": "Kiểm tra động cơ. Báo Phân xưởng sửa chữa;",
+    "dieuKien": "Nguyên nhân 5"
+   },
+   {
+    "so": 6,
+    "text": "Sau khi kiểm tra và khắc phục các sự cố nêu trên nhân viên vận hành cho chạy lại máy – Báo Trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 41,
+  "ten": "Máy phát không mang tải – “Generating set does not go on load”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 23,
+  "den": 24,
+  "tinHieu": [
+   "Generating set does not go on load"
+  ],
+  "hienTuong": [
+   "Máy chạy nhưng công suất không tăng."
+  ],
+  "nguyenNhan": [
+   "Các MCCB đầu cực máy phát hoặc các MCCB cấp tải chưa đóng.",
+   "Do bộ điều tốc bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra và ON MCCB đầu cực máy phát và các MCCB cấp tải;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Dừng máy, Báo cáo Trưởng ca. Báo Phân xưởng sửa chữa.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 42,
+  "ten": "Máy không dừng được bằng tay",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 24,
+  "den": 24,
+  "tinHieu": [],
+  "hienTuong": [
+   "Máy tiếp tục chạy sau khi đã nhấn nút Stop."
+  ],
+  "nguyenNhan": [
+   "Nút dừng bị hỏng không đóng được tiếp điểm;",
+   "Thời gian làm nguội chưa hết."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Nhấn và kiểm tra lại nút dừng nếu vẫn không dừng được, nhấn nút Emergency. Báo PXSC;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Máy dừng khi thời gian làm nguội đã hết hoặc nhấn nút Enter để bỏ qua thời gian làm nguội.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 43,
+  "ten": "Nhiệt độ nước làm mát tăng cao “Alarm for high coolant temperate”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 24,
+  "den": 25,
+  "tinHieu": [
+   "Alarm for high coolant temperate",
+   "Warning Alarm or J1939 Amber lamp",
+   "HIGH COOLING WARNING"
+  ],
+  "hienTuong": [
+   "Cảnh báo đèn led “Warning Alarm or J1939 Amber lamp”;",
+   "Trên màn hình điều khiển hiển thị dòng cảnh báo “HIGH COOLING WARNING”;",
+   "Nhiệt độ máy gia tăng."
+  ],
+  "nguyenNhan": [
+   "Do nước làm mát giảm thấp;",
+   "Hệ thống thông gió bị ngặt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nước làm mát giảm thấp thì châm thêm nước;"
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra tình trạng bộ trao đổi nhiệt còn tốt hay không;"
+   },
+   {
+    "so": 4,
+    "text": "Nếu nhiệt độ tiếp tục gia tăng đến giới hạn cho phép – Báo cáo Trưởng ca và cho dừng máy."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 44,
+  "ten": "Mức nhiên liệu thấp “Alarm for low fuel level”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 25,
+  "den": 25,
+  "tinHieu": [
+   "Alarm for low fuel level",
+   "low fuel level"
+  ],
+  "hienTuong": [
+   "Cảnh báo đèn led",
+   "Trên màn hình hiển thị dòng lệnh “low fuel level”."
+  ],
+  "nguyenNhan": [
+   "Thiếu dầu."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra bồn nhiên liệu và bổ sung nếu thiếu;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu hết nhiên liệu cho dừng máy;"
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo Trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 45,
+  "ten": "Điện áp bộ Acquy giảm thấp “LOW BATTERY WARNING”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 25,
+  "den": 25,
+  "tinHieu": [
+   "LOW BATTERY WARNING",
+   "Low battery warning"
+  ],
+  "hienTuong": [
+   "Sáng đèn led vàng cảnh báo;",
+   "Trên màn hình điều khiển hiển thị dòng “Low battery warning”."
+  ],
+  "nguyenNhan": [
+   "Do bộ sạc acquy bị hỏng hoặc đứt dây bộ sạc."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Rết và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra bộ acquy và bộ sạc. Nếu bị đứt dây hoặc bộ sạc bị hỏng thì báo trưởng ca và báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 46,
+  "ten": "Nhiệt độ nước làm mát thấp “Alarm for low coolant temperate”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 25,
+  "den": 26,
+  "tinHieu": [
+   "Alarm for low coolant temperate",
+   "low coolant temperatel"
+  ],
+  "hienTuong": [
+   "Cảnh báo đèn led “low coolant temperatel”;",
+   "Nhiệt độ máy gia tăng."
+  ],
+  "nguyenNhan": [
+   "Nhiệt độ nước làm mát giảm thấp làm giảm hiệu suất làm mát."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tình trạng bộ trao đổi nhiệt còn tốt hay không;"
+   },
+   {
+    "so": 3,
+    "text": "Nếu nhiệt độ tiếp tục gia tăng đến giới hạn cho phép – Báo cáo Trưởng ca và cho dừng máy."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 47,
+  "ten": "Dừng động cơ vì áp lực dầu giảm “Engine stop due to low oil pressure”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 26,
+  "den": 26,
+  "tinHieu": [
+   "Engine stop due to low oil pressure",
+   "low oil pressure Shutdown"
+  ],
+  "hienTuong": [
+   "Đèn đỏ sáng “low oil pressure Shutdown”."
+  ],
+  "nguyenNhan": [
+   "Bơm dầu bôi trơn hỏng;",
+   "Mức dầu bôi trơn thấp."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra toàn bộ Diesel: nhiệt độ, đồng hồ áp suất dầu;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra mức dầu bôi trơn nếu thiếu thì bổ sung. Tiến hành chạy lại máy;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 48,
+  "ten": "Máy dừng vì vượt tốc “Engine stops due to overspeed”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 26,
+  "den": 26,
+  "tinHieu": [
+   "Engine stops due to overspeed",
+   "Alternator (Generator) shutdown",
+   "overspeed Shutdown"
+  ],
+  "hienTuong": [
+   "Sáng đèn led “Alternator (Generator) shutdown ” và trên màn hình hiển thị dòng cảnh báo “overspeed Shutdown”"
+  ],
+  "nguyenNhan": [
+   "Tốc độ máy tăng cao do cắt tải đột ngột;",
+   "Bộ điều chỉnh tốc độ bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Nếu do nguyên nhân 1 cho dừng bằng nút khẩn cấp;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Dừng máy và - Báo cáo Trưởng ca. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 49,
+  "ten": "Máy dừng vì mức nước làm mát giảm thấp “Engine stops due to low coolant level”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 27,
+  "den": 27,
+  "tinHieu": [
+   "Engine stops due to low coolant level",
+   "Alternator (Generator) shutdown",
+   "low coolant level"
+  ],
+  "hienTuong": [
+   "Sáng đèn led “Alternator (Generator) shutdown”;",
+   "Trên màn hình điều khiển hiển thị dòng “low coolant level”."
+  ],
+  "nguyenNhan": [
+   "Mức nước làm mát giảm thấp do rò rỉ lâu ngày mà không bổ sung theo định kỳ;",
+   "Bộ trao đổi nhiệt hay đường ống nước vào, nước ra sự cố."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Bổ sung nước làm mát;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra bộ trao đổi nhiệt, đường ống nước vào, ra nếu sự cố, báo cáo Trưởng ca;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 50,
+  "ten": "Máy dừng vì mức nhiên liệu giảm thấp “Engine stops due to low fuel level”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 27,
+  "den": 27,
+  "tinHieu": [
+   "Engine stops due to low fuel level",
+   "No fuel in the Tank shutdown",
+   "low fuel level"
+  ],
+  "hienTuong": [
+   "Sáng đèn led “No fuel in the Tank shutdown”",
+   "Trên màn hình điều khiển hiển thị dòng cảnh báo “low fuel level”."
+  ],
+  "nguyenNhan": [
+   "Mức dầu trong thùng dầu giảm thấp đến mức dừng máy."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra mức dầu trong bồn dầu - nạp bổ sung nhiên liệu;"
+   },
+   {
+    "so": 3,
+    "text": "Báo cáo Trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 51,
+  "ten": "Máy dừng vì nhiệt độ dầu bôi trơn tăng cao “Engine stops due to high lube oil temp”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 27,
+  "den": 28,
+  "tinHieu": [
+   "Engine stops due to high lube oil temp",
+   "high lube oil temp"
+  ],
+  "hienTuong": [
+   "Đèn đỏ sáng cảnh báo;",
+   "Ghi sự kiện cảnh báo: “high lube oil temp”."
+  ],
+  "nguyenNhan": [
+   "Mức dầu bôi trơn thấp;",
+   "Chất lượng dầu bôi trơn không tốt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Bổ sung dầu bôi trơn nếu thiếu;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Thay dầu bôi trơn nếu thấy chất lượng không tốt;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Báo cáo Trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 52,
+  "ten": "Dừng máy do dòng điện máy phát vượt ngưỡng cho phép “OVER CURRENT WARNING”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 28,
+  "den": 28,
+  "tinHieu": [
+   "OVER CURRENT WARNING",
+   "Over current warning"
+  ],
+  "hienTuong": [
+   "Sáng đèn led vàng cảnh báo;",
+   "Dòng điện vượt 110% dòng điện định mức;",
+   "Trên màn hình điều khiển hiện dòng lệnh “Over current warning”."
+  ],
+  "nguyenNhan": [
+   "Máy phát đang phát quá tải, dòng điện vượt ngưỡng cho phép."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Cắt giảm tải và theo dõi máy phát;"
+   },
+   {
+    "so": 3,
+    "text": "Báo trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 53,
+  "ten": "Nhiệt độ máy tăng cao “Alarm for approaching high engine temp”",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 28,
+  "den": 29,
+  "tinHieu": [
+   "Alarm for approaching high engine temp",
+   "approching high engine temp"
+  ],
+  "hienTuong": [
+   "Sáng đèn vàng cảnh báo;",
+   "Ghi sự kiện cảnh báo: “approching high engine temp”."
+  ],
+  "nguyenNhan": [
+   "Máy phát làm việc quá tải trong thời gian dài;",
+   "Bộ trao đổi nhiệt hoạt động không hiệu quả;",
+   "Thiếu nhớt hoặc chất lượng nhớt không đạt."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Reset và ghi nhận sự cố;"
+   },
+   {
+    "so": 2,
+    "text": "Cắt giảm bớt phụ tải, theo dõi nhiệt độ;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Kiểm tra bộ trao đổi nhiệt;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Kiểm tra mức nhớt, chất lượng nhớt;",
+    "dieuKien": "Nguyên nhân 3"
+   },
+   {
+    "so": 5,
+    "text": "Nếu nhiệt độ tiếp tục tăng cao đến giới hạn an toàn, cho dừng máy;"
+   },
+   {
+    "so": 6,
+    "text": "Báo cáo Trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 54,
+  "ten": "Bảo vệ sự cố chạm đất",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 29,
+  "den": 29,
+  "tinHieu": [
+   "Earth fault",
+   "DG common warning"
+  ],
+  "hienTuong": [
+   "Dòng điện một trong 3 pha tăng cao đến giá trị tác động;",
+   "Đèn đỏ sáng cảnh báo và ghi sự kiện “Earth fault” tại LCD Display;",
+   "Báo còi và ghi sự kiện “DG common warning” tại OPS;",
+   "Dừng máy phát khẩn cấp."
+  ],
+  "nguyenNhan": [
+   "Chạm đất một trong ba pha stator máy phát hoặc thanh dẫn 400V."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra rơ le bảo vệ chạm đất dò tìm điểm chạm đất khắc phục sự cố, khởi động lại máy phát để kiểm tra;"
+   },
+   {
+    "so": 3,
+    "text": "Báo trưởng ca."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 55,
+  "ten": "Bảo vệ kém tần số",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 29,
+  "den": 29,
+  "tinHieu": [],
+  "hienTuong": [
+   "Tần số máy phát giảm thấp;",
+   "Báo arlam under frequency."
+  ],
+  "nguyenNhan": [
+   "Phụ tải tăng đột ngột bộ điều tốc không đáp ứng kịp;",
+   "Bộ điều tốc máy phát bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Cho chạy lại máy không tải và theo dõi tần số, nếu tốt cho cấp tải. Nếu không tốt thì do bộ điều tốc, báo PXSC. Nếu trong quá trình làm việc tần số giảm có thể cắt bớt một số phụ tải không quan trọng."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 56,
+  "ten": "Bảo vệ quá tần số",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 29,
+  "den": 30,
+  "tinHieu": [],
+  "hienTuong": [
+   "Tần số máy phát tăng cao;",
+   "Báo arlam over frequency."
+  ],
+  "nguyenNhan": [
+   "Do mất tải đột ngột từ hệ thống tự dùng;",
+   "Bộ điều tốc máy phát bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Khi khắc phục xong sự cố ở hệ thống tự dùng cho chạy lại máy;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo PXSC.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 57,
+  "ten": "Bảo vệ kém áp",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 30,
+  "den": 30,
+  "tinHieu": [],
+  "hienTuong": [
+   "Điện áp máy phát giảm thấp đến giá trị tác động 360V (90% Uđm);",
+   "Báo arlam undervoltage."
+  ],
+  "nguyenNhan": [
+   "Quá tải máy phát;",
+   "Bộ AVR máy phát bị lỗi;",
+   "Chạm chập hoặc ngắn mạch stator máy phát và phía thanh dẫn 400V."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Cắt bớt một số phụ tải không quan trọng, cho chạy lại máy;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo PXSC;",
+    "dieuKien": "Nguyên nhân 2"
+   },
+   {
+    "so": 4,
+    "text": "Kiểm tra dòng điện, điện áp lúc sự cố, dò tìm điểm sự cố. Nếu phát hiện khắc phục xong sự cố chạy lại máy phát. Nếu không phát hiện. Báo PXSC.",
+    "dieuKien": "Nguyên nhân 3"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 58,
+  "ten": "Bảo vệ quá áp",
+  "nhom": "Phần III. Chương III. XỬ LÝ SỰ CỐ MÁY PHÁT DIESEL",
+  "heThong": "Máy phát Diesel đập tràn",
+  "muc": "bao-dong",
+  "tu": 30,
+  "den": 32,
+  "tinHieu": [],
+  "hienTuong": [
+   "Điện áp máy phát tăng cao đến giá trị tác động 440V (110% Uđm);",
+   "Báo arlam overvoltage."
+  ],
+  "nguyenNhan": [
+   "Do mất tải đột ngột bộ AVR không đáp ứng kịp;",
+   "Bộ AVR máy phát bị lỗi."
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset còi báo;"
+   },
+   {
+    "so": 2,
+    "text": "Cho chạy lại máy không tải và theo dõi điện áp, nếu tốt cho cấp tải. Nếu không tốt do bộ AVR. Báo PXSC."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Diesel",
+   "máy phát Diesel đập tràn"
+  ]
+ },
+ {
+  "dieu": 69,
+  "ten": "Bơm tiêu thấm bị quá tải",
+  "nhom": "Phần IV. Chương II. XỬ LÝ SỰ CỐ THIẾT BỊ PHỤ ĐẬP TRÀN",
+  "heThong": "Tiêu thấm và chiếu sáng đập",
+  "muc": "bao-dong",
+  "tu": 35,
+  "den": 35,
+  "tinHieu": [
+   "TER1 (TER2)"
+  ],
+  "hienTuong": [
+   "Rơ le “TER1 (TER2)” tác động, báo đèn;",
+   "Mạch contactor động lực nhả;"
+  ],
+  "nguyenNhan": [
+   "Do sụt áp nguồn, tiếp xúc ba pha không tốt;",
+   "Bị kẹt cơ khí do hỏng bạc đạn động cơ hoặc kẹt đầu bơm …;"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset rơ le TER1 (TER2);"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra điện áp nguồn, tiếp xúc tại các điểm đấu nối. Nếu tốt thực hiện reset rơ le, chạy lại bơm;",
+    "dieuKien": "Nguyên nhân 1"
+   },
+   {
+    "so": 3,
+    "text": "Báo PXSC xử lý động cơ hoặc đầu bơm bị kẹt.",
+    "dieuKien": "Nguyên nhân 2"
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "tiêu thấm",
+   "Bơm"
+  ]
+ },
+ {
+  "dieu": 70,
+  "ten": "Trip CB cấp nguồn động cơ",
+  "nhom": "Phần IV. Chương II. XỬ LÝ SỰ CỐ THIẾT BỊ PHỤ ĐẬP TRÀN",
+  "heThong": "Tiêu thấm và chiếu sáng đập",
+  "muc": "bao-dong",
+  "tu": 35,
+  "den": 35,
+  "tinHieu": [],
+  "hienTuong": [
+   "CB cấp nguồn động lực Trip;"
+  ],
+  "nguyenNhan": [
+   "Chạm chập, ngắn mạch dây dẫn đến động cơ;",
+   "Động cơ bị quá tải mà bảo vệ quá tải không làm việc hoặc động cơ bị ngắn mạch;"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset MCCB;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tình trạng tủ điều khiển. Kiểm tra ngắn mạch phần thiết bị từ vị trí đấu nối tại tủ điều khiển.\na. Nếu không phát hiện chạm chập, ngắn mạch thực hiện ON lại MCCB bị trip, chạy lại động cơ. Nếu tốt tiếp tục theo dõi, nếu không tốt báo PXSC xử lý;\nb. Nếu phát hiện chạm chập, ngắn mạch. Cô lập động cơ bị sự cố, báo PXSC xử lý."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn"
+  ]
+ },
+ {
+  "dieu": 71,
+  "ten": "Bơm không lên nước",
+  "nhom": "Phần IV. Chương II. XỬ LÝ SỰ CỐ THIẾT BỊ PHỤ ĐẬP TRÀN",
+  "heThong": "Tiêu thấm và chiếu sáng đập",
+  "muc": "bao-dong",
+  "tu": 35,
+  "den": 36,
+  "tinHieu": [],
+  "hienTuong": [
+   "Theo dõi dòng, áp động cơ làm việc bình thường;",
+   "Theo dõi không có nước đầu ra hạ lưu;"
+  ],
+  "nguyenNhan": [
+   "Van 01 chiều đầu ra bị hỏng;",
+   "Tụt ống dẫn từ động cơ lên đường ống;",
+   "Bị tác đầu hút của bơm;"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và dừng bơm;"
+   },
+   {
+    "so": 2,
+    "text": "Báo PXSC xử lý van 01 chiều hoặc đường ống bị tụt. Trường hợp hố tiêu thấm bị lắng nhiều bùn thì PXSC thực hiện vệ sinh hố tiêu thấm."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "Bơm"
+  ]
+ },
+ {
+  "dieu": 72,
+  "ten": "Ngắn mạch 01 hoặc nhiều line đèn chiếu sáng",
+  "nhom": "Phần IV. Chương II. XỬ LÝ SỰ CỐ THIẾT BỊ PHỤ ĐẬP TRÀN",
+  "heThong": "Tiêu thấm và chiếu sáng đập",
+  "muc": "bao-dong",
+  "tu": 36,
+  "den": 39,
+  "tinHieu": [],
+  "hienTuong": [
+   "MCCB tổng bị trip;",
+   "MCCB line trip;",
+   "Mất chiếu sáng line sự cố;"
+  ],
+  "nguyenNhan": [
+   "Chạm chập, ngắn mạch một hoặc nhiều line đèn chiếu sáng"
+  ],
+  "xuLyNgay": [
+   {
+    "so": 1,
+    "text": "Ghi nhận sự cố và reset MCCB;"
+   },
+   {
+    "so": 2,
+    "text": "Kiểm tra tình trạng tủ điều khiển. Kiểm tra ngắn mạch phần thiết bị từ vị trí đấu nối tại tủ điều khiển.\na. Trường hợp MCCB (1-16) nhảy sự cố, tiến hành cô lập line bị sự cố. Báo PXSC xử lý line sự cố;\nb. Trường hợp MCCB tổng nhảy sự cố, tiến hành xác định line bị sự cố, sau đó tiến hành cô lập. ON lại hệ thống chiếu sáng. Báo PXSC xử lý line bị sự cố."
+   }
+  ],
+  "xuLyTiep": [],
+  "khongTach": true,
+  "dienBienNhom": [],
+  "luuY": [],
+  "baoCao": [],
+  "tuKhoa": [
+   "đập tràn",
+   "chiếu sáng"
+  ]
+ }
+]

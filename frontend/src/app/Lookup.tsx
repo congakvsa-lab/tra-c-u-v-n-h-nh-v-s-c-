@@ -20,6 +20,7 @@ const TO_MAY: { id: ToMay; label: string }[] = [
   { id: "to-may", label: "Tổ máy" },
   { id: "chung", label: "Hệ thống chung" },
   { id: "tram", label: "Trạm phân phối" },
+  { id: "dap-tran", label: "Đập tràn" },
 ]
 
 /** Nút lọc danh sách theo mức sự cố, cạnh tên nhóm */

@@ -93,6 +93,8 @@ def test_he_thong(bs):  # F7
     # nhóm Trạm phân phối
     t = bs.post("/api/bien-soan/he-thong", json={"ten": "Đường dây 273", "thuoc": "tram"})
     assert t.status_code == 200 and t.json()["thuoc"] == "tram"
+    t2 = bs.post("/api/bien-soan/he-thong", json={"ten": "Cửa van cung", "thuoc": "dap-tran"})
+    assert t2.status_code == 200 and t2.json()["thuoc"] == "dap-tran"
     assert bs.post("/api/bien-soan/he-thong", json={"ten": "X", "thuoc": "khac"}).status_code in (400, 422)
 
 

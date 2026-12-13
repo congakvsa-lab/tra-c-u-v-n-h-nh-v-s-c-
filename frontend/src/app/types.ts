@@ -1,8 +1,8 @@
 export type Muc = "dung-may" | "khong-tai" | "bao-dong" | "khan-cap"
 export type TrangThai = "nhap" | "da-duyet" | "het-hieu-luc"
-export type ToMay = "to-may" | "chung" | "tram"  // H1 và H2 dùng chung một danh sách hệ thống nên gộp một ô
+export type ToMay = "to-may" | "chung" | "tram" | "dap-tran"  // H1 và H2 dùng chung một danh sách hệ thống nên gộp một ô
 
-export type HeThong = { id: number; ten: string; thuoc: "to-may" | "chung" | "tram"; thuTu: number }
+export type HeThong = { id: number; ten: string; thuoc: "to-may" | "chung" | "tram" | "dap-tran"; thuTu: number }
 
 export type TaiLieu = {
   id: number
