@@ -100,8 +100,8 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                 <table className="w-full text-[14px]">
                   <thead className="bg-muted/60 text-left text-[13px]">
                     <tr>
-                      <th className="w-px px-4 py-2 font-semibold whitespace-nowrap">Thiết bị</th>
-                      {l === "may-cat" ? <>{opMC.map((o) => <th key={o} className="w-px py-2 pr-8 pl-3 font-semibold whitespace-nowrap">{o}</th>)}<th /></> : <th className="px-3 py-2 font-semibold">Điều kiện để đóng/ mở</th>}
+                      <th className="w-px py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
+                      {l === "may-cat" ? <>{opMC.map((o) => <th key={o} className="w-px py-2 pr-6 pl-0 font-semibold whitespace-nowrap">{o}</th>)}<th /></> : <th className="py-2 pr-4 pl-0 font-semibold">Điều kiện để đóng/ mở</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -111,13 +111,13 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                       const ghi = rows.map((d) => d.ghiChu).filter(Boolean)
                       return (
                         <tr key={tb} className={cn("border-t align-top", k && chuan(tb) === k && "bg-primary/5")}>
-                          <td className="py-2 pr-3 pl-4 whitespace-nowrap">
+                          <td className="py-2 pr-6 pl-4 whitespace-nowrap">
                             {hienLoai && <span className="text-muted-foreground text-[12px]">{LOAI[l].ngan} </span>}<span className="font-semibold">{tb}</span>
                             {ghi.map((g) => <span key={g} className="text-muted-foreground block text-[12px]">{g}</span>)}
                           </td>
                           {l === "may-cat"
-                            ? <>{opMC.map((op) => <td key={op} className="w-px py-2 pr-8 pl-3 whitespace-nowrap"><DieuKienO d={o(op)} co={co} onMo={onMo} motHang /></td>)}<td /></>
-                            : <td className="px-3 py-2">{rows.map((d) => <DieuKienO key={d.id} d={d} co={co} onMo={onMo} nhan={rows.length > 1 ? d.thaoTac : undefined} />)}</td>}
+                            ? <>{opMC.map((op) => <td key={op} className="w-px py-2 pr-6 pl-0 whitespace-nowrap"><DieuKienO d={o(op)} co={co} onMo={onMo} motHang /></td>)}<td /></>
+                            : <td className="py-2 pr-4 pl-0">{rows.map((d) => <DieuKienO key={d.id} d={d} co={co} onMo={onMo} nhan={rows.length > 1 ? d.thaoTac : undefined} />)}</td>}
                         </tr>
                       )
                     })}
