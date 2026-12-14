@@ -1,21 +1,22 @@
 // M7. Mô phỏng sự cố (Đào tạo vận hành): sơ đồ ĐN4, tủ rơ-le, cảnh báo, hành động, chấm điểm.
-// GIAO DIỆN MẪU: kịch bản lấy từ moPhongMau.ts, bảng liên động đọc từ file nạp sẵn; chưa nối máy chủ.
-import { useEffect, useMemo, useRef, useState } from "react"
+// Kịch bản, cài đặt chấm điểm lấy từ máy chủ; liên động (R11) và chấm điểm (R12) do máy chủ tính.
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { BellOff, BellRing, Dices, Play, Printer, RotateCcw, Square } from "lucide-react"
 import { toast } from "sonner"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
-import lienDongGoc from "../../../backend/app/du_lieu_lien_dong.json"
-import { CAI_DAT_MAC_DINH, NHOM_KB, chamDiem, dienBienDayDu, fmtGiay, kiemTraLD, laTT, type CoRele, type DongLDTho, type KetQua, type KichBan, type NhatKy, type TT, type TruongHop } from "./moPhongLogic"
-import { KHO_MAU } from "./moPhongMau"
+import { api } from "./api"
+import { NHOM_KB, dienBienDayDu, fmtGiay, laTT, type CaiDat, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TruongHop } from "./moPhongLogic"
 import { DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
 
-const LIEN_DONG = (lienDongGoc as { dong: DongLDTho[] }).dong
+type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string }
 const TU_RELE: { ten: string; co: string[] }[] = [
   { ten: "REC670", co: ["Trip", "Trip L1", "Trip L2", "Trip L3", "Retrip", "BFP TRBU", "TCS TC1 OP", "TCS TC2 OP", "SF6 cấp 1", "SF6 cấp 2"] },
   { ten: "RED670", co: ["Start", "Trip", "87L"] },
@@ -34,13 +35,34 @@ type Phien = {
 const tron = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
 
 export function MoPhong() {
-  const kho = KHO_MAU
-  const [chon, setChon] = useState(kho[0].id)
+  const [kho, setKho] = useState<MucKB[] | null>(null)
+  const [cd, setCd] = useState<CaiDat | null>(null)
+  const [loi, setLoi] = useState<string | null>(null)
+  const [chon, setChon] = useState("")
+  const [kb, setKb] = useState<KichBan | null>(null)
   const [p, setP] = useState<Phien | null>(null)
   const [kq, setKq] = useState<KetQua | null>(null)
   const [bay, setBay] = useState(0)
+  const [dangCham, setDangCham] = useState(false)
   const pRef = useRef(p); pRef.current = p
-  const kb = kho.find((k) => k.id === chon) ?? kho[0]
+
+  const tai = useCallback(async () => {
+    setLoi(null)
+    try {
+      const [ds, c] = await Promise.all([api<{ kichBan: MucKB[] }>("/mo-phong/kich-ban"), api<CaiDat>("/mo-phong/cai-dat")])
+      setKho(ds.kichBan); setCd(c)
+      setChon((x) => x || ds.kichBan[0]?.id || "")
+    } catch (e) { setLoi((e as Error).message) }
+  }, [])
+  useEffect(() => { void tai() }, [tai])
+  // tải đủ kịch bản đang chọn
+  useEffect(() => {
+    if (!chon) return
+    let bo = false
+    setKb(null)
+    api<KichBan>(`/mo-phong/kich-ban/${encodeURIComponent(chon)}`).then((k) => { if (!bo) setKb(k) }, (e) => { if (!bo) setLoi((e as Error).message) })
+    return () => { bo = true }
+  }, [chon])
 
   // đồng hồ: phát diễn biến theo thời gian
   useEffect(() => {
@@ -77,7 +99,14 @@ export function MoPhong() {
       daPhat: 0, log: [], doiLuc: {}, thuTuHD: tron(k.hanhDong.map((h) => h.id)),
     })
   }
-  const ngauNhien = () => { const k = kho[Math.floor(Math.random() * kho.length)]; setChon(k.id); batDau(k) }
+  const ngauNhien = async () => {
+    if (!kho?.length) return
+    const m = kho[Math.floor(Math.random() * kho.length)]
+    try {
+      const k = await api<KichBan>(`/mo-phong/kich-ban/${encodeURIComponent(m.id)}`)
+      setChon(m.id); setKb(k); batDau(k)
+    } catch (e) { toast.error((e as Error).message) }
+  }
   const giay = () => (p ? (Date.now() - p.batDau) / 1000 : 0)
 
   const bamHD = (id: string) => {
@@ -88,23 +117,44 @@ export function MoPhong() {
     setP({ ...p, coi: id === "xac-nhan" ? false : p.coi, log: [...p.log, { s, loai: "hd", hd: id, text: h.ten }] })
     if (kqHD) toast(h.ten, { description: kqHD, duration: 8000 })
   }
-  const bamTB = (t: TBSoDo) => {
-    if (!p) return
-    const moi: TT = p.tt[t.id] === "dong" ? "mo" : "dong"
-    const loi = p.th.boQuaLD.includes(t.id) ? null : kiemTraLD(LIEN_DONG, t.id, moi, p.tt)
+  const dangKT = useRef(false)
+  const bamTB = async (t: TBSoDo) => {
+    const cur = pRef.current
+    if (!cur || kq || dangKT.current) return
+    const moi: TT = cur.tt[t.id] === "dong" ? "mo" : "dong"
+    const s = giay()
+    dangKT.current = true
+    let viPham: string | null
+    try {
+      viPham = (await api<{ viPham: string | null }>("/mo-phong/lien-dong", { body: { kichBan: cur.kb.id, truongHop: cur.th.id, tb: t.id, tt: moi, trangThai: cur.tt } })).viPham
+    } catch (e) {
+      toast.error((e as Error).message, { description: "Chưa đổi trạng thái thiết bị. Bấm lại." })
+      return
+    } finally { dangKT.current = false }
     const text = `${moi === "dong" ? "Đóng" : "Mở"} ${tenTB(t.id)}`
-    if (loi) toast.error(`Vi phạm liên động: ${loi}`, { description: text })
-    setP({ ...p, tt: { ...p.tt, [t.id]: moi }, doiLuc: { ...p.doiLuc, [t.id]: Date.now() }, log: [...p.log, { s: giay(), loai: "tt", tb: t.id, tt: moi, text, viPham: loi ?? undefined }] })
+    if (viPham) toast.error(`Vi phạm liên động: ${viPham}`, { description: text })
+    setP((x) => x && { ...x, tt: { ...x.tt, [t.id]: moi }, doiLuc: { ...x.doiLuc, [t.id]: Date.now() }, log: [...x.log, { s, loai: "tt", tb: t.id, tt: moi, text, viPham: viPham ?? undefined }] })
   }
   const chonNN = (id: string) => {
     if (!p) return
     const th = p.kb.truongHop.find((x) => x.id === id)!
     setP({ ...p, log: [...p.log, { s: giay(), loai: "nn", th: id, text: `Phán đoán nguyên nhân: ${th.ten}` }] })
   }
-  const ketThuc = () => { if (p) setKq(chamDiem(p.kb, p.th, p.log, giay(), p.coiLuc, CAI_DAT_MAC_DINH)) }
+  const ketThuc = async () => {
+    if (!p) return
+    const tongGiay = giay()
+    setDangCham(true)
+    try {
+      setKq(await api<KetQua>("/mo-phong/cham-diem", { body: { kichBan: p.kb.id, truongHop: p.th.id, nhatKy: p.log, tongGiay, coiLuc: p.coiLuc } }))
+    } catch (e) { toast.error((e as Error).message, { description: "Chưa chấm được. Bấm Kết thúc lần nữa." }) } finally { setDangCham(false) }
+  }
 
   const nnChon = p ? [...p.log].reverse().find((x) => x.loai === "nn") : undefined
   const daBam = useMemo(() => new Set(p?.log.filter((x) => x.loai === "hd").map((x) => (x as { hd: string }).hd)), [p])
+
+  if (loi && !kho) return <Alert variant="destructive"><AlertDescription className="flex flex-col items-start gap-2">{loi}<Button size="sm" variant="outline" onClick={() => void tai()}>Thử lại</Button></AlertDescription></Alert>
+  if (!kho || !cd) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
+  if (!kho.length) return <Alert><AlertDescription>Chưa có kịch bản nào. Người có mã PIN thêm kịch bản trong Biên soạn.</AlertDescription></Alert>
 
   return (
     <div className="space-y-4">
@@ -119,10 +169,10 @@ export function MoPhong() {
             ))}
           </NativeSelect>
           {(!p || kq) && <>
-            <Button onClick={() => batDau(kb)}><Play className="size-4" />Bắt đầu</Button>
-            <Button variant="outline" onClick={ngauNhien}><Dices className="size-4" />Ngẫu nhiên</Button>
+            <Button disabled={!kb} onClick={() => kb && batDau(kb)}><Play className="size-4" />Bắt đầu</Button>
+            <Button variant="outline" onClick={() => void ngauNhien()}><Dices className="size-4" />Ngẫu nhiên</Button>
           </>}
-          {p && !kq && <Button variant="destructive" onClick={ketThuc}><Square className="size-4" />Kết thúc</Button>}
+          {p && !kq && <Button variant="destructive" disabled={dangCham} onClick={() => void ketThuc()}>{dangCham ? <Spinner className="size-4" /> : <Square className="size-4" />}Kết thúc</Button>}
           <div className="ml-auto flex items-center gap-3">
             {p && !kq && (
               <span className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
@@ -130,17 +180,17 @@ export function MoPhong() {
               </span>
             )}
             <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">{fmtGiay(kq ? kq.tongGiay : bay)}</span>
-            <span className="text-muted-foreground text-[13px]">chuẩn {kb.thoiGianChuan} phút</span>
+            {(p?.kb ?? kb) && <span className="text-muted-foreground text-[13px]">chuẩn {(p?.kb ?? kb)!.thoiGianChuan} phút</span>}
           </div>
         </CardContent>
       </Card>
 
-      {!p && <TinhHuong kb={kb} />}
-      {p && kq && <KetQuaView p={p} kq={kq} onLai={() => batDau(p.kb)} />}
+      {!p && (kb ? <TinhHuong kb={kb} /> : <div className="flex justify-center p-6"><Spinner className="size-6" /></div>)}
+      {p && kq && <KetQuaView p={p} kq={kq} cd={cd} onLai={() => batDau(p.kb)} />}
       {p && !kq && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-4">
-            <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} doiLuc={p.doiLuc} onBam={bamTB} /></CardContent></Card>
+            <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} doiLuc={p.doiLuc} onBam={(t) => void bamTB(t)} /></CardContent></Card>
             <div className="grid gap-4 lg:grid-cols-2">
               <Card className="gap-3">
                 <CardHeader><CardTitle className="text-base">Hành động</CardTitle></CardHeader>
@@ -311,8 +361,8 @@ function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: 
   )
 }
 
-function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai: () => void }) {
-  const cd = CAI_DAT_MAC_DINH
+function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; onLai: () => void }) {
+  const khoaSai = new Set(kq.saiTB.map((x) => `${x.s}|${x.tb}|${x.tt}`))
   const hdTen = (id: string) => p.kb.hanhDong.find((h) => h.id === id)?.ten ?? id
   const lam = p.log.filter((x) => x.loai !== "nn")
   return (
@@ -330,7 +380,7 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai: () => void 
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className={cn("rounded-lg p-3 text-center", kq.dat ? "bg-green-100 text-green-900" : "bg-red-100 text-red-900")}>
-            <p className="text-[13px]">Tổng điểm</p><p className="text-3xl font-bold">{kq.tong}</p><p className="font-semibold">{kq.dat ? "Đạt" : "Không đạt"} (từ {cd.dat})</p>
+            <p className="text-[13px]">Tổng điểm</p><p className="text-3xl font-bold">{kq.tong}</p><p className="font-semibold">{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</p>
           </div>
           <Diem ten="Trình tự bước" d={kq.trinhTu} max={cd.trinhTu} chu={`${kq.buocDung}/${kq.buocChuan} bước đúng thứ tự${kq.bay.length ? ` · ${kq.bay.length} bước bẫy` : ""}${kq.nguyenNhanDung ? "" : " · sai nguyên nhân"}`} />
           <Diem ten="Thao tác sơ đồ" d={kq.thaoTac} max={cd.thaoTac} chu={`${kq.ttDung}/${kq.ttChuan} thao tác đúng thứ tự${kq.saiTB.length ? ` · ${kq.saiTB.length} thao tác sai` : ""}`} />
@@ -372,7 +422,7 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai: () => void 
               <TableBody>
                 {p.log.map((x, i) => {
                   const laBay = x.loai === "hd" && p.kb.hanhDong.find((h) => h.id === x.hd)?.bay
-                  const sai = x.loai === "tt" && kq.saiTB.includes(x)
+                  const sai = x.loai === "tt" && khoaSai.has(`${x.s}|${x.tb}|${x.tt}`)
                   return (
                     <TableRow key={i} className={cn((laBay || sai) && "bg-red-50")}>
                       <TableCell className="font-mono">{fmtGiay(x.s)}</TableCell>

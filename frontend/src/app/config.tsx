@@ -11,7 +11,7 @@ import { KichBanMau } from "./KichBanMau"
 
 const MAU = import.meta.env.MODE === "mockup"
 
-// Liên động thiết bị: mới là giao diện mẫu (dữ liệu thử), chỉ có trong bản mẫu `npm run mockup`, chưa vào bản chạy thật.
+// Soạn kịch bản (GĐ6) mới là giao diện mẫu, chỉ có trong bản mẫu `npm run mockup`.
 
 export const config: AppConfig = {
   name: "Tra cứu vận hành và sự cố",
@@ -24,8 +24,8 @@ export const config: AppConfig = {
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
     { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU", headerExtra: SyncStatus },
     { id: "lien-dong", label: "Liên động thiết bị", icon: Link2, component: LienDong, menuGroup: "TÀI LIỆU" },
+    { id: "mo-phong", label: "Mô phỏng sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
     ...(MAU ? [
-      { id: "mo-phong", label: "Mô phỏng sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
       { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO" },
     ] : []),
   ],

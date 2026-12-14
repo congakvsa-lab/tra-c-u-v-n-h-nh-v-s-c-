@@ -3,6 +3,7 @@ import { toast } from "sonner"
 import { FileUp, KeyRound, Lock, LogOut, MoreHorizontal, Pencil, Plus, RefreshCw, Search, Sparkles, TriangleAlert } from "lucide-react"
 import { AiDialog } from "./AiDialog"
 import { LienDongBienSoan } from "./LienDongBienSoan"
+import { KichBanBienSoan } from "./KichBanBienSoan"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -90,11 +91,13 @@ function EditorBody() {
           <TabsTrigger value="tai-lieu">Tài liệu gốc</TabsTrigger>
           <TabsTrigger value="cai-dat">Hệ thống và cài đặt</TabsTrigger>
           <TabsTrigger value="lien-dong">Liên động</TabsTrigger>
+          <TabsTrigger value="kich-ban">Kịch bản</TabsTrigger>
         </TabsList>
         <TabsContent value="su-co" className="pt-2"><IncidentsTab /></TabsContent>
         <TabsContent value="tai-lieu" className="pt-2"><DocsTab /></TabsContent>
         <TabsContent value="cai-dat" className="pt-2"><SettingsTab /></TabsContent>
         <TabsContent value="lien-dong" className="pt-2"><LienDongBienSoan /></TabsContent>
+        <TabsContent value="kich-ban" className="pt-2"><KichBanBienSoan /></TabsContent>
       </Tabs>
     </div>
   )
