@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import BaoCao, HeThong, LanSoan, SuCo, TaiLieu
+from app.models import BaoCao, HeThong, LanSoan, LienDong, SuCo, TaiLieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -594,6 +594,74 @@ def doi_pin(body: DoiPinIn, db: Session = Depends(get_db)):
     if len(body.pinMoi.strip()) < 4:
         raise HTTPException(400, "Mã PIN mới cần ít nhất 4 ký tự")
     logic.set_cd(db, "pin", logic.ma_hoa_pin(body.pinMoi.strip()))
+    db.commit()
+    return {"ok": True}
+
+
+# ---------- Liên động thiết bị (GĐ4) ----------
+
+BANG_LD = {
+    "tram-220": {"ten": "Trạm 220kV", "nguon": "Bảng điều kiện liên động thiết bị – Trạm 220kV Đồng Nai 3, Đồng Nai 4 (interlock.pdf)"},
+    "tu-dung": {"ten": "Tự dùng", "nguon": "Bảng điều kiện liên động máy cắt tự dùng – Đồng Nai 3, Đồng Nai 4 (tự dùng interlock.pdf)"},
+}
+THAO_TAC_LD = Literal["Đóng – từ xa", "Đóng – tại chỗ", "Đóng – từ xa/ tại chỗ", "Mở", "Đóng/ mở"]
+
+
+def ld_json(d: LienDong) -> dict:
+    return {"id": d.id, "bang": d.bang, "thietBi": d.thiet_bi, "loai": d.loai, "thaoTac": d.thao_tac,
+            "dieuKien": d.dieu_kien or [], "ghiChu": d.ghi_chu, "thuTu": d.thu_tu}
+
+
+@app.get("/api/lien-dong")
+def ds_lien_dong(db: Session = Depends(get_db)):
+    dong = db.scalars(select(LienDong).order_by(LienDong.thu_tu, LienDong.id))
+    return {"bang": BANG_LD, "dong": [ld_json(d) for d in dong]}
+
+
+class LienDongIn(BaseModel):
+    bang: Literal["tram-220", "tu-dung"]
+    thietBi: str
+    thaoTac: THAO_TAC_LD
+    dieuKien: list[str] = []
+    ghiChu: str | None = None
+    loai: Literal["may-cat", "dcl", "dtd"] | None = None  # bỏ trống thì tự xếp theo cách đánh số
+
+
+def _ghi_ld(d: LienDong, b: LienDongIn) -> None:
+    tb = b.thietBi.strip()
+    if not tb:
+        raise HTTPException(400, "Cần nhập tên thiết bị")
+    d.bang, d.thiet_bi, d.thao_tac = b.bang, tb, b.thaoTac
+    d.loai = b.loai or logic.loai_thiet_bi(tb)
+    d.dieu_kien = [x.strip() for x in b.dieuKien if x.strip()]
+    d.ghi_chu = (b.ghiChu or "").strip() or None
+
+
+@bs.post("/lien-dong")
+def them_lien_dong(b: LienDongIn, db: Session = Depends(get_db)):
+    d = LienDong(thu_tu=(db.scalar(select(func.max(LienDong.thu_tu))) or 0) + 1)
+    _ghi_ld(d, b)
+    db.add(d)
+    db.commit()
+    return ld_json(d)
+
+
+@bs.put("/lien-dong/{ld_id}")
+def sua_lien_dong(ld_id: int, b: LienDongIn, db: Session = Depends(get_db)):
+    d = db.get(LienDong, ld_id)
+    if not d:
+        raise HTTPException(404, "Không tìm thấy dòng liên động này")
+    _ghi_ld(d, b)
+    db.commit()
+    return ld_json(d)
+
+
+@bs.delete("/lien-dong/{ld_id}")
+def xoa_lien_dong(ld_id: int, db: Session = Depends(get_db)):
+    d = db.get(LienDong, ld_id)
+    if not d:
+        raise HTTPException(404, "Không tìm thấy dòng liên động này")
+    db.delete(d)
     db.commit()
     return {"ok": True}
 

@@ -129,3 +129,17 @@ class BaoCao(Base):
     ma_bam: Mapped[str] = mapped_column(String(64), unique=True)  # để phát hiện file trùng (R8)
     nguoi_tai: Mapped[str | None] = mapped_column(String(200), nullable=True)
     tao_luc: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+
+
+class LienDong(Base):
+    """Điều kiện liên động thiết bị (GĐ4): mỗi dòng là một thao tác của một thiết bị trong một bảng"""
+    __tablename__ = "lien_dong"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bang: Mapped[str] = mapped_column(String(20))  # tram-220 | tu-dung
+    thiet_bi: Mapped[str] = mapped_column(String(50))
+    loai: Mapped[str] = mapped_column(String(10))  # may-cat | dcl | dtd
+    thao_tac: Mapped[str] = mapped_column(String(50))
+    dieu_kien: Mapped[list] = mapped_column(JSON, default=list)  # mỗi phần tử một điều kiện, "hoặc" là dòng ngăn
+    ghi_chu: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    thu_tu: Mapped[int] = mapped_column(Integer, default=0)
+

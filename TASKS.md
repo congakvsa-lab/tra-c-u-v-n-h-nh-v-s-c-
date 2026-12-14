@@ -25,4 +25,8 @@
 - [x] F14, F15: Xem PDF/Word trên web, tải bản gốc, sửa thông tin, xóa
 - [x] Giao diện: nối trang Báo cáo sự cố với máy chủ
 
-## GĐ4. Dùng không mạng trên điện thoại và mã QR — chưa làm
+## GĐ4. Tra cứu liên động thiết bị — đang làm
+- [x] Bảng liên động trong cơ sở dữ liệu, nạp sẵn 2 bảng (Trạm 220kV 54 dòng, Tự dùng 26 dòng), API tra cứu và sửa (F16, F17)
+- [ ] Trang Liên động thiết bị nối API; thẻ "Liên động" trong Biên soạn (F16, F17)
+- [ ] Build, kiểm tra C26–C32, đưa lên web chạy thật
+## GĐ5. Dùng không mạng trên điện thoại và mã QR — chưa làm

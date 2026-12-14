@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.kiem_tra import tinh_dau
-from app.models import CaiDat, HeThong, Phien, SuCo, TaiLieu
+from app.models import CaiDat, HeThong, LienDong, Phien, SuCo, TaiLieu
 
 HE_THONG_BAN_DAU = [
     ("Tuabin và van chính", "to-may"),
@@ -144,7 +144,31 @@ def tao_mac_dinh(db: Session) -> None:
         set_cd(db, "so_ngay_nhac", "7")
     if not db.get(CaiDat, "du_lieu_cap_nhat"):
         danh_dau_cap_nhat(db)
+    if not db.get(CaiDat, "lien_dong_nap"):
+        nap_lien_dong(db)
     db.commit()
+
+
+# ---------- Liên động thiết bị (GĐ4) ----------
+
+def loai_thiet_bi(tb: str) -> str:
+    """Theo cách đánh số: không gạch nối là máy cắt; sau gạch nối 1 chữ số là dao cách ly; 2 chữ số là dao tiếp địa"""
+    m = re.search(r"-(\d+)$", tb.strip())
+    if not m:
+        return "may-cat"
+    return "dcl" if len(m.group(1)) == 1 else "dtd"
+
+
+def nap_lien_dong(db: Session) -> None:
+    """Nạp hai bảng liên động ban đầu một lần duy nhất (sau đó sửa trong Biên soạn; xóa hết cũng không nạp lại)"""
+    import json
+    from pathlib import Path
+    du_lieu = json.loads((Path(__file__).with_name("du_lieu_lien_dong.json")).read_text(encoding="utf-8"))
+    if not db.scalar(select(LienDong.id).limit(1)):
+        for k, d in enumerate(du_lieu["dong"]):
+            db.add(LienDong(bang=d["bang"], thiet_bi=d["thietBi"], loai=loai_thiet_bi(d["thietBi"]), thao_tac=d["thaoTac"],
+                            dieu_kien=d["dieuKien"], ghi_chu=d.get("ghiChu"), thu_tu=k + 1))
+    set_cd(db, "lien_dong_nap", "1")
 
 
 # ---------- Mã PIN (R7) ----------
