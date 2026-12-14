@@ -1,4 +1,4 @@
-import { FilePenLine, FileText, Link2, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
+import { Activity, FilePenLine, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu } from "./Lookup"
 import { SyncStatus } from "./common"
@@ -6,6 +6,10 @@ import { Editor } from "./Editor"
 import { Review } from "./Review"
 import { BaoCao } from "./BaoCao"
 import { LienDong } from "./LienDong"
+import { MoPhong } from "./MoPhong"
+import { KichBanMau } from "./KichBanMau"
+
+const MAU = import.meta.env.MODE === "mockup"
 
 // Liên động thiết bị: mới là giao diện mẫu (dữ liệu thử), chỉ có trong bản mẫu `npm run mockup`, chưa vào bản chạy thật.
 
@@ -20,6 +24,10 @@ export const config: AppConfig = {
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
     { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU", headerExtra: SyncStatus },
     { id: "lien-dong", label: "Liên động thiết bị", icon: Link2, component: LienDong, menuGroup: "TÀI LIỆU" },
+    ...(MAU ? [
+      { id: "mo-phong", label: "Mô phỏng sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
+      { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO" },
+    ] : []),
   ],
   variants: [{ id: "a", label: "Chia đôi danh sách", layout: "sidebar" }],
 }

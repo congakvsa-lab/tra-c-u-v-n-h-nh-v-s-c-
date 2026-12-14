@@ -1,0 +1,401 @@
+// M7. Mô phỏng sự cố (Đào tạo vận hành): sơ đồ ĐN4, tủ rơ-le, cảnh báo, hành động, chấm điểm.
+// GIAO DIỆN MẪU: kịch bản lấy từ moPhongMau.ts, bảng liên động đọc từ file nạp sẵn; chưa nối máy chủ.
+import { useEffect, useMemo, useRef, useState } from "react"
+import { BellOff, BellRing, Dices, Play, Printer, RotateCcw, Square } from "lucide-react"
+import { toast } from "sonner"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { cn } from "@/lib/utils"
+import lienDongGoc from "../../../backend/app/du_lieu_lien_dong.json"
+import { CAI_DAT_MAC_DINH, NHOM_KB, chamDiem, dienBienDayDu, fmtGiay, kiemTraLD, laTT, type CoRele, type DongLDTho, type KetQua, type KichBan, type NhatKy, type TT, type TruongHop } from "./moPhongLogic"
+import { KHO_MAU } from "./moPhongMau"
+import { DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
+
+const LIEN_DONG = (lienDongGoc as { dong: DongLDTho[] }).dong
+const TU_RELE: { ten: string; co: string[] }[] = [
+  { ten: "REC670", co: ["Trip", "Trip L1", "Trip L2", "Trip L3", "Retrip", "BFP TRBU", "TCS TC1 OP", "TCS TC2 OP", "SF6 cấp 1", "SF6 cấp 2"] },
+  { ten: "RED670", co: ["Start", "Trip", "87L"] },
+  { ten: "REL670", co: ["Start", "Trip", "21 Z1"] },
+  { ten: "REG670", co: ["Start", "Trip", "87G"] },
+]
+const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
+
+type Phien = {
+  kb: KichBan; th: TruongHop; batDau: number
+  tt: Record<string, TT>; so: Record<string, number>
+  co: CoRele[]; canhBao: { s: number; t: string }[]; coi: boolean; coiLuc: number | null
+  daPhat: number; log: NhatKy[]; doiLuc: Record<string, number>; thuTuHD: string[]
+}
+
+const tron = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
+
+export function MoPhong() {
+  const kho = KHO_MAU
+  const [chon, setChon] = useState(kho[0].id)
+  const [p, setP] = useState<Phien | null>(null)
+  const [kq, setKq] = useState<KetQua | null>(null)
+  const [bay, setBay] = useState(0)
+  const pRef = useRef(p); pRef.current = p
+  const kb = kho.find((k) => k.id === chon) ?? kho[0]
+
+  // đồng hồ: phát diễn biến theo thời gian
+  useEffect(() => {
+    if (!p || kq) return
+    const id = setInterval(() => {
+      const cur = pRef.current
+      if (!cur) return
+      const s = (Date.now() - cur.batDau) / 1000
+      setBay(s)
+      const ds = dienBienDayDu(cur.kb, cur.th)
+      if (cur.daPhat >= ds.length || ds[cur.daPhat].t > s) return
+      setP((x) => {
+        if (!x) return x
+        const n = { ...x, tt: { ...x.tt }, so: { ...x.so }, co: [...x.co], canhBao: [...x.canhBao], doiLuc: { ...x.doiLuc } }
+        while (n.daPhat < ds.length && ds[n.daPhat].t <= s) {
+          const m = ds[n.daPhat++]
+          m.co?.forEach((c) => { if (!n.co.some((y) => y.tu === c.tu && y.co === c.co)) n.co.push(c) })
+          m.canhBao?.forEach((t) => n.canhBao.unshift({ s: m.t, t }))
+          if (m.coi) { n.coi = true; n.coiLuc ??= m.t }
+          Object.entries(m.doi ?? {}).forEach(([k, v]) => { n.tt[k] = v; n.doiLuc[k] = Date.now() })
+          Object.assign(n.so, m.so ?? {})
+        }
+        return n
+      })
+    }, 250)
+    return () => clearInterval(id)
+  }, [p, kq])
+
+  const batDau = (k: KichBan) => {
+    const th = k.truongHop[Math.floor(Math.random() * k.truongHop.length)]
+    setKq(null); setBay(0)
+    setP({
+      kb: k, th, batDau: Date.now(), tt: { ...k.banDau.tt }, so: { ...k.banDau.so }, co: [], canhBao: [], coi: false, coiLuc: null,
+      daPhat: 0, log: [], doiLuc: {}, thuTuHD: tron(k.hanhDong.map((h) => h.id)),
+    })
+  }
+  const ngauNhien = () => { const k = kho[Math.floor(Math.random() * kho.length)]; setChon(k.id); batDau(k) }
+  const giay = () => (p ? (Date.now() - p.batDau) / 1000 : 0)
+
+  const bamHD = (id: string) => {
+    if (!p) return
+    const h = p.kb.hanhDong.find((x) => x.id === id)!
+    const kqHD = p.th.ketQua?.[id] ?? h.ketQua
+    const s = giay()
+    setP({ ...p, coi: id === "xac-nhan" ? false : p.coi, log: [...p.log, { s, loai: "hd", hd: id, text: h.ten }] })
+    if (kqHD) toast(h.ten, { description: kqHD, duration: 8000 })
+  }
+  const bamTB = (t: TBSoDo) => {
+    if (!p) return
+    const moi: TT = p.tt[t.id] === "dong" ? "mo" : "dong"
+    const loi = p.th.boQuaLD.includes(t.id) ? null : kiemTraLD(LIEN_DONG, t.id, moi, p.tt)
+    const text = `${moi === "dong" ? "Đóng" : "Mở"} ${tenTB(t.id)}`
+    if (loi) toast.error(`Vi phạm liên động: ${loi}`, { description: text })
+    setP({ ...p, tt: { ...p.tt, [t.id]: moi }, doiLuc: { ...p.doiLuc, [t.id]: Date.now() }, log: [...p.log, { s: giay(), loai: "tt", tb: t.id, tt: moi, text, viPham: loi ?? undefined }] })
+  }
+  const chonNN = (id: string) => {
+    if (!p) return
+    const th = p.kb.truongHop.find((x) => x.id === id)!
+    setP({ ...p, log: [...p.log, { s: giay(), loai: "nn", th: id, text: `Phán đoán nguyên nhân: ${th.ten}` }] })
+  }
+  const ketThuc = () => { if (p) setKq(chamDiem(p.kb, p.th, p.log, giay(), p.coiLuc, CAI_DAT_MAC_DINH)) }
+
+  const nnChon = p ? [...p.log].reverse().find((x) => x.loai === "nn") : undefined
+  const daBam = useMemo(() => new Set(p?.log.filter((x) => x.loai === "hd").map((x) => (x as { hd: string }).hd)), [p])
+
+  return (
+    <div className="space-y-4">
+      {/* thanh trên cùng */}
+      <Card className="py-3">
+        <CardContent className="flex flex-wrap items-center gap-3 px-4">
+          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => setChon(e.target.value)} disabled={!!p && !kq} className="min-w-72">
+            {([1, 2, 3] as const).map((n) => (
+              <NativeSelectOptGroup key={n} label={NHOM_KB[n]}>
+                {kho.filter((k) => k.nhom === n).map((k) => <NativeSelectOption key={k.id} value={k.id}>{k.ten}</NativeSelectOption>)}
+              </NativeSelectOptGroup>
+            ))}
+          </NativeSelect>
+          {(!p || kq) && <>
+            <Button onClick={() => batDau(kb)}><Play className="size-4" />Bắt đầu</Button>
+            <Button variant="outline" onClick={ngauNhien}><Dices className="size-4" />Ngẫu nhiên</Button>
+          </>}
+          {p && !kq && <Button variant="destructive" onClick={ketThuc}><Square className="size-4" />Kết thúc</Button>}
+          <div className="ml-auto flex items-center gap-3">
+            {p && !kq && (
+              <span className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
+                {p.coi ? <BellRing className="size-4" /> : <BellOff className="size-4" />}{p.coi ? "Còi đang kêu" : "Còi tắt"}
+              </span>
+            )}
+            <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">{fmtGiay(kq ? kq.tongGiay : bay)}</span>
+            <span className="text-muted-foreground text-[13px]">chuẩn {kb.thoiGianChuan} phút</span>
+          </div>
+        </CardContent>
+      </Card>
+
+      {!p && <TinhHuong kb={kb} />}
+      {p && kq && <KetQuaView p={p} kq={kq} onLai={() => batDau(p.kb)} />}
+      {p && !kq && (
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="space-y-4">
+            <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} doiLuc={p.doiLuc} onBam={bamTB} /></CardContent></Card>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <Card className="gap-3">
+                <CardHeader><CardTitle className="text-base">Hành động</CardTitle></CardHeader>
+                <CardContent className="flex flex-col gap-1.5">
+                  {p.thuTuHD.map((id) => {
+                    const h = p.kb.hanhDong.find((x) => x.id === id)!
+                    return <Button key={id} variant="outline" className={cn("h-auto justify-start py-1.5 text-left whitespace-normal", daBam.has(id) && "border-primary bg-primary/5")} onClick={() => bamHD(id)}>{h.ten}</Button>
+                  })}
+                </CardContent>
+              </Card>
+              <div className="space-y-4">
+                <Card className="gap-3">
+                  <CardHeader><CardTitle className="text-base">Nguyên nhân phán đoán</CardTitle></CardHeader>
+                  <CardContent>
+                    <RadioGroup value={nnChon ? (nnChon as { th: string }).th : ""} onValueChange={chonNN}>
+                      {p.kb.truongHop.map((t) => (
+                        <label key={t.id} className="flex items-start gap-2 text-[14px]"><RadioGroupItem value={t.id} className="mt-0.5" />{t.ten}</label>
+                      ))}
+                    </RadioGroup>
+                  </CardContent>
+                </Card>
+                <Card className="gap-3">
+                  <CardHeader><CardTitle className="text-base">Nhật ký thao tác</CardTitle></CardHeader>
+                  <CardContent className="max-h-64 space-y-1 overflow-auto text-[13px]">
+                    {!p.log.length && <p className="text-muted-foreground">Chưa có thao tác.</p>}
+                    {[...p.log].reverse().map((x, i) => (
+                      <p key={i} className={cn(x.loai === "tt" && x.viPham && "text-red-700")}>
+                        <span className="text-muted-foreground font-mono">{fmtGiay(x.s)}</span> {x.text}{x.loai === "tt" && x.viPham && ` – vi phạm liên động (${x.viPham})`}
+                      </p>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
+          <div className="space-y-4">
+            <Card className="gap-3">
+              <CardHeader><CardTitle className="text-base">Cảnh báo</CardTitle></CardHeader>
+              <CardContent className="max-h-56 space-y-1 overflow-auto text-[13px]">
+                {!p.canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
+                {p.canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
+              </CardContent>
+            </Card>
+            <Card className="gap-3">
+              <CardHeader><CardTitle className="text-base">Mặt tủ rơ-le</CardTitle></CardHeader>
+              <CardContent className="grid grid-cols-2 gap-2">
+                {TU_RELE.map((tu) => {
+                  const them = p.co.filter((c) => c.tu === tu.ten && !tu.co.includes(c.co)).map((c) => c.co)
+                  return (
+                    <div key={tu.ten} className="rounded-md border bg-slate-900 p-2 text-slate-200">
+                      <p className="mb-1 text-[12px] font-semibold">{tu.ten}</p>
+                      {[...tu.co, ...them].map((c) => {
+                        const sang = p.co.some((x) => x.tu === tu.ten && x.co === c)
+                        return <p key={c} className="flex items-center gap-1.5 text-[11px]"><span className={cn("size-2 rounded-full", sang ? "bg-red-500 shadow-[0_0_6px_#ef4444]" : "bg-slate-600")} />{c}</p>
+                      })}
+                    </div>
+                  )
+                })}
+              </CardContent>
+            </Card>
+            <Card className="gap-3">
+              <CardHeader><CardTitle className="text-base">Thông số</CardTitle></CardHeader>
+              <CardContent className="space-y-1 text-[14px]">
+                {p.kb.thongSo.map((t) => <p key={t.ma} className="flex justify-between"><span>{t.ten}</span><span className="font-mono font-semibold tabular-nums">{p.so[t.ma] ?? "—"} {t.donVi}</span></p>)}
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function TinhHuong({ kb }: { kb: KichBan }) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{kb.ten}</CardTitle>
+        <p className="text-muted-foreground text-[13px]">{NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: {kb.nguon}</p>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <div>
+          <p className="mb-1 font-semibold">Tình huống trước khi xảy ra sự cố</p>
+          <ul className="list-disc space-y-0.5 pl-5">{kb.banDau.ghiChu.map((g) => <li key={g}>{g}</li>)}</ul>
+        </div>
+        <p className="text-muted-foreground text-[13px]">Bấm Bắt đầu: ứng dụng bốc ngẫu nhiên một trường hợp nguyên nhân và phát diễn biến. Xử lý bằng nút Hành động, bấm thiết bị trên sơ đồ để đóng hoặc mở, chọn nguyên nhân phán đoán, rồi bấm Kết thúc.</p>
+      </CardContent>
+    </Card>
+  )
+}
+
+export function SoDo({ tt, doiLuc, onBam }: { tt: Record<string, TT>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void }) {
+  const mauDay = { cao: "#1e40af", ha: "#2563eb", td: "#d97706" }
+  return (
+    <svg viewBox="0 0 1000 780" className="w-full select-none" role="img" aria-label="Sơ đồ một sợi Nhà máy Đồng Nai 4">
+      {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={mauDay[d.mau ?? "cao"]} strokeWidth={2} />)}
+      {THANH_CAI.map((b) => (
+        <g key={b.ten}>
+          <line x1={b.x1} x2={b.x2} y1={b.y} y2={b.y} stroke={b.mau === "td" ? "#b45309" : "#1e3a8a"} strokeWidth={6} strokeLinecap="round" />
+          <text x={b.nhanPhai ? b.x2 + 6 : b.x1 - 6} y={b.y + 4} textAnchor={b.nhanPhai ? "start" : "end"} fontSize={12} fontWeight={700} fill="#1e3a8a">{b.ten}</text>
+        </g>
+      ))}
+      {KHOI.map((k) => <KhoiSvg key={k.ten} k={k} />)}
+      {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 11 : 12} fontWeight={600} fill="#334155">{n.t}</text>)}
+      {THIET_BI.map((t) => <TBSvg key={t.id} t={t} tt={tt[t.id] ?? "mo"} moi={Date.now() - (doiLuc[t.id] ?? 0) < 4000} onBam={() => onBam(t)} />)}
+    </svg>
+  )
+}
+
+function KhoiSvg({ k }: { k: (typeof KHOI)[number] }) {
+  const c = "#1e293b"
+  return (
+    <g>
+      {k.loai === "mba" && <><circle cx={k.x} cy={k.y - 9} r={12} fill="white" stroke={c} strokeWidth={1.5} /><circle cx={k.x} cy={k.y + 9} r={12} fill="none" stroke={c} strokeWidth={1.5} /></>}
+      {k.loai === "td" && <><circle cx={k.x} cy={k.y - 6} r={8} fill="white" stroke={c} strokeWidth={1.3} /><circle cx={k.x} cy={k.y + 6} r={8} fill="none" stroke={c} strokeWidth={1.3} /></>}
+      {k.loai === "mf" && <><circle cx={k.x} cy={k.y} r={18} fill="white" stroke={c} strokeWidth={1.8} /><text x={k.x} y={k.y + 6} textAnchor="middle" fontSize={18}>~</text></>}
+      {k.loai === "diesel" && <><circle cx={k.x} cy={k.y} r={10} fill="white" stroke={c} strokeWidth={1.5} /><text x={k.x} y={k.y + 4} textAnchor="middle" fontSize={11} fontWeight={700}>D</text></>}
+      <text x={k.loai === "mf" ? k.x + 24 : k.x + (k.loai === "mba" ? 18 : 12)} y={k.y + 4} fontSize={k.loai === "mf" || k.loai === "mba" ? 14 : 10} fontWeight={700} fill="#0f172a">{k.ten}</text>
+      {k.phu && <text x={k.x + 18} y={k.y + 17} fontSize={9} fill="#64748b">{k.phu}</text>}
+    </g>
+  )
+}
+
+function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: () => void }) {
+  const mau = MAU_TT[tt]
+  const dong = tt === "dong"
+  const ten = t.ten ?? t.id
+  const lx = t.nhan === "p" ? 14 : -14
+  const anchor = t.nhan === "p" ? "start" : "end"
+  let hinh: React.ReactNode
+  let cx = t.x, cy = t.y
+  if (t.loai === "mc") {
+    hinh = <rect x={t.x - 9} y={t.y - 9} width={18} height={18} rx={2} fill={mau} stroke="#0f172a" strokeWidth={1} />
+  } else if (t.loai === "dcl") {
+    const [a, b] = t.ngang ? [[t.x - 9, t.y], [t.x + 9, t.y]] : [[t.x, t.y + 9], [t.x, t.y - 9]]
+    const mo = t.ngang ? [t.x + 7, t.y - 9] : [t.x + 9, t.y - 7]
+    hinh = <>
+      <rect x={t.ngang ? t.x - 9 : t.x - 4} y={t.ngang ? t.y - 4 : t.y - 9} width={t.ngang ? 18 : 8} height={t.ngang ? 8 : 18} fill="white" />
+      <circle cx={a[0]} cy={a[1]} r={2} fill={mau} />
+      <line x1={a[0]} y1={a[1]} x2={dong ? b[0] : mo[0]} y2={dong ? b[1] : mo[1]} stroke={mau} strokeWidth={3} strokeLinecap="round" />
+    </>
+  } else {
+    // dao tiếp địa: nhánh ra một bên, lưỡi dao, ký hiệu đất
+    const dx = t.huong === "t" ? -1 : t.huong === "p" ? 1 : 0
+    const dy = t.huong === "d" ? 1 : 0
+    const p0 = [t.x + dx * 8, t.y + dy * 8], p1 = [t.x + dx * 24, t.y + dy * 24]
+    const g = [t.x + dx * 28, t.y + dy * 28]
+    const lMo = dy ? [p1[0] + 8, p1[1] - 4] : [p1[0] - dx * 4, p1[1] - 8]
+    cx = (p0[0] + p1[0]) / 2; cy = (p0[1] + p1[1]) / 2
+    hinh = <>
+      <line x1={t.x} y1={t.y} x2={p0[0]} y2={p0[1]} stroke="#475569" strokeWidth={1.3} />
+      <line x1={p0[0]} y1={p0[1]} x2={dong ? p1[0] : lMo[0]} y2={dong ? p1[1] : lMo[1]} stroke={mau} strokeWidth={2.5} strokeLinecap="round" />
+      {dy
+        ? <><line x1={g[0] - 6} x2={g[0] + 6} y1={g[1]} y2={g[1]} stroke="#475569" strokeWidth={1.5} /><line x1={g[0] - 3.5} x2={g[0] + 3.5} y1={g[1] + 3} y2={g[1] + 3} stroke="#475569" strokeWidth={1.5} /></>
+        : <><line y1={g[1] - 6} y2={g[1] + 6} x1={g[0]} x2={g[0]} stroke="#475569" strokeWidth={1.5} /><line y1={g[1] - 3.5} y2={g[1] + 3.5} x1={g[0] + dx * 3} x2={g[0] + dx * 3} stroke="#475569" strokeWidth={1.5} /></>}
+    </>
+  }
+  const nx = t.loai === "dtd" ? (t.huong === "d" ? cx + 10 : cx) : t.x + (t.ngang ? (t.nhan === "p" ? -4 : 4) : lx)
+  const ny = t.loai === "dtd" ? (t.huong === "d" ? cy + 4 : cy - 9) : t.ngang ? t.y - 12 : t.y + 4
+  const na = t.loai === "dtd" ? (t.huong === "d" ? "start" : "middle") : t.ngang ? (t.nhan === "p" ? "start" : "end") : anchor
+  return (
+    <g className={cn("cursor-pointer", moi && "animate-pulse")} onClick={onBam}>
+      <title>{`${tenTB(t.id)} – đang ${dong ? "đóng" : "mở"}. Bấm để ${dong ? "mở" : "đóng"}`}</title>
+      {hinh}
+      <text x={nx} y={ny} textAnchor={na} fontSize={t.loai === "mc" ? 12 : 10} fontWeight={t.loai === "mc" ? 700 : 500} fill="#1e293b">{ten}</text>
+      <circle cx={cx} cy={cy} r={12} fill="#fff" fillOpacity={0} />
+    </g>
+  )
+}
+
+function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai: () => void }) {
+  const cd = CAI_DAT_MAC_DINH
+  const hdTen = (id: string) => p.kb.hanhDong.find((h) => h.id === id)?.ten ?? id
+  const lam = p.log.filter((x) => x.loai !== "nn")
+  return (
+    <div className="space-y-4">
+      <Card>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+          <div>
+            <CardTitle>{p.kb.ten}</CardTitle>
+            <p className="text-muted-foreground text-[13px]">Trường hợp: {p.th.ten} · Nguồn: {p.th.nguon}</p>
+          </div>
+          <div className="flex gap-2 print:hidden">
+            <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
+            <Button onClick={onLai}><RotateCcw className="size-4" />Làm lại</Button>
+          </div>
+        </CardHeader>
+        <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className={cn("rounded-lg p-3 text-center", kq.dat ? "bg-green-100 text-green-900" : "bg-red-100 text-red-900")}>
+            <p className="text-[13px]">Tổng điểm</p><p className="text-3xl font-bold">{kq.tong}</p><p className="font-semibold">{kq.dat ? "Đạt" : "Không đạt"} (từ {cd.dat})</p>
+          </div>
+          <Diem ten="Trình tự bước" d={kq.trinhTu} max={cd.trinhTu} chu={`${kq.buocDung}/${kq.buocChuan} bước đúng thứ tự${kq.bay.length ? ` · ${kq.bay.length} bước bẫy` : ""}${kq.nguyenNhanDung ? "" : " · sai nguyên nhân"}`} />
+          <Diem ten="Thao tác sơ đồ" d={kq.thaoTac} max={cd.thaoTac} chu={`${kq.ttDung}/${kq.ttChuan} thao tác đúng thứ tự${kq.saiTB.length ? ` · ${kq.saiTB.length} thao tác sai` : ""}`} />
+          <Diem ten="Thời gian" d={kq.thoiGian} max={cd.thoiGian} chu={`Tổng ${fmtGiay(kq.tongGiay)} · chuẩn ${p.kb.thoiGianChuan} phút`} />
+          <div className="rounded-lg border p-3 text-[13px]">
+            <p>Phản hồi: <b>{kq.phanHoi === null ? "—" : `${Math.round(kq.phanHoi)} giây`}</b></p>
+            <p className="mt-1">Nguyên nhân chọn: <b>{kq.nguyenNhanChon ?? "Chưa chọn"}</b></p>
+            <Badge className={cn("mt-1", kq.nguyenNhanDung ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")}>{kq.nguyenNhanDung ? "Đúng nhóm tín hiệu" : "Sai"}</Badge>
+          </div>
+        </CardContent>
+      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card className="gap-3">
+          <CardHeader><CardTitle className="text-base">Quy trình chuẩn</CardTitle></CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader><TableRow><TableHead className="w-8">#</TableHead><TableHead>Bước</TableHead><TableHead>Nguồn</TableHead><TableHead className="w-16">Bạn</TableHead></TableRow></TableHeader>
+              <TableBody>
+                {p.th.buoc.map((b, i) => {
+                  const coLam = laTT(b) ? lam.some((x) => x.loai === "tt" && x.tb === b.tb && x.tt === b.tt) : lam.some((x) => x.loai === "hd" && x.hd === b.hd)
+                  return (
+                    <TableRow key={i}>
+                      <TableCell>{i + 1}</TableCell>
+                      <TableCell className="whitespace-normal">{laTT(b) ? <b>{`${b.tt === "dong" ? "Đóng" : "Mở"} ${tenTB(b.tb)}`}</b> : hdTen(b.hd)}</TableCell>
+                      <TableCell className="text-muted-foreground text-[12px] whitespace-normal">{b.nguon}</TableCell>
+                      <TableCell>{coLam ? <Badge className="bg-green-100 text-green-800">Có</Badge> : <Badge className="bg-red-100 text-red-800">Thiếu</Badge>}</TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+        <Card className="gap-3">
+          <CardHeader><CardTitle className="text-base">Thao tác của bạn</CardTitle></CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader><TableRow><TableHead className="w-16">Giờ</TableHead><TableHead>Thao tác</TableHead><TableHead className="w-24">Đánh giá</TableHead></TableRow></TableHeader>
+              <TableBody>
+                {p.log.map((x, i) => {
+                  const laBay = x.loai === "hd" && p.kb.hanhDong.find((h) => h.id === x.hd)?.bay
+                  const sai = x.loai === "tt" && kq.saiTB.includes(x)
+                  return (
+                    <TableRow key={i} className={cn((laBay || sai) && "bg-red-50")}>
+                      <TableCell className="font-mono">{fmtGiay(x.s)}</TableCell>
+                      <TableCell className="whitespace-normal">{x.text}{x.loai === "tt" && x.viPham && <span className="block text-[12px] text-red-700">Vi phạm liên động: {x.viPham}</span>}</TableCell>
+                      <TableCell>{laBay ? <Badge className="bg-red-100 text-red-800">Bước bẫy</Badge> : sai ? <Badge className="bg-red-100 text-red-800">Sai</Badge> : null}</TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  )
+}
+
+function Diem({ ten, d, max, chu }: { ten: string; d: number; max: number; chu: string }) {
+  return (
+    <div className="rounded-lg border p-3">
+      <p className="text-[13px]">{ten}</p>
+      <p className="text-2xl font-bold">{d}<span className="text-muted-foreground text-base font-normal">/{max}</span></p>
+      <p className="text-muted-foreground text-[12px]">{chu}</p>
+    </div>
+  )
+}
