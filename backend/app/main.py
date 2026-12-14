@@ -674,9 +674,12 @@ app.include_router(bs)
 def frontend(path: str):
     if path == "api" or path.startswith("api/"):
         raise HTTPException(404, "Không tìm thấy")
+    # index.html luôn hỏi lại máy chủ, để trình duyệt nhận ngay bản mới sau mỗi lần cập nhật;
+    # file trong assets/ có mã riêng trong tên nên được giữ lâu
     file = (DIST / path).resolve()
-    if file.is_file() and file.is_relative_to(DIST):
-        return FileResponse(file)
+    if file.is_file() and file.is_relative_to(DIST) and file.name != "index.html":
+        giu = "public, max-age=31536000, immutable" if path.startswith("assets/") else "no-cache"
+        return FileResponse(file, headers={"Cache-Control": giu})
     if (DIST / "index.html").is_file():
-        return FileResponse(DIST / "index.html")
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
     raise HTTPException(404, "Giao diện chưa được build")
