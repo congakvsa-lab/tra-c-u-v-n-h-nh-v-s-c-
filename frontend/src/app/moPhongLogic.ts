@@ -3,8 +3,10 @@
 
 export type TT = "dong" | "mo"
 export type CoRele = { tu: string; co: string }
+/** Trạng thái máy phát: đang phát, không chạy, dừng sự cố */
+export type TTMayPhat = "chay" | "dung" | "su-co"
 /** Một mốc diễn biến: sau t giây kể từ lúc bắt đầu */
-export type Moc = { t: number; co?: CoRele[]; canhBao?: string[]; coi?: boolean; doi?: Record<string, TT>; so?: Record<string, number> }
+export type Moc = { t: number; co?: CoRele[]; canhBao?: string[]; coi?: boolean; doi?: Record<string, TT>; so?: Record<string, number>; mayPhat?: Record<string, TTMayPhat> }
 export type HanhDong = { id: string; ten: string; ketQua?: string; bay?: boolean }
 /** Một bước chuẩn: hoặc một hành động (hd), hoặc một thao tác thiết bị (tb, tt) */
 export type Buoc = { hd: string; nguon?: string } | { tb: string; tt: TT; nguon?: string }
@@ -23,7 +25,7 @@ export type TruongHop = {
 export type ThongSo = { ma: string; ten: string; donVi: string }
 export type KichBan = {
   id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: "DN4"; nguon: string
-  banDau: { tt: Record<string, TT>; so: Record<string, number>; ghiChu: string[] }
+  banDau: { tt: Record<string, TT>; so: Record<string, number>; ghiChu: string[]; mayPhat?: Record<string, TTMayPhat> }
   thongSo: ThongSo[]
   dienBien: Moc[]
   hanhDong: HanhDong[]

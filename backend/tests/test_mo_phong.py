@@ -38,6 +38,9 @@ def test_kich_ban_mau_c33(client):
     assert "APR6 (CB271) BFR TRIPED" in m4["canhBao"] and m4["coi"]
     assert m4["doi"] == {"273": "mo", "274": "mo", "901": "mo", "QFB1": "mo", "FCB1": "mo"}
     assert any(m.get("so", {}).get("H1.P") == 0 for m in kb["dienBien"])
+    # máy phát: ban đầu cả hai đang phát; khi H1 về 0 thì chuyển dừng sự cố
+    assert kb["banDau"]["mayPhat"] == {"H1": "chay", "H2": "chay"}
+    assert next(m for m in kb["dienBien"] if m.get("so", {}).get("H1.P") == 0)["mayPhat"] == {"H1": "su-co"}
     assert [t["id"] for t in kb["truongHop"]] == ["th1", "th2", "th3-1"]
     assert client.get("/api/mo-phong/kich-ban/khong-co").status_code == 404
 

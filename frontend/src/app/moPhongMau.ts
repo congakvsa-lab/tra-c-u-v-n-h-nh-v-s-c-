@@ -15,6 +15,7 @@ export const KB_50BF_271: KichBan = {
   banDau: {
     tt: trangThaiThuong(),
     so: { "H1.P": 170, "H2.P": 170 },
+    mayPhat: { H1: "chay", H2: "chay" },
     ghiChu: [
       "Tổ máy H1 phát 170 MW, H2 phát 170 MW.",
       "Tự dùng TD91 cấp cho TC I, TD92 cấp cho TC II.",
@@ -35,7 +36,7 @@ export const KB_50BF_271: KichBan = {
       coi: true,
       doi: { "273": "mo", "274": "mo", "901": "mo", QFB1: "mo", FCB1: "mo" },
     },
-    { t: 8, canhBao: ["H1 đang tự dừng sự cố"], so: { "H1.P": 0 } },
+    { t: 8, canhBao: ["H1 đang tự dừng sự cố"], so: { "H1.P": 0 }, mayPhat: { H1: "su-co" } },
     { t: 10, canhBao: ["MC 271 chỉ thị đóng"] },
   ],
   hanhDong: [

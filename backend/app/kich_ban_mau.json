@@ -80,7 +80,11 @@
      "Tự dùng TD91 cấp cho TC I, TD92 cấp cho TC II.",
      "ĐD 470-E54 (ĐL Gia Nghĩa) cấp điện cho ĐZ 22kV, đập tràn, CNN, TC III.",
      "MC trạm 271, 272, 273, 274 đóng."
-    ]
+    ],
+    "mayPhat": {
+     "H1": "chay",
+     "H2": "chay"
+    }
    },
    "thongSo": [
     {
@@ -156,6 +160,9 @@
      ],
      "so": {
       "H1.P": 0
+     },
+     "mayPhat": {
+      "H1": "su-co"
      }
     },
     {

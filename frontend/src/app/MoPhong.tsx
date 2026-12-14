@@ -13,7 +13,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
-import { NHOM_KB, dienBienDayDu, fmtGiay, laTT, type CaiDat, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TruongHop } from "./moPhongLogic"
+import { NHOM_KB, dienBienDayDu, fmtGiay, laTT, type CaiDat, type CoRele, type TTMayPhat, type KetQua, type KichBan, type NhatKy, type TT, type TruongHop } from "./moPhongLogic"
 import { CHINH_LUU, DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string }
@@ -27,9 +27,21 @@ const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
 
 type Phien = {
   kb: KichBan; th: TruongHop; batDau: number
-  tt: Record<string, TT>; so: Record<string, number>
+  tt: Record<string, TT>; so: Record<string, number>; mf: Record<string, TTMayPhat>
   co: CoRele[]; canhBao: { s: number; t: string }[]; coi: boolean; coiLuc: number | null
   daPhat: number; log: NhatKy[]; doiLuc: Record<string, number>; thuTuHD: string[]
+}
+
+/** Trạng thái máy phát lúc bắt đầu: kịch bản ghi thì theo kịch bản, không ghi thì có công suất là đang phát */
+const mayPhatBanDau = (k: KichBan): Record<string, TTMayPhat> => {
+  const mf: Record<string, TTMayPhat> = {}
+  for (const h of ["H1", "H2"]) mf[h] = (k.banDau.so[`${h}.P`] ?? 0) > 0 ? "chay" : "dung"
+  return { ...mf, ...(k.banDau.mayPhat ?? {}) }
+}
+const MAU_MF: Record<TTMayPhat, { nen: string; chu: string; ten: string }> = {
+  chay: { nen: "#dc2626", chu: "#fff", ten: "đang phát" },
+  dung: { nen: "#16a34a", chu: "#fff", ten: "không chạy" },
+  "su-co": { nen: "#facc15", chu: "#0f172a", ten: "dừng sự cố" },
 }
 
 const tron = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
@@ -84,6 +96,7 @@ export function MoPhong() {
           if (m.coi) { n.coi = true; n.coiLuc ??= m.t }
           Object.entries(m.doi ?? {}).forEach(([k, v]) => { n.tt[k] = v; n.doiLuc[k] = Date.now() })
           Object.assign(n.so, m.so ?? {})
+          n.mf = { ...n.mf, ...(m.mayPhat ?? {}) }
         }
         return n
       })
@@ -95,7 +108,7 @@ export function MoPhong() {
     const th = k.truongHop[Math.floor(Math.random() * k.truongHop.length)]
     setKq(null); setBay(0)
     setP({
-      kb: k, th, batDau: Date.now(), tt: { ...k.banDau.tt }, so: { ...k.banDau.so }, co: [], canhBao: [], coi: false, coiLuc: null,
+      kb: k, th, batDau: Date.now(), tt: { ...k.banDau.tt }, so: { ...k.banDau.so }, mf: mayPhatBanDau(k), co: [], canhBao: [], coi: false, coiLuc: null,
       daPhat: 0, log: [], doiLuc: {}, thuTuHD: tron(k.hanhDong.map((h) => h.id)),
     })
   }
@@ -190,7 +203,12 @@ export function MoPhong() {
       {p && !kq && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-4">
-            <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} doiLuc={p.doiLuc} onBam={(t) => void bamTB(t)} /></CardContent></Card>
+            <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => void bamTB(t)} />
+              <p className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 px-2 pb-1 text-[12px]">
+                <span><span className="mr-1 inline-block size-2.5 rounded-sm bg-red-600 align-middle" />Đóng</span>
+                <span><span className="mr-1 inline-block size-2.5 rounded-sm bg-green-600 align-middle" />Mở</span>
+                {(Object.keys(MAU_MF) as TTMayPhat[]).map((k) => <span key={k}><span className="mr-1 inline-block size-2.5 rounded-full align-middle" style={{ background: MAU_MF[k].nen }} />Máy phát {MAU_MF[k].ten}</span>)}
+              </p></CardContent></Card>
             <div className="grid gap-4 lg:grid-cols-2">
               <Card className="gap-3">
                 <CardHeader><CardTitle className="text-base">Hành động</CardTitle></CardHeader>
@@ -282,7 +300,7 @@ function TinhHuong({ kb }: { kb: KichBan }) {
   )
 }
 
-export function SoDo({ tt, doiLuc, onBam }: { tt: Record<string, TT>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void }) {
+export function SoDo({ tt, mf = {}, doiLuc, onBam }: { tt: Record<string, TT>; mf?: Record<string, TTMayPhat>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void }) {
   const mauDay = { cao: "#1e40af", ha: "#2563eb", td: "#d97706" }
   return (
     <svg viewBox="0 0 1000 780" className="w-full select-none" role="img" aria-label="Sơ đồ một sợi Nhà máy Đồng Nai 4">
@@ -293,7 +311,7 @@ export function SoDo({ tt, doiLuc, onBam }: { tt: Record<string, TT>; doiLuc: Re
           <text x={b.nhanPhai ? b.x2 + 6 : b.x1 - 6} y={b.y + 4} textAnchor={b.nhanPhai ? "start" : "end"} fontSize={12} fontWeight={700} fill="#1e3a8a">{b.ten}</text>
         </g>
       ))}
-      {KHOI.map((k) => <KhoiSvg key={k.ten} k={k} />)}
+      {KHOI.map((k) => <KhoiSvg key={k.ten} k={k} mf={mf[k.ten]} />)}
       {CHINH_LUU.map((c) => <polygon key={c.x} points={`${c.x - 6},${c.y - 5} ${c.x + 6},${c.y - 5} ${c.x},${c.y + 5}`} fill="white" stroke="#0f172a" strokeWidth={1.3}><title>Bộ chỉnh lưu kích từ</title></polygon>)}
       {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 11 : 12} fontWeight={600} fill="#334155">{n.t}</text>)}
       {THIET_BI.map((t) => <TBSvg key={t.id} t={t} tt={tt[t.id] ?? "mo"} moi={Date.now() - (doiLuc[t.id] ?? 0) < 4000} onBam={() => onBam(t)} />)}
@@ -301,13 +319,19 @@ export function SoDo({ tt, doiLuc, onBam }: { tt: Record<string, TT>; doiLuc: Re
   )
 }
 
-function KhoiSvg({ k }: { k: (typeof KHOI)[number] }) {
+function KhoiSvg({ k, mf }: { k: (typeof KHOI)[number]; mf?: TTMayPhat }) {
   const c = "#1e293b"
   return (
     <g>
       {k.loai === "mba" && <><circle cx={k.x} cy={k.y - 9} r={12} fill="white" stroke={c} strokeWidth={1.5} /><circle cx={k.x} cy={k.y + 9} r={12} fill="none" stroke={c} strokeWidth={1.5} /></>}
       {k.loai === "td" && <><circle cx={k.x} cy={k.y - 6} r={8} fill="white" stroke={c} strokeWidth={1.3} /><circle cx={k.x} cy={k.y + 6} r={8} fill="none" stroke={c} strokeWidth={1.3} /></>}
-      {k.loai === "mf" && <><circle cx={k.x} cy={k.y} r={18} fill="white" stroke={c} strokeWidth={1.8} /><text x={k.x} y={k.y + 6} textAnchor="middle" fontSize={18}>~</text></>}
+      {k.loai === "mf" && (
+        <g>
+          <title>{`${k.ten} – ${MAU_MF[mf ?? "dung"].ten}`}</title>
+          <circle cx={k.x} cy={k.y} r={18} fill={mf ? MAU_MF[mf].nen : "white"} stroke={c} strokeWidth={1.8} className={cn(mf === "su-co" && "animate-pulse")} />
+          <text x={k.x} y={k.y + 6} textAnchor="middle" fontSize={18} fill={mf ? MAU_MF[mf].chu : c}>~</text>
+        </g>
+      )}
       {k.loai === "diesel" && <><circle cx={k.x} cy={k.y} r={10} fill="white" stroke={c} strokeWidth={1.5} /><text x={k.x} y={k.y + 4} textAnchor="middle" fontSize={11} fontWeight={700}>D</text></>}
       {/* H2 ghi tên bên trái để chừa chỗ cho cuộn dây rô to bên phải */}
       <text x={k.loai === "mf" ? (k.x > 500 ? k.x - 24 : k.x + 24) : k.x + (k.loai === "mba" ? 18 : 12)} y={k.y + 4} textAnchor={k.loai === "mf" && k.x > 500 ? "end" : "start"} fontSize={k.loai === "mf" || k.loai === "mba" ? 14 : 10} fontWeight={700} fill="#0f172a">{k.ten}</text>
