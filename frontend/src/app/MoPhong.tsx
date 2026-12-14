@@ -203,12 +203,7 @@ export function MoPhong() {
       {p && !kq && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-4">
-            <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => void bamTB(t)} />
-              <p className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 px-2 pb-1 text-[12px]">
-                <span><span className="mr-1 inline-block size-2.5 rounded-sm bg-red-600 align-middle" />Đóng</span>
-                <span><span className="mr-1 inline-block size-2.5 rounded-sm bg-green-600 align-middle" />Mở</span>
-                {(Object.keys(MAU_MF) as TTMayPhat[]).map((k) => <span key={k}><span className="mr-1 inline-block size-2.5 rounded-full align-middle" style={{ background: MAU_MF[k].nen }} />Máy phát {MAU_MF[k].ten}</span>)}
-              </p></CardContent></Card>
+            <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => void bamTB(t)} /></CardContent></Card>
             <div className="grid gap-4 lg:grid-cols-2">
               <Card className="gap-3">
                 <CardHeader><CardTitle className="text-base">Hành động</CardTitle></CardHeader>
