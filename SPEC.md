@@ -21,6 +21,8 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 - F13. Tra cứu báo cáo sự cố: lọc theo năm, tháng (theo ngày xảy ra sự cố), theo nhà máy và tổ máy; gõ tìm chữ bất kỳ, có dấu hay không dấu đều được, tìm trong tên, thiết bị và toàn bộ nội dung báo cáo.
 - F14. Đọc báo cáo ngay trên web: PDF hiện đúng như bản in; Word hiện phần chữ và bảng (ảnh trong file Word không hiện). Có nút "Tải bản gốc" tải về đúng file đã đưa lên.
 - F15. Xóa báo cáo: ai cũng xóa được, có hỏi lại trước khi xóa; xóa là mất hẳn cả file.
+- F16. Tra cứu điều kiện liên động thiết bị (Trạm 220kV Đồng Nai 3, Đồng Nai 4): gõ tên thiết bị (ví dụ "271", "271-14", "901-05"), gõ một phần cũng được. Mỗi thiết bị hiện từng thao tác (Đóng – từ xa, Đóng – tại chỗ, Mở, Đóng/ mở) và điều kiện liên động cần có. Tên thiết bị trong điều kiện bấm vào được để chuyển sang thiết bị đó (nếu thiết bị đó có dòng riêng trong bảng).
+- F17. Sửa bảng liên động trong Biên soạn (cần PIN): thêm, sửa, xóa từng dòng (thiết bị, thao tác, điều kiện, ghi chú); xóa có hỏi lại. Tra cứu thấy thay đổi ngay.
 - F11. Mã QR: in mã cho từng cặp tổ máy và hệ thống (ví dụ "H1 – Điều tốc"), và cho từng hệ thống của nhóm Chung. Quét bằng camera điện thoại thì mở ra danh sách sự cố của thiết bị đó.
 
 ## Dữ liệu
@@ -56,6 +58,11 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 | | Nội dung chữ | Tự lấy | Chữ đọc ra từ file, dùng để tìm và để hiện file Word trên web |
 | | Người tải lên, ngày tải lên | Ngày: tự ghi | Người tải lên gõ tên nếu muốn |
 | Cài đặt | Mã PIN biên soạn | Có | Đổi được trong phần Biên soạn |
+| Liên động thiết bị | Thiết bị | Có | Ví dụ "271", "271-14", "901-05" |
+| | Thao tác | Có | Đóng – từ xa / Đóng – tại chỗ / Mở / Đóng/ mở |
+| | Điều kiện liên động | Không có thì ghi "Không" | Mỗi điều kiện một dòng, dạng "danh sách thiết bị: trạng thái" (ví dụ "271-1, 271-4: đóng") hoặc lời (ví dụ "Máy phát H1 không điện") |
+| | Loại thiết bị | Tự tính, sửa được | Máy cắt (tên không có gạch nối, ví dụ 271), Dao cách ly (sau gạch nối 1 chữ số, ví dụ 271-1), Dao tiếp địa (sau gạch nối 2 chữ số, ví dụ 271-14, 901-05, 273-76) |
+| | Ghi chú, thứ tự | Không | Thứ tự như bảng gốc |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -66,6 +73,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M2. **Sự cố** (mở từ M1 hoặc từ mã QR): tên, nhãn mức, nút "Xem bản gốc", rồi các mục theo F3. Mục "Xử lý ngay" luôn mở sẵn và chữ to; các mục khác thu gọn được.
 - M3. **Biên soạn** (nhập PIN): ba thẻ. Thẻ "Sự cố": danh sách mọi sự cố, lọc theo trạng thái và hệ thống, có số dòng cần chú ý; nút chính "AI soạn từ PDF" và nút "Thêm sự cố". Thẻ "Tài liệu gốc": danh sách file PDF và nút tải lên. Thẻ "Mã QR và cài đặt": sửa danh mục hệ thống, xem và in mã QR, đổi mã PIN, sửa số ngày nhắc cập nhật (R6).
 - M5. **Báo cáo sự cố** (menu TÀI LIỆU → Báo cáo sự cố): ô tìm ở trên; hàng lọc Năm, Tháng, Tổ máy và nút "Thiếu thông tin" (ẩn khi không có báo cáo nào thiếu); nút chính "Tải báo cáo lên". Danh sách mỗi dòng gồm tên, số văn bản, ngày xảy ra, thiết bị, tổ máy, loại file (PDF/Word), nhãn "Thiếu thông tin" nếu có. Bấm vào một báo cáo thì bên phải (trên điện thoại: trang riêng) hiện thông tin (sửa được), nút "Tải bản gốc", nút "Xóa", và nội dung báo cáo để đọc.
+- M6. **Liên động thiết bị** (menu TÀI LIỆU → Liên động thiết bị): ô tìm tên thiết bị ở trên; dưới tiêu đề là dòng nguồn tài liệu chữ nhỏ màu xám. Thiết bị chia 3 nhóm thu gọn hoặc mở ra được: Máy cắt, Dao cách ly, Dao tiếp địa. Mỗi nhóm là một bảng gọn, mỗi thiết bị một hàng, tên có kèm loại (ví dụ "Máy cắt 271", "DCL 271-1", "DTĐ 271-14"). Nhóm Máy cắt có 3 cột Đóng – từ xa / Đóng – tại chỗ / Mở; hai nhóm còn lại một cột "Điều kiện để đóng/ mở". Mã thiết bị trong điều kiện là nút bo tròn, bấm thì tìm thiết bị đó; trạng thái là nhãn màu: đóng màu đỏ, mở màu xanh lá. Không có điều kiện thì ghi "—" màu xám. Khi gõ tìm, chỉ hiện hàng khớp, thiết bị trùng tên đúng được tô nền. Trong M3 có thêm thẻ "Liên động" để sửa bảng.
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
 
 ## Quy tắc kiểm tra
@@ -90,6 +98,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Người duyệt: người biên soạn soát từng sự cố ở M4 và bấm Duyệt. Trước khi duyệt, bản nháp không hiện ở phần Tra cứu.
 
 ## Ghi chú kỹ thuật
+- Bảng liên động `interlock.pdf`: 3 trang, bản đánh máy có lớp chữ, 46 thiết bị, 54 dòng thao tác. Chép một lần vào ứng dụng bằng tay (không cần AI); sau đó sửa trong Biên soạn.
 - File mẫu `QT-VH-09 (Lần 4).pdf`: 172 trang, **bản đánh máy có lớp chữ** (không phải bản scan) nên đọc chữ trực tiếp được, không cần nhận dạng ảnh. Mỗi trang lặp lại tiêu đề ("QUY TRÌNH VẬN HÀNH…", "Mã hiệu", "Trang/Tổng số"); phần này phải bỏ trước khi gửi cho AI và trước khi so nguồn ở R1. Một điều có thể kéo sang trang sau. Chữ tiếng Việt lấy ra từ PDF lưu dấu tách rời khỏi chữ cái (ví dụ "dâ`u"), nên phải chuẩn hóa về dạng dấu liền trước khi tìm kiếm, so nguồn (R1) và hiển thị.
 - Cấu trúc: Chương VII "Xử lý sự cố có mạch bảo vệ" gồm Điều 89–195, chia 8 nhóm (I–VIII; nhóm VIII gồm A. báo động về điện, B. báo động về cơ). Chương VIII "Xử lý các tình huống khẩn cấp" gồm Điều 196–204; Điều 196 chỉ là định nghĩa, không phải sự cố. Ứng với khoảng 115 sự cố.
 - Điều trong Chương VII theo khung a) Hiện tượng, b) Nguyên nhân, c) Xử lý. Điều trong Chương VIII chỉ có các bước đánh số, không có a/b/c.
@@ -103,6 +112,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Mã QR chứa địa chỉ ứng dụng kèm tổ máy và hệ thống. Camera điện thoại mở địa chỉ đó; nếu ứng dụng đã được lưu vào máy thì mở được cả khi không có mạng.
 
 ### Đã thống nhất với người dùng
+- Liên động: bảng dùng cho Trạm 220kV Đồng Nai 3, Đồng Nai 4. Khi chép đã sửa 3 chỗ bản gốc ghi nhầm: dòng 902-3 "901: mở" thành "902: mở"; dòng 274-7 "272-44" thành "271-44"; "tại chổ" thành "tại chỗ". Loại thiết bị xếp theo cách đánh số (không gạch nối: máy cắt; 1 chữ số sau gạch nối: dao cách ly; 2 chữ số: dao tiếp địa) đã được xác nhận. Trạng thái có màu theo quy ước SCADA: đóng đỏ, mở xanh lá (đã xác nhận). Đặt ở menu TÀI LIỆU; sửa trong Biên soạn có PIN; không hiện phần tra ngược (thiết bị khác cần thiết bị này).
 - Ngưỡng ghi theo nhà máy (ví dụ Điều 112 "ĐN3(55oC), ĐN4(70 oC)") giữ nguyên văn cả hai giá trị.
 - Lời các bước giữ nguyên văn quy trình, chỉ tách dòng và đánh số.
 - Lưu ý an toàn chỉ hiện khi quy trình có, hoặc khi người biên soạn bổ sung (ghi rõ "Bổ sung, không có trong quy trình gốc").
@@ -142,6 +152,12 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C24. Bấm Xóa báo cáo Word ở C23: hỏi lại; đồng ý thì báo cáo biến khỏi danh sách và tìm "cau chi" chỉ còn ra báo cáo PDF.
 - [ ] C25. Tải một file .doc đời cũ hoặc một ảnh: không lưu, báo lý do và cách lưu sang .docx.
 
+- [ ] C26. Mở Liên động thiết bị: có 3 nhóm Máy cắt (4), Dao cách ly (16), Dao tiếp địa (26). Gõ "271": hàng đầu là "Máy cắt 271" (tô nền) với 3 cột: Đóng – từ xa "271-1, 271-4: đóng"; Đóng – tại chỗ "271-1, 271-4: mở"; Mở "—".
+- [ ] C27. Gõ "271-14": thẻ đầu là 271-14 với thao tác Đóng/ mở, điều kiện "271-1, 273-1, 231-3: mở". Gõ "27" thì ra các thiết bị bắt đầu bằng 27 (271, 272, 273, 274, 271-1…).
+- [ ] C28. Thẻ 902-3 có điều kiện "902: mở"; thẻ 274-7 có "274-76, 271-44, 274-44: mở"; không còn chữ "tại chổ". Bảng đủ 46 thiết bị, 54 dòng.
+- [ ] C29. Ở thẻ 271 bấm "271-1" trong điều kiện: chuyển sang thẻ 271-1. Bấm "QFB1" hoặc "901" (không có dòng riêng trong bảng) thì không chuyển trang, chỉ là chữ thường.
+- [ ] C30. Chưa nhập PIN thì không sửa được bảng. Trong Biên soạn sửa điều kiện của 271-15 thành "271-1, 271-4, 273-1: mở" rồi lưu: tra 271-15 thấy điều kiện mới. Xóa dòng có hỏi lại.
+
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -155,7 +171,11 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - Chức năng: F12, F13, F14, F15
 - Hoàn thành khi: C18, C19, C20, C21, C22, C23, C24, C25
 
-### GĐ4. Dùng không mạng trên điện thoại và mã QR
+### GĐ4. Tra cứu liên động thiết bị
+- Chức năng: F16, F17
+- Hoàn thành khi: C26, C27, C28, C29, C30
+
+### GĐ5. Dùng không mạng trên điện thoại và mã QR
 - Chức năng: F10, F11
 - Hoàn thành khi: C15, C16, C17
 
@@ -166,3 +186,5 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - Tra cứu các phần vận hành (Chương III–VI: khởi động, dừng máy, vận hành phụ dịch), thông số kỹ thuật (Chương II), phụ lục sơ đồ.
 - Báo cáo sự cố: đọc chữ trong bản scan, bản chụp; gắn báo cáo với sự cố trong quy trình (ví dụ trang Điều 112 hiện "Báo cáo đã xảy ra"); xem file Word giống hệt bản in kèm ảnh; đưa báo cáo vào phần dùng không mạng.
 - Khi có quy trình lần ban hành mới: so sánh với lần cũ và chỉ ra sự cố nào thay đổi.
+- Diễn tập sự cố (sắp xếp trình tự xử lý, kịch bản theo thời gian, Cần ôn lại, tổng hợp kết quả): người dùng đang nghiên cứu lại. Bản nháp đặc tả lưu ở docs/dien-tap-nhap.md.
+- Liên động: bảng liên động của tổ máy, đập tràn; kiểm tra phiếu thao tác theo trình tự.
