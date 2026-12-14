@@ -158,7 +158,7 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C28. Thẻ 902-3 có điều kiện "902: mở"; thẻ 274-7 có "274-76, 271-44, 274-44: mở"; không còn chữ "tại chổ". Bảng đủ 46 thiết bị, 54 dòng.
 - [ ] C29. Ở thẻ 271 bấm "271-1" trong điều kiện: chuyển sang thẻ 271-1. Bấm "901" hoặc "902" (không có dòng riêng trong bảng nào) thì không có gì xảy ra.
 - [ ] C30. Chưa nhập PIN thì không sửa được bảng. Trong Biên soạn sửa điều kiện của 271-15 thành "271-1, 271-4, 273-1: mở" rồi lưu: tra 271-15 thấy điều kiện mới. Xóa dòng có hỏi lại.
-- [ ] C31. Bấm nút "Tự dùng (14)": thấy Máy cắt (12: 483, 485, QFB1–QFB10) và Dao cách ly (2: 941-3, 942-3); dòng nguồn đổi thành bảng tự dùng. 483 có ghi chú "483: Đồng Nai 3", cột Đóng – từ xa/ tại chỗ "483-38 phải mở và 483 phải mở và QFB4 phải đóng". 485 có "QFB7 hoặc QFB8 phải đóng". QFB5 ghi "QFB1, QFB9 phải mở hoặc QFB2, QFB10 phải mở". QFB4 có hai dòng "Đồng Nai 3: 483, 483-38 phải mở" và "Đồng Nai 4: 485, QFB3 phải mở".
+- [ ] C31. Bấm nút "Tự dùng (14)": thấy Máy cắt (12: 483, 485, QFB1–QFB10) và Dao cách ly (2: 941-3, 942-3); dòng nguồn đổi thành bảng tự dùng. 483 hiện là "483 (ĐN3)", 485 là "485 (ĐN4)", cột Đóng – từ xa/ tại chỗ "483-38 phải mở và 483 phải mở và QFB4 phải đóng". 485 có "QFB7 hoặc QFB8 phải đóng". QFB5 ghi "QFB1, QFB9 phải mở hoặc QFB2, QFB10 phải mở". QFB4 có hai dòng "Đồng Nai 3: 483, 483-38 phải mở" và "Đồng Nai 4: 485, QFB3 phải mở".
 - [ ] C32. Gõ "941-3": kết quả có cả "Bảng Trạm 220kV" và "Bảng Tự dùng", mỗi bảng một dòng 941-3 với "QFB1 phải mở và 941-38 phải mở". Ở bảng Trạm 220kV bấm "QFB1" thì tìm ra QFB1 ở bảng Tự dùng.
 
 ## Giai đoạn

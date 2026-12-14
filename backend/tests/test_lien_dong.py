@@ -49,7 +49,7 @@ def test_bang_tu_dung(client):
     """C31"""
     data = _ds(client)
     d483 = _dong(data, "tu-dung", "483")[0]
-    assert d483["ghiChu"] == "483: Đồng Nai 3" and d483["dieuKien"] == ["483-38: mở", "483: mở", "QFB4: đóng"]
+    assert d483["ghiChu"] == "ĐN3" and d483["dieuKien"] == ["483-38: mở", "483: mở", "QFB4: đóng"]
     assert "QFB7 hoặc QFB8: đóng" in _dong(data, "tu-dung", "485")[0]["dieuKien"]
     assert _dong(data, "tu-dung", "QFB5")[0]["dieuKien"] == ["QFB1, QFB9: mở", "hoặc", "QFB2, QFB10: mở"]
     assert _dong(data, "tu-dung", "QFB4")[0]["dieuKien"] == ["[Đồng Nai 3] 483, 483-38: mở", "[Đồng Nai 4] 485, QFB3: mở"]
