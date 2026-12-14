@@ -143,3 +143,17 @@ class LienDong(Base):
     ghi_chu: Mapped[str | None] = mapped_column(String(300), nullable=True)
     thu_tu: Mapped[int] = mapped_column(Integer, default=0)
 
+
+
+class KichBanMoPhong(Base):
+    """Kịch bản mô phỏng sự cố (GĐ5): toàn bộ kịch bản lưu dạng JSON trong noi_dung; tên, nhóm chép ra cột để lọc"""
+    __tablename__ = "kich_ban_mo_phong"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ma: Mapped[str] = mapped_column(String(60), unique=True)
+    ten: Mapped[str] = mapped_column(String(300))
+    nhom: Mapped[int] = mapped_column(Integer)  # 1 Tổ máy; 2 MBA và Trạm 220kV; 3 Tự dùng
+    nha_may: Mapped[str] = mapped_column(String(10), default="DN4")
+    nguon: Mapped[str] = mapped_column(String(300), default="")
+    noi_dung: Mapped[dict] = mapped_column(JSON, default=dict)
+    thu_tu: Mapped[int] = mapped_column(Integer, default=0)
+    cap_nhat: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)

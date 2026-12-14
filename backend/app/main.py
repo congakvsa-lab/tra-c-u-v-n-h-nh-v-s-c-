@@ -14,7 +14,8 @@ from sqlalchemy.orm import Session
 
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import BaoCao, HeThong, LanSoan, LienDong, SuCo, TaiLieu
+from app.models import BaoCao, HeThong, KichBanMoPhong, LanSoan, LienDong, SuCo, TaiLieu
+from app import mo_phong
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -665,6 +666,98 @@ def xoa_lien_dong(ld_id: int, db: Session = Depends(get_db)):
     db.commit()
     return {"ok": True}
 
+
+
+# ---------- Mô phỏng sự cố – Đào tạo vận hành (GĐ5) ----------
+
+def _kb(db: Session, ma: str) -> KichBanMoPhong:
+    k = db.scalar(select(KichBanMoPhong).where(KichBanMoPhong.ma == ma))
+    if not k:
+        raise HTTPException(404, "Không tìm thấy kịch bản này")
+    return k
+
+
+def _th(kb: dict, th_id: str) -> dict:
+    th = next((x for x in kb["truongHop"] if x["id"] == th_id), None)
+    if not th:
+        raise HTTPException(404, "Không tìm thấy trường hợp này trong kịch bản")
+    return th
+
+
+@app.get("/api/mo-phong/kich-ban")
+def ds_kich_ban(db: Session = Depends(get_db)):
+    ds = db.scalars(select(KichBanMoPhong).order_by(KichBanMoPhong.nhom, KichBanMoPhong.thu_tu, KichBanMoPhong.id))
+    return {"nhom": mo_phong.NHOM_KB,
+            "kichBan": [{"id": k.ma, "ten": k.ten, "nhom": k.nhom, "nhaMay": k.nha_may, "nguon": k.nguon} for k in ds]}
+
+
+@app.get("/api/mo-phong/kich-ban/{ma}")
+def xem_kich_ban(ma: str, db: Session = Depends(get_db)):
+    return mo_phong.kb_json(_kb(db, ma))
+
+
+@app.get("/api/mo-phong/cai-dat")
+def xem_cai_dat_cham_diem(db: Session = Depends(get_db)):
+    return mo_phong.doc_cai_dat(db)
+
+
+class KiemTraLDIn(BaseModel):
+    kichBan: str
+    truongHop: str
+    tb: str
+    tt: Literal["dong", "mo"]
+    trangThai: dict[str, Literal["dong", "mo"]]
+
+
+@app.post("/api/mo-phong/lien-dong")
+def kiem_tra_lien_dong(b: KiemTraLDIn, db: Session = Depends(get_db)):
+    """R11: điều kiện liên động chưa thỏa khi đổi thiết bị tb sang tt, hoặc null"""
+    th = _th(mo_phong.kb_json(_kb(db, b.kichBan)), b.truongHop)
+    if b.tb in th.get("boQuaLD", []):
+        return {"viPham": None}
+    rows = [ld_json(d) for d in db.scalars(select(LienDong).order_by(LienDong.thu_tu, LienDong.id))]
+    return {"viPham": mo_phong.kiem_tra_ld(rows, b.tb, b.tt, b.trangThai)}
+
+
+class ChamDiemIn(BaseModel):
+    kichBan: str
+    truongHop: str
+    nhatKy: list[dict]
+    tongGiay: float
+    coiLuc: float | None = None
+
+
+@app.post("/api/mo-phong/cham-diem")
+def cham_diem(b: ChamDiemIn, db: Session = Depends(get_db)):
+    """R12: chấm điểm một lượt tập. Đợt này không lưu kết quả."""
+    kb = mo_phong.kb_json(_kb(db, b.kichBan))
+    th = _th(kb, b.truongHop)
+    for x in b.nhatKy:
+        if x.get("loai") not in ("hd", "tt", "nn") or not isinstance(x.get("s"), (int, float)):
+            raise HTTPException(400, "Nhật ký thao tác không hợp lệ")
+    return mo_phong.cham_diem(kb, th, b.nhatKy, b.tongGiay, b.coiLuc, mo_phong.doc_cai_dat(db))
+
+
+class CaiDatChamDiemIn(BaseModel):
+    trinhTu: float
+    thaoTac: float
+    thoiGian: float
+    dat: float
+    truSaiTB: float
+    truBay: float
+    truNguyenNhan: float
+
+
+@bs.put("/cai-dat-cham-diem")
+def sua_cai_dat_cham_diem(b: CaiDatChamDiemIn, db: Session = Depends(get_db)):
+    gt = b.model_dump()
+    if any(v < 0 or v > 100 for v in gt.values()):
+        raise HTTPException(400, "Mỗi con số phải từ 0 đến 100")
+    if abs(b.trinhTu + b.thaoTac + b.thoiGian - 100) > 1e-9:
+        raise HTTPException(400, "Trình tự + Thao tác + Thời gian phải bằng 100")
+    mo_phong.ghi_cai_dat(db, gt)
+    db.commit()
+    return gt
 
 app.include_router(bs)
 
