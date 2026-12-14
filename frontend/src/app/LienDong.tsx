@@ -100,7 +100,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                 <table className="w-full text-[14px]">
                   <thead className="bg-muted/60 text-left text-[13px]">
                     <tr>
-                      <th className="w-px py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
+                      <th className="w-px py-2 pr-6 pl-4 align-bottom leading-tight font-semibold">Thiết bị</th>
                       {l === "may-cat" ? <>{opMC.map((o) => <th key={o} className="w-px py-2 pr-6 pl-0 font-semibold whitespace-nowrap">{o}</th>)}<th /></> : <th className="py-2 pr-4 pl-0 font-semibold">Điều kiện để đóng/ mở</th>}
                     </tr>
                   </thead>
