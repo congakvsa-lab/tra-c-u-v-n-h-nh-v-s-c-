@@ -8,7 +8,6 @@ import { BaoCao } from "./BaoCao"
 import { LienDong } from "./LienDong"
 
 // Liên động thiết bị: mới là giao diện mẫu (dữ liệu thử), chỉ có trong bản mẫu `npm run mockup`, chưa vào bản chạy thật.
-const MAU = import.meta.env.MODE === "mockup"
 
 export const config: AppConfig = {
   name: "Tra cứu vận hành và sự cố",
@@ -20,9 +19,7 @@ export const config: AppConfig = {
     { id: "bien-soan", label: "Biên soạn", icon: FilePenLine, component: Editor, menuBottom: true },
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
     { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU", headerExtra: SyncStatus },
-    ...(MAU ? [
-      { id: "lien-dong", label: "Liên động thiết bị", icon: Link2, component: LienDong, menuGroup: "TÀI LIỆU" },
-    ] : []),
+    { id: "lien-dong", label: "Liên động thiết bị", icon: Link2, component: LienDong, menuGroup: "TÀI LIỆU" },
   ],
   variants: [{ id: "a", label: "Chia đôi danh sách", layout: "sidebar" }],
 }

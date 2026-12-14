@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { toast } from "sonner"
 import { FileUp, KeyRound, Lock, LogOut, MoreHorizontal, Pencil, Plus, RefreshCw, Search, Sparkles, TriangleAlert } from "lucide-react"
 import { AiDialog } from "./AiDialog"
+import { LienDongBienSoan } from "./LienDongBienSoan"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -88,10 +89,12 @@ function EditorBody() {
           <TabsTrigger value="su-co">Sự cố</TabsTrigger>
           <TabsTrigger value="tai-lieu">Tài liệu gốc</TabsTrigger>
           <TabsTrigger value="cai-dat">Hệ thống và cài đặt</TabsTrigger>
+          <TabsTrigger value="lien-dong">Liên động</TabsTrigger>
         </TabsList>
         <TabsContent value="su-co" className="pt-2"><IncidentsTab /></TabsContent>
         <TabsContent value="tai-lieu" className="pt-2"><DocsTab /></TabsContent>
         <TabsContent value="cai-dat" className="pt-2"><SettingsTab /></TabsContent>
+        <TabsContent value="lien-dong" className="pt-2"><LienDongBienSoan /></TabsContent>
       </Tabs>
     </div>
   )
