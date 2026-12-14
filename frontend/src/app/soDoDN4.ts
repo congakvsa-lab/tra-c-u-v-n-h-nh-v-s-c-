@@ -37,13 +37,15 @@ export const DAY: DayNoi[] = [
   // TC I – TC III qua QFB9, QFB7; TC II – TC III qua QFB10, QFB8
   { d: "M440 610 V700", mau: "td" }, { d: "M560 610 V700", mau: "td" },
   // nguồn TC III: Diesel qua QFB3, BFT01 qua QFB4 từ MC 485
-  { d: "M470 700 V745", mau: "td" }, { d: "M530 700 V745", mau: "td" },
-  { d: "M541 760 H660", mau: "td" },
+  { d: "M470 700 V740", mau: "td" }, { d: "M530 700 V736", mau: "td" },
+  // BFT01 nằm thẳng dưới QFB4; đường 22kV đi ra từ phía dưới máy biến áp, qua MC 485
+  { d: "M530 764 V772 H660", mau: "td" },
   // kích từ: đầu cực máy phát -> máy biến áp kích từ TE1 (TE2) -> FCB -> cuộn dây rô to
   { d: "M300 662 H235 V666", mau: "ha" }, { d: "M700 662 H765 V666", mau: "ha" },
-  { d: "M235 690 V745 H255", mau: "td" }, { d: "M765 690 V745 H745", mau: "td" },
-  { d: "M255 745 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 H290", mau: "td" },
-  { d: "M745 745 a5 5 0 0 0 -10 0 a5 5 0 0 0 -10 0 a5 5 0 0 0 -10 0 H710", mau: "td" },
+  // cuộn dây rô to dựng đứng cạnh máy phát
+  { d: "M235 690 V745 H264 V728", mau: "td" }, { d: "M765 690 V745 H736 V728", mau: "td" },
+  { d: "M264 728 a5 5 0 0 0 0 -10 a5 5 0 0 0 0 -10 a5 5 0 0 0 0 -10 V693", mau: "td" },
+  { d: "M736 728 a5 5 0 0 1 0 -10 a5 5 0 0 1 0 -10 a5 5 0 0 1 0 -10 V693", mau: "td" },
 ]
 
 export const KHOI: Khoi[] = [
@@ -53,8 +55,8 @@ export const KHOI: Khoi[] = [
   { loai: "mf", x: 700, y: 700, ten: "H2" },
   { loai: "td", x: 420, y: 560, ten: "TD91" },
   { loai: "td", x: 580, y: 560, ten: "TD92" },
-  { loai: "diesel", x: 470, y: 760, ten: "Diesel" },
-  { loai: "td", x: 530, y: 760, ten: "BFT01" },
+  { loai: "diesel", x: 470, y: 750, ten: "Diesel" },
+  { loai: "td", x: 530, y: 750, ten: "BFT01" },
   { loai: "td", x: 235, y: 678, ten: "TE1" },
   { loai: "td", x: 765, y: 678, ten: "TE2" },
 ]
@@ -65,7 +67,7 @@ export const CHINH_LUU: { x: number; y: number }[] = [{ x: 235, y: 701 }, { x: 7
 export const NHAN: { x: number; y: number; t: string; neo?: "start" | "middle" | "end"; nho?: boolean }[] = [
   { x: 470, y: 22, t: "ĐZ 273 – Đắk Nông I", neo: "middle" },
   { x: 860, y: 22, t: "ĐZ 274 – Đắk Nông II", neo: "middle" },
-  { x: 665, y: 764, t: "ĐZ 22kV 470-E54", neo: "start", nho: true },
+  { x: 665, y: 776, t: "ĐZ 22kV 470-E54", neo: "start", nho: true },
 ]
 
 export const THIET_BI: TBSoDo[] = [
@@ -107,7 +109,7 @@ export const THIET_BI: TBSoDo[] = [
   { id: "QFB9", loai: "mc", x: 440, y: 640 }, { id: "QFB7", loai: "mc", x: 440, y: 675 },
   { id: "QFB10", loai: "mc", x: 560, y: 640, nhan: "p" }, { id: "QFB8", loai: "mc", x: 560, y: 675, nhan: "p" },
   { id: "QFB3", loai: "mc", x: 470, y: 723 }, { id: "QFB4", loai: "mc", x: 530, y: 723, nhan: "p" },
-  { id: "485", loai: "mc", x: 610, y: 760, ngang: true, ten: "MC 485", nhan: "p" },
+  { id: "485", loai: "mc", x: 610, y: 772, ngang: true, ten: "MC 485", nhan: "p" },
 ]
 
 /** Trạng thái bình thường: máy cắt, dao cách ly đóng; dao tiếp địa mở; các máy cắt nối thanh cái tự dùng mở; Diesel không chạy */

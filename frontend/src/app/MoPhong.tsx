@@ -309,7 +309,8 @@ function KhoiSvg({ k }: { k: (typeof KHOI)[number] }) {
       {k.loai === "td" && <><circle cx={k.x} cy={k.y - 6} r={8} fill="white" stroke={c} strokeWidth={1.3} /><circle cx={k.x} cy={k.y + 6} r={8} fill="none" stroke={c} strokeWidth={1.3} /></>}
       {k.loai === "mf" && <><circle cx={k.x} cy={k.y} r={18} fill="white" stroke={c} strokeWidth={1.8} /><text x={k.x} y={k.y + 6} textAnchor="middle" fontSize={18}>~</text></>}
       {k.loai === "diesel" && <><circle cx={k.x} cy={k.y} r={10} fill="white" stroke={c} strokeWidth={1.5} /><text x={k.x} y={k.y + 4} textAnchor="middle" fontSize={11} fontWeight={700}>D</text></>}
-      <text x={k.loai === "mf" ? k.x + 24 : k.x + (k.loai === "mba" ? 18 : 12)} y={k.y + 4} fontSize={k.loai === "mf" || k.loai === "mba" ? 14 : 10} fontWeight={700} fill="#0f172a">{k.ten}</text>
+      {/* H2 ghi tên bên trái để chừa chỗ cho cuộn dây rô to bên phải */}
+      <text x={k.loai === "mf" ? (k.x > 500 ? k.x - 24 : k.x + 24) : k.x + (k.loai === "mba" ? 18 : 12)} y={k.y + 4} textAnchor={k.loai === "mf" && k.x > 500 ? "end" : "start"} fontSize={k.loai === "mf" || k.loai === "mba" ? 14 : 10} fontWeight={700} fill="#0f172a">{k.ten}</text>
       {k.phu && <text x={k.x + 18} y={k.y + 17} fontSize={9} fill="#64748b">{k.phu}</text>}
     </g>
   )
