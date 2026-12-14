@@ -114,7 +114,6 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 
 ## Cần xác nhận
 - Muốn dùng không mạng trên điện thoại thì địa chỉ ứng dụng phải là địa chỉ bảo mật (https). Trong mạng nội bộ, việc này cần bộ phận IT cấp chứng chỉ, hoặc cài một chứng chỉ tự tạo lên từng điện thoại một lần. Xem Ghi chú kỹ thuật.
-- Mô phỏng: kịch bản mẫu, tín hiệu khởi phát mình chọn là "RED670 Trip" (biên bản ghi "RED670 hoặc REL670 hoặc bảo vệ MBA T1"). Thời gian diễn biến rút gọn còn vài giây để tập.
 - Mô phỏng: trường hợp 3.2 (relay áp lực SF6 làm việc không chính xác) có hai nhánh tùy kết quả PXSC xử lý, nên chưa đưa vào kịch bản mẫu; người soạn thêm ở GĐ6.
 - Mô phỏng: các bước bẫy của kịch bản mẫu do mình đề xuất (ví dụ "Đóng lại MC 271 để thử", "Khởi động lại H1 ngay khi dừng xong", "Đóng lại MC 273, 274 trước khi cô lập MC 271"). Người soạn sửa được.
 
