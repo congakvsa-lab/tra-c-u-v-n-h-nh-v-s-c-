@@ -59,6 +59,9 @@ export const KHOI: Khoi[] = [
   { loai: "td", x: 765, y: 678, ten: "TE2" },
 ]
 
+/** Bộ chỉnh lưu kích từ (tam giác hở, mũi chỉ về phía rô to), nằm giữa TE và FCB */
+export const CHINH_LUU: { x: number; y: number }[] = [{ x: 235, y: 701 }, { x: 765, y: 701 }]
+
 export const NHAN: { x: number; y: number; t: string; neo?: "start" | "middle" | "end"; nho?: boolean }[] = [
   { x: 470, y: 22, t: "ĐZ 273 – Đắk Nông I", neo: "middle" },
   { x: 860, y: 22, t: "ĐZ 274 – Đắk Nông II", neo: "middle" },
@@ -90,12 +93,12 @@ export const THIET_BI: TBSoDo[] = [
   { id: "231-3", loai: "dcl", x: 300, y: 430 }, { id: "231-38", loai: "dtd", x: 300, y: 455, huong: "t" },
   { id: "901-38", loai: "dtd", x: 300, y: 545, huong: "t" }, { id: "901-3", loai: "dcl", x: 300, y: 570 },
   { id: "901", loai: "mc", x: 300, y: 610 }, { id: "901-05", loai: "dtd", x: 300, y: 645, huong: "t" },
-  { id: "FCB1", loai: "mc", x: 235, y: 718, ten: "FCB H1" },
+  { id: "FCB1", loai: "mc", x: 235, y: 724, ten: "FCB H1" },
   // T2 – H2
   { id: "232-3", loai: "dcl", x: 700, y: 430, nhan: "p" }, { id: "232-38", loai: "dtd", x: 700, y: 455, huong: "p" },
   { id: "902-38", loai: "dtd", x: 700, y: 545, huong: "p" }, { id: "902-3", loai: "dcl", x: 700, y: 570, nhan: "p" },
   { id: "902", loai: "mc", x: 700, y: 610, nhan: "p" }, { id: "902-05", loai: "dtd", x: 700, y: 645, huong: "p" },
-  { id: "FCB2", loai: "mc", x: 765, y: 718, ten: "FCB H2", nhan: "p" },
+  { id: "FCB2", loai: "mc", x: 765, y: 724, ten: "FCB H2", nhan: "p" },
   // tự dùng
   { id: "941-3", loai: "dcl", x: 360, y: 525, ngang: true }, { id: "941-38", loai: "dtd", x: 390, y: 525, huong: "d" },
   { id: "942-3", loai: "dcl", x: 640, y: 525, ngang: true, nhan: "p" }, { id: "942-38", loai: "dtd", x: 610, y: 525, huong: "d" },

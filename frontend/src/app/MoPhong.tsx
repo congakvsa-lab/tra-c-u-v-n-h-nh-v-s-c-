@@ -14,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { NHOM_KB, dienBienDayDu, fmtGiay, laTT, type CaiDat, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TruongHop } from "./moPhongLogic"
-import { DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
+import { CHINH_LUU, DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string }
 const TU_RELE: { ten: string; co: string[] }[] = [
@@ -294,6 +294,7 @@ export function SoDo({ tt, doiLuc, onBam }: { tt: Record<string, TT>; doiLuc: Re
         </g>
       ))}
       {KHOI.map((k) => <KhoiSvg key={k.ten} k={k} />)}
+      {CHINH_LUU.map((c) => <polygon key={c.x} points={`${c.x - 6},${c.y - 5} ${c.x + 6},${c.y - 5} ${c.x},${c.y + 5}`} fill="white" stroke="#0f172a" strokeWidth={1.3}><title>Bộ chỉnh lưu kích từ</title></polygon>)}
       {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 11 : 12} fontWeight={600} fill="#334155">{n.t}</text>)}
       {THIET_BI.map((t) => <TBSvg key={t.id} t={t} tt={tt[t.id] ?? "mo"} moi={Date.now() - (doiLuc[t.id] ?? 0) < 4000} onBam={() => onBam(t)} />)}
     </svg>
