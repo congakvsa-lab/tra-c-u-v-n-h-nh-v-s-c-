@@ -25,8 +25,19 @@
 - [x] F14, F15: Xem PDF/Word trên web, tải bản gốc, sửa thông tin, xóa
 - [x] Giao diện: nối trang Báo cáo sự cố với máy chủ
 
-## GĐ4. Tra cứu liên động thiết bị — đang làm
+## GĐ4. Tra cứu liên động thiết bị — xong
 - [x] Bảng liên động trong cơ sở dữ liệu, nạp sẵn 2 bảng (Trạm 220kV 54 dòng, Tự dùng 26 dòng), API tra cứu và sửa (F16, F17)
 - [x] Trang Liên động thiết bị nối API; thẻ "Liên động" trong Biên soạn (F16, F17)
 - [x] Build, kiểm tra C26–C32, đưa lên web chạy thật
-## GĐ5. Dùng không mạng trên điện thoại và mã QR — chưa làm
+## GĐ5. Mô phỏng sự cố (Đào tạo vận hành) – khung và kịch bản mẫu ĐN4 — chưa làm
+- [ ] Lưu kịch bản mô phỏng và cài đặt chấm điểm; nạp sẵn kịch bản 50BF MC 271 (biên bản 82); API đọc danh sách, một kịch bản, cài đặt (F19, F22)
+- [ ] Kiểm tra liên động và chấm điểm phía máy chủ, có test theo C34–C37 (F20, F21, R11, R12)
+- [ ] Màn hình Mô phỏng sự cố nối với dữ liệu thật: sơ đồ ĐN4, tủ rơ-le, cảnh báo, còi, đồng hồ, hành động, nguyên nhân, nhật ký, kết quả, in (F18–F21, M7)
+- [ ] Sửa cài đặt chấm điểm trong Biên soạn (cần PIN) (F21)
+## GĐ6. Soạn kịch bản, nhập và xuất file — chưa làm
+- [ ] Thẻ Kịch bản trong Biên soạn: thêm, sửa, nhân bản, xóa, kiểm tra hợp lệ (F23, M8, R13)
+- [ ] Xuất và nhập file .json (F23)
+## GĐ7. Sát hạch ngẫu nhiên và tổng hợp kết quả — chưa làm
+- [ ] Danh sách nhân viên, sát hạch bốc đề ngẫu nhiên, lưu kết quả (F24, M9)
+- [ ] Trang Tổng hợp (cần PIN), lọc, xuất Excel (F24, M9)
+## GĐ8. Dùng không mạng trên điện thoại và mã QR — chưa làm
