@@ -62,27 +62,23 @@ export const THIET_BI: TBSoDo[] = [
   // đường dây
   { id: "273-7", loai: "dcl", x: 470, y: 75 }, { id: "273-76", loai: "dtd", x: 470, y: 48, huong: "p" },
   { id: "274-7", loai: "dcl", x: 860, y: 75 }, { id: "274-76", loai: "dtd", x: 860, y: 48, huong: "p" },
-  // dao tiếp địa thanh cái
-  { id: "271-44", loai: "dtd", x: 250, y: 115, huong: "d" }, { id: "274-44", loai: "dtd", x: 750, y: 115, huong: "d" },
-  { id: "273-34", loai: "dtd", x: 440, y: 170, huong: "d" }, { id: "272-34", loai: "dtd", x: 560, y: 170, huong: "d" },
-  { id: "271-14", loai: "dtd", x: 160, y: 400, huong: "d" }, { id: "273-14", loai: "dtd", x: 440, y: 400, huong: "d" },
-  { id: "272-24", loai: "dtd", x: 560, y: 400, huong: "d" }, { id: "274-24", loai: "dtd", x: 840, y: 400, huong: "d" },
+  // 4 ngăn máy cắt: mỗi dao cách ly có 2 dao tiếp địa đối xứng hai bên (phía thanh cái và phía máy cắt), nhánh ra phía không có chữ
   // ngăn 271 (C24 – C21)
-  { id: "271-4", loai: "dcl", x: 200, y: 150 }, { id: "271-45", loai: "dtd", x: 200, y: 185, huong: "t" },
-  { id: "271", loai: "mc", x: 200, y: 240 },
-  { id: "271-15", loai: "dtd", x: 200, y: 300, huong: "t" }, { id: "271-1", loai: "dcl", x: 200, y: 345 },
+  { id: "271-44", loai: "dtd", x: 200, y: 140, huong: "p" }, { id: "271-4", loai: "dcl", x: 200, y: 168 }, { id: "271-45", loai: "dtd", x: 200, y: 196, huong: "p" },
+  { id: "271", loai: "mc", x: 200, y: 258 },
+  { id: "271-15", loai: "dtd", x: 200, y: 318, huong: "p" }, { id: "271-1", loai: "dcl", x: 200, y: 346 }, { id: "271-14", loai: "dtd", x: 200, y: 374, huong: "p" },
   // ngăn 273 (C23 – C21)
-  { id: "273-3", loai: "dcl", x: 400, y: 200 }, { id: "273-35", loai: "dtd", x: 400, y: 228, huong: "t" },
-  { id: "273", loai: "mc", x: 400, y: 270 },
-  { id: "273-15", loai: "dtd", x: 400, y: 315, huong: "t" }, { id: "273-1", loai: "dcl", x: 400, y: 352 },
+  { id: "273-34", loai: "dtd", x: 400, y: 192, huong: "p" }, { id: "273-3", loai: "dcl", x: 400, y: 220 }, { id: "273-35", loai: "dtd", x: 400, y: 248, huong: "p" },
+  { id: "273", loai: "mc", x: 400, y: 288 },
+  { id: "273-15", loai: "dtd", x: 400, y: 318, huong: "p" }, { id: "273-1", loai: "dcl", x: 400, y: 346 }, { id: "273-14", loai: "dtd", x: 400, y: 374, huong: "p" },
   // ngăn 272 (C23 – C22)
-  { id: "272-3", loai: "dcl", x: 600, y: 200, nhan: "p" }, { id: "272-35", loai: "dtd", x: 600, y: 228, huong: "p" },
-  { id: "272", loai: "mc", x: 600, y: 270, nhan: "p" },
-  { id: "272-25", loai: "dtd", x: 600, y: 315, huong: "p" }, { id: "272-2", loai: "dcl", x: 600, y: 352, nhan: "p" },
+  { id: "272-34", loai: "dtd", x: 600, y: 192, huong: "t" }, { id: "272-3", loai: "dcl", x: 600, y: 220, nhan: "p" }, { id: "272-35", loai: "dtd", x: 600, y: 248, huong: "t" },
+  { id: "272", loai: "mc", x: 600, y: 288, nhan: "p" },
+  { id: "272-25", loai: "dtd", x: 600, y: 318, huong: "t" }, { id: "272-2", loai: "dcl", x: 600, y: 346, nhan: "p" }, { id: "272-24", loai: "dtd", x: 600, y: 374, huong: "t" },
   // ngăn 274 (C24 – C22)
-  { id: "274-4", loai: "dcl", x: 800, y: 150, nhan: "p" }, { id: "274-45", loai: "dtd", x: 800, y: 185, huong: "p" },
-  { id: "274", loai: "mc", x: 800, y: 240, nhan: "p" },
-  { id: "274-25", loai: "dtd", x: 800, y: 300, huong: "p" }, { id: "274-2", loai: "dcl", x: 800, y: 345, nhan: "p" },
+  { id: "274-44", loai: "dtd", x: 800, y: 140, huong: "t" }, { id: "274-4", loai: "dcl", x: 800, y: 168, nhan: "p" }, { id: "274-45", loai: "dtd", x: 800, y: 196, huong: "t" },
+  { id: "274", loai: "mc", x: 800, y: 258, nhan: "p" },
+  { id: "274-25", loai: "dtd", x: 800, y: 318, huong: "t" }, { id: "274-2", loai: "dcl", x: 800, y: 346, nhan: "p" }, { id: "274-24", loai: "dtd", x: 800, y: 374, huong: "t" },
   // T1 – H1
   { id: "231-3", loai: "dcl", x: 300, y: 430 }, { id: "231-38", loai: "dtd", x: 300, y: 455, huong: "t" },
   { id: "901-38", loai: "dtd", x: 300, y: 545, huong: "t" }, { id: "901-3", loai: "dcl", x: 300, y: 570 },
