@@ -39,6 +39,11 @@ export const DAY: DayNoi[] = [
   // nguồn TC III: Diesel qua QFB3, BFT01 qua QFB4 từ MC 485
   { d: "M470 700 V745", mau: "td" }, { d: "M530 700 V745", mau: "td" },
   { d: "M541 760 H660", mau: "td" },
+  // kích từ: đầu cực máy phát -> máy biến áp kích từ TE1 (TE2) -> FCB -> cuộn dây rô to
+  { d: "M300 662 H235 V666", mau: "ha" }, { d: "M700 662 H765 V666", mau: "ha" },
+  { d: "M235 690 V745 H255", mau: "td" }, { d: "M765 690 V745 H745", mau: "td" },
+  { d: "M255 745 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 H290", mau: "td" },
+  { d: "M745 745 a5 5 0 0 0 -10 0 a5 5 0 0 0 -10 0 a5 5 0 0 0 -10 0 H710", mau: "td" },
 ]
 
 export const KHOI: Khoi[] = [
@@ -50,6 +55,8 @@ export const KHOI: Khoi[] = [
   { loai: "td", x: 580, y: 560, ten: "TD92" },
   { loai: "diesel", x: 470, y: 760, ten: "Diesel" },
   { loai: "td", x: 530, y: 760, ten: "BFT01" },
+  { loai: "td", x: 235, y: 678, ten: "TE1" },
+  { loai: "td", x: 765, y: 678, ten: "TE2" },
 ]
 
 export const NHAN: { x: number; y: number; t: string; neo?: "start" | "middle" | "end"; nho?: boolean }[] = [
@@ -83,12 +90,12 @@ export const THIET_BI: TBSoDo[] = [
   { id: "231-3", loai: "dcl", x: 300, y: 430 }, { id: "231-38", loai: "dtd", x: 300, y: 455, huong: "t" },
   { id: "901-38", loai: "dtd", x: 300, y: 545, huong: "t" }, { id: "901-3", loai: "dcl", x: 300, y: 570 },
   { id: "901", loai: "mc", x: 300, y: 610 }, { id: "901-05", loai: "dtd", x: 300, y: 645, huong: "t" },
-  { id: "FCB1", loai: "mc", x: 250, y: 735, ten: "FCB H1" },
+  { id: "FCB1", loai: "mc", x: 235, y: 718, ten: "FCB H1" },
   // T2 – H2
   { id: "232-3", loai: "dcl", x: 700, y: 430, nhan: "p" }, { id: "232-38", loai: "dtd", x: 700, y: 455, huong: "p" },
   { id: "902-38", loai: "dtd", x: 700, y: 545, huong: "p" }, { id: "902-3", loai: "dcl", x: 700, y: 570, nhan: "p" },
   { id: "902", loai: "mc", x: 700, y: 610, nhan: "p" }, { id: "902-05", loai: "dtd", x: 700, y: 645, huong: "p" },
-  { id: "FCB2", loai: "mc", x: 750, y: 735, ten: "FCB H2", nhan: "p" },
+  { id: "FCB2", loai: "mc", x: 765, y: 718, ten: "FCB H2", nhan: "p" },
   // tự dùng
   { id: "941-3", loai: "dcl", x: 360, y: 525, ngang: true }, { id: "941-38", loai: "dtd", x: 390, y: 525, huong: "d" },
   { id: "942-3", loai: "dcl", x: 640, y: 525, ngang: true, nhan: "p" }, { id: "942-38", loai: "dtd", x: 610, y: 525, huong: "d" },
