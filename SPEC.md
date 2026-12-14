@@ -114,11 +114,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 
 ## Cần xác nhận
 - Muốn dùng không mạng trên điện thoại thì địa chỉ ứng dụng phải là địa chỉ bảo mật (https). Trong mạng nội bộ, việc này cần bộ phận IT cấp chứng chỉ, hoặc cài một chứng chỉ tự tạo lên từng điện thoại một lần. Xem Ghi chú kỹ thuật.
-- Bảng liên động Trạm 220kV, dòng 273-7: điều kiện ghi "271, 273: mở". Theo cách nối (273-7 nối vào C23, hai máy cắt kề C23 là 272 và 273; dòng 274-7 tương ứng ghi "271, 274") thì có lẽ đúng ra là "272, 273: mở". Mô phỏng đang dùng đúng như bảng.
-- Sơ đồ ĐN4, phần tự dùng, mình đọc từ bản vẽ: QFB1 từ TD91 vào TC I, QFB2 từ TD92 vào TC II, QFB5–QFB6 nối TC I với TC II, QFB9–QFB7 nối TC I với TC III, QFB10–QFB8 nối TC II với TC III, QFB3 từ Diesel và QFB4 từ BFT01 (qua MC 485, ĐZ 22kV) vào TC III.
 - Mô phỏng: kịch bản mẫu, tín hiệu khởi phát mình chọn là "RED670 Trip" (biên bản ghi "RED670 hoặc REL670 hoặc bảo vệ MBA T1"). Thời gian diễn biến rút gọn còn vài giây để tập.
-- Mô phỏng: kịch bản mẫu từ biên bản 82, phần "cô lập MC 271" mình ghi là: mở 271-1, 271-4 (bỏ qua liên động vì 271 kẹt đóng, 273 và 274 đã cắt), rồi đóng 271-15, 271-45 (dao tiếp địa hai phía máy cắt). Người soạn sửa được trong kịch bản.
-- Mô phỏng: biên bản ghi "báo A2 tái lập lại MC 273 và MC 274" ở trường hợp 1 (và 2), nhưng trường hợp 3.1 không ghi. Kịch bản mẫu chép đúng như vậy: trường hợp 3.1 không có thao tác đóng lại 273, 274.
 - Mô phỏng: trường hợp 3.2 (relay áp lực SF6 làm việc không chính xác) có hai nhánh tùy kết quả PXSC xử lý, nên chưa đưa vào kịch bản mẫu; người soạn thêm ở GĐ6.
 - Mô phỏng: các bước bẫy của kịch bản mẫu do mình đề xuất (ví dụ "Đóng lại MC 271 để thử", "Khởi động lại H1 ngay khi dừng xong", "Đóng lại MC 273, 274 trước khi cô lập MC 271"). Người soạn sửa được.
 
