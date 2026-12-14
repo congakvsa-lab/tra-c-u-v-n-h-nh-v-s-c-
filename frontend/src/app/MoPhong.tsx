@@ -147,7 +147,7 @@ export function MoPhong() {
                 <CardContent className="flex flex-col gap-1.5">
                   {p.thuTuHD.map((id) => {
                     const h = p.kb.hanhDong.find((x) => x.id === id)!
-                    return <Button key={id} variant="outline" className={cn("h-auto justify-start py-1.5 text-left whitespace-normal", daBam.has(id) && "border-primary bg-primary/5")} onClick={() => bamHD(id)}>{h.ten}</Button>
+                    return <Button key={id} variant="outline" className={cn("h-auto justify-start py-1.5 text-left text-[14px] font-normal whitespace-normal", daBam.has(id) && "border-primary bg-primary/5")} onClick={() => bamHD(id)}>{h.ten}</Button>
                   })}
                 </CardContent>
               </Card>
