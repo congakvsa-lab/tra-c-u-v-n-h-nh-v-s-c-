@@ -57,7 +57,10 @@ export function LienDong() {
   const soTB = (b: BangLD) => new Set(bang.filter((d) => d.bang === b).map((d) => d.thietBi)).size
   // Đang tìm: tìm trong cả hai bảng. Không tìm: chỉ bảng của thẻ đang chọn
   const hien = k ? CAC_BANG : [the]
-  const tong = k ? CAC_BANG.reduce((n, b) => n + locKhop([...new Set(bang.filter((d) => d.bang === b).map((d) => d.thietBi))], k).length, 0) : 0
+  const soKhop = (b: BangLD) => locKhop([...new Set(bang.filter((d) => d.bang === b).map((d) => d.thietBi))], k).length
+  const tong = k ? CAC_BANG.reduce((n, b) => n + soKhop(b), 0) : 0
+  // Nút bảng sáng nền: khi không tìm là bảng đang chọn; khi đang tìm là các bảng có thiết bị khớp
+  const sang = (b: BangLD) => (k ? soKhop(b) > 0 : the === b)
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 p-4">
@@ -67,7 +70,7 @@ export function LienDong() {
       </div>
       <div className="flex gap-2" role="tablist">
         {CAC_BANG.map((b) => (
-          <Button key={b} role="tab" aria-selected={the === b} variant={the === b && !k ? "default" : "outline"} size="sm" onClick={() => { setThe(b); setQ("") }}>
+          <Button key={b} role="tab" aria-selected={the === b} variant={sang(b) ? "default" : "outline"} size="sm" onClick={() => { setThe(b); setQ("") }}>
             {BANG_LD[b].ten} ({soTB(b)})
           </Button>
         ))}
