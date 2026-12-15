@@ -78,7 +78,6 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
   // Loại lấy theo dữ liệu (người biên soạn sửa được), mặc định xếp theo cách đánh số
   const loaiCua = (tb: string): Loai => rowsB.find((d) => d.thietBi === tb)?.loai ?? "may-cat"
   if (!khop.length) return null
-  const duBa = (Object.keys(LOAI) as Loai[]).every((l) => khop.some((t) => loaiCua(t) === l))
   // Chữ loại (Máy cắt, DCL, DTĐ) chỉ hiện khi kết quả tìm có lẫn nhiều loại
   const hienLoai = !!k && new Set(khop.map(loaiCua)).size > 1
   // Cột thao tác của máy cắt lấy theo bảng; cột "Mở" bỏ nếu không máy cắt nào có điều kiện mở, thay bằng ghi chú dưới bảng
@@ -89,20 +88,20 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
     <section className="space-y-3">
       {coTieuDe && <h3 className="pt-2 text-[16px] font-semibold">Bảng {ten}</h3>}
       {/* Màn hình rộng: hai cột cho đỡ trống. Đủ ba nhóm thì cột trái Máy cắt + Dao cách ly, cột phải Dao tiếp địa (nhóm dài nhất) */}
-      <div className={cn("grid items-start gap-4 xl:grid-cols-2", duBa && "xl:grid-rows-[auto_1fr]")}>
+      <div className="grid items-start gap-4 xl:grid-cols-2">
       {(Object.keys(LOAI) as Loai[]).map((l) => {
         const ds = khop.filter((t) => loaiCua(t) === l)
         if (!ds.length) return null
         const thu = !k && dong[l]
         return (
-          <Card key={l} className={cn("gap-0 overflow-hidden py-0", duBa && l === "dtd" && "xl:col-start-2 xl:row-span-2 xl:row-start-1")}>
+          <Card key={l} className={cn("gap-0 overflow-hidden py-0", l === "may-cat" && "xl:col-span-2")}>
             <button className="hover:bg-muted/60 flex w-full items-center gap-2 px-4 py-3 text-left" onClick={() => setDong((x) => ({ ...x, [l]: !x[l] }))} aria-expanded={!thu}>
               <ChevronDown className={cn("size-4 transition-transform", thu && "-rotate-90")} />
               <span className="text-[16px] font-semibold">{LOAI[l].nhom}</span>
               <span className="text-muted-foreground text-[13px]">({ds.length})</span>
             </button>
             {!thu && (
-              <div className="overflow-x-auto border-t">
+              <div className="border-t">
                 <table className="w-full text-[14px]">
                   <thead className="bg-muted/60 text-left text-[13px]">
                     <tr>
@@ -122,7 +121,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                             {[...new Set(ghi)].map((g) => <span key={g} className="font-semibold"> ({g})</span>)}
                           </td>
                           {l === "may-cat"
-                            ? <>{opMC.map((op) => <td key={op} className="w-px py-2 pr-6 pl-0 whitespace-nowrap"><DieuKienO d={o(op)} co={co} onMo={onMo} motHang /></td>)}<td /></>
+                            ? <>{opMC.map((op) => <td key={op} className="w-px py-2 pr-6 pl-0 xl:whitespace-nowrap"><DieuKienO d={o(op)} co={co} onMo={onMo} motHang /></td>)}<td /></>
                             : <td className="py-2 pr-4 pl-0">{rows.map((d) => <DieuKienO key={d.id} d={d} co={co} onMo={onMo} nhan={rows.length > 1 ? d.thaoTac : undefined} />)}</td>}
                         </tr>
                       )
@@ -167,7 +166,7 @@ function DieuKienO({ d, co, onMo, nhan, motHang }: { d?: DongLD; co: (x: string)
     <div className="space-y-1.5">
       {nhan && <p className="text-[12px] font-semibold">{nhan}</p>}
       {dongs.map((ds, n) => (
-        <div key={n} className={cn("flex items-center gap-1", motHang ? "flex-nowrap" : "flex-wrap")}>
+        <div key={n} className={cn("flex items-center gap-1", motHang ? "flex-wrap xl:flex-nowrap" : "flex-wrap")}>
           {ds.map((dk, i) => dk === "hoặc" ? null : (
             <Fragment key={i}>
               {i > 0 && <span className="px-1 text-[13px] font-semibold">{ds[i - 1] === "hoặc" ? "hoặc" : "và"}</span>}
