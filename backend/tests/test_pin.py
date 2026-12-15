@@ -42,7 +42,7 @@ def test_doi_pin_va_cai_dat(bs):
     assert bs.post("/api/bien-soan/doi-pin", json={"pinCu": "1234", "pinMoi": "5678"}).status_code == 200
     assert bs.post("/api/pin", json={"pin": "1234"}).status_code == 401
     assert bs.post("/api/pin", json={"pin": "5678"}).status_code == 200
-    assert bs.get("/api/bien-soan/cai-dat").json() == {"soNgayNhac": 7}
+    assert bs.get("/api/bien-soan/cai-dat").json() == {"soNgayNhac": 7, "hoiDapToiDa": 200}
     assert bs.put("/api/bien-soan/cai-dat", json={"soNgayNhac": 10}).status_code == 200
     assert bs.get("/api/tra-cuu").json()["soNgayNhac"] == 10
     assert bs.put("/api/bien-soan/cai-dat", json={"soNgayNhac": 0}).status_code == 422

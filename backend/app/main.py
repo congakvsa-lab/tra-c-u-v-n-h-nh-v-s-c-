@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
 from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, NhanVien, SuCo, TaiLieu
-from app import mo_phong, sat_hach
+from app import hoi_dap, mo_phong, sat_hach
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -569,19 +569,27 @@ def sua_he_thong(ht_id: int, body: HeThongIn, db: Session = Depends(get_db)):
 # ---------- Cài đặt ----------
 
 class CaiDatIn(BaseModel):
-    soNgayNhac: int = Field(ge=1, le=365)
+    soNgayNhac: int | None = Field(default=None, ge=1, le=365)
+    hoiDapToiDa: int | None = Field(default=None, ge=0, le=10000)
+
+
+def _cai_dat(db: Session) -> dict:
+    return {"soNgayNhac": int(logic.get_cd(db, "so_ngay_nhac", "7")), "hoiDapToiDa": hoi_dap.toi_da(db)}
 
 
 @bs.get("/cai-dat")
 def xem_cai_dat(db: Session = Depends(get_db)):
-    return {"soNgayNhac": int(logic.get_cd(db, "so_ngay_nhac", "7"))}
+    return _cai_dat(db)
 
 
 @bs.put("/cai-dat")
 def sua_cai_dat(body: CaiDatIn, db: Session = Depends(get_db)):
-    logic.set_cd(db, "so_ngay_nhac", str(body.soNgayNhac))
+    if body.soNgayNhac is not None:
+        logic.set_cd(db, "so_ngay_nhac", str(body.soNgayNhac))
+    if body.hoiDapToiDa is not None:
+        logic.set_cd(db, "hoi_dap_toi_da", str(body.hoiDapToiDa))
     db.commit()
-    return {"soNgayNhac": body.soNgayNhac}
+    return _cai_dat(db)
 
 
 class DoiPinIn(BaseModel):
@@ -696,6 +704,37 @@ def ds_kich_ban(db: Session = Depends(get_db)):
 @app.get("/api/mo-phong/kich-ban/{ma}")
 def xem_kich_ban(ma: str, db: Session = Depends(get_db)):
     return mo_phong.kb_json(_kb(db, ma))
+
+
+# ---------- Hỏi đáp (GĐ9) ----------
+
+class HoiDapIn(BaseModel):
+    cauHoi: str
+    lichSu: list[dict] = []
+
+
+@app.get("/api/hoi-dap/trang-thai")
+def hoi_dap_trang_thai(db: Session = Depends(get_db)):
+    return {"conLai": hoi_dap.con_lai(db), "toiDa": hoi_dap.toi_da(db)}
+
+
+@app.post("/api/hoi-dap")
+def hoi_dap_hoi(b: HoiDapIn, db: Session = Depends(get_db)):
+    """F27, R15: trả lời từ dữ liệu của ứng dụng, có số nguồn. Không lưu câu hỏi."""
+    cau = b.cauHoi.strip()
+    if not cau:
+        raise HTTPException(400, "Chưa gõ câu hỏi.")
+    if len(cau) > hoi_dap.DAI_TOI_DA:
+        raise HTTPException(400, f"Câu hỏi dài quá {hoi_dap.DAI_TOI_DA:,} ký tự. Rút gọn rồi gửi lại.".replace(",", "."))
+    try:
+        hoi_dap.tinh_mot_cau(db)
+    except hoi_dap.HetLuot as e:
+        raise HTTPException(429, str(e))
+    try:
+        kq = hoi_dap.tra_loi(db, cau, b.lichSu)
+    except hoi_dap.LoiAI as e:
+        raise HTTPException(503, e.message)
+    return {**kq, "conLai": hoi_dap.con_lai(db)}
 
 
 @app.get("/api/mo-phong/cai-dat")
