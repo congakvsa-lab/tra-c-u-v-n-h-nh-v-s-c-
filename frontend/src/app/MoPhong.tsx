@@ -62,8 +62,18 @@ export function MoPhong() {
     setLoi(null)
     try {
       const [ds, c] = await Promise.all([api<{ kichBan: MucKB[] }>("/mo-phong/kich-ban"), api<CaiDat>("/mo-phong/cai-dat")])
-      setKho(ds.kichBan); setCd(c)
-      setChon((x) => x || ds.kichBan[0]?.id || "")
+      // "Xem thử" từ Biên soạn: mở đúng kịch bản đó, kể cả kịch bản đang ẩn
+      const xem = sessionStorage.getItem("mo-phong-xem-thu")
+      sessionStorage.removeItem("mo-phong-xem-thu")
+      let ds2 = ds.kichBan
+      if (xem && !ds2.some((k) => k.id === xem)) {
+        try {
+          const k = await api<KichBan>(`/mo-phong/kich-ban/${encodeURIComponent(xem)}`)
+          ds2 = [...ds2, { id: k.id, ten: `${k.ten} (đang ẩn – xem thử)`, nhom: k.nhom, nhaMay: k.nhaMay, nguon: k.nguon }]
+        } catch { /* kịch bản đã bị xóa */ }
+      }
+      setKho(ds2); setCd(c)
+      setChon((x) => (xem && ds2.some((k) => k.id === xem) ? xem : x || ds2[0]?.id || ""))
     } catch (e) { setLoi((e as Error).message) }
   }, [])
   useEffect(() => { void tai() }, [tai])

@@ -36,7 +36,7 @@
 - [x] Sửa cài đặt chấm điểm trong Biên soạn (cần PIN) (F21)
 ## GĐ6. Soạn kịch bản, nhập và xuất file — đang làm
 - [x] Máy chủ: thêm, sửa, nhân bản, ẩn, xóa, kiểm tra hợp lệ, xuất và nhập file .json (F23, R13)
-- [ ] Thẻ Kịch bản trong Biên soạn: biểu mẫu soạn, xem thử, nhân bản, ẩn, xóa, xuất và nhập file (F23, M8)
+- [x] Thẻ Kịch bản trong Biên soạn: biểu mẫu soạn, xem thử, nhân bản, ẩn, xóa, xuất và nhập file (F23, M8)
 ## GĐ7. Sát hạch ngẫu nhiên và tổng hợp kết quả — chưa làm
 - [ ] Danh sách nhân viên, sát hạch bốc đề ngẫu nhiên, lưu kết quả (F24, M9)
 - [ ] Trang Tổng hợp (cần PIN), lọc, xuất Excel (F24, M9)
