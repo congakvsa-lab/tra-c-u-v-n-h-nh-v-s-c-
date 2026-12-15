@@ -136,13 +136,13 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
       daPhat: 0, log: [], doiLuc: {}, thuTuHD: tron(k.hanhDong.map((h) => h.id)),
     })
   }
-  const ngauNhien = async () => {
+  /** đổi kịch bản: bỏ lượt tập và kết quả cũ, chỉ hiện tình huống; chỉ chạy khi bấm Bắt đầu */
+  const chonKB = (id: string) => { setP(null); setKq(null); setBay(0); setChon(id) }
+  /** chọn ngẫu nhiên một kịch bản (khác kịch bản đang chọn nếu kho có từ 2 kịch bản), không chạy */
+  const ngauNhien = () => {
     if (!kho?.length) return
-    const m = kho[Math.floor(Math.random() * kho.length)]
-    try {
-      const k = await api<KichBan>(`/mo-phong/kich-ban/${encodeURIComponent(m.id)}`)
-      setChon(m.id); setKb(k); batDau(k)
-    } catch (e) { toast.error((e as Error).message) }
+    const ds = kho.length > 1 ? kho.filter((k) => k.id !== chon) : kho
+    chonKB(ds[Math.floor(Math.random() * ds.length)].id)
   }
   const bocDe = async () => {
     setDangBoc(true)
@@ -239,7 +239,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             </NativeSelect>
             {!dangLam && <Button variant={kb && !p ? "outline" : "default"} disabled={!nv || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc đề</Button>}
           </> : <>
-          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => setChon(e.target.value)} disabled={dangLam} className="w-72 max-w-full">
+          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => chonKB(e.target.value)} disabled={dangLam} className="w-72 max-w-full">
             {([1, 2, 3] as const).map((n) => (
               <NativeSelectOptGroup key={n} label={NHOM_KB[n]}>
                 {kho.filter((k) => k.nhom === n).map((k) => <NativeSelectOption key={k.id} value={k.id}>{k.ten}</NativeSelectOption>)}
@@ -247,7 +247,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             ))}
           </NativeSelect>
           {(!p || kq) && (
-            <Button variant="outline" size="icon" title="Chọn kịch bản ngẫu nhiên" aria-label="Chọn kịch bản ngẫu nhiên" onClick={() => void ngauNhien()}><Dices className="size-4" /></Button>
+            <Button variant="outline" size="icon" title="Chọn kịch bản ngẫu nhiên" aria-label="Chọn kịch bản ngẫu nhiên" onClick={ngauNhien}><Dices className="size-4" /></Button>
           )}
           </>}
           {p && !kq && <Button variant="destructive" disabled={dangCham} onClick={() => void ketThuc()}>{dangCham ? <Spinner className="size-4" /> : <Square className="size-4" />}{satHach ? "Nộp bài" : "Kết thúc"}</Button>}
