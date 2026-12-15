@@ -16,7 +16,7 @@ const MAU = import.meta.env.MODE === "mockup"
 // Soạn kịch bản (GĐ6) mới là giao diện mẫu, chỉ có trong bản mẫu `npm run mockup`.
 
 export const config: AppConfig = {
-  name: "Tra cứu vận hành và sự cố",
+  name: "Vận hành và Xử lý sự cố",
   subtitle: "Phân xưởng vận hành",
   icon: Siren,
   screens: [
