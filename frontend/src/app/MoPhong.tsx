@@ -265,10 +265,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         </CardContent>
       </Card>
 
-      {!p && (kb ? <>
+      {!p && (kb ? <div className={satHach ? "" : "grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]"}>
           <TinhHuong kb={kb} satHach={satHach} />
           {!satHach && <ThongTinVaOn soTH={kb.truongHop.length} chuan={kb.thoiGianChuan} x={ls[kb.id]} kho={kho} ls={ls} onChon={chonKB} />}
-        </> : satHach
+        </div> : satHach
         ? <Card><CardContent className="space-y-2 pt-6 text-[15px]">
             <p>Chọn người thi và nhóm kịch bản, rồi bấm <b>Bốc đề</b>. Ứng dụng bốc ngẫu nhiên một kịch bản, không cho biết tên. Người thi tự đọc tín hiệu, xử lý, rồi bấm <b>Nộp bài</b>.</p>
             <p className="text-muted-foreground text-[13px]">Kết quả được lưu lại; người có mã PIN xem ở Biên soạn → Sát hạch.</p>
@@ -395,7 +395,7 @@ function tachTinhHuong(ds: string[]) {
 function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
   const { nhan, con } = tachTinhHuong(kb.banDau.ghiChu)
   return (
-    <Card className="max-w-[900px]">
+    <Card className={satHach ? "max-w-[900px]" : ""}>
       <CardHeader>
         <CardTitle>{kb.ten}</CardTitle>
         <p className="text-muted-foreground flex flex-wrap items-center gap-2 text-[13px]">

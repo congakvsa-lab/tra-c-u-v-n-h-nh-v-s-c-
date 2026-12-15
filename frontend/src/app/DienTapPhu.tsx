@@ -89,7 +89,7 @@ export function ThongTinVaOn({ soTH, chuan, x, kho, ls, onChon }: {
 }) {
   const on = kho.filter((k) => ls[k.id]?.canOn).sort((a, b) => ls[a.id].han - ls[b.id].han)
   return (
-    <div className="grid max-w-[900px] gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
       <Card className="gap-3">
         <CardHeader><CardTitle className="text-base">Thông tin bài</CardTitle></CardHeader>
         <CardContent className="space-y-1.5 text-[14px]">
