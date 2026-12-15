@@ -42,24 +42,26 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-4 p-4">
-      <div>
-        <h2 className="text-[20px] leading-tight font-semibold">Liên động thiết bị</h2>
-        <p className="text-muted-foreground mt-1 text-[13px]">{BANG_LD[the].nguon}</p>
-      </div>
-      <div className="flex gap-2" role="tablist">
-        {CAC_BANG.map((b) => (
-          <Button key={b} role="tab" aria-selected={the === b} variant={sang(b) ? "default" : "outline"} size="sm" onClick={() => { setThe(b); setQ("") }}>
-            {BANG_LD[b].ten} ({soTB(b)})
-          </Button>
-        ))}
-      </div>
-      {/* Ô tìm dính ở trên khi cuộn */}
-      <div className="bg-background sticky top-0 z-10 -mx-1 px-1 py-2">
-        <InputGroup className="h-12 max-w-3xl bg-card">
-          <InputGroupAddon><Search /></InputGroupAddon>
-          <InputGroupInput className="text-base" placeholder="Gõ tên thiết bị, ví dụ 271, 941-3, QFB5" value={q} onChange={(e) => setQ(e.target.value)} />
-          {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
-        </InputGroup>
+      {/* Một hàng: tên trang + nguồn bên trái, chọn bảng + ô tìm bên phải; cả hàng dính ở trên khi cuộn */}
+      <div className="bg-background sticky top-0 z-10 -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
+        <div className="min-w-0 flex-1 basis-[380px]">
+          <h2 className="text-[20px] leading-tight font-semibold">Liên động thiết bị</h2>
+          <p className="text-muted-foreground mt-1 text-[13px]">{BANG_LD[the].nguon}</p>
+        </div>
+        <div className="flex min-w-0 flex-[1.3] basis-[560px] flex-wrap items-center gap-3">
+          <div className="flex gap-2" role="tablist">
+            {CAC_BANG.map((b) => (
+              <Button key={b} role="tab" aria-selected={the === b} variant={sang(b) ? "default" : "outline"} size="sm" className="h-10" onClick={() => { setThe(b); setQ("") }}>
+                {BANG_LD[b].ten} ({soTB(b)})
+              </Button>
+            ))}
+          </div>
+          <InputGroup className="h-12 min-w-[260px] flex-1 bg-card">
+            <InputGroupAddon><Search /></InputGroupAddon>
+            <InputGroupInput className="text-base" placeholder="Gõ tên thiết bị, ví dụ 271, 941-3, QFB5" value={q} onChange={(e) => setQ(e.target.value)} />
+            {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
+          </InputGroup>
+        </div>
       </div>
       {q && <p className="text-[14px]">{tong ? `${tong} kết quả khớp "${q}" trong cả hai bảng` : `Không có thiết bị nào khớp "${q}".`}</p>}
 
