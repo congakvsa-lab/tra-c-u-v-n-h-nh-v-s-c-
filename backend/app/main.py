@@ -1,7 +1,7 @@
 import uuid
 from contextlib import asynccontextmanager
 from datetime import date
-from typing import Literal
+from typing import Any, Literal
 
 import pymupdf as fitz
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
@@ -686,7 +686,8 @@ def _th(kb: dict, th_id: str) -> dict:
 
 @app.get("/api/mo-phong/kich-ban")
 def ds_kich_ban(db: Session = Depends(get_db)):
-    ds = db.scalars(select(KichBanMoPhong).order_by(KichBanMoPhong.nhom, KichBanMoPhong.thu_tu, KichBanMoPhong.id))
+    ds = db.scalars(select(KichBanMoPhong).where(KichBanMoPhong.an.is_(False))
+                    .order_by(KichBanMoPhong.nhom, KichBanMoPhong.thu_tu, KichBanMoPhong.id))
     return {"nhom": mo_phong.NHOM_KB,
             "kichBan": [{"id": k.ma, "ten": k.ten, "nhom": k.nhom, "nhaMay": k.nha_may, "nguon": k.nguon} for k in ds]}
 
@@ -746,6 +747,149 @@ class CaiDatChamDiemIn(BaseModel):
     truSaiTB: float
     truBay: float
     truNguyenNhan: float
+
+
+# --- Soạn kịch bản, nhập và xuất file (GĐ6, cần PIN) ---
+
+def _muc_kb(k: KichBanMoPhong) -> dict:
+    return {"id": k.ma, "ten": k.ten, "nhom": k.nhom, "nhaMay": k.nha_may, "nguon": k.nguon, "an": k.an,
+            "soTruongHop": len((k.noi_dung or {}).get("truongHop", [])), "capNhat": k.cap_nhat.isoformat(timespec="seconds")}
+
+
+def _hop_le(db: Session, kb: dict, tru_ma: str | None = None) -> dict:
+    sach, loi = mo_phong.chuan_hoa(kb)
+    if not loi and mo_phong.ten_trung(db, sach["ten"], tru_ma):
+        loi.append(f"Đã có kịch bản tên «{sach['ten']}». Đặt tên khác.")
+    if loi:
+        raise HTTPException(400, "\n".join(loi))
+    return sach
+
+
+def _thu_tu_moi(db: Session) -> int:
+    return (db.scalar(select(func.max(KichBanMoPhong.thu_tu))) or 0) + 1
+
+
+class KichBanIn(BaseModel):
+    kichBan: dict
+
+
+@bs.get("/kich-ban")
+def bs_ds_kich_ban(db: Session = Depends(get_db)):
+    ds = db.scalars(select(KichBanMoPhong).order_by(KichBanMoPhong.nhom, KichBanMoPhong.thu_tu, KichBanMoPhong.id))
+    return {"nhom": mo_phong.NHOM_KB, "kichBan": [_muc_kb(k) for k in ds]}
+
+
+@bs.post("/kich-ban")
+def them_kich_ban(b: KichBanIn, db: Session = Depends(get_db)):
+    sach = _hop_le(db, b.kichBan)
+    k = KichBanMoPhong(ma=mo_phong.tao_ma(db, sach["ten"]), thu_tu=_thu_tu_moi(db), an=False)
+    mo_phong.ghi(k, sach)
+    db.add(k)
+    db.commit()
+    return mo_phong.kb_json(k)
+
+
+@bs.put("/kich-ban/{ma}")
+def sua_kich_ban(ma: str, b: KichBanIn, db: Session = Depends(get_db)):
+    k = _kb(db, ma)
+    mo_phong.ghi(k, _hop_le(db, b.kichBan, tru_ma=ma))
+    db.commit()
+    return mo_phong.kb_json(k)
+
+
+@bs.post("/kich-ban/{ma}/nhan-ban")
+def nhan_ban_kich_ban(ma: str, db: Session = Depends(get_db)):
+    goc = _kb(db, ma)
+    ten, n = f"{goc.ten} (bản sao)", 2
+    while mo_phong.ten_trung(db, ten):
+        ten, n = f"{goc.ten} (bản sao {n})", n + 1
+    sach = {**goc.noi_dung, "ten": ten}
+    k = KichBanMoPhong(ma=mo_phong.tao_ma(db, ten), thu_tu=_thu_tu_moi(db), an=False)
+    mo_phong.ghi(k, sach)
+    db.add(k)
+    db.commit()
+    return mo_phong.kb_json(k)
+
+
+class AnIn(BaseModel):
+    an: bool
+
+
+@bs.put("/kich-ban/{ma}/an")
+def an_kich_ban(ma: str, b: AnIn, db: Session = Depends(get_db)):
+    k = _kb(db, ma)
+    k.an = b.an
+    db.commit()
+    return _muc_kb(k)
+
+
+@bs.delete("/kich-ban/{ma}")
+def xoa_kich_ban(ma: str, db: Session = Depends(get_db)):
+    db.delete(_kb(db, ma))
+    db.commit()
+    return {"ok": True}
+
+
+class XuatIn(BaseModel):
+    ma: list[str]
+
+
+@bs.post("/kich-ban/xuat")
+def xuat_kich_ban(b: XuatIn, db: Session = Depends(get_db)):
+    if not b.ma:
+        raise HTTPException(400, "Chọn ít nhất một kịch bản để xuất")
+    ds = [mo_phong.kb_json(_kb(db, m)) for m in b.ma]
+    return {"loai": mo_phong.LOAI_FILE, "phienBan": 1, "xuatLuc": logic.now().isoformat(timespec="seconds"), "kichBan": ds}
+
+
+class NhapIn(BaseModel):
+    duLieu: Any
+    trung: Literal["ghi-de", "ban-moi", "bo-qua"] | None = None
+
+
+@bs.post("/kich-ban/nhap")
+def nhap_kich_ban(b: NhapIn, db: Session = Depends(get_db)):
+    """R13: cả file hợp lệ mới lưu. Có kịch bản trùng tên mà chưa chọn cách xử lý thì trả danh sách trùng để hỏi."""
+    ds = mo_phong.doc_file(b.duLieu)
+    if not ds:
+        raise HTTPException(400, "File không đúng mẫu kịch bản mô phỏng (cần file .json xuất từ ứng dụng này)")
+    loi_all: list[str] = []
+    sach_ds = []
+    for i, kb in enumerate(ds, 1):
+        sach, loi = mo_phong.chuan_hoa(kb)
+        ten = sach.get("ten") or f"kịch bản thứ {i}"
+        loi_all += [f"«{ten}»: {x}" for x in loi]
+        sach_ds.append(sach)
+    ten_ds = [x["ten"] for x in sach_ds]
+    if len(set(ten_ds)) < len(ten_ds):
+        loi_all.append("Trong file có hai kịch bản trùng tên")
+    if loi_all:
+        raise HTTPException(400, "Không nhập file. Chỗ sai:\n" + "\n".join(loi_all))
+    trung = [x["ten"] for x in sach_ds if mo_phong.ten_trung(db, x["ten"])]
+    if trung and not b.trung:
+        return {"canHoi": True, "trung": trung}
+    dem = {"them": 0, "ghiDe": 0, "boQua": 0}
+    for sach in sach_ds:
+        cu = mo_phong.ten_trung(db, sach["ten"])
+        if cu and b.trung == "bo-qua":
+            dem["boQua"] += 1
+            continue
+        if cu and b.trung == "ghi-de":
+            mo_phong.ghi(cu, sach)
+            dem["ghiDe"] += 1
+            continue
+        if cu:  # lưu thành bản mới
+            ten, n = f"{sach['ten']} (nhập)", 2
+            while mo_phong.ten_trung(db, ten):
+                ten, n = f"{sach['ten']} (nhập {n})", n + 1
+            sach = {**sach, "ten": ten}
+        k = KichBanMoPhong(ma=mo_phong.tao_ma(db, sach["ten"]), thu_tu=_thu_tu_moi(db), an=False)
+        mo_phong.ghi(k, sach)
+        db.add(k)
+        db.flush()
+        dem["them"] += 1
+    db.commit()
+    return {"canHoi": False, **dem}
 
 
 @bs.put("/cai-dat-cham-diem")

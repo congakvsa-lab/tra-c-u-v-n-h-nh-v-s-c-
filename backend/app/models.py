@@ -157,3 +157,4 @@ class KichBanMoPhong(Base):
     noi_dung: Mapped[dict] = mapped_column(JSON, default=dict)
     thu_tu: Mapped[int] = mapped_column(Integer, default=0)
     cap_nhat: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+    an: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # ẩn: không hiện ở Mô phỏng, vẫn giữ trong kho
