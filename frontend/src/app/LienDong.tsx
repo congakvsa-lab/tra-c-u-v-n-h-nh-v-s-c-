@@ -25,7 +25,8 @@ export function LienDong() {
 function TraLienDong({ data }: { data: DuLieuLD }) {
   const bang = data.dong
   const BANG_LD = data.bang
-  const [q, setQ] = useState("")
+  // mở từ Tra cứu chung: điền sẵn thiết bị đã bấm
+  const [q, setQ] = useState(() => { const x = sessionStorage.getItem("lien-dong-tim") ?? ""; sessionStorage.removeItem("lien-dong-tim"); return x })
   const [the, setThe] = useState<BangLD>("tram-220")
   const k = chuan(q)
   const tatCa = useMemo(() => new Set(bang.map((d) => d.thietBi)), [bang])

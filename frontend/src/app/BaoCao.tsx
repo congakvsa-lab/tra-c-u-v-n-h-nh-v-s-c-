@@ -82,7 +82,8 @@ export function BaoCao() {
   const [locThang, setLocThang] = useState("")
   const [locToMay, setLocToMay] = useState("")
   const [chiCanBoSung, setChiCanBoSung] = useState(false)
-  const [id, setId] = useState<number | null>(null)
+  // mở từ Tra cứu chung: đúng báo cáo đã bấm
+  const [id, setId] = useState<number | null>(() => { const x = sessionStorage.getItem("bao-cao-mo"); sessionStorage.removeItem("bao-cao-mo"); return x ? Number(x) : null })
   const [taiLen, setTaiLen] = useState(false)
   const tk = useTim(q)
 

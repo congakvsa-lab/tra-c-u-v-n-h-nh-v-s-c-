@@ -1,5 +1,6 @@
+import { KetQuaKhacView } from "./TimChung"
 import { useEffect, useMemo, useState } from "react"
-import { ArrowLeft, Search, X } from "lucide-react"
+import { ArrowLeft, Search, X, TriangleAlert } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -87,7 +88,7 @@ function SearchBox() {
     <div className="flex flex-col gap-2">
       <InputGroup className="h-12">
         <InputGroupAddon><Search /></InputGroupAddon>
-        <InputGroupInput className="text-base" placeholder="Tìm tín hiệu, mã bảo vệ: 87G, SF6…" value={query} onChange={(e) => set({ query: e.target.value })} />
+        <InputGroupInput className="text-base" placeholder="Tìm sự cố, báo cáo, thiết bị, kịch bản…" value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
     </div>
@@ -117,12 +118,12 @@ function Results({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Inc
   if (!list.length)
     return (
       <Empty className="border">
-        <EmptyHeader><EmptyTitle>Không tìm thấy sự cố</EmptyTitle><EmptyDescription>Thử gõ ít chữ hơn, hoặc tìm theo tổ máy và hệ thống.</EmptyDescription></EmptyHeader>
+        <EmptyHeader><EmptyTitle>Không tìm thấy sự cố</EmptyTitle><EmptyDescription>Kết quả trong báo cáo, liên động, kịch bản (nếu có) ở bên dưới.</EmptyDescription></EmptyHeader>
       </Empty>
     )
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-muted-foreground px-1 text-[13px]">{list.length} sự cố phù hợp</p>
+      <h3 className="text-muted-foreground flex items-center gap-1.5 px-1 text-[13px] font-semibold uppercase tracking-wide"><TriangleAlert className="size-3.5" />Sự cố ({list.length})</h3>
       <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} />)}</div>
     </div>
   )
@@ -163,7 +164,12 @@ export function Lookup({ variant }: ScreenProps) {
   let left
   if (!s.data) left = s.loading || !s.error ? <div className="flex flex-col gap-2"><Skeleton className="h-9" /><Skeleton className="h-64" /></div> : null
   else if (s.query.trim())
-    left = err ? <p className="text-sm text-red-800">{err}</p> : !results || busy ? <div className="flex justify-center py-6"><Spinner /></div> : <Results list={results} onPick={onPick} activeId={s.id} />
+    left = (
+      <div className="flex flex-col gap-5">
+        {err ? <p className="text-sm text-red-800">{err}</p> : !results || busy ? <div className="flex justify-center py-6"><Spinner /></div> : <Results list={results} onPick={onPick} activeId={s.id} />}
+        <KetQuaKhacView q={s.query} />
+      </div>
+    )
   else
     left = (
       <>

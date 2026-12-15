@@ -18,7 +18,7 @@ export const config: AppConfig = {
   subtitle: "Phân xưởng vận hành",
   icon: Siren,
   screens: [
-    { id: "tra-cuu", label: "Tra cứu sự cố", icon: Search, component: Lookup, submenu: LookupSubmenu, submenuTitle: "PHÂN HỆ THIẾT BỊ", headerExtra: SyncStatus },
+    { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup, submenu: LookupSubmenu, submenuTitle: "PHÂN HỆ THIẾT BỊ", headerExtra: SyncStatus },
     { id: "su-co", label: "Xử lý sự cố", icon: TriangleAlert, component: IncidentPage, parent: "tra-cuu", headerExtra: SyncStatus },
     { id: "bien-soan", label: "Biên soạn", icon: FilePenLine, component: Editor, menuBottom: true },
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
