@@ -327,10 +327,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           </div>
           <div className="space-y-4">
             <Card className="gap-3">
-              <CardHeader><CardTitle className="text-base">Cảnh báo</CardTitle></CardHeader>
-              <CardContent className="max-h-56 space-y-1 overflow-auto text-[13px]">
-                {!p.canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
-                {p.canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
+              <CardHeader><CardTitle className="text-base">Thông số</CardTitle></CardHeader>
+              <CardContent className="space-y-1 text-[14px]">
+                {p.kb.thongSo.map((t) => <p key={t.ma} className="flex justify-between"><span>{t.ten}</span><span className="font-mono font-semibold tabular-nums">{p.so[t.ma] ?? "—"} {t.donVi}</span></p>)}
               </CardContent>
             </Card>
             <Card className="gap-3">
@@ -351,9 +350,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               </CardContent>
             </Card>
             <Card className="gap-3">
-              <CardHeader><CardTitle className="text-base">Thông số</CardTitle></CardHeader>
-              <CardContent className="space-y-1 text-[14px]">
-                {p.kb.thongSo.map((t) => <p key={t.ma} className="flex justify-between"><span>{t.ten}</span><span className="font-mono font-semibold tabular-nums">{p.so[t.ma] ?? "—"} {t.donVi}</span></p>)}
+              <CardHeader><CardTitle className="text-base">Cảnh báo</CardTitle></CardHeader>
+              <CardContent className="max-h-56 space-y-1 overflow-auto text-[13px]">
+                {!p.canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
+                {p.canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
               </CardContent>
             </Card>
           </div>
