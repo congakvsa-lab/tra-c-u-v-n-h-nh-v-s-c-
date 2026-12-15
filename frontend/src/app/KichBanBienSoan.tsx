@@ -1,7 +1,7 @@
 // Thẻ "Kịch bản" trong Biên soạn (cần PIN): kho kịch bản mô phỏng (thêm, sửa, nhân bản, ẩn, xóa, xem thử,
 // xuất và nhập file .json) và cài đặt chấm điểm.
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Copy, Download, Eye, EyeOff, MoreHorizontal, Pencil, Play, Plus, Trash2, Upload } from "lucide-react"
+import { Copy, Download, Eye, EyeOff, FileText, MoreHorizontal, Pencil, Play, Plus, Trash2, Upload } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -130,6 +130,7 @@ export function KichBanBienSoan() {
     } catch (e) { setHoiNhap(null); setLoiNhap(loiThanhDs(e)) }
   }
   const [docPdf, setDocPdf] = useState<string | null>(null)
+  const pdfRef = useRef<HTMLInputElement>(null)
   /** F25: AI đọc biên bản PDF, mở biểu mẫu đã điền sẵn; chưa lưu gì */
   const nhapPdf = async (f: File) => {
     setLoiNhap([]); setDocPdf(f.name)
@@ -178,8 +179,10 @@ export function KichBanBienSoan() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => { setLoiSoan([]); setSoan({ ma: null, tieuDe: "Thêm kịch bản", dau: kichBanTrong() }) }}><Plus className="size-4" />Thêm kịch bản</Button>
+            <Button variant="outline" onClick={() => pdfRef.current?.click()}><FileText className="size-4" />Tạo từ biên bản PDF</Button>
             <Button variant="outline" onClick={() => fileRef.current?.click()}><Upload className="size-4" />Nhập file</Button>
             <Button variant="outline" disabled={!kho.length} onClick={() => void xuat()}><Download className="size-4" />{chon.size ? `Xuất file (${chon.size})` : "Xuất file (tất cả)"}</Button>
+            <input ref={pdfRef} type="file" accept=".pdf,application/pdf" className="hidden" onChange={(e) => { void chonFile(e.target.files?.[0]); e.target.value = "" }} />
             <input ref={fileRef} type="file" accept=".json,.pdf,application/json,application/pdf" className="hidden" onChange={(e) => { void chonFile(e.target.files?.[0]); e.target.value = "" }} />
           </div>
         </CardHeader>
