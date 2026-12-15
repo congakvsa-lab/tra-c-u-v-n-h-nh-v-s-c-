@@ -7,12 +7,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
+import { ChonKichBan, ThongTinVaOn, docLichSu, ghiLanTap } from "./DienTapPhu"
 import { NHOM_KB, dienBienDayDu, fmtGiay, laTT, type CaiDat, type CoRele, type TTMayPhat, type KetQua, type KichBan, type NhatKy, type TT, type TruongHop } from "./moPhongLogic"
 import { CHINH_LUU, DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
 
@@ -66,6 +67,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   const [bay, setBay] = useState(0)
   const [dangCham, setDangCham] = useState(false)
   const pRef = useRef(p); pRef.current = p
+  const [ls, setLs] = useState(docLichSu)
 
   const tai = useCallback(async () => {
     setLoi(null)
@@ -197,7 +199,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         setKq(r.ketQua)
         toast.success("Đã lưu kết quả sát hạch")
       } else {
-        setKq(await api<KetQua>("/mo-phong/cham-diem", { body }))
+        const k = await api<KetQua>("/mo-phong/cham-diem", { body })
+        setKq(k)
+        ghiLanTap(p.kb.id, k.tong, k.dat); setLs(docLichSu())
       }
     } catch (e) { toast.error((e as Error).message, { description: "Chưa chấm được. Bấm Kết thúc lần nữa." }) } finally { setDangCham(false) }
   }
@@ -239,13 +243,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             </NativeSelect>
             {!dangLam && <Button variant={kb && !p ? "outline" : "default"} disabled={!nv || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc đề</Button>}
           </> : <>
-          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => chonKB(e.target.value)} disabled={dangLam} className="w-72 max-w-full">
-            {([1, 2, 3] as const).map((n) => (
-              <NativeSelectOptGroup key={n} label={NHOM_KB[n]}>
-                {kho.filter((k) => k.nhom === n).map((k) => <NativeSelectOption key={k.id} value={k.id}>{k.ten}</NativeSelectOption>)}
-              </NativeSelectOptGroup>
-            ))}
-          </NativeSelect>
+          <ChonKichBan kho={kho} chon={chon} onChon={chonKB} nhomTen={NHOM_KB} disabled={dangLam} ls={ls} />
           {(!p || kq) && (
             <Button variant="outline" title="Chọn kịch bản ngẫu nhiên" onClick={ngauNhien}>Chọn kịch bản<Dices className="size-4" /></Button>
           )}
@@ -267,7 +265,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         </CardContent>
       </Card>
 
-      {!p && (kb ? <TinhHuong kb={kb} satHach={satHach} /> : satHach
+      {!p && (kb ? <>
+          <TinhHuong kb={kb} satHach={satHach} />
+          {!satHach && <ThongTinVaOn soTH={kb.truongHop.length} chuan={kb.thoiGianChuan} x={ls[kb.id]} kho={kho} ls={ls} onChon={chonKB} />}
+        </> : satHach
         ? <Card><CardContent className="space-y-2 pt-6 text-[15px]">
             <p>Chọn người thi và nhóm kịch bản, rồi bấm <b>Bốc đề</b>. Ứng dụng bốc ngẫu nhiên một kịch bản, không cho biết tên. Người thi tự đọc tín hiệu, xử lý, rồi bấm <b>Nộp bài</b>.</p>
             <p className="text-muted-foreground text-[13px]">Kết quả được lưu lại; người có mã PIN xem ở Biên soạn → Sát hạch.</p>
@@ -377,7 +378,7 @@ function tachTinhHuong(ds: string[]) {
 function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
   const { nhan, con } = tachTinhHuong(kb.banDau.ghiChu)
   return (
-    <Card>
+    <Card className="max-w-[900px]">
       <CardHeader>
         <CardTitle>{kb.ten}</CardTitle>
         <p className="text-muted-foreground flex flex-wrap items-center gap-2 text-[13px]">
@@ -390,7 +391,19 @@ function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
           <p className="mb-1 font-semibold">Tình huống trước khi xảy ra sự cố</p>
           <ul className="list-disc space-y-0.5 pl-5">{con.map((g) => <li key={g}>{g}</li>)}</ul>
         </div>}
-        <p className="text-muted-foreground text-[13px]">{satHach && "Đồng hồ chạy ngay khi bấm Bắt đầu. "}Bấm Bắt đầu: ứng dụng tự chọn một trong các nguyên nhân của kịch bản này (người tập không biết trước) và phát diễn biến. Xử lý bằng nút Hành động, bấm thiết bị trên sơ đồ để đóng hoặc mở, chọn nguyên nhân phán đoán, rồi bấm Kết thúc.</p>
+        <div className="text-muted-foreground text-[13px]">
+          <p className="mb-1 font-semibold">Cách làm</p>
+          <ol className="space-y-0.5">
+            {[
+              `Bấm Bắt đầu: ${satHach ? "đồng hồ chạy ngay; " : ""}ứng dụng tự chọn một nguyên nhân (người tập không biết trước) và phát diễn biến`,
+              "Xử lý bằng nút Hành động, theo thứ tự bạn cho là đúng",
+              "Bấm thiết bị trên sơ đồ để đóng/mở",
+              `Chọn nguyên nhân phán đoán rồi bấm ${satHach ? "Nộp bài" : "Kết thúc"}`,
+            ].map((t, i) => (
+              <li key={i} className="flex gap-2"><span className="border-muted-foreground/50 flex size-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold">{i + 1}</span>{t}</li>
+            ))}
+          </ol>
+        </div>
       </CardContent>
     </Card>
   )
