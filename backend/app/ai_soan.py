@@ -109,15 +109,40 @@ def goi_ai(dieu: Dieu, ds_he_thong: list[str]) -> dict:
     return goi_json(SYSTEM, noi_dung, SCHEMA, model=model)
 
 
-def goi_json(system: str, noi_dung: str, schema: dict, model: str | None = None, max_tokens: int = 32000, effort: str = "medium") -> dict:
-    """Gọi AI một lần, nhận JSON đúng schema. Mọi lỗi đổi thành LoiAI bằng tiếng Việt."""
+def doc_json(text: str) -> dict:
+    """Lấy đối tượng JSON từ chữ AI trả về (bỏ ``` bọc ngoài, chữ thừa trước/sau)."""
+    t = text.strip()
+    a, b = t.find("{"), t.rfind("}")
+    if a < 0 or b < a:
+        raise LoiAI("AI trả về dữ liệu không đọc được.")
+    try:
+        x = json.loads(t[a:b + 1])
+    except json.JSONDecodeError:
+        raise LoiAI("AI trả về dữ liệu không đọc được.")
+    if not isinstance(x, dict):
+        raise LoiAI("AI trả về dữ liệu không đọc được.")
+    return x
+
+
+def goi_json(system: str, noi_dung: str, schema: dict, model: str | None = None, max_tokens: int = 32000,
+             effort: str = "medium", strict: bool = True) -> dict:
+    """Gọi AI một lần, nhận JSON đúng schema. Mọi lỗi đổi thành LoiAI bằng tiếng Việt.
+    strict=False: khuôn quá lớn cho chế độ ép khuôn của dịch vụ AI, nên ghi khuôn vào lời dặn và
+    người gọi tự kiểm tra kết quả."""
     model = model or _model()
+    out: dict = {"effort": effort}
+    if strict:
+        out["format"] = {"type": "json_schema", "schema": schema}
+    else:
+        system += ("\n\nChỉ trả lời bằng đúng một đối tượng JSON, không thêm chữ nào khác, không bọc trong ```. "
+                   "Đối tượng phải theo JSON Schema sau (đủ mọi trường bắt buộc, đúng kiểu):\n"
+                   + json.dumps(schema, ensure_ascii=False))
     kw = dict(
         model=model,
         max_tokens=max_tokens,
         system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": noi_dung}],
-        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+        output_config=out,
     )
     try:
         client = _client()
@@ -151,10 +176,7 @@ def goi_json(system: str, noi_dung: str, schema: dict, model: str | None = None,
     if msg.stop_reason == "max_tokens":
         raise LoiAI("Câu trả lời của AI quá dài, bị cắt.")
     text = next((b.text for b in msg.content if b.type == "text"), "")
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        raise LoiAI("AI trả về dữ liệu không đọc được.")
+    return doc_json(text)
 
 
 def _dong(ds: list[dict], nguon: dict) -> list[str]:

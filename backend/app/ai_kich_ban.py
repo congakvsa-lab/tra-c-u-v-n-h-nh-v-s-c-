@@ -146,11 +146,11 @@ def _moc(m: dict) -> tuple[dict, str]:
     if m.get("coi"):
         moc["coi"] = True
     if m.get("doi"):
-        moc["doi"] = {d["tb"]: d["tt"] for d in m["doi"]}
+        moc["doi"] = {d["tb"]: d["tt"] for d in m["doi"] if d.get("tb") and d.get("tt")}
     if m.get("so"):
-        moc["so"] = {s["ma"]: s["gt"] for s in m["so"]}
+        moc["so"] = {s["ma"]: s["gt"] for s in m["so"] if s.get("ma") and "gt" in s}
     if m.get("mayPhat"):
-        moc["mayPhat"] = {x["may"]: x["tt"] for x in m["mayPhat"]}
+        moc["mayPhat"] = {x["may"]: x["tt"] for x in m["mayPhat"] if x.get("may") and x.get("tt")}
     return moc, _sach(m.get("ghiChu"))
 
 
@@ -161,7 +161,8 @@ def chuyen(ai: dict) -> tuple[dict, dict[str, str], list[str]]:
     khac: list[str] = []
     tt = trang_thai_thuong()
     for x in ai.get("khacThuong", []):
-        tt[x["tb"]] = x["tt"]
+        if _sach(x.get("tb")):
+            tt[_sach(x["tb"])] = x.get("tt") or "mo"
     dien_bien = []
     for i, m in enumerate(sorted(ai.get("dienBien", []), key=lambda m: m.get("t", 0))):
         moc, gc = _moc(m)
@@ -170,7 +171,7 @@ def chuyen(ai: dict) -> tuple[dict, dict[str, str], list[str]]:
             chu_y[f"moc:{i}"] = gc
     hanh_dong = []
     for h in ai.get("hanhDong", []):
-        x = {"id": _sach(h["id"]), "ten": _sach(h["ten"])}
+        x = {"id": _sach(h.get("id")), "ten": _sach(h.get("ten"))}
         if _sach(h.get("ketQua")):
             x["ketQua"] = _sach(h["ketQua"])
         if h.get("bay"):
@@ -193,7 +194,7 @@ def chuyen(ai: dict) -> tuple[dict, dict[str, str], list[str]]:
             buoc.append(x)
             if _sach(b.get("ghiChu")):
                 chu_y[f"buoc:{i}:{j}"] = _sach(b["ghiChu"])
-        x = {"id": f"th{i + 1}", "ten": _sach(th["ten"]), "nhomTH": _sach(th["nhomTH"]), "nguon": _sach(th["nguon"]),
+        x = {"id": f"th{i + 1}", "ten": _sach(th.get("ten")), "nhomTH": _sach(th.get("nhomTH")) or f"N{i + 1}", "nguon": _sach(th.get("nguon")),
              "buoc": buoc, "boQuaLD": [t for t in th.get("boQuaLD", []) if _sach(t)]}
         rieng = []
         for m in th.get("dienBien", []):
@@ -203,17 +204,18 @@ def chuyen(ai: dict) -> tuple[dict, dict[str, str], list[str]]:
                 khac.append(f"Trường hợp {i + 1}, diễn biến riêng ở giây {moc['t']}: {gc}")
         if rieng:
             x["dienBien"] = sorted(rieng, key=lambda m: m["t"])
-        kq = {k["hd"]: _sach(k["text"]) for k in th.get("ketQua", []) if _sach(k.get("text"))}
+        kq = {k["hd"]: _sach(k["text"]) for k in th.get("ketQua", []) if _sach(k.get("hd")) and _sach(k.get("text"))}
         if kq:
             x["ketQua"] = kq
         truong_hop.append(x)
-    ban_dau = {"tt": tt, "so": {t["ma"]: t["giaTri"] for t in ai.get("thongSo", [])},
+    thong_so = [t for t in ai.get("thongSo", []) if _sach(t.get("ma"))]
+    ban_dau = {"tt": tt, "so": {t["ma"]: t.get("giaTri", 0) for t in thong_so},
                "ghiChu": [g for g in (_sach(x) for x in ai.get("tinhHuong", [])) if g]}
     if ai.get("mayPhat"):
-        ban_dau["mayPhat"] = {x["may"]: x["tt"] for x in ai["mayPhat"]}
+        ban_dau["mayPhat"] = {x["may"]: x["tt"] for x in ai["mayPhat"] if x.get("may") and x.get("tt")}
     kb = {"ten": _sach(ai.get("ten")), "nhom": ai.get("nhom"), "nhaMay": "DN4", "nguon": _sach(ai.get("nguon")),
           "thoiGianChuan": ai.get("thoiGianChuan") or 15, "banDau": ban_dau,
-          "thongSo": [{"ma": t["ma"], "ten": t["ten"], "donVi": t["donVi"]} for t in ai.get("thongSo", [])],
+          "thongSo": [{"ma": t["ma"], "ten": _sach(t.get("ten")) or t["ma"], "donVi": _sach(t.get("donVi"))} for t in thong_so],
           "dienBien": dien_bien, "hanhDong": hanh_dong, "truongHop": truong_hop}
     return kb, chu_y, khac
 
@@ -229,10 +231,13 @@ def tao_tu_bien_ban(data: bytes, goi=None) -> dict:
         f"Tủ rơ-le và cờ: {json.dumps(TU_RELE, ensure_ascii=False)}\n"
         f"Biên bản ({so_trang} trang):\n<bien_ban>\n{chu}\n</bien_ban>"
     )
-    ai = (goi or goi_json)(SYSTEM, noi_dung, SCHEMA)
+    ai = (goi or goi_json)(SYSTEM, noi_dung, SCHEMA, strict=False)
     if not ai.get("laBienBan"):
         raise LoiBienBan("AI không thấy nội dung diễn tập xử lý sự cố trong file này. Kiểm tra lại file.")
-    kb, chu_y, khac = chuyen(ai)
+    try:
+        kb, chu_y, khac = chuyen(ai)
+    except (KeyError, TypeError, AttributeError, ValueError):
+        raise LoiAI("AI trả về kịch bản thiếu hoặc sai cấu trúc. Bấm lại để AI đọc lần nữa.")
     _, loi = mo_phong.chuan_hoa(kb)
     return {"kichBan": kb, "chuY": chu_y, "ghiChuKhac": khac, "loi": loi}
 

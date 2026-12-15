@@ -28,7 +28,8 @@ def gui(bs, data: bytes, ten="bien-ban-82.pdf"):
 def ai_gia(monkeypatch):
     goi = {}
 
-    def gia(system, noi_dung, schema):
+    def gia(system, noi_dung, schema, **kw):
+        assert kw.get("strict") is False  # khuôn quá lớn để ép khuôn
         goi["noi_dung"] = noi_dung
         return json.loads(json.dumps(FIX))
     monkeypatch.setattr(ai_kich_ban, "goi_json", gia)
@@ -81,7 +82,7 @@ def test_c44_o_can_chu_y_va_luu(bs, ai_gia):
 def test_ai_dung_thiet_bi_la_bao_loi(bs, monkeypatch):
     sai = json.loads(json.dumps(FIX))
     sai["truongHop"][0]["buoc"].append({"hd": "", "tb": "271-9", "tt": "mo", "nguon": "", "ghiChu": ""})
-    monkeypatch.setattr(ai_kich_ban, "goi_json", lambda *a: sai)
+    monkeypatch.setattr(ai_kich_ban, "goi_json", lambda *a, **k: sai)
     d = gui(bs, pdf()).json()
     assert any("«271-9» không có trên sơ đồ" in x for x in d["loi"])
 
@@ -107,7 +108,7 @@ def test_c45_chua_co_khoa(bs, monkeypatch):
 
 
 def test_khong_phai_bien_ban(bs, monkeypatch):
-    monkeypatch.setattr(ai_kich_ban, "goi_json", lambda *a: {**FIX, "laBienBan": False})
+    monkeypatch.setattr(ai_kich_ban, "goi_json", lambda *a, **k: {**FIX, "laBienBan": False})
     r = gui(bs, pdf())
     assert r.status_code == 400 and "không thấy nội dung diễn tập" in r.json()["detail"]
 
@@ -133,3 +134,18 @@ def _hop(x, s, duong="$"):
 
 def test_cau_tra_loi_luu_san_dung_dang():
     _hop(FIX, ai_kich_ban.SCHEMA)
+
+
+def test_doc_json_bo_chu_thua():
+    from app.ai_soan import doc_json, LoiAI
+    assert doc_json('```json\n{"a": 1}\n```') == {"a": 1}
+    assert doc_json('Đây là kết quả: {"a": {"b": 2}} xong.') == {"a": {"b": 2}}
+    for xau in ("không có json", "[1, 2]", '{"a": '):
+        with pytest.raises(LoiAI):
+            doc_json(xau)
+
+
+def test_ai_thieu_truong_van_doc_duoc(monkeypatch):
+    monkeypatch.setattr(ai_kich_ban, "goi_json", lambda *a, **k: {"laBienBan": True, "truongHop": [{"buoc": [{"tb": "271-1"}]}], "hanhDong": [{"ten": "x"}]})
+    kq = ai_kich_ban.tao_tu_bien_ban(pdf())
+    assert kq["kichBan"]["truongHop"][0]["buoc"][0] == {"tb": "271-1", "tt": "mo"}
