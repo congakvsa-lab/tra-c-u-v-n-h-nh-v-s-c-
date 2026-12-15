@@ -163,7 +163,12 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
       {Object.keys(chuY).length > 0 && (
         <Alert className="border-amber-300 bg-amber-50">
           <AlertTitle>AI đã điền sẵn từ biên bản. Kiểm tra {Object.keys(chuY).length} chỗ nền vàng trước khi Lưu.</AlertTitle>
-          <AlertDescription>Chưa bấm Lưu thì chưa có gì vào kho kịch bản.</AlertDescription>
+          <AlertDescription>
+            Chưa bấm Lưu thì chưa có gì vào kho kịch bản.
+            {Object.entries(chuY).filter(([k]) => k.startsWith("khac:")).length > 0 && (
+              <ul className="mt-1 list-disc pl-5">{Object.entries(chuY).filter(([k]) => k.startsWith("khac:")).map(([k, v]) => <li key={k}>{v}</li>)}</ul>
+            )}
+          </AlertDescription>
         </Alert>
       )}
       {loiMayChu.length > 0 && (

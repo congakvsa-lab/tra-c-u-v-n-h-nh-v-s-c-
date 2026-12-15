@@ -16,7 +16,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { api } from "./api"
 import { NHOM_KB, type CaiDat, type KichBan } from "./moPhongLogic"
-import { SoanKichBan, kichBanTrong, sangKichBan, tuKichBan, type Nhap } from "./SoanKichBan"
+import { SoanKichBan, kichBanTrong, sangKichBan, tuKichBan, type ChuY, type Nhap } from "./SoanKichBan"
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string; an: boolean; soTruongHop: number }
 const O: { k: keyof CaiDat; t: string }[] = [
@@ -27,7 +27,8 @@ const O: { k: keyof CaiDat; t: string }[] = [
 export const KHOA_XEM_THU = "mo-phong-xem-thu"
 const xemThu = (ma: string) => { sessionStorage.setItem(KHOA_XEM_THU, ma); location.hash = "mo-phong" }
 
-type Soan = { ma: string | null; tieuDe: string; dau: Nhap }
+type Soan = { ma: string | null; tieuDe: string; dau: Nhap; chuY?: ChuY }
+type TuPdf = { kichBan: KichBan; chuY: ChuY; ghiChuKhac: string[]; loi: string[] }
 
 export function KichBanBienSoan() {
   const [kho, setKho] = useState<MucKB[] | null>(null)
@@ -128,8 +129,24 @@ export function KichBanBienSoan() {
       await tai()
     } catch (e) { setHoiNhap(null); setLoiNhap(loiThanhDs(e)) }
   }
+  const [docPdf, setDocPdf] = useState<string | null>(null)
+  /** F25: AI đọc biên bản PDF, mở biểu mẫu đã điền sẵn; chưa lưu gì */
+  const nhapPdf = async (f: File) => {
+    setLoiNhap([]); setDocPdf(f.name)
+    try {
+      const form = new FormData()
+      form.append("file", f)
+      const r = await api<TuPdf>("/bien-soan/kich-ban/tu-pdf", { form })
+      const chuY: ChuY = { ...r.chuY }
+      r.ghiChuKhac.forEach((g, i) => { chuY[`khac:${i}`] = g })
+      setLoiSoan(r.loi)
+      setSoan({ ma: null, tieuDe: `Kịch bản mới từ ${f.name}`, dau: tuKichBan({ ...r.kichBan, id: "" }), chuY })
+      window.scrollTo({ top: 0 })
+    } catch (e) { setLoiNhap(loiThanhDs(e)) } finally { setDocPdf(null) }
+  }
   const chonFile = async (f: File | undefined) => {
     if (!f) return
+    if (/\.pdf$/i.test(f.name) || f.type === "application/pdf") { await nhapPdf(f); return }
     let duLieu: unknown
     try { duLieu = JSON.parse(await f.text()) } catch { setLoiNhap([`File «${f.name}» không đọc được: không phải file .json xuất từ ứng dụng này`]); return }
     await nhap(duLieu)
@@ -146,7 +163,7 @@ export function KichBanBienSoan() {
   }
 
   if (soan) {
-    return <SoanKichBan key={soan.ma ?? "moi"} dau={soan.dau} tieuDe={soan.tieuDe} dang={dangSoan} loiMayChu={loiSoan}
+    return <SoanKichBan key={soan.ma ?? "moi"} dau={soan.dau} tieuDe={soan.tieuDe} dang={dangSoan} loiMayChu={loiSoan} chuY={soan.chuY}
       onLuu={(n) => void luuSoan(n)} onHuy={() => { setSoan(null); setLoiSoan([]) }} onXemThu={soan.ma ? () => xemThu(soan.ma!) : undefined} />
   }
 
@@ -157,13 +174,13 @@ export function KichBanBienSoan() {
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
           <div>
             <CardTitle className="text-base">Kho kịch bản mô phỏng ({kho.length})</CardTitle>
-            <CardDescription>Dùng ở ĐÀO TẠO → Mô phỏng sự cố. Kịch bản đang ẩn không hiện khi tập, vẫn xem thử được.</CardDescription>
+            <CardDescription>Dùng ở ĐÀO TẠO → Mô phỏng sự cố. Kịch bản đang ẩn không hiện khi tập, vẫn xem thử được. Nhập file nhận file .json xuất từ ứng dụng, hoặc file PDF biên bản diễn tập (AI đọc và điền sẵn biểu mẫu, bạn kiểm tra rồi mới Lưu).</CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => { setLoiSoan([]); setSoan({ ma: null, tieuDe: "Thêm kịch bản", dau: kichBanTrong() }) }}><Plus className="size-4" />Thêm kịch bản</Button>
             <Button variant="outline" onClick={() => fileRef.current?.click()}><Upload className="size-4" />Nhập file</Button>
             <Button variant="outline" disabled={!kho.length} onClick={() => void xuat()}><Download className="size-4" />{chon.size ? `Xuất file (${chon.size})` : "Xuất file (tất cả)"}</Button>
-            <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { void chonFile(e.target.files?.[0]); e.target.value = "" }} />
+            <input ref={fileRef} type="file" accept=".json,.pdf,application/json,application/pdf" className="hidden" onChange={(e) => { void chonFile(e.target.files?.[0]); e.target.value = "" }} />
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -252,6 +269,17 @@ export function KichBanBienSoan() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {docPdf && (
+        <Dialog open>
+          <DialogContent showCloseButton={false} onInteractOutside={(e) => e.preventDefault()}>
+            <DialogHeader>
+              <DialogTitle>AI đang đọc biên bản</DialogTitle>
+              <DialogDescription>{docPdf} · thường mất khoảng nửa phút đến một phút. Đọc xong, biểu mẫu kịch bản hiện ra để bạn kiểm tra; chưa có gì được lưu.</DialogDescription>
+            </DialogHeader>
+            <div className="flex justify-center py-2"><Spinner className="size-6" /></div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   )
 }

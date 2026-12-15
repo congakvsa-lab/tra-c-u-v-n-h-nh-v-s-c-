@@ -84,7 +84,7 @@ function KhoMau({ onTuPdf }: { onTuPdf: () => void }) {
           <CardTitle className="text-base">Kho kịch bản ({KHO_MAU.length})</CardTitle>
           <div className="flex flex-wrap gap-2">
             <Button onClick={minhHoa}><Plus className="size-4" />Thêm kịch bản</Button>
-            <Button variant="outline" onClick={onTuPdf}><Sparkles className="size-4" />Tạo từ biên bản PDF</Button>
+            <Button variant="outline" onClick={onTuPdf}><Sparkles className="size-4" />Nhập file PDF biên bản</Button>
             <Button variant="outline" onClick={minhHoa}><Upload className="size-4" />Nhập file</Button>
             <Button variant="outline" onClick={minhHoa}><Download className="size-4" />Xuất file</Button>
           </div>
