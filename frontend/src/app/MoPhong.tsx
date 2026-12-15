@@ -333,6 +333,13 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               </CardContent>
             </Card>
             <Card className="gap-3">
+              <CardHeader><CardTitle className="text-base">Cảnh báo</CardTitle></CardHeader>
+              <CardContent className="max-h-56 space-y-1 overflow-auto text-[13px]">
+                {!p.canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
+                {p.canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
+              </CardContent>
+            </Card>
+            <Card className="gap-3">
               <CardHeader><CardTitle className="text-base">Mặt tủ rơ-le</CardTitle></CardHeader>
               <CardContent className="grid grid-cols-2 gap-2">
                 {TU_RELE.map((tu) => {
@@ -347,13 +354,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                     </div>
                   )
                 })}
-              </CardContent>
-            </Card>
-            <Card className="gap-3">
-              <CardHeader><CardTitle className="text-base">Cảnh báo</CardTitle></CardHeader>
-              <CardContent className="max-h-56 space-y-1 overflow-auto text-[13px]">
-                {!p.canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
-                {p.canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
               </CardContent>
             </Card>
           </div>
