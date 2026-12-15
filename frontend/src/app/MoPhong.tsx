@@ -203,7 +203,12 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   }
 
   const nnChon = p ? [...p.log].reverse().find((x) => x.loai === "nn") : undefined
-  const daBam = useMemo(() => new Set(p?.log.filter((x) => x.loai === "hd").map((x) => (x as { hd: string }).hd)), [p])
+  /** thứ tự lần bấm đầu tiên của mỗi nút hành động: 1, 2, 3… */
+  const daBam = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const x of p?.log ?? []) if (x.loai === "hd" && !m.has((x as { hd: string }).hd)) m.set((x as { hd: string }).hd, m.size + 1)
+    return m
+  }, [p])
 
   if (loi && !kho) return <Alert variant="destructive"><AlertDescription className="flex flex-col items-start gap-2">{loi}<Button size="sm" variant="outline" onClick={() => void tai()}>Thử lại</Button></AlertDescription></Alert>
   if (!kho || !cd) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
@@ -270,7 +275,17 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 <CardContent className="flex flex-col gap-1.5">
                   {p.thuTuHD.map((id) => {
                     const h = p.kb.hanhDong.find((x) => x.id === id)!
-                    return <Button key={id} variant="outline" className={cn("h-auto justify-start py-1.5 text-left text-[14px] font-normal whitespace-normal", daBam.has(id) && "border-primary bg-primary/5")} onClick={() => bamHD(id)}>{h.ten}</Button>
+                    const so = daBam.get(id)
+                    return (
+                      <Button key={id} variant="outline" aria-pressed={!!so}
+                        className={cn("h-auto justify-start gap-2 py-1.5 text-left text-[14px] font-normal whitespace-normal",
+                          so && "border-primary bg-primary/15 font-medium text-primary ring-1 ring-primary hover:bg-primary/20")}
+                        onClick={() => bamHD(id)}>
+                        {so ? <span className="bg-primary text-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold">{so}</span>
+                          : <span className="border-muted-foreground/40 size-6 shrink-0 rounded-full border" />}
+                        <span>{h.ten}</span>
+                      </Button>
+                    )
                   })}
                 </CardContent>
               </Card>
