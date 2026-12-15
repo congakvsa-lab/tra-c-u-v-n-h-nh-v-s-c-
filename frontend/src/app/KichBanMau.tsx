@@ -1,22 +1,70 @@
 // M8 (giao diện mẫu): Biên soạn → thẻ "Kịch bản". Danh sách kịch bản, biểu mẫu soạn, cài đặt chấm điểm.
 // MINH HỌA: chưa lưu được; phần soạn và nhập/xuất file làm ở GĐ6, cài đặt chấm điểm làm ở GĐ5.
 import { useState } from "react"
-import { Copy, Download, Plus, Upload } from "lucide-react"
+import { Copy, Download, Plus, Sparkles, Upload } from "lucide-react"
 import { toast } from "sonner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Textarea } from "@/components/ui/textarea"
 import { CAI_DAT_MAC_DINH, NHOM_KB, laTT, type CaiDat } from "./moPhongLogic"
-import { KHO_MAU } from "./moPhongMau"
+import { KB_50BF_271, KHO_MAU } from "./moPhongMau"
+import { SoanKichBan, tuKichBan, type ChuY } from "./SoanKichBan"
 import { tenTB } from "./soDoDN4"
 
 const minhHoa = () => toast("Minh họa: chức năng này làm ở giai đoạn sau")
 
+// Ô AI không chắc khi đọc biên bản 82 (minh họa F25)
+const CHU_Y_MAU: ChuY = {
+  "moc:0": "Biên bản không ghi giây; AI ước lượng 4 giây sau khi bắt đầu.",
+  "moc:1": "Biên bản không ghi giây; AI ước lượng.",
+  "hd:bay-dong-271": "AI đề xuất bước bẫy, không có trong biên bản.",
+  "hd:bay-khoi-dong": "AI đề xuất bước bẫy, không có trong biên bản.",
+  "buoc:0:7": "Biên bản ghi \"cô lập MC 271\"; AI diễn ra thành mở 271-1.",
+  "buoc:0:8": "Diễn ra từ \"cô lập MC 271\": mở 271-4.",
+  "buoc:0:9": "Diễn ra từ \"cô lập MC 271\": đóng tiếp địa 271-15.",
+  "buoc:0:10": "Diễn ra từ \"cô lập MC 271\": đóng tiếp địa 271-45.",
+}
+
 export function KichBanMau() {
+  const [tuPdf, setTuPdf] = useState<"chon" | "doc" | "xong" | null>(null)
+  if (tuPdf) return <TaoTuPdfMau buoc={tuPdf} setBuoc={setTuPdf} />
+  return <KhoMau onTuPdf={() => setTuPdf("chon")} />
+}
+
+function TaoTuPdfMau({ buoc, setBuoc }: { buoc: "chon" | "doc" | "xong"; setBuoc: (b: "chon" | "doc" | "xong" | null) => void }) {
+  if (buoc === "xong") return (
+    <div className="mx-auto max-w-5xl">
+      <SoanKichBan dau={{ ...tuKichBan(KB_50BF_271), ten: "Sự cố trip máy cắt 271 không thành công (50BF)" }} tieuDe="Kịch bản mới từ biên bản 82/DN4_CA5" dang={false} loiMayChu={[]}
+        chuY={CHU_Y_MAU} onLuu={minhHoa} onHuy={() => setBuoc(null)} onXemThu={minhHoa} />
+    </div>
+  )
+  return (
+    <div className="mx-auto max-w-xl">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Tạo kịch bản từ biên bản diễn tập PDF</CardTitle>
+          <CardDescription>Chọn file PDF có chữ (xuất từ Word), tối đa 30 trang. AI đọc biên bản và điền sẵn vào biểu mẫu; bạn kiểm tra các chỗ nền vàng rồi mới Lưu. Mỗi lần đọc tốn khoảng vài nghìn đồng.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {buoc === "chon" ? <>
+            <div className="rounded-md border border-dashed p-4 text-center text-[14px]">bien-ban-82-DN4-CA5.pdf · 5 trang <span className="text-muted-foreground">(minh họa)</span></div>
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setBuoc(null)}>Hủy</Button>
+              <Button onClick={() => { setBuoc("doc"); setTimeout(() => setBuoc("xong"), 1500) }}><Sparkles className="size-4" />Đọc biên bản</Button>
+            </div>
+          </> : <p className="flex items-center gap-2 text-[14px]"><Spinner className="size-4" />AI đang đọc biên bản… (thường khoảng nửa phút đến một phút)</p>}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+function KhoMau({ onTuPdf }: { onTuPdf: () => void }) {
   const [cd, setCd] = useState<CaiDat>(CAI_DAT_MAC_DINH)
   const kb = KHO_MAU[0]
   const th = kb.truongHop[0]
@@ -36,6 +84,7 @@ export function KichBanMau() {
           <CardTitle className="text-base">Kho kịch bản ({KHO_MAU.length})</CardTitle>
           <div className="flex flex-wrap gap-2">
             <Button onClick={minhHoa}><Plus className="size-4" />Thêm kịch bản</Button>
+            <Button variant="outline" onClick={onTuPdf}><Sparkles className="size-4" />Tạo từ biên bản PDF</Button>
             <Button variant="outline" onClick={minhHoa}><Upload className="size-4" />Nhập file</Button>
             <Button variant="outline" onClick={minhHoa}><Download className="size-4" />Xuất file</Button>
           </div>

@@ -4,6 +4,7 @@ import { useState } from "react"
 import { ArrowDown, ArrowUp, Copy, Plus, Trash2 } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -135,9 +136,14 @@ const O = ({ t, children, className }: { t: string; children: React.ReactNode; c
   <label className={className ?? "space-y-1"}><span className="block text-[13px] font-medium">{t}</span>{children}</label>
 )
 
-export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemThu }: {
+/** Ô cần chú ý (do AI điền, F25): khóa "hd:<id>", "buoc:<số trường hợp>:<số bước>", "moc:<số mốc>" → ghi chú */
+export type ChuY = Record<string, string>
+const VANG = "rounded-md bg-amber-50 ring-1 ring-amber-300"
+const GhiChuVang = ({ t }: { t?: string }) => (t ? <p className="col-span-full text-[12px] text-amber-800">⚠ {t}</p> : null)
+
+export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemThu, chuY = {} }: {
   dau: Nhap; tieuDe: string; dang: boolean; loiMayChu: string[]
-  onLuu: (n: Nhap) => void; onHuy: () => void; onXemThu?: () => void
+  onLuu: (n: Nhap) => void; onHuy: () => void; onXemThu?: () => void; chuY?: ChuY
 }) {
   const [n, setN] = useState<Nhap>(dau)
   const set = (p: Partial<Nhap>) => setN((x) => ({ ...x, ...p }))
@@ -154,6 +160,12 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
           <Button disabled={dang} onClick={() => onLuu(n)}>{dang && <Spinner className="size-4" />}Lưu</Button>
         </div>
       </div>
+      {Object.keys(chuY).length > 0 && (
+        <Alert className="border-amber-300 bg-amber-50">
+          <AlertTitle>AI đã điền sẵn từ biên bản. Kiểm tra {Object.keys(chuY).length} chỗ nền vàng trước khi Lưu.</AlertTitle>
+          <AlertDescription>Chưa bấm Lưu thì chưa có gì vào kho kịch bản.</AlertDescription>
+        </Alert>
+      )}
       {loiMayChu.length > 0 && (
         <Alert variant="destructive">
           <AlertTitle>Chưa lưu được. Cần sửa:</AlertTitle>
@@ -217,7 +229,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
           <CardTitle className="text-base">Diễn biến chung (mọi trường hợp)</CardTitle>
           <CardDescription>Mỗi mốc là những gì xảy ra sau bấy nhiêu giây kể từ lúc bắt đầu.</CardDescription>
         </CardHeader>
-        <CardContent><DsMoc ds={n.dienBien} onDoi={(dienBien) => set({ dienBien })} /></CardContent>
+        <CardContent><DsMoc ds={n.dienBien} chuY={chuY} onDoi={(dienBien) => set({ dienBien })} /></CardContent>
       </Card>
 
       <Card>
@@ -227,7 +239,8 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
         </CardHeader>
         <CardContent className="space-y-1.5">
           {n.hanhDong.map((h, i) => (
-            <div key={h.id} className="grid gap-2 sm:grid-cols-[2fr_2fr_auto_auto]">
+            <div key={h.id} className={cn("grid gap-2 sm:grid-cols-[2fr_2fr_auto_auto]", chuY[`hd:${h.id}`] && `${VANG} p-1.5`)}>
+              <GhiChuVang t={chuY[`hd:${h.id}`]} />
               <Input aria-label="Tên hành động" placeholder="Tên hành động" value={h.ten} onChange={(e) => set({ hanhDong: n.hanhDong.map((x, k) => (k === i ? { ...x, ten: e.target.value } : x)) })} />
               <Input aria-label="Kết quả" placeholder="Kết quả hiện ra (không bắt buộc)" value={h.ketQua ?? ""} onChange={(e) => set({ hanhDong: n.hanhDong.map((x, k) => (k === i ? { ...x, ketQua: e.target.value } : x)) })} />
               <label className="flex items-center gap-1.5 text-[13px]"><Checkbox checked={!!h.bay} onCheckedChange={(v) => set({ hanhDong: n.hanhDong.map((x, k) => (k === i ? { ...x, bay: !!v } : x)) })} />Bẫy</label>
@@ -262,7 +275,8 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
               <p className="mb-1 text-[13px] font-medium">Các bước đúng, theo thứ tự</p>
               <div className="space-y-1.5">
                 {th.buoc.map((b, j) => (
-                  <div key={j} className="grid items-center gap-2 sm:grid-cols-[2rem_9rem_minmax(0,3fr)_minmax(0,2fr)_auto]">
+                  <div key={j} className={cn("grid items-center gap-2 sm:grid-cols-[2rem_9rem_minmax(0,3fr)_minmax(0,2fr)_auto]", chuY[`buoc:${i}:${j}`] && `${VANG} p-1.5`)}>
+                    <GhiChuVang t={chuY[`buoc:${i}:${j}`]} />
                     <span className="text-muted-foreground text-[13px]">{j + 1}.</span>
                     <NativeSelect aria-label="Loại bước" value={b.loai} onChange={(e) => setTH(i, { buoc: th.buoc.map((x, k) => (k === j ? (e.target.value === "tb" ? { loai: "tb", tb: THIET_BI[0].id, tt: "mo", nguon: x.nguon } : { loai: "hd", hd: hdDung[0]?.id ?? "", nguon: x.nguon }) : x)) })}>
                       <NativeSelectOption value="hd">Hành động</NativeSelectOption>
@@ -332,12 +346,13 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
   )
 }
 
-function DsMoc({ ds, onDoi }: { ds: MocNhap[]; onDoi: (ds: MocNhap[]) => void }) {
+function DsMoc({ ds, onDoi, chuY = {} }: { ds: MocNhap[]; onDoi: (ds: MocNhap[]) => void; chuY?: ChuY }) {
   const doi = (i: number, p: Partial<MocNhap>) => onDoi(ds.map((m, k) => (k === i ? { ...m, ...p } : m)))
   return (
     <div className="space-y-2">
       {ds.map((m, i) => (
-        <div key={i} className="grid gap-2 rounded-md border p-2 sm:grid-cols-[5rem_1fr_1fr]">
+        <div key={i} className={cn("grid gap-2 rounded-md border p-2 sm:grid-cols-[5rem_1fr_1fr]", chuY[`moc:${i}`] && VANG)}>
+          <GhiChuVang t={chuY[`moc:${i}`]} />
           <O t="Giây"><Input inputMode="decimal" value={m.t} onChange={(e) => doi(i, { t: e.target.value })} /></O>
           <O t="Cờ rơ-le sáng (mỗi dòng «Tủ: cờ»)"><Textarea rows={2} value={m.co} placeholder="REC670: Trip" onChange={(e) => doi(i, { co: e.target.value })} /></O>
           <O t="Cảnh báo (mỗi dòng một cảnh báo)"><Textarea rows={2} value={m.canhBao} onChange={(e) => doi(i, { canhBao: e.target.value })} /></O>

@@ -30,6 +30,7 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 - F22. Kho kịch bản nạp sẵn từ biên bản diễn tập 82/DN4_CA5 (Sự cố trip máy cắt 271 không thành công – 50BF), gồm các trường hợp 1 (hỏng đồng thời 2 cuộn Trip), 2 (tiếp điểm phụ hoặc MC kẹt cơ khí), 3.1 (SF6 xì mạnh qua khớp nối, gioăng).
 - F23. Soạn kịch bản trong Biên soạn (cần PIN): biểu mẫu điền từng ô (tên, nhóm, nguồn, trạng thái ban đầu chọn trên sơ đồ, diễn biến theo thời gian, các trường hợp nguyên nhân, các bước đúng, bước bẫy, dãy thao tác thiết bị đúng và thiết bị bỏ qua liên động, thời gian chuẩn); xem thử kịch bản; nhân bản một kịch bản có sẵn; ẩn hoặc xóa kịch bản. Nút "Xuất file" tải một hoặc nhiều kịch bản thành file .json; nút "Nhập file" nạp file .json từ máy khác.
 - F24. Sát hạch ngẫu nhiên: chọn người thi trong danh sách nhân viên (sửa trong Biên soạn), bốc ngẫu nhiên một kịch bản trong nhóm đã chọn hoặc trong cả kho, không hiện tên kịch bản và không có gợi ý. Lưu kết quả mỗi lượt (người, ngày giờ, kịch bản, điểm từng phần, thời gian, bước sai). Trang tổng hợp (cần PIN) lọc theo người, khoảng ngày, nhóm; xuất Excel theo bộ lọc đang xem.
+- F25. Tạo kịch bản từ biên bản diễn tập PDF (cần PIN): trong thẻ Kịch bản bấm **Tạo từ biên bản PDF**, chọn file PDF có chữ. AI đọc biên bản và điền sẵn vào biểu mẫu Soạn kịch bản (F23): tên, nhóm, nguồn (số và ngày biên bản), tình huống ban đầu, trạng thái thiết bị và máy phát, thông số, diễn biến theo giây, nút hành động, các trường hợp nguyên nhân với tín hiệu riêng, bước xử lý theo thứ tự (ghi mục biên bản, ví dụ "mục 4.1"), thiết bị được bỏ qua liên động. AI đề xuất 2–3 bước bẫy. Ô nào AI không chắc (giây diễn biến, bước bẫy, thiết bị suy ra từ lời văn) thì tô vàng kèm ghi chú. Người soạn sửa, bấm Xem thử, rồi bấm Lưu; chưa bấm Lưu thì không có gì vào kho.
 - F11. Mã QR: in mã cho từng cặp tổ máy và hệ thống (ví dụ "H1 – Điều tốc"), và cho từng hệ thống của nhóm Chung. Quét bằng camera điện thoại thì mở ra danh sách sự cố của thiết bị đó.
 
 ## Dữ liệu
@@ -93,7 +94,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M5. **Báo cáo sự cố** (menu TÀI LIỆU → Báo cáo sự cố): ô tìm ở trên; hàng lọc Năm, Tháng, Tổ máy và nút "Thiếu thông tin" (ẩn khi không có báo cáo nào thiếu); nút chính "Tải báo cáo lên". Danh sách mỗi dòng gồm tên, số văn bản, ngày xảy ra, thiết bị, tổ máy, loại file (PDF/Word), nhãn "Thiếu thông tin" nếu có. Bấm vào một báo cáo thì bên phải (trên điện thoại: trang riêng) hiện thông tin (sửa được), nút "Tải bản gốc", nút "Xóa", và nội dung báo cáo để đọc.
 - M6. **Liên động thiết bị** (menu TÀI LIỆU → Liên động thiết bị): thứ tự từ trên xuống: tiêu đề, dòng nguồn tài liệu của bảng đang xem (chữ nhỏ màu xám), hai nút chọn bảng "Trạm 220kV (46)" và "Tự dùng (14)", ô tìm tên thiết bị (dính ở trên khi cuộn). Khi gõ tìm thì tìm trong cả hai bảng, kết quả chia theo bảng có tiêu đề "Bảng Trạm 220kV", "Bảng Tự dùng"; nút của bảng có thiết bị khớp sáng nền (ví dụ gõ "QFB5" thì nút "Tự dùng" sáng, gõ "941-3" thì cả hai nút sáng). Thiết bị chia 3 nhóm thu gọn hoặc mở ra được: Máy cắt, Dao cách ly, Dao tiếp địa. Mỗi nhóm là một bảng gọn, mỗi thiết bị một hàng, chỉ ghi tên (ví dụ 271, 901-3); chữ loại ("Máy cắt", "DCL", "DTĐ") chỉ hiện trước tên khi kết quả tìm có lẫn nhiều loại. Nhóm Máy cắt có cột theo thao tác của bảng (Trạm 220kV: Đóng – từ xa / Đóng – tại chỗ; Tự dùng: Đóng – từ xa/ tại chỗ), dưới bảng ghi "Mở máy cắt: không có điều kiện liên động" (khi không máy cắt nào có điều kiện mở; có thì hiện lại cột Mở); hai nhóm còn lại một cột "Điều kiện để đóng/ mở". Mã thiết bị trong điều kiện là nút bo tròn nền xám nhạt (mọi mã cùng một kiểu), bấm thì tìm thiết bị đó (mã không có dòng riêng trong bảng nào, như 901, 902, thì không bấm được); trạng thái là nhãn màu: đóng màu đỏ, mở màu xanh lá. Ghi chú của thiết bị (ví dụ "483: Đồng Nai 3") hiện nhỏ dưới tên. Một thiết bị có nhiều điều kiện thì nối trên cùng một dòng, ngăn bằng chữ "và" (hoặc "hoặc" khi chỉ cần một trong hai nhóm); điều kiện riêng từng nhà máy mỗi cái một dòng có ghi tên nhà máy (ví dụ "901 phải mở và 901-05, 901-38, 231-38 phải mở"). Không có điều kiện thì ghi "—" màu xám. Khi gõ tìm, chỉ hiện hàng khớp, thiết bị trùng tên đúng được tô nền. Trong M3 có thêm thẻ "Liên động" để sửa bảng.
 - M7. **Mô phỏng sự cố** (menu ĐÀO TẠO → Mô phỏng sự cố): thanh trên cùng gồm ô chọn kịch bản (nhóm theo 3 nhóm), nút "Ngẫu nhiên", nút Bắt đầu / Kết thúc, đồng hồ, nút còi. Giữa là sơ đồ một sợi ĐN4 vẽ gọn: 4 thanh cái 220kV C21–C24 nối vòng qua 4 máy cắt (271 giữa C21 và C24, 273 giữa C21 và C23, 272 giữa C22 và C23, 274 giữa C22 và C24), các dao cách ly và dao tiếp địa theo bảng liên động, T1 qua 231-3 vào C21, T2 qua 232-3 vào C22, đường dây 273 (Đắk Nông I) qua 273-7 vào C23, đường dây 274 (Đắk Nông II) qua 274-7 vào C24, máy cắt đầu cực 901, 902, H1, H2 (có FCB), TD91, TD92 qua 941-3, 942-3, thanh cái tự dùng TC I, TC II, TC III với QFB1–QFB10, MC 485 và Diesel. Thiết bị đóng màu đỏ, mở màu xanh; vừa đổi trạng thái thì nhấp nháy. Máy phát (hình tròn) tô màu theo trạng thái do kịch bản ghi: đỏ là đang phát, xanh là không chạy, vàng là dừng sự cố; kịch bản không ghi thì có công suất là đang phát, không có là không chạy. Bên phải: Cảnh báo (mới nhất ở trên), Mặt tủ rơ-le (4 tủ, cờ sáng đỏ), Thông số. Phía dưới: Nguyên nhân phán đoán, nút Hành động, Nhật ký. Bấm Kết thúc thì hiện màn hình kết quả (F21).
-- M8. **Kịch bản mô phỏng** (Biên soạn, thẻ "Kịch bản"): danh sách kịch bản theo nhóm, nút Thêm, Nhân bản, Xuất file, Nhập file; biểu mẫu soạn theo F23; mục cài đặt chấm điểm.
+- M8. **Kịch bản mô phỏng** (Biên soạn, thẻ "Kịch bản"; từ GĐ8 có thêm nút Tạo từ biên bản PDF theo F25): danh sách kịch bản theo nhóm, nút Thêm, Nhân bản, Xuất file, Nhập file; biểu mẫu soạn theo F23; mục cài đặt chấm điểm.
 - M9. **Sát hạch** (menu ĐÀO TẠO → Sát hạch) và **Tổng hợp sát hạch** (cần PIN): theo F24.
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
 
@@ -110,9 +111,11 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R11 (`vi_pham_lien_dong`). Người tập đóng hoặc mở một thiết bị mà điều kiện trong bảng liên động (Trạm 220kV, Tự dùng) chưa thỏa với trạng thái hiện tại trên sơ đồ: báo "Vi phạm liên động: <điều kiện chưa thỏa>", vẫn đổi trạng thái, trừ điểm Thao tác. Máy cắt dùng điều kiện "Đóng – từ xa". Thiết bị kịch bản ghi là "bỏ qua liên động" thì không báo.
 - R12 (`cham_diem`). Trình tự = Trình tự × (số bước đúng giữ đúng thứ tự tương đối, tính theo dãy chung dài nhất ÷ số bước chuẩn), trừ 5 mỗi bước bẫy đã bấm, trừ 10 nếu nguyên nhân chọn khác nhóm tín hiệu đáp án hoặc không chọn. Thao tác = Thao tác × (số thao tác đúng giữ đúng thứ tự ÷ số thao tác chuẩn), trừ 10 mỗi lần đóng/mở thiết bị không có trong dãy chuẩn hoặc vi phạm liên động. Thời gian = đủ điểm nếu tổng thời gian ≤ thời gian chuẩn, giảm đều về 0 khi bằng 2 lần thời gian chuẩn. Mỗi phần không âm. Đạt khi tổng ≥ mức đạt.
 - R13 (`kich_ban_hop_le`). Lưu hoặc nhập kịch bản thiếu tên, nhóm, trạng thái ban đầu, trường hợp nguyên nhân hoặc bước đúng; có tên thiết bị không có trên sơ đồ; hoặc file .json sai mẫu: không lưu, chỉ ra chỗ sai. Nhập file có kịch bản trùng tên với kịch bản đã có thì hỏi: ghi đè, lưu thành bản mới, hay bỏ qua.
+- R14 (`doc_bien_ban`). Tạo kịch bản từ PDF: file không phải PDF, PDF không có chữ (bản scan) hoặc quá 30 trang thì báo rõ lý do và không gọi AI. Chưa có khóa AI, AI lỗi, mất mạng, hết tiền: báo bằng tiếng Việt, biểu mẫu giữ nguyên. Thiết bị AI ghi mà không có trên sơ đồ ĐN4 thì ô đó báo đỏ như R13, chưa sửa thì không lưu được. Không lấy tên người trong phần thành phần tham gia.
 - R7 (`pin`). Nhập sai mã PIN thì không vào được Biên soạn. Sai 5 lần liền thì khóa 5 phút.
 
 ## Cần xác nhận
+- (GĐ8) Biên bản chỉ ghi "cô lập MC X" (không ghi tên dao): AI diễn ra thành mở hai dao cách ly hai phía MC X, rồi đóng hai dao tiếp địa hai phía MC X (như kịch bản 50BF đã xác nhận), tô vàng để người soạn kiểm tra. Áp dụng cho mọi máy cắt 271–274.
 - Muốn dùng không mạng trên điện thoại thì địa chỉ ứng dụng phải là địa chỉ bảo mật (https). Trong mạng nội bộ, việc này cần bộ phận IT cấp chứng chỉ, hoặc cài một chứng chỉ tự tạo lên từng điện thoại một lần. Xem Ghi chú kỹ thuật.
 - Mô phỏng: trường hợp 3.2 (relay áp lực SF6 làm việc không chính xác) có hai nhánh tùy kết quả PXSC xử lý, nên chưa đưa vào kịch bản mẫu; người soạn thêm ở GĐ6.
 - Mô phỏng: các bước bẫy của kịch bản mẫu do mình đề xuất (ví dụ "Đóng lại MC 271 để thử", "Khởi động lại H1 ngay khi dừng xong", "Đóng lại MC 273, 274 trước khi cô lập MC 271"). Người soạn sửa được.
@@ -122,6 +125,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - AI trả về: mỗi điều một sự cố, đủ các mục ở Dữ liệu, kèm đoạn nguyên văn làm nguồn cho từng dòng, số trang, hệ thống, mức, từ khóa gợi ý.
 - AI không được tự thêm nội dung không có trong bản gốc. Mục nào bản gốc không có thì để trống.
 - Người duyệt: người biên soạn soát từng sự cố ở M4 và bấm Duyệt. Trước khi duyệt, bản nháp không hiện ở phần Tra cứu.
+- (GĐ8) Biên bản diễn tập: đầu vào là file PDF có chữ của một biên bản. AI trả về một kịch bản đúng khung kịch bản (như file .json xuất ra ở F23), kèm danh sách ô cần chú ý và lý do. AI chỉ dùng thiết bị có trên sơ đồ ĐN4, không tự thêm bước không có trong biên bản, trừ hai loại luôn tô vàng: bước bẫy, và thao tác sơ đồ diễn ra từ lời văn (ví dụ "cô lập MC 271" thành mở 271-1, 271-4 rồi đóng 271-15, 271-45 theo sơ đồ). Người duyệt: người biên soạn, ở biểu mẫu Soạn kịch bản, trước khi bấm Lưu.
 
 ## Ghi chú kỹ thuật
 - Bảng liên động `interlock.pdf` (Trạm 220kV): 3 trang, bản đánh máy có lớp chữ, 46 thiết bị, 54 dòng thao tác. Bảng `tự dùng interlock.pdf` (Tự dùng): 1 trang có lớp chữ, 14 thiết bị (bản gốc đánh số đến 13 vì trùng số 3), 26 dòng. Chép một lần vào ứng dụng bằng tay (không cần AI); sau đó sửa trong Biên soạn.
@@ -136,6 +140,8 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - File Word đọc phần chữ và bảng ngay trên máy chủ, đổi sang dạng trang web để xem. Không cần cài thêm phần mềm.
 - Tìm theo nội dung dùng cùng cách tìm có dấu/không dấu như phần sự cố.
 - Mã QR chứa địa chỉ ứng dụng kèm tổ máy và hệ thống. Camera điện thoại mở địa chỉ đó; nếu ứng dụng đã được lưu vào máy thì mở được cả khi không có mạng.
+
+- Biên bản diễn tập (file mẫu `samples/ots/bien-ban-82-DN4-CA5.pdf`): 5 trang, **có lớp chữ**. Khung: I. Thời gian và địa điểm; II. Thành phần tham gia (tên người – không lấy); III. Chủ đề; IV. Nội dung: 1. Tình huống giả thiết trước khi diễn tập, 2. Hiện tượng, 3. Nguyên nhân, 4. Xử lý chia theo trường hợp (4.1, 4.2, 4.3.1, 4.3.2…). Mỗi trường hợp thành một trường hợp nguyên nhân trong kịch bản; trường hợp có tín hiệu giống nhau thì cùng nhóm tín hiệu. Biên bản không ghi giây của diễn biến nên AI ước lượng và tô vàng. Mỗi lần đọc một biên bản 5 trang tốn khoảng vài nghìn đồng.
 
 ### Đã thống nhất với người dùng
 - Liên động: bảng dùng cho Trạm 220kV Đồng Nai 3, Đồng Nai 4. Khi chép đã sửa 3 chỗ bản gốc ghi nhầm: dòng 902-3 "901: mở" thành "902: mở"; dòng 274-7 "272-44" thành "271-44"; "tại chổ" thành "tại chỗ". Bảng Tự dùng: 941-3, 942-3 thì cả hai điều kiện (QFB1/QFB2 mở và 941-38/942-38 mở) áp dụng cho cả đóng và mở, giống bảng Trạm 220kV; điều kiện đóng QFB4 hiểu theo từng nhà máy (Đồng Nai 3: 483, 483-38 mở; Đồng Nai 4: 485, QFB3 mở); hai bảng chọn bằng hai nút phía trên. Loại thiết bị xếp theo cách đánh số (không gạch nối: máy cắt; 1 chữ số sau gạch nối: dao cách ly; 2 chữ số: dao tiếp địa) đã được xác nhận. Trạng thái có màu theo quy ước SCADA: đóng đỏ, mở xanh lá (đã xác nhận). Đặt ở menu TÀI LIỆU; sửa trong Biên soạn có PIN; không hiện phần tra ngược (thiết bị khác cần thiết bị này).
@@ -196,6 +202,9 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C40. (GĐ6) Xuất kịch bản mới ra file .json, xóa kịch bản đó, nhập lại file: kịch bản có lại, chạy giống hệt. Nhập lại lần nữa: hỏi ghi đè, lưu bản mới hay bỏ qua.
 - [ ] C41. (GĐ7) Sát hạch: chọn người thi, bấm Bốc đề: không hiện tên kịch bản. Làm xong: kết quả được lưu, có ở trang Tổng hợp (cần PIN); lọc theo người đó ra đúng lượt; xuất Excel ra đúng các lượt đang lọc.
 - [ ] C42. (GĐ7) Ẩn một nhân viên: tên không còn trong danh sách chọn người thi, kết quả cũ vẫn ở trang Tổng hợp.
+- [ ] C43. (GĐ8) Biên soạn → Kịch bản → Tạo từ biên bản PDF, chọn biên bản 82: biểu mẫu hiện ra đã điền tên có "MC 271" và "50BF", nhóm 2, nguồn ghi "Biên bản 82", có các trường hợp 1, 2 và trường hợp SF6; trường hợp 1 có bước mở 271-1, 271-4, đóng 271-15, 271-45, các bước này nền vàng vì biên bản chỉ ghi "cô lập MC 271". Chưa bấm Lưu thì danh sách kịch bản không thêm dòng nào.
+- [ ] C44. (GĐ8) Ở biểu mẫu vừa tạo, các ô AI không chắc (bước bẫy, giây diễn biến) có nền vàng kèm ghi chú. Sửa một ô thiết bị thành "999": báo thiết bị không có trên sơ đồ, không lưu được. Sửa lại đúng, bấm Lưu: kịch bản có trong Mô phỏng và chạy được.
+- [ ] C45. (GĐ8) Chọn một PDF scan (không có chữ): báo "bản scan, chưa đọc được", không gọi AI. Xóa khóa AI trong .env rồi thử lại với biên bản 82: báo chưa có khóa AI, không mất gì.
 
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
@@ -226,7 +235,11 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - Chức năng: F24
 - Hoàn thành khi: C41, C42
 
-### GĐ8. Dùng không mạng trên điện thoại và mã QR
+### GĐ8. Tạo kịch bản từ biên bản diễn tập PDF bằng AI
+- Chức năng: F25
+- Hoàn thành khi: C43, C44, C45
+
+### GĐ9. Dùng không mạng trên điện thoại và mã QR
 - Chức năng: F10, F11
 - Hoàn thành khi: C15, C16, C17
 
@@ -237,5 +250,5 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - Tra cứu các phần vận hành (Chương III–VI: khởi động, dừng máy, vận hành phụ dịch), thông số kỹ thuật (Chương II), phụ lục sơ đồ.
 - Báo cáo sự cố: đọc chữ trong bản scan, bản chụp; gắn báo cáo với sự cố trong quy trình (ví dụ trang Điều 112 hiện "Báo cáo đã xảy ra"); xem file Word giống hệt bản in kèm ảnh; đưa báo cáo vào phần dùng không mạng.
 - Khi có quy trình lần ban hành mới: so sánh với lần cũ và chỉ ra sự cố nào thay đổi.
-- Mô phỏng: sơ đồ Nhà máy Đồng Nai 3; AI soạn nháp kịch bản từ biên bản diễn tập hoặc quy trình; danh mục "Cần ôn lại" (ý tưởng cũ ở docs/dien-tap-nhap.md); mô phỏng vật lý (thông số tự tính theo thao tác).
+- Mô phỏng: sơ đồ Nhà máy Đồng Nai 3; AI soạn nháp kịch bản từ quy trình (biên bản diễn tập làm ở GĐ8); đọc biên bản scan hoặc Word; danh mục "Cần ôn lại" (ý tưởng cũ ở docs/dien-tap-nhap.md); mô phỏng vật lý (thông số tự tính theo thao tác).
 - Liên động: bảng liên động của tổ máy, đập tràn; kiểm tra phiếu thao tác theo trình tự.
