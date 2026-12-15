@@ -4,6 +4,7 @@ Mã đọc chữ PDF và kiểm tra file (R14). AI trả về kịch bản theo 
 mã chuyển sang khung kịch bản của ứng dụng, ghi lại các ô AI không chắc (ô nền vàng ở biểu mẫu),
 rồi kiểm tra theo R13. Không lưu gì: người soạn xem, sửa, rồi mới bấm Lưu.
 """
+import base64
 import json
 import re
 
@@ -124,11 +125,14 @@ Cách điền:
 - mayPhat: trạng thái ban đầu của H1, H2 (chay = đang phát, dung = không chạy).
 - thongSo: các thông số cần hiển thị, mã dạng "H1.P", "H2.P" (MW)…, giaTri là giá trị ban đầu.
 - dienBien: diễn biến chung theo mục "Hiện tượng": các mốc theo giây kể từ lúc bắt đầu. Mỗi mốc: cờ rơ-le sáng (chỉ dùng tủ và tên cờ trong danh sách; cờ khác thì chọn tủ gần nhất và ghi ghiChu), cảnh báo đúng chữ hiển thị trên màn hình như biên bản ghi, coi = true ở mốc có cảnh báo đầu tiên, thiết bị tự đổi trạng thái (máy cắt bị bảo vệ cắt), thông số thay đổi (ví dụ H1.P về 0), máy phát đổi trạng thái (su-co khi tổ máy dừng sự cố). Biên bản không ghi giây nên mọi mốc đều ghi ghiChu "Biên bản không ghi giây; ước lượng".
-- hanhDong: các nút hành động, mỗi bước xử lý trong biên bản (không phải đóng/mở thiết bị) thành một nút, id ngắn không dấu (ví dụ "xac-nhan", "bao-a0"), ten theo lời biên bản rút gọn, ketQua là điều người tập thấy sau khi bấm (nếu biên bản có ghi kết quả kiểm tra). Dùng chung một nút cho bước giống nhau ở nhiều trường hợp. Thêm 2–3 bước bẫy (bay = true): thao tác sai mà người vận hành dễ làm vội trong tình huống này; mọi bước bẫy ghi ghiChu "Bước bẫy do AI đề xuất, không có trong biên bản".
-- truongHop: mỗi trường hợp xử lý trong biên bản (4.1, 4.2, 4.3.1…) là một trường hợp. ten là nguyên nhân. nhomTH: các trường hợp có tín hiệu giống hệt nhau thì cùng nhomTH (ví dụ "A"), trường hợp có tín hiệu riêng thì nhomTH khác. nguon: mục biên bản. dienBien: chỉ tín hiệu riêng của trường hợp đó (ví dụ cảnh báo SF6). ketQua: kết quả riêng của nút ở trường hợp này (ví dụ kết quả kiểm tra tại chỗ khác nhau giữa các trường hợp).
+- hanhDong: các nút hành động. Mỗi việc làm trong phần xử lý (kiểm tra, ra lệnh, thao tác tại tủ, tác động rơ le/tiếp điểm, jump hàng kẹp, chuyển khóa, nhấn nút, báo cáo, ghi nhật ký…; không tính đóng/mở thiết bị có mã trên sơ đồ) là MỘT nút riêng. Không gộp hai việc vào một nút, không bỏ sót việc nào, kể cả việc chỉ có ở một nhánh con. id ngắn không dấu (ví dụ "xac-nhan", "jump-tba2"). ten là động từ + đối tượng, TỐI ĐA 60 ký tự, bỏ tên người và chi tiết phụ (ví dụ "Jump chân 29-30 hàng kẹp TB-A2 tủ LCU1-3", "Tác động rơ le phụ KS1 tại tủ tại chỗ"). ketQua là điều người tập thấy sau khi bấm, nếu kết quả giống nhau ở mọi trường hợp; kết quả khác nhau theo trường hợp thì để rỗng ở đây và ghi vào ketQua của từng trường hợp. Dùng chung một nút cho việc giống nhau ở nhiều trường hợp.
+- BẮT BUỘC thêm 2–3 bước bẫy (bay = true): thao tác sai mà người vận hành dễ làm vội trong đúng tình huống này (ví dụ cố khởi động lại tổ máy ngay, mở van khi chưa đủ điều kiện, bỏ qua bảo vệ khi chưa kiểm tra). Mọi bước bẫy ghi ghiChu "Bước bẫy do AI đề xuất, không có trong biên bản".
+- truongHop: mỗi trường hợp xử lý trong biên bản (4.1, 4.2, 4.3.1…) là một trường hợp. Trong một mục mà biên bản tách nhánh ("Trường hợp … thì …; trường hợp … vẫn không được thì …") thì mỗi nhánh là một trường hợp riêng, cùng nhomTH, ten ghi rõ nhánh (ví dụ "Lỗi tín hiệu phản hồi – tác động tiếp điểm không qua bước"), buoc của nhánh sau gồm cả các bước đã làm trước đó. ten là nguyên nhân. nhomTH: các trường hợp có tín hiệu giống hệt nhau thì cùng nhomTH (ví dụ "A"), trường hợp có tín hiệu riêng thì nhomTH khác. nguon: mục biên bản. dienBien: chỉ tín hiệu riêng của trường hợp đó (ví dụ cảnh báo SF6). ketQua: kết quả riêng của nút ở trường hợp này (ví dụ kết quả kiểm tra tại chỗ khác nhau giữa các trường hợp).
 - buoc: các bước đúng theo thứ tự của biên bản. Bước là nút hành động thì điền hd (tb, tt để rỗng); bước là đóng/mở thiết bị trên sơ đồ thì điền tb, tt (hd để rỗng). nguon ghi mục và số bước, ví dụ "mục 4.1, Bước 5".
 - Biên bản chỉ ghi "cô lập MC X" (không ghi tên dao): diễn ra thành mở hai dao cách ly hai phía MC X, rồi đóng hai dao tiếp địa hai phía MC X, theo sơ đồ được cho; mỗi bước này ghi ghiChu nói rõ diễn ra từ câu nào. Mọi thao tác thiết bị suy ra từ lời văn (không ghi đúng mã trong biên bản) đều ghi ghiChu.
 - boQuaLD: thiết bị được phép thao tác dù trái liên động trong trường hợp này (ví dụ dao cách ly hai phía máy cắt bị kẹt đóng khi đã cô lập bằng máy cắt kề bên).
+- Biên bản ghi chung "H1(H2)": dựng kịch bản cho H1, ghi vào tinhHuong một dòng "Áp dụng cho H1 (tương tự H2)".
+- Đọc cả hình ảnh trong biên bản (màn hình SCADA, tủ điều khiển, sơ đồ mạch, hàng kẹp): cảnh báo, chỉ số, tên tiếp điểm, rơ le, hàng kẹp thấy trong hình thì dùng để điền cảnh báo, thông số, ten và ketQua của nút; ghi ghiChu "Lấy từ hình trang N".
 - Không lấy tên người trong phần thành phần tham gia. Không thêm bước xử lý không có trong biên bản, trừ bước bẫy."""
 
 
@@ -220,6 +224,25 @@ def chuyen(ai: dict) -> tuple[dict, dict[str, str], list[str]]:
     return kb, chu_y, khac
 
 
+TEN_DAI = 60
+
+
+def kiem_tra_them(kb: dict, chu_y: dict[str, str]) -> list[str]:
+    """Những chỗ AI hay làm chưa tốt: thiếu bẫy, tên nút dài, nút không dùng ở trường hợp nào."""
+    khac = []
+    bay = [h for h in kb["hanhDong"] if h.get("bay")]
+    if len(bay) < 2:
+        khac.append(f"AI chỉ đề xuất {len(bay)} bước bẫy; nên thêm cho đủ 2–3 bước (bấm Thêm hành động, đánh dấu Bẫy).")
+    dung = {b.get("hd") for th in kb["truongHop"] for b in th["buoc"]}
+    for h in kb["hanhDong"]:
+        k = f"hd:{h['id']}"
+        if len(h["ten"]) > TEN_DAI:
+            chu_y[k] = ((chu_y.get(k, "") + " ").lstrip() + f"Tên dài {len(h['ten'])} ký tự, nên rút gọn để hiện đủ trên nút.").strip()
+        if not h.get("bay") and h["id"] not in dung:
+            chu_y[k] = ((chu_y.get(k, "") + " ").lstrip() + "Nút này không nằm trong bước nào của các trường hợp.").strip()
+    return khac
+
+
 def tao_tu_bien_ban(data: bytes, goi=None) -> dict:
     """Đọc PDF, gọi AI, trả {kichBan, chuY, ghiChuKhac, loi}. Không lưu gì."""
     chu, so_trang = doc_bien_ban(data)
@@ -229,15 +252,20 @@ def tao_tu_bien_ban(data: bytes, goi=None) -> dict:
         "XXX-1, -2, -3, -4, -7 là dao cách ly; XXX-14, -15, -24, -25, -34, -35, -44, -45, -38, -05, -76 là dao tiếp địa "
         "(ví dụ hai phía MC 271 là 271-1 và 271-4; tiếp địa hai phía MC 271 là 271-15 và 271-45); FCB1, FCB2 máy cắt kích từ; QFB là aptomat tự dùng.\n"
         f"Tủ rơ-le và cờ: {json.dumps(TU_RELE, ensure_ascii=False)}\n"
-        f"Biên bản ({so_trang} trang):\n<bien_ban>\n{chu}\n</bien_ban>"
+        f"File PDF biên bản ({so_trang} trang) gửi kèm phía trên, đọc cả chữ và hình. Chữ lấy từ file để đối chiếu:\n<bien_ban>\n{chu}\n</bien_ban>"
     )
-    ai = (goi or goi_json)(SYSTEM, noi_dung, SCHEMA, strict=False)
+    noi_dung_ai = [
+        {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": base64.standard_b64encode(data).decode()}},
+        {"type": "text", "text": noi_dung},
+    ]
+    ai = (goi or goi_json)(SYSTEM, noi_dung_ai, SCHEMA, strict=False)
     if not ai.get("laBienBan"):
         raise LoiBienBan("AI không thấy nội dung diễn tập xử lý sự cố trong file này. Kiểm tra lại file.")
     try:
         kb, chu_y, khac = chuyen(ai)
     except (KeyError, TypeError, AttributeError, ValueError):
         raise LoiAI("AI trả về kịch bản thiếu hoặc sai cấu trúc. Bấm lại để AI đọc lần nữa.")
+    khac += kiem_tra_them(kb, chu_y)
     _, loi = mo_phong.chuan_hoa(kb)
     return {"kichBan": kb, "chuY": chu_y, "ghiChuKhac": khac, "loi": loi}
 

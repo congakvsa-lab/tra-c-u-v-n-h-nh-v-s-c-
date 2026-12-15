@@ -124,7 +124,7 @@ def doc_json(text: str) -> dict:
     return x
 
 
-def goi_json(system: str, noi_dung: str, schema: dict, model: str | None = None, max_tokens: int = 32000,
+def goi_json(system: str, noi_dung: str | list, schema: dict, model: str | None = None, max_tokens: int = 32000,
              effort: str = "medium", strict: bool = True) -> dict:
     """Gọi AI một lần, nhận JSON đúng schema. Mọi lỗi đổi thành LoiAI bằng tiếng Việt.
     strict=False: khuôn quá lớn cho chế độ ép khuôn của dịch vụ AI, nên ghi khuôn vào lời dặn và

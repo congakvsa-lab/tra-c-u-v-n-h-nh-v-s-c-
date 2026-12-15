@@ -56,7 +56,8 @@ def test_c43_dien_san_khong_luu(bs, ai_gia):
     # chưa lưu gì
     assert len(bs.get("/api/bien-soan/kich-ban").json()) == truoc
     # gửi AI đủ danh sách thiết bị và tủ rơ-le, kèm chữ biên bản
-    assert "271-45" in ai_gia["noi_dung"] and "REC670" in ai_gia["noi_dung"] and "BIEN BAN DIEN TAP" in ai_gia["noi_dung"]
+    chu = ai_gia["noi_dung"][1]["text"]
+    assert "271-45" in chu and "REC670" in chu and "BIEN BAN DIEN TAP" in chu
 
 
 def test_c44_o_can_chu_y_va_luu(bs, ai_gia):
@@ -149,3 +150,27 @@ def test_ai_thieu_truong_van_doc_duoc(monkeypatch):
     monkeypatch.setattr(ai_kich_ban, "goi_json", lambda *a, **k: {"laBienBan": True, "truongHop": [{"buoc": [{"tb": "271-1"}]}], "hanhDong": [{"ten": "x"}]})
     kq = ai_kich_ban.tao_tu_bien_ban(pdf())
     assert kq["kichBan"]["truongHop"][0]["buoc"][0] == {"tb": "271-1", "tt": "mo"}
+
+
+def test_gui_ca_file_pdf_cho_ai(monkeypatch):
+    nhan = {}
+
+    def gia(system, noi_dung, schema, **kw):
+        nhan["nd"] = noi_dung
+        return FIX
+    monkeypatch.setattr(ai_kich_ban, "goi_json", gia)
+    ai_kich_ban.tao_tu_bien_ban(pdf())
+    assert nhan["nd"][0]["type"] == "document" and nhan["nd"][0]["source"]["media_type"] == "application/pdf"
+    assert "<bien_ban>" in nhan["nd"][1]["text"]
+
+
+def test_bao_thieu_bay_ten_dai_nut_thua(monkeypatch):
+    ai = json.loads(json.dumps(FIX))
+    ai["hanhDong"] = [h for h in ai["hanhDong"] if not h["bay"]]
+    ai["hanhDong"][0]["ten"] = "x" * 80
+    ai["hanhDong"].append({"id": "thua", "ten": "Nút thừa", "ketQua": "", "bay": False, "ghiChu": ""})
+    monkeypatch.setattr(ai_kich_ban, "goi_json", lambda *a, **k: ai)
+    kq = ai_kich_ban.tao_tu_bien_ban(pdf())
+    assert any("0 bước bẫy" in g for g in kq["ghiChuKhac"])
+    assert "rút gọn" in kq["chuY"][f"hd:{ai['hanhDong'][0]['id']}"]
+    assert "không nằm trong bước nào" in kq["chuY"]["hd:thua"]
