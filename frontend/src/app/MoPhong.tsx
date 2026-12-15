@@ -247,7 +247,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             ))}
           </NativeSelect>
           {(!p || kq) && (
-            <Button variant="outline" size="icon" title="Chọn kịch bản ngẫu nhiên" aria-label="Chọn kịch bản ngẫu nhiên" onClick={ngauNhien}><Dices className="size-4" /></Button>
+            <Button variant="outline" title="Chọn kịch bản ngẫu nhiên" onClick={ngauNhien}>Chọn kịch bản<Dices className="size-4" /></Button>
           )}
           </>}
           {p && !kq && <Button variant="destructive" disabled={dangCham} onClick={() => void ketThuc()}>{dangCham ? <Spinner className="size-4" /> : <Square className="size-4" />}{satHach ? "Nộp bài" : "Kết thúc"}</Button>}
