@@ -1,7 +1,7 @@
 // M7. Mô phỏng sự cố (Đào tạo vận hành): sơ đồ ĐN4, tủ rơ-le, cảnh báo, hành động, chấm điểm.
 // Kịch bản, cài đặt chấm điểm lấy từ máy chủ; liên động (R11) và chấm điểm (R12) do máy chủ tính.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { BellOff, BellRing, Dices, Play, Printer, RotateCcw, Shuffle, Square } from "lucide-react"
+import { BellOff, BellRing, CheckCircle2, Dices, Play, Printer, RotateCcw, Shuffle, Square } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -274,6 +274,15 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             <p className="text-muted-foreground text-[13px]">Kết quả được lưu lại; người có mã PIN xem ở Biên soạn → Sát hạch.</p>
           </CardContent></Card>
         : <div className="flex justify-center p-6"><Spinner className="size-6" /></div>)}
+      {p && kq && satHach && (
+        <Alert className="border-green-300 bg-green-50 text-green-900">
+          <CheckCircle2 className="size-4" />
+          <AlertDescription className="text-green-900">
+            Đã lưu kết quả của {nguoiThi?.find((n) => String(n.id) === nv)?.hoTen ?? "người thi"} lúc {new Date().toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })}.
+            Người có mã PIN xem lại, lọc và xuất Excel ở Biên soạn → Sát hạch.
+          </AlertDescription>
+        </Alert>
+      )}
       {p && kq && <KetQuaView p={p} kq={kq} cd={cd} onLai={satHach ? undefined : () => batDau(p.kb)} />}
       {p && !kq && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
