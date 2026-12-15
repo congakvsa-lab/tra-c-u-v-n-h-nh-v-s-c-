@@ -265,8 +265,36 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         </CardContent>
       </Card>
 
-      {!p && (kb ? <div className={satHach ? "" : "grid items-start gap-4 xl:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]"}>
+      {!p && (kb ? <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
           <TinhHuong kb={kb} satHach={satHach} />
+          {satHach && (() => {
+            const ng = nguoiThi?.find((n) => String(n.id) === nv)
+            const dong = (a: string, b: string) => <p className="flex justify-between gap-3"><span className="whitespace-nowrap">{a}</span><span className="text-right font-semibold text-[#0F172A]">{b}</span></p>
+            return (
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
+                <Card className="gap-3">
+                  <CardHeader><CardTitle className="text-[15px] font-semibold text-[#1E293B]">Thông tin bài thi</CardTitle></CardHeader>
+                  <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
+                    {dong("Người thi", ng ? `${ng.hoTen}${ng.chucDanh ? ` – ${ng.chucDanh}` : ""}` : "Chưa chọn")}
+                    {dong("Phạm vi đề", nhomBoc ? NHOM_KB[Number(nhomBoc) as 1 | 2 | 3] : "Cả kho kịch bản")}
+                    {dong("Thời gian chuẩn", `${kb.thoiGianChuan} phút`)}
+                    {dong("Số trường hợp nguyên nhân", String(kb.truongHop.length))}
+                  </CardContent>
+                </Card>
+                <Card className="gap-3">
+                  <CardHeader><CardTitle className="text-[15px] font-semibold text-[#1E293B]">Quy định</CardTitle></CardHeader>
+                  <CardContent>
+                    <ul className="list-disc space-y-1 pl-5 text-[14.5px] leading-[1.6] text-[#334155]">
+                      <li>Đồng hồ chạy ngay khi bấm Bắt đầu.</li>
+                      <li>Tên kịch bản và đáp án chỉ hiện sau khi nộp bài.</li>
+                      <li>Đạt từ {cd?.dat ?? 80}/100 điểm; thao tác sai liên động hoặc bấm bước bẫy bị trừ điểm.</li>
+                      <li>Kết quả được lưu; người có mã PIN xem ở Biên soạn → Sát hạch.</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+            )
+          })()}
           {!satHach && <ThongTinVaOn soTH={kb.truongHop.length} chuan={kb.thoiGianChuan} x={ls[kb.id]} kho={kho} ls={ls} onChon={chonKB} />}
         </div> : satHach
         ? <Card><CardContent className="space-y-2 pt-6 text-[15px]">
@@ -403,7 +431,7 @@ function mauTrangThai(t: string) {
 function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
   const { nhan, con } = tachTinhHuong(kb.banDau.ghiChu)
   return (
-    <Card className={satHach ? "max-w-[900px]" : ""}>
+    <Card>
       <CardHeader>
         <CardTitle className="text-[20px] leading-[1.35] font-bold text-[#0F172A]">{kb.ten}</CardTitle>
         <p className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#64748B]">
