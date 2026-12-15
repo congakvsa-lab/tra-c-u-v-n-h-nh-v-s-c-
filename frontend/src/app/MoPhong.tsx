@@ -156,11 +156,11 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   const bamHD = (id: string) => {
     if (!p) return
     const h = p.kb.hanhDong.find((x) => x.id === id)!
-    const kqHD = p.th.ketQua?.[id] ?? h.ketQua
     const s = giay()
+    // kết quả của bước hiện trong Nhật ký thao tác (không bật ô nổi che sơ đồ)
     setP({ ...p, coi: id === "xac-nhan" ? false : p.coi, log: [...p.log, { s, loai: "hd", hd: id, text: h.ten }] })
-    if (kqHD) toast(h.ten, { description: kqHD, duration: 8000 })
   }
+  const ketQuaHD = (id: string) => p && (p.th.ketQua?.[id] ?? p.kb.hanhDong.find((x) => x.id === id)?.ketQua)
   const dangKT = useRef(false)
   const bamTB = async (t: TBSoDo) => {
     const cur = pRef.current
@@ -307,6 +307,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                     {[...p.log].reverse().map((x, i) => (
                       <p key={i} className={cn(x.loai === "tt" && x.viPham && "text-red-700")}>
                         <span className="text-muted-foreground font-mono">{fmtGiay(x.s)}</span> {x.text}{x.loai === "tt" && x.viPham && ` – vi phạm liên động (${x.viPham})`}
+                        {x.loai === "hd" && ketQuaHD(x.hd) && <span className="text-primary block pl-10">→ {ketQuaHD(x.hd)}</span>}
                       </p>
                     ))}
                   </CardContent>
