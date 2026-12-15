@@ -170,6 +170,7 @@ export function AppShell({ config }: { config: AppConfig }) {
           </div>
         </div>
       )}
+      {config.floating && <config.floating />}
       <Toaster richColors position="top-center" />
     </TooltipProvider>
   )

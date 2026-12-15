@@ -25,6 +25,8 @@ export type AppConfig = {
   name: string; subtitle?: string; subnote?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[]
   /** Biểu tượng cho tiêu đề nhóm menu (theo tên nhóm hoặc submenuTitle) */
   groupIcons?: Record<string, LucideIcon>
+  /** Thành phần nổi ở mọi trang (ví dụ nút Hỏi đáp góc dưới phải) */
+  floating?: ComponentType
 }
 
 /** Chuyển màn hình từ bất kỳ đâu */

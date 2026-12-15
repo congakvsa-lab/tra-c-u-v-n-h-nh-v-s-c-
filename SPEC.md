@@ -32,6 +32,7 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 - F24. Sát hạch ngẫu nhiên: chọn người thi trong danh sách nhân viên (sửa trong Biên soạn), bốc ngẫu nhiên một kịch bản trong nhóm đã chọn hoặc trong cả kho, không hiện tên kịch bản và không có gợi ý. Lưu kết quả mỗi lượt (người, ngày giờ, kịch bản, điểm từng phần, thời gian, bước sai). Trang tổng hợp (cần PIN) lọc theo người, khoảng ngày, nhóm; xuất Excel theo bộ lọc đang xem.
 - F25. Tạo kịch bản từ biên bản diễn tập PDF (cần PIN): trong thẻ Kịch bản bấm **Nhập file** và chọn file PDF có chữ (nút này nhận cả file .json như F23 và file PDF biên bản). AI đọc biên bản và điền sẵn vào biểu mẫu Soạn kịch bản (F23): tên, nhóm, nguồn (số và ngày biên bản), tình huống ban đầu, trạng thái thiết bị và máy phát, thông số, diễn biến theo giây, nút hành động, các trường hợp nguyên nhân với tín hiệu riêng, bước xử lý theo thứ tự (ghi mục biên bản, ví dụ "mục 4.1"), thiết bị được bỏ qua liên động. AI đề xuất 2–3 bước bẫy. Ô nào AI không chắc (giây diễn biến, bước bẫy, thiết bị suy ra từ lời văn) thì tô vàng kèm ghi chú. Người soạn sửa, bấm Xem thử, rồi bấm Lưu; chưa bấm Lưu thì không có gì vào kho.
 - F26. Tra cứu chung (theo yêu cầu người dùng, 15/12/2026): mục menu "Tra cứu sự cố" đổi tên thành "Tra cứu". Gõ vào ô tìm của trang này thì ngoài sự cố còn hiện kết quả trong báo cáo sự cố (tìm cả nội dung), liên động thiết bị (theo tên thiết bị, cả hai bảng) và kịch bản đào tạo (theo tên, nguồn), mỗi loại một nhóm có số lượng. Bấm một kết quả thì mở đúng trang và đúng mục: báo cáo đó, bảng liên động đã điền sẵn thiết bị, Mô phỏng với kịch bản đó.
+- F27. Hỏi đáp (chatbox): nút tròn ở góc dưới bên phải, có ở mọi trang; bấm thì khung chat trượt ra bên phải, đóng lại vẫn giữ cuộc trò chuyện cho đến khi tải lại trang hoặc bấm "Cuộc mới". Ai mở ứng dụng cũng hỏi được, không cần PIN. Người dùng gõ câu hỏi bằng lời thường; AI chỉ trả lời từ dữ liệu của ứng dụng: sự cố đã duyệt, báo cáo sự cố (phần chữ), bảng liên động thiết bị, kịch bản diễn tập (không dùng hiểu biết chung). Mỗi ý trong câu trả lời có số nguồn [1], [2]…; dưới câu trả lời là danh sách nguồn (ví dụ "Điều 11 – QT-VH-11", "Báo cáo 22/09/2025 – 232M", "Liên động 271-1 – Trạm 220kV", "Kịch bản: Trip MC 271 không thành công"); bấm nguồn thì mở đúng mục đó ở trang phía sau. Không tìm thấy thì trả lời "Không có trong tài liệu của ứng dụng" và gợi ý vài từ khóa để tìm ở ô Tra cứu. Có câu gợi ý mẫu khi khung còn trống. Không lưu câu hỏi, câu trả lời trên máy chủ. Toàn ứng dụng tối đa 200 câu hỏi mỗi ngày (người có PIN sửa được trong Biên soạn); hết lượt thì báo, các phần khác vẫn dùng bình thường. Dòng nhắc cố định dưới khung: "AI có thể diễn đạt sai. Khi xử lý thật, đối chiếu nguồn."
 - F11. Mã QR: in mã cho từng cặp tổ máy và hệ thống (ví dụ "H1 – Điều tốc"), và cho từng hệ thống của nhóm Chung. Quét bằng camera điện thoại thì mở ra danh sách sự cố của thiết bị đó.
 
 ## Dữ liệu
@@ -88,6 +89,8 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
 - Chung toàn nhà máy: Tự dùng (MBA tự dùng, nguồn); Khí nén cao áp và hạ áp; Tiêu thấm và tháo cạn; Tình huống khẩn cấp toàn nhà máy (Chương VIII).
 
+- Hỏi đáp (GĐ9): cài đặt "Số câu hỏi tối đa mỗi ngày" (mặc định 200) và bộ đếm số câu đã hỏi trong ngày (theo ngày giờ máy chủ, về 0 lúc 0 giờ). Không lưu nội dung câu hỏi, câu trả lời.
+
 ## Màn hình
 - M1. **Tra cứu** (trang đầu, thiết kế cho điện thoại): ô tìm lớn ở trên. Bên dưới chọn tổ máy H1 / H2 / Chung, chọn xong hiện lưới các hệ thống kèm số sự cố của mỗi hệ thống, bấm vào hệ thống thì ra danh sách sự cố nhóm theo mức. Mỗi dòng gồm điều, tên, nhãn mức. Trên cùng có dòng "Dữ liệu cập nhật lúc …" và nhãn "Không có mạng" khi mất kết nối.
 - M2. **Sự cố** (mở từ M1 hoặc từ mã QR): tên, nhãn mức, nút "Xem bản gốc", rồi các mục theo F3. Mục "Xử lý ngay" luôn mở sẵn và chữ to; các mục khác thu gọn được.
@@ -97,6 +100,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M7. **Mô phỏng sự cố** (menu ĐÀO TẠO → Mô phỏng sự cố): thanh trên cùng gồm ô chọn kịch bản (nhóm theo 3 nhóm), nút "Ngẫu nhiên", nút Bắt đầu / Kết thúc, đồng hồ, nút còi. Giữa là sơ đồ một sợi ĐN4 vẽ gọn: 4 thanh cái 220kV C21–C24 nối vòng qua 4 máy cắt (271 giữa C21 và C24, 273 giữa C21 và C23, 272 giữa C22 và C23, 274 giữa C22 và C24), các dao cách ly và dao tiếp địa theo bảng liên động, T1 qua 231-3 vào C21, T2 qua 232-3 vào C22, đường dây 273 (Đắk Nông I) qua 273-7 vào C23, đường dây 274 (Đắk Nông II) qua 274-7 vào C24, máy cắt đầu cực 901, 902, H1, H2 (có FCB), TD91, TD92 qua 941-3, 942-3, thanh cái tự dùng TC I, TC II, TC III với QFB1–QFB10, MC 485 và Diesel. Thiết bị đóng màu đỏ, mở màu xanh; vừa đổi trạng thái thì nhấp nháy. Máy phát (hình tròn) tô màu theo trạng thái do kịch bản ghi: đỏ là đang phát, xanh là không chạy, vàng là dừng sự cố; kịch bản không ghi thì có công suất là đang phát, không có là không chạy. Bên phải: Cảnh báo (mới nhất ở trên), Mặt tủ rơ-le (4 tủ, cờ sáng đỏ), Thông số. Phía dưới: Nguyên nhân phán đoán, nút Hành động, Nhật ký. Bấm Kết thúc thì hiện màn hình kết quả (F21).
 - M8. **Kịch bản mô phỏng** (Biên soạn, thẻ "Kịch bản"; từ GĐ8 nút Nhập file nhận thêm file PDF biên bản theo F25): danh sách kịch bản theo nhóm, nút Thêm, Nhân bản, Xuất file, Nhập file; biểu mẫu soạn theo F23; mục cài đặt chấm điểm.
 - M9. **Sát hạch** (menu ĐÀO TẠO → Sát hạch) và **Tổng hợp sát hạch** (cần PIN): theo F24.
+- M10. **Hỏi đáp** (GĐ9; nút tròn góc dưới phải ở mọi trang): khung chat trượt ra bên phải (trên điện thoại chiếm cả màn hình). Trên cùng: tiêu đề "Hỏi đáp", số câu còn lại hôm nay, nút "Cuộc mới", nút đóng. Giữa: các tin nhắn; câu trả lời có danh sách nguồn bấm được. Dưới: ô gõ câu hỏi, nút Gửi, dòng nhắc đối chiếu nguồn. Khi trống hiện 3–4 câu gợi ý bấm được.
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
 
 ## Quy tắc kiểm tra
@@ -113,6 +117,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R12 (`cham_diem`). Trình tự = Trình tự × (số bước đúng giữ đúng thứ tự tương đối, tính theo dãy chung dài nhất ÷ số bước chuẩn), trừ 5 mỗi bước bẫy đã bấm, trừ 10 nếu nguyên nhân chọn khác nhóm tín hiệu đáp án hoặc không chọn. Thao tác = Thao tác × (số thao tác đúng giữ đúng thứ tự ÷ số thao tác chuẩn), trừ 10 mỗi lần đóng/mở thiết bị không có trong dãy chuẩn hoặc vi phạm liên động. Thời gian = đủ điểm nếu tổng thời gian ≤ thời gian chuẩn, giảm đều về 0 khi bằng 2 lần thời gian chuẩn. Mỗi phần không âm. Đạt khi tổng ≥ mức đạt.
 - R13 (`kich_ban_hop_le`). Lưu hoặc nhập kịch bản thiếu tên, nhóm, trạng thái ban đầu, trường hợp nguyên nhân hoặc bước đúng; có tên thiết bị không có trên sơ đồ; hoặc file .json sai mẫu: không lưu, chỉ ra chỗ sai. Nhập file có kịch bản trùng tên với kịch bản đã có thì hỏi: ghi đè, lưu thành bản mới, hay bỏ qua.
 - R14 (`doc_bien_ban`). Tạo kịch bản từ PDF: file không phải PDF, PDF không có chữ (bản scan) hoặc quá 30 trang thì báo rõ lý do và không gọi AI. Chưa có khóa AI, AI lỗi, mất mạng, hết tiền: báo bằng tiếng Việt, biểu mẫu giữ nguyên. Thiết bị AI ghi mà không có trên sơ đồ ĐN4 thì ô đó báo đỏ như R13, chưa sửa thì không lưu được. Không lấy tên người trong phần thành phần tham gia.
+- R15 (`hoi_dap`). Câu trả lời chỉ được dùng nội dung ứng dụng gửi kèm; mọi nguồn AI ghi phải nằm trong danh sách mục đã gửi, nguồn lạ thì ứng dụng bỏ đi. Câu hỏi rỗng hoặc dài quá 1.000 ký tự thì không gửi. Hết lượt trong ngày, chưa có khóa AI, AI lỗi hoặc mất mạng thì báo rõ bằng tiếng Việt trong khung chat, không làm hỏng các phần khác.
 - R7 (`pin`). Nhập sai mã PIN thì không vào được Biên soạn. Sai 5 lần liền thì khóa 5 phút.
 
 ## Cần xác nhận
@@ -127,6 +132,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - AI không được tự thêm nội dung không có trong bản gốc. Mục nào bản gốc không có thì để trống.
 - Người duyệt: người biên soạn soát từng sự cố ở M4 và bấm Duyệt. Trước khi duyệt, bản nháp không hiện ở phần Tra cứu.
 - (GĐ8) Biên bản diễn tập: đầu vào là file PDF có chữ của một biên bản. AI trả về một kịch bản đúng khung kịch bản (như file .json xuất ra ở F23), kèm danh sách ô cần chú ý và lý do. AI chỉ dùng thiết bị có trên sơ đồ ĐN4, không tự thêm bước không có trong biên bản, trừ hai loại luôn tô vàng: bước bẫy, và thao tác sơ đồ diễn ra từ lời văn (ví dụ "cô lập MC 271" thành mở 271-1, 271-4 rồi đóng 271-15, 271-45 theo sơ đồ). Người duyệt: người biên soạn, ở biểu mẫu Soạn kịch bản, trước khi bấm Lưu.
+- (GĐ9) Hỏi đáp: đầu vào là câu hỏi và vài câu trước đó trong cuộc trò chuyện. AI trả về câu trả lời ngắn gọn bằng tiếng Việt, mỗi ý gắn số nguồn, và danh sách nguồn đã dùng. Không có bước duyệt; người dùng tự đối chiếu nguồn.
 
 ## Ghi chú kỹ thuật
 - Bảng liên động `interlock.pdf` (Trạm 220kV): 3 trang, bản đánh máy có lớp chữ, 46 thiết bị, 54 dòng thao tác. Bảng `tự dùng interlock.pdf` (Tự dùng): 1 trang có lớp chữ, 14 thiết bị (bản gốc đánh số đến 13 vì trùng số 3), 26 dòng. Chép một lần vào ứng dụng bằng tay (không cần AI); sau đó sửa trong Biên soạn.
@@ -154,6 +160,8 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Điều có bước làm chung xen sau bước có điều kiện (Điều 169, 197) không chia Xử lý ngay / Xử lý tiếp theo.
 - Báo cáo sự cố: lọc năm, tháng theo ngày xảy ra sự cố, lấy ngày đầu khi ghi "từ … đến …" (file mẫu: tháng 9/2025); tên lấy từ dòng "V/v" hoặc tiêu đề chính; tổ máy không ghi rõ thì để trống, người tải lên chọn (file mẫu: ĐN4 – H1); File Word hiện chữ và bảng, tải được bản gốc; ai cũng tải lên và xóa được (có hỏi lại); tải trùng file thì báo trùng, không lưu.
 - Máy chạy ứng dụng trong nhà máy ra được Internet, AI đọc PDF ngay trên máy đó. Đơn vị cần cho phép gửi nội dung quy trình tới dịch vụ AI.
+
+- (GĐ9) Hỏi đáp: dữ liệu quá nhiều để gửi hết mỗi câu (238 sự cố khoảng 330.000 ký tự, 58 báo cáo khoảng 155.000 ký tự), nên làm hai bước. Bước 1: ứng dụng gửi AI câu hỏi kèm **danh mục ngắn** (tên và mã của mọi sự cố đã duyệt, báo cáo, thiết bị liên động, kịch bản), cộng thêm kết quả của ô Tra cứu chung cho câu hỏi; AI chọn tối đa khoảng 8 mục cần đọc. Bước 2: ứng dụng gửi nội dung đầy đủ của các mục đó; AI viết câu trả lời có số nguồn. Danh mục ngắn giữ nguyên giữa các câu nên được AI nhớ tạm, đỡ tốn tiền. Ước chừng vài trăm đến khoảng một nghìn đồng mỗi câu, mất vài giây đến khoảng 20 giây.
 
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
@@ -206,6 +214,10 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C43. (GĐ8) Biên soạn → Kịch bản → Nhập file, chọn biên bản 82 (PDF): biểu mẫu hiện ra đã điền tên có "MC 271" và "50BF", nhóm 2, nguồn ghi "Biên bản 82", có các trường hợp 1, 2 và trường hợp SF6; trường hợp 1 có bước mở 271-1, 271-4, đóng 271-15, 271-45, các bước này nền vàng vì biên bản chỉ ghi "cô lập MC 271". Chưa bấm Lưu thì danh sách kịch bản không thêm dòng nào.
 - [ ] C44. (GĐ8) Ở biểu mẫu vừa tạo, các ô AI không chắc (bước bẫy, giây diễn biến) có nền vàng kèm ghi chú. Sửa một ô thiết bị thành "999": báo thiết bị không có trên sơ đồ, không lưu được. Sửa lại đúng, bấm Lưu: kịch bản có trong Mô phỏng và chạy được.
 - [ ] C45. (GĐ8) Chọn một PDF scan (không có chữ): báo "bản scan, chưa đọc được", không gọi AI. Xóa khóa AI trong .env rồi thử lại với biên bản 82: báo chưa có khóa AI, không mất gì.
+- [ ] C46. (GĐ9) Ở trang bất kỳ, bấm nút tròn góc dưới phải, hỏi "Muốn đóng 271-1 cần điều kiện gì?": câu trả lời nêu 271 phải mở và 271-14, 271-15, 273-14 phải mở, có nguồn "Liên động 271-1 – Trạm 220kV"; bấm nguồn thì mở trang Liên động đã điền sẵn 271-1.
+- [ ] C47. (GĐ9) Hỏi "Nhiệt độ nước làm mát động cơ diesel tăng cao xử lý thế nào?": câu trả lời có các bước xử lý, nguồn ghi Điều 11 hoặc Điều 24 – QT-VH-11; bấm nguồn mở đúng sự cố đó. Đóng khung chat rồi mở lại: cuộc trò chuyện vẫn còn; bấm "Cuộc mới" thì trống.
+- [ ] C48. (GĐ9) Hỏi điều không có trong dữ liệu (ví dụ "Giá điện bậc thang năm nay bao nhiêu?"): trả lời "Không có trong tài liệu của ứng dụng", không có nguồn.
+- [ ] C49. (GĐ9) Trong Biên soạn đặt giới hạn 1 câu/ngày, hỏi 2 câu: câu thứ hai báo đã hết số câu hỏi hôm nay; Tra cứu vẫn dùng bình thường. Xóa khóa AI rồi hỏi: báo chưa có khóa AI trong khung chat.
 
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
@@ -240,7 +252,11 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - Chức năng: F25
 - Hoàn thành khi: C43, C44, C45
 
-### GĐ9. Dùng không mạng trên điện thoại và mã QR
+### GĐ9. Hỏi đáp bằng AI (chatbox)
+- Chức năng: F27
+- Hoàn thành khi: C46, C47, C48, C49
+
+### GĐ10. Dùng không mạng trên điện thoại và mã QR
 - Chức năng: F10, F11
 - Hoàn thành khi: C15, C16, C17
 
