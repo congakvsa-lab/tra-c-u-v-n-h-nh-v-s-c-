@@ -329,7 +329,15 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             <Card className="gap-3">
               <CardHeader><CardTitle className="text-base">Thông số</CardTitle></CardHeader>
               <CardContent className="space-y-1 text-[14px]">
-                {p.kb.thongSo.map((t) => <p key={t.ma} className="flex justify-between"><span>{t.ten}</span><span className="font-mono font-semibold tabular-nums">{p.so[t.ma] ?? "—"} {t.donVi}</span></p>)}
+                {p.kb.thongSo.map((t) => {
+                  // sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): chữ đỏ, nền nhấp nháy
+                  const ve0 = p.so[t.ma] === 0 && (p.kb.banDau.so[t.ma] ?? 0) !== 0
+                  return (
+                    <p key={t.ma} className={cn("-mx-2 flex justify-between rounded-md px-2 py-0.5", ve0 && "animate-pulse bg-red-100 font-semibold text-red-700")}>
+                      <span>{t.ten}</span><span className="font-mono font-semibold tabular-nums">{p.so[t.ma] ?? "—"} {t.donVi}</span>
+                    </p>
+                  )
+                })}
               </CardContent>
             </Card>
             <Card className="gap-3">
