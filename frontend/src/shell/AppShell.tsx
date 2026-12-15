@@ -1,4 +1,6 @@
-import { useEffect, useState, type CSSProperties } from "react"
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
+import { ChevronRight, type LucideIcon } from "lucide-react"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Toaster } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
@@ -7,6 +9,31 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig } from "./types"
 import logo from "@/assets/logo.png"
 import truDien from "@/assets/tru-dien.png"
+
+/** Nhóm menu dạng cây: bấm tiêu đề để mở/thu gọn. Nhóm chứa trang đang mở tự mở ra.
+ *  Trạng thái mở/thu gọn nhớ trên máy (lần sau mở lại vẫn như cũ). */
+function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: LucideIcon; dangMo: boolean; children: ReactNode }) {
+  const khoa = `menu-mo:${ten}`
+  const [mo, setMo] = useState(() => dangMo || localStorage.getItem(khoa) === "1")
+  useEffect(() => { if (dangMo) setMo(true) }, [dangMo])
+  const doi = (v: boolean) => { setMo(v); localStorage.setItem(khoa, v ? "1" : "0") }
+  return (
+    <Collapsible open={mo} onOpenChange={doi} asChild>
+      <SidebarGroup className="py-1">
+        <SidebarGroupLabel asChild className="h-9 text-[11px] font-bold tracking-wider text-white/80 hover:bg-white/10 hover:text-white">
+          <CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-2">
+            {Icon && <Icon className="size-4" />}
+            <span className="flex-1 text-left">{ten}</span>
+            <ChevronRight className={"size-4 transition-transform duration-200" + (mo ? " rotate-90" : "")} />
+          </CollapsibleTrigger>
+        </SidebarGroupLabel>
+        <CollapsibleContent>
+          <SidebarGroupContent className="pl-4">{children}</SidebarGroupContent>
+        </CollapsibleContent>
+      </SidebarGroup>
+    </Collapsible>
+  )
+}
 
 // Khung trang dùng chung: không chứa nghiệp vụ. Nội dung khai báo trong src/app/config.tsx
 export function AppShell({ config }: { config: AppConfig }) {
@@ -90,22 +117,20 @@ export function AppShell({ config }: { config: AppConfig }) {
               {/* Nhóm 2: mục con của màn hình (ví dụ các phân hệ thiết bị), có tiêu đề nhóm nhỏ */}
               {menu.filter((s) => s.submenu).map((s) => s.submenu && (
                 <div key={s.id}>
-                  <SidebarGroup>
-                    {s.submenuTitle && <SidebarGroupLabel className="text-[11px] font-bold tracking-wider text-white/80">{s.submenuTitle}</SidebarGroupLabel>}
-                    <SidebarGroupContent><s.submenu /></SidebarGroupContent>
-                  </SidebarGroup>
+                  <NhomMenu ten={s.submenuTitle ?? s.label} icon={config.groupIcons?.[s.submenuTitle ?? ""]} dangMo={s.id === activeId}>
+                    <s.submenu />
+                  </NhomMenu>
                 </div>
               ))}
               {/* Nhóm 3 trở đi: các nhóm menu riêng, cùng kiểu với PHÂN HỆ THIẾT BỊ */}
               {groups.map((g) => (
-                <SidebarGroup key={g}>
-                  <SidebarGroupLabel className="text-[11px] font-bold tracking-wider text-white/80">{g}</SidebarGroupLabel>
-                  <SidebarGroupContent><SidebarMenu>
+                <NhomMenu key={g} ten={g} icon={config.groupIcons?.[g]} dangMo={config.screens.some((s) => s.menuGroup === g && s.id === activeId)}>
+                  <SidebarMenu>
                     {config.screens.filter((s) => s.menuGroup === g && !s.hidden && !s.parent).map((s) => (
                       <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} className="cursor-pointer" onClick={() => go(s.id)}><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                     ))}
-                  </SidebarMenu></SidebarGroupContent>
-                </SidebarGroup>
+                  </SidebarMenu>
+                </NhomMenu>
               ))}
               {/* Cuối cùng: các mục đặt dưới cùng menu (ví dụ Biên soạn quy trình) */}
               {menu.some((s) => s.menuBottom) && (

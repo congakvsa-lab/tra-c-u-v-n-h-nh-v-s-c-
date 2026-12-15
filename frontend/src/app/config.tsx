@@ -1,4 +1,4 @@
-import { Activity, FilePenLine, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
+import { Activity, Factory, FilePenLine, FolderOpen, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu } from "./Lookup"
 import { SyncStatus } from "./common"
@@ -31,4 +31,5 @@ export const config: AppConfig = {
     ] : []),
   ],
   variants: [{ id: "a", label: "Chia đôi danh sách", layout: "sidebar" }],
+  groupIcons: { "PHÂN HỆ THIẾT BỊ": Factory, "TÀI LIỆU": FolderOpen, "ĐÀO TẠO": GraduationCap },
 }

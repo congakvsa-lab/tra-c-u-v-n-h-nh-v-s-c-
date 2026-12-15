@@ -21,7 +21,11 @@ export type Screen = {
   /** Đặt mục này ở dưới cùng thanh menu, sau mọi nhóm */
   menuBottom?: boolean
 }
-export type AppConfig = { name: string; subtitle?: string; subnote?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[] }
+export type AppConfig = {
+  name: string; subtitle?: string; subnote?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[]
+  /** Biểu tượng cho tiêu đề nhóm menu (theo tên nhóm hoặc submenuTitle) */
+  groupIcons?: Record<string, LucideIcon>
+}
 
 /** Chuyển màn hình từ bất kỳ đâu */
 export const go = (screenId: string) => { location.hash = screenId }
