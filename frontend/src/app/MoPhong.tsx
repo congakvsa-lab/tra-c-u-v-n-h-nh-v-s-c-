@@ -408,8 +408,8 @@ function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
           <p className="mb-1 font-semibold">Tình huống trước khi xảy ra sự cố</p>
           <ul className="list-disc space-y-0.5 pl-5">{con.map((g) => <li key={g}>{g}</li>)}</ul>
         </div>}
-        <div className="rounded-lg border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50 px-4 py-3 text-[14px] text-amber-950">
-          <p className="mb-2 flex items-center gap-1.5 font-semibold"><Lightbulb className="size-4 text-amber-600" />Cách làm – đọc kỹ trước khi bấm Bắt đầu</p>
+        <div className="rounded-r-lg border-l-4 border-l-[#0284C7] bg-[#EFF6FF] px-4 py-3 text-[14px] text-[#1E3A8A]">
+          <p className="mb-2 flex items-center gap-1.5 font-semibold"><Lightbulb className="size-4 text-[#0284C7]" />Cách làm – đọc kỹ trước khi bấm Bắt đầu</p>
           <ol className="space-y-1">
             {[
               `Bấm Bắt đầu: ${satHach ? "đồng hồ chạy ngay; " : ""}ứng dụng tự chọn một nguyên nhân (người tập không biết trước) và phát diễn biến`,
@@ -417,7 +417,7 @@ function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
               "Bấm thiết bị trên sơ đồ để đóng/mở",
               `Chọn nguyên nhân phán đoán rồi bấm ${satHach ? "Nộp bài" : "Kết thúc"}`,
             ].map((t, i) => (
-              <li key={i} className="flex gap-2"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[11px] font-semibold text-white">{i + 1}</span>{t}</li>
+              <li key={i} className="flex gap-2"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0284C7] text-[11px] font-semibold text-white">{i + 1}</span>{t}</li>
             ))}
           </ol>
         </div>
@@ -531,7 +531,7 @@ function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; on
           </div>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <div className={cn("rounded-lg p-3 text-center", kq.dat ? "bg-green-100 text-green-900" : "bg-red-100 text-red-900")}>
+          <div className={cn("rounded-lg p-3 text-center", kq.dat ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>
             <p className="text-[13px]">Tổng điểm</p><p className="text-3xl font-bold">{kq.tong}</p><p className="font-semibold">{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</p>
           </div>
           <Diem ten="Trình tự bước" d={kq.trinhTu} max={cd.trinhTu} chu={`${kq.buocDung}/${kq.buocChuan} bước đúng thứ tự${kq.bay.length ? ` · ${kq.bay.length} bước bẫy` : ""}${kq.nguyenNhanDung ? "" : " · sai nguyên nhân"}`} />
@@ -540,7 +540,7 @@ function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; on
           <div className="rounded-lg border p-3 text-[13px]">
             <p>Phản hồi: <b>{kq.phanHoi === null ? "—" : `${Math.round(kq.phanHoi)} giây`}</b></p>
             <p className="mt-1">Nguyên nhân chọn: <b>{kq.nguyenNhanChon ?? "Chưa chọn"}</b></p>
-            <Badge className={cn("mt-1", kq.nguyenNhanDung ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")}>{kq.nguyenNhanDung ? "Đúng nhóm tín hiệu" : "Sai"}</Badge>
+            <Badge className={cn("mt-1", kq.nguyenNhanDung ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>{kq.nguyenNhanDung ? "Đúng nhóm tín hiệu" : "Sai"}</Badge>
           </div>
         </CardContent>
       </Card>
@@ -558,7 +558,7 @@ function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; on
                       <TableCell>{i + 1}</TableCell>
                       <TableCell className="whitespace-normal">{laTT(b) ? <b>{`${b.tt === "dong" ? "Đóng" : "Mở"} ${tenTB(b.tb)}`}</b> : hdTen(b.hd)}</TableCell>
                       <TableCell className="text-muted-foreground text-[12px] whitespace-normal">{b.nguon}</TableCell>
-                      <TableCell>{coLam ? <Badge className="bg-green-100 text-green-800">Có</Badge> : <Badge className="bg-red-100 text-red-800">Thiếu</Badge>}</TableCell>
+                      <TableCell>{coLam ? <Badge className="bg-green-100 text-green-700">Có</Badge> : <Badge className="bg-red-100 text-red-700">Thiếu</Badge>}</TableCell>
                     </TableRow>
                   )
                 })}
@@ -579,7 +579,7 @@ function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; on
                     <TableRow key={i} className={cn((laBay || sai) && "bg-red-50")}>
                       <TableCell className="font-mono">{fmtGiay(x.s)}</TableCell>
                       <TableCell className="whitespace-normal">{x.text}{x.loai === "tt" && x.viPham && <span className="block text-[12px] text-red-700">Vi phạm liên động: {x.viPham}</span>}</TableCell>
-                      <TableCell>{laBay ? <Badge className="bg-red-100 text-red-800">Bước bẫy</Badge> : sai ? <Badge className="bg-red-100 text-red-800">Sai</Badge> : null}</TableCell>
+                      <TableCell>{laBay ? <Badge className="bg-red-100 text-red-700">Bước bẫy</Badge> : sai ? <Badge className="bg-red-100 text-red-700">Sai</Badge> : null}</TableCell>
                     </TableRow>
                   )
                 })}

@@ -96,7 +96,7 @@ export function ThongTinVaOn({ soTH, chuan, x, kho, ls, onChon }: {
           <p className="flex justify-between"><span className="text-muted-foreground">Số trường hợp nguyên nhân</span><span className="font-semibold">{soTH}</span></p>
           <p className="flex justify-between"><span className="text-muted-foreground">Thời gian chuẩn</span><span className="font-semibold">{chuan} phút</span></p>
           <p className="flex justify-between"><span className="text-muted-foreground">Lần làm trước (máy này)</span>
-            <span className="font-semibold">{x ? <>{x.tong} điểm · <span className={x.dat ? "text-green-700" : "text-red-700"}>{x.dat ? "Đạt" : "Không đạt"}</span> · {ngay(x.luc)}</> : "Chưa làm"}</span></p>
+            <span className="font-semibold">{x ? <>{x.tong} điểm · <span className={cn("rounded-full px-2 py-0.5 text-[13px]", x.dat ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>{x.dat ? "Đạt" : "Không đạt"}</span> · {ngay(x.luc)}</> : "Chưa làm"}</span></p>
         </CardContent>
       </Card>
       <Card className="gap-3">

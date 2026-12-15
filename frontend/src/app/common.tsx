@@ -180,7 +180,7 @@ export function IncidentRow({ i, onClick, active }: { i: Incident; onClick: () =
   useEffect(() => { if (active) ref.current?.scrollIntoView({ block: "nearest" }) }, [active])
   return (
     <button ref={ref} type="button" onClick={onClick} aria-current={active ? "true" : undefined}
-      className={cn("flex w-full items-center gap-2 px-3 py-2 text-left", active ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#1D56B8]" : "hover:bg-muted/60")}>
+      className={cn("flex w-full items-center gap-2 px-3 py-2 text-left", active ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]" : "hover:bg-muted/60")}>
       {/* số điều chữ nhỏ màu xám nằm trên tên, để tên dùng hết chiều ngang */}
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">

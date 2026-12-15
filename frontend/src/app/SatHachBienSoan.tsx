@@ -65,7 +65,7 @@ export function NhanVienBienSoan() {
                   <TableCell className="font-medium">{n.hoTen}</TableCell>
                   <TableCell>{n.chucDanh || "—"}</TableCell>
                   <TableCell>{n.soLuot}</TableCell>
-                  <TableCell>{n.an ? <Badge variant="outline">Đã ẩn</Badge> : <Badge className="bg-green-100 text-green-800">Đang làm</Badge>}</TableCell>
+                  <TableCell>{n.an ? <Badge variant="outline">Đã ẩn</Badge> : <Badge className="bg-green-100 text-green-700">Đang làm</Badge>}</TableCell>
                   <TableCell className="text-right">
                     <Button variant="ghost" size="sm" onClick={() => setSua(n)}><Pencil className="size-4" />Sửa</Button>
                     <Button variant="ghost" size="sm" onClick={() => void doiAn(n)}>{n.an ? <><Eye className="size-4" />Hiện lại</> : <><EyeOff className="size-4" />Ẩn</>}</Button>
@@ -203,7 +203,7 @@ export function TongHopSatHach() {
                   <TableCell className="font-medium">{x.hoTen}</TableCell>
                   <TableCell className="whitespace-normal">{x.kichBanTen}<span className="text-muted-foreground block text-[12px]">{x.truongHop}</span></TableCell>
                   <TableCell className="text-right font-semibold tabular-nums">{x.tong}</TableCell>
-                  <TableCell>{x.dat ? <Badge className="bg-green-100 text-green-800">Đạt</Badge> : <Badge className="bg-red-100 text-red-800">Không đạt</Badge>}</TableCell>
+                  <TableCell>{x.dat ? <Badge className="bg-green-100 text-green-700">Đạt</Badge> : <Badge className="bg-red-100 text-red-700">Không đạt</Badge>}</TableCell>
                   <TableCell className="font-mono text-[13px]">{fmtGiay(x.tongGiay)}</TableCell>
                   <TableCell>{x.buocSai.length ? <span className="text-red-700">{x.buocSai.length} lỗi</span> : <span className="text-muted-foreground">—</span>}</TableCell>
                 </TableRow>
