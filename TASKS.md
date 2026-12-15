@@ -43,5 +43,5 @@
 - [x] Trang Tổng hợp (cần PIN), lọc, xuất Excel (F24, M9)
 ## GĐ8. Tạo kịch bản từ biên bản diễn tập PDF bằng AI — chưa làm
 - [ ] Máy chủ: đọc PDF có chữ, gọi AI, trả kịch bản nháp kèm ô cần chú ý, báo lỗi rõ (F25, R14)
-- [ ] Biên soạn → Kịch bản: nút Tạo từ biên bản PDF, biểu mẫu điền sẵn có nền vàng (F25, M8)
+- [ ] Biên soạn → Kịch bản: nút Nhập file nhận thêm PDF biên bản, biểu mẫu điền sẵn có nền vàng (F25, M8)
 ## GĐ9. Dùng không mạng trên điện thoại và mã QR — chưa làm
