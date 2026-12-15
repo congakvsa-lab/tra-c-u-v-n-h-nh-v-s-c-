@@ -1,12 +1,13 @@
 import uuid
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, datetime, timedelta
+import random
 from typing import Any, Literal
 
 import pymupdf as fitz
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
@@ -14,8 +15,8 @@ from sqlalchemy.orm import Session
 
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import BaoCao, HeThong, KichBanMoPhong, LanSoan, LienDong, SuCo, TaiLieu
-from app import mo_phong
+from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, NhanVien, SuCo, TaiLieu
+from app import mo_phong, sat_hach
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -902,6 +903,136 @@ def sua_cai_dat_cham_diem(b: CaiDatChamDiemIn, db: Session = Depends(get_db)):
     mo_phong.ghi_cai_dat(db, gt)
     db.commit()
     return gt
+
+
+# ---------- Sát hạch ngẫu nhiên và tổng hợp (GĐ7) ----------
+
+@app.get("/api/sat-hach/nhan-vien")
+def ds_nguoi_thi(db: Session = Depends(get_db)):
+    """Danh sách chọn người thi: chỉ người đang làm"""
+    rows = db.scalars(select(NhanVien).where(NhanVien.an.is_(False)).order_by(NhanVien.ho_ten)).all()
+    return [{"id": r.id, "hoTen": r.ho_ten, "chucDanh": r.chuc_danh} for r in rows]
+
+
+class BocDeIn(BaseModel):
+    nhom: int | None = None
+
+
+@app.post("/api/sat-hach/boc-de")
+def boc_de(b: BocDeIn, db: Session = Depends(get_db)):
+    """Bốc ngẫu nhiên một kịch bản đang dùng (trong nhóm, hoặc cả kho). Che tên và nguồn để không lộ đề"""
+    q = select(KichBanMoPhong).where(KichBanMoPhong.an.is_(False))
+    if b.nhom is not None:
+        q = q.where(KichBanMoPhong.nhom == b.nhom)
+    kho = db.scalars(q).all()
+    if not kho:
+        raise HTTPException(404, "Chưa có kịch bản nào trong nhóm này. Chọn nhóm khác hoặc Cả kho.")
+    kb = mo_phong.kb_json(random.choice(kho))
+    kb["ten"] = "Đề sát hạch"
+    kb["nguon"] = ""
+    kb["truongHop"] = [{**t, "nguon": "", "buoc": [{**x, "nguon": ""} for x in t["buoc"]]} for t in kb["truongHop"]]
+    return kb
+
+
+class NopBaiIn(ChamDiemIn):
+    nhanVien: int
+
+
+@app.post("/api/sat-hach/nop-bai")
+def nop_bai(b: NopBaiIn, db: Session = Depends(get_db)):
+    """Chấm điểm (R12) và lưu kết quả lượt sát hạch. Trả lại cả kịch bản đầy đủ để xem đối chiếu"""
+    nv = db.get(NhanVien, b.nhanVien)
+    if not nv or nv.an:
+        raise HTTPException(400, "Người thi không có trong danh sách nhân viên")
+    k = _kb(db, b.kichBan)
+    kb = mo_phong.kb_json(k)
+    th = _th(kb, b.truongHop)
+    for x in b.nhatKy:
+        if x.get("loai") not in ("hd", "tt", "nn") or not isinstance(x.get("s"), (int, float)):
+            raise HTTPException(400, "Nhật ký thao tác không hợp lệ")
+    kq = mo_phong.cham_diem(kb, th, b.nhatKy, b.tongGiay, b.coiLuc, mo_phong.doc_cai_dat(db))
+    r = KetQuaSatHach(
+        nhan_vien_id=nv.id, ho_ten=nv.ho_ten, luc=datetime.now(), kich_ban_ma=k.ma, kich_ban_ten=k.ten, nhom=k.nhom,
+        truong_hop=th["ten"], trinh_tu=kq["trinhTu"], thao_tac=kq["thaoTac"], thoi_gian=kq["thoiGian"], tong=kq["tong"],
+        dat=kq["dat"], phan_hoi=kq["phanHoi"], tong_giay=b.tongGiay, buoc_sai=sat_hach.buoc_sai(kq, kb, th, b.nhatKy),
+        nhat_ky=b.nhatKy,
+    )
+    db.add(r)
+    db.commit()
+    return {"ketQua": kq, "kichBan": kb, "id": r.id}
+
+
+class NhanVienIn(BaseModel):
+    hoTen: str
+    chucDanh: str = ""
+    an: bool = False
+
+
+def _nv_json(r: NhanVien, so: int = 0) -> dict:
+    return {"id": r.id, "hoTen": r.ho_ten, "chucDanh": r.chuc_danh, "an": r.an, "soLuot": so}
+
+
+def _ghi_nv(db: Session, b: NhanVienIn, nv: NhanVien | None = None) -> NhanVien:
+    ten = " ".join(b.hoTen.split())
+    if not ten:
+        raise HTTPException(400, "Thiếu họ tên")
+    trung = db.scalar(select(NhanVien).where(func.lower(NhanVien.ho_ten) == ten.lower()))
+    if trung and (nv is None or trung.id != nv.id):
+        raise HTTPException(400, f"Đã có nhân viên tên «{ten}»" + (" (đang ẩn – bấm Hiện lại)" if trung.an else ""))
+    nv = nv or NhanVien()
+    nv.ho_ten, nv.chuc_danh, nv.an = ten, b.chucDanh.strip(), b.an
+    db.add(nv)
+    db.commit()
+    return nv
+
+
+@bs.get("/nhan-vien")
+def ds_nhan_vien(db: Session = Depends(get_db)):
+    so = dict(db.execute(select(KetQuaSatHach.nhan_vien_id, func.count()).group_by(KetQuaSatHach.nhan_vien_id)).all())
+    rows = db.scalars(select(NhanVien).order_by(NhanVien.an, NhanVien.ho_ten)).all()
+    return [_nv_json(r, so.get(r.id, 0)) for r in rows]
+
+
+@bs.post("/nhan-vien")
+def them_nhan_vien(b: NhanVienIn, db: Session = Depends(get_db)):
+    return _nv_json(_ghi_nv(db, b))
+
+
+@bs.put("/nhan-vien/{nv_id}")
+def sua_nhan_vien(nv_id: int, b: NhanVienIn, db: Session = Depends(get_db)):
+    nv = db.get(NhanVien, nv_id)
+    if not nv:
+        raise HTTPException(404, "Không tìm thấy nhân viên này")
+    return _nv_json(_ghi_nv(db, b, nv))
+
+
+def _loc_kq(db: Session, nhanVien: int | None, tu: date | None, den: date | None, nhom: int | None) -> list[KetQuaSatHach]:
+    q = select(KetQuaSatHach)
+    if nhanVien is not None:
+        q = q.where(KetQuaSatHach.nhan_vien_id == nhanVien)
+    if tu:
+        q = q.where(KetQuaSatHach.luc >= datetime.combine(tu, datetime.min.time()))
+    if den:
+        q = q.where(KetQuaSatHach.luc < datetime.combine(den + timedelta(days=1), datetime.min.time()))
+    if nhom is not None:
+        q = q.where(KetQuaSatHach.nhom == nhom)
+    return list(db.scalars(q.order_by(KetQuaSatHach.luc.desc(), KetQuaSatHach.id.desc())).all())
+
+
+@bs.get("/sat-hach")
+def tong_hop_sat_hach(nhanVien: int | None = None, tu: date | None = None, den: date | None = None, nhom: int | None = None,
+                      db: Session = Depends(get_db)):
+    return [sat_hach.json_kq(r) for r in _loc_kq(db, nhanVien, tu, den, nhom)]
+
+
+@bs.get("/sat-hach/xuat")
+def xuat_sat_hach(nhanVien: int | None = None, tu: date | None = None, den: date | None = None, nhom: int | None = None,
+                  db: Session = Depends(get_db)):
+    """Xuất Excel đúng các lượt theo bộ lọc đang xem"""
+    data = sat_hach.excel(_loc_kq(db, nhanVien, tu, den, nhom))
+    ten = f"sat-hach-{datetime.now():%Y%m%d}.xlsx"
+    return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{ten}"'})
 
 app.include_router(bs)
 

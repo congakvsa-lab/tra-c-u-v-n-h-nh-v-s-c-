@@ -158,3 +158,34 @@ class KichBanMoPhong(Base):
     thu_tu: Mapped[int] = mapped_column(Integer, default=0)
     cap_nhat: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     an: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # ẩn: không hiện ở Mô phỏng, vẫn giữ trong kho
+
+
+class NhanVien(Base):
+    """Nhân viên dự sát hạch (GĐ7). Người đã nghỉ thì ẩn, giữ kết quả cũ"""
+    __tablename__ = "nhan_vien"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ho_ten: Mapped[str] = mapped_column(String(120))
+    chuc_danh: Mapped[str] = mapped_column(String(120), default="")
+    an: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+
+
+class KetQuaSatHach(Base):
+    """Một lượt sát hạch (GĐ7). Chép tên người, tên kịch bản để kết quả vẫn đọc được khi kịch bản bị sửa hay xóa"""
+    __tablename__ = "ket_qua_sat_hach"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nhan_vien_id: Mapped[int] = mapped_column(ForeignKey("nhan_vien.id"))
+    ho_ten: Mapped[str] = mapped_column(String(120))
+    luc: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+    kich_ban_ma: Mapped[str] = mapped_column(String(60))
+    kich_ban_ten: Mapped[str] = mapped_column(String(300))
+    nhom: Mapped[int] = mapped_column(Integer)
+    truong_hop: Mapped[str] = mapped_column(String(300))
+    trinh_tu: Mapped[float] = mapped_column(default=0)
+    thao_tac: Mapped[float] = mapped_column(default=0)
+    thoi_gian: Mapped[float] = mapped_column(default=0)
+    tong: Mapped[float] = mapped_column(default=0)
+    dat: Mapped[bool] = mapped_column(Boolean, default=False)
+    phan_hoi: Mapped[float | None] = mapped_column(nullable=True)
+    tong_giay: Mapped[float] = mapped_column(default=0)
+    buoc_sai: Mapped[list] = mapped_column(JSON, default=list)
+    nhat_ky: Mapped[list] = mapped_column(JSON, default=list)

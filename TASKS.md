@@ -34,10 +34,11 @@
 - [x] Kiểm tra liên động và chấm điểm phía máy chủ, có test theo C34–C37 (F20, F21, R11, R12)
 - [x] Màn hình Mô phỏng sự cố nối với dữ liệu thật: sơ đồ ĐN4, tủ rơ-le, cảnh báo, còi, đồng hồ, hành động, nguyên nhân, nhật ký, kết quả, in (F18–F21, M7)
 - [x] Sửa cài đặt chấm điểm trong Biên soạn (cần PIN) (F21)
-## GĐ6. Soạn kịch bản, nhập và xuất file — đang làm
+## GĐ6. Soạn kịch bản, nhập và xuất file — xong
 - [x] Máy chủ: thêm, sửa, nhân bản, ẩn, xóa, kiểm tra hợp lệ, xuất và nhập file .json (F23, R13)
 - [x] Thẻ Kịch bản trong Biên soạn: biểu mẫu soạn, xem thử, nhân bản, ẩn, xóa, xuất và nhập file (F23, M8)
-## GĐ7. Sát hạch ngẫu nhiên và tổng hợp kết quả — chưa làm
+## GĐ7. Sát hạch ngẫu nhiên và tổng hợp kết quả — đang làm
+- [x] Máy chủ: nhân viên, bốc đề, nộp bài và lưu kết quả, tổng hợp có lọc, xuất Excel (F24)
 - [ ] Danh sách nhân viên, sát hạch bốc đề ngẫu nhiên, lưu kết quả (F24, M9)
 - [ ] Trang Tổng hợp (cần PIN), lọc, xuất Excel (F24, M9)
 ## GĐ8. Dùng không mạng trên điện thoại và mã QR — chưa làm
