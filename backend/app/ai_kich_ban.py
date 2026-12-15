@@ -120,7 +120,7 @@ Cách điền:
 - nhom: 1 tổ máy và hệ thống phụ trợ; 2 máy biến áp và trạm 220kV; 3 tự dùng và mất điện toàn nhà máy.
 - nguon: số và ngày biên bản, ví dụ "Biên bản 82/DN4_CA5 ngày 28/08/2026".
 - thoiGianChuan: số phút hợp lý để xử lý xong (biên bản thường không ghi; ước lượng 10–20).
-- tinhHuong: các ý của mục "Tình huống giả thiết trước khi diễn tập", mỗi ý một dòng, giữ lời biên bản.
+- tinhHuong: các ý của mục "Tình huống giả thiết trước khi diễn tập" nói về trạng thái thiết bị, vận hành, mỗi ý một dòng, giữ lời biên bản. Bỏ các ý về nhân sự, bố trí người trong ca.
 - khacThuong: chỉ các thiết bị có trạng thái ban đầu khác vận hành bình thường (bình thường: máy cắt, dao cách ly đóng; dao tiếp địa mở; QFB3, QFB5–QFB10 mở). Thường để rỗng.
 - mayPhat: trạng thái ban đầu của H1, H2 (chay = đang phát, dung = không chạy).
 - thongSo: các thông số cần hiển thị, mã dạng "H1.P", "H2.P" (MW)…, giaTri là giá trị ban đầu.
@@ -131,7 +131,7 @@ Cách điền:
 - buoc: các bước đúng theo thứ tự của biên bản. Bước là nút hành động thì điền hd (tb, tt để rỗng); bước là đóng/mở thiết bị trên sơ đồ thì điền tb, tt (hd để rỗng). nguon ghi mục và số bước, ví dụ "mục 4.1, Bước 5".
 - Biên bản chỉ ghi "cô lập MC X" (không ghi tên dao): diễn ra thành mở hai dao cách ly hai phía MC X, rồi đóng hai dao tiếp địa hai phía MC X, theo sơ đồ được cho; mỗi bước này ghi ghiChu nói rõ diễn ra từ câu nào. Mọi thao tác thiết bị suy ra từ lời văn (không ghi đúng mã trong biên bản) đều ghi ghiChu.
 - boQuaLD: thiết bị được phép thao tác dù trái liên động trong trường hợp này (ví dụ dao cách ly hai phía máy cắt bị kẹt đóng khi đã cô lập bằng máy cắt kề bên).
-- Biên bản ghi chung "H1(H2)": dựng kịch bản cho H1, ghi vào tinhHuong một dòng "Áp dụng cho H1 (tương tự H2)".
+- Biên bản ghi chung "H1(H2)": dựng kịch bản cho H1, ghi vào tinhHuong đúng một dòng "Áp dụng cho H1 (tương tự H2)" (ứng dụng hiện dòng này thành nhãn nhỏ).
 - Đọc cả hình ảnh trong biên bản (màn hình SCADA, tủ điều khiển, sơ đồ mạch, hàng kẹp): cảnh báo, chỉ số, tên tiếp điểm, rơ le, hàng kẹp thấy trong hình thì dùng để điền cảnh báo, thông số, ten và ketQua của nút; ghi ghiChu "Lấy từ hình trang N".
 - Không lấy tên người trong phần thành phần tham gia. Không thêm bước xử lý không có trong biên bản, trừ bước bẫy."""
 

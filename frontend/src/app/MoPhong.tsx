@@ -216,8 +216,15 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   if (satHach && nguoiThi && !nguoiThi.length) return <Alert><AlertDescription>Chưa có nhân viên nào trong danh sách. Người có mã PIN thêm nhân viên trong Biên soạn → Nhân viên.</AlertDescription></Alert>
   const dangLam = !!p && !kq
 
+  const chuan = (p?.kb ?? kb)?.thoiGianChuan
+  const quaGio = !!(p && !kq && chuan && bay > chuan * 60)
+  const batDauBtn = (dk: boolean, f: () => void) => <Button disabled={!dk} onClick={f}><Play className="size-4" />Bắt đầu</Button>
   return (
     <div className="space-y-4">
+      <div>
+        <h2 className="text-[20px] leading-tight font-semibold">{satHach ? "Sát hạch" : "Diễn tập sự cố"}</h2>
+        <p className="text-muted-foreground mt-1 text-[13px]">{satHach ? "Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố" : "Chọn kịch bản rồi bấm Bắt đầu để tập xử lý trên sơ đồ Nhà máy Đồng Nai 4"}</p>
+      </div>
       {/* thanh trên cùng */}
       <Card className="py-3">
         <CardContent className="flex flex-wrap items-center gap-3 px-4">
@@ -231,19 +238,17 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               {([1, 2, 3] as const).map((n) => <NativeSelectOption key={n} value={String(n)}>{NHOM_KB[n]}</NativeSelectOption>)}
             </NativeSelect>
             {!dangLam && <Button variant={kb && !p ? "outline" : "default"} disabled={!nv || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc đề</Button>}
-            {kb && !p && <Button disabled={!nv} onClick={() => batDau(kb)}><Play className="size-4" />Bắt đầu</Button>}
           </> : <>
-          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => setChon(e.target.value)} disabled={dangLam} className="min-w-72">
+          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => setChon(e.target.value)} disabled={dangLam} className="w-72 max-w-full">
             {([1, 2, 3] as const).map((n) => (
               <NativeSelectOptGroup key={n} label={NHOM_KB[n]}>
                 {kho.filter((k) => k.nhom === n).map((k) => <NativeSelectOption key={k.id} value={k.id}>{k.ten}</NativeSelectOption>)}
               </NativeSelectOptGroup>
             ))}
           </NativeSelect>
-          {(!p || kq) && <>
-            <Button disabled={!kb} onClick={() => kb && batDau(kb)}><Play className="size-4" />Bắt đầu</Button>
-            <Button variant="outline" onClick={() => void ngauNhien()}><Dices className="size-4" />Ngẫu nhiên</Button>
-          </>}
+          {(!p || kq) && (
+            <Button variant="outline" size="icon" title="Chọn kịch bản ngẫu nhiên" aria-label="Chọn kịch bản ngẫu nhiên" onClick={() => void ngauNhien()}><Dices className="size-4" /></Button>
+          )}
           </>}
           {p && !kq && <Button variant="destructive" disabled={dangCham} onClick={() => void ketThuc()}>{dangCham ? <Spinner className="size-4" /> : <Square className="size-4" />}{satHach ? "Nộp bài" : "Kết thúc"}</Button>}
           <div className="ml-auto flex items-center gap-3">
@@ -252,8 +257,12 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 {p.coi ? <BellRing className="size-4" /> : <BellOff className="size-4" />}{p.coi ? "Còi đang kêu" : "Còi tắt"}
               </span>
             )}
-            <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">{fmtGiay(kq ? kq.tongGiay : bay)}</span>
-            {(p?.kb ?? kb) && <span className="text-muted-foreground text-[13px]">chuẩn {(p?.kb ?? kb)!.thoiGianChuan} phút</span>}
+            {p ? <>
+              <span className={cn("font-mono text-2xl font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(kq ? kq.tongGiay : bay)}</span>
+              {chuan && <span className={cn("text-[13px]", quaGio ? "font-semibold text-red-600" : "text-muted-foreground")}>{quaGio ? `quá ${chuan} phút chuẩn` : `chuẩn ${chuan} phút`}</span>}
+            </> : chuan ? <span className="text-muted-foreground text-[13px]">Thời gian chuẩn: {chuan} phút</span> : null}
+            {/* nút chính duy nhất, cuối hàng */}
+            {satHach ? (kb && !p && batDauBtn(!!nv, () => batDau(kb))) : ((!p || kq) && batDauBtn(!!kb, () => kb && batDau(kb)))}
           </div>
         </CardContent>
       </Card>
@@ -353,19 +362,35 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   )
 }
 
+/** Dòng "Áp dụng cho H1 (tương tự H2)" thành nhãn nhỏ; bỏ dòng nhân sự (trên web không có mục Ca trình bày) */
+const AP_DUNG = /^Áp dụng cho (H\d)\s*\(tương tự (H\d)\)\.?$/i
+function tachTinhHuong(ds: string[]) {
+  let nhan: string | null = null
+  const con = ds.filter((g) => {
+    const m = g.trim().match(AP_DUNG)
+    if (m) { nhan = `${m[1]} · tương tự ${m[2]}`; return false }
+    return !/ca trình bày|nhân sự trong ca/i.test(g)
+  })
+  return { nhan, con }
+}
+
 function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
+  const { nhan, con } = tachTinhHuong(kb.banDau.ghiChu)
   return (
     <Card>
       <CardHeader>
         <CardTitle>{kb.ten}</CardTitle>
-        <p className="text-muted-foreground text-[13px]">{satHach ? "Tên kịch bản được che đến khi nộp bài" : `${NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: ${kb.nguon}`}</p>
+        <p className="text-muted-foreground flex flex-wrap items-center gap-2 text-[13px]">
+          {satHach ? "Tên kịch bản được che đến khi nộp bài" : `${NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: ${kb.nguon}`}
+          {nhan && <span className="bg-muted text-foreground rounded-full border px-2 py-0.5 text-[12px] font-medium">{nhan}</span>}
+        </p>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div>
+        {!!con.length && <div>
           <p className="mb-1 font-semibold">Tình huống trước khi xảy ra sự cố</p>
-          <ul className="list-disc space-y-0.5 pl-5">{kb.banDau.ghiChu.map((g) => <li key={g}>{g}</li>)}</ul>
-        </div>
-        <p className="text-muted-foreground text-[13px]">{satHach && "Đồng hồ chạy ngay khi bấm Bắt đầu. "}Bấm Bắt đầu: ứng dụng bốc ngẫu nhiên một trường hợp nguyên nhân và phát diễn biến. Xử lý bằng nút Hành động, bấm thiết bị trên sơ đồ để đóng hoặc mở, chọn nguyên nhân phán đoán, rồi bấm Kết thúc.</p>
+          <ul className="list-disc space-y-0.5 pl-5">{con.map((g) => <li key={g}>{g}</li>)}</ul>
+        </div>}
+        <p className="text-muted-foreground text-[13px]">{satHach && "Đồng hồ chạy ngay khi bấm Bắt đầu. "}Bấm Bắt đầu: ứng dụng tự chọn một trong các nguyên nhân của kịch bản này (người tập không biết trước) và phát diễn biến. Xử lý bằng nút Hành động, bấm thiết bị trên sơ đồ để đóng hoặc mở, chọn nguyên nhân phán đoán, rồi bấm Kết thúc.</p>
       </CardContent>
     </Card>
   )
