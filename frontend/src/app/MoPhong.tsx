@@ -222,7 +222,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
   const chuan = (p?.kb ?? kb)?.thoiGianChuan
   const quaGio = !!(p && !kq && chuan && bay > chuan * 60)
-  const batDauBtn = (dk: boolean, f: () => void) => <Button disabled={!dk} onClick={f}><Play className="size-4" />Bắt đầu</Button>
+  const batDauBtn = (dk: boolean, f: () => void) => <Button disabled={!dk} onClick={f} className="h-11 rounded-lg px-5 text-[15px]"><Play className="size-4" />{satHach ? "Bắt đầu" : "Bắt đầu diễn tập"}</Button>
   return (
     <div className="space-y-4">
       <div>
@@ -243,9 +243,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             </NativeSelect>
             {!dangLam && <Button variant={kb && !p ? "outline" : "default"} disabled={!nv || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc đề</Button>}
           </> : <>
-          <ChonKichBan kho={kho} chon={chon} onChon={chonKB} nhomTen={NHOM_KB} disabled={dangLam} ls={ls} />
+          <ChonKichBan kho={kho} chon={chon} onChon={chonKB} nhomTen={NHOM_KB} disabled={dangLam} ls={ls} className="w-full md:w-[60%]" />
           {(!p || kq) && (
-            <Button variant="outline" title="Chọn kịch bản ngẫu nhiên" onClick={ngauNhien}>Chọn kịch bản<Dices className="size-4" /></Button>
+            <Button variant="outline" title="Chọn ngẫu nhiên một kịch bản (chưa chạy)" onClick={ngauNhien} className="h-11 border-dashed border-[#0284C7] bg-[#EFF6FF] text-[#0369A1] hover:bg-[#DBEAFE] hover:text-[#0369A1]"><Dices className="size-4" />Ngẫu nhiên</Button>
           )}
           </>}
           {p && !kq && <Button variant="destructive" disabled={dangCham} onClick={() => void ketThuc()}>{dangCham ? <Spinner className="size-4" /> : <Square className="size-4" />}{satHach ? "Nộp bài" : "Kết thúc"}</Button>}
@@ -265,7 +265,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         </CardContent>
       </Card>
 
-      {!p && (kb ? <div className={satHach ? "" : "grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]"}>
+      {!p && (kb ? <div className={satHach ? "" : "grid items-start gap-4 xl:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]"}>
           <TinhHuong kb={kb} satHach={satHach} />
           {!satHach && <ThongTinVaOn soTH={kb.truongHop.length} chuan={kb.thoiGianChuan} x={ls[kb.id]} kho={kho} ls={ls} onChon={chonKB} />}
         </div> : satHach
@@ -392,6 +392,14 @@ function tachTinhHuong(ds: string[]) {
   return { nhan, con }
 }
 
+/** Chấm màu cho trạng thái ban đầu (kèm chữ, không chỉ dựa vào màu): đỏ = mất/sự cố, xám = dừng/dự phòng, xanh = đang chạy/cấp điện */
+function mauTrangThai(t: string) {
+  const x = t.toLowerCase()
+  if (/mất|sự cố|hỏng|cắt|lỗi/.test(x)) return "bg-red-500"
+  if (/dừng|dự phòng|nghỉ/.test(x)) return "bg-slate-400"
+  return "bg-green-500"
+}
+
 function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
   const { nhan, con } = tachTinhHuong(kb.banDau.ghiChu)
   return (
@@ -406,18 +414,28 @@ function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
       <CardContent className="space-y-3">
         {!!con.length && <div>
           <p className="mb-1 text-[15px] font-semibold text-[#1E293B]">Tình huống trước khi xảy ra sự cố</p>
-          <ul className="list-disc pl-5 text-[14.5px] leading-[1.6] text-[#334155]">{con.map((g) => <li key={g}>{g}</li>)}</ul>
+          <ul className="flex flex-wrap gap-2" aria-label="Trạng thái ban đầu">{con.flatMap((g) => g.split(";")).map((g) => g.trim().replace(/\.$/, "")).filter(Boolean).map((g) => (
+            <li key={g} className="flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-[14px] text-[#334155]">
+              <span className={cn("size-2.5 shrink-0 rounded-full", mauTrangThai(g))} aria-hidden />{g}
+            </li>
+          ))}</ul>
         </div>}
-        <div className="rounded-r-lg border-l-4 border-l-[#0284C7] bg-[#EFF6FF] px-4 py-3 text-[14.5px] leading-[1.6] text-[#1E3A8A]">
-          <p className="mb-1.5 flex items-center gap-1.5 text-[15px] font-semibold"><Lightbulb className="size-4 text-[#0284C7]" />Cách làm – đọc kỹ trước khi bấm Bắt đầu</p>
-          <ol className="space-y-1">
+        <div className="rounded-r-lg border-l-4 border-l-[#0284C7] bg-[#EFF6FF] px-4 py-3 text-[14px] leading-[1.5] text-[#1E3A8A]">
+          <p className="mb-2 flex items-center gap-1.5 text-[15px] font-semibold"><Lightbulb className="size-4 text-[#0284C7]" />Cách làm – đọc kỹ trước khi bấm Bắt đầu</p>
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              `Bấm Bắt đầu: ${satHach ? "đồng hồ chạy ngay; " : ""}ứng dụng tự chọn một nguyên nhân (người tập không biết trước) và phát diễn biến`,
+              satHach ? "Bấm Bắt đầu: đồng hồ chạy, ứng dụng chọn ngẫu nhiên một nguyên nhân" : "Bấm Bắt đầu: ứng dụng chọn ngẫu nhiên một nguyên nhân",
               "Xử lý bằng nút Hành động, theo thứ tự bạn cho là đúng",
               "Bấm thiết bị trên sơ đồ để đóng/mở",
               `Chọn nguyên nhân phán đoán rồi bấm ${satHach ? "Nộp bài" : "Kết thúc"}`,
             ].map((t, i) => (
-              <li key={i} className="flex gap-2"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0284C7] text-[11px] font-semibold text-white">{i + 1}</span>{t}</li>
+              <li key={i} className="relative flex flex-col gap-1.5">
+                <span className="flex items-center gap-2">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#0284C7] text-[12px] font-semibold text-white">{i + 1}</span>
+                  {i < 3 && <span className="hidden h-0.5 flex-1 bg-[#0284C7]/30 lg:block" aria-hidden />}
+                </span>
+                <span>{t}</span>
+              </li>
             ))}
           </ol>
         </div>

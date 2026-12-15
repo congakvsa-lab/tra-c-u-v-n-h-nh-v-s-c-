@@ -43,16 +43,28 @@ function NhanOn({ x }: { x?: LanTap }) {
     : <Badge variant="secondary">Ôn ngày {ngay(x.han)}</Badge>
 }
 
+/** Cần ôn lại: gom theo mốc ngày, bài đến hạn lên đầu */
+function nhomTheoNgay(on: MucKB[], ls: Record<string, LanTap>): [string, MucKB[], boolean][] {
+  const m = new Map<string, [MucKB[], boolean]>()
+  for (const k of on) {
+    const gap = denHan(ls[k.id])
+    const t = gap ? "Đến hạn ôn" : `Lịch ôn ngày ${ngay(ls[k.id].han)}`
+    if (!m.has(t)) m.set(t, [[], gap])
+    m.get(t)![0].push(k)
+  }
+  return [...m].map(([t, [ds, gap]]) => [t, ds, gap])
+}
+
 /** Ô chọn kịch bản: bấm mở danh sách chia theo nhóm, có ô tìm (có dấu hay không dấu), đánh dấu bài cần ôn */
-export function ChonKichBan({ kho, chon, onChon, nhomTen, disabled, ls }: {
-  kho: MucKB[]; chon: string; onChon: (id: string) => void; nhomTen: Record<1 | 2 | 3, string>; disabled?: boolean; ls: Record<string, LanTap>
+export function ChonKichBan({ kho, chon, onChon, nhomTen, disabled, ls, className }: {
+  kho: MucKB[]; chon: string; onChon: (id: string) => void; nhomTen: Record<1 | 2 | 3, string>; disabled?: boolean; ls: Record<string, LanTap>; className?: string
 }) {
   const [mo, setMo] = useState(false)
   const cur = kho.find((k) => k.id === chon)
   return (
     <Popover open={mo} onOpenChange={setMo}>
       <PopoverTrigger asChild>
-        <Button variant="outline" role="combobox" aria-expanded={mo} aria-label="Kịch bản" disabled={disabled} className="w-80 max-w-full justify-between font-normal">
+        <Button variant="outline" role="combobox" aria-expanded={mo} aria-label="Kịch bản" disabled={disabled} className={cn("h-11 w-80 max-w-full justify-between font-normal", className)}>
           <span className="truncate">{cur?.ten ?? "Chọn kịch bản…"}</span><ChevronsUpDown className="size-4 opacity-60" />
         </Button>
       </PopoverTrigger>
@@ -103,10 +115,13 @@ export function ThongTinVaOn({ soTH, chuan, x, kho, ls, onChon }: {
         <CardHeader><CardTitle className="flex items-center gap-2 text-[15px] font-semibold text-[#1E293B]"><RotateCcw className="size-4" />Cần ôn lại ({on.length})</CardTitle></CardHeader>
         <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
           {!on.length ? <p className="text-[12.5px] font-medium text-[#64748B]">Chưa có bài nào. Bài làm Không đạt sẽ vào đây, hỏi lại sau 1, 3, 7 ngày; đạt 3 lần liên tiếp thì tự gỡ.</p>
-            : on.map((k) => (
-              <button key={k.id} type="button" onClick={() => onChon(k.id)} className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left">
-                <span className="flex-1">{k.ten}</span><NhanOn x={ls[k.id]} />
-              </button>
+            : nhomTheoNgay(on, ls).map(([tieuDe, ds, gap]) => (
+              <div key={tieuDe} className="space-y-0.5">
+                <p className={cn("pt-1 text-[12.5px] font-semibold", gap ? "text-amber-700" : "text-[#64748B]")}>{tieuDe}</p>
+                {ds.map((k) => (
+                  <button key={k.id} type="button" onClick={() => onChon(k.id)} className="hover:bg-muted w-full rounded-md px-2 py-1.5 text-left">{k.ten}</button>
+                ))}
+              </div>
             ))}
           {!!on.length && <p className="pt-1 text-[12.5px] font-medium text-[#64748B]">Lưu trên máy này.</p>}
         </CardContent>
