@@ -44,6 +44,8 @@ export function KichBanBienSoan() {
   const [hoiNhap, setHoiNhap] = useState<{ duLieu: unknown; trung: string[] } | null>(null)
   const [loiNhap, setLoiNhap] = useState<string[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
+  const [docPdf, setDocPdf] = useState<string | null>(null)
+  const pdfRef = useRef<HTMLInputElement>(null)
 
   const tai = useCallback(async () => {
     setLoi(null)
@@ -129,8 +131,6 @@ export function KichBanBienSoan() {
       await tai()
     } catch (e) { setHoiNhap(null); setLoiNhap(loiThanhDs(e)) }
   }
-  const [docPdf, setDocPdf] = useState<string | null>(null)
-  const pdfRef = useRef<HTMLInputElement>(null)
   /** F25: AI đọc biên bản PDF, mở biểu mẫu đã điền sẵn; chưa lưu gì */
   const nhapPdf = async (f: File) => {
     setLoiNhap([]); setDocPdf(f.name)
