@@ -1,7 +1,7 @@
 // M7. Mô phỏng sự cố (Đào tạo vận hành): sơ đồ ĐN4, tủ rơ-le, cảnh báo, hành động, chấm điểm.
 // Kịch bản, cài đặt chấm điểm lấy từ máy chủ; liên động (R11) và chấm điểm (R12) do máy chủ tính.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { BellOff, BellRing, CheckCircle2, Dices, Play, Printer, RotateCcw, Shuffle, Square } from "lucide-react"
+import { BellOff, BellRing, CheckCircle2, Dices, Lightbulb, Play, Printer, RotateCcw, Shuffle, Square } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -408,16 +408,16 @@ function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
           <p className="mb-1 font-semibold">Tình huống trước khi xảy ra sự cố</p>
           <ul className="list-disc space-y-0.5 pl-5">{con.map((g) => <li key={g}>{g}</li>)}</ul>
         </div>}
-        <div className="text-muted-foreground text-[13px]">
-          <p className="mb-1 font-semibold">Cách làm</p>
-          <ol className="space-y-0.5">
+        <div className="rounded-lg border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50 px-4 py-3 text-[14px] text-amber-950">
+          <p className="mb-2 flex items-center gap-1.5 font-semibold"><Lightbulb className="size-4 text-amber-600" />Cách làm – đọc kỹ trước khi bấm Bắt đầu</p>
+          <ol className="space-y-1">
             {[
               `Bấm Bắt đầu: ${satHach ? "đồng hồ chạy ngay; " : ""}ứng dụng tự chọn một nguyên nhân (người tập không biết trước) và phát diễn biến`,
               "Xử lý bằng nút Hành động, theo thứ tự bạn cho là đúng",
               "Bấm thiết bị trên sơ đồ để đóng/mở",
               `Chọn nguyên nhân phán đoán rồi bấm ${satHach ? "Nộp bài" : "Kết thúc"}`,
             ].map((t, i) => (
-              <li key={i} className="flex gap-2"><span className="border-muted-foreground/50 flex size-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold">{i + 1}</span>{t}</li>
+              <li key={i} className="flex gap-2"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[11px] font-semibold text-white">{i + 1}</span>{t}</li>
             ))}
           </ol>
         </div>
