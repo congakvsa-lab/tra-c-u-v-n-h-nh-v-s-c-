@@ -91,24 +91,24 @@ export function ThongTinVaOn({ soTH, chuan, x, kho, ls, onChon }: {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
       <Card className="gap-3">
-        <CardHeader><CardTitle className="text-base">Thông tin bài</CardTitle></CardHeader>
-        <CardContent className="space-y-1.5 text-[14px]">
-          <p className="flex justify-between"><span className="text-muted-foreground">Số trường hợp nguyên nhân</span><span className="font-semibold">{soTH}</span></p>
-          <p className="flex justify-between"><span className="text-muted-foreground">Thời gian chuẩn</span><span className="font-semibold">{chuan} phút</span></p>
-          <p className="flex justify-between"><span className="text-muted-foreground">Lần làm trước (máy này)</span>
-            <span className="font-semibold">{x ? <>{x.tong} điểm · <span className={cn("rounded-full px-2 py-0.5 text-[13px]", x.dat ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>{x.dat ? "Đạt" : "Không đạt"}</span> · {ngay(x.luc)}</> : "Chưa làm"}</span></p>
+        <CardHeader><CardTitle className="text-[15px] font-semibold text-[#1E293B]">Thông tin bài</CardTitle></CardHeader>
+        <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
+          <p className="flex justify-between"><span>Số trường hợp nguyên nhân</span><span className="font-semibold text-[#0F172A]">{soTH}</span></p>
+          <p className="flex justify-between"><span>Thời gian chuẩn</span><span className="font-semibold text-[#0F172A]">{chuan} phút</span></p>
+          <p className="flex justify-between gap-3"><span className="whitespace-nowrap">Lần làm trước (máy này)</span>
+            <span className="font-semibold text-[#0F172A]">{x ? <>{x.tong} điểm · <span className={cn("rounded-full px-2 py-0.5 text-[13px]", x.dat ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>{x.dat ? "Đạt" : "Không đạt"}</span> · {ngay(x.luc)}</> : "Chưa làm"}</span></p>
         </CardContent>
       </Card>
       <Card className="gap-3">
-        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><RotateCcw className="size-4" />Cần ôn lại ({on.length})</CardTitle></CardHeader>
-        <CardContent className="space-y-1 text-[14px]">
-          {!on.length ? <p className="text-muted-foreground text-[13px]">Chưa có bài nào. Bài làm Không đạt sẽ vào đây, hỏi lại sau 1, 3, 7 ngày; đạt 3 lần liên tiếp thì tự gỡ.</p>
+        <CardHeader><CardTitle className="flex items-center gap-2 text-[15px] font-semibold text-[#1E293B]"><RotateCcw className="size-4" />Cần ôn lại ({on.length})</CardTitle></CardHeader>
+        <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
+          {!on.length ? <p className="text-[12.5px] font-medium text-[#64748B]">Chưa có bài nào. Bài làm Không đạt sẽ vào đây, hỏi lại sau 1, 3, 7 ngày; đạt 3 lần liên tiếp thì tự gỡ.</p>
             : on.map((k) => (
               <button key={k.id} type="button" onClick={() => onChon(k.id)} className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left">
                 <span className="flex-1">{k.ten}</span><NhanOn x={ls[k.id]} />
               </button>
             ))}
-          {!!on.length && <p className="text-muted-foreground pt-1 text-[12px]">Lưu trên máy này.</p>}
+          {!!on.length && <p className="pt-1 text-[12.5px] font-medium text-[#64748B]">Lưu trên máy này.</p>}
         </CardContent>
       </Card>
     </div>
