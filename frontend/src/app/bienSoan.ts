@@ -5,8 +5,8 @@ import { loadTraCuu, set as setMain } from "./store"
 import type { HeThong, Incident, TaiLieu } from "./types"
 
 // Dữ liệu phần Biên soạn: mọi sự cố (kể cả nháp, hết hiệu lực), tài liệu gốc, hệ thống
-type BS = { suCo: Incident[] | null; taiLieu: TaiLieu[]; heThong: HeThong[]; soNgayNhac: number; loading: boolean; error: string | null }
-let bs: BS = { suCo: null, taiLieu: [], heThong: [], soNgayNhac: 7, loading: false, error: null }
+type BS = { suCo: Incident[] | null; taiLieu: TaiLieu[]; heThong: HeThong[]; soNgayNhac: number; hoiDapToiDa: number; loading: boolean; error: string | null }
+let bs: BS = { suCo: null, taiLieu: [], heThong: [], soNgayNhac: 7, hoiDapToiDa: 200, loading: false, error: null }
 const listeners = new Set<() => void>()
 const setBS = (p: Partial<BS>) => { bs = { ...bs, ...p }; listeners.forEach((l) => l()) }
 export const useBS = () => useSyncExternalStore((l) => (listeners.add(l), () => listeners.delete(l)), () => bs)
@@ -27,9 +27,9 @@ export async function loadBS() {
       api<Incident[]>("/bien-soan/su-co"),
       api<TaiLieu[]>("/bien-soan/tai-lieu"),
       api<{ heThong: HeThong[] }>("/tra-cuu"),
-      api<{ soNgayNhac: number }>("/bien-soan/cai-dat"),
+      api<{ soNgayNhac: number; hoiDapToiDa: number }>("/bien-soan/cai-dat"),
     ])
-    setBS({ suCo, taiLieu, heThong: tc.heThong, soNgayNhac: cd.soNgayNhac, loading: false })
+    setBS({ suCo, taiLieu, heThong: tc.heThong, soNgayNhac: cd.soNgayNhac, hoiDapToiDa: cd.hoiDapToiDa, loading: false })
   } catch (e) {
     setBS({ loading: false, error: (e as Error).message })
     if (e instanceof ApiError && e.status === 401) handleErr(e)

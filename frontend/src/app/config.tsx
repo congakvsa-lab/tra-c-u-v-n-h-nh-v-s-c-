@@ -9,6 +9,7 @@ import { LienDong } from "./LienDong"
 import { MoPhong, SatHach } from "./MoPhong"
 import { KichBanMau } from "./KichBanMau"
 import { HoiDapMau } from "./HoiDapMau"
+import { HoiDap } from "./HoiDap"
 
 const MAU = import.meta.env.MODE === "mockup"
 
@@ -32,6 +33,6 @@ export const config: AppConfig = {
     ] : []),
   ],
   variants: [{ id: "a", label: "Chia đôi danh sách", layout: "sidebar" }],
-  floating: MAU ? HoiDapMau : undefined,
+  floating: MAU ? HoiDapMau : HoiDap,
   groupIcons: { "PHÂN HỆ THIẾT BỊ": Factory, "TÀI LIỆU": FolderOpen, "ĐÀO TẠO": GraduationCap },
 }

@@ -46,6 +46,6 @@
 - [x] Biên soạn → Kịch bản: nút Nhập file nhận thêm PDF biên bản, biểu mẫu điền sẵn có nền vàng (F25, M8)
 ## GĐ9. Hỏi đáp bằng AI (chatbox) — đang làm
 - [x] Máy chủ: danh mục ngắn các nguồn, AI chọn mục cần đọc rồi trả lời có số nguồn; giới hạn câu/ngày, cài đặt trong Biên soạn (F27, R15)
-- [ ] Giao diện: nút tròn góc dưới phải, khung chat, nguồn bấm mở đúng mục, Cuộc mới, báo lỗi rõ (F27, M10)
+- [x] Giao diện: nút tròn góc dưới phải, khung chat, nguồn bấm mở đúng mục, Cuộc mới, báo lỗi rõ (F27, M10)
 
 ## GĐ10. Dùng không mạng trên điện thoại và mã QR — chưa làm

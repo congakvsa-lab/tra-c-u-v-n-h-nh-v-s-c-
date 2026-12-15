@@ -427,10 +427,23 @@ function DocDialog({ doc, onClose }: { doc: TaiLieu | null; onClose: () => void 
 }
 
 function SettingsTab() {
-  const { heThong, soNgayNhac, suCo } = useBS()
+  const { heThong, soNgayNhac, hoiDapToiDa, suCo } = useBS()
   const [edit, setEdit] = useState<HeThong | "new" | null>(null)
   const [pinOpen, setPinOpen] = useState(false)
   const [ngay, setNgay] = useState<string | null>(null)
+  const [cau, setCau] = useState<string | null>(null)
+  const luuCau = async () => {
+    const n = Number(cau)
+    if (!Number.isInteger(n) || n < 0 || n > 10000) return toast.error("Số câu hỏi phải từ 0 đến 10000")
+    try {
+      await api("/bien-soan/cai-dat", { method: "PUT", body: { hoiDapToiDa: n } })
+      toast.success("Đã lưu số câu hỏi tối đa mỗi ngày")
+      setCau(null)
+      refreshAfterChange()
+    } catch (e) {
+      handleErr(e)
+    }
+  }
   const dem = (id: number) => (suCo ?? []).filter((i) => i.heThong.includes(id)).length
   const luuNgay = async () => {
     const n = Number(ngay)
@@ -477,6 +490,13 @@ function SettingsTab() {
             <div className="flex items-center gap-2">
               <Input id="ngay" type="number" min={1} max={365} value={ngay ?? soNgayNhac} onChange={(e) => setNgay(e.target.value)} className="w-24" />
               {ngay !== null && <Button size="sm" onClick={() => void luuNgay()}>Lưu</Button>}
+            </div>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="cau">Hỏi đáp: số câu hỏi tối đa mỗi ngày (cả ứng dụng)</FieldLabel>
+            <div className="flex items-center gap-2">
+              <Input id="cau" type="number" min={0} max={10000} value={cau ?? hoiDapToiDa} onChange={(e) => setCau(e.target.value)} className="w-24" />
+              {cau !== null && <Button size="sm" onClick={() => void luuCau()}>Lưu</Button>}
             </div>
           </Field>
           <Button variant="outline" size="sm" className="self-start" onClick={() => setPinOpen(true)}><KeyRound /> Đổi mã PIN</Button>
