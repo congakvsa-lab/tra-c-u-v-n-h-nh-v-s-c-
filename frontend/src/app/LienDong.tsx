@@ -41,7 +41,7 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
   const sang = (b: BangLD) => (k ? soKhop(b) > 0 : the === b)
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4 p-4">
+    <div className="mx-auto max-w-[1600px] space-y-4 p-4">
       <div>
         <h2 className="text-[20px] leading-tight font-semibold">Liên động thiết bị</h2>
         <p className="text-muted-foreground mt-1 text-[13px]">{BANG_LD[the].nguon}</p>
@@ -55,7 +55,7 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
       </div>
       {/* Ô tìm dính ở trên khi cuộn */}
       <div className="bg-background sticky top-0 z-10 -mx-1 px-1 py-2">
-        <InputGroup className="h-12 bg-card">
+        <InputGroup className="h-12 max-w-3xl bg-card">
           <InputGroupAddon><Search /></InputGroupAddon>
           <InputGroupInput className="text-base" placeholder="Gõ tên thiết bị, ví dụ 271, 941-3, QFB5" value={q} onChange={(e) => setQ(e.target.value)} />
           {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
@@ -76,6 +76,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
   // Loại lấy theo dữ liệu (người biên soạn sửa được), mặc định xếp theo cách đánh số
   const loaiCua = (tb: string): Loai => rowsB.find((d) => d.thietBi === tb)?.loai ?? "may-cat"
   if (!khop.length) return null
+  const duBa = (Object.keys(LOAI) as Loai[]).every((l) => khop.some((t) => loaiCua(t) === l))
   // Chữ loại (Máy cắt, DCL, DTĐ) chỉ hiện khi kết quả tìm có lẫn nhiều loại
   const hienLoai = !!k && new Set(khop.map(loaiCua)).size > 1
   // Cột thao tác của máy cắt lấy theo bảng; cột "Mở" bỏ nếu không máy cắt nào có điều kiện mở, thay bằng ghi chú dưới bảng
@@ -85,12 +86,14 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
   return (
     <section className="space-y-3">
       {coTieuDe && <h3 className="pt-2 text-[16px] font-semibold">Bảng {ten}</h3>}
+      {/* Màn hình rộng: hai cột cho đỡ trống. Đủ ba nhóm thì cột trái Máy cắt + Dao cách ly, cột phải Dao tiếp địa (nhóm dài nhất) */}
+      <div className={cn("grid items-start gap-4 xl:grid-cols-2", duBa && "xl:grid-rows-[auto_1fr]")}>
       {(Object.keys(LOAI) as Loai[]).map((l) => {
         const ds = khop.filter((t) => loaiCua(t) === l)
         if (!ds.length) return null
         const thu = !k && dong[l]
         return (
-          <Card key={l} className="gap-0 overflow-hidden py-0">
+          <Card key={l} className={cn("gap-0 overflow-hidden py-0", duBa && l === "dtd" && "xl:col-start-2 xl:row-span-2 xl:row-start-1")}>
             <button className="hover:bg-muted/60 flex w-full items-center gap-2 px-4 py-3 text-left" onClick={() => setDong((x) => ({ ...x, [l]: !x[l] }))} aria-expanded={!thu}>
               <ChevronDown className={cn("size-4 transition-transform", thu && "-rotate-90")} />
               <span className="text-[16px] font-semibold">{LOAI[l].nhom}</span>
@@ -130,6 +133,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
           </Card>
         )
       })}
+      </div>
     </section>
   )
 }
