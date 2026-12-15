@@ -4,6 +4,7 @@ import { FileUp, KeyRound, Lock, LogOut, MoreHorizontal, Pencil, Plus, RefreshCw
 import { AiDialog } from "./AiDialog"
 import { LienDongBienSoan } from "./LienDongBienSoan"
 import { KichBanBienSoan } from "./KichBanBienSoan"
+import { NhanVienBienSoan, TongHopSatHach } from "./SatHachBienSoan"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -92,12 +93,16 @@ function EditorBody() {
           <TabsTrigger value="cai-dat">Hệ thống và cài đặt</TabsTrigger>
           <TabsTrigger value="lien-dong">Liên động</TabsTrigger>
           <TabsTrigger value="kich-ban">Kịch bản</TabsTrigger>
+          <TabsTrigger value="nhan-vien">Nhân viên</TabsTrigger>
+          <TabsTrigger value="sat-hach">Sát hạch</TabsTrigger>
         </TabsList>
         <TabsContent value="su-co" className="pt-2"><IncidentsTab /></TabsContent>
         <TabsContent value="tai-lieu" className="pt-2"><DocsTab /></TabsContent>
         <TabsContent value="cai-dat" className="pt-2"><SettingsTab /></TabsContent>
         <TabsContent value="lien-dong" className="pt-2"><LienDongBienSoan /></TabsContent>
         <TabsContent value="kich-ban" className="pt-2"><KichBanBienSoan /></TabsContent>
+        <TabsContent value="nhan-vien" className="pt-2"><NhanVienBienSoan /></TabsContent>
+        <TabsContent value="sat-hach" className="pt-2"><TongHopSatHach /></TabsContent>
       </Tabs>
     </div>
   )

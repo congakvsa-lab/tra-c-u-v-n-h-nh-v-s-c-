@@ -39,6 +39,6 @@
 - [x] Thẻ Kịch bản trong Biên soạn: biểu mẫu soạn, xem thử, nhân bản, ẩn, xóa, xuất và nhập file (F23, M8)
 ## GĐ7. Sát hạch ngẫu nhiên và tổng hợp kết quả — đang làm
 - [x] Máy chủ: nhân viên, bốc đề, nộp bài và lưu kết quả, tổng hợp có lọc, xuất Excel (F24)
-- [ ] Danh sách nhân viên, sát hạch bốc đề ngẫu nhiên, lưu kết quả (F24, M9)
-- [ ] Trang Tổng hợp (cần PIN), lọc, xuất Excel (F24, M9)
+- [x] Danh sách nhân viên, sát hạch bốc đề ngẫu nhiên, lưu kết quả (F24, M9)
+- [x] Trang Tổng hợp (cần PIN), lọc, xuất Excel (F24, M9)
 ## GĐ8. Dùng không mạng trên điện thoại và mã QR — chưa làm

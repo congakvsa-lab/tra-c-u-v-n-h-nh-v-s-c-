@@ -1,7 +1,7 @@
 // M7. Mô phỏng sự cố (Đào tạo vận hành): sơ đồ ĐN4, tủ rơ-le, cảnh báo, hành động, chấm điểm.
 // Kịch bản, cài đặt chấm điểm lấy từ máy chủ; liên động (R11) và chấm điểm (R12) do máy chủ tính.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { BellOff, BellRing, Dices, Play, Printer, RotateCcw, Square } from "lucide-react"
+import { BellOff, BellRing, Dices, Play, Printer, RotateCcw, Shuffle, Square } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -17,6 +17,7 @@ import { NHOM_KB, dienBienDayDu, fmtGiay, laTT, type CaiDat, type CoRele, type T
 import { CHINH_LUU, DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string }
+type NguoiThi = { id: number; hoTen: string; chucDanh: string }
 const TU_RELE: { ten: string; co: string[] }[] = [
   { ten: "REC670", co: ["Trip", "Trip L1", "Trip L2", "Trip L3", "Retrip", "BFP TRBU", "TCS TC1 OP", "TCS TC2 OP", "SF6 cấp 1", "SF6 cấp 2"] },
   { ten: "RED670", co: ["Start", "Trip", "87L"] },
@@ -46,8 +47,16 @@ const MAU_MF: Record<TTMayPhat, { nen: string; chu: string; ten: string }> = {
 
 const tron = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
 
-export function MoPhong() {
+/** M9. Sát hạch: cùng màn hình mô phỏng, nhưng bốc đề ngẫu nhiên, che tên kịch bản và lưu kết quả */
+export function SatHach() { return <ManMoPhong satHach /> }
+export function MoPhong() { return <ManMoPhong /> }
+
+function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   const [kho, setKho] = useState<MucKB[] | null>(null)
+  const [nguoiThi, setNguoiThi] = useState<NguoiThi[] | null>(null)
+  const [nv, setNv] = useState("")
+  const [nhomBoc, setNhomBoc] = useState("")
+  const [dangBoc, setDangBoc] = useState(false)
   const [cd, setCd] = useState<CaiDat | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
   const [chon, setChon] = useState("")
@@ -61,7 +70,12 @@ export function MoPhong() {
   const tai = useCallback(async () => {
     setLoi(null)
     try {
-      const [ds, c] = await Promise.all([api<{ kichBan: MucKB[] }>("/mo-phong/kich-ban"), api<CaiDat>("/mo-phong/cai-dat")])
+      const [ds, c, ng] = await Promise.all([
+        api<{ kichBan: MucKB[] }>("/mo-phong/kich-ban"), api<CaiDat>("/mo-phong/cai-dat"),
+        satHach ? api<NguoiThi[]>("/sat-hach/nhan-vien") : Promise.resolve(null),
+      ])
+      setNguoiThi(ng)
+      if (satHach) { setKho(ds.kichBan); setCd(c); return }
       // "Xem thử" từ Biên soạn: mở đúng kịch bản đó, kể cả kịch bản đang ẩn
       const xem = sessionStorage.getItem("mo-phong-xem-thu")
       sessionStorage.removeItem("mo-phong-xem-thu")
@@ -75,7 +89,7 @@ export function MoPhong() {
       setKho(ds2); setCd(c)
       setChon((x) => (xem && ds2.some((k) => k.id === xem) ? xem : x || ds2[0]?.id || ""))
     } catch (e) { setLoi((e as Error).message) }
-  }, [])
+  }, [satHach])
   useEffect(() => { void tai() }, [tai])
   // tải đủ kịch bản đang chọn
   useEffect(() => {
@@ -130,6 +144,13 @@ export function MoPhong() {
       setChon(m.id); setKb(k); batDau(k)
     } catch (e) { toast.error((e as Error).message) }
   }
+  const bocDe = async () => {
+    setDangBoc(true)
+    try {
+      const k = await api<KichBan>("/sat-hach/boc-de", { body: { nhom: nhomBoc ? Number(nhomBoc) : null } })
+      setP(null); setKq(null); setBay(0); setKb(k)
+    } catch (e) { toast.error((e as Error).message) } finally { setDangBoc(false) }
+  }
   const giay = () => (p ? (Date.now() - p.batDau) / 1000 : 0)
 
   const bamHD = (id: string) => {
@@ -168,7 +189,16 @@ export function MoPhong() {
     const tongGiay = giay()
     setDangCham(true)
     try {
-      setKq(await api<KetQua>("/mo-phong/cham-diem", { body: { kichBan: p.kb.id, truongHop: p.th.id, nhatKy: p.log, tongGiay, coiLuc: p.coiLuc } }))
+      const body = { kichBan: p.kb.id, truongHop: p.th.id, nhatKy: p.log, tongGiay, coiLuc: p.coiLuc }
+      if (satHach) {
+        // nộp bài: máy chủ chấm, lưu kết quả, trả lại kịch bản đầy đủ (tên, nguồn) để đối chiếu
+        const r = await api<{ ketQua: KetQua; kichBan: KichBan }>("/sat-hach/nop-bai", { body: { ...body, nhanVien: Number(nv) } })
+        setP({ ...p, kb: r.kichBan, th: r.kichBan.truongHop.find((t) => t.id === p.th.id) ?? p.th })
+        setKq(r.ketQua)
+        toast.success("Đã lưu kết quả sát hạch")
+      } else {
+        setKq(await api<KetQua>("/mo-phong/cham-diem", { body }))
+      }
     } catch (e) { toast.error((e as Error).message, { description: "Chưa chấm được. Bấm Kết thúc lần nữa." }) } finally { setDangCham(false) }
   }
 
@@ -178,13 +208,27 @@ export function MoPhong() {
   if (loi && !kho) return <Alert variant="destructive"><AlertDescription className="flex flex-col items-start gap-2">{loi}<Button size="sm" variant="outline" onClick={() => void tai()}>Thử lại</Button></AlertDescription></Alert>
   if (!kho || !cd) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
   if (!kho.length) return <Alert><AlertDescription>Chưa có kịch bản nào. Người có mã PIN thêm kịch bản trong Biên soạn.</AlertDescription></Alert>
+  if (satHach && nguoiThi && !nguoiThi.length) return <Alert><AlertDescription>Chưa có nhân viên nào trong danh sách. Người có mã PIN thêm nhân viên trong Biên soạn → Nhân viên.</AlertDescription></Alert>
+  const dangLam = !!p && !kq
 
   return (
     <div className="space-y-4">
       {/* thanh trên cùng */}
       <Card className="py-3">
         <CardContent className="flex flex-wrap items-center gap-3 px-4">
-          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => setChon(e.target.value)} disabled={!!p && !kq} className="min-w-72">
+          {satHach ? <>
+            <NativeSelect aria-label="Người thi" value={nv} onChange={(e) => setNv(e.target.value)} disabled={dangLam} className="min-w-56">
+              <NativeSelectOption value="">Chọn người thi…</NativeSelectOption>
+              {nguoiThi?.map((n) => <NativeSelectOption key={n.id} value={String(n.id)}>{n.hoTen}{n.chucDanh ? ` – ${n.chucDanh}` : ""}</NativeSelectOption>)}
+            </NativeSelect>
+            <NativeSelect aria-label="Nhóm" value={nhomBoc} onChange={(e) => setNhomBoc(e.target.value)} disabled={dangLam} className="min-w-64">
+              <NativeSelectOption value="">Cả kho kịch bản</NativeSelectOption>
+              {([1, 2, 3] as const).map((n) => <NativeSelectOption key={n} value={String(n)}>{NHOM_KB[n]}</NativeSelectOption>)}
+            </NativeSelect>
+            {!dangLam && <Button variant={kb && !p ? "outline" : "default"} disabled={!nv || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc đề</Button>}
+            {kb && !p && <Button disabled={!nv} onClick={() => batDau(kb)}><Play className="size-4" />Bắt đầu</Button>}
+          </> : <>
+          <NativeSelect aria-label="Kịch bản" value={chon} onChange={(e) => setChon(e.target.value)} disabled={dangLam} className="min-w-72">
             {([1, 2, 3] as const).map((n) => (
               <NativeSelectOptGroup key={n} label={NHOM_KB[n]}>
                 {kho.filter((k) => k.nhom === n).map((k) => <NativeSelectOption key={k.id} value={k.id}>{k.ten}</NativeSelectOption>)}
@@ -195,7 +239,8 @@ export function MoPhong() {
             <Button disabled={!kb} onClick={() => kb && batDau(kb)}><Play className="size-4" />Bắt đầu</Button>
             <Button variant="outline" onClick={() => void ngauNhien()}><Dices className="size-4" />Ngẫu nhiên</Button>
           </>}
-          {p && !kq && <Button variant="destructive" disabled={dangCham} onClick={() => void ketThuc()}>{dangCham ? <Spinner className="size-4" /> : <Square className="size-4" />}Kết thúc</Button>}
+          </>}
+          {p && !kq && <Button variant="destructive" disabled={dangCham} onClick={() => void ketThuc()}>{dangCham ? <Spinner className="size-4" /> : <Square className="size-4" />}{satHach ? "Nộp bài" : "Kết thúc"}</Button>}
           <div className="ml-auto flex items-center gap-3">
             {p && !kq && (
               <span className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
@@ -208,8 +253,13 @@ export function MoPhong() {
         </CardContent>
       </Card>
 
-      {!p && (kb ? <TinhHuong kb={kb} /> : <div className="flex justify-center p-6"><Spinner className="size-6" /></div>)}
-      {p && kq && <KetQuaView p={p} kq={kq} cd={cd} onLai={() => batDau(p.kb)} />}
+      {!p && (kb ? <TinhHuong kb={kb} satHach={satHach} /> : satHach
+        ? <Card><CardContent className="space-y-2 pt-6 text-[15px]">
+            <p>Chọn người thi và nhóm kịch bản, rồi bấm <b>Bốc đề</b>. Ứng dụng bốc ngẫu nhiên một kịch bản, không cho biết tên. Người thi tự đọc tín hiệu, xử lý, rồi bấm <b>Nộp bài</b>.</p>
+            <p className="text-muted-foreground text-[13px]">Kết quả được lưu lại; người có mã PIN xem ở Biên soạn → Sát hạch.</p>
+          </CardContent></Card>
+        : <div className="flex justify-center p-6"><Spinner className="size-6" /></div>)}
+      {p && kq && <KetQuaView p={p} kq={kq} cd={cd} onLai={satHach ? undefined : () => batDau(p.kb)} />}
       {p && !kq && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-4">
@@ -287,19 +337,19 @@ export function MoPhong() {
   )
 }
 
-function TinhHuong({ kb }: { kb: KichBan }) {
+function TinhHuong({ kb, satHach }: { kb: KichBan; satHach?: boolean }) {
   return (
     <Card>
       <CardHeader>
         <CardTitle>{kb.ten}</CardTitle>
-        <p className="text-muted-foreground text-[13px]">{NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: {kb.nguon}</p>
+        <p className="text-muted-foreground text-[13px]">{satHach ? "Tên kịch bản được che đến khi nộp bài" : `${NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: ${kb.nguon}`}</p>
       </CardHeader>
       <CardContent className="space-y-3">
         <div>
           <p className="mb-1 font-semibold">Tình huống trước khi xảy ra sự cố</p>
           <ul className="list-disc space-y-0.5 pl-5">{kb.banDau.ghiChu.map((g) => <li key={g}>{g}</li>)}</ul>
         </div>
-        <p className="text-muted-foreground text-[13px]">Bấm Bắt đầu: ứng dụng bốc ngẫu nhiên một trường hợp nguyên nhân và phát diễn biến. Xử lý bằng nút Hành động, bấm thiết bị trên sơ đồ để đóng hoặc mở, chọn nguyên nhân phán đoán, rồi bấm Kết thúc.</p>
+        <p className="text-muted-foreground text-[13px]">{satHach && "Đồng hồ chạy ngay khi bấm Bắt đầu. "}Bấm Bắt đầu: ứng dụng bốc ngẫu nhiên một trường hợp nguyên nhân và phát diễn biến. Xử lý bằng nút Hành động, bấm thiết bị trên sơ đồ để đóng hoặc mở, chọn nguyên nhân phán đoán, rồi bấm Kết thúc.</p>
       </CardContent>
     </Card>
   )
@@ -392,7 +442,7 @@ function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: 
   )
 }
 
-function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; onLai: () => void }) {
+function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; onLai?: () => void }) {
   const khoaSai = new Set(kq.saiTB.map((x) => `${x.s}|${x.tb}|${x.tt}`))
   const hdTen = (id: string) => p.kb.hanhDong.find((h) => h.id === id)?.ten ?? id
   const lam = p.log.filter((x) => x.loai !== "nn")
@@ -406,7 +456,7 @@ function KetQuaView({ p, kq, cd, onLai }: { p: Phien; kq: KetQua; cd: CaiDat; on
           </div>
           <div className="flex gap-2 print:hidden">
             <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
-            <Button onClick={onLai}><RotateCcw className="size-4" />Làm lại</Button>
+            {onLai && <Button onClick={onLai}><RotateCcw className="size-4" />Làm lại</Button>}
           </div>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

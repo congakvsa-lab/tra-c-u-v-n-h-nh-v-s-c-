@@ -1,4 +1,4 @@
-import { Activity, FilePenLine, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
+import { Activity, FilePenLine, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu } from "./Lookup"
 import { SyncStatus } from "./common"
@@ -6,7 +6,7 @@ import { Editor } from "./Editor"
 import { Review } from "./Review"
 import { BaoCao } from "./BaoCao"
 import { LienDong } from "./LienDong"
-import { MoPhong } from "./MoPhong"
+import { MoPhong, SatHach } from "./MoPhong"
 import { KichBanMau } from "./KichBanMau"
 
 const MAU = import.meta.env.MODE === "mockup"
@@ -25,6 +25,7 @@ export const config: AppConfig = {
     { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU", headerExtra: SyncStatus },
     { id: "lien-dong", label: "Liên động thiết bị", icon: Link2, component: LienDong, menuGroup: "TÀI LIỆU" },
     { id: "mo-phong", label: "Mô phỏng sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
+    { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO" },
     ...(MAU ? [
       { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO" },
     ] : []),
