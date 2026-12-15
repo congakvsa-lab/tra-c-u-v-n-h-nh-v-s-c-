@@ -106,12 +106,18 @@ def goi_ai(dieu: Dieu, ds_he_thong: list[str]) -> dict:
         f"Chương: {dieu.chuong}. Nhóm: {dieu.nhom or '(không có)'}\n"
         f"Bản gốc (trang {dieu.trang_tu}–{dieu.trang_den}):\n<quy_trinh>\n{dieu.van_ban}\n</quy_trinh>"
     )
+    return goi_json(SYSTEM, noi_dung, SCHEMA, model=model)
+
+
+def goi_json(system: str, noi_dung: str, schema: dict, model: str | None = None, max_tokens: int = 32000, effort: str = "medium") -> dict:
+    """Gọi AI một lần, nhận JSON đúng schema. Mọi lỗi đổi thành LoiAI bằng tiếng Việt."""
+    model = model or _model()
     kw = dict(
         model=model,
-        max_tokens=32000,
-        system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
+        max_tokens=max_tokens,
+        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": noi_dung}],
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
+        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
     )
     try:
         client = _client()
@@ -141,7 +147,7 @@ def goi_ai(dieu: Dieu, ds_he_thong: list[str]) -> dict:
     except TypeError as e:  # thiếu khóa: SDK báo không có thông tin xác thực
         raise LoiAI("Chưa có khóa AI (ANTHROPIC_API_KEY) trong file .env.", True) from e
     if msg.stop_reason == "refusal":
-        raise LoiAI("AI từ chối soạn điều này (bộ lọc an toàn).")
+        raise LoiAI("AI từ chối yêu cầu này (bộ lọc an toàn).")
     if msg.stop_reason == "max_tokens":
         raise LoiAI("Câu trả lời của AI quá dài, bị cắt.")
     text = next((b.text for b in msg.content if b.type == "text"), "")

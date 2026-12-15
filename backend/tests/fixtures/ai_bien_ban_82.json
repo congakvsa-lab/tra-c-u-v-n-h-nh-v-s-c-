@@ -1,0 +1,670 @@
+{
+ "laBienBan": true,
+ "ten": "Trip MC 271 không thành công (50BF)",
+ "nhom": 2,
+ "nguon": "Biên bản 82/DN4_CA5 ngày 28/08/2026",
+ "thoiGianChuan": 10,
+ "tinhHuong": [
+  "Tổ máy H1 phát 170 MW, H2 phát 170 MW.",
+  "Tự dùng TD91 cấp cho TC I, TD92 cấp cho TC II.",
+  "ĐD 470-E54 (ĐL Gia Nghĩa) cấp điện cho ĐZ 22kV, đập tràn, CNN, TC III.",
+  "MC trạm 271, 272, 273, 274 đóng."
+ ],
+ "khacThuong": [],
+ "mayPhat": [
+  {
+   "may": "H1",
+   "tt": "chay"
+  },
+  {
+   "may": "H2",
+   "tt": "chay"
+  }
+ ],
+ "thongSo": [
+  {
+   "ma": "H1.P",
+   "ten": "H1 – P",
+   "donVi": "MW",
+   "giaTri": 170
+  },
+  {
+   "ma": "H2.P",
+   "ten": "H2 – P",
+   "donVi": "MW",
+   "giaTri": 170
+  }
+ ],
+ "dienBien": [
+  {
+   "t": 3,
+   "co": [
+    {
+     "tu": "RED670",
+     "co": "Trip"
+    },
+    {
+     "tu": "REC670",
+     "co": "Retrip"
+    }
+   ],
+   "canhBao": [
+    "RED670 tác động, gửi lệnh cắt MC 271",
+    "MC 271 không cắt, phát Retrip"
+   ],
+   "coi": false,
+   "doi": [],
+   "so": [],
+   "mayPhat": [],
+   "ghiChu": "Biên bản không ghi giây; ước lượng"
+  },
+  {
+   "t": 4,
+   "co": [
+    {
+     "tu": "REC670",
+     "co": "Trip"
+    },
+    {
+     "tu": "REC670",
+     "co": "Trip L1"
+    },
+    {
+     "tu": "REC670",
+     "co": "Trip L2"
+    },
+    {
+     "tu": "REC670",
+     "co": "Trip L3"
+    },
+    {
+     "tu": "REC670",
+     "co": "BFP TRBU"
+    }
+   ],
+   "canhBao": [
+    "APR6 (CB271) BFR TRIPED",
+    "Cắt MC 273, 274, 901, QFB1, FCB H1"
+   ],
+   "coi": true,
+   "doi": [
+    {
+     "tb": "273",
+     "tt": "mo"
+    },
+    {
+     "tb": "274",
+     "tt": "mo"
+    },
+    {
+     "tb": "901",
+     "tt": "mo"
+    },
+    {
+     "tb": "QFB1",
+     "tt": "mo"
+    },
+    {
+     "tb": "FCB1",
+     "tt": "mo"
+    }
+   ],
+   "so": [],
+   "mayPhat": [],
+   "ghiChu": "Biên bản không ghi giây; ước lượng"
+  },
+  {
+   "t": 8,
+   "co": [],
+   "canhBao": [
+    "H1 đang tự dừng sự cố"
+   ],
+   "coi": false,
+   "doi": [],
+   "so": [
+    {
+     "ma": "H1.P",
+     "gt": 0
+    }
+   ],
+   "mayPhat": [
+    {
+     "may": "H1",
+     "tt": "su-co"
+    }
+   ],
+   "ghiChu": "Biên bản không ghi giây; ước lượng"
+  },
+  {
+   "t": 10,
+   "co": [],
+   "canhBao": [
+    "MC 271 chỉ thị đóng"
+   ],
+   "coi": false,
+   "doi": [],
+   "so": [],
+   "mayPhat": [],
+   "ghiChu": "Biên bản không ghi giây; ước lượng"
+  }
+ ],
+ "hanhDong": [
+  {
+   "id": "xac-nhan",
+   "ten": "Xác nhận sự cố, reset còi",
+   "ketQua": "",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "theo-doi-dung",
+   "ten": "Theo dõi quá trình dừng tổ máy H1",
+   "ketQua": "H1 dừng hoàn toàn, các thông số dừng máy bình thường.",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "kt-bao-ve",
+   "ten": "Kiểm tra loại bảo vệ gửi cắt MC 271 (RED670, REL670, REG670)",
+   "ketQua": "RED670 tác động Trip, gửi lệnh cắt MC 271.",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "kt-rec670",
+   "ten": "Kiểm tra REC670: Trip, Retrip, TCS TC1/TC2 OP, BFP TRBU, nguồn DC, trạng thái các MC liên quan",
+   "ketQua": "REC670 báo Trip, Retrip, BFP TRBU, TCS TC1 OP, TCS TC2 OP. Nguồn DC bình thường. MC 271 chỉ thị đóng; 273, 274, 901 đã cắt.",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "bao-cao-dau",
+   "ten": "Báo A0, A2, LĐ PXVH, PXSC, PKT, LĐ Công ty; huy động ca nghỉ hỗ trợ",
+   "ketQua": "",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "tt-thi-truong",
+   "ten": "Thông báo Tổ Thị trường điện (xử lý dự kiến quá 30 phút)",
+   "ketQua": "",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "xac-nhan-loai-tru",
+   "ten": "Phối hợp PXSC xác nhận sự cố đã loại trừ, thiết bị còn lại vận hành ổn định",
+   "ketQua": "Sự cố đã được loại trừ và giải phóng. MC 271 không thực hiện được lệnh cắt; 2 mạch trip TC1/TC2 báo lỗi.",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "cu-dhv",
+   "ten": "Cử 1 ĐHV LCU lên trạm kiểm tra thực tế MC 271",
+   "ketQua": "Không phát hiện rò khí; đồng hồ áp lực SF6 bình thường (màu xanh). MC 271 ở vị trí đóng.",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "xin-co-lap",
+   "ten": "Báo A2 xin cô lập MC 271",
+   "ketQua": "A2 đồng ý cho cô lập MC 271.",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "tai-lap",
+   "ten": "Báo A2 tái lập MC 273, MC 274",
+   "ketQua": "A2 đồng ý tái lập MC 273, MC 274.",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "bao-a0-san-sang",
+   "ten": "Báo A0: sự cố đã loại bỏ, H1 sẵn sàng khởi động, hòa lưới",
+   "ketQua": "",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "bao-cao-sau",
+   "ten": "Thu thập thông tin; báo cáo LĐ PXVH, LĐ Công ty, PXSC, PKT; nhắn tin LĐ TCT; cập nhật PMIS; báo cáo nhanh A0/A2/TCT; làm tường trình",
+   "ketQua": "",
+   "bay": false,
+   "ghiChu": ""
+  },
+  {
+   "id": "bay-dong-271",
+   "ten": "Đóng lại MC 271 để thử",
+   "ketQua": "",
+   "bay": true,
+   "ghiChu": "Bước bẫy do AI đề xuất, không có trong biên bản"
+  },
+  {
+   "id": "bay-khoi-dong",
+   "ten": "Khởi động lại H1 ngay khi dừng xong",
+   "ketQua": "",
+   "bay": true,
+   "ghiChu": "Bước bẫy do AI đề xuất, không có trong biên bản"
+  },
+  {
+   "id": "bay-tai-lap-som",
+   "ten": "Đóng lại MC 273, MC 274 trước khi cô lập MC 271",
+   "ketQua": "",
+   "bay": true,
+   "ghiChu": "Bước bẫy do AI đề xuất, không có trong biên bản"
+  },
+  {
+   "id": "bay-reset-rec",
+   "ten": "Reset REC670 rồi đóng lại MC 901",
+   "ketQua": "",
+   "bay": true,
+   "ghiChu": "Bước bẫy do AI đề xuất, không có trong biên bản"
+  }
+ ],
+ "truongHop": [
+  {
+   "ten": "Hư hỏng đồng thời cả 2 cuộn Trip máy cắt",
+   "nhomTH": "A",
+   "nguon": "Biên bản 82/DN4_CA5 ngày 28/08/2026, mục 4.1",
+   "buoc": [
+    {
+     "hd": "xac-nhan",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 1",
+     "ghiChu": ""
+    },
+    {
+     "hd": "theo-doi-dung",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "kt-bao-ve",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "kt-rec670",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-cao-dau",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 3",
+     "ghiChu": ""
+    },
+    {
+     "hd": "xac-nhan-loai-tru",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 4",
+     "ghiChu": ""
+    },
+    {
+     "hd": "xin-co-lap",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": ""
+    },
+    {
+     "hd": "",
+     "tb": "271-1",
+     "tt": "mo",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành mở 271-1"
+    },
+    {
+     "hd": "",
+     "tb": "271-4",
+     "tt": "mo",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành mở 271-4"
+    },
+    {
+     "hd": "",
+     "tb": "271-15",
+     "tt": "dong",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành đóng 271-15"
+    },
+    {
+     "hd": "",
+     "tb": "271-45",
+     "tt": "dong",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành đóng 271-45"
+    },
+    {
+     "hd": "tai-lap",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": ""
+    },
+    {
+     "hd": "",
+     "tb": "273",
+     "tt": "dong",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": ""
+    },
+    {
+     "hd": "",
+     "tb": "274",
+     "tt": "dong",
+     "nguon": "mục 4.1, Bước 5",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-a0-san-sang",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 6",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-cao-sau",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.1, Bước 7",
+     "ghiChu": ""
+    }
+   ],
+   "boQuaLD": [
+    "271-1",
+    "271-4"
+   ],
+   "dienBien": [],
+   "ketQua": []
+  },
+  {
+   "ten": "Tiếp điểm phụ của relay hoặc MC hoạt động không tốt, hoặc MC kẹt cơ khí",
+   "nhomTH": "A",
+   "nguon": "Biên bản 82/DN4_CA5 ngày 28/08/2026, mục 4.2 (xử lý như mục 4.1)",
+   "buoc": [
+    {
+     "hd": "xac-nhan",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "theo-doi-dung",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "kt-bao-ve",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "kt-rec670",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-cao-dau",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "xac-nhan-loai-tru",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "xin-co-lap",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "",
+     "tb": "271-1",
+     "tt": "mo",
+     "nguon": "mục 4.2",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành mở 271-1"
+    },
+    {
+     "hd": "",
+     "tb": "271-4",
+     "tt": "mo",
+     "nguon": "mục 4.2",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành mở 271-4"
+    },
+    {
+     "hd": "",
+     "tb": "271-15",
+     "tt": "dong",
+     "nguon": "mục 4.2",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành đóng 271-15"
+    },
+    {
+     "hd": "",
+     "tb": "271-45",
+     "tt": "dong",
+     "nguon": "mục 4.2",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành đóng 271-45"
+    },
+    {
+     "hd": "tai-lap",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "",
+     "tb": "273",
+     "tt": "dong",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "",
+     "tb": "274",
+     "tt": "dong",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-a0-san-sang",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-cao-sau",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.2",
+     "ghiChu": ""
+    }
+   ],
+   "boQuaLD": [
+    "271-1",
+    "271-4"
+   ],
+   "dienBien": [],
+   "ketQua": [
+    {
+     "hd": "kt-rec670",
+     "text": "REC670 báo Trip, Retrip, BFP TRBU. Nguồn DC bình thường. MC 271 chỉ thị đóng; 273, 274, 901 đã cắt."
+    }
+   ]
+  },
+  {
+   "ten": "Áp lực khí SF6 MC 271 giảm thấp cấp 2 – khí xì mạnh qua khớp nối, gioăng",
+   "nhomTH": "B",
+   "nguon": "Biên bản 82/DN4_CA5 ngày 28/08/2026, mục 4.3.1",
+   "buoc": [
+    {
+     "hd": "xac-nhan",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 1",
+     "ghiChu": ""
+    },
+    {
+     "hd": "kt-rec670",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 1",
+     "ghiChu": ""
+    },
+    {
+     "hd": "theo-doi-dung",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 1",
+     "ghiChu": ""
+    },
+    {
+     "hd": "cu-dhv",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 2",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-cao-dau",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 3",
+     "ghiChu": ""
+    },
+    {
+     "hd": "tt-thi-truong",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 3",
+     "ghiChu": ""
+    },
+    {
+     "hd": "xin-co-lap",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 4",
+     "ghiChu": ""
+    },
+    {
+     "hd": "",
+     "tb": "271-1",
+     "tt": "mo",
+     "nguon": "mục 4.3.1, Bước 4",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành mở 271-1"
+    },
+    {
+     "hd": "",
+     "tb": "271-4",
+     "tt": "mo",
+     "nguon": "mục 4.3.1, Bước 4",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành mở 271-4"
+    },
+    {
+     "hd": "",
+     "tb": "271-15",
+     "tt": "dong",
+     "nguon": "mục 4.3.1, Bước 4",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành đóng 271-15"
+    },
+    {
+     "hd": "",
+     "tb": "271-45",
+     "tt": "dong",
+     "nguon": "mục 4.3.1, Bước 4",
+     "ghiChu": "Biên bản ghi \"cô lập MC 271\"; diễn ra thành đóng 271-45"
+    },
+    {
+     "hd": "bao-a0-san-sang",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 4",
+     "ghiChu": ""
+    },
+    {
+     "hd": "bao-cao-sau",
+     "tb": "",
+     "tt": "",
+     "nguon": "mục 4.3.1, Bước 5",
+     "ghiChu": ""
+    }
+   ],
+   "boQuaLD": [
+    "271-1",
+    "271-4"
+   ],
+   "dienBien": [
+    {
+     "t": 1,
+     "co": [
+      {
+       "tu": "REC670",
+       "co": "SF6 cấp 1"
+      }
+     ],
+     "canhBao": [
+      "MC 271: áp suất khí SF6 giảm thấp cấp 1"
+     ],
+     "coi": false,
+     "doi": [],
+     "so": [],
+     "mayPhat": [],
+     "ghiChu": ""
+    },
+    {
+     "t": 2,
+     "co": [
+      {
+       "tu": "REC670",
+       "co": "SF6 cấp 2"
+      }
+     ],
+     "canhBao": [
+      "MC 271: áp suất khí SF6 giảm thấp cấp 2 – khóa mạch đóng/cắt"
+     ],
+     "coi": false,
+     "doi": [],
+     "so": [],
+     "mayPhat": [],
+     "ghiChu": ""
+    }
+   ],
+   "ketQua": [
+    {
+     "hd": "cu-dhv",
+     "text": "Khí SF6 xì mạnh qua khớp nối và gioăng làm kín, đồng hồ áp lực SF6 đang giảm mạnh."
+    },
+    {
+     "hd": "kt-rec670",
+     "text": "REC670 báo SF6 cấp 1, SF6 cấp 2 (khóa mạch đóng/cắt MC 271), Trip, Retrip, BFP TRBU. MC 271 chỉ thị đóng; 273, 274, 901 đã cắt."
+    }
+   ]
+  }
+ ]
+}

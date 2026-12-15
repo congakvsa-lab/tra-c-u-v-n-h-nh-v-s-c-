@@ -986,6 +986,19 @@ def _ghi_nv(db: Session, b: NhanVienIn, nv: NhanVien | None = None) -> NhanVien:
     return nv
 
 
+@bs.post("/kich-ban/tu-pdf")
+def kich_ban_tu_pdf(file: UploadFile = File(...)):
+    """F25, R14: AI đọc biên bản diễn tập PDF, trả kịch bản điền sẵn để người soạn xem và sửa. Không lưu gì."""
+    from app import ai_kich_ban
+    data = file.file.read()
+    try:
+        return ai_kich_ban.tao_tu_bien_ban(data)
+    except ai_kich_ban.LoiBienBan as e:
+        raise HTTPException(400, str(e))
+    except ai_kich_ban.LoiAI as e:
+        raise HTTPException(503, e.message)
+
+
 @bs.get("/nhan-vien")
 def ds_nhan_vien(db: Session = Depends(get_db)):
     so = dict(db.execute(select(KetQuaSatHach.nhan_vien_id, func.count()).group_by(KetQuaSatHach.nhan_vien_id)).all())
