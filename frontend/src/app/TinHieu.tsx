@@ -107,14 +107,13 @@ function ViTri({ s, k }: { s: string; k: string }) {
   if (!s) return null
   const [dau, ...con] = s.split("\n")
   const m = dau.match(/^(TỦ\s+\S+)\s+teminal\s+(\S+)\s*$/)
-  const tu = m ? <><span className="text-[#94A3B8]"><Hl t={`${m[1]} teminal `} k={k} /></span><span className="font-medium text-[#0369A1]"><Hl t={m[2]} k={k} /></span></> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]"><Hl t={dau} k={k} /></span> : <span className="text-[#0F172A]"><Hl t={dau} k={k} /></span>
-  if (con.length === 1 && con[0].length <= 40) return <div>{tu}<span className="text-[#94A3B8]"> · </span><span className="text-[#0F172A]"><Hl t={con[0]} k={k} /></span></div>
-  return (
-    <div>
-      <div>{tu}</div>
-      {con.map((x, i) => <div key={i} className="text-[#0F172A]"><Hl t={x} k={k} /></div>)}
-    </div>
-  )
+  const tu = m ? <span className="whitespace-nowrap"><span className="text-[#94A3B8]"><Hl t={`${m[1]} teminal `} k={k} /></span><span className="font-medium text-[#0369A1]"><Hl t={m[2]} k={k} /></span></span> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]"><Hl t={dau} k={k} /></span> : <span className="text-[#0F172A]"><Hl t={dau} k={k} /></span>
+  // "Alarm thì tách chân số 4-5 ở đồng hồ" + "Trip thì tách chân số 6-7 ở đồng hồ" → gọn một dòng
+  const dh = con.map((x) => x.match(/^(Alarm|Trip) thì tách chân số (\S+) ở đồng hồ/))
+  const chiTiet = con.length && dh.every(Boolean)
+    ? <>tách chân ở đồng hồ: {dh.map((m, i) => <span key={i} className="whitespace-nowrap">{i > 0 && <span className="text-[#94A3B8]"> · </span>}<span className="font-medium">{m![1]}</span> <Hl t={m![2]} k={k} /></span>)}</>
+    : con.map((x, i) => <span key={i} className={cn(x.length <= 25 && "whitespace-nowrap")}>{i > 0 && <span className="text-[#94A3B8]"> · </span>}<Hl t={x} k={k} /></span>)
+  return <div>{tu}{con.length > 0 && <><span className="text-[#94A3B8]"> · </span><span className="text-[#0F172A]">{chiTiet}</span></>}</div>
 }
 
 /** Chép chữ vào bộ nhớ tạm; trang mở qua địa chỉ mạng nội bộ (http) không dùng được cách mới thì dùng cách cũ */
@@ -194,10 +193,10 @@ export function TinHieu() {
               <tr>
                 <th className="w-9 rounded-tl-xl py-1.5 pr-2 pl-2 text-right font-semibold">TT</th>
                 <th className="w-[24%] px-3 py-1.5 font-semibold">Tín hiệu đáp ứng</th>
-                <th className="w-24 px-3 py-1.5 text-center font-semibold whitespace-nowrap">Trạng thái</th>
+                <th className="w-[84px] px-2 py-1.5 text-center font-semibold whitespace-nowrap">Trạng thái</th>
                 <th className="w-[30%] px-3 py-1.5 font-semibold">Chú thích</th>
                 <th className={cn("px-3 py-1.5 font-semibold", !coMa && "rounded-tr-xl")}>Vị trí làm</th>
-                {coMa && <th className="w-20 rounded-tr-xl px-3 py-1.5 text-center font-semibold">Mã</th>}
+                {coMa && <th className="w-[68px] rounded-tr-xl px-2 py-1.5 text-center font-semibold">Mã</th>}
               </tr>
             </thead>
             <tbody className="text-[#334155]">
@@ -205,10 +204,10 @@ export function TinHieu() {
                 <tr key={d.tt} className="border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]">
                   <td className="py-1.5 pr-2 pl-2 text-right text-[#64748B] tabular-nums"><Hl t={String(d.tt)} k={k} /></td>
                   <td className="px-3 py-1.5 font-semibold text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
-                  <td className="px-3 py-1.5 text-center">{d.trangThai && <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[12px] font-medium text-[#0369A1]"><Hl t={d.trangThai} k={k} /></span>}</td>
+                  <td className="px-2 py-1.5 text-center">{d.trangThai && <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[12px] font-medium text-[#0369A1]"><Hl t={d.trangThai} k={k} /></span>}</td>
                   <td className="px-3 py-1.5"><Hl t={d.chuThich} k={k} /></td>
                   <td className="px-3 py-1.5"><ViTri s={d.viTri} k={k} /></td>
-                  {coMa && <td className="px-3 py-1.5 text-center">{d.ma && <button type="button" title="Bấm để chép mã" onClick={() => void chep(d.ma!)} className="cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC]"><Hl t={d.ma} k={k} /></button>}</td>}
+                  {coMa && <td className="px-2 py-1.5 text-center">{d.ma && <button type="button" title="Bấm để chép mã" onClick={() => void chep(d.ma!)} className="cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC]"><Hl t={d.ma} k={k} /></button>}</td>}
                 </tr>
               ))}
               {khop.length === 0 && <tr><td colSpan={coMa ? 6 : 5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp "{q}".</td></tr>}
