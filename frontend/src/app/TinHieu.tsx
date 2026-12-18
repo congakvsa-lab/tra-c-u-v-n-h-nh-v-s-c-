@@ -87,17 +87,32 @@ type BangTH = { nhaMay: string; loai: string; nguon: string | null; dong: DongTH
 
 const bo = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
 
+/** Tô sáng chỗ khớp ô tìm (gõ có dấu hay không dấu đều được) */
+function Hl({ t, k }: { t: string; k: string }) {
+  if (!k || !t) return <>{t}</>
+  const f = [...t].map((c) => bo(c).charAt(0) || c).join("")
+  const out: React.ReactNode[] = []
+  let i = 0, j = f.indexOf(k)
+  while (j >= 0) {
+    if (j > i) out.push(t.slice(i, j))
+    out.push(<mark key={j} className="rounded-[3px] bg-[#FDE68A] text-inherit">{t.slice(j, j + k.length)}</mark>)
+    i = j + k.length; j = f.indexOf(k, i)
+  }
+  out.push(t.slice(i))
+  return <>{out}</>
+}
+
 /** Vị trí làm: phần tủ (lặp lại nhiều) màu xám, phần thay đổi giữa các dòng (terminal, chân) màu đậm */
-function ViTri({ s }: { s: string }) {
+function ViTri({ s, k }: { s: string; k: string }) {
   if (!s) return null
   const [dau, ...con] = s.split("\n")
   const m = dau.match(/^(TỦ\s+\S+)\s+teminal\s+(\S+)\s*$/)
-  const tu = m ? <><span className="text-[#94A3B8]">{m[1]} teminal </span><span className="font-medium text-[#0F172A]">{m[2]}</span></> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]">{dau}</span> : <span className="text-[#0F172A]">{dau}</span>
-  if (con.length === 1 && con[0].length <= 40) return <div>{tu}<span className="text-[#94A3B8]"> · </span><span className="text-[#0F172A]">{con[0]}</span></div>
+  const tu = m ? <><span className="text-[#94A3B8]"><Hl t={`${m[1]} teminal `} k={k} /></span><span className="font-medium text-[#0369A1]"><Hl t={m[2]} k={k} /></span></> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]"><Hl t={dau} k={k} /></span> : <span className="text-[#0F172A]"><Hl t={dau} k={k} /></span>
+  if (con.length === 1 && con[0].length <= 40) return <div>{tu}<span className="text-[#94A3B8]"> · </span><span className="text-[#0F172A]"><Hl t={con[0]} k={k} /></span></div>
   return (
     <div>
       <div>{tu}</div>
-      {con.map((x, i) => <div key={i} className="text-[#0F172A]">{x}</div>)}
+      {con.map((x, i) => <div key={i} className="text-[#0F172A]"><Hl t={x} k={k} /></div>)}
     </div>
   )
 }
@@ -133,12 +148,12 @@ export function TinHieu() {
     return () => { song = false }
   }, [c.nhaMay, c.loai, lan])
 
+  const k = bo(q.trim())
   const khop = useMemo(() => {
     if (!bang) return []
-    const k = bo(q.trim())
     if (!k) return bang.dong
     return bang.dong.filter((d) => bo(`${d.tt} ${d.tinHieu} ${d.trangThai} ${d.chuThich} ${d.viTri} ${d.ma ?? ""}`).includes(k))
-  }, [bang, q])
+  }, [bang, k])
 
   const coMa = !!bang?.dong.some((d) => d.ma)
 
@@ -156,7 +171,7 @@ export function TinHieu() {
         <div className="min-w-0 flex-1">
           <h2 className="text-[20px] leading-tight font-semibold">{bang.loai} – {bang.nhaMay}</h2>
           <p className="text-muted-foreground mt-0.5 text-[12.5px]">
-            {bang.nguon ? <>Theo tài liệu {bang.nguon} · {bang.dong.length} tín hiệu</> : "Chưa có tài liệu"}
+            {bang.nguon ? <>Theo tài liệu {bang.nguon} · {k ? <span className="font-semibold text-[#0369A1]">{khop.length} / {bang.dong.length} tín hiệu</span> : <>{bang.dong.length} tín hiệu</>}</> : "Chưa có tài liệu"}
           </p>
         </div>
         {bang.dong.length > 0 && (
@@ -175,7 +190,7 @@ export function TinHieu() {
       ) : (
         <Card className="gap-0 overflow-visible py-0">
           <table className="w-full text-left text-[13.5px] leading-[1.45]">
-            <thead className="sticky z-10 text-[12.5px] text-[#1E293B] [&_th]:bg-[#F1F5F9] [&_th]:shadow-[inset_0_-1px_0_#E2E8F0]" style={{ top: cao }}>
+            <thead className="sticky z-10 text-[12.5px] [&_th]:bg-[#EFF6FF] [&_th]:shadow-[inset_0_-1px_0_#BFDBFE] text-[#1E3A8A]" style={{ top: cao }}>
               <tr>
                 <th className="w-12 rounded-tl-xl px-3 py-1.5 text-center font-semibold">TT</th>
                 <th className="w-[24%] px-3 py-1.5 font-semibold">Tín hiệu đáp ứng</th>
@@ -187,13 +202,13 @@ export function TinHieu() {
             </thead>
             <tbody className="text-[#334155]">
               {khop.map((d) => (
-                <tr key={d.tt} className="border-b align-top last:border-0">
-                  <td className="px-3 py-1.5 text-center text-[#64748B]">{d.tt}</td>
-                  <td className="px-3 py-1.5 font-semibold text-[#0F172A]">{d.tinHieu}</td>
-                  <td className="px-3 py-1.5 text-center">{d.trangThai}</td>
-                  <td className="px-3 py-1.5">{d.chuThich}</td>
-                  <td className="px-3 py-1.5"><ViTri s={d.viTri} /></td>
-                  {coMa && <td className="px-3 py-1.5 text-center">{d.ma && <button type="button" title="Bấm để chép mã" onClick={() => void chep(d.ma!)} className="cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC]">{d.ma}</button>}</td>}
+                <tr key={d.tt} className="border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]">
+                  <td className="px-3 py-1.5 text-center text-[#64748B]"><Hl t={String(d.tt)} k={k} /></td>
+                  <td className="px-3 py-1.5 font-semibold text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
+                  <td className="px-3 py-1.5 text-center">{d.trangThai && <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[12px] font-medium text-[#0369A1]"><Hl t={d.trangThai} k={k} /></span>}</td>
+                  <td className="px-3 py-1.5"><Hl t={d.chuThich} k={k} /></td>
+                  <td className="px-3 py-1.5"><ViTri s={d.viTri} k={k} /></td>
+                  {coMa && <td className="px-3 py-1.5 text-center">{d.ma && <button type="button" title="Bấm để chép mã" onClick={() => void chep(d.ma!)} className="cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC]"><Hl t={d.ma} k={k} /></button>}</td>}
                 </tr>
               ))}
               {khop.length === 0 && <tr><td colSpan={coMa ? 6 : 5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp "{q}".</td></tr>}
