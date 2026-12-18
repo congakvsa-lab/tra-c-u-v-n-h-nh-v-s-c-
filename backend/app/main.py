@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, NhanVien, SuCo, TaiLieu
+from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, NhanVien, SuCo, TaiLieu, TinHieu
 from app import hoi_dap, mo_phong, sat_hach, tin_hieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
@@ -623,12 +623,93 @@ def ld_json(d: LienDong) -> dict:
 
 
 @app.get("/api/tin-hieu")
-def bang_tin_hieu(nhaMay: str, loai: str):
+def bang_tin_hieu(nhaMay: str, loai: str, db: Session = Depends(get_db)):
     if nhaMay not in tin_hieu.NHA_MAY or loai not in tin_hieu.LOAI:
         raise HTTPException(404, "Không có mục tín hiệu này.")
-    b = tin_hieu.lay_bang(nhaMay, loai)
+    dong = db.scalars(select(TinHieu).where(TinHieu.nha_may == nhaMay, TinHieu.loai == loai).order_by(TinHieu.tt, TinHieu.id)).all()
     return {"nhaMay": tin_hieu.NHA_MAY[nhaMay], "loai": tin_hieu.LOAI[loai],
-            "nguon": b["nguon"] if b else None, "dong": b["dong"] if b else []}
+            "nguon": logic.get_cd(db, tin_hieu.khoa_nguon(nhaMay, loai)) or None, "dong": [tin_hieu.th_json(d) for d in dong]}
+
+
+class TinHieuIn(BaseModel):
+    nhaMay: Literal["dn3", "dn4"]
+    loai: Literal["ready", "trip", "phu-dich"]
+    tt: int = Field(ge=1, le=100000)
+    tinHieu: str
+    trangThai: str = ""
+    chuThich: str = ""
+    viTri: str = ""
+    ma: str = ""
+
+
+def _ghi_th(db: Session, d: TinHieu, b: TinHieuIn) -> None:
+    ten = b.tinHieu.strip()
+    if not ten:
+        raise HTTPException(400, "Cần nhập tên tín hiệu")
+    trung = db.scalar(select(TinHieu.id).where(TinHieu.nha_may == b.nhaMay, TinHieu.loai == b.loai, TinHieu.tt == b.tt, TinHieu.id != (d.id or 0)))
+    if trung:
+        raise HTTPException(400, f"Số TT {b.tt} đã có trong bảng này")
+    d.nha_may, d.loai, d.tt, d.tin_hieu = b.nhaMay, b.loai, b.tt, ten
+    d.trang_thai, d.chu_thich, d.ma = b.trangThai.strip(), b.chuThich.strip(), b.ma.strip()
+    d.vi_tri = "\n".join(x.strip() for x in b.viTri.strip().split("\n") if x.strip())
+
+
+@bs.post("/tin-hieu")
+def them_tin_hieu(b: TinHieuIn, db: Session = Depends(get_db)):
+    d = TinHieu()
+    _ghi_th(db, d, b)
+    db.add(d)
+    db.commit()
+    return tin_hieu.th_json(d)
+
+
+@bs.put("/tin-hieu/{th_id}")
+def sua_tin_hieu(th_id: int, b: TinHieuIn, db: Session = Depends(get_db)):
+    d = db.get(TinHieu, th_id)
+    if not d:
+        raise HTTPException(404, "Không tìm thấy tín hiệu này")
+    _ghi_th(db, d, b)
+    db.commit()
+    return tin_hieu.th_json(d)
+
+
+@bs.delete("/tin-hieu/{th_id}")
+def xoa_tin_hieu(th_id: int, db: Session = Depends(get_db)):
+    d = db.get(TinHieu, th_id)
+    if not d:
+        raise HTTPException(404, "Không tìm thấy tín hiệu này")
+    db.delete(d)
+    db.commit()
+    return {"ok": True}
+
+
+class NguonTHIn(BaseModel):
+    nhaMay: Literal["dn3", "dn4"]
+    loai: Literal["ready", "trip", "phu-dich"]
+    nguon: str = ""
+
+
+@bs.put("/tin-hieu-nguon")
+def sua_nguon_tin_hieu(b: NguonTHIn, db: Session = Depends(get_db)):
+    logic.set_cd(db, tin_hieu.khoa_nguon(b.nhaMay, b.loai), b.nguon.strip())
+    db.commit()
+    return {"nguon": b.nguon.strip() or None}
+
+
+@bs.post("/tin-hieu-nap")
+async def nap_tin_hieu_pdf(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich"] = Form(...),
+                           file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """Đọc bảng tín hiệu từ PDF và thay toàn bộ bảng của nhà máy, loại đã chọn"""
+    data = await file.read()
+    if not data.startswith(b"%PDF"):
+        raise HTTPException(400, "Chỉ nhận file PDF.")
+    try:
+        dong = tin_hieu.doc_pdf(data)
+    except tin_hieu.LoiDoc as e:
+        raise HTTPException(400, str(e)) from e
+    tin_hieu.thay_bang(db, nhaMay, loai, dong, file.filename)
+    db.commit()
+    return {"soDong": len(dong), "nguon": file.filename}
 
 
 @app.get("/api/lien-dong")

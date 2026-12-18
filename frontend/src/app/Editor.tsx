@@ -3,6 +3,7 @@ import { toast } from "sonner"
 import { FileUp, KeyRound, Lock, LogOut, MoreHorizontal, Pencil, Plus, RefreshCw, Search, Sparkles, TriangleAlert } from "lucide-react"
 import { AiDialog } from "./AiDialog"
 import { LienDongBienSoan } from "./LienDongBienSoan"
+import { TinHieuBienSoan } from "./TinHieuBienSoan"
 import { KichBanBienSoan } from "./KichBanBienSoan"
 import { NhanVienBienSoan, TongHopSatHach } from "./SatHachBienSoan"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -92,6 +93,7 @@ function EditorBody() {
           <TabsTrigger value="tai-lieu">Tài liệu gốc</TabsTrigger>
           <TabsTrigger value="cai-dat">Hệ thống và cài đặt</TabsTrigger>
           <TabsTrigger value="lien-dong">Liên động</TabsTrigger>
+          <TabsTrigger value="tin-hieu">Tín hiệu</TabsTrigger>
           <TabsTrigger value="kich-ban">Kịch bản</TabsTrigger>
           <TabsTrigger value="nhan-vien">Nhân viên</TabsTrigger>
           <TabsTrigger value="sat-hach">Sát hạch</TabsTrigger>
@@ -100,6 +102,7 @@ function EditorBody() {
         <TabsContent value="tai-lieu" className="pt-2"><DocsTab /></TabsContent>
         <TabsContent value="cai-dat" className="pt-2"><SettingsTab /></TabsContent>
         <TabsContent value="lien-dong" className="pt-2"><LienDongBienSoan /></TabsContent>
+        <TabsContent value="tin-hieu" className="pt-2"><TinHieuBienSoan /></TabsContent>
         <TabsContent value="kich-ban" className="pt-2"><KichBanBienSoan /></TabsContent>
         <TabsContent value="nhan-vien" className="pt-2"><NhanVienBienSoan /></TabsContent>
         <TabsContent value="sat-hach" className="pt-2"><TongHopSatHach /></TabsContent>

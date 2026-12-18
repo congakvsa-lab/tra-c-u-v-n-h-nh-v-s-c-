@@ -24,3 +24,94 @@ def test_chua_co_du_lieu(client):
 
 def test_muc_khong_co(client):
     assert client.get("/api/tin-hieu", params={"nhaMay": "dn5", "loai": "ready"}).status_code == 404
+
+
+import os  # noqa: E402
+
+import pymupdf  # noqa: E402
+import pytest  # noqa: E402
+
+# chữ tiếng Việt có dấu cần một font đủ chữ; máy không có thì bỏ qua các bài thử nạp PDF
+FONT = next((f for f in ("C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") if os.path.exists(f)), None)
+
+DN3 = {"nhaMay": "dn3", "loai": "ready"}
+
+
+def _pdf_bang(hang: list[list[str]]) -> bytes:
+    """PDF có một bảng kẻ ô (hàng đầu là tiêu đề), để thử nạp bảng tín hiệu"""
+    doc = pymupdf.open()
+    p = doc.new_page(width=842, height=595)
+    p.insert_font(fontname="vn", fontfile=FONT)
+    xs = [40, 80, 260, 320, 520, 700, 780]
+    y0, h = 40, 30
+    for i, r in enumerate(hang):
+        y = y0 + i * h
+        for j, ch in enumerate(r):
+            p.insert_textbox(pymupdf.Rect(xs[j] + 2, y + 2, xs[j + 1] - 2, y + h - 2), ch, fontsize=8, fontname="vn")
+    for i in range(len(hang) + 1):
+        p.draw_line((xs[0], y0 + i * h), (xs[-1], y0 + i * h))
+    for x in xs:
+        p.draw_line((x, y0), (x, y0 + len(hang) * h))
+    data = doc.tobytes()
+    doc.close()
+    return data
+
+
+def test_them_sua_xoa_can_pin(client):
+    body = {**DN3, "tt": 200, "tinHieu": "Thử tín hiệu", "trangThai": "Not", "chuThich": "", "viTri": "TỦ A\ntách chân 1", "ma": "X999"}
+    assert client.post("/api/bien-soan/tin-hieu", json=body).status_code == 401
+
+
+def test_them_sua_xoa(bs):
+    body = {**DN3, "tt": 200, "tinHieu": "  Thử tín hiệu ", "trangThai": "Not", "chuThich": "Ghi chú", "viTri": "TỦ A\n\ntách chân 1 ", "ma": "X999"}
+    r = bs.post("/api/bien-soan/tin-hieu", json=body)
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert (d["tinHieu"], d["viTri"], d["ma"]) == ("Thử tín hiệu", "TỦ A\ntách chân 1", "X999")
+    ds = bs.get("/api/tin-hieu", params=DN3).json()["dong"]
+    assert len(ds) == 119 and ds[-1]["tt"] == 200
+    # trùng số TT trong cùng bảng thì báo
+    r2 = bs.post("/api/bien-soan/tin-hieu", json={**body, "tinHieu": "Khác"})
+    assert r2.status_code == 400 and "200" in r2.json()["detail"]
+    # sửa
+    r3 = bs.put(f"/api/bien-soan/tin-hieu/{d['id']}", json={**body, "tt": 5, "tinHieu": "Đã sửa"})
+    assert r3.status_code == 400  # TT 5 đã có
+    r3 = bs.put(f"/api/bien-soan/tin-hieu/{d['id']}", json={**body, "tinHieu": "Đã sửa"})
+    assert r3.json()["tinHieu"] == "Đã sửa"
+    # xóa
+    assert bs.delete(f"/api/bien-soan/tin-hieu/{d['id']}").status_code == 200
+    assert len(bs.get("/api/tin-hieu", params=DN3).json()["dong"]) == 118
+
+
+def test_sua_nguon(bs):
+    assert bs.put("/api/bien-soan/tin-hieu-nguon", json={"nhaMay": "dn4", "loai": "trip", "nguon": "TRIP ĐN4.pdf"}).status_code == 200
+    assert bs.get("/api/tin-hieu", params={"nhaMay": "dn4", "loai": "trip"}).json()["nguon"] == "TRIP ĐN4.pdf"
+
+
+@pytest.mark.skipif(not FONT, reason="không có font tiếng Việt")
+def test_nap_pdf(bs):
+    pdf = _pdf_bang([
+        ["TT", "TÍN HIỆU ĐÁP ỨNG", "TRẠNG THÁI", "CHÚ THÍCH", "VỊ TRÍ LÀM", "Mã"],
+        ["1", "GCB trip ( test)", "Not", "Máy cắt cắt", "TỦ LCU1-1 teminal TB-A1\ntách chân 2", "S001"],
+        ["2", "87G action", "Not", "Tín hiệu bảo vệ so lệch", "", ""],
+    ])
+    r = bs.post("/api/bien-soan/tin-hieu-nap", data={"nhaMay": "dn4", "loai": "trip"}, files={"file": ("TRIP ĐN4.pdf", pdf, "application/pdf")})
+    assert r.status_code == 200, r.text
+    assert r.json()["soDong"] == 2
+    d = bs.get("/api/tin-hieu", params={"nhaMay": "dn4", "loai": "trip"}).json()
+    assert d["nguon"] == "TRIP ĐN4.pdf"
+    assert [(x["tt"], x["tinHieu"], x["trangThai"], x["ma"]) for x in d["dong"]] == [(1, "GCB trip (test)", "Not", "S001"), (2, "87G action", "Not", "")]
+    assert d["dong"][0]["viTri"] == "TỦ LCU1-1 teminal TB-A1\ntách chân 2"
+    # nạp lại thì thay toàn bộ, bảng khác không đổi
+    r = bs.post("/api/bien-soan/tin-hieu-nap", data={"nhaMay": "dn4", "loai": "trip"}, files={"file": ("x.pdf", _pdf_bang([["TT", "TÍN HIỆU ĐÁP ỨNG", "TRẠNG THÁI", "CHÚ THÍCH", "VỊ TRÍ LÀM", "Mã"], ["9", "Một dòng", "", "", "", ""]]), "application/pdf")})
+    assert r.json()["soDong"] == 1
+    assert len(bs.get("/api/tin-hieu", params=DN3).json()["dong"]) == 118
+
+
+def test_nap_pdf_loi(bs):
+    r = bs.post("/api/bien-soan/tin-hieu-nap", data=DN3, files={"file": ("a.txt", b"hello", "text/plain")})
+    assert r.status_code == 400
+    doc = pymupdf.open(); doc.new_page().insert_text((72, 72), "Không có bảng"); data = doc.tobytes()
+    r = bs.post("/api/bien-soan/tin-hieu-nap", data=DN3, files={"file": ("b.pdf", data, "application/pdf")})
+    assert r.status_code == 400 and "Không tìm thấy bảng" in r.json()["detail"]
+    assert len(bs.get("/api/tin-hieu", params=DN3).json()["dong"]) == 118

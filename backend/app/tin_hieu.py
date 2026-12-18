@@ -1,20 +1,124 @@
-"""Tín hiệu tổ máy: bảng chép từ tài liệu (xem du_lieu_tin_hieu.json), chỉ để xem."""
+"""Tín hiệu tổ máy (GĐ11): đọc bảng tín hiệu từ PDF, nạp dữ liệu ban đầu, đổi dòng sang dạng gửi giao diện."""
 import json
+import re
 from pathlib import Path
+
+import pymupdf
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from app import logic
+from app.models import TinHieu
 
 FILE = Path(__file__).with_name("du_lieu_tin_hieu.json")
 NHA_MAY = {"dn3": "Nhà máy Đồng Nai 3", "dn4": "Nhà máy Đồng Nai 4"}
 LOAI = {"ready": "Tín hiệu ready", "trip": "Tín hiệu TRIP", "phu-dich": "Tín hiệu HT phụ dịch"}
 
 
-def doc() -> list[dict]:
-    if not FILE.exists():
-        return []
-    return json.loads(FILE.read_text(encoding="utf-8")).get("bang", [])
+class LoiDoc(Exception):
+    pass
 
 
-def lay_bang(nha_may: str, loai: str) -> dict | None:
-    for b in doc():
-        if b["nhaMay"] == nha_may and b["loai"] == loai:
-            return b
-    return None
+def khoa_nguon(nha_may: str, loai: str) -> str:
+    return f"tin_hieu_nguon:{nha_may}:{loai}"
+
+
+def th_json(d: TinHieu) -> dict:
+    return {"id": d.id, "nhaMay": d.nha_may, "loai": d.loai, "tt": d.tt, "tinHieu": d.tin_hieu, "trangThai": d.trang_thai,
+            "chuThich": d.chu_thich, "viTri": d.vi_tri, "ma": d.ma}
+
+
+def thay_bang(db: Session, nha_may: str, loai: str, dong: list[dict], nguon: str | None) -> None:
+    """Thay toàn bộ các dòng của một bảng (nhà máy, loại) và ghi tên tài liệu nguồn"""
+    db.execute(delete(TinHieu).where(TinHieu.nha_may == nha_may, TinHieu.loai == loai))
+    for d in dong:
+        db.add(TinHieu(nha_may=nha_may, loai=loai, tt=d["tt"], tin_hieu=d["tinHieu"], trang_thai=d.get("trangThai", ""),
+                       chu_thich=d.get("chuThich", ""), vi_tri=d.get("viTri", ""), ma=d.get("ma", "")))
+    logic.set_cd(db, khoa_nguon(nha_may, loai), nguon or "")
+
+
+def nap_ban_dau(db: Session) -> None:
+    """Nạp các bảng đã chép sẵn một lần duy nhất (sau đó sửa trong Biên soạn)"""
+    if FILE.exists() and not db.scalar(select(TinHieu.id).limit(1)):
+        for b in json.loads(FILE.read_text(encoding="utf-8")).get("bang", []):
+            thay_bang(db, b["nhaMay"], b["loai"], b["dong"], b.get("nguon"))
+    logic.set_cd(db, "tin_hieu_nap", "1")
+
+
+# ---------- Đọc bảng tín hiệu từ PDF ----------
+
+def _sach(s: str) -> str:  # bỏ khoảng trắng thừa ngay sau "(" và ngay trước ")"
+    s = s.replace("\u00ad", "-")  # gạch nối mềm trong một số file đọc ra thành ký tự lạ
+    return re.sub(r"\s+\)", ")", re.sub(r"\(\s+", "(", s))
+
+
+def _gon(s: str | None) -> str:  # nối mọi dòng trong ô
+    return _sach(re.sub(r"\s+", " ", (s or "").replace("（", "(").replace("）", ")")).strip())
+
+
+def _vi_tri(s: str | None) -> str:
+    """Giữ xuống dòng sau dòng tủ và khi dòng sau bắt đầu bằng chữ hoa; dòng bị ngắt giữa câu thì nối lại"""
+    out: list[str] = []
+    for x in [x.strip() for x in (s or "").split("\n") if x.strip()]:
+        if out and not (x[0].isupper() or (len(out) == 1 and out[0].startswith("TỦ"))):
+            out[-1] += " " + x
+        else:
+            out.append(x)
+    return "\n".join(_sach(x) for x in out)
+
+
+def _cot(tieu_de: list[str | None]) -> dict[str, int]:
+    """Tìm vị trí các cột theo chữ ở hàng tiêu đề"""
+    ten = [_gon(x).upper() for x in tieu_de]
+    def tim(*tu):
+        return next((i for i, t in enumerate(ten) if any(x in t for x in tu)), -1)
+    return {"tt": tim("TT", "STT"), "tinHieu": tim("TÍN HIỆU"), "trangThai": tim("TRẠNG"), "chuThich": tim("CHÚ THÍCH"),
+            "viTri": tim("VỊ TRÍ"), "ma": tim("MÃ")}
+
+
+def _ten_day_du(p, row, i_ten: int, i_sau: int) -> str:
+    """Tên tín hiệu dài có thể bị che trong ô (tràn sang cột bên cạnh): lấy mọi chữ từ đầu cột tên đến đầu cột sau cột Trạng thái,
+    bỏ chữ của cột Trạng thái"""
+    c1 = row.cells[i_ten]
+    c3 = row.cells[i_sau] if 0 <= i_sau < len(row.cells) and row.cells[i_sau] else None
+    if not c1 or not c3:
+        return ""
+    c2 = row.cells[i_ten + 1]
+    ws = [w for w in p.get_text("words", flags=0)
+          if w[0] >= c1[0] - 1 and w[2] <= c3[0] + 1 and w[1] >= row.bbox[1] - 1 and w[3] <= row.bbox[3] + 1]
+    ws = [w for w in ws if not (c2 and w[4] in ("Not", "Active", "active") and w[0] >= c2[0] - 1)]
+    ws.sort(key=lambda w: (w[5], w[6], w[7]))
+    return _gon(" ".join(w[4] for w in ws))
+
+
+def doc_pdf(data: bytes) -> list[dict]:
+    """Đọc bảng tín hiệu (cột TT, Tín hiệu đáp ứng, Trạng thái, Chú thích, Vị trí làm, Mã nếu có) từ PDF có chữ"""
+    try:
+        doc = pymupdf.open(stream=data, filetype="pdf")
+    except Exception as e:  # noqa: BLE001
+        raise LoiDoc("Không mở được file PDF này.") from e
+    if not any(p.get_text().strip() for p in doc):
+        raise LoiDoc("File là bản scan (không có chữ), chưa đọc được. Hãy dùng bản PDF xuất từ Word hoặc Excel.")
+    cot: dict[str, int] | None = None
+    dong: list[dict] = []
+    for p in doc:
+        for t in p.find_tables().tables:
+            for row, r in zip(t.rows, t.extract()):
+                if r and any(_gon(x).upper() in ("TT", "STT") for x in r) and any("TÍN HIỆU" in _gon(x).upper() for x in r):
+                    cot = _cot(r)
+                    continue
+                if not cot or cot["tt"] < 0 or cot["tinHieu"] < 0:
+                    continue
+                tt = (r[cot["tt"]] or "").strip()
+                if not tt.isdigit():
+                    continue
+                lay = lambda k: r[cot[k]] if 0 <= cot[k] < len(r) else ""  # noqa: E731
+                ten = _gon(lay("tinHieu"))
+                if cot["trangThai"] == cot["tinHieu"] + 1 and cot["chuThich"] > cot["trangThai"]:
+                    ten = _ten_day_du(p, row, cot["tinHieu"], cot["chuThich"]) or ten
+                tthai = _gon(lay("trangThai"))
+                dong.append({"tt": int(tt), "tinHieu": ten, "trangThai": "Not" if "Not" in tthai.split() else tthai,
+                             "chuThich": _gon(lay("chuThich")), "viTri": _vi_tri(lay("viTri")), "ma": _gon(lay("ma"))})
+    if not dong:
+        raise LoiDoc("Không tìm thấy bảng tín hiệu trong file. Bảng cần có hàng tiêu đề với cột \"TT\" và \"Tín hiệu đáp ứng\".")
+    return dong

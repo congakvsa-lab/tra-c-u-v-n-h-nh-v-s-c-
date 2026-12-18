@@ -144,6 +144,19 @@ class LienDong(Base):
     thu_tu: Mapped[int] = mapped_column(Integer, default=0)
 
 
+class TinHieu(Base):
+    """Tín hiệu tổ máy (GĐ11): mỗi dòng là một tín hiệu trong bảng của một nhà máy, một loại (ready, TRIP, HT phụ dịch)"""
+    __tablename__ = "tin_hieu"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nha_may: Mapped[str] = mapped_column(String(10))  # dn3 | dn4
+    loai: Mapped[str] = mapped_column(String(20))  # ready | trip | phu-dich
+    tt: Mapped[int] = mapped_column(Integer)
+    tin_hieu: Mapped[str] = mapped_column(String(300))
+    trang_thai: Mapped[str] = mapped_column(String(50), default="")
+    chu_thich: Mapped[str] = mapped_column(Text, default="")
+    vi_tri: Mapped[str] = mapped_column(Text, default="")
+    ma: Mapped[str] = mapped_column(String(50), default="")
+
 
 class KichBanMoPhong(Base):
     """Kịch bản mô phỏng sự cố (GĐ5): toàn bộ kịch bản lưu dạng JSON trong noi_dung; tên, nhóm chép ra cột để lọc"""

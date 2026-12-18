@@ -149,6 +149,9 @@ def tao_mac_dinh(db: Session) -> None:
     if not db.get(CaiDat, "kich_ban_nap"):
         from app.mo_phong import nap_kich_ban
         nap_kich_ban(db)
+    if not db.get(CaiDat, "tin_hieu_nap"):
+        from app.tin_hieu import nap_ban_dau
+        nap_ban_dau(db)
     db.commit()
 
 

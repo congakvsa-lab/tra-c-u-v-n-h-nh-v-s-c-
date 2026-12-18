@@ -53,3 +53,4 @@
 ## GĐ11. Tín hiệu tổ máy — đang làm
 - [x] Dữ liệu: chép bảng Tín hiệu ready ĐN3 từ PDF, máy chủ trả bảng theo nhà máy và loại (F28)
 - [x] Giao diện: menu TÀI LIỆU → Tín hiệu tổ máy → nhà máy → 3 loại; trang bảng có ô tìm (F28, M11)
+- [x] Biên soạn: thẻ Tín hiệu thêm, sửa, xóa dòng, sửa tài liệu nguồn, nạp bảng từ PDF (F28)
