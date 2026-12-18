@@ -202,15 +202,15 @@ export function TinHieu() {
 
   return (
     <div className="mx-auto w-full max-w-[1600px] space-y-4">
-      <div ref={thanh} className="bg-background sticky top-0 z-20 -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-[20px] leading-tight font-semibold">{bang.loai} – {bang.nhaMay}</h2>
+      <div ref={thanh} className="bg-background top-0 z-20 md:sticky -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
+        <div className="w-full min-w-0 sm:w-auto sm:flex-1">
+          <h2 className="text-[18px] leading-tight font-semibold sm:text-[20px]">{bang.loai} – {bang.nhaMay}</h2>
           <p className="text-muted-foreground mt-0.5 text-[12.5px]">
             {bang.nguon ? <>Theo tài liệu {bang.nguon} · {k || nhomChon ? <span className="font-semibold text-[#0369A1]">{khop.length} / {bang.dong.length} tín hiệu</span> : <>{bang.dong.length} tín hiệu</>}</> : "Chưa có tài liệu"}
           </p>
         </div>
         {bang.dong.length > 0 && (
-          <InputGroup className="h-10 max-w-md min-w-[260px] flex-1 bg-white">
+          <InputGroup className="h-10 w-full bg-white sm:w-auto sm:max-w-md sm:min-w-[260px] sm:flex-1">
             <InputGroupAddon><Search /></InputGroupAddon>
             <InputGroupInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tín hiệu, ví dụ 87G, nhiệt độ, TB-C9, X051" />
             {q && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-xs" onClick={() => setQ("")} aria-label="Xóa ô tìm"><X /></InputGroupButton></InputGroupAddon>}
@@ -234,7 +234,32 @@ export function TinHieu() {
           Chưa có dữ liệu. Mục này sẽ có khi tài liệu "{bang.loai}" của {bang.nhaMay} được chép vào ứng dụng.
         </Card>
       ) : (
-        <Card className="gap-0 overflow-visible py-0">
+        <>
+        {/* Điện thoại: mỗi tín hiệu một thẻ, không cần kéo ngang */}
+        <div className="space-y-2 md:hidden">
+          {khop.map((d, i) => (
+            <Fragment key={d.id}>
+              {d.nhom && d.nhom !== khop[i - 1]?.nhom && (
+                <p className="px-1 pt-2 text-[14px] font-semibold text-[#0F172A]">
+                  <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#0284C7] align-[-1px]" /><Hl t={d.nhom} k={k} />
+                  <span className="ml-2 text-[12.5px] font-normal text-[#64748B]">{khop.filter((x) => x.nhom === d.nhom).length} tín hiệu</span>
+                </p>
+              )}
+              <Card className="gap-1.5 px-3 py-2.5 text-[14px] leading-[1.45]">
+                <div className="flex items-start gap-2">
+                  <span className="min-w-6 pt-px text-right text-[13px] text-[#64748B] tabular-nums">{d.tt == null ? "—" : <Hl t={String(d.tt)} k={k} />}</span>
+                  <span className="min-w-0 flex-1 font-semibold break-words text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></span>
+                  {d.trangThai && <TrangThai t={d.trangThai} k={k} />}
+                  {d.ma && <MaChip ma={d.ma} k={k} />}
+                </div>
+                {d.chuThich && <p className="pl-8 text-[#334155]"><Hl t={d.chuThich} k={k} /></p>}
+                {d.viTri && <div className="pl-8 text-[13px] text-[#334155]"><ViTri s={d.viTri} k={k} /></div>}
+              </Card>
+            </Fragment>
+          ))}
+          {khop.length === 0 && <p className="text-muted-foreground py-8 text-center">Không có tín hiệu nào khớp{q ? ` "${q}"` : ""}.</p>}
+        </div>
+        <Card className="hidden gap-0 overflow-visible py-0 md:flex">
           <table className="w-full text-left text-[13.5px] leading-[1.45]">
             <thead className="sticky z-10 text-[12.5px] [&_th]:bg-[#EFF6FF] [&_th]:shadow-[inset_0_-1px_0_#BFDBFE] text-[#1E3A8A]" style={{ top: cao }}>
               <tr>
@@ -264,6 +289,7 @@ export function TinHieu() {
             </tbody>
           </table>
         </Card>
+        </>
       )}
     </div>
   )
