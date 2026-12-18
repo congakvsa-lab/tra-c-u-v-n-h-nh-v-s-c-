@@ -7,7 +7,9 @@ def test_ready_dn3(client):
     assert len(d["dong"]) == 118
     dau = d["dong"][0]
     assert dau["tt"] == 1 and dau["tinHieu"] == "GCB open"
-    assert dau["viTri"] == "TỦ LCU1(2)-1 teminal TB-A3\ntách chân 24"
+    assert dau["viTri"] == "TỦ LCU1(2)-1 teminal TB-A3\ntách chân 24" and dau["ma"] == "S044"
+    # tên dài bị che trong ô của bản gốc vẫn được lấy đủ
+    assert [x for x in d["dong"] if x["tt"] == 37][0]["tinHieu"] == "Thrust beraing oil tank oil level high"
     tt = [x["tt"] for x in d["dong"]]
     assert 46 not in tt and tt[-1] == 121
     g = [x for x in d["dong"] if x["tt"] == 72][0]

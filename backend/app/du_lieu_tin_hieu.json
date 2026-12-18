@@ -10,826 +10,944 @@
      "tinHieu": "GCB open",
      "trangThai": "",
      "chuThich": "Máy cắt đầu cực mở",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A3\ntách chân 24"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A3\ntách chân 24",
+     "ma": "S044"
     },
     {
      "tt": 2,
      "tinHieu": "DS11(12) close ( DCL 901)",
      "trangThai": "",
      "chuThich": "Dao cách ly bên trong máy cắt đầu cực đóng",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C8\nJump chân 6 - 7 ( Đo điện áp chân 6-7 không áp, sau đó nối chân số 6 vào chân số 7)"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C8\nJump chân 6 - 7 (Đo U chân 6-7 không áp trước)",
+     "ma": "X051"
     },
     {
      "tt": 3,
      "tinHieu": "Breaker Control voltage failed ( Close/Trip I)",
      "trangThai": "Not",
      "chuThich": "Cuộn đóng/cuộn TRIP I của GCB không báo lỗi",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 2",
+     "ma": "X065"
     },
     {
      "tt": 4,
      "tinHieu": "Breaker Control voltage failed ( Trip II)",
      "trangThai": "Not",
      "chuThich": "Nguồn DC cuộn TRIP I của GCB không báo lỗi (K50)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 4"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 4",
+     "ma": "X066"
     },
     {
      "tt": 5,
      "tinHieu": "Control voltage failed ( Pump motor)",
      "trangThai": "Not",
      "chuThich": "Nguồn DC cuộn TRIP II của GCB không báo lỗi (K51)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 6"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 6",
+     "ma": "X067"
     },
     {
      "tt": 6,
      "tinHieu": "Control voltage failed ( Q9/Q81/Q82)",
      "trangThai": "Not",
      "chuThich": "Nguồn DC động cơ DCL - DNĐ của GCB không báo lỗi (K52)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 8"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 8",
+     "ma": "X068"
     },
     {
      "tt": 7,
      "tinHieu": "AC voltage failed",
      "trangThai": "Not",
      "chuThich": "Nguồn AC cấp cho chiếu sáng và sấy tủ GCB không báo lỗi (K54)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 10"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 10",
+     "ma": "X069"
     },
     {
      "tt": 8,
      "tinHieu": "Phase sequence relay action",
      "trangThai": "Not",
      "chuThich": "Relay bảo vệ phase GCB không tác động (K57A)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 12"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 12",
+     "ma": "X070"
     },
     {
      "tt": 9,
      "tinHieu": "Mcb tripped control print",
      "trangThai": "Not",
      "chuThich": "Relay giám cuộn Đóng (K100), TRIP I (K101), TRIP II K(102) không báo lỗi",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 16"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 16",
+     "ma": "X072"
     },
     {
      "tt": 10,
      "tinHieu": "Eerthing switch or disconnector Motor protection switch tripped",
      "trangThai": "Not",
      "chuThich": "Nguồn AC 3phase cấp cho DCL (Q900) và Nguồn AC cấp cho DNĐ (Q810) không báo lỗi",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 18"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 18",
+     "ma": "X073"
     },
     {
      "tt": 11,
      "tinHieu": "1(2)SUVT1 MCB F22 tripped",
      "trangThai": "Not",
      "chuThich": "MCB F22 SUVT1 phải ON",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 20"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 20",
+     "ma": "X074"
     },
     {
      "tt": 12,
      "tinHieu": "1(2)SUVT2 MCB F25 tripped",
      "trangThai": "Not",
      "chuThich": "MCB F25 SUVT2 phải ON",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 22"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 22",
+     "ma": "X075"
     },
     {
      "tt": 13,
      "tinHieu": "1(2)SUVT3 MCB F32 tripped",
      "trangThai": "Not",
      "chuThich": "MCB F32 SUVT3 phải ON",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 24"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 24",
+     "ma": "X076"
     },
     {
      "tt": 14,
      "tinHieu": "BAT I Ac power fault",
      "trangThai": "Not",
-     "chuThich": "Nguồn AC I của MBT chính không báo lỗi (1J: 16-17)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E6\ntách chân 30"
+     "chuThich": "Nguồn AC I của MBT chính không báo lỗi (1J: 16- 17)",
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E6\ntách chân 30",
+     "ma": "X239"
     },
     {
      "tt": 15,
      "tinHieu": "BAT II Ac power fault",
      "trangThai": "Not",
-     "chuThich": "Nguồn AC II của MBT chính không báo lỗi (1J: 18-19)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E6\ntách chân 32"
+     "chuThich": "Nguồn AC II của MBT chính không báo lỗi (1J: 18- 19)",
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E6\ntách chân 32",
+     "ma": "X240"
     },
     {
      "tt": 16,
      "tinHieu": "BAT Control power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn điều khiển của MBT chính không báo lỗi (1J: 20-21)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E7\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E7\ntách chân 2",
+     "ma": "X241"
     },
     {
      "tt": 17,
      "tinHieu": "Thrust bearing pad 1 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc ổ đỡ số 1 không tác động (A1)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 18,
      "tinHieu": "Thrust bearing pad 2 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc ổ đỡ số 2 không tác động (A2)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 19,
      "tinHieu": "Thrust bearing pad 3 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc ổ đỡ số 3 không tác động (A3)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 20,
      "tinHieu": "Thrust bearing pad 4 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc ổ đỡ số 4 không tác động (A4)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 21,
      "tinHieu": "Upper guide bearing pad 1 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc OHT số 1 không tác động (A5)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 22,
      "tinHieu": "Upper guide bearing pad 2 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc OHT số 2 không tác động (A6)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 23,
      "tinHieu": "Generator cold air temperature 1 high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao gió lạnh số 1 không tác động (A7)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 24,
      "tinHieu": "Generator cold air temperature 2 high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao gió lạnh số 2 không tác động (A8)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 25,
      "tinHieu": "Generator hot air temperature 1 high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao gió nóng số 1 không tác động (A9)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 26,
      "tinHieu": "Generator hot air temperature 2 high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao gió nóng số 2 không tác động (A10)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 27,
      "tinHieu": "Lower guide bearing pad 1 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc OHD số 1 không tác động (A11)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 28,
      "tinHieu": "Lower guide bearing pad 2 temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc OHD số 2 không tác động (A12)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 29,
      "tinHieu": "Turbine guide bearing pad 1temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc OHTB số 1 không tác động (A13)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 30,
      "tinHieu": "Turbine guide bearing pad 2temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao bạc OHTB số 2 không tác động (A14)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 31,
      "tinHieu": "Thrust bearing tank oil temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao dầu ổ đỡ không tác động (A15)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 32,
      "tinHieu": "Lower guide bearing tank oil temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao dầu OHD không tác động (A17)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 33,
      "tinHieu": "Turbine guide bearing tank oil temperature high",
      "trangThai": "Not",
      "chuThich": "Nhiệt độ cao dầu OHTB không tác động (A18)",
-     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ tương ứng\nTrip thì tách chân số 6-7 ở đồng hồ tương ứng"
+     "viTri": "TỦ APG4\nAlarm thì tách chân số 4-5 ở đồng hồ\nTrip thì tách chân số 6-7 ở đồng hồ",
+     "ma": ""
     },
     {
      "tt": 34,
      "tinHieu": "Shaft current alarm",
      "trangThai": "Not",
      "chuThich": "Dòng dọc trục không báo Alarm (>10A, A19)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E2\ntách chân 30"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E2\ntách chân 30",
+     "ma": ""
     },
     {
      "tt": 35,
      "tinHieu": "Shaft sealing wear alarm",
      "trangThai": "Not",
      "chuThich": "Khe hở Shaft sealing không báo mức cao",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E2\ntách chân 32"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E2\ntách chân 32",
+     "ma": ""
     },
     {
      "tt": 36,
      "tinHieu": "Power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn cấp cho tủ Instrument không báo lỗi (1JJ)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\ntách chân 2",
+     "ma": ""
     },
     {
      "tt": 37,
      "tinHieu": "Thrust beraing oil tank oil level high",
      "trangThai": "Not",
      "chuThich": "Switch mức dầu ổ đỡ không báo cao",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nCao: Tách chân 20"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nCao: Tách chân 20",
+     "ma": ""
     },
     {
      "tt": 38,
      "tinHieu": "Thrust beraing oil tank oil level low",
      "trangThai": "Not",
      "chuThich": "Switch mức dầu ổ đỡ không báo thấp",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nThấp: tách chân 22"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nThấp: tách chân 22",
+     "ma": ""
     },
     {
      "tt": 39,
      "tinHieu": "Thrust beraing oil tank oil-water mixed",
      "trangThai": "Not",
      "chuThich": "Switch nước lẫn trong dầu ổ đỡ không tác động",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nLẫn dầu: tách chân 24"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nLẫn dầu: tách chân 24",
+     "ma": ""
     },
     {
      "tt": 40,
      "tinHieu": "Lower guide bearing oil tank oil level high",
      "trangThai": "Not",
      "chuThich": "Switch mức dầu OHD không báo cao",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nCao: tách chân 26"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nCao: tách chân 26",
+     "ma": ""
     },
     {
      "tt": 41,
      "tinHieu": "Lower guide bearing oil tank oil level low",
      "trangThai": "Not",
      "chuThich": "Switch mức dầu OHD không báo thấp",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nThấp: tách chân 28"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nThấp: tách chân 28",
+     "ma": ""
     },
     {
      "tt": 42,
-     "tinHieu": "Lower guide bearing oil tank oil- water mixed",
+     "tinHieu": "Lower guide bearing oil tank oil-water mixed",
      "trangThai": "Not",
      "chuThich": "Switch nước lẫn trong dầu OHD không tác động",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nLẫn dầu: tách chân 30"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E3\nLẫn dầu: tách chân 30",
+     "ma": ""
     },
     {
      "tt": 43,
      "tinHieu": "Upper guide bearing oil tank oil level high",
      "trangThai": "Not",
      "chuThich": "Switch mức dầu OHTB không báo cao",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\nCao: tách chân 8"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\nCao: tách chân 8",
+     "ma": ""
     },
     {
      "tt": 44,
      "tinHieu": "Upper guide bearing oil tank oil level low",
      "trangThai": "Not",
      "chuThich": "Switch mức dầu OHTB không báo thấp",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\nThấp: tách chân 10"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\nThấp: tách chân 10",
+     "ma": ""
     },
     {
      "tt": 45,
      "tinHieu": "Upper guide bearing oil tank oil-water mixed",
      "trangThai": "Not",
      "chuThich": "Switch nước lẫn trong dầu OHTB không tác động",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\nLẫn dầu: tách chân 12"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\nLẫn dầu: tách chân 12",
+     "ma": ""
     },
     {
      "tt": 49,
      "tinHieu": "Governor error",
      "trangThai": "Not",
      "chuThich": "Governor error không tác động (K0005)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 10"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 10",
+     "ma": "X037"
     },
     {
      "tt": 50,
      "tinHieu": "Governor speed signal error",
      "trangThai": "Not",
      "chuThich": "Đầu dò tốc độ của ht điều tốc không báo lỗi (K0019)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 24"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 24",
+     "ma": "X044"
     },
     {
      "tt": 51,
      "tinHieu": "AC power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn AC của tủ điều tốc điện (APG3) không báo lỗi (K0020)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 26"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 26",
+     "ma": "X045"
     },
     {
      "tt": 52,
      "tinHieu": "DC power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn DC của tủ tủ điều tốc điện (APG3) không báo lỗi (K0021)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 28"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 28",
+     "ma": "X046"
     },
     {
      "tt": 53,
      "tinHieu": "Governor filter differential jam",
      "trangThai": "Not",
      "chuThich": "Bộ lọc trước van phân phối chính không bị dơ (DF11)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 32"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C7\ntách chân 32",
+     "ma": "X048"
     },
     {
      "tt": 54,
      "tinHieu": "Unit accident distributing valve action",
      "trangThai": "Not",
      "chuThich": "Valve Accident không tác động",
-     "viTri": "Nối tắt tiếp điểm NO"
+     "viTri": "Nối tắt tiếp điểm NO",
+     "ma": ""
     },
     {
      "tt": 55,
      "tinHieu": "GOV OIL Power fault",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi nguồn tủ điều khiển bơm dầu điều tốc (K10)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 30"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 30",
+     "ma": ""
     },
     {
      "tt": 56,
      "tinHieu": "PLC failure alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi PLC tủ điều khiển bơm dầu điều tốc (K11)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 32"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 32",
+     "ma": ""
     },
     {
      "tt": 57,
      "tinHieu": "Integrate alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi Integrate tủ điều khiển bơm dầu điều tốc (K12)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C10\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C10\ntách chân 2",
+     "ma": ""
     },
     {
      "tt": 58,
      "tinHieu": "Power fault",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi nguồn tủ điều khiển van bướm (K13)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C10\ntách chân 30"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C10\ntách chân 30",
+     "ma": ""
     },
     {
      "tt": 59,
      "tinHieu": "PLC failure alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi PLC tủ điều khiển van bướm (K14)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C10\ntách chân 32"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C10\ntách chân 32",
+     "ma": ""
     },
     {
      "tt": 60,
      "tinHieu": "Integrate alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi Integrate tủ điều khiển van bướm (K15)",
-     "viTri": "TỦ LCU1(2)-2 teminal TB-C11\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-2 teminal TB-C11\ntách chân 2",
+     "ma": ""
     },
     {
      "tt": 61,
      "tinHieu": "Power fault",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi nguồn tủ điều khiển nước kỹ thuật (K19)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-D11\ntách chân 8"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-D11\ntách chân 8",
+     "ma": ""
     },
     {
      "tt": 62,
      "tinHieu": "PLC failure alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi PLC tủ điều khiển nước kỹ thuật (K20)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-D11\ntách chân 10"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-D11\ntách chân 10",
+     "ma": ""
     },
     {
      "tt": 63,
      "tinHieu": "Integrate alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi Integrate tủ điều khiển nước kỹ thuật (K21)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-D11\ntách chân 12"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-D11\ntách chân 12",
+     "ma": ""
     },
     {
      "tt": 64,
      "tinHieu": "PLC failure alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi PLC tủ điều khiển bơm Headcover",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E1\ntách chân 24"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E1\ntách chân 24",
+     "ma": ""
     },
     {
      "tt": 65,
      "tinHieu": "Head cover water level to high",
      "trangThai": "Not",
      "chuThich": "Mức nước Headcover không báo cao",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E1\ntách chân 22"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E1\ntách chân 22",
+     "ma": ""
     },
     {
      "tt": 66,
      "tinHieu": "Main power supervision relay action",
      "trangThai": "Not",
-     "chuThich": "Không báo lỗi giám sát nguồn chính tại tủ APG5(1JJ)",
-     "viTri": ""
+     "chuThich": "Không báo lỗi giám sát nguồn chính tại tủ APG5 (1JJ)",
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 67,
      "tinHieu": "Standby power supervision relay action",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi giám sát nguồn dự phòng tại tủ APG5 (2JJ)",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 68,
      "tinHieu": "Vibration monitor system sensor fault alarm",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi Sensor đo độ rung/đảo tổ máy",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\ntách chân 26"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\ntách chân 26",
+     "ma": ""
     },
     {
      "tt": 69,
      "tinHieu": "Uint throw and vibration high alarm",
      "trangThai": "Not",
      "chuThich": "Độ rung/đảo của tổ máy không báo cao",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\ntách chân 28"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\ntách chân 28",
+     "ma": ""
     },
     {
      "tt": 70,
      "tinHieu": "Vibration monitor system power fualt",
      "trangThai": "Not",
      "chuThich": "Nguồn của ht đo độ rung/đảo không báo lỗi",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\ntách chân 30"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-E4\ntách chân 30",
+     "ma": ""
     },
     {
      "tt": 71,
      "tinHieu": "Power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn của tủ điều khiển nén nước chạy bù không báo lỗi (2KW)",
-     "viTri": "TỦ LCU1(2)-3 teminal TB-D12\ntách chân 28"
+     "viTri": "TỦ LCU1(2)-3 teminal TB-D12\ntách chân 28",
+     "ma": ""
     },
     {
      "tt": 72,
      "tinHieu": "87G action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ so lệnh dọc máy phát không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 12"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 12",
+     "ma": ""
     },
     {
      "tt": 73,
      "tinHieu": "51Gn action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ so lệnh ngang máy phát không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 14"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 14",
+     "ma": ""
     },
     {
      "tt": 74,
      "tinHieu": "24G action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá kích từ không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 16"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 16",
+     "ma": ""
     },
     {
      "tt": 75,
      "tinHieu": "59 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá điện áp máy phát không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 18"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 18",
+     "ma": ""
     },
     {
      "tt": 76,
      "tinHieu": "27/50 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ khi máy phát đứng yên không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 20"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 20",
+     "ma": ""
     },
     {
      "tt": 77,
      "tinHieu": "21 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ trở kháng thấp không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 22"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 22",
+     "ma": ""
     },
     {
      "tt": 78,
      "tinHieu": "32 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ công suất ngược không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 24"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 24",
+     "ma": ""
     },
     {
      "tt": 79,
      "tinHieu": "40 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ mất kích từ không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 26"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 26",
+     "ma": ""
     },
     {
      "tt": 80,
      "tinHieu": "59N action",
      "trangThai": "Not",
-     "chuThich": "Bảo vệ giám sát cách điện phía hạ áp 15.75 kV không tác động (RJA)",
-     "viTri": ""
+     "chuThich": "Bảo vệ giám sát cách điện phía hạ áp 15.75kV không tác động (RJA)",
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 81,
      "tinHieu": "3I0 supervision action or VT fuse failure",
      "trangThai": "Not",
      "chuThich": "Giám sát MCCB tủ MC GCB(không dùng)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 30"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 30",
+     "ma": ""
     },
     {
      "tt": 82,
      "tinHieu": "A PROTECTION DEVICE DC FAILURE",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi nguồn DC tủ bảo vệ RJA",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 32"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A4\ntách chân 32",
+     "ma": ""
     },
     {
      "tt": 83,
      "tinHieu": "81H.L action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá tần số và kém tần số không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 2",
+     "ma": ""
     },
     {
      "tt": 84,
      "tinHieu": "46 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ dòng điện thứ tự nghịch không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 4"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 4",
+     "ma": ""
     },
     {
      "tt": 85,
      "tinHieu": "49G action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá tải máy phát không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 6"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 6",
+     "ma": ""
     },
     {
      "tt": 86,
      "tinHieu": "27 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ kém áp đầu cực máy phát (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 8"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 8",
+     "ma": ""
     },
     {
      "tt": 87,
      "tinHieu": "50BF action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ chống lỗi máy cắt không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 10"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 10",
+     "ma": ""
     },
     {
      "tt": 88,
      "tinHieu": "87T action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ so lệch MBT chính không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 12"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 12",
+     "ma": ""
     },
     {
      "tt": 89,
      "tinHieu": "51N action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ chạm đất phía 220kV không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 14"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 14",
+     "ma": ""
     },
     {
      "tt": 90,
      "tinHieu": "24T action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá điện áp MBT kích từ không tác động (RJA)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 16"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 16",
+     "ma": ""
     },
     {
      "tt": 91,
      "tinHieu": "51Gn action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ so lệnh ngang máy phát không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 20"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 20",
+     "ma": ""
     },
     {
      "tt": 92,
      "tinHieu": "64R action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ chạm đất Rotor không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 22"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 22",
+     "ma": ""
     },
     {
      "tt": 93,
      "tinHieu": "24G action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá kích từ không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 24"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 24",
+     "ma": ""
     },
     {
      "tt": 94,
      "tinHieu": "59 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá điện áp máy phát không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 26"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 26",
+     "ma": ""
     },
     {
      "tt": 95,
      "tinHieu": "59N/64N action",
      "trangThai": "Not",
-     "chuThich": "Bảo vệ chạm đất 0-95% stator (59N) và 95- 100% stator (64N) không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 28"
+     "chuThich": "Bảo vệ chạm đất 0-95% stator (59N) và 95-100% stator (64N) không tác động (RJB)",
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 28",
+     "ma": ""
     },
     {
      "tt": 96,
      "tinHieu": "38 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ dòng điện trục không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 30"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 30",
+     "ma": ""
     },
     {
      "tt": 97,
      "tinHieu": "27/50 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ khi máy phát đứng yên không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 32"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A5\ntách chân 32",
+     "ma": ""
     },
     {
      "tt": 98,
      "tinHieu": "21 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ trở kháng thấp không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 2",
+     "ma": ""
     },
     {
      "tt": 99,
      "tinHieu": "40 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ mất kích từ không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 4"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 4",
+     "ma": ""
     },
     {
      "tt": 100,
      "tinHieu": "32 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ công suất ngược không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 6"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 6",
+     "ma": ""
     },
     {
      "tt": 101,
      "tinHieu": "3I0 supervision action or VT fuse failure",
      "trangThai": "Not",
      "chuThich": "",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 8"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 8",
+     "ma": ""
     },
     {
      "tt": 102,
      "tinHieu": "B PROTECTION DEVICE DC FAILURE",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi nguồn DC tủ bảo vệ RJB",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 10"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 10",
+     "ma": ""
     },
     {
      "tt": 103,
      "tinHieu": "81H.L action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá tần số và kém tần số không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 12"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 12",
+     "ma": ""
     },
     {
      "tt": 104,
      "tinHieu": "78 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ chống mất đồng bộ không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 14"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 14",
+     "ma": ""
     },
     {
      "tt": 105,
      "tinHieu": "46 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ dòng điện thứ tự nghịch không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 16"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 16",
+     "ma": ""
     },
     {
      "tt": 106,
      "tinHieu": "49G action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá tải máy phát không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 18"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 18",
+     "ma": ""
     },
     {
      "tt": 107,
      "tinHieu": "27 action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ kém áp đầu cực máy phát (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 20"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 20",
+     "ma": ""
     },
     {
      "tt": 108,
      "tinHieu": "50BF action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ chống lỗi máy cắt không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 22"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 22",
+     "ma": ""
     },
     {
      "tt": 109,
      "tinHieu": "87GT action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ so lệch máy phát - MBT chính không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 24"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 24",
+     "ma": ""
     },
     {
      "tt": 110,
      "tinHieu": "49T action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá tải MBA chính không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 26"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 26",
+     "ma": ""
     },
     {
      "tt": 111,
      "tinHieu": "51T action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá dòng điện MBA chính không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 28"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 28",
+     "ma": ""
     },
     {
      "tt": 112,
      "tinHieu": "51N action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ chạm đất phía 220kV không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 30"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 30",
+     "ma": ""
     },
     {
      "tt": 113,
      "tinHieu": "24T action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá điện áp MBT kích từ không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 32"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A6\ntách chân 32",
+     "ma": ""
     },
     {
      "tt": 114,
      "tinHieu": "49TE action",
      "trangThai": "Not",
      "chuThich": "Bảo vệ quá tải MBA kích không tác động (RJB)",
-     "viTri": "TỦ LCU1(2)-1 teminal TB-A7\ntách chân 2"
+     "viTri": "TỦ LCU1(2)-1 teminal TB-A7\ntách chân 2",
+     "ma": ""
     },
     {
      "tt": 115,
      "tinHieu": "Unit cubicle DC220V Power supply lost",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi nguồn DC220V tủ LCU1(2)",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 116,
      "tinHieu": "Unit cubicle AC220V Power supply lost",
      "trangThai": "Not",
      "chuThich": "Không báo lỗi nguồn AC220V tủ LCU1(2)",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 117,
      "tinHieu": "ve_OP_Alarm",
      "trangThai": "Not",
      "chuThich": "Lỗi Alarm không tác động (lỗi trong chương trình)",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 118,
      "tinHieu": "ve_Trip",
      "trangThai": "Not",
      "chuThich": "Lỗi TRIP đang không tác động (biến phụ trong chương trình)",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 119,
      "tinHieu": "Unit fire alarm",
      "trangThai": "Not",
      "chuThich": "Lỗi của hệ thống không báo cháy không tác động",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 120,
      "tinHieu": "Unit brake reset",
      "trangThai": "Not",
      "chuThich": "Tín hiệu Reset thắng máy phát không tác động",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     },
     {
      "tt": 121,
      "tinHieu": "Line charging",
      "trangThai": "Not",
      "chuThich": "Tổ máy không phải ở chế độ chạy Line Charging",
-     "viTri": ""
+     "viTri": "",
+     "ma": ""
     }
    ]
   }

@@ -81,7 +81,7 @@ export function TinHieuMenu() {
   )
 }
 
-type DongTH = { tt: number; tinHieu: string; trangThai: string; chuThich: string; viTri: string }
+type DongTH = { tt: number; tinHieu: string; trangThai: string; chuThich: string; viTri: string; ma?: string }
 type BangTH = { nhaMay: string; loai: string; nguon: string | null; dong: DongTH[] }
 
 const bo = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
@@ -115,8 +115,10 @@ export function TinHieu() {
     if (!bang) return []
     const k = bo(q.trim())
     if (!k) return bang.dong
-    return bang.dong.filter((d) => bo(`${d.tt} ${d.tinHieu} ${d.trangThai} ${d.chuThich} ${d.viTri}`).includes(k))
+    return bang.dong.filter((d) => bo(`${d.tt} ${d.tinHieu} ${d.trangThai} ${d.chuThich} ${d.viTri} ${d.ma ?? ""}`).includes(k))
   }, [bang, q])
+
+  const coMa = !!bang?.dong.some((d) => d.ma)
 
   if (loi) return (
     <Alert variant="destructive" className="mx-auto max-w-4xl">
@@ -138,7 +140,7 @@ export function TinHieu() {
         {bang.dong.length > 0 && (
           <InputGroup className="h-10 max-w-md min-w-[260px] flex-1 bg-white">
             <InputGroupAddon><Search /></InputGroupAddon>
-            <InputGroupInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tín hiệu, ví dụ 87G, nhiệt độ, TB-C9" />
+            <InputGroupInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tín hiệu, ví dụ 87G, nhiệt độ, TB-C9, X051" />
             {q && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-xs" onClick={() => setQ("")} aria-label="Xóa ô tìm"><X /></InputGroupButton></InputGroupAddon>}
           </InputGroup>
         )}
@@ -155,9 +157,10 @@ export function TinHieu() {
               <tr className="border-b">
                 <th className="w-12 rounded-tl-xl px-3 py-2 text-center font-semibold">TT</th>
                 <th className="w-[24%] px-3 py-2 font-semibold">Tín hiệu đáp ứng</th>
-                <th className="w-24 px-3 py-2 text-center font-semibold whitespace-nowrap">Trạng thái active</th>
+                <th className="w-24 px-3 py-2 text-center font-semibold whitespace-nowrap">Trạng thái</th>
                 <th className="w-[30%] px-3 py-2 font-semibold">Chú thích</th>
-                <th className="rounded-tr-xl px-3 py-2 font-semibold">Vị trí làm</th>
+                <th className={cn("px-3 py-2 font-semibold", !coMa && "rounded-tr-xl")}>Vị trí làm</th>
+                {coMa && <th className="w-20 rounded-tr-xl px-3 py-2 text-center font-semibold">Mã</th>}
               </tr>
             </thead>
             <tbody className="text-[#334155]">
@@ -168,9 +171,10 @@ export function TinHieu() {
                   <td className="px-3 py-2 text-center">{d.trangThai}</td>
                   <td className="px-3 py-2">{d.chuThich}</td>
                   <td className="px-3 py-2"><ViTri s={d.viTri} /></td>
+                  {coMa && <td className="px-3 py-2 text-center font-medium text-[#0F172A]">{d.ma}</td>}
                 </tr>
               ))}
-              {khop.length === 0 && <tr><td colSpan={5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp "{q}".</td></tr>}
+              {khop.length === 0 && <tr><td colSpan={coMa ? 6 : 5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp "{q}".</td></tr>}
             </tbody>
           </table>
         </Card>
