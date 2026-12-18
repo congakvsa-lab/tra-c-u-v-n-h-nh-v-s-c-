@@ -160,7 +160,8 @@ def _cot(tieu_de: list[str | None]) -> dict[str, int]:
     def tim(*tu):
         return next((i for i, t in enumerate(ten) if any(x in t for x in tu)), -1)
     return {"tt": next((i for i, t in enumerate(ten) if t in ("TT", "STT")), -1), "tinHieu": tim("TÍN HIỆU"), "trangThai": tim("TRẠNG"), "chuThich": tim("CHÚ THÍCH"),
-            "viTri": tim("VỊ TRÍ"), "ma": tim("MÃ")}
+            "viTri": next((i for i, t in enumerate(ten) if "VỊ TRÍ" in t and "KHÁC" not in t), -1),
+            "ma": next((i for i, t in enumerate(ten) if t == "MÃ" or t.startswith("MÃ ") or "VỊ TRÍ KHÁC" in t), -1)}  # cột mã có file ghi "Vị trí khác"
 
 
 def _ten_day_du(p, row, i_ten: int, i_sau: int) -> str:

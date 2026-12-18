@@ -167,9 +167,12 @@ def test_doc_pdf_kieu_trip():
 def test_muc_mbt_tram(client, bs):
     r = client.get("/api/tin-hieu?nhaMay=dn4&loai=mbt-tram")
     assert r.status_code == 200 and r.json()["loai"] == "MBT và trạm" and r.json()["dong"] == []
-    assert bs.post("/api/bien-soan/tin-hieu", json={"nhaMay": "dn3", "loai": "mbt-tram", "tt": 1, "tinHieu": "T1 87T ACTION",
+    assert bs.post("/api/bien-soan/tin-hieu", json={"nhaMay": "dn4", "loai": "mbt-tram", "tt": 1, "tinHieu": "T1 87T ACTION",
                                                      "trangThai": "", "chuThich": "", "viTri": "", "ma": ""}).status_code == 200
-    assert len(client.get("/api/tin-hieu?nhaMay=dn3&loai=mbt-tram").json()["dong"]) == 1
+    assert len(client.get("/api/tin-hieu?nhaMay=dn4&loai=mbt-tram").json()["dong"]) == 1
+    # bảng Đồng Nai 3 chép sẵn: MBT và 11 mục của trạm
+    d = client.get("/api/tin-hieu?nhaMay=dn3&loai=mbt-tram").json()["dong"]
+    assert len(d) == 227 and d[0]["nhom"] == "MBT" and d[0]["ma"] == "X239"
 
 
 def _them(bs, **k):

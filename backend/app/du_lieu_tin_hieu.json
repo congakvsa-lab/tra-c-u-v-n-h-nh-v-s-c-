@@ -4163,6 +4163,2056 @@
      "ma": "X073"
     }
    ]
+  },
+  {
+   "nhaMay": "dn3",
+   "loai": "mbt-tram",
+   "nguon": "Nhà máy Đồng Nai 3. MBT.pdf và Nhà máy Đồng Nai 3. Trạm.pdf",
+   "dong": [
+    {
+     "tt": 1,
+     "nhom": "MBT",
+     "tinHieu": "BAT 1 AC POWER FAUT",
+     "trangThai": "Not",
+     "chuThich": "Nguồn AC I của MBT chính không báo lỗi (1J: 16-17)",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E6\ntách chân 30",
+     "ma": "X239"
+    },
+    {
+     "tt": 2,
+     "nhom": "MBT",
+     "tinHieu": "BAT 2 AC POWER FAUT",
+     "trangThai": "Not",
+     "chuThich": "Nguồn AC II của MBT chính không báo lỗi (1J: 18-19)",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E6\ntách chân 32",
+     "ma": "X240"
+    },
+    {
+     "tt": 3,
+     "nhom": "MBT",
+     "tinHieu": "BAT CNTR POWER FAUT",
+     "trangThai": "Not",
+     "chuThich": "Nguồn điều khiển của MBT chính không báo lỗi (1J: 20-21)",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E7\ntách chân 2",
+     "ma": "X241"
+    },
+    {
+     "tt": 4,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A OIL TEMP HIGH 1 ACTION",
+     "trangThai": "Not",
+     "chuThich": "Tác động cấp 1 nhiệt độ dầu MBT",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 6",
+     "ma": "S009"
+    },
+    {
+     "tt": 5,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A OIL TEMP HIGH 2 ACTION",
+     "trangThai": "Not",
+     "chuThich": "Tác động cấp 2 nhiệt độ dầu MBT",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 8",
+     "ma": "S100"
+    },
+    {
+     "tt": 6,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A WINDING TEMP HIGH I ACTION",
+     "trangThai": "Not",
+     "chuThich": "Tác động cấp 1 nhiệt độ cuộn dây MBT",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 10",
+     "ma": "S101"
+    },
+    {
+     "tt": 7,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A WINDING TEMP HIGH II ACTION",
+     "trangThai": "Not",
+     "chuThich": "Tác động cấp 2 nhiệt độ cuộn dây MBT",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 12",
+     "ma": "S102"
+    },
+    {
+     "tt": 8,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A LIGH BUCHHOLTZ ACTION",
+     "trangThai": "Not",
+     "chuThich": "Tác động cấp 1 rơ le hơi",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 14",
+     "ma": "S103"
+    },
+    {
+     "tt": 9,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A HEVY BUCHHOLTZ ACTION",
+     "trangThai": "Not",
+     "chuThich": "Tác động cấp 2 rơ le hơi",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 16",
+     "ma": "S104"
+    },
+    {
+     "tt": 10,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A PRESSURE RELEASE ACTION",
+     "trangThai": "Not",
+     "chuThich": "Tác động rơ le áp lực dầu",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 18",
+     "ma": "S105"
+    },
+    {
+     "tt": 11,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A COOLER FAIL",
+     "trangThai": "Not",
+     "chuThich": "Lỗi chung cá quạt làm mát MBT",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 20",
+     "ma": "S106"
+    },
+    {
+     "tt": 12,
+     "nhom": "MBT",
+     "tinHieu": "RJ1A OIL LEVEL ALARM",
+     "trangThai": "Not",
+     "chuThich": "Lỗi mức dầu bất thường",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 22",
+     "ma": "S107"
+    },
+    {
+     "tt": 13,
+     "nhom": "MBT",
+     "tinHieu": "LIQUID PRESSURE RELAY ACTION",
+     "trangThai": "Not",
+     "chuThich": "Rơ le dòng dầu",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A7\ntách chân 28",
+     "ma": "S110"
+    },
+    {
+     "tt": 1,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "HEATING LOOP FAULT(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Bộ sưởi báo lỗi",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\nchân 16",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "MOTOR FAILURE POLE 1(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Động cơ pha A báo lỗi",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "MOTOR FAILURE POLE 2(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Động cơ pha B báo lỗi",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "MOTOR FAILURE POLE 3(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Động cơ pha C báo lỗi",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "MCB-DC CLOSING CIRCUIT OFF(CB13)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "MCB-DC TRIP 1 OFF(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Nguồn DC cuộn TRIP 1 mở",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "MCB-DC TRIP 2 OFF(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Nguồn DC cuộn TRIP 1 mở",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "LOW SF6 PRESSURE-2ND STAGE(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Khí SF6 giảm thấp cấp 2",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "PHASE DISCORDANCE(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Mất cân bằng pha",
+     "viTri": "TỦ LCU5-2 terminal TB-B1\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "EXCESS OPERATION OF MOTOR(CB13)",
+     "trangThai": "Not",
+     "chuThich": "Quá moment động cơ nạp lò xo",
+     "viTri": "TỦ LCU5-2 terminal TB-B2\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "DC CLOSING FAILURE(CB13)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "DC SUPERVISION TRIP 1(CB13)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "DC SUPERVISION TRIP 2(CB13)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "SPRING POSITION(CB13)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-2 terminal TB-B2\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) GENERAL TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) CLOSED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) BFR TRIPED",
+     "trangThai": "Not",
+     "chuThich": "Bảo vệ hư hỏng máy cắt",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) AR OFF/BLOCKED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) AR START",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) LINE MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) TRANSFORMER MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C10\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 23,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) POLE DISC PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "Đóng cắt không đồng pha",
+     "viTri": "TỦ LCU5-3 terminal TB-C11\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 24,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) TUV&O/C PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "27/50 (quá dòng có kiểm tra áp)",
+     "viTri": "TỦ LCU5-3 terminal TB-C11\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 25,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) TC1 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C11\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 26,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) TC2 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C11\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 27,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) REC670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A8\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 28,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) REC670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A9\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 29,
+     "nhom": "MC 273 (CB13)",
+     "tinHieu": "APR5(CB13) RESET LOCKOUT RELAY",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A9\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "HEATING LOOP FAULT(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "MOTOR FAILURE POLE 1(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "MOTOR FAILURE POLE 2(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "MOTOR FAILURE POLE 3(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "MCB-DC CLOSING CIRCUIT OFF(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "MCB-DC TRIP 1 OFF(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "MCB-DC TRIP 2 OFF(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "LOW SF6 PRESSURE-2ND STAGE(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "PHASE DISCORDANCE(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "EXCESS OPERATION OF MOTOR(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "DC CLOSING FAILURE(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "DC SUPERVISION TRIP 1(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "DC SUPERVISION TRIP 2(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "SPRING POSITION(CB14)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) GENERAL TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) CLOSED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) BFR TRIPED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) AR OFF/BLOCKED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) AR START",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) LINE MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) TRANSFORMER MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 23,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) POLE DISC PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 24,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) TUV&O/C PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 25,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) TC1 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 26,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) TC2 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 27,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) REC670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 28,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) REC670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 29,
+     "nhom": "MC 272 (CB14)",
+     "tinHieu": "APR5(CB14) RESET LOCKOUT RELAY",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "HEATING LOOP FAULT(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "MOTOR FAILURE POLE 1(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "MOTOR FAILURE POLE 2(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "MOTOR FAILURE POLE 3(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "MCB-DC CLOSING CIRCUIT OFF(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "MCB-DC TRIP 1 OFF(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "MCB-DC TRIP 2 OFF(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "LOW SF6 PRESSURE-2ND STAGE(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "PHASE DISCORDANCE(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "EXCESS OPERATION OF MOTOR(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "DC CLOSING FAILURE(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "DC SUPERVISION TRIP 1(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "DC SUPERVISION TRIP 2(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "SPRING POSITION(CB23)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) GENERAL TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) CLOSED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) BFR TRIPED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) AR OFF/BLOCKED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) AR START",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) LINE MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) TRANSFORMER MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 23,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) POLE DISC PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 24,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) TUV&O/C PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 25,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) TC1 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 26,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) TC2 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 27,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) REC670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 28,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) REC670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 29,
+     "nhom": "MC 271 (CB23)",
+     "tinHieu": "APR6(CB23) RESET LOCKOUT RELAY",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "HEATING LOOP FAULT(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "MOTOR FAILURE POLE 1(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "MOTOR FAILURE POLE 2(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "MOTOR FAILURE POLE 3(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "MCB-DC CLOSING CIRCUIT OFF(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "MCB-DC TRIP 1 OFF(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "MCB-DC TRIP 2 OFF(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "LOW SF6 PRESSURE-2ND STAGE(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "PHASE DISCORDANCE(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "EXCESS OPERATION OF MOTOR(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "DC CLOSING FAILURE(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "DC SUPERVISION TRIP 1(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "DC SUPERVISION TRIP 2(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "SPRING POSITION(CB24)",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) GENERAL TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) CLOSED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) BFR TRIPED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) AR OFF/BLOCKED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) AR START",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) LINE MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) TRANSFORMER MCB FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 23,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) POLE DISC PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 24,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) TUV&O/C PROT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 25,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) TC1 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 26,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) TC2 SUPERVITION OPERTED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 27,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) REC670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 28,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) REC670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 29,
+     "nhom": "MC 274 (CB24)",
+     "tinHieu": "APR6(CB24) RESET LOCKOUT RELAY",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "APR1",
+     "tinHieu": "APR1 TRIP 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "APR1",
+     "tinHieu": "APR1 TRIP 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "APR1",
+     "tinHieu": "APR1 TRIP 3",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "APR1",
+     "tinHieu": "APR1 DIRECTION EF O/C OPERATE LEVEL 1",
+     "trangThai": "Not",
+     "chuThich": "Bảo vệ quá dòng chạm đất có hướng cấp 1 (67/67N)",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "APR1",
+     "tinHieu": "APR1 DTT- CR(Direct transfer trip scheme-Carrier receive)",
+     "trangThai": "Not",
+     "chuThich": "Nhận tín hiệu sự cố trực tiếp",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "APR1",
+     "tinHieu": "APR1 DTT- CS(Direct transfer trip scheme-Carrier send)",
+     "trangThai": "Not",
+     "chuThich": "Chuyển tín hiệu sự cố trực tiếp",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "APR1",
+     "tinHieu": "APR1 27B ALARM",
+     "trangThai": "Not",
+     "chuThich": "Bảo vệ kém áp thanh cái",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "APR1",
+     "tinHieu": "APR1 DIFF OPERATE",
+     "trangThai": "Not",
+     "chuThich": "Bảo vệ truyền thông xa",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "APR1",
+     "tinHieu": "APR1 DIFF COM FAIL",
+     "trangThai": "Not",
+     "chuThich": "Lỗi truyền thông",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "APR1",
+     "tinHieu": "APR1 DERECTION EF O/C OPERATE LEVEL 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "APR1",
+     "tinHieu": "APR1 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "APR1",
+     "tinHieu": "APR1 FUSE FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "APR1",
+     "tinHieu": "APR1 RED670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "APR1",
+     "tinHieu": "APR1 RED670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "APR2",
+     "tinHieu": "APR2 TRIP 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "APR2",
+     "tinHieu": "APR2 TRIP 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "APR2",
+     "tinHieu": "APR2 TRIP 3",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "APR2",
+     "tinHieu": "APR2 DIRECTION EF O/C OPERATE LEVEL 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C12\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "APR2",
+     "tinHieu": "APR2 DTT- CR",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "APR2",
+     "tinHieu": "APR2 DTT- CS",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "APR2",
+     "tinHieu": "APR2 TUV ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "APR2",
+     "tinHieu": "APR2 IMP. OPERATE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "APR2",
+     "tinHieu": "APR2 IMP. COM FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "APR2",
+     "tinHieu": "APR2 DERECTION EF O/C OPERATE LEVEL 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "APR2",
+     "tinHieu": "APR2 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "APR2",
+     "tinHieu": "APR2 FUSE FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "APR2",
+     "tinHieu": "APR2 ZCOM TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "APR2",
+     "tinHieu": "APR2 ZCOM- CR",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "APR2",
+     "tinHieu": "APR2 ZCOM- CS",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "APR2",
+     "tinHieu": "APR2 TOV TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D1\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "APR2",
+     "tinHieu": "APR2 RED670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "APR2",
+     "tinHieu": "APR2 RED670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "APR3",
+     "tinHieu": "APR3 TRIP 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "APR3",
+     "tinHieu": "APR3 TRIP 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "APR3",
+     "tinHieu": "APR3 TRIP 3",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "APR3",
+     "tinHieu": "APR3 DIRECTION EF O/C OPERATE LEVEL 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "APR3",
+     "tinHieu": "APR3 DTT- CR",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "APR3",
+     "tinHieu": "APR3 DTT- CS",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "APR3",
+     "tinHieu": "APR3 27B ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "APR3",
+     "tinHieu": "APR3 DIFF OPERATE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "APR3",
+     "tinHieu": "APR3 DIFF COM FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "APR3",
+     "tinHieu": "APR3 DERECTION EF O/C OPERATE LEVEL 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "APR3",
+     "tinHieu": "APR3 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "APR3",
+     "tinHieu": "APR3 FUSE FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D3\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "APR3",
+     "tinHieu": "APR3 RED670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "APR3",
+     "tinHieu": "APR3 RED670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "APR4",
+     "tinHieu": "APR4 TRIP 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "APR4",
+     "tinHieu": "APR4 TRIP 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "APR4",
+     "tinHieu": "APR4 TRIP 3",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "APR4",
+     "tinHieu": "APR4 DIRECTION EF O/C OPERATE LEVEL 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "APR4",
+     "tinHieu": "APR4 DTT- CR",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "APR4",
+     "tinHieu": "APR4 DTT- CS",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "APR4",
+     "tinHieu": "APR4 TUV ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "APR4",
+     "tinHieu": "APR4 IMP. OPERATE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "APR4",
+     "tinHieu": "APR4 IMP. COM FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "APR4",
+     "tinHieu": "APR4 DERECTION EF O/C OPERATE LEVEL 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "APR4",
+     "tinHieu": "APR4 3Io SUPERVITION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "APR4",
+     "tinHieu": "APR4 FUSE FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "APR4",
+     "tinHieu": "APR4 ZCOM TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "APR4",
+     "tinHieu": "APR4 ZCOM- CR",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "APR4",
+     "tinHieu": "APR4 ZCOM- CS",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "APR4",
+     "tinHieu": "APR4 TOV TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D4\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "APR4",
+     "tinHieu": "APR4 RED670 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "APR4",
+     "tinHieu": "APR4 RED670 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RED670 1 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn DC1 rơle RED 670",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RED670 1 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "Lỗi rơle RED 670",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RED670 2 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn DC2 rơle RED 670",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RED670 2 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "Lỗi rơle RED 670",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RAHL401 1 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn DC1 rơle RAHL401",
+     "viTri": "TỦ LCU5-3 terminal TB-A10\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RAHL401 1 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "Lỗi rơle RAHL401",
+     "viTri": "TỦ LCU5-3 terminal TB-A11\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RAHL401 2 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn DC2 rơle RAHL401",
+     "viTri": "TỦ LCU5-3 terminal TB-A11\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RAHL401 2 INTERNAL FAIL",
+     "trangThai": "Not",
+     "chuThich": "Lỗi rơle RAHL401",
+     "viTri": "TỦ LCU5-3 terminal TB-A11\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RESET LOCKOUT 1KCO3 RELAY",
+     "trangThai": "Not",
+     "chuThich": "Reset rơle 1KCO3",
+     "viTri": "TỦ LCU5-3 terminal TB-A11\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RESET LOCKOUT 2KCO3 RELAY",
+     "trangThai": "Not",
+     "chuThich": "Reset rơle 2KCO3",
+     "viTri": "TỦ LCU5-3 terminal TB-A11\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RESET LOCKOUT 3KCO3 RELAY",
+     "trangThai": "Not",
+     "chuThich": "Reset rơle 3KCO3",
+     "viTri": "TỦ LCU5-3 terminal TB-A11\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "APR7",
+     "tinHieu": "APR7 RESET LOCKOUT 4KCO3 RELAY",
+     "trangThai": "Not",
+     "chuThich": "Reset rơle 4KCO3",
+     "viTri": "TỦ LCU5-3 terminal TB-A11\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS1) 87BT OPERATED",
+     "trangThai": "Not",
+     "chuThich": "Bảo vệ so lệch thanh cái",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS1) 3Io SUPERVISION",
+     "trangThai": "Not",
+     "chuThich": "Bảo vệ chạm đất dòng thứ tự không",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS1) COMM FAIL",
+     "trangThai": "Not",
+     "chuThich": "Lỗi truyền thông",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS1) RED670 BLOCKED",
+     "trangThai": "Not",
+     "chuThich": "Khóa rơle RED670",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS1) STUB LINE 1 OPERATED",
+     "trangThai": "Not",
+     "chuThich": "Bảo vệ đường dây",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS2) 87BT OPERATED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS2) 3Io SUPERVISION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS2) COMM FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS2) RED670 BLOCKED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "nhom": "APR7",
+     "tinHieu": "APR7(RSS2) STUB LINE 2 OPERATED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-D5\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "APR8",
+     "tinHieu": "APR8 INTERFACE DEVICE 1N ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C5\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "APR8",
+     "tinHieu": "APR8 INTERFACE DEVICE 2N ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C5\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "APR8",
+     "tinHieu": "APR8 INTERFACE DEVICE 3N ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C5\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "APR8",
+     "tinHieu": "APR8 INTERFACE DEVICE 4N ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "TỦ LCU5-3 terminal TB-C5\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "APR8",
+     "tinHieu": "APR8 DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn tủ APR8",
+     "viTri": "TỦ LCU5-3 terminal TB-C6\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "LCU5",
+     "tinHieu": "LCU5 SYNC DEVICE FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "LCU5",
+     "tinHieu": "LCU5 SYNC DEVICE READY",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "LCU5",
+     "tinHieu": "LCU5 DC220V POWER SUPPLY LOST",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "LCU5",
+     "tinHieu": "LCU5 AC220V POWER SUPPLY LOST",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "LCU5",
+     "tinHieu": "SWY PT SWITCHOVER CIRCUIT 24VDC PWR LOST",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "LCU5",
+     "tinHieu": "LCU5 SYSTEM A NO VOLT FROM 1Y3",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "LCU5",
+     "tinHieu": "LCU5 SYSTEM B NO VOLT FROM 1Y4",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    }
+   ]
   }
  ]
 }
