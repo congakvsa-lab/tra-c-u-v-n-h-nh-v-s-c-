@@ -1,7 +1,8 @@
 import { ChiTietTinHieu, KetQuaKhacView } from "./TimChung"
 import { TrangDau } from "./TrangDau"
 import { useEffect, useMemo, useState } from "react"
-import { ArrowLeft, ChevronRight, Search, X, TriangleAlert } from "lucide-react"
+import { ArrowLeft, ChevronRight, Info, Search, X, TriangleAlert } from "lucide-react"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -84,7 +85,17 @@ function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }
   const tong = so.reduce((a, b) => a + b, 0)
   return (
     <div className="flex flex-col gap-1.5">
-      <h3 className="px-1 text-[15px] font-semibold text-[#1E293B]">Phân hệ thiết bị</h3>
+      <h3 className="flex items-center gap-1.5 px-1 text-[15px] font-semibold text-[#1E293B]">
+        Phân hệ thiết bị
+        {tong !== pub.length && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button type="button" aria-label="Vì sao tổng các ô lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#0284C7]"><Info className="size-4" /></button>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-xs">Một số sự cố thuộc hai phân hệ nên tổng các ô ({tong}) lớn hơn số sự cố đã duyệt ({pub.length}).</TooltipContent>
+          </Tooltip>
+        )}
+      </h3>
       <div className={cn("grid gap-2", motHang ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2")}>
         {TO_MAY.map((t, k) => (
           <button key={t.id} type="button" onClick={() => { doiNguCanh(t.id, "tat-ca"); go("tra-cuu") }}
@@ -97,9 +108,6 @@ function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }
           </button>
         ))}
       </div>
-      {tong !== pub.length && (
-        <p className="px-1 text-[12.5px] text-[#64748B]">Một số sự cố thuộc hai phân hệ nên tổng các ô ({tong}) lớn hơn số sự cố đã duyệt ({pub.length}).</p>
-      )}
     </div>
   )
 }

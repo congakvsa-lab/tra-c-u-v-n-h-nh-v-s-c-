@@ -100,7 +100,7 @@ export function AppShell({ config }: { config: AppConfig }) {
       </svg>
     </div>
   )
-  const body = <main className="@container/main flex min-w-0 flex-1 flex-col gap-6 p-4 lg:p-6"><screen.component variant={variant} /></main>
+  const body = <main className="@container/main flex min-w-0 flex-1 flex-col gap-6 p-4 pb-[104px] lg:p-6 lg:pb-[104px]"><screen.component variant={variant} /></main>
 
   // Nút đổi phong cách nằm trên đầu trang để không che nội dung
   const switcher = config.variants.length > 1 && (

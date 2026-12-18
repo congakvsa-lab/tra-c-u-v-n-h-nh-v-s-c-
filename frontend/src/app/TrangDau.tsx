@@ -70,7 +70,7 @@ export function TrangDau({ ds, onPick, dayDu, phanHe }: { ds: Incident[]; onPick
     const veDau = <Button variant="ghost" size="sm" className="self-start" onClick={() => setCheDo(null)}><ArrowLeft />Trang đầu</Button>
     if (cheDo === "gan-day" || cheDo === "moi")
       return (
-        <div className={cn("flex flex-col gap-3", dayDu && "pb-24")}>
+        <div className={cn("flex flex-col gap-3")}>
           {veDau}
           <h2 className="text-[20px] font-bold text-[#0F172A]">{cheDo === "gan-day" ? `Xem gần đây · ${xemHet.length} sự cố` : `Mới duyệt · ${moiHet.length} sự cố gần nhất`}</h2>
           <div className="bg-card flex-1 divide-y rounded-xl border">
@@ -83,7 +83,7 @@ export function TrangDau({ ds, onPick, dayDu, phanHe }: { ds: Incident[]; onPick
       )
     const list = ds.filter((d) => d.muc === cheDo).sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
     return (
-      <div className={cn("flex flex-col gap-3", dayDu && "pb-24")}>
+      <div className={cn("flex flex-col gap-3")}>
         {veDau}
         <h2 className="text-[20px] font-bold text-[#0F172A]">{MUC_LABEL[cheDo]} <span className="text-[15px] font-normal text-[#64748B]">· {list.length} sự cố, mọi phân hệ</span></h2>
         <div className="bg-card flex-1 divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} onClick={() => onPick(i)} />)}</div>
@@ -93,7 +93,7 @@ export function TrangDau({ ds, onPick, dayDu, phanHe }: { ds: Incident[]; onPick
 
   return (
     // chừa chỗ dưới cùng để nút Hỏi đáp không che dòng cuối
-    <div className={cn("flex flex-col gap-6", dayDu && "pb-24")}>
+    <div className={cn("flex flex-col gap-6")}>
       {!dayDu && <h2 className="text-[20px] font-bold text-[#0F172A]">Tra cứu nhanh</h2>}
       <div className="grid gap-3 sm:grid-cols-3">
         {THE.map(({ muc: m, icon: Icon, mau }) => (

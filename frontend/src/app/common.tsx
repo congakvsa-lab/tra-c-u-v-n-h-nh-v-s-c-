@@ -4,7 +4,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
-import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 import { PdfViewer } from "./PdfViewer"
 import { loadTraCuu, useStore } from "./store"
@@ -52,7 +51,11 @@ export function SyncStatus() {
         {online ? "Có kết nối" : "Không có mạng"}
       </span>
       {data && <span>Dữ liệu cập nhật lúc {fmtLuc(data.capNhat)} · {data.suCo.length} sự cố đã duyệt</span>}
-      {loading && <Spinner className="size-3" />}
+      <button type="button" onClick={() => { if (!loading) void loadTraCuu() }} disabled={loading}
+        title={loading ? "Đang tải dữ liệu…" : "Tải lại dữ liệu"} aria-label="Tải lại dữ liệu"
+        className="hover:bg-muted inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-[#64748B] hover:text-[#0284C7] disabled:cursor-default">
+        <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
+      </button>
     </div>
   )
 }
