@@ -45,7 +45,7 @@ function NhanhNhaMay({ nm, dangXem, c }: { nm: (typeof NHA_MAY)[number]; dangXem
   return (
     <SidebarMenuItem>
       <SidebarMenuButton className="cursor-pointer" onClick={doi} aria-expanded={mo}>
-        <span className="flex-1">{nm.ten}</span>
+        <span className="flex-1">{nm.ten.replace(/^Nhà máy /, "")}</span>
         <ChevronRight className={cn("size-4 transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
