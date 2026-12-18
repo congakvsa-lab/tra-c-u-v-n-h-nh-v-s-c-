@@ -111,7 +111,7 @@ export function AppShell({ config }: { config: AppConfig }) {
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 {menu.filter((s) => !s.menuBottom).map((s) => (
-                  <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
+                  <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId && !s.submenu} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                 ))}
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
               {/* Nhóm 2: mục con của màn hình (ví dụ các phân hệ thiết bị), có tiêu đề nhóm nhỏ */}
