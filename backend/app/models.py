@@ -149,7 +149,7 @@ class TinHieu(Base):
     __tablename__ = "tin_hieu"
     id: Mapped[int] = mapped_column(primary_key=True)
     nha_may: Mapped[str] = mapped_column(String(10))  # dn3 | dn4
-    loai: Mapped[str] = mapped_column(String(20))  # ready | trip | phu-dich
+    loai: Mapped[str] = mapped_column(String(20))  # ready | trip | phu-dich | mbt-tram
     tt: Mapped[int] = mapped_column(Integer)
     tin_hieu: Mapped[str] = mapped_column(String(300))
     trang_thai: Mapped[str] = mapped_column(String(50), default="")

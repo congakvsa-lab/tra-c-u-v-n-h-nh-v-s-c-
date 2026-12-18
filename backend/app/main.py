@@ -633,7 +633,7 @@ def bang_tin_hieu(nhaMay: str, loai: str, db: Session = Depends(get_db)):
 
 class TinHieuIn(BaseModel):
     nhaMay: Literal["dn3", "dn4"]
-    loai: Literal["ready", "trip", "phu-dich"]
+    loai: Literal["ready", "trip", "phu-dich", "mbt-tram"]
     tt: int = Field(ge=1, le=100000)
     tinHieu: str
     trangThai: str = ""
@@ -685,7 +685,7 @@ def xoa_tin_hieu(th_id: int, db: Session = Depends(get_db)):
 
 class NguonTHIn(BaseModel):
     nhaMay: Literal["dn3", "dn4"]
-    loai: Literal["ready", "trip", "phu-dich"]
+    loai: Literal["ready", "trip", "phu-dich", "mbt-tram"]
     nguon: str = ""
 
 
@@ -707,7 +707,7 @@ async def _doc_tin_hieu_pdf(file: UploadFile) -> list[dict]:
 
 
 @bs.post("/tin-hieu-nap-xem")
-async def xem_truoc_nap_tin_hieu(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich"] = Form(...),
+async def xem_truoc_nap_tin_hieu(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich", "mbt-tram"] = Form(...),
                                  file: UploadFile = File(...), db: Session = Depends(get_db)):
     """Đọc PDF và so với bảng hiện có (theo số TT), chưa lưu gì"""
     moi = await _doc_tin_hieu_pdf(file)
@@ -716,7 +716,7 @@ async def xem_truoc_nap_tin_hieu(nhaMay: Literal["dn3", "dn4"] = Form(...), loai
 
 
 @bs.post("/tin-hieu-nap")
-async def nap_tin_hieu_pdf(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich"] = Form(...),
+async def nap_tin_hieu_pdf(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich", "mbt-tram"] = Form(...),
                            file: UploadFile = File(...), db: Session = Depends(get_db)):
     """Đọc bảng tín hiệu từ PDF và thay toàn bộ bảng của nhà máy, loại đã chọn"""
     dong = await _doc_tin_hieu_pdf(file)

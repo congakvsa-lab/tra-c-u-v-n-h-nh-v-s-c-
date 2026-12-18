@@ -12,7 +12,7 @@ from app.models import TinHieu
 
 FILE = Path(__file__).with_name("du_lieu_tin_hieu.json")
 NHA_MAY = {"dn3": "Nhà máy Đồng Nai 3", "dn4": "Nhà máy Đồng Nai 4"}
-LOAI = {"ready": "Tín hiệu ready", "trip": "Tín hiệu TRIP", "phu-dich": "Tín hiệu HT phụ dịch"}
+LOAI = {"ready": "Tín hiệu ready", "trip": "Tín hiệu TRIP", "phu-dich": "Tín hiệu HT phụ dịch", "mbt-tram": "Tín hiệu MBT và trạm"}
 
 
 class LoiDoc(Exception):

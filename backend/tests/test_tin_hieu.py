@@ -162,3 +162,11 @@ def test_doc_pdf_kieu_trip():
     assert d[0] == {"tt": 1, "tinHieu": "U1 TRIP", "trangThai": "Not", "chuThich": "Dừng",
                     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 67", "ma": ""}
     assert d[1] == {"tt": 3, "tinHieu": "U1 RJ1A 27 ACTION", "trangThai": "Not", "chuThich": "", "viTri": "", "ma": ""}
+
+
+def test_muc_mbt_tram(client, bs):
+    r = client.get("/api/tin-hieu?nhaMay=dn4&loai=mbt-tram")
+    assert r.status_code == 200 and r.json()["loai"] == "Tín hiệu MBT và trạm" and r.json()["dong"] == []
+    assert bs.post("/api/bien-soan/tin-hieu", json={"nhaMay": "dn3", "loai": "mbt-tram", "tt": 1, "tinHieu": "T1 87T ACTION",
+                                                     "trangThai": "", "chuThich": "", "viTri": "", "ma": ""}).status_code == 200
+    assert len(client.get("/api/tin-hieu?nhaMay=dn3&loai=mbt-tram").json()["dong"]) == 1

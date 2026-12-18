@@ -14,7 +14,7 @@ import { go } from "@/shell/types"
 import { api } from "./api"
 
 export const NHA_MAY = [{ id: "dn3", ten: "Nhà máy Đồng Nai 3" }, { id: "dn4", ten: "Nhà máy Đồng Nai 4" }] as const
-export const LOAI_TH = [{ id: "ready", ten: "Tín hiệu ready" }, { id: "trip", ten: "Tín hiệu TRIP" }, { id: "phu-dich", ten: "Tín hiệu HT phụ dịch" }] as const
+export const LOAI_TH = [{ id: "ready", ten: "Tín hiệu ready" }, { id: "trip", ten: "Tín hiệu TRIP" }, { id: "phu-dich", ten: "Tín hiệu HT phụ dịch" }, { id: "mbt-tram", ten: "Tín hiệu MBT và trạm" }] as const
 
 type Chon = { nhaMay: string; loai: string }
 const KHOA = "tin-hieu-chon"
