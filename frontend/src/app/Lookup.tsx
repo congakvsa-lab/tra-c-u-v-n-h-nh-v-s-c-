@@ -1,7 +1,7 @@
 import { ChiTietTinHieu, KetQuaKhacView } from "./TimChung"
 import { TrangDau } from "./TrangDau"
 import { useEffect, useMemo, useState } from "react"
-import { ArrowLeft, Search, X, TriangleAlert } from "lucide-react"
+import { ArrowLeft, ChevronRight, Search, X, TriangleAlert } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -77,22 +77,29 @@ export function TraCuuMenuItem() {
 /** Cột trái ở dạng tổng quan: 4 ô phân hệ có số sự cố, bấm để vào phân hệ */
 function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }) {
   const s = useStore()
+  const so = TO_MAY.map((t) => {
+    const he = new Set((s.data?.heThong ?? []).filter((h) => h.thuoc === t.id).map((h) => h.id))
+    return pub.filter((i) => i.heThong.some((h) => he.has(h))).length
+  })
+  const tong = so.reduce((a, b) => a + b, 0)
   return (
     <div className="flex flex-col gap-1.5">
       <h3 className="px-1 text-[15px] font-semibold text-[#1E293B]">Phân hệ thiết bị</h3>
       <div className={cn("grid gap-2", motHang ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2")}>
-        {TO_MAY.map((t) => {
-          const he = new Set((s.data?.heThong ?? []).filter((h) => h.thuoc === t.id).map((h) => h.id))
-          const so = pub.filter((i) => i.heThong.some((h) => he.has(h))).length
-          return (
-            <button key={t.id} type="button" onClick={() => { doiNguCanh(t.id, "tat-ca"); go("tra-cuu") }}
-              className="bg-card hover:border-[#7DD3FC] hover:bg-[#F0F9FF] flex cursor-pointer items-baseline justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-colors">
-              <span className="text-[14.5px] font-semibold text-[#0F172A]">{t.label}</span>
-              <span className="text-[13px] text-[#64748B]"><b className="text-[17px] font-bold text-[#0284C7] tabular-nums">{so}</b> sự cố</span>
-            </button>
-          )
-        })}
+        {TO_MAY.map((t, k) => (
+          <button key={t.id} type="button" onClick={() => { doiNguCanh(t.id, "tat-ca"); go("tra-cuu") }}
+            className="bg-card group flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0284C7] hover:shadow-md">
+            <span className="text-[14.5px] font-semibold text-[#0F172A]">{t.label}</span>
+            <span className="flex items-center gap-1.5 text-[13px] text-[#64748B]">
+              <span><b className="text-[17px] font-bold text-[#0284C7] tabular-nums">{so[k]}</b> sự cố</span>
+              <ChevronRight className="size-4 text-[#94A3B8] group-hover:text-[#0284C7]" />
+            </span>
+          </button>
+        ))}
       </div>
+      {tong !== pub.length && (
+        <p className="px-1 text-[12.5px] text-[#64748B]">Một số sự cố thuộc hai phân hệ nên tổng các ô ({tong}) lớn hơn số sự cố đã duyệt ({pub.length}).</p>
+      )}
     </div>
   )
 }
@@ -124,7 +131,7 @@ function SearchBox() {
   const { query, tongQuan } = useStore()
   return (
     <div className="flex flex-col gap-2">
-      <InputGroup className="h-12">
+      <InputGroup className="h-12 bg-white focus-within:border-[#0284C7]! focus-within:ring-0! focus-within:shadow-[0_0_0_1px_#0284C7]">
         <InputGroupAddon><Search /></InputGroupAddon>
         <InputGroupInput id="o-tim-tra-cuu" autoFocus={tongQuan && !!query}
           onFocus={(e) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n) }} className="text-base" placeholder="Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" value={query} onChange={(e) => set({ query: e.target.value })} />
