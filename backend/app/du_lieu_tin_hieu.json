@@ -2597,7 +2597,7 @@
      "ma": "X57"
     },
     {
-     "tt": null,
+     "tt": 1,
      "nhom": "Dầu van chính",
      "tinHieu": "Power fault",
      "trangThai": "Not",
@@ -2606,7 +2606,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 2,
      "nhom": "Dầu van chính",
      "tinHieu": "PLC failure alarm",
      "trangThai": "Not",
@@ -2615,7 +2615,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 3,
      "nhom": "Dầu van chính",
      "tinHieu": "Integrate alarm",
      "trangThai": "Not",
@@ -2624,7 +2624,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 4,
      "nhom": "Dầu van chính",
      "tinHieu": "Oil pressure low (BTFLY VLV SYS pressure low alarm)",
      "trangThai": "Not",
@@ -2633,7 +2633,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 5,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV SYS pressure high alarm",
      "trangThai": "Not",
@@ -2642,7 +2642,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 6,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV oil level low alarm",
      "trangThai": "Not",
@@ -2651,7 +2651,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 7,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV oil level high alarm",
      "trangThai": "Not",
@@ -2660,7 +2660,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 8,
      "nhom": "Dầu van chính",
      "tinHieu": "Oil pressure abnormal",
      "trangThai": "Not",
@@ -2669,7 +2669,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 9,
      "nhom": "Dầu van chính",
      "tinHieu": "Open inlet valve failure",
      "trangThai": "Not",
@@ -2678,7 +2678,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 10,
      "nhom": "Dầu van chính",
      "tinHieu": "Close inlet valve failure",
      "trangThai": "Not",
@@ -2687,7 +2687,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 11,
      "nhom": "Dầu van chính",
      "tinHieu": "Differential pressure normal",
      "trangThai": "Not",
@@ -2696,7 +2696,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 12,
      "nhom": "Dầu van chính",
      "tinHieu": "1# pump running",
      "trangThai": "Not",
@@ -2705,7 +2705,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 13,
      "nhom": "Dầu van chính",
      "tinHieu": "1# pump fault",
      "trangThai": "Not",
@@ -2714,7 +2714,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 14,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV 1# pump power down",
      "trangThai": "",
@@ -2723,7 +2723,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 15,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV 1# pump start failure",
      "trangThai": "",
@@ -2732,7 +2732,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 16,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV PMP 1 run continuously 15 min (prot)",
      "trangThai": "",
@@ -2741,7 +2741,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 17,
      "nhom": "Dầu van chính",
      "tinHieu": "2# pump running",
      "trangThai": "Not",
@@ -2750,7 +2750,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 18,
      "nhom": "Dầu van chính",
      "tinHieu": "2# pump fault",
      "trangThai": "Not",
@@ -2759,7 +2759,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 19,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV 2# pump power down",
      "trangThai": "Not",
@@ -2768,7 +2768,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 20,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV 2# pump start failure",
      "trangThai": "",
@@ -2777,7 +2777,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 21,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV PMP 2 run continuously 15 min (prot)",
      "trangThai": "",
@@ -2786,7 +2786,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 22,
      "nhom": "Dầu van chính",
      "tinHieu": "Remote control mode",
      "trangThai": "",
@@ -2795,7 +2795,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 23,
      "nhom": "Dầu van chính",
      "tinHieu": "local control mode",
      "trangThai": "",
@@ -2804,7 +2804,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 24,
      "nhom": "Dầu van chính",
      "tinHieu": "Inlet valve fully opened",
      "trangThai": "Not",
@@ -2813,7 +2813,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 25,
      "nhom": "Dầu van chính",
      "tinHieu": "Inlet valve fully closed",
      "trangThai": "Not",
@@ -2822,7 +2822,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 26,
      "nhom": "Dầu van chính",
      "tinHieu": "By-pass valve fully opened",
      "trangThai": "Not",
@@ -2831,7 +2831,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 27,
      "nhom": "Dầu van chính",
      "tinHieu": "By-pass valve fully closed",
      "trangThai": "Not",
@@ -2840,7 +2840,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 28,
      "nhom": "Dầu van chính",
      "tinHieu": "Inlet valve servomotor locking device engaged",
      "trangThai": "Not",
@@ -2849,7 +2849,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 29,
      "nhom": "Dầu van chính",
      "tinHieu": "Inlet valve servomotor locking device disengaged",
      "trangThai": "Not",
@@ -2858,7 +2858,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 30,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV 1# DC24V power down",
      "trangThai": "Not",
@@ -2867,7 +2867,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 31,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV 2# DC24V power down",
      "trangThai": "Not",
@@ -2876,7 +2876,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 32,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV DC220V power down",
      "trangThai": "Not",
@@ -2885,7 +2885,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 33,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV SYS pressure sensor fault",
      "trangThai": "Not",
@@ -2894,7 +2894,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 34,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV hydraulic lockup cast into",
      "trangThai": "Not",
@@ -2903,7 +2903,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 35,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV hydraulic lockup cast out",
      "trangThai": "",
@@ -2912,7 +2912,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 36,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV the service seal throw-in",
      "trangThai": "Not",
@@ -2921,7 +2921,7 @@
      "ma": ""
     },
     {
-     "tt": null,
+     "tt": 37,
      "nhom": "Dầu van chính",
      "tinHieu": "BTFLY VLV the service seal throw-out",
      "trangThai": "",
@@ -2931,7 +2931,7 @@
     },
     {
      "tt": 1,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "Governor error",
      "trangThai": "Not",
      "chuThich": "Hệ thống điều tốc báo lỗi",
@@ -2940,7 +2940,7 @@
     },
     {
      "tt": 2,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "Governor speed signal error",
      "trangThai": "Not",
      "chuThich": "Báo lỗi tín hiệu tốc độ",
@@ -2949,7 +2949,7 @@
     },
     {
      "tt": 3,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "AC power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn AC báo lỗi",
@@ -2958,7 +2958,7 @@
     },
     {
      "tt": 4,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "DC power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn DC báo lỗi",
@@ -2967,7 +2967,7 @@
     },
     {
      "tt": 5,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "Governor filter differential jam",
      "trangThai": "Not",
      "chuThich": "Bộ lọc hệ thống điều tốc bị nghẹt tắc",
@@ -2976,7 +2976,7 @@
     },
     {
      "tt": 6,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "Gov shutdown position contact of governor",
      "trangThai": "Not",
      "chuThich": "Vị trí dừng hệ thống điều tốc",
@@ -2985,7 +2985,7 @@
     },
     {
      "tt": 7,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "Governor main valve out of control",
      "trangThai": "Not",
      "chuThich": "Van phân phối chính không điều chỉnh được",
@@ -2994,7 +2994,7 @@
     },
     {
      "tt": 8,
-     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "nhom": "Điều tốc",
      "tinHieu": "Governor major fault",
      "trangThai": "Not",
      "chuThich": "Lỗi nặng hệ thống điều tốc",
@@ -3002,8 +3002,8 @@
      "ma": ""
     },
     {
-     "tt": 1,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 9,
+     "nhom": "Điều tốc",
      "tinHieu": "Sub tank oil-water mixed",
      "trangThai": "Not",
      "chuThich": "Báo lỗi nước lẩn trong dầu tại thùng dầu",
@@ -3011,8 +3011,8 @@
      "ma": ""
     },
     {
-     "tt": 2,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 10,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil power fault",
      "trangThai": "Not",
      "chuThich": "Nguồn hệ thống dầu điều tốc báo lỗi",
@@ -3020,8 +3020,8 @@
      "ma": ""
     },
     {
-     "tt": 3,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 11,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil plc fault",
      "trangThai": "Not",
      "chuThich": "PLC hệ thống dầu điều tốc báo lỗi",
@@ -3029,8 +3029,8 @@
      "ma": ""
     },
     {
-     "tt": 4,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 12,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil integrate fault",
      "trangThai": "Not",
      "chuThich": "Báo lỗi hệ thống dầu điều tốc",
@@ -3038,8 +3038,8 @@
      "ma": ""
     },
     {
-     "tt": 5,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 13,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil pressure low",
      "trangThai": "Not",
      "chuThich": "Báo lỗi áp lực dầu thấp",
@@ -3047,8 +3047,8 @@
      "ma": ""
     },
     {
-     "tt": 6,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 14,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil level abnormal",
      "trangThai": "Not",
      "chuThich": "Báo lỗi mức dầu bất thường",
@@ -3056,8 +3056,8 @@
      "ma": ""
     },
     {
-     "tt": 7,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 15,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil tank oil-water mixed",
      "trangThai": "Not",
      "chuThich": "Báo lỗi nước lẩn trong dầu tại thùng dầu",
@@ -3065,8 +3065,8 @@
      "ma": ""
     },
     {
-     "tt": 8,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 16,
+     "nhom": "Điều tốc",
      "tinHieu": "Automatic device for air admission action",
      "trangThai": "Not",
      "chuThich": "Nạp khí tự động cho thùng dầu áp lực",
@@ -3074,8 +3074,8 @@
      "ma": ""
     },
     {
-     "tt": 9,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 17,
+     "nhom": "Điều tốc",
      "tinHieu": "1# pump fault",
      "trangThai": "Not",
      "chuThich": "Bơm dầu số 1 báo lỗi",
@@ -3083,8 +3083,8 @@
      "ma": ""
     },
     {
-     "tt": 10,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 18,
+     "nhom": "Điều tốc",
      "tinHieu": "2# pump fault",
      "trangThai": "Not",
      "chuThich": "Bơm dầu số 2 báo lỗi",
@@ -3092,8 +3092,8 @@
      "ma": ""
     },
     {
-     "tt": 11,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 19,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil leak pump fault",
      "trangThai": "Not",
      "chuThich": "Bơm dầu rỉ báo lỗi",
@@ -3101,8 +3101,8 @@
      "ma": ""
     },
     {
-     "tt": 12,
-     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tt": 20,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov oil filter pump fault",
      "trangThai": "Not",
      "chuThich": "Bơm lọc dầu báo lỗi",
@@ -3110,8 +3110,8 @@
      "ma": ""
     },
     {
-     "tt": 1,
-     "nhom": "Điều tốc – MODBUS",
+     "tt": 21,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov residual voltage fault",
      "trangThai": "Not",
      "chuThich": "",
@@ -3119,8 +3119,8 @@
      "ma": ""
     },
     {
-     "tt": 2,
-     "nhom": "Điều tốc – MODBUS",
+     "tt": 22,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov fluted disc fault",
      "trangThai": "Not",
      "chuThich": "",
@@ -3128,8 +3128,8 @@
      "ma": ""
     },
     {
-     "tt": 3,
-     "nhom": "Điều tốc – MODBUS",
+     "tt": 23,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov wicket gate feedback fault",
      "trangThai": "Not",
      "chuThich": "",
@@ -3137,8 +3137,8 @@
      "ma": ""
     },
     {
-     "tt": 4,
-     "nhom": "Điều tốc – MODBUS",
+     "tt": 24,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov active power feedback fault",
      "trangThai": "Not",
      "chuThich": "",
@@ -3146,8 +3146,8 @@
      "ma": ""
     },
     {
-     "tt": 5,
-     "nhom": "Điều tốc – MODBUS",
+     "tt": 25,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov water head signal fault",
      "trangThai": "Not",
      "chuThich": "",
@@ -3155,8 +3155,8 @@
      "ma": ""
     },
     {
-     "tt": 6,
-     "nhom": "Điều tốc – MODBUS",
+     "tt": 26,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov net frequency fault",
      "trangThai": "Not",
      "chuThich": "",
@@ -3164,8 +3164,8 @@
      "ma": ""
     },
     {
-     "tt": 7,
-     "nhom": "Điều tốc – MODBUS",
+     "tt": 27,
+     "nhom": "Điều tốc",
      "tinHieu": "Gov module fault",
      "trangThai": "Not",
      "chuThich": "",
@@ -3187,7 +3187,7 @@
      "tinHieu": "Aux. Equip.C. cubicle AC220V Power supply lost",
      "trangThai": "Not",
      "chuThich": "Lỗi nguồn 220 VAC tủ điều khiển thiết bị phụ",
-     "viTri": "TỦ LCU13-1 terminal TB-A05\ntách chân 10",
+     "viTri": "TỦ LCU3-1 terminal TB-A05\ntách chân 10",
      "ma": ""
     },
     {
@@ -3223,7 +3223,7 @@
      "tinHieu": "PLC fault",
      "trangThai": "Not",
      "chuThich": "Lỗi PLC hệ thống khí hạ áp",
-     "viTri": "TỦ LCU13-1 terminal TB-A06\ntách chân 4",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 4",
      "ma": ""
     },
     {
