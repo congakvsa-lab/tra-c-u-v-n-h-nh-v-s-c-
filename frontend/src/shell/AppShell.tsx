@@ -110,7 +110,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             <SidebarContent className="relative z-10 pb-28">
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
-                {menu.filter((s) => !s.menuBottom).map((s) => (
+                {menu.filter((s) => !s.menuBottom).map((s) => s.menuItem ? <s.menuItem key={s.id} /> : (
                   <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId && !s.submenu} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                 ))}
               </SidebarMenu></SidebarGroupContent></SidebarGroup>

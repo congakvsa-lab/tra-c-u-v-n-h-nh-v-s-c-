@@ -12,7 +12,7 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui
 import { go, type ScreenProps } from "@/shell/types"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
-import { getState, loadTraCuu, openIncident, pick, set, unpick, useStore, useTraCuu } from "./store"
+import { getState, loadTraCuu, openIncident, pick, set, unpick, useStore, useTraCuu, veTongQuan } from "./store"
 import { MUC_LABEL, MUC_ORDER, type Incident, type Muc, type ToMay } from "./types"
 import { IncidentRow, SyncBar } from "./common"
 import { IncidentView } from "./IncidentView"
@@ -39,7 +39,7 @@ function doiNguCanh(toMay: ToMay, loc: Muc | "tat-ca") {
   const cur = data?.suCo.find((x) => x.id === id)
   const he = cur && (loc === "tat-ca" || cur.muc === loc) ? data?.heThong.find((h) => h.thuoc === toMay && cur.heThong.includes(h.id)) : undefined
   if (cur && !he) unpick()
-  set({ toMay, loc, heThong: he?.id ?? null, query: "" })
+  set({ toMay, loc, heThong: he?.id ?? null, query: "", tongQuan: false })
 }
 
 /** Ba mục con của "Tra cứu" trên menu trái: bấm mục nào thì danh sách hệ thống của nhóm đó hiện ở trang Tra cứu */
@@ -51,12 +51,46 @@ export function LookupSubmenu() {
     <SidebarMenu>
       {TO_MAY.map((t) => (
         <SidebarMenuItem key={t.id}>
-          <SidebarMenuButton isActive={dangTraCuu && s.toMay === t.id} className="cursor-pointer" onClick={() => { doiNguCanh(t.id, s.loc); go("tra-cuu"); void loadTraCuu() }}>
+          <SidebarMenuButton isActive={dangTraCuu && !s.tongQuan && s.toMay === t.id} className="cursor-pointer" onClick={() => { doiNguCanh(t.id, s.loc); go("tra-cuu"); void loadTraCuu() }}>
             <span>{t.label}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
+  )
+}
+
+/** Mục "Tra cứu" trên menu: sáng khi trang Tra cứu đang ở dạng tổng quan; bấm thì về tổng quan */
+export function TraCuuMenuItem() {
+  const s = useStore()
+  const dangTraCuu = ["", "tra-cuu", "su-co"].includes(location.hash.slice(1))
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton isActive={dangTraCuu && s.tongQuan} onClick={veTongQuan}><Search /><span>Tra cứu</span></SidebarMenuButton>
+    </SidebarMenuItem>
+  )
+}
+
+/** Cột trái ở dạng tổng quan: 4 ô phân hệ có số sự cố, bấm để vào phân hệ */
+function TongQuanPhanHe({ pub }: { pub: Incident[] }) {
+  const s = useStore()
+  return (
+    <div className="flex flex-col gap-2">
+      <h2 className="text-lg font-bold text-foreground">Phân hệ thiết bị</h2>
+      <div className="grid grid-cols-2 gap-3">
+        {TO_MAY.map((t) => {
+          const he = new Set((s.data?.heThong ?? []).filter((h) => h.thuoc === t.id).map((h) => h.id))
+          const so = pub.filter((i) => i.heThong.some((h) => he.has(h))).length
+          return (
+            <button key={t.id} type="button" onClick={() => { doiNguCanh(t.id, "tat-ca"); go("tra-cuu") }}
+              className="bg-card hover:border-[#7DD3FC] hover:bg-[#F0F9FF] flex cursor-pointer flex-col items-start gap-1 rounded-xl border px-4 py-4 text-left transition-colors">
+              <span className="text-[16px] font-semibold text-[#0F172A]">{t.label}</span>
+              <span className="text-[13.5px] text-[#64748B]"><b className="text-[22px] font-bold text-[#0284C7] tabular-nums">{so}</b> sự cố · {he.size} hệ thống</span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
@@ -88,7 +122,7 @@ function SearchBox() {
     <div className="flex flex-col gap-2">
       <InputGroup className="h-12">
         <InputGroupAddon><Search /></InputGroupAddon>
-        <InputGroupInput className="text-base" placeholder="Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" value={query} onChange={(e) => set({ query: e.target.value })} />
+        <InputGroupInput id="o-tim-tra-cuu" className="text-base" placeholder="Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
     </div>
@@ -165,6 +199,7 @@ export function Lookup({ variant }: ScreenProps) {
         <KetQuaKhacView q={s.query} />
       </div>
     )
+  else if (s.tongQuan) left = <TongQuanPhanHe pub={pub} />
   else
     left = (
       <>
