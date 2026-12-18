@@ -85,10 +85,10 @@ export function TinHieuMenu() {
 type DongTH = { tt: number; tinHieu: string; trangThai: string; chuThich: string; viTri: string; ma?: string }
 type BangTH = { nhaMay: string; loai: string; nguon: string | null; dong: DongTH[] }
 
-const bo = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
+export const bo = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
 
 /** Tô sáng chỗ khớp ô tìm (gõ có dấu hay không dấu đều được) */
-function Hl({ t, k }: { t: string; k: string }) {
+export function Hl({ t, k }: { t: string; k: string }) {
   if (!k || !t) return <>{t}</>
   const f = [...t].map((c) => bo(c).charAt(0) || c).join("")
   const out: React.ReactNode[] = []
@@ -103,7 +103,7 @@ function Hl({ t, k }: { t: string; k: string }) {
 }
 
 /** Vị trí làm: phần tủ (lặp lại nhiều) màu xám, phần thay đổi giữa các dòng (terminal, chân) màu đậm */
-function ViTri({ s, k }: { s: string; k: string }) {
+export function ViTri({ s, k }: { s: string; k: string }) {
   if (!s) return null
   const [dau, ...con] = s.split("\n")
   const m = dau.match(/^(TỦ\s+\S+)\s+te?rminal\s+(\S+)\s*$/)
@@ -117,12 +117,23 @@ function ViTri({ s, k }: { s: string; k: string }) {
 }
 
 /** Chép chữ vào bộ nhớ tạm; trang mở qua địa chỉ mạng nội bộ (http) không dùng được cách mới thì dùng cách cũ */
-async function chep(x: string) {
+export async function chep(x: string) {
   try { await navigator.clipboard.writeText(x) } catch {
     const t = document.createElement("textarea"); t.value = x; t.style.position = "fixed"; t.style.opacity = "0"
     document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove()
   }
   toast.success(`Đã chép mã ${x}`)
+}
+
+/** Trạng thái dạng nhãn; ô trống ghi "—" để biết là cố ý để trống */
+export function TrangThai({ t, k }: { t: string; k: string }) {
+  if (!t) return <span className="text-[#94A3B8]" title="Tài liệu gốc để trống">—</span>
+  return <span title={t === "Not" ? "Not: tín hiệu tác động ngược (báo khi mất tiếp điểm)" : undefined} className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[12px] font-medium text-[#0369A1]"><Hl t={t} k={k} /></span>
+}
+
+/** Mã dạng ô nền nhạt, bấm để chép */
+export function MaChip({ ma, k, className }: { ma: string; k: string; className?: string }) {
+  return <button type="button" title="Bấm để chép mã" onClick={() => void chep(ma)} className={`cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC] ${className ?? "text-[12.5px]"}`}><Hl t={ma} k={k} /></button>
 }
 
 export function TinHieu() {
@@ -204,10 +215,10 @@ export function TinHieu() {
                 <tr key={d.tt} className="border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]">
                   <td className="py-1.5 pr-2 pl-2 text-right text-[#64748B] tabular-nums"><Hl t={String(d.tt)} k={k} /></td>
                   <td className="px-3 py-1.5 font-semibold text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
-                  <td className="px-2 py-1.5 text-center">{d.trangThai && <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[12px] font-medium text-[#0369A1]"><Hl t={d.trangThai} k={k} /></span>}</td>
+                  <td className="px-2 py-1.5 text-center"><TrangThai t={d.trangThai} k={k} /></td>
                   <td className="px-3 py-1.5"><Hl t={d.chuThich} k={k} /></td>
                   <td className="px-3 py-1.5"><ViTri s={d.viTri} k={k} /></td>
-                  {coMa && <td className="px-2 py-1.5 text-center">{d.ma && <button type="button" title="Bấm để chép mã" onClick={() => void chep(d.ma!)} className="cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC]"><Hl t={d.ma} k={k} /></button>}</td>}
+                  {coMa && <td className="px-2 py-1.5 text-center">{d.ma && <MaChip ma={d.ma} k={k} />}</td>}
                 </tr>
               ))}
               {khop.length === 0 && <tr><td colSpan={coMa ? 6 : 5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp "{q}".</td></tr>}

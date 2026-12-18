@@ -1,6 +1,6 @@
 // Thẻ "Tín hiệu" trong Biên soạn (cần PIN): chọn nhà máy và loại tín hiệu; thêm, sửa, xóa từng dòng; nạp cả bảng từ file PDF
-import { useEffect, useRef, useState } from "react"
-import { FileUp, Pencil, Plus, Trash2 } from "lucide-react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { FileUp, Pencil, Plus, Search, Trash2, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -9,11 +9,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
-import { LOAI_TH, NHA_MAY } from "./TinHieu"
+import { Hl, LOAI_TH, MaChip, NHA_MAY, TrangThai, ViTri, bo } from "./TinHieu"
 
 type Dong = { id: number; nhaMay: string; loai: string; tt: number; tinHieu: string; trangThai: string; chuThich: string; viTri: string; ma: string }
 type Bang = { nhaMay: string; loai: string; nguon: string | null; dong: Dong[] }
@@ -53,10 +53,28 @@ export function TinHieuBienSoan() {
   const [dang, setDang] = useState(false)
   const [loiLuu, setLoiLuu] = useState<string | null>(null)
   const chonFile = useRef<HTMLInputElement>(null)
+  const [q, setQ] = useState("")
+  const thanh = useRef<HTMLDivElement>(null)
+  const khung = useRef<HTMLDivElement>(null)
+  const [cao, setCao] = useState(56)
+  useEffect(() => {
+    const el = thanh.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setCao(el.offsetHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [bang])
+  useEffect(() => { if (sua) khung.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }) }, [sua?.id, sua === null])
+  const k = bo(q.trim())
+  const khop = useMemo(() => {
+    if (!bang) return []
+    if (!k) return bang.dong
+    return bang.dong.filter((d) => bo(`${d.tt} ${d.tinHieu} ${d.trangThai} ${d.chuThich} ${d.viTri} ${d.ma}`).includes(k))
+  }, [bang, k])
 
   useEffect(() => {
     let song = true
-    setBang(null); setLoi(null); setSua(null)
+    setBang(null); setLoi(null); setSua(null); setQ("")
     api<Bang>(`/tin-hieu?nhaMay=${nm}&loai=${loai}`).then((b) => { if (song) { setBang(b); setNguon(b.nguon ?? "") } }, (e: Error) => { if (song) setLoi(e.message) })
     return () => { song = false }
   }, [nm, loai, lan])
@@ -123,7 +141,7 @@ export function TinHieuBienSoan() {
   }
 
   return (
-    <Card>
+    <Card className="overflow-visible">
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <CardTitle className="text-base">Bảng tín hiệu tổ máy</CardTitle>
@@ -136,7 +154,7 @@ export function TinHieuBienSoan() {
           <NativeSelect aria-label="Loại tín hiệu" value={loai} onChange={(e) => setLoai(e.target.value)}>
             {LOAI_TH.map((x) => <NativeSelectOption key={x.id} value={x.id}>{x.ten}</NativeSelectOption>)}
           </NativeSelect>
-          <Button variant="outline" disabled={!bang} onClick={() => { setLoiLuu(null); setSua({ id: null, tt: ttMoi(), tinHieu: "", trangThai: "Not", chuThich: "", viTri: "", ma: "" }) }}><Plus className="size-4" />Thêm dòng</Button>
+          <Button disabled={!bang} onClick={() => { setLoiLuu(null); setSua({ id: null, tt: ttMoi(), tinHieu: "", trangThai: "Not", chuThich: "", viTri: "", ma: "" }) }}><Plus className="size-4" />Thêm dòng</Button>
           <Button variant="outline" disabled={!bang} onClick={() => chonFile.current?.click()}><FileUp className="size-4" />Nạp từ file PDF</Button>
           <input ref={chonFile} type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void chon(f) }} />
         </div>
@@ -149,11 +167,13 @@ export function TinHieuBienSoan() {
             <div className="flex flex-wrap items-end gap-2">
               <label className="min-w-[280px] flex-1 space-y-1"><span className="block text-[13px]">Tài liệu nguồn (hiện dưới tiêu đề trang tra cứu)</span>
                 <Input value={nguon} onChange={(e) => setNguon(e.target.value)} placeholder="Ví dụ Nhà máy Đồng Nai 3. Ready.pdf" /></label>
-              <Button variant="outline" onClick={() => void luuNguon()} disabled={nguon.trim() === (bang.nguon ?? "")}>Lưu tên tài liệu</Button>
+              {nguon.trim() === (bang.nguon ?? "")
+                ? <span className="text-muted-foreground pb-2.5 text-[13px]">Đã lưu</span>
+                : <Button onClick={() => void luuNguon()}>Lưu tên tài liệu</Button>}
             </div>
 
             {sua && (
-              <div className="bg-muted/40 grid gap-3 rounded-md border p-3 sm:grid-cols-[100px_1fr_140px]">
+              <div ref={khung} className="bg-muted/40 grid scroll-mt-4 gap-3 rounded-md border p-3 sm:grid-cols-[100px_1fr_140px]">
                 <p className="font-semibold sm:col-span-3">{sua.id ? `Sửa tín hiệu TT ${sua.tt}` : "Thêm tín hiệu mới"} · {tenBang}</p>
                 <label className="space-y-1"><span className="block text-[13px]">TT</span><Input inputMode="numeric" value={sua.tt} onChange={(e) => setSua({ ...sua, tt: e.target.value.replace(/\D/g, "") })} /></label>
                 <label className="space-y-1"><span className="block text-[13px]">Tín hiệu đáp ứng</span><Input value={sua.tinHieu} onChange={(e) => setSua({ ...sua, tinHieu: e.target.value })} placeholder="Ví dụ GCB open" /></label>
@@ -170,29 +190,39 @@ export function TinHieuBienSoan() {
               </div>
             )}
 
-            <p className="text-[15px] font-semibold">{tenBang} <span className="text-muted-foreground font-normal">· {bang.dong.length} tín hiệu</span></p>
+            <div ref={thanh} className="bg-card sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
+              <p className="text-[15px] font-semibold">{tenBang} <span className={cn("font-normal", k ? "text-[#0369A1]" : "text-muted-foreground")}>· {k ? `${khop.length} / ${bang.dong.length}` : bang.dong.length} tín hiệu</span></p>
+              <InputGroup className="ml-auto h-9 max-w-sm min-w-[240px] flex-1 bg-white">
+                <InputGroupAddon><Search /></InputGroupAddon>
+                <InputGroupInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm dòng cần sửa: TT, tên, mã, TB-C9…" />
+                {q && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-xs" onClick={() => setQ("")} aria-label="Xóa ô tìm"><X /></InputGroupButton></InputGroupAddon>}
+              </InputGroup>
+            </div>
             {bang.dong.length === 0
-              ? <p className="text-muted-foreground py-6 text-center">Bảng này chưa có tín hiệu. Bấm "Nạp từ file PDF" hoặc "Thêm dòng".</p>
+              ? <p className="text-muted-foreground py-6 text-center">Bảng này chưa có tín hiệu. Bấm "Thêm dòng" hoặc "Nạp từ file PDF".</p>
               : (
-                <Table className="table-fixed">
-                  <TableHeader><TableRow><TableHead className="w-10 text-right">TT</TableHead><TableHead className="w-[22%]">Tín hiệu đáp ứng</TableHead><TableHead className="w-[76px]">Trạng thái</TableHead><TableHead className="w-[22%]">Chú thích</TableHead><TableHead>Vị trí làm</TableHead><TableHead className="w-20">Mã</TableHead><TableHead className="w-[88px]" /></TableRow></TableHeader>
-                  <TableBody>
-                    {bang.dong.map((d) => (
-                      <TableRow key={d.id} className={cn("[&>td]:align-top", sua?.id === d.id && "bg-muted")}>
-                        <TableCell className="text-muted-foreground text-right">{d.tt}</TableCell>
-                        <TableCell className="font-medium whitespace-normal break-words">{d.tinHieu}</TableCell>
-                        <TableCell>{d.trangThai}</TableCell>
-                        <TableCell className="whitespace-normal break-words">{d.chuThich}</TableCell>
-                        <TableCell className="whitespace-pre-line break-words">{d.viTri}</TableCell>
-                        <TableCell className="font-mono text-[12.5px]">{d.ma}</TableCell>
-                        <TableCell className="py-1 text-right whitespace-nowrap">
-                          <Button variant="ghost" size="icon" className="size-8" aria-label="Sửa" onClick={() => { setLoiLuu(null); setSua(tuDong(d)) }}><Pencil className="size-4" /></Button>
-                          <Button variant="ghost" size="icon" className="text-muted-foreground/60 hover:bg-[#FEE2E2] hover:text-[#B91C1C] ml-1 size-8" aria-label={`Xóa ${tenDong(d)}`} title="Xóa dòng này" onClick={() => setXoa(d)}><Trash2 className="size-4" /></Button>
-                        </TableCell>
-                      </TableRow>
+                <table className="w-full table-fixed text-left text-[15px] leading-[1.45]">
+                  <thead className="sticky z-10 text-[13px] text-[#1E3A8A] [&_th]:bg-[#EFF6FF] [&_th]:py-2 [&_th]:font-semibold [&_th]:shadow-[inset_0_-1px_0_#BFDBFE]" style={{ top: cao }}>
+                    <tr><th className="w-11 pr-2 text-right">TT</th><th className="w-[22%] px-3">Tín hiệu đáp ứng</th><th className="w-[84px] px-2 text-center">Trạng thái</th><th className="w-[22%] px-3">Chú thích</th><th className="px-3">Vị trí làm</th><th className="w-[84px] px-2 text-center">Mã</th><th className="w-[84px]" /></tr>
+                  </thead>
+                  <tbody className="text-[#334155]">
+                    {khop.map((d) => (
+                      <tr key={d.id} className={cn("border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]", sua?.id === d.id && "bg-[#E0F2FE]")}>
+                        <td className="py-1.5 pr-2 text-right text-[#64748B] tabular-nums"><Hl t={String(d.tt)} k={k} /></td>
+                        <td className="px-3 py-1.5 font-semibold break-words text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
+                        <td className="px-2 py-1.5 text-center"><TrangThai t={d.trangThai} k={k} /></td>
+                        <td className="px-3 py-1.5 break-words"><Hl t={d.chuThich} k={k} /></td>
+                        <td className="px-3 py-1.5 break-words"><ViTri s={d.viTri} k={k} /></td>
+                        <td className="px-2 py-1.5 text-center">{d.ma ? <MaChip ma={d.ma} k={k} className="text-[14px]" /> : <span className="text-[#94A3B8]">—</span>}</td>
+                        <td className="py-0.5 text-right whitespace-nowrap">
+                          <Button variant="ghost" size="icon" className="size-8" aria-label="Sửa" title="Sửa dòng này" onClick={() => { setLoiLuu(null); setSua(tuDong(d)) }}><Pencil className="size-4" /></Button>
+                          <Button variant="ghost" size="icon" className="text-muted-foreground/60 ml-1 size-8 hover:bg-[#FEE2E2] hover:text-[#B91C1C]" aria-label={`Xóa ${tenDong(d)}`} title="Xóa dòng này" onClick={() => setXoa(d)}><Trash2 className="size-4" /></Button>
+                        </td>
+                      </tr>
                     ))}
-                  </TableBody>
-                </Table>
+                    {khop.length === 0 && <tr><td colSpan={7} className="text-muted-foreground px-3 py-8 text-center">Không có dòng nào khớp "{q}".</td></tr>}
+                  </tbody>
+                </table>
               )}
           </>
         )}
