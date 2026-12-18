@@ -1,6 +1,7 @@
 // Trang Tín hiệu tổ máy (M11): bảng tín hiệu chép từ tài liệu, theo nhà máy và loại tín hiệu.
 // Mục đang chọn (nhà máy, loại) giữ trong sessionStorage để menu và trang cùng biết.
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { toast } from "sonner"
 import { ChevronRight, Search, X } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -86,16 +87,28 @@ type BangTH = { nhaMay: string; loai: string; nguon: string | null; dong: DongTH
 
 const bo = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
 
+/** Vị trí làm: phần tủ (lặp lại nhiều) màu xám, phần thay đổi giữa các dòng (terminal, chân) màu đậm */
 function ViTri({ s }: { s: string }) {
   if (!s) return null
   const [dau, ...con] = s.split("\n")
-  const tu = dau.startsWith("TỦ")
+  const m = dau.match(/^(TỦ\s+\S+)\s+teminal\s+(\S+)\s*$/)
+  const tu = m ? <><span className="text-[#94A3B8]">{m[1]} teminal </span><span className="font-medium text-[#0F172A]">{m[2]}</span></> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]">{dau}</span> : <span className="text-[#0F172A]">{dau}</span>
+  if (con.length === 1 && con[0].length <= 40) return <div>{tu}<span className="text-[#94A3B8]"> · </span><span className="text-[#0F172A]">{con[0]}</span></div>
   return (
     <div>
-      <div className={cn(tu && "font-semibold text-[#0F172A]")}>{dau}</div>
-      {con.map((x, i) => <div key={i}>{x}</div>)}
+      <div>{tu}</div>
+      {con.map((x, i) => <div key={i} className="text-[#0F172A]">{x}</div>)}
     </div>
   )
+}
+
+/** Chép chữ vào bộ nhớ tạm; trang mở qua địa chỉ mạng nội bộ (http) không dùng được cách mới thì dùng cách cũ */
+async function chep(x: string) {
+  try { await navigator.clipboard.writeText(x) } catch {
+    const t = document.createElement("textarea"); t.value = x; t.style.position = "fixed"; t.style.opacity = "0"
+    document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove()
+  }
+  toast.success(`Đã chép mã ${x}`)
 }
 
 export function TinHieu() {
@@ -104,6 +117,15 @@ export function TinHieu() {
   const [loi, setLoi] = useState<string | null>(null)
   const [q, setQ] = useState("")
   const [lan, setLan] = useState(0)
+  const thanh = useRef<HTMLDivElement>(null)
+  const [cao, setCao] = useState(64)
+  useEffect(() => {
+    const el = thanh.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setCao(el.offsetHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [bang])
   useEffect(() => {
     let song = true
     setBang(null); setLoi(null); setQ("")
@@ -130,7 +152,7 @@ export function TinHieu() {
 
   return (
     <div className="mx-auto w-full max-w-[1600px] space-y-4">
-      <div className="bg-background sticky top-0 z-20 -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
+      <div ref={thanh} className="bg-background sticky top-0 z-20 -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
         <div className="min-w-0 flex-1">
           <h2 className="text-[20px] leading-tight font-semibold">{bang.loai} – {bang.nhaMay}</h2>
           <p className="text-muted-foreground mt-0.5 text-[12.5px]">
@@ -151,27 +173,27 @@ export function TinHieu() {
           Chưa có dữ liệu. Mục này sẽ có khi tài liệu "{bang.loai}" của {bang.nhaMay} được chép vào ứng dụng.
         </Card>
       ) : (
-        <Card className="gap-0 py-0">
-          <table className="w-full text-left text-[14px] leading-[1.5]">
-            <thead className="bg-muted text-[13px] text-[#1E293B]">
-              <tr className="border-b">
-                <th className="w-12 rounded-tl-xl px-3 py-2 text-center font-semibold">TT</th>
-                <th className="w-[24%] px-3 py-2 font-semibold">Tín hiệu đáp ứng</th>
-                <th className="w-24 px-3 py-2 text-center font-semibold whitespace-nowrap">Trạng thái</th>
-                <th className="w-[30%] px-3 py-2 font-semibold">Chú thích</th>
-                <th className={cn("px-3 py-2 font-semibold", !coMa && "rounded-tr-xl")}>Vị trí làm</th>
-                {coMa && <th className="w-20 rounded-tr-xl px-3 py-2 text-center font-semibold">Mã</th>}
+        <Card className="gap-0 overflow-visible py-0">
+          <table className="w-full text-left text-[13.5px] leading-[1.45]">
+            <thead className="sticky z-10 text-[12.5px] text-[#1E293B] [&_th]:bg-[#F1F5F9] [&_th]:shadow-[inset_0_-1px_0_#E2E8F0]" style={{ top: cao }}>
+              <tr>
+                <th className="w-12 rounded-tl-xl px-3 py-1.5 text-center font-semibold">TT</th>
+                <th className="w-[24%] px-3 py-1.5 font-semibold">Tín hiệu đáp ứng</th>
+                <th className="w-24 px-3 py-1.5 text-center font-semibold whitespace-nowrap">Trạng thái</th>
+                <th className="w-[30%] px-3 py-1.5 font-semibold">Chú thích</th>
+                <th className={cn("px-3 py-1.5 font-semibold", !coMa && "rounded-tr-xl")}>Vị trí làm</th>
+                {coMa && <th className="w-20 rounded-tr-xl px-3 py-1.5 text-center font-semibold">Mã</th>}
               </tr>
             </thead>
             <tbody className="text-[#334155]">
               {khop.map((d) => (
                 <tr key={d.tt} className="border-b align-top last:border-0">
-                  <td className="px-3 py-2 text-center text-[#64748B]">{d.tt}</td>
-                  <td className="px-3 py-2 font-medium text-[#0F172A]">{d.tinHieu}</td>
-                  <td className="px-3 py-2 text-center">{d.trangThai}</td>
-                  <td className="px-3 py-2">{d.chuThich}</td>
-                  <td className="px-3 py-2"><ViTri s={d.viTri} /></td>
-                  {coMa && <td className="px-3 py-2 text-center font-medium text-[#0F172A]">{d.ma}</td>}
+                  <td className="px-3 py-1.5 text-center text-[#64748B]">{d.tt}</td>
+                  <td className="px-3 py-1.5 font-semibold text-[#0F172A]">{d.tinHieu}</td>
+                  <td className="px-3 py-1.5 text-center">{d.trangThai}</td>
+                  <td className="px-3 py-1.5">{d.chuThich}</td>
+                  <td className="px-3 py-1.5"><ViTri s={d.viTri} /></td>
+                  {coMa && <td className="px-3 py-1.5 text-center">{d.ma && <button type="button" title="Bấm để chép mã" onClick={() => void chep(d.ma!)} className="cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC]">{d.ma}</button>}</td>}
                 </tr>
               ))}
               {khop.length === 0 && <tr><td colSpan={coMa ? 6 : 5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp "{q}".</td></tr>}
