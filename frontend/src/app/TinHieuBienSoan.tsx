@@ -117,7 +117,6 @@ export function TinHieuBienSoan() {
               <label className="min-w-[280px] flex-1 space-y-1"><span className="block text-[13px]">Tài liệu nguồn (hiện dưới tiêu đề trang tra cứu)</span>
                 <Input value={nguon} onChange={(e) => setNguon(e.target.value)} placeholder="Ví dụ Nhà máy Đồng Nai 3. Ready.pdf" /></label>
               <Button variant="outline" onClick={() => void luuNguon()} disabled={nguon.trim() === (bang.nguon ?? "")}>Lưu tên tài liệu</Button>
-              <span className="text-muted-foreground pb-2 text-[13px]">{tenBang}: {bang.dong.length} tín hiệu</span>
             </div>
 
             {sua && (
@@ -138,21 +137,22 @@ export function TinHieuBienSoan() {
               </div>
             )}
 
+            <p className="text-[15px] font-semibold">{tenBang} <span className="text-muted-foreground font-normal">· {bang.dong.length} tín hiệu</span></p>
             {bang.dong.length === 0
               ? <p className="text-muted-foreground py-6 text-center">Bảng này chưa có tín hiệu. Bấm "Nạp từ file PDF" hoặc "Thêm dòng".</p>
               : (
-                <Table>
-                  <TableHeader><TableRow><TableHead className="w-12 text-right">TT</TableHead><TableHead>Tín hiệu đáp ứng</TableHead><TableHead className="w-20">Trạng thái</TableHead><TableHead>Chú thích</TableHead><TableHead>Vị trí làm</TableHead><TableHead className="w-16">Mã</TableHead><TableHead className="w-24" /></TableRow></TableHeader>
+                <Table className="table-fixed">
+                  <TableHeader><TableRow><TableHead className="w-10 text-right">TT</TableHead><TableHead className="w-[22%]">Tín hiệu đáp ứng</TableHead><TableHead className="w-[76px]">Trạng thái</TableHead><TableHead className="w-[22%]">Chú thích</TableHead><TableHead>Vị trí làm</TableHead><TableHead className="w-20">Mã</TableHead><TableHead className="w-[88px]" /></TableRow></TableHeader>
                   <TableBody>
                     {bang.dong.map((d) => (
-                      <TableRow key={d.id} className={cn("align-top", sua?.id === d.id && "bg-muted")}>
+                      <TableRow key={d.id} className={cn("[&>td]:align-top", sua?.id === d.id && "bg-muted")}>
                         <TableCell className="text-muted-foreground text-right">{d.tt}</TableCell>
-                        <TableCell className="font-medium whitespace-normal">{d.tinHieu}</TableCell>
+                        <TableCell className="font-medium whitespace-normal break-words">{d.tinHieu}</TableCell>
                         <TableCell>{d.trangThai}</TableCell>
-                        <TableCell className="whitespace-normal">{d.chuThich}</TableCell>
-                        <TableCell className="whitespace-pre-line">{d.viTri}</TableCell>
+                        <TableCell className="whitespace-normal break-words">{d.chuThich}</TableCell>
+                        <TableCell className="whitespace-pre-line break-words">{d.viTri}</TableCell>
                         <TableCell className="font-mono text-[12.5px]">{d.ma}</TableCell>
-                        <TableCell className="text-right whitespace-nowrap">
+                        <TableCell className="py-1 text-right whitespace-nowrap">
                           <Button variant="ghost" size="icon" className="size-8" aria-label="Sửa" onClick={() => { setLoiLuu(null); setSua(tuDong(d)) }}><Pencil className="size-4" /></Button>
                           <Button variant="ghost" size="icon" className="size-8" aria-label="Xóa" onClick={() => setXoa(d)}><Trash2 className="size-4" /></Button>
                         </TableCell>
