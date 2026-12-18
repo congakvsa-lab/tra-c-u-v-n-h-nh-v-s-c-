@@ -54,3 +54,4 @@
 - [x] Dữ liệu: chép bảng Tín hiệu ready ĐN3 từ PDF, máy chủ trả bảng theo nhà máy và loại (F28)
 - [x] Giao diện: menu TÀI LIỆU → Tín hiệu tổ máy → nhà máy → 3 loại; trang bảng có ô tìm (F28, M11)
 - [x] Biên soạn: thẻ Tín hiệu thêm, sửa, xóa dòng, sửa tài liệu nguồn, nạp bảng từ PDF (F28)
+- [x] Chép bảng Tín hiệu TRIP ĐN3 (95 tín hiệu); bộ đọc PDF nhận thêm kiểu trang sau không có tiêu đề, trạng thái NOT, vị trí ngăn bằng ":" (F28)

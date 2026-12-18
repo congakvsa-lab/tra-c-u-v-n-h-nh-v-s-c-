@@ -950,6 +950,773 @@
      "ma": ""
     }
    ]
+  },
+  {
+   "nhaMay": "dn3",
+   "loai": "trip",
+   "nguon": "Nhà máy Đồng Nai 3. TRIP.pdf",
+   "dong": [
+    {
+     "tt": 1,
+     "tinHieu": "U1 115% OVERSPEED STAGE 1",
+     "trangThai": "Not",
+     "chuThich": "Vượt tốc điện cấp 1",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 64",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "tinHieu": "U1 GOV MAIN VALVE OUT OF CONTROL",
+     "trangThai": "Not",
+     "chuThich": "Mất điều khiển van phân phối chính của điều tốc",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 77",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "tinHieu": "U1 WICKET GATE AT NO-LOAD OPENING",
+     "trangThai": "Not",
+     "chuThich": "cánh hướng ở độ mở không tải",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 80",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "tinHieu": "U1 SHEAR PIN BROKEN",
+     "trangThai": "Not",
+     "chuThich": "gãy chốt cắt cánh hướng",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 75",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "tinHieu": "U1 TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "tinHieu": "U1 FIRE ALARM TRIP",
+     "trangThai": "Not",
+     "chuThich": "Chữa cháy Co2 tác động",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 89",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "tinHieu": "U1 ACCIDENT DISTRIBUTING VALVE ACTION",
+     "trangThai": "Not",
+     "chuThich": "Van accident làm việc",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-5\ntách chân 32-33",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "tinHieu": "U1 145% OVERSPEED STAGE 2",
+     "trangThai": "Not",
+     "chuThich": "Vượt tốc điện cấp 2",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 65",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "tinHieu": "U1 EMERGENCY SHUTDOWN PB ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "tinHieu": "U1 THRBRG PAD TEMP TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "nhiệt độ bạc ổ đỡ tăng cao cấp 2",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 67",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "tinHieu": "U1 UGB PAD TEMP TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "nhiệt độ bạc ổ hướng trên tăng cao cấp 2",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 68",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "tinHieu": "U1 COLD AIR TEMP TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "Nhiệt độ cao gió lạnh tăng cao cấp 2",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 69",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "tinHieu": "U1 HOT AIR TEMP TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "Nhiệt độ cao gió nóng tăng cao cấp 2",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 70",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "tinHieu": "U1 LGB PAD TEMP TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "nhiệt độ bạc ổ hướng dưới tăng cao cấp 2",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 71",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "tinHieu": "U1 TGB PAD TEMP TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "nhiệt độ bạc ổ hướng tuabin tăng cao cấp 2",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 72",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "tinHieu": "U1 OIL TANK OIL TEMP TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "Nhiệt độ thùng dầu các ổ tăng cao",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 73",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "tinHieu": "U1 HYDRAULIC OVERSPEED PROTECTOR ENGAGED",
+     "trangThai": "Not",
+     "chuThich": "Vượt tốc cơ",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "tinHieu": "U1 >=95% SPEED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "tinHieu": "U1 COLLING WATER INTERRUPT",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "tinHieu": "U1 VIBRATION TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "tinHieu": "U1 OIL PRESSURE TOO LOW TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 23,
+     "tinHieu": "U1 115% OVERSPEED STAGE 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 24,
+     "tinHieu": "U1 GOV MAJOR FAULT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 25,
+     "tinHieu": "U1 FAULT STOP PB PUSHED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 26,
+     "tinHieu": "U1 SYS CONDERSER STATE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 27,
+     "tinHieu": "U1 COND TUNING FORK SW1 468.8 STOP UNIT",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 28,
+     "tinHieu": "U1 SYS CONDERSER STATE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 29,
+     "tinHieu": "U1 0% SPEED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 30,
+     "tinHieu": "U1 <1% SPEED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 31,
+     "tinHieu": "U1 <=35% SPEED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 32,
+     "tinHieu": "U1 <=80% SPEED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 33,
+     "tinHieu": "U1 >=95% SPEED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 34,
+     "tinHieu": "NOT U1 MAIN SHAFT WTR SUPPLY MAIN PIPE FLOW OK",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 35,
+     "tinHieu": "U1 GOV SHUTDOWN POSITION CONTACT OF GOVENOR",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 36,
+     "tinHieu": "U1 GOV SHUT OF VALVE OPENED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 37,
+     "tinHieu": "TRIP ĐIỆN",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 38,
+     "tinHieu": "U1 ELECTRICAL TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 39,
+     "tinHieu": "U1 EXCT MAJOR FAULT TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 40,
+     "tinHieu": "U1 SHAFT CURRENT TOO HIGH TRIP",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 41,
+     "tinHieu": "U1 RJ1A 87G ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 42,
+     "tinHieu": "U1 RJ1A 51GN ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 43,
+     "tinHieu": "U1 RJ1A 24G ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 44,
+     "tinHieu": "U1 RJ1A 59 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 45,
+     "tinHieu": "U1 RJ1A 27/50 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 46,
+     "tinHieu": "U1 RJ1A 21 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 47,
+     "tinHieu": "U1 RJ1A 32 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 48,
+     "tinHieu": "U1 RJ1A 40 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 49,
+     "tinHieu": "U1 RJ1A TCS CB ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 50,
+     "tinHieu": "U1 RJ1A 3I0 SUPERVISION ACTION OR VT FUSE FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 51,
+     "tinHieu": "U1 RJ1A A PROT. DEV DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 52,
+     "tinHieu": "U1 RJ1A 81 H L ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 53,
+     "tinHieu": "U1 RJ1A 46 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 54,
+     "tinHieu": "U1 RJ1A 49G ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 55,
+     "tinHieu": "U1 RJ1A 27 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 56,
+     "tinHieu": "U1 RJ1A 50BF ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 57,
+     "tinHieu": "U1 RJ1A 87T ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 58,
+     "tinHieu": "U1 RJ1A 51N ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 59,
+     "tinHieu": "U1 RJ1A 24T ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 60,
+     "tinHieu": "U1 RJ1A GT PROT. RELAY FAILED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 61,
+     "tinHieu": "U1 RJ1B 51GN ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 62,
+     "tinHieu": "U1 RJ1B 64R ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 63,
+     "tinHieu": "U1 RJ1B 24G ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 64,
+     "tinHieu": "U1 RJ1B 59 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 65,
+     "tinHieu": "U1 RJ1B 64N ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 66,
+     "tinHieu": "U1 RJ1B 38 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 67,
+     "tinHieu": "U1 RJ1B 27/50 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 68,
+     "tinHieu": "U1 RJ1B 21 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 69,
+     "tinHieu": "U1 RJ1B 40 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 70,
+     "tinHieu": "U1 RJ1B 32 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 71,
+     "tinHieu": "U1 RJ1B 3I0 SUPERVISION ACTION OR VT FUSE FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 72,
+     "tinHieu": "U1 RJ1B B PROT. DEV DC FAILURE",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 73,
+     "tinHieu": "U1 RJ1B 81 H L ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 74,
+     "tinHieu": "U1 RJ1B 78 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 75,
+     "tinHieu": "U1 RJ1B 46 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 76,
+     "tinHieu": "U1 RJ1B 49G ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 77,
+     "tinHieu": "U1 RJ1B 27 ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 78,
+     "tinHieu": "U1 RJ1B 50BF ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 79,
+     "tinHieu": "U1 RJ1B 87GT ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 80,
+     "tinHieu": "U1 RJ1B 49T ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 81,
+     "tinHieu": "U1 RJ1B 51T ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 82,
+     "tinHieu": "U1 RJ1B 51N ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 83,
+     "tinHieu": "U1 RJ1B 24T ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 84,
+     "tinHieu": "U1 RJ1B 49TE ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 85,
+     "tinHieu": "U1 RJ1B GT PROT. RELAY FAILED",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 86,
+     "tinHieu": "U1 RJ1A OIL TEMP HIGH I ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 87,
+     "tinHieu": "U1 RJ1A OIL TEMP HIGH II ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 88,
+     "tinHieu": "U1 RJ1A WINDING TEMP HIGH I ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 89,
+     "tinHieu": "U1 RJ1A WINDING TEMP HIGH II ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 90,
+     "tinHieu": "U1 RJ1A LIGH BUCHHOLTZ ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 91,
+     "tinHieu": "U1 RJ1A HEVY BUCHHOLTZ ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 92,
+     "tinHieu": "U1 RJ1A PRESSURE RELEASE ACTION",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 93,
+     "tinHieu": "U1 RJ1A COOLER FAIL",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 94,
+     "tinHieu": "U1 RJ1A OIL LEVEL ALARM",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 95,
+     "tinHieu": "U1 RJ1A TEMPERATURE PROT. OF EXC TR - STAGE 1",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 96,
+     "tinHieu": "U1 RJ1A TEMPERATURE PROT. OF EXC TR - STAGE 2",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    }
+   ]
   }
  ]
 }

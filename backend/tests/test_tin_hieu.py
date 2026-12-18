@@ -37,21 +37,22 @@ FONT = next((f for f in ("C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetyp
 DN3 = {"nhaMay": "dn3", "loai": "ready"}
 
 
-def _pdf_bang(hang: list[list[str]]) -> bytes:
-    """PDF có một bảng kẻ ô (hàng đầu là tiêu đề), để thử nạp bảng tín hiệu"""
+def _pdf_bang(hang: list[list[str]], trang2: list[list[str]] | None = None) -> bytes:
+    """PDF có một bảng kẻ ô (hàng đầu là tiêu đề), để thử nạp bảng tín hiệu; trang2 là phần tiếp theo không có tiêu đề"""
     doc = pymupdf.open()
-    p = doc.new_page(width=842, height=595)
-    p.insert_font(fontname="vn", fontfile=FONT)
     xs = [40, 80, 260, 320, 520, 700, 780]
     y0, h = 40, 30
-    for i, r in enumerate(hang):
-        y = y0 + i * h
-        for j, ch in enumerate(r):
-            p.insert_textbox(pymupdf.Rect(xs[j] + 2, y + 2, xs[j + 1] - 2, y + h - 2), ch, fontsize=8, fontname="vn")
-    for i in range(len(hang) + 1):
-        p.draw_line((xs[0], y0 + i * h), (xs[-1], y0 + i * h))
-    for x in xs:
-        p.draw_line((x, y0), (x, y0 + len(hang) * h))
+    for bang in [hang] + ([trang2] if trang2 else []):
+        p = doc.new_page(width=842, height=595)
+        p.insert_font(fontname="vn", fontfile=FONT)
+        for i, r in enumerate(bang):
+            y = y0 + i * h
+            for j, ch in enumerate(r):
+                p.insert_textbox(pymupdf.Rect(xs[j] + 2, y + 2, xs[j + 1] - 2, y + h - 2), ch, fontsize=8, fontname="vn")
+        for i in range(len(bang) + 1):
+            p.draw_line((xs[0], y0 + i * h), (xs[-1], y0 + i * h))
+        for x in xs:
+            p.draw_line((x, y0), (x, y0 + len(bang) * h))
     data = doc.tobytes()
     doc.close()
     return data
@@ -140,3 +141,24 @@ def test_xem_truoc_nap(bs):
     assert [d["tinHieu"] for d in x["xoa"]] == ["Bỏ đi"]
     # xem trước không lưu gì
     assert len(bs.get("/api/tin-hieu?nhaMay=dn4&loai=phu-dich").json()["dong"]) == 3
+
+
+def test_doc_pdf_kieu_trip():
+    """Kiểu bảng TRIP ĐN3: tiêu đề STT, trạng thái viết NOT, vị trí ngăn bằng dấu ":", dòng trống gộp với dòng trên,
+    trang 2 không có hàng tiêu đề"""
+    if not FONT:
+        pytest.skip("không có font")
+    from app import tin_hieu
+    pdf = _pdf_bang([
+        ["STT", "TÍN HIỆU ĐÁP ỨNG", "TRẠNG THÁI active", "CHÚ THÍCH", "VỊ TRÍ LÀM", "Mã"],
+        ["1", "U1 TRIP", "NOT", "Dừng", "TỦ LCU 1(2)-1 : teminal TB6 : tách chân 67", ""],
+        ["2", "", "", "", "", ""],
+    ], trang2=[
+        ["3", "U1 RJ1A 27 ACTION", "NOT", "", "", ""],
+        ["4", "U1 RJ1A 50BF ACTION", "NOT", "", "", ""],
+    ])
+    d = tin_hieu.doc_pdf(pdf)
+    assert [x["tt"] for x in d] == [1, 3, 4]
+    assert d[0] == {"tt": 1, "tinHieu": "U1 TRIP", "trangThai": "Not", "chuThich": "Dừng",
+                    "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 67", "ma": ""}
+    assert d[1] == {"tt": 3, "tinHieu": "U1 RJ1A 27 ACTION", "trangThai": "Not", "chuThich": "", "viTri": "", "ma": ""}

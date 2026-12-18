@@ -75,8 +75,13 @@ def _gon(s: str | None) -> str:  # nối mọi dòng trong ô
 
 def _vi_tri(s: str | None) -> str:
     """Giữ xuống dòng sau dòng tủ và khi dòng sau bắt đầu bằng chữ hoa; dòng bị ngắt giữa câu thì nối lại"""
+    s = s or ""
+    s = re.sub(r"\s*:\s*(?=ter?minal\b)", " ", s)  # "TỦ LCU 1(2)-1 :" + "terminal ..." trên một dòng
+    s = re.sub(r"(\bter?minal\s+\S+)\s*:\s*", r"\1\n", s)  # chi tiết sau dấu ":" xuống dòng riêng
+    s = re.sub(r"\bLCU\s+(\d)", r"LCU\1", s)
+    s = re.sub(r"\bTB(\d)", r"TB-\1", s)
     out: list[str] = []
-    for x in [x.strip() for x in (s or "").split("\n") if x.strip()]:
+    for x in [x.strip() for x in s.split("\n") if x.strip()]:
         if out and not (x[0].isupper() or (len(out) == 1 and out[0].startswith("TỦ"))):
             out[-1] += " " + x
         else:
@@ -102,8 +107,8 @@ def _ten_day_du(p, row, i_ten: int, i_sau: int) -> str:
         return ""
     c2 = row.cells[i_ten + 1]
     ws = [w for w in p.get_text("words", flags=0)
-          if w[0] >= c1[0] - 1 and w[2] <= c3[0] + 1 and w[1] >= row.bbox[1] - 1 and w[3] <= row.bbox[3] + 1]
-    ws = [w for w in ws if not (c2 and w[4] in ("Not", "Active", "active") and w[0] >= c2[0] - 1)]
+          if w[0] >= c1[0] - 1 and w[2] <= c3[0] + 1 and c1[1] - 1 <= (w[1] + w[3]) / 2 <= c1[3] + 1]
+    ws = [w for w in ws if not (c2 and w[4].lower() in ("not", "active") and w[0] >= c2[0] - 1)]
     ws.sort(key=lambda w: (w[5], w[6], w[7]))
     return _gon(" ".join(w[4] for w in ws))
 
@@ -117,13 +122,28 @@ def doc_pdf(data: bytes) -> list[dict]:
     if not any(p.get_text().strip() for p in doc):
         raise LoiDoc("File là bản scan (không có chữ), chưa đọc được. Hãy dùng bản PDF xuất từ Word hoặc Excel.")
     cot: dict[str, int] | None = None
+    tam: dict[str, tuple[float, float]] = {}  # tâm ngang và nửa bề rộng của từng cột ở hàng tiêu đề
     dong: list[dict] = []
     for p in doc:
         for t in p.find_tables().tables:
+            cot_bang = None
             for row, r in zip(t.rows, t.extract()):
                 if r and any(_gon(x).upper() in ("TT", "STT") for x in r) and any("TÍN HIỆU" in _gon(x).upper() for x in r):
-                    cot = _cot(r)
+                    cot = cot_bang = _cot(r)
+                    tam = {k: ((row.cells[i][0] + row.cells[i][2]) / 2, (row.cells[i][2] - row.cells[i][0]) / 2)
+                           for k, i in cot.items() if i >= 0 and row.cells[i]}
                     continue
+                if cot and not cot_bang and tam:  # bảng không có hàng tiêu đề (trang sau): khớp cột theo vị trí ngang
+                    o = [(i, (c[0] + c[2]) / 2) for i, c in enumerate(row.cells) if c]
+                    if o:
+                        def gan(k):
+                            if k not in tam:
+                                return -1
+                            i, x = min(o, key=lambda c: abs(c[1] - tam[k][0]))
+                            return i if abs(x - tam[k][0]) <= tam[k][1] else -1
+                        cot_bang = {k: gan(k) for k in cot}
+                if cot_bang:
+                    cot = cot_bang
                 if not cot or cot["tt"] < 0 or cot["tinHieu"] < 0:
                     continue
                 tt = (r[cot["tt"]] or "").strip()
@@ -132,9 +152,13 @@ def doc_pdf(data: bytes) -> list[dict]:
                 lay = lambda k: r[cot[k]] if 0 <= cot[k] < len(r) else ""  # noqa: E731
                 ten = _gon(lay("tinHieu"))
                 if cot["trangThai"] == cot["tinHieu"] + 1 and cot["chuThich"] > cot["trangThai"]:
-                    ten = _ten_day_du(p, row, cot["tinHieu"], cot["chuThich"]) or ten
+                    day = _ten_day_du(p, row, cot["tinHieu"], cot["chuThich"])
+                    if day and len(day) <= len(ten) * 2 + 40:  # chữ bị che chỉ là phần nối tiếp ngắn của tên
+                        ten = day
                 tthai = _gon(lay("trangThai"))
-                dong.append({"tt": int(tt), "tinHieu": ten, "trangThai": "Not" if "Not" in tthai.split() else tthai,
+                if not ten and not tthai and not _gon(lay("chuThich")):
+                    continue  # dòng trống (ô gộp với dòng trên trong tài liệu gốc)
+                dong.append({"tt": int(tt), "tinHieu": ten, "trangThai": "Not" if "not" in tthai.lower().split() else tthai,
                              "chuThich": _gon(lay("chuThich")), "viTri": _vi_tri(lay("viTri")), "ma": _gon(lay("ma"))})
     if not dong:
         raise LoiDoc("Không tìm thấy bảng tín hiệu trong file. Bảng cần có hàng tiêu đề với cột \"TT\" và \"Tín hiệu đáp ứng\".")
