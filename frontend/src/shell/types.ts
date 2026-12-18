@@ -14,6 +14,8 @@ export type Screen = {
   submenu?: ComponentType
   /** Tiêu đề nhóm của mục con (mục con hiện thành nhóm riêng dưới menu chính) */
   submenuTitle?: string
+  /** Khi đang ở màn hình này, nhóm mục con có tự mở không (mặc định có); là hook React, gọi mỗi lần vẽ menu */
+  useSubmenuMo?: () => boolean
   /** Thông tin nhỏ hiện ở bên phải thanh tiêu đề khi đang mở màn hình này */
   headerExtra?: ComponentType
   /** Hiện trên menu trong một nhóm riêng có tiêu đề này (ví dụ "TÀI LIỆU"), không nằm ở nhóm chức năng */

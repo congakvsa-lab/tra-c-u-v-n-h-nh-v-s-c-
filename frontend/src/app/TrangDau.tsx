@@ -36,10 +36,11 @@ function Khoi({ icon, tieuDe, children }: { icon: React.ReactNode; tieuDe: strin
 
 const dongNho = "hover:bg-muted/60 flex w-full items-baseline gap-2 px-3 py-2 text-left text-[14px] first:rounded-t-xl last:rounded-b-xl"
 
-export function TrangDau({ ds, onPick }: { ds: Incident[]; onPick: (i: Incident) => void }) {
+/** Trang đầu. dayDu: dạng tổng quan chiếm cả bề ngang (tiêu đề và ô tìm do trang ngoài vẽ); phanHe: hàng ô phân hệ chen sau các thẻ mức */
+export function TrangDau({ ds, onPick, dayDu, phanHe }: { ds: Incident[]; onPick: (i: Incident) => void; dayDu?: boolean; phanHe?: React.ReactNode }) {
   const [muc, setMuc] = useState<Muc | null>(null)
-  const xem = useMemo(() => docXem().map((x) => ({ ...x, i: ds.find((d) => d.id === x.id) })).filter((x) => x.i), [ds])
-  const moi = useMemo(() => [...ds].filter((d) => d.ngayDuyet).sort((a, b) => (b.ngayDuyet! + (b.suaLuc ?? "")).localeCompare(a.ngayDuyet! + (a.suaLuc ?? ""))).slice(0, 8), [ds])
+  const xem = useMemo(() => docXem().map((x) => ({ ...x, i: ds.find((d) => d.id === x.id) })).filter((x) => x.i).slice(0, 5), [ds])
+  const moi = useMemo(() => [...ds].filter((d) => d.ngayDuyet).sort((a, b) => (b.ngayDuyet! + (b.suaLuc ?? "")).localeCompare(a.ngayDuyet! + (a.suaLuc ?? ""))).slice(0, 5), [ds])
 
   if (muc) {
     const list = ds.filter((d) => d.muc === muc).sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
@@ -54,10 +55,7 @@ export function TrangDau({ ds, onPick }: { ds: Incident[]; onPick: (i: Incident)
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h2 className="text-[20px] font-bold text-[#0F172A]">Tra cứu nhanh</h2>
-        <p className="text-[13px] text-[#64748B]">Gõ dòng cảnh báo hoặc mã tín hiệu vào ô tìm bên trái, hoặc chọn theo mức sự cố.</p>
-      </div>
+      {!dayDu && <h2 className="text-[20px] font-bold text-[#0F172A]">Tra cứu nhanh</h2>}
       <div className="grid gap-3 sm:grid-cols-3">
         {THE.map(({ muc: m, icon: Icon, mau }) => (
           <button key={m} type="button" onClick={() => setMuc(m)}
@@ -70,8 +68,9 @@ export function TrangDau({ ds, onPick }: { ds: Incident[]; onPick: (i: Incident)
           </button>
         ))}
       </div>
-      <div className="grid gap-6 xl:grid-cols-2">
-        <Khoi icon={<Clock className="size-4 text-[#0284C7]" />} tieuDe="Xem gần đây">
+      {phanHe}
+      <div className={cn("grid gap-6", dayDu ? "md:grid-cols-2" : "xl:grid-cols-2")}>
+        <Khoi icon={<Clock className="size-4 text-[#0284C7]" />} tieuDe={`Xem gần đây${xem.length ? ` (${xem.length})` : ""}`}>
           {xem.length ? (
             <div className="bg-card divide-y rounded-xl border">
               {xem.map(({ i, luc: t }) => (
@@ -83,7 +82,7 @@ export function TrangDau({ ds, onPick }: { ds: Incident[]; onPick: (i: Incident)
             </div>
           ) : <p className="bg-card rounded-xl border px-3 py-4 text-[13.5px] text-[#64748B]">Chưa xem sự cố nào trên máy này.</p>}
         </Khoi>
-        <Khoi icon={<ShieldCheck className="size-4 text-[#15803D]" />} tieuDe="Mới duyệt">
+        <Khoi icon={<ShieldCheck className="size-4 text-[#15803D]" />} tieuDe={`Mới duyệt (${moi.length})`}>
           <div className="bg-card divide-y rounded-xl border">
             {moi.map((i) => (
               <button key={i.id} type="button" className={dongNho} onClick={() => onPick(i)}>

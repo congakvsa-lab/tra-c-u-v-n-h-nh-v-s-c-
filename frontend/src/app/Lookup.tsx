@@ -61,6 +61,9 @@ export function LookupSubmenu() {
 }
 
 /** Mục "Tra cứu" trên menu: sáng khi trang Tra cứu đang ở dạng tổng quan; bấm thì về tổng quan */
+/** Nhóm "PHÂN HỆ THIẾT BỊ" trên menu chỉ tự mở khi đang ở một phân hệ, không mở ở trang tổng quan */
+export const useSubmenuMoTraCuu = () => !useStore().tongQuan
+
 export function TraCuuMenuItem() {
   const s = useStore()
   const dangTraCuu = ["", "tra-cuu", "su-co"].includes(location.hash.slice(1))
@@ -72,20 +75,20 @@ export function TraCuuMenuItem() {
 }
 
 /** Cột trái ở dạng tổng quan: 4 ô phân hệ có số sự cố, bấm để vào phân hệ */
-function TongQuanPhanHe({ pub }: { pub: Incident[] }) {
+function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }) {
   const s = useStore()
   return (
-    <div className="flex flex-col gap-2">
-      <h2 className="text-lg font-bold text-foreground">Phân hệ thiết bị</h2>
-      <div className="grid grid-cols-2 gap-3">
+    <div className="flex flex-col gap-1.5">
+      <h3 className="px-1 text-[15px] font-semibold text-[#1E293B]">Phân hệ thiết bị</h3>
+      <div className={cn("grid gap-2", motHang ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2")}>
         {TO_MAY.map((t) => {
           const he = new Set((s.data?.heThong ?? []).filter((h) => h.thuoc === t.id).map((h) => h.id))
           const so = pub.filter((i) => i.heThong.some((h) => he.has(h))).length
           return (
             <button key={t.id} type="button" onClick={() => { doiNguCanh(t.id, "tat-ca"); go("tra-cuu") }}
-              className="bg-card hover:border-[#7DD3FC] hover:bg-[#F0F9FF] flex cursor-pointer flex-col items-start gap-1 rounded-xl border px-4 py-4 text-left transition-colors">
-              <span className="text-[16px] font-semibold text-[#0F172A]">{t.label}</span>
-              <span className="text-[13.5px] text-[#64748B]"><b className="text-[22px] font-bold text-[#0284C7] tabular-nums">{so}</b> sự cố · {he.size} hệ thống</span>
+              className="bg-card hover:border-[#7DD3FC] hover:bg-[#F0F9FF] flex cursor-pointer items-baseline justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-colors">
+              <span className="text-[14.5px] font-semibold text-[#0F172A]">{t.label}</span>
+              <span className="text-[13px] text-[#64748B]"><b className="text-[17px] font-bold text-[#0284C7] tabular-nums">{so}</b> sự cố</span>
             </button>
           )
         })}
@@ -117,12 +120,14 @@ function useSearch(query: string, list: Incident[]) {
 }
 
 function SearchBox() {
-  const { query } = useStore()
+  // ở trang tổng quan, gõ chữ đầu tiên thì bố cục đổi sang hai cột: ô tìm vẽ lại nên tự giữ con trỏ
+  const { query, tongQuan } = useStore()
   return (
     <div className="flex flex-col gap-2">
       <InputGroup className="h-12">
         <InputGroupAddon><Search /></InputGroupAddon>
-        <InputGroupInput id="o-tim-tra-cuu" className="text-base" placeholder="Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" value={query} onChange={(e) => set({ query: e.target.value })} />
+        <InputGroupInput id="o-tim-tra-cuu" autoFocus={tongQuan && !!query}
+          onFocus={(e) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n) }} className="text-base" placeholder="Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
     </div>
@@ -227,6 +232,19 @@ export function Lookup({ variant }: ScreenProps) {
           <p className="text-muted-foreground text-sm">{s.loc === "tat-ca" ? "Chưa có hệ thống nào trong nhóm này." : `Nhóm này không có sự cố mức “${MUC_LABEL[s.loc]}”.`}</p>
         )}
       </>
+    )
+
+  // Tổng quan (bấm "Tra cứu"), chưa gõ, chưa chọn gì: một cột từ trên xuống, ô tìm kéo hết bề ngang
+  if (s.data && s.tongQuan && !s.query.trim() && !current && !s.th)
+    return (
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-5">
+        <SyncBar />
+        <div className="flex flex-col gap-3">
+          <h2 className="text-[22px] font-bold text-[#0F172A]">Tra cứu nhanh</h2>
+          <SearchBox />
+        </div>
+        <TrangDau ds={pub} onPick={onPick} dayDu phanHe={<TongQuanPhanHe pub={pub} motHang />} />
+      </div>
     )
 
   return (

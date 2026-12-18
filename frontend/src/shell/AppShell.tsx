@@ -6,12 +6,24 @@ import { Button } from "@/components/ui/button"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { go, type AppConfig } from "./types"
+import { go, type AppConfig, type Screen } from "./types"
 import logo from "@/assets/logo.png"
 import truDien from "@/assets/tru-dien.png"
 
 /** Nhóm menu dạng cây: bấm tiêu đề để mở/thu gọn. Nhóm chứa trang đang mở tự mở ra;
  *  chuyển sang trang thuộc nhóm khác thì nhóm này tự thu lại, chỉ còn tiêu đề. */
+/** Nhóm mục con của một màn hình; màn hình có thể quyết định nhóm có tự mở hay không */
+function NhomSubmenu({ s, dangO, icon }: { s: Screen; dangO: boolean; icon?: LucideIcon }) {
+  const mo = (s.useSubmenuMo ?? luonMo)()
+  const Sub = s.submenu!
+  return (
+    <div>
+      <NhomMenu ten={s.submenuTitle ?? s.label} icon={icon} dangMo={dangO && mo}><Sub /></NhomMenu>
+    </div>
+  )
+}
+const luonMo = () => true
+
 function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: LucideIcon; dangMo: boolean; children: ReactNode }) {
   void ten
   const [mo, setMo] = useState(dangMo)
@@ -116,11 +128,7 @@ export function AppShell({ config }: { config: AppConfig }) {
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
               {/* Nhóm 2: mục con của màn hình (ví dụ các phân hệ thiết bị), có tiêu đề nhóm nhỏ */}
               {menu.filter((s) => s.submenu).map((s) => s.submenu && (
-                <div key={s.id}>
-                  <NhomMenu ten={s.submenuTitle ?? s.label} icon={config.groupIcons?.[s.submenuTitle ?? ""]} dangMo={s.id === activeId}>
-                    <s.submenu />
-                  </NhomMenu>
-                </div>
+                <NhomSubmenu key={s.id} s={s} dangO={s.id === activeId} icon={config.groupIcons?.[s.submenuTitle ?? ""]} />
               ))}
               {/* Nhóm 3 trở đi: các nhóm menu riêng, cùng kiểu với PHÂN HỆ THIẾT BỊ */}
               {groups.map((g) => (
