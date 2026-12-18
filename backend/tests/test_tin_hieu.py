@@ -12,6 +12,7 @@ def test_ready_dn3(client):
     assert [x for x in d["dong"] if x["tt"] == 37][0]["tinHieu"] == "Thrust beraing oil tank oil level high"
     tt = [x["tt"] for x in d["dong"]]
     assert 46 not in tt and tt[-1] == 121
+    assert d["dong"][2]["tinHieu"] == "Breaker Control voltage failed (Close/Trip I)"
     g = [x for x in d["dong"] if x["tt"] == 72][0]
     assert g["tinHieu"] == "87G action"
 

@@ -15,7 +15,7 @@
     },
     {
      "tt": 2,
-     "tinHieu": "DS11(12) close ( DCL 901)",
+     "tinHieu": "DS11(12) close (DCL 901)",
      "trangThai": "",
      "chuThich": "Dao cách ly bên trong máy cắt đầu cực đóng",
      "viTri": "TỦ LCU1(2)-2 teminal TB-C8\nJump chân 6 - 7 (Đo U chân 6-7 không áp trước)",
@@ -23,7 +23,7 @@
     },
     {
      "tt": 3,
-     "tinHieu": "Breaker Control voltage failed ( Close/Trip I)",
+     "tinHieu": "Breaker Control voltage failed (Close/Trip I)",
      "trangThai": "Not",
      "chuThich": "Cuộn đóng/cuộn TRIP I của GCB không báo lỗi",
      "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 2",
@@ -31,7 +31,7 @@
     },
     {
      "tt": 4,
-     "tinHieu": "Breaker Control voltage failed ( Trip II)",
+     "tinHieu": "Breaker Control voltage failed (Trip II)",
      "trangThai": "Not",
      "chuThich": "Nguồn DC cuộn TRIP I của GCB không báo lỗi (K50)",
      "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 4",
@@ -39,7 +39,7 @@
     },
     {
      "tt": 5,
-     "tinHieu": "Control voltage failed ( Pump motor)",
+     "tinHieu": "Control voltage failed (Pump motor)",
      "trangThai": "Not",
      "chuThich": "Nguồn DC cuộn TRIP II của GCB không báo lỗi (K51)",
      "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 6",
@@ -47,7 +47,7 @@
     },
     {
      "tt": 6,
-     "tinHieu": "Control voltage failed ( Q9/Q81/Q82)",
+     "tinHieu": "Control voltage failed (Q9/Q81/Q82)",
      "trangThai": "Not",
      "chuThich": "Nguồn DC động cơ DCL - DNĐ của GCB không báo lỗi (K52)",
      "viTri": "TỦ LCU1(2)-2 teminal TB-C9\ntách chân 8",

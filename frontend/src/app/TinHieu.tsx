@@ -192,7 +192,7 @@ export function TinHieu() {
           <table className="w-full text-left text-[13.5px] leading-[1.45]">
             <thead className="sticky z-10 text-[12.5px] [&_th]:bg-[#EFF6FF] [&_th]:shadow-[inset_0_-1px_0_#BFDBFE] text-[#1E3A8A]" style={{ top: cao }}>
               <tr>
-                <th className="w-12 rounded-tl-xl px-3 py-1.5 text-center font-semibold">TT</th>
+                <th className="w-9 rounded-tl-xl py-1.5 pr-2 pl-2 text-right font-semibold">TT</th>
                 <th className="w-[24%] px-3 py-1.5 font-semibold">Tín hiệu đáp ứng</th>
                 <th className="w-24 px-3 py-1.5 text-center font-semibold whitespace-nowrap">Trạng thái</th>
                 <th className="w-[30%] px-3 py-1.5 font-semibold">Chú thích</th>
@@ -203,7 +203,7 @@ export function TinHieu() {
             <tbody className="text-[#334155]">
               {khop.map((d) => (
                 <tr key={d.tt} className="border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]">
-                  <td className="px-3 py-1.5 text-center text-[#64748B]"><Hl t={String(d.tt)} k={k} /></td>
+                  <td className="py-1.5 pr-2 pl-2 text-right text-[#64748B] tabular-nums"><Hl t={String(d.tt)} k={k} /></td>
                   <td className="px-3 py-1.5 font-semibold text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
                   <td className="px-3 py-1.5 text-center">{d.trangThai && <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[12px] font-medium text-[#0369A1]"><Hl t={d.trangThai} k={k} /></span>}</td>
                   <td className="px-3 py-1.5"><Hl t={d.chuThich} k={k} /></td>
