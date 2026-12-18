@@ -159,9 +159,9 @@ def test_doc_pdf_kieu_trip():
     ])
     d = tin_hieu.doc_pdf(pdf)
     assert [x["tt"] for x in d] == [1, 3, 4]
-    assert d[0] == {"tt": 1, "tinHieu": "U1 TRIP", "trangThai": "Not", "chuThich": "Dừng",
+    assert d[0] == {"tt": 1, "nhom": "", "tinHieu": "U1 TRIP", "trangThai": "Not", "chuThich": "Dừng",
                     "viTri": "TỦ LCU1(2)-1 terminal TB-6\ntách chân 67", "ma": ""}
-    assert d[1] == {"tt": 3, "tinHieu": "U1 RJ1A 27 ACTION", "trangThai": "Not", "chuThich": "", "viTri": "", "ma": ""}
+    assert d[1] == {"tt": 3, "nhom": "", "tinHieu": "U1 RJ1A 27 ACTION", "trangThai": "Not", "chuThich": "", "viTri": "", "ma": ""}
 
 
 def test_muc_mbt_tram(client, bs):
@@ -170,3 +170,54 @@ def test_muc_mbt_tram(client, bs):
     assert bs.post("/api/bien-soan/tin-hieu", json={"nhaMay": "dn3", "loai": "mbt-tram", "tt": 1, "tinHieu": "T1 87T ACTION",
                                                      "trangThai": "", "chuThich": "", "viTri": "", "ma": ""}).status_code == 200
     assert len(client.get("/api/tin-hieu?nhaMay=dn3&loai=mbt-tram").json()["dong"]) == 1
+
+
+def _them(bs, **k):
+    b = {"nhaMay": "dn4", "loai": "phu-dich", "tt": None, "nhom": "", "tinHieu": "x", "trangThai": "", "chuThich": "", "viTri": "", "ma": ""}
+    b.update(k)
+    return bs.post("/api/bien-soan/tin-hieu", json=b)
+
+
+def test_nhom_va_dong_khong_tt(client, bs):
+    """Bảng chia nhóm: TT chỉ cần không trùng trong nhóm; dòng không có TT; thêm dòng thì đứng đúng chỗ trong nhóm"""
+    assert _them(bs, nhom="Kích từ", tt=1, tinHieu="FCB closed").status_code == 200
+    assert _them(bs, nhom="Kích từ", tt=3, tinHieu="AVR auto").status_code == 200
+    assert _them(bs, nhom="Nước kỹ thuật", tt=1, tinHieu="Flow switch").status_code == 200  # TT 1 ở nhóm khác: được
+    r = _them(bs, nhom="Kích từ", tt=1, tinHieu="Trùng")
+    assert r.status_code == 400 and "nhóm Kích từ" in r.json()["detail"]
+    assert _them(bs, nhom="Kích từ", tt=2, tinHieu="FCB opened").status_code == 200  # chen giữa TT 1 và 3
+    assert _them(bs, nhom="Kích từ", tinHieu="PSS on").status_code == 200  # không có TT: cuối nhóm
+    ds = client.get("/api/tin-hieu?nhaMay=dn4&loai=phu-dich").json()["dong"]
+    assert [(d["nhom"], d["tt"], d["tinHieu"]) for d in ds] == [
+        ("Kích từ", 1, "FCB closed"), ("Kích từ", 2, "FCB opened"), ("Kích từ", 3, "AVR auto"), ("Kích từ", None, "PSS on"),
+        ("Nước kỹ thuật", 1, "Flow switch")]
+
+
+def test_nap_pdf_vao_nhom(client, bs):
+    """Nạp PDF vào một nhóm: chỉ thay nhóm đó, giữ chỗ của nhóm; phần con trong file thành "<nhóm> – <phần>";
+    file không có cột STT vẫn đọc được"""
+    if not FONT:
+        pytest.skip("không có font")
+    _them(bs, nhom="Kích từ", tt=1, tinHieu="FCB closed")
+    _them(bs, nhom="Điều tốc", tt=1, tinHieu="Cũ")
+    _them(bs, nhom="Tự dùng", tt=1, tinHieu="UPS I alarm")
+    pdf = _pdf_bang([
+        ["STT", "TÍN HIỆU ĐÁP ỨNG", "TRẠNG THÁI active", "CHÚ THÍCH", "VỊ TRÍ LÀM", "Mã"],
+        ["", "GOVERNOR SYSTEM ALARM", "", "HỆ THỐNG ĐIỀU TỐC BÁO LỖI", "", ""],
+        ["1", "Governor error", "Not", "Lỗi", "TỦ LCU1(2)-2 - Teminal TB-C7 tách chân 10", ""],
+        ["", "MODBUS", "Not", "MODBUS", "", ""],
+        ["1", "Gov module fault", "Not", "", "", ""],
+    ])
+    r = bs.post("/api/bien-soan/tin-hieu-nap-xem", data={"nhaMay": "dn4", "loai": "phu-dich", "nhom": "Điều tốc"},
+                files={"file": ("dt.pdf", pdf, "application/pdf")})
+    x = r.json()
+    assert x["soDong"] == 2 and len(x["them"]) == 2 and [d["tinHieu"] for d in x["xoa"]] == ["Cũ"]
+    r = bs.post("/api/bien-soan/tin-hieu-nap", data={"nhaMay": "dn4", "loai": "phu-dich", "nhom": "Điều tốc"},
+                files={"file": ("dt.pdf", pdf, "application/pdf")})
+    assert r.status_code == 200, r.text
+    ds = client.get("/api/tin-hieu?nhaMay=dn4&loai=phu-dich").json()["dong"]
+    assert [(d["nhom"], d["tt"], d["tinHieu"]) for d in ds] == [
+        ("Kích từ", 1, "FCB closed"), ("Điều tốc – Hệ thống điều tốc báo lỗi", 1, "Governor error"),
+        ("Điều tốc – MODBUS", 1, "Gov module fault"), ("Tự dùng", 1, "UPS I alarm")]
+    assert ds[1]["viTri"] == "TỦ LCU1(2)-2 terminal TB-C7 tách chân 10"
+

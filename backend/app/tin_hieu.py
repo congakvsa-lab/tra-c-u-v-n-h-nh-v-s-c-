@@ -24,32 +24,76 @@ def khoa_nguon(nha_may: str, loai: str) -> str:
 
 
 def th_json(d: TinHieu) -> dict:
-    return {"id": d.id, "nhaMay": d.nha_may, "loai": d.loai, "tt": d.tt, "tinHieu": d.tin_hieu, "trangThai": d.trang_thai,
-            "chuThich": d.chu_thich, "viTri": d.vi_tri, "ma": d.ma}
+    return {"id": d.id, "nhaMay": d.nha_may, "loai": d.loai, "tt": d.tt, "nhom": d.nhom or "", "tinHieu": d.tin_hieu,
+            "trangThai": d.trang_thai, "chuThich": d.chu_thich, "viTri": d.vi_tri, "ma": d.ma}
 
 
-def thay_bang(db: Session, nha_may: str, loai: str, dong: list[dict], nguon: str | None) -> None:
-    """Thay toàn bộ các dòng của một bảng (nhà máy, loại) và ghi tên tài liệu nguồn"""
-    db.execute(delete(TinHieu).where(TinHieu.nha_may == nha_may, TinHieu.loai == loai))
-    for d in dong:
-        db.add(TinHieu(nha_may=nha_may, loai=loai, tt=d["tt"], tin_hieu=d["tinHieu"], trang_thai=d.get("trangThai", ""),
-                       chu_thich=d.get("chuThich", ""), vi_tri=d.get("viTri", ""), ma=d.get("ma", "")))
-    logic.set_cd(db, khoa_nguon(nha_may, loai), nguon or "")
+def thuoc_nhom(nhom_dong: str, nhom: str) -> bool:
+    """Dòng thuộc nhóm (kể cả phần con, ví dụ "Điều tốc – Hệ thống dầu điều tốc báo lỗi" thuộc "Điều tốc")"""
+    return nhom_dong == nhom or nhom_dong.startswith(nhom + " – ")
+
+
+def cac_dong(db: Session, nha_may: str, loai: str) -> list[TinHieu]:
+    return list(db.scalars(select(TinHieu).where(TinHieu.nha_may == nha_may, TinHieu.loai == loai)
+                           .order_by(TinHieu.thu_tu, TinHieu.id)))
+
+
+def danh_so_lai(db: Session, nha_may: str, loai: str) -> None:
+    """Đánh lại thứ tự hiện 1, 2, 3… theo thứ tự đang có"""
+    db.flush()
+    for i, d in enumerate(cac_dong(db, nha_may, loai), 1):
+        d.thu_tu = i
+
+
+def thay_bang(db: Session, nha_may: str, loai: str, dong: list[dict], nguon: str | None, nhom: str | None = None) -> None:
+    """Thay các dòng của một bảng (nhà máy, loại). nhom=None: thay cả bảng và ghi tên tài liệu nguồn;
+    có nhom: chỉ thay các dòng của nhóm đó, giữ nguyên chỗ của nhóm trong bảng (nhóm mới thì thêm vào cuối)"""
+    if nhom is None:
+        db.execute(delete(TinHieu).where(TinHieu.nha_may == nha_may, TinHieu.loai == loai))
+        goc = 0.0
+        logic.set_cd(db, khoa_nguon(nha_may, loai), nguon or "")
+    else:
+        cu = [d for d in cac_dong(db, nha_may, loai) if thuoc_nhom(d.nhom or "", nhom)]
+        tat_ca = cac_dong(db, nha_may, loai)
+        goc = (min(d.thu_tu for d in cu) - 0.5) if cu else (max((d.thu_tu for d in tat_ca), default=0) + 1)
+        for d in cu:
+            db.delete(d)
+    for i, d in enumerate(dong):
+        db.add(TinHieu(nha_may=nha_may, loai=loai, tt=d.get("tt"), nhom=d.get("nhom", "") or "", thu_tu=goc + (i + 1) / (len(dong) + 2),
+                       tin_hieu=d["tinHieu"], trang_thai=d.get("trangThai", ""), chu_thich=d.get("chuThich", ""),
+                       vi_tri=d.get("viTri", ""), ma=d.get("ma", "")))
+    danh_so_lai(db, nha_may, loai)
+
+
+def dat_cho(db: Session, d: TinHieu) -> None:
+    """Đặt dòng vừa thêm hoặc vừa đổi TT, nhóm vào đúng chỗ: trong nhóm của nó, sau dòng có TT nhỏ hơn gần nhất"""
+    khac = [x for x in cac_dong(db, d.nha_may, d.loai) if x.id != d.id]
+    cung = [x for x in khac if (x.nhom or "") == (d.nhom or "")]
+    if not cung:
+        d.thu_tu = max((x.thu_tu for x in khac), default=0) + 1
+    elif d.tt is None:
+        d.thu_tu = cung[-1].thu_tu + 0.5
+    else:
+        truoc = [x for x in cung if x.tt is not None and x.tt < d.tt]
+        d.thu_tu = (max(truoc, key=lambda x: x.tt).thu_tu + 0.5) if truoc else (cung[0].thu_tu - 0.5)
+    danh_so_lai(db, d.nha_may, d.loai)
 
 
 TRUONG = ("tinHieu", "trangThai", "chuThich", "viTri", "ma")
 
 
 def so_sanh(cu: list[dict], moi: list[dict]) -> dict:
-    """So bảng hiện có với bảng mới theo số TT: dòng thêm, dòng đổi nội dung, dòng sẽ mất, dòng giữ nguyên"""
-    a = {d["tt"]: d for d in cu}
-    b = {d["tt"]: d for d in moi}
+    """So bảng hiện có với bảng mới theo nhóm và số TT (dòng không có TT thì theo tên): dòng thêm, đổi nội dung, sẽ mất, giữ nguyên"""
+    def khoa(d):
+        return (d.get("nhom", "") or "", d["tt"] if d.get("tt") is not None else "ten:" + d["tinHieu"])
+    a = {khoa(d): d for d in cu}
+    b = {khoa(d): d for d in moi}
     def ngan(d):
-        return {"tt": d["tt"], "tinHieu": d["tinHieu"], "ma": d.get("ma", "")}
-    them = [ngan(b[t]) for t in sorted(b) if t not in a]
-    xoa = [ngan(a[t]) for t in sorted(a) if t not in b]
-    sua = [{**ngan(b[t]), "cot": [k for k in TRUONG if (a[t].get(k) or "") != (b[t].get(k) or "")]}
-           for t in sorted(b) if t in a and any((a[t].get(k) or "") != (b[t].get(k) or "") for k in TRUONG)]
+        return {"tt": d.get("tt"), "nhom": d.get("nhom", "") or "", "tinHieu": d["tinHieu"], "ma": d.get("ma", "")}
+    them = [ngan(d) for k, d in b.items() if k not in a]
+    xoa = [ngan(d) for k, d in a.items() if k not in b]
+    sua = [{**ngan(d), "cot": [c for c in TRUONG if (a[k].get(c) or "") != (d.get(c) or "")]}
+           for k, d in b.items() if k in a and any((a[k].get(c) or "") != (d.get(c) or "") for c in TRUONG)]
     return {"them": them, "sua": sua, "xoa": xoa, "giuNguyen": len(b) - len(them) - len(sua)}
 
 
@@ -65,7 +109,7 @@ def nap_ban_dau(db: Session) -> None:
 
 def _sach(s: str) -> str:  # bỏ khoảng trắng thừa ngay sau "(" và ngay trước ")"
     s = s.replace("\u00ad", "-")  # gạch nối mềm trong một số file đọc ra thành ký tự lạ
-    s = re.sub(r"\bteminal\b", "terminal", s)  # lỗi chính tả lặp lại trong tài liệu gốc
+    s = re.sub(r"(?i)\bteminal\b", "terminal", s)  # lỗi chính tả lặp lại trong tài liệu gốc
     return re.sub(r"\s+\)", ")", re.sub(r"\(\s+", "(", s))
 
 
@@ -75,7 +119,11 @@ def _gon(s: str | None) -> str:  # nối mọi dòng trong ô
 
 def _vi_tri(s: str | None) -> str:
     """Giữ xuống dòng sau dòng tủ và khi dòng sau bắt đầu bằng chữ hoa; dòng bị ngắt giữa câu thì nối lại"""
-    s = s or ""
+    s = (s or "").replace("\xad", "-")
+    s = re.sub(r"(?i)(?<=\d)(?=ter?minal\b)", " ", s)  # "LCU4-2teminal" thiếu khoảng trắng
+    s = re.sub(r"(?i)\s+-\s+(?=ter?minal\b)", " ", s)  # "TỦ LCU3-1 - Teminal TB-A8"
+    s = re.sub(r"(?i)\bter?minal\b", "terminal", s)
+    s = re.sub(r"(?<=\d)(?=(?:Jump|[Tt]ách)\s+chân)", "\n", s)  # "TB-E5Jump chân 9-10" dính liền
     s = re.sub(r"\s*:\s*(?=ter?minal\b)", " ", s)  # "TỦ LCU 1(2)-1 :" + "terminal ..." trên một dòng
     s = re.sub(r"(\bter?minal\s+\S+)\s*:\s*", r"\1\n", s)  # chi tiết sau dấu ":" xuống dòng riêng
     s = re.sub(r"\bLCU\s+(\d)", r"LCU\1", s)
@@ -94,7 +142,7 @@ def _cot(tieu_de: list[str | None]) -> dict[str, int]:
     ten = [_gon(x).upper() for x in tieu_de]
     def tim(*tu):
         return next((i for i, t in enumerate(ten) if any(x in t for x in tu)), -1)
-    return {"tt": tim("TT", "STT"), "tinHieu": tim("TÍN HIỆU"), "trangThai": tim("TRẠNG"), "chuThich": tim("CHÚ THÍCH"),
+    return {"tt": next((i for i, t in enumerate(ten) if t in ("TT", "STT")), -1), "tinHieu": tim("TÍN HIỆU"), "trangThai": tim("TRẠNG"), "chuThich": tim("CHÚ THÍCH"),
             "viTri": tim("VỊ TRÍ"), "ma": tim("MÃ")}
 
 
@@ -113,6 +161,14 @@ def _ten_day_du(p, row, i_ten: int, i_sau: int) -> str:
     return _gon(" ".join(w[4] for w in ws))
 
 
+def _tieu_de(s: str) -> str:
+    """Chữ in hoa toàn bộ thành chữ thường, viết hoa chữ đầu (giữ nguyên từ viết tắt một chữ như MODBUS)"""
+    if " " not in s.strip():
+        return s.strip()
+    s = s.strip().lower()
+    return s[:1].upper() + s[1:]
+
+
 def doc_pdf(data: bytes) -> list[dict]:
     """Đọc bảng tín hiệu (cột TT, Tín hiệu đáp ứng, Trạng thái, Chú thích, Vị trí làm, Mã nếu có) từ PDF có chữ"""
     try:
@@ -122,13 +178,16 @@ def doc_pdf(data: bytes) -> list[dict]:
     if not any(p.get_text().strip() for p in doc):
         raise LoiDoc("File là bản scan (không có chữ), chưa đọc được. Hãy dùng bản PDF xuất từ Word hoặc Excel.")
     cot: dict[str, int] | None = None
+    phan = ""
+    cho: list[str] = []  # tên còn lại của ô gộp nhiều dòng
+    dong_tho: list[str] = []  # các dòng chữ trong ô tên của hàng vừa đọc
     tam: dict[str, tuple[float, float]] = {}  # tâm ngang và nửa bề rộng của từng cột ở hàng tiêu đề
     dong: list[dict] = []
     for p in doc:
         for t in p.find_tables().tables:
             cot_bang = None
             for row, r in zip(t.rows, t.extract()):
-                if r and any(_gon(x).upper() in ("TT", "STT") for x in r) and any("TÍN HIỆU" in _gon(x).upper() for x in r):
+                if r and any("TÍN HIỆU" in _gon(x).upper() for x in r) and any(k in _gon(x).upper() for x in r for k in ("TRẠNG", "CHÚ THÍCH")):
                     cot = cot_bang = _cot(r)
                     tam = {k: ((row.cells[i][0] + row.cells[i][2]) / 2, (row.cells[i][2] - row.cells[i][0]) / 2)
                            for k, i in cot.items() if i >= 0 and row.cells[i]}
@@ -144,22 +203,39 @@ def doc_pdf(data: bytes) -> list[dict]:
                         cot_bang = {k: gan(k) for k in cot}
                 if cot_bang:
                     cot = cot_bang
-                if not cot or cot["tt"] < 0 or cot["tinHieu"] < 0:
+                if not cot or cot["tinHieu"] < 0:
                     continue
-                tt = (r[cot["tt"]] or "").strip()
-                if not tt.isdigit():
+                tt = (r[cot["tt"]] or "").strip() if 0 <= cot["tt"] < len(r) else ""
+                if tt and not tt.isdigit():
                     continue
                 lay = lambda k: r[cot[k]] if 0 <= cot[k] < len(r) else ""  # noqa: E731
-                ten = _gon(lay("tinHieu"))
-                if cot["trangThai"] == cot["tinHieu"] + 1 and cot["chuThich"] > cot["trangThai"]:
-                    day = _ten_day_du(p, row, cot["tinHieu"], cot["chuThich"])
-                    if day and len(day) <= len(ten) * 2 + 40:  # chữ bị che chỉ là phần nối tiếp ngắn của tên
-                        ten = day
+                tho = lay("tinHieu")
+                ten = _gon(tho)
                 tthai = _gon(lay("trangThai"))
-                if not ten and not tthai and not _gon(lay("chuThich")):
+                if tho is None and cho:  # ô tên gộp nhiều dòng (mỗi dòng một tín hiệu): lấy lần lượt
+                    ten = cho.pop(0)
+                elif tho is not None:
+                    cho = []
+                    if cot["trangThai"] == cot["tinHieu"] + 1 and cot["chuThich"] > cot["trangThai"]:
+                        day = _ten_day_du(p, row, cot["tinHieu"], cot["chuThich"])
+                        if tthai and day.endswith(" " + tthai):
+                            day = day[: -len(tthai) - 1]  # bỏ chữ của cột Trạng thái nằm cùng hàng
+                        if day and len(day) <= len(ten) * 2 + 40:  # chữ bị che chỉ là phần nối tiếp ngắn của tên
+                            ten = day
+                    dong_tho = [x.strip() for x in tho.split("\n") if x.strip()]
+                elif dong and len(dong_tho) > 1:  # dòng đầu tiên sau ô gộp: chia các dòng chữ của ô cho từng tín hiệu
+                    dong[-1]["tinHieu"] = _gon(dong_tho[0])
+                    cho = [_gon(x) for x in dong_tho[1:]]
+                    dong_tho = []
+                    ten = cho.pop(0)
+                ct = _gon(lay("chuThich"))
+                if not ten:
                     continue  # dòng trống (ô gộp với dòng trên trong tài liệu gốc)
-                dong.append({"tt": int(tt), "tinHieu": ten, "trangThai": "Not" if "not" in tthai.lower().split() else tthai,
+                if not tt and not _gon(lay("viTri")) and not _gon(lay("ma")) and ten == ten.upper() and ct == ct.upper():
+                    phan = _tieu_de(ct or ten)  # dòng tiêu đề phần, ví dụ "GOVERNOR OIL SYSTEM ALARM / HỆ THỐNG DẦU ĐIỀU TỐC BÁO LỖI"
+                    continue
+                dong.append({"tt": int(tt) if tt else None, "nhom": phan, "tinHieu": ten, "trangThai": "Not" if "not" in tthai.lower().split() else tthai,
                              "chuThich": _gon(lay("chuThich")), "viTri": _vi_tri(lay("viTri")), "ma": _gon(lay("ma"))})
     if not dong:
-        raise LoiDoc("Không tìm thấy bảng tín hiệu trong file. Bảng cần có hàng tiêu đề với cột \"TT\" và \"Tín hiệu đáp ứng\".")
+        raise LoiDoc("Không tìm thấy bảng tín hiệu trong file. Bảng cần có hàng tiêu đề với cột \"Tín hiệu đáp ứng\" và \"Trạng thái\".")
     return dong

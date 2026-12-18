@@ -1,6 +1,6 @@
 // Trang Tín hiệu tổ máy (M11): bảng tín hiệu chép từ tài liệu, theo nhà máy và loại tín hiệu.
 // Mục đang chọn (nhà máy, loại) giữ trong sessionStorage để menu và trang cùng biết.
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { toast } from "sonner"
 import { ChevronRight, Search, X } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -83,7 +83,7 @@ export function TinHieuMenu() {
   )
 }
 
-type DongTH = { tt: number; tinHieu: string; trangThai: string; chuThich: string; viTri: string; ma?: string }
+type DongTH = { id: number; tt: number | null; nhom?: string; tinHieu: string; trangThai: string; chuThich: string; viTri: string; ma?: string }
 type BangTH = { nhaMay: string; loai: string; nguon: string | null; dong: DongTH[] }
 
 export const bo = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
@@ -137,11 +137,29 @@ export function MaChip({ ma, k, className }: { ma: string; k: string; className?
   return <button type="button" title="Bấm để chép mã" onClick={() => void chep(ma)} className={`cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC] ${className ?? "text-[12.5px]"}`}><Hl t={ma} k={k} /></button>
 }
 
+/** Nhóm lớn của một dòng: phần trước " – " (ví dụ "Điều tốc – MODBUS" thuộc "Điều tốc") */
+export const nhomLon = (n?: string) => (n ?? "").split(" – ")[0]
+
+/** Hàng tên nhóm chạy hết bề ngang bảng */
+export function HangNhom({ ten, so, cot, k }: { ten: string; so: number; cot: number; k: string }) {
+  const [lon, ...con] = ten.split(" – ")
+  return (
+    <tr className="border-b bg-[#F8FAFC]">
+      <td colSpan={cot} className="px-3 pt-3 pb-1.5 text-[14px] font-semibold text-[#0F172A]">
+        <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#0284C7] align-[-1px]" />
+        <Hl t={lon} k={k} />{con.length > 0 && <span className="font-medium text-[#475569]"> – <Hl t={con.join(" – ")} k={k} /></span>}
+        <span className="ml-2 text-[12.5px] font-normal text-[#64748B]">{so} tín hiệu</span>
+      </td>
+    </tr>
+  )
+}
+
 export function TinHieu() {
   const c = useChon()
   const [bang, setBang] = useState<BangTH | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
   const [q, setQ] = useState("")
+  const [nhomChon, setNhomChon] = useState("")
   const [lan, setLan] = useState(0)
   const thanh = useRef<HTMLDivElement>(null)
   const [cao, setCao] = useState(64)
@@ -154,7 +172,7 @@ export function TinHieu() {
   }, [bang])
   useEffect(() => {
     let song = true
-    setBang(null); setLoi(null); setQ("")
+    setBang(null); setLoi(null); setQ(""); setNhomChon("")
     api<BangTH>(`/tin-hieu?nhaMay=${c.nhaMay}&loai=${c.loai}`).then((b) => { if (song) setBang(b) }, (e: Error) => { if (song) setLoi(e.message) })
     return () => { song = false }
   }, [c.nhaMay, c.loai, lan])
@@ -162,10 +180,16 @@ export function TinHieu() {
   const k = bo(q.trim())
   const khop = useMemo(() => {
     if (!bang) return []
-    if (!k) return bang.dong
-    return bang.dong.filter((d) => bo(`${d.tt} ${d.tinHieu} ${d.trangThai} ${d.chuThich} ${d.viTri} ${d.ma ?? ""}`).includes(k))
-  }, [bang, k])
+    const ds = nhomChon ? bang.dong.filter((d) => nhomLon(d.nhom) === nhomChon) : bang.dong
+    if (!k) return ds
+    return ds.filter((d) => bo(`${d.tt ?? ""} ${d.nhom ?? ""} ${d.tinHieu} ${d.trangThai} ${d.chuThich} ${d.viTri} ${d.ma ?? ""}`).includes(k))
+  }, [bang, k, nhomChon])
 
+  const cacNhom = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const d of bang?.dong ?? []) if (d.nhom) m.set(nhomLon(d.nhom), (m.get(nhomLon(d.nhom)) ?? 0) + 1)
+    return [...m.entries()]
+  }, [bang])
   const coMa = !!bang?.dong.some((d) => d.ma)
 
   if (loi) return (
@@ -182,7 +206,7 @@ export function TinHieu() {
         <div className="min-w-0 flex-1">
           <h2 className="text-[20px] leading-tight font-semibold">{bang.loai} – {bang.nhaMay}</h2>
           <p className="text-muted-foreground mt-0.5 text-[12.5px]">
-            {bang.nguon ? <>Theo tài liệu {bang.nguon} · {k ? <span className="font-semibold text-[#0369A1]">{khop.length} / {bang.dong.length} tín hiệu</span> : <>{bang.dong.length} tín hiệu</>}</> : "Chưa có tài liệu"}
+            {bang.nguon ? <>Theo tài liệu {bang.nguon} · {k || nhomChon ? <span className="font-semibold text-[#0369A1]">{khop.length} / {bang.dong.length} tín hiệu</span> : <>{bang.dong.length} tín hiệu</>}</> : "Chưa có tài liệu"}
           </p>
         </div>
         {bang.dong.length > 0 && (
@@ -191,6 +215,17 @@ export function TinHieu() {
             <InputGroupInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tín hiệu, ví dụ 87G, nhiệt độ, TB-C9, X051" />
             {q && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-xs" onClick={() => setQ("")} aria-label="Xóa ô tìm"><X /></InputGroupButton></InputGroupAddon>}
           </InputGroup>
+        )}
+        {cacNhom.length > 1 && (
+          <div className="flex w-full flex-wrap gap-1.5">
+            {[["", bang.dong.length] as [string, number], ...cacNhom].map(([n, so]) => (
+              <button key={n || "tat-ca"} type="button" onClick={() => setNhomChon(n)}
+                className={cn("cursor-pointer rounded-full border px-3 py-1 text-[13px] transition-colors",
+                  nhomChon === n ? "border-[#0284C7] bg-[#0284C7] font-medium text-white" : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#7DD3FC] hover:bg-[#F0F9FF]")}>
+                {n || "Tất cả"} <span className={nhomChon === n ? "text-white/80" : "text-[#64748B]"}>{so}</span>
+              </button>
+            ))}
+          </div>
         )}
       </div>
 
@@ -212,17 +247,20 @@ export function TinHieu() {
               </tr>
             </thead>
             <tbody className="text-[#334155]">
-              {khop.map((d) => (
-                <tr key={d.tt} className="border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]">
-                  <td className="py-1.5 pr-2 pl-2 text-right text-[#64748B] tabular-nums"><Hl t={String(d.tt)} k={k} /></td>
+              {khop.map((d, i) => (
+                <Fragment key={d.id}>
+                {(d.nhom ?? "") !== (khop[i - 1]?.nhom ?? "") && d.nhom && <HangNhom ten={d.nhom} so={khop.filter((x) => x.nhom === d.nhom).length} cot={coMa ? 6 : 5} k={k} />}
+                <tr className="border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]">
+                  <td className="py-1.5 pr-2 pl-2 text-right text-[#64748B] tabular-nums">{d.tt == null ? <span className="text-[#CBD5E1]">—</span> : <Hl t={String(d.tt)} k={k} />}</td>
                   <td className="px-3 py-1.5 font-semibold text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
                   <td className="px-2 py-1.5 text-center"><TrangThai t={d.trangThai} k={k} /></td>
                   <td className="px-3 py-1.5"><Hl t={d.chuThich} k={k} /></td>
                   <td className="px-3 py-1.5"><ViTri s={d.viTri} k={k} /></td>
                   {coMa && <td className="px-2 py-1.5 text-center">{d.ma && <MaChip ma={d.ma} k={k} />}</td>}
                 </tr>
+                </Fragment>
               ))}
-              {khop.length === 0 && <tr><td colSpan={coMa ? 6 : 5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp "{q}".</td></tr>}
+              {khop.length === 0 && <tr><td colSpan={coMa ? 6 : 5} className="text-muted-foreground px-3 py-8 text-center">Không có tín hiệu nào khớp{q ? ` "${q}"` : ""}.</td></tr>}
             </tbody>
           </table>
         </Card>

@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from sqlalchemy import JSON, Boolean, Column, Date, DateTime, ForeignKey, Integer, String, Table, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Column, Date, DateTime, Float, ForeignKey, Integer, String, Table, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -150,7 +150,9 @@ class TinHieu(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     nha_may: Mapped[str] = mapped_column(String(10))  # dn3 | dn4
     loai: Mapped[str] = mapped_column(String(20))  # ready | trip | phu-dich | mbt-tram
-    tt: Mapped[int] = mapped_column(Integer)
+    tt: Mapped[int | None] = mapped_column(Integer, nullable=True)  # trống: tài liệu gốc không đánh số dòng này
+    nhom: Mapped[str] = mapped_column(String(100), default="")  # nhóm trong bảng (ví dụ Kích từ); "" nếu bảng không chia nhóm
+    thu_tu: Mapped[float] = mapped_column(Float, default=0)  # thứ tự hiện, theo tài liệu gốc
     tin_hieu: Mapped[str] = mapped_column(String(300))
     trang_thai: Mapped[str] = mapped_column(String(50), default="")
     chu_thich: Mapped[str] = mapped_column(Text, default="")

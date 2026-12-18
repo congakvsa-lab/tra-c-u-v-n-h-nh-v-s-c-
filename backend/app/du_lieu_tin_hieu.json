@@ -1717,6 +1717,2452 @@
      "ma": ""
     }
    ]
+  },
+  {
+   "nhaMay": "dn3",
+   "loai": "phu-dich",
+   "nguon": "HT phụ dịch ĐN3 gồm 7 phần: Kích từ, Nước kỹ thuật, Bơm tiêu thấm, tháo cạn, Dầu van chính, Điều tốc, Máy nén khí, Tự dùng",
+   "dong": [
+    {
+     "tt": 1,
+     "nhom": "Kích từ",
+     "tinHieu": "FCB closed",
+     "trangThai": "",
+     "chuThich": "Máy cắt kích từ đóng",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A03\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "Kích từ",
+     "tinHieu": "FCB opened",
+     "trangThai": "",
+     "chuThich": "Máy cắt kích từ mở",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A03\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "Kích từ",
+     "tinHieu": "AVR auto",
+     "trangThai": "",
+     "chuThich": "Chế độ điều chỉnh điện áp tự động",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A07\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "Kích từ",
+     "tinHieu": "AVR manual",
+     "trangThai": "",
+     "chuThich": "Chế độ điều chỉnh điện áp bằng tay",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A07\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "Kích từ",
+     "tinHieu": "COS-PHI ctrl on",
+     "trangThai": "",
+     "chuThich": "Chế độ điêu chỉnh theo hệ số công suất",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A08\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "Kích từ",
+     "tinHieu": "MVAR ctrl on",
+     "trangThai": "",
+     "chuThich": "Chế độ tự động điều chỉnh công suất phản kháng",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-A08\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS AC POWER FAILT",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn AC",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E07\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS DC POWER FAILT",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn DC",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E07\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CHANNEL 1 FAILURE",
+     "trangThai": "Not",
+     "chuThich": "Lỗi kênh điều khiển số 1",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E07\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CHANNEL 2 FAILURE",
+     "trangThai": "Not",
+     "chuThich": "Lỗi kênh điều khiển số 2",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E07\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Kích từ",
+     "tinHieu": "PSS on",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E07\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS V/HZ LIMIT ACTION",
+     "trangThai": "Not",
+     "chuThich": "Giới hạn V/HZ tác động",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E07\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS ROTER TEMP HIGHER",
+     "trangThai": "Not",
+     "chuThich": "Nhiệt độ roto tăng cao",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E07\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS PT FAILT",
+     "trangThai": "Not",
+     "chuThich": "Lỗi PT hệ thống kích từ",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E08\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CONVERTER FAILT",
+     "trangThai": "Not",
+     "chuThich": "Lỗi cầu chỉnh lưu",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E08\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS FIELD FLASH FAILT",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn kích từ",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E08\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS EXCITATION ALARM",
+     "trangThai": "Not",
+     "chuThich": "Lỗi hệ thống kích từ",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS OVER EXECTIATION LIMIT ACTION",
+     "trangThai": "Not",
+     "chuThich": "Giới hạn quá kích từ tác động",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-A08\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS UNDER EXECTIATION LIMIT ACTION",
+     "trangThai": "Not",
+     "chuThich": "Giới hạn ké kích từ tác động",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-A08\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXCT MAJOR FAULT TRIP",
+     "trangThai": "Not",
+     "chuThich": "Sự cố nặng hệ thống kích từ",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH1 AUTO ON",
+     "trangThai": "Not",
+     "chuThich": "Kênh điều khiển số1 ở chế độ tự động",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH1 CH ON",
+     "trangThai": "Not",
+     "chuThich": "Kênh điều khiển số1 làm việc",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH1 ALARM",
+     "trangThai": "Not",
+     "chuThich": "Kênh điều khiển số1 báo lỗi",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 23,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH1 EXC FAULT",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nặng kênh điều khiển số1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 24,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH1 220V DC POWER MISSING",
+     "trangThai": "Not",
+     "chuThich": "Mất nguồn 220V DC cho kênh 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 25,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH1 220V AC POWER MISSING",
+     "trangThai": "Not",
+     "chuThich": "Mất nguồn 220V AC cho kênh 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 26,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH2 AUTO ON",
+     "trangThai": "Not",
+     "chuThich": "Kênh điều khiển số1 ở chế độ tự động",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 27,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH2 CH ON",
+     "trangThai": "Not",
+     "chuThich": "Kênh điều khiển số2 làm việc",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 28,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH2 ALARM",
+     "trangThai": "Not",
+     "chuThich": "Kênh điều khiển số2 báo lỗi",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 29,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH2 EXC FAULT",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nặng kênh điều khiển số2",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 30,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH2 220V DC POWER MISSING",
+     "trangThai": "Not",
+     "chuThich": "Mất nguồn 220V DC cho kênh 2",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 31,
+     "nhom": "Kích từ",
+     "tinHieu": "U1 EXC SYS CH2 220V AC POWER MISSING",
+     "trangThai": "Not",
+     "chuThich": "Mất nguồn 220V AC cho kênh 2",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Generator thrust & upper guide bearing colling water flow switch",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Lưu lượng ổ đỡ và ổ hướng trên bình thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E5\nJump chân 3-4",
+     "ma": "X210"
+    },
+    {
+     "tt": 2,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Generator air coolers cooling water flow switch",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Lưu lượng gió máy phát bình thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E5\nJump chân 5-6",
+     "ma": "X211"
+    },
+    {
+     "tt": 3,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Generator lower guide bearing cooling water flow switch normal",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Lưu lượng ổ hướng dưới bình thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E5\nJump chân 7-8",
+     "ma": "X212"
+    },
+    {
+     "tt": 4,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Turbine guide bearing cooling water flow switch",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Lưu lượng ổ hướng turbine bình thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E5\nJump chân 9-10",
+     "ma": "X213"
+    },
+    {
+     "tt": 5,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Runner upper sealing cooling water flow switch",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Lưu lượng BXCT bình thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-E5\nJump chân 11-12",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Main shaft gate valve switch to auto mode",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Tiếp điểm main shaft auto",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\nJump chân 3-4",
+     "ma": "X114"
+    },
+    {
+     "tt": 8,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Cooling water supply main pipe flow normal",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Lưu lượng nước trong ống chính bình thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\nJump chân 5-6",
+     "ma": "X115"
+    },
+    {
+     "tt": 9,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Power fault",
+     "trangThai": "Not",
+     "chuThich": "Không báo lỗi nguồn tủ điều khiển nước kỹ thuật (K19)",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 8",
+     "ma": "X116"
+    },
+    {
+     "tt": 10,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "PLC failure alarm",
+     "trangThai": "Not",
+     "chuThich": "Không báo lỗi PLC tủ điều khiển nước kỹ thuật (K20)",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 10",
+     "ma": "X117"
+    },
+    {
+     "tt": 11,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Integrate alarm",
+     "trangThai": "Not",
+     "chuThich": "Không báo lỗi Integrate tủ điều khiển nước kỹ thuật (K21)",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 12",
+     "ma": "X118"
+    },
+    {
+     "tt": 12,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Colling water temperature high alam",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Nhiệt độ nước làm mát tăng cao",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\nJump chân 13-14",
+     "ma": "X119"
+    },
+    {
+     "tt": 13,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Colling water pressure low",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Áp lực nước làm mát thấp",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\nJump chân 15-16",
+     "ma": "X120"
+    },
+    {
+     "tt": 14,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Pump in auto model",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Khóa điều khiển Pump ở Auto",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\nJump chân 17-18",
+     "ma": "X121"
+    },
+    {
+     "tt": 15,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "1# pump fully opened",
+     "trangThai": "Not",
+     "chuThich": "1# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 20",
+     "ma": "X122"
+    },
+    {
+     "tt": 16,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "1# pump fully closed",
+     "trangThai": "Not",
+     "chuThich": "1# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 22",
+     "ma": "X123"
+    },
+    {
+     "tt": 17,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "1# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố 1# pump",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 24",
+     "ma": "X124"
+    },
+    {
+     "tt": 18,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "2# pump fully opened",
+     "trangThai": "Not",
+     "chuThich": "1# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 26",
+     "ma": "X125"
+    },
+    {
+     "tt": 19,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "2# pump fully closed",
+     "trangThai": "Not",
+     "chuThich": "1# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 28",
+     "ma": "X126"
+    },
+    {
+     "tt": 20,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "2# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố 1# pump",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 30",
+     "ma": "X127"
+    },
+    {
+     "tt": 21,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Strainer in auto model",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Khóa điều khiển bộ lọc ở Auto",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\nJump chân 31-32",
+     "ma": "X128"
+    },
+    {
+     "tt": 22,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "3# pump fully opened",
+     "trangThai": "Not",
+     "chuThich": "3# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 2",
+     "ma": "X129"
+    },
+    {
+     "tt": 23,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "3# pump fully closed",
+     "trangThai": "Not",
+     "chuThich": "3# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 4",
+     "ma": "X130"
+    },
+    {
+     "tt": 24,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "3# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố 3# pump",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 6",
+     "ma": "X131"
+    },
+    {
+     "tt": 25,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "4# pump fully opened",
+     "trangThai": "Not",
+     "chuThich": "4# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 8",
+     "ma": "X132"
+    },
+    {
+     "tt": 26,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "4# pump fully closed",
+     "trangThai": "Not",
+     "chuThich": "4# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 10",
+     "ma": "X133"
+    },
+    {
+     "tt": 27,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "4# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố 4# pump",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 12",
+     "ma": "X134"
+    },
+    {
+     "tt": 28,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "5# pump fully opened",
+     "trangThai": "Not",
+     "chuThich": "5# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 14",
+     "ma": "X135"
+    },
+    {
+     "tt": 29,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "5# pump fully closed",
+     "trangThai": "Not",
+     "chuThich": "5# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 16",
+     "ma": "X136"
+    },
+    {
+     "tt": 30,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "5# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố 5# pump",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 18",
+     "ma": "X137"
+    },
+    {
+     "tt": 31,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "6# pump fully opened",
+     "trangThai": "Not",
+     "chuThich": "6# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 20",
+     "ma": "X138"
+    },
+    {
+     "tt": 32,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "6# pump fully closed",
+     "trangThai": "Not",
+     "chuThich": "6# pump mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 22",
+     "ma": "X139"
+    },
+    {
+     "tt": 33,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "6# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố 6# pump",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D12\ntách chân 24",
+     "ma": "X140"
+    },
+    {
+     "tt": 34,
+     "nhom": "Nước kỹ thuật",
+     "tinHieu": "Main shaft water pressure",
+     "trangThai": "Đóng tiếp điểm",
+     "chuThich": "Áp lực main shaft bình thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D6\nJump chân 27-28",
+     "ma": "A47+, A48-"
+    },
+    {
+     "tt": 1,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Power fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố nguồn tủ điều khiển bơm tiêu thấm",
+     "viTri": "TỦ LCU3-1 terminal TB-A8\ntách chân 24",
+     "ma": "X60"
+    },
+    {
+     "tt": 2,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "PLC fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố PLC tủ điều khiển bơm tiêu thấm",
+     "viTri": "TỦ LCU3-1 terminal TB-A8\ntách chân 26",
+     "ma": "X61"
+    },
+    {
+     "tt": 3,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Synthetical fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố chung hệ thống bơm tiêu thấm",
+     "viTri": "TỦ LCU3-1 terminal TB-A8\ntách chân 28",
+     "ma": "X62"
+    },
+    {
+     "tt": 4,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Water level high alarm",
+     "trangThai": "Not",
+     "chuThich": "Mực nước bơm tiêu thấm cao",
+     "viTri": "TỦ LCU3-1 terminal TB-A8\ntách chân 30",
+     "ma": "X63"
+    },
+    {
+     "tt": 5,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# gate valve with motor driven full open",
+     "trangThai": "Not",
+     "chuThich": "Van #1 bơm tiêu thấm mở hoàn toàn",
+     "viTri": "TỦ LCU3-1 terminal TB-A8\ntách chân 32",
+     "ma": "X64"
+    },
+    {
+     "tt": 7,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# gate valve with motor driven full closed",
+     "trangThai": "Not",
+     "chuThich": "Van #1 bơm tiêu thấm đóng hoàn toàn",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 2",
+     "ma": "X65"
+    },
+    {
+     "tt": 8,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# gate valve with motor driven full open",
+     "trangThai": "Not",
+     "chuThich": "Van #2 bơm tiêu thấm mở hoàn toàn",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 4",
+     "ma": "X66"
+    },
+    {
+     "tt": 9,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# gate valve with motor driven full closed",
+     "trangThai": "Not",
+     "chuThich": "Van #2 bơm tiêu thấm đóng hoàn toàn",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 6",
+     "ma": "X67"
+    },
+    {
+     "tt": 10,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# pump in auto mode",
+     "trangThai": "Not",
+     "chuThich": "Khóa điều khiển bơm tiêu thấm #1 ở vị trí Auto",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 8",
+     "ma": "X68"
+    },
+    {
+     "tt": 11,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# pump running",
+     "trangThai": "Not",
+     "chuThich": "Bơm tiêu thấm #1 đang chạy",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 10",
+     "ma": "X69"
+    },
+    {
+     "tt": 12,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm tiêu thấm #1 sự cố",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 12",
+     "ma": "X70"
+    },
+    {
+     "tt": 13,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# pump in auto mode",
+     "trangThai": "Not",
+     "chuThich": "Khóa điều khiển bơm tiêu thấm #2 ở vị trí Auto",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 14",
+     "ma": "X71"
+    },
+    {
+     "tt": 14,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# pump running",
+     "trangThai": "Not",
+     "chuThich": "Bơm tiêu thấm #2 đang chạy",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 16",
+     "ma": "X72"
+    },
+    {
+     "tt": 15,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm tiêu thấm #2 sự cố",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 18",
+     "ma": "X73"
+    },
+    {
+     "tt": 16,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Valve convert mode for oil-water mixed",
+     "trangThai": "Not",
+     "chuThich": "Chuyển đổi van nước lẫn dầu",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 20",
+     "ma": "X74"
+    },
+    {
+     "tt": 17,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# gate valve with motor driven fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi van bơm tiêu thấm #1",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 22",
+     "ma": "X75"
+    },
+    {
+     "tt": 18,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# gate valve with motor driven fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi van bơm tiêu thấm #2",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 24",
+     "ma": "X76"
+    },
+    {
+     "tt": 19,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Gate valve with motor driven in auto mode",
+     "trangThai": "Not",
+     "chuThich": "Khóa điều khiển động cơ van bơm tiêu thấm ở vị trí Auto",
+     "viTri": "TỦ LCU3-1 terminal TB-A9\ntách chân 26",
+     "ma": "X77"
+    },
+    {
+     "tt": null,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Drainage 1# DC 24V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 24VDC bơm tiêu #1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Power fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố nguồn tủ điều khiển bơm tháo cạn",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 26",
+     "ma": "X45"
+    },
+    {
+     "tt": 21,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "PLC fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố PLC tủ điều khiển bơm tháo cạn",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 28",
+     "ma": "X46"
+    },
+    {
+     "tt": 22,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Synthetical fault",
+     "trangThai": "Not",
+     "chuThich": "Sự cố chung hệ thống bơm tháo cạn",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 30",
+     "ma": "X47"
+    },
+    {
+     "tt": 23,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Water level high alarm",
+     "trangThai": "Not",
+     "chuThich": "Mực nước bơm bơm tháo tháo cạn",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 32",
+     "ma": "X48"
+    },
+    {
+     "tt": 24,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# pump in auto mode",
+     "trangThai": "Not",
+     "chuThich": "Khóa điều khiển bơm tháo cạn #1 ở vị trí Auto",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 2",
+     "ma": "X49"
+    },
+    {
+     "tt": 25,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# pump running",
+     "trangThai": "Not",
+     "chuThich": "Bơm tháo cạn #1 đang chạy",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 4",
+     "ma": "X50"
+    },
+    {
+     "tt": 26,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "1# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm tháo cạn #1 sự cố",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 6",
+     "ma": "X51"
+    },
+    {
+     "tt": 27,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# pump in auto mode",
+     "trangThai": "Not",
+     "chuThich": "Khóa điều khiển bơm tháo cạn #2 ở vị trí Auto",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 8",
+     "ma": "X52"
+    },
+    {
+     "tt": 28,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# pump running",
+     "trangThai": "Not",
+     "chuThich": "Bơm tháo cạn #2 đang chạy",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 10",
+     "ma": "X53"
+    },
+    {
+     "tt": 29,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "2# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm tháo cạn #2 sự cố",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 12",
+     "ma": "X54"
+    },
+    {
+     "tt": 30,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Emergency pump in auto mode",
+     "trangThai": "Not",
+     "chuThich": "Khóa điều khiển bơm khẩn cấp #2 ở vị trí Auto",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 14",
+     "ma": "X55"
+    },
+    {
+     "tt": 31,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Emergency pump running",
+     "trangThai": "Not",
+     "chuThich": "Bơm khẩn cấp #2 đang chạy",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 16",
+     "ma": "X56"
+    },
+    {
+     "tt": 32,
+     "nhom": "Bơm tiêu thấm, tháo cạn",
+     "tinHieu": "Emergency pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm khẩn cấp #2 sự cố",
+     "viTri": "TỦ LCU3-1 terminal TB-A7\ntách chân 18",
+     "ma": "X57"
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Power fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C10\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "PLC failure alarm",
+     "trangThai": "Not",
+     "chuThich": "Lỗi PLC",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C10\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Integrate alarm",
+     "trangThai": "Not",
+     "chuThich": "Lỗi hệ thống",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Oil pressure low (BTFLY VLV SYS pressure low alarm)",
+     "trangThai": "Not",
+     "chuThich": "Áp lực dầu thấp",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV SYS pressure high alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực dầu cao",
+     "viTri": "Tủ điều khiển van chính\nTách chân TX2:33",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV oil level low alarm",
+     "trangThai": "Not",
+     "chuThich": "mức dầu thấp",
+     "viTri": "Tủ điều khiển van chính\nTách chân TX2:38",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV oil level high alarm",
+     "trangThai": "Not",
+     "chuThich": "mức dầu cao",
+     "viTri": "Tủ điều khiển van chính\nTách chân TX2:37",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Oil pressure abnormal",
+     "trangThai": "Not",
+     "chuThich": "Áp lực dầu bất thường",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Open inlet valve failure",
+     "trangThai": "Not",
+     "chuThich": "Lỗi mở van",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Close inlet valve failure",
+     "trangThai": "Not",
+     "chuThich": "Lỗi đóng van",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Differential pressure normal",
+     "trangThai": "Not",
+     "chuThich": "cân bàng áp lực",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "1# pump running",
+     "trangThai": "Not",
+     "chuThich": "Bơm 1 làm việc",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "1# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm 1 lỗi",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV 1# pump power down",
+     "trangThai": "",
+     "chuThich": "Lỗi nguồn bơm 1",
+     "viTri": "kiểm tra nguồn và role 1KW",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV 1# pump start failure",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV PMP 1 run continuously 15 min (prot)",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "2# pump running",
+     "trangThai": "Not",
+     "chuThich": "Bơm 2 làm việc",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "2# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm 2 lỗi",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV 2# pump power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn bơm 2",
+     "viTri": "kiểm tra nguồn và role 1KW",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV 2# pump start failure",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV PMP 2 run continuously 15 min (prot)",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Remote control mode",
+     "trangThai": "",
+     "chuThich": "Chế độ từ xa",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "local control mode",
+     "trangThai": "",
+     "chuThich": "Chế độ tại chỗ",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Inlet valve fully opened",
+     "trangThai": "Not",
+     "chuThich": "Van chính mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Inlet valve fully closed",
+     "trangThai": "Not",
+     "chuThich": "Van chính đóng hoàn toàn",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "By-pass valve fully opened",
+     "trangThai": "Not",
+     "chuThich": "Van by-pass mở hoàn toàn",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "By-pass valve fully closed",
+     "trangThai": "Not",
+     "chuThich": "Van by-pass đóng hoàn toàn",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Inlet valve servomotor locking device engaged",
+     "trangThai": "Not",
+     "chuThich": "Chốt lock servo van chính đóng",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C11\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "Inlet valve servomotor locking device disengaged",
+     "trangThai": "Not",
+     "chuThich": "Chốt lock servo van chính mở",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-D11\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV 1# DC24V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 24VDC số 1",
+     "viTri": "kiểm tra nguồn và role KW1",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV 2# DC24V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 24VDC số 2",
+     "viTri": "kiểm tra nguồn và role KW2",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV DC220V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 220VDC",
+     "viTri": "kiểm tra nguồn và role KW3",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV SYS pressure sensor fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi sensor áp lực",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV hydraulic lockup cast into",
+     "trangThai": "Not",
+     "chuThich": "lock cơ van chính đóng",
+     "viTri": "Tủ điều khiển van chính\nTách chân TX2:43",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV hydraulic lockup cast out",
+     "trangThai": "",
+     "chuThich": "lock cơ van chính mở",
+     "viTri": "Tủ điều khiển van chính\nTách chân TX2:44",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV the service seal throw-in",
+     "trangThai": "Not",
+     "chuThich": "seal van chính đóng",
+     "viTri": "Tủ điều khiển van chính\nTách chân TX2:41",
+     "ma": ""
+    },
+    {
+     "tt": null,
+     "nhom": "Dầu van chính",
+     "tinHieu": "BTFLY VLV the service seal throw-out",
+     "trangThai": "",
+     "chuThich": "seal van chính mở",
+     "viTri": "Tủ điều khiển van chính\nTách chân TX2:42",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "Governor error",
+     "trangThai": "Not",
+     "chuThich": "Hệ thống điều tốc báo lỗi",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C7\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "Governor speed signal error",
+     "trangThai": "Not",
+     "chuThich": "Báo lỗi tín hiệu tốc độ",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C7\ntách chân 24",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "AC power fault",
+     "trangThai": "Not",
+     "chuThich": "Nguồn AC báo lỗi",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C7\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "DC power fault",
+     "trangThai": "Not",
+     "chuThich": "Nguồn DC báo lỗi",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C7\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "Governor filter differential jam",
+     "trangThai": "Not",
+     "chuThich": "Bộ lọc hệ thống điều tốc bị nghẹt tắc",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C7\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "Gov shutdown position contact of governor",
+     "trangThai": "Not",
+     "chuThich": "Vị trí dừng hệ thống điều tốc",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C8\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "Governor main valve out of control",
+     "trangThai": "Not",
+     "chuThich": "Van phân phối chính không điều chỉnh được",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\nchân 77",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "Điều tốc – Hệ thống điều tốc báo lỗi",
+     "tinHieu": "Governor major fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nặng hệ thống điều tốc",
+     "viTri": "TỦ LCU1(2)-1 terminal TB-6\nchân 78",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Sub tank oil-water mixed",
+     "trangThai": "Not",
+     "chuThich": "Báo lỗi nước lẩn trong dầu tại thùng dầu",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C10\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil power fault",
+     "trangThai": "Not",
+     "chuThich": "Nguồn hệ thống dầu điều tốc báo lỗi",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C9\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil plc fault",
+     "trangThai": "Not",
+     "chuThich": "PLC hệ thống dầu điều tốc báo lỗi",
+     "viTri": "TỦ LCU1(2)-2 terminal TB-C9\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil integrate fault",
+     "trangThai": "Not",
+     "chuThich": "Báo lỗi hệ thống dầu điều tốc",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil pressure low",
+     "trangThai": "Not",
+     "chuThich": "Báo lỗi áp lực dầu thấp",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil level abnormal",
+     "trangThai": "Not",
+     "chuThich": "Báo lỗi mức dầu bất thường",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil tank oil-water mixed",
+     "trangThai": "Not",
+     "chuThich": "Báo lỗi nước lẩn trong dầu tại thùng dầu",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Automatic device for air admission action",
+     "trangThai": "Not",
+     "chuThich": "Nạp khí tự động cho thùng dầu áp lực",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "1# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm dầu số 1 báo lỗi",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "2# pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm dầu số 2 báo lỗi",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 22",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil leak pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm dầu rỉ báo lỗi",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "Điều tốc – Hệ thống dầu điều tốc báo lỗi",
+     "tinHieu": "Gov oil filter pump fault",
+     "trangThai": "Not",
+     "chuThich": "Bơm lọc dầu báo lỗi",
+     "viTri": "TỦ LCU1(2)-3 terminal TB-C10\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "Điều tốc – MODBUS",
+     "tinHieu": "Gov residual voltage fault",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "Điều tốc – MODBUS",
+     "tinHieu": "Gov fluted disc fault",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "Điều tốc – MODBUS",
+     "tinHieu": "Gov wicket gate feedback fault",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "Điều tốc – MODBUS",
+     "tinHieu": "Gov active power feedback fault",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "Điều tốc – MODBUS",
+     "tinHieu": "Gov water head signal fault",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "Điều tốc – MODBUS",
+     "tinHieu": "Gov net frequency fault",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "Điều tốc – MODBUS",
+     "tinHieu": "Gov module fault",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "Máy nén khí",
+     "tinHieu": "Aux. Equip.C. cubicle DC220V Power supply lost",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 220 VDC tủ điều khiển thiết bị phụ",
+     "viTri": "TỦ LCU3-1 terminal TB-A05\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 2,
+     "nhom": "Máy nén khí",
+     "tinHieu": "Aux. Equip.C. cubicle AC220V Power supply lost",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 220 VAC tủ điều khiển thiết bị phụ",
+     "viTri": "TỦ LCU13-1 terminal TB-A05\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 3,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA 1# DC24V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 24VDC số1",
+     "viTri": "off CB cap nguon",
+     "ma": ""
+    },
+    {
+     "tt": 4,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA 2# DC24V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 24VDC số2",
+     "viTri": "off CB cap nguon",
+     "ma": ""
+    },
+    {
+     "tt": 5,
+     "nhom": "Máy nén khí",
+     "tinHieu": "Power fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn cấp hệ thống khí hạ áp",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 6,
+     "nhom": "Máy nén khí",
+     "tinHieu": "PLC fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi PLC hệ thống khí hạ áp",
+     "viTri": "TỦ LCU13-1 terminal TB-A06\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 7,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA PLC run",
+     "trangThai": "",
+     "chuThich": "PLC hệ thống khí hạ áp làm việc",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 8,
+     "nhom": "Máy nén khí",
+     "tinHieu": "synthetical fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi hệ thống khí hạ áp",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 9,
+     "nhom": "Máy nén khí",
+     "tinHieu": "air pressure abnormal",
+     "trangThai": "Not",
+     "chuThich": "áp lực khí hạ áp bất thường",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 10,
+     "nhom": "Máy nén khí",
+     "tinHieu": "1#compressed air unit in auto mode",
+     "trangThai": "",
+     "chuThich": "MNK hạ áp số1 ở chế độ tự động",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 11,
+     "nhom": "Máy nén khí",
+     "tinHieu": "1#compressed air unit running",
+     "trangThai": "Not",
+     "chuThich": "MNK hạ áp số 1 đang làm việc",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 12,
+     "nhom": "Máy nén khí",
+     "tinHieu": "1#compressed air unit fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK hạ áp số 1",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 13,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA 1# compressor power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn MNK hạ áp số 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 14,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA 1# compressor starr failure",
+     "trangThai": "Not",
+     "chuThich": "Lỗi khởi động MNK hạ áp số 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 15,
+     "nhom": "Máy nén khí",
+     "tinHieu": "2#compressed air unit in autom mode",
+     "trangThai": "",
+     "chuThich": "MNK2 ở chế độ tự động",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 16,
+     "nhom": "Máy nén khí",
+     "tinHieu": "2#compressed air unit running",
+     "trangThai": "Not",
+     "chuThich": "MNK2 đang làm việc",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 17,
+     "nhom": "Máy nén khí",
+     "tinHieu": "2#compressed air unit fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK 2",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 18,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA 2# compressor power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn MNK hạ áp số 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 19,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA 2# compressor starr failure",
+     "trangThai": "Not",
+     "chuThich": "Lỗi khởi động MNK hạ áp số 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 20,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA pressure sensor fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi sensor hệ thống khí hạ áp",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 21,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA pressure hight alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực hệ thống khí hạ áp tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 22,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA pressure low alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực hệ thống khí hạ áp giảm thấp",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 23,
+     "nhom": "Máy nén khí",
+     "tinHieu": "LPA pressure switch logic error",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 24,
+     "nhom": "Máy nén khí",
+     "tinHieu": "Power fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn cấp hệ thống khí cao áp",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 26",
+     "ma": ""
+    },
+    {
+     "tt": 25,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# DC24V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 24VDC số1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 26,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 2# DC24V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 24VDC số2",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 27,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA DC220V power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn 220VDC",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 28,
+     "nhom": "Máy nén khí",
+     "tinHieu": "PLC fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi PLC hệ thống khí cao áp",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 28",
+     "ma": ""
+    },
+    {
+     "tt": 29,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA PLC run",
+     "trangThai": "",
+     "chuThich": "PLC hệ thống khí cao áp làm việc",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 30,
+     "nhom": "Máy nén khí",
+     "tinHieu": "synthetical fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi hệ thống khí cao áp",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 30",
+     "ma": ""
+    },
+    {
+     "tt": 31,
+     "nhom": "Máy nén khí",
+     "tinHieu": "sensor fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi sensor hệ thống khí cao áp",
+     "viTri": "TỦ LCU3-1 terminal TB-A06\ntách chân 32",
+     "ma": ""
+    },
+    {
+     "tt": 32,
+     "nhom": "Máy nén khí",
+     "tinHieu": "air pressure abnormal",
+     "trangThai": "Not",
+     "chuThich": "áp lực khí cao áp bất thường",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 2",
+     "ma": ""
+    },
+    {
+     "tt": 33,
+     "nhom": "Máy nén khí",
+     "tinHieu": "1#compressed air unit in auto mode",
+     "trangThai": "",
+     "chuThich": "MNK cao áp số1 ở chế độ tự động",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 4",
+     "ma": ""
+    },
+    {
+     "tt": 34,
+     "nhom": "Máy nén khí",
+     "tinHieu": "1#compressed air unit running",
+     "trangThai": "Not",
+     "chuThich": "MNK cao áp số 1 đang làm việc",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 6",
+     "ma": ""
+    },
+    {
+     "tt": 35,
+     "nhom": "Máy nén khí",
+     "tinHieu": "1#compressed air unit fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK cao áp số 1",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 8",
+     "ma": ""
+    },
+    {
+     "tt": 36,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn MNK cao áp số 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 37,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor starr failure",
+     "trangThai": "Not",
+     "chuThich": "Lỗi khởi động MNK cao áp số 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 38,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK cao áp số 1",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 39,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor export temp hight alarm",
+     "trangThai": "Not",
+     "chuThich": "nhiệt độ khí đầu ra MNK cao áp số1 tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 40,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor oil pressure low alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực dầu MNK cao áp số 1 giảm thấp",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 41,
+     "nhom": "Máy nén khí",
+     "tinHieu": "2#compressed air unit in auto mode",
+     "trangThai": "",
+     "chuThich": "MNK cao áp số 2 ở chế độ tự động",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 10",
+     "ma": ""
+    },
+    {
+     "tt": 42,
+     "nhom": "Máy nén khí",
+     "tinHieu": "2#compressed air unit running",
+     "trangThai": "Not",
+     "chuThich": "MNK cao áp số 2 đang làm việc",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 12",
+     "ma": ""
+    },
+    {
+     "tt": 43,
+     "nhom": "Máy nén khí",
+     "tinHieu": "2#compressed air unit fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK cao áp số 2",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 14",
+     "ma": ""
+    },
+    {
+     "tt": 44,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 2# compressor power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn MNK cao áp số 2",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 45,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 2# compressor starr failure",
+     "trangThai": "Not",
+     "chuThich": "Lỗi khởi động MNK cao áp số 2",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 46,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 2# compressor fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK cao áp số 2",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 47,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 2# compressor export temp hight alarm",
+     "trangThai": "Not",
+     "chuThich": "nhiệt độ khí đầu ra MNK cao áp số2 tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 48,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 2# compressor oil pressure low alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực dầu MNK cao áp số 2 giảm thấp",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 49,
+     "nhom": "Máy nén khí",
+     "tinHieu": "3#compressed air unit in auto mode",
+     "trangThai": "",
+     "chuThich": "MNK cao áp số 3 ở chế độ tự động",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 16",
+     "ma": ""
+    },
+    {
+     "tt": 50,
+     "nhom": "Máy nén khí",
+     "tinHieu": "3#compressed air unit running",
+     "trangThai": "Not",
+     "chuThich": "MNK cao áp số 3 đang làm việc",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 18",
+     "ma": ""
+    },
+    {
+     "tt": 51,
+     "nhom": "Máy nén khí",
+     "tinHieu": "3#compressed air unit fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK cao áp số 3",
+     "viTri": "TỦ LCU3-1 terminal TB-A07\ntách chân 20",
+     "ma": ""
+    },
+    {
+     "tt": 52,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 3# compressor power down",
+     "trangThai": "Not",
+     "chuThich": "Lỗi nguồn MNK cao áp số 3",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 53,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 3# compressor starr failure",
+     "trangThai": "Not",
+     "chuThich": "Lỗi khởi động MNK cao áp số 3",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 54,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 3# compressor fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi MNK cao áp số 3",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 55,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 3# compressor export temp hight alarm",
+     "trangThai": "Not",
+     "chuThich": "nhiệt độ khí đầu ra MNK cao áp số3 tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 56,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 3# compressor oil pressure low alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực dầu MNK cao áp số 3 giảm thấp",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 57,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA pressure sensor fault",
+     "trangThai": "Not",
+     "chuThich": "Lỗi sensor hệ thống khí cao áp",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 58,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA pressure hight alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực hệ thống khí cao áp tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 59,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA pressure low alarm",
+     "trangThai": "Not",
+     "chuThich": "áp lực hệ thống khí cao áp giảm thấp",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 60,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA pressure switch logic error",
+     "trangThai": "Not",
+     "chuThich": "",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 61,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor export pressure hight",
+     "trangThai": "Not",
+     "chuThich": "Áp lực khí đầu ra MNK cao áp số 1 tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 62,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor export pressure hight",
+     "trangThai": "Not",
+     "chuThich": "Áp lực khí đầu ra MNK cao áp số 2 tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 63,
+     "nhom": "Máy nén khí",
+     "tinHieu": "MPA 1# compressor export pressure hight",
+     "trangThai": "Not",
+     "chuThich": "Áp lực khí đầu ra MNK cao áp số 3 tăng cao",
+     "viTri": "",
+     "ma": ""
+    },
+    {
+     "tt": 1,
+     "nhom": "Tự dùng",
+     "tinHieu": "49 operated",
+     "trangThai": "AH2",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 12",
+     "ma": "X022"
+    },
+    {
+     "tt": 2,
+     "nhom": "Tự dùng",
+     "tinHieu": "50 operated",
+     "trangThai": "AH2",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 14",
+     "ma": "X023"
+    },
+    {
+     "tt": 3,
+     "nhom": "Tự dùng",
+     "tinHieu": "51 operated",
+     "trangThai": "AH2",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 16",
+     "ma": "X024"
+    },
+    {
+     "tt": 4,
+     "nhom": "Tự dùng",
+     "tinHieu": "51N operated",
+     "trangThai": "AH2",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 18",
+     "ma": "X025"
+    },
+    {
+     "tt": 5,
+     "nhom": "Tự dùng",
+     "tinHieu": "Device fault",
+     "trangThai": "AH2",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 20",
+     "ma": "X026"
+    },
+    {
+     "tt": 6,
+     "nhom": "Tự dùng",
+     "tinHieu": "Guard operated",
+     "trangThai": "AH2",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 22",
+     "ma": "X027"
+    },
+    {
+     "tt": 7,
+     "nhom": "Tự dùng",
+     "tinHieu": "QFB Control Power Failure",
+     "trangThai": "AH2",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 24",
+     "ma": "X028"
+    },
+    {
+     "tt": 8,
+     "nhom": "Tự dùng",
+     "tinHieu": "Insufficeient gas pressure",
+     "trangThai": "AH2",
+     "chuThich": "KHÍ SF6",
+     "viTri": "TỦ LCU4-2 terminal TB-B2\ntách chân 32",
+     "ma": "X032"
+    },
+    {
+     "tt": 9,
+     "nhom": "Tự dùng",
+     "tinHieu": "49 operated",
+     "trangThai": "BHA0101",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 6",
+     "ma": "X035"
+    },
+    {
+     "tt": 10,
+     "nhom": "Tự dùng",
+     "tinHieu": "50 operated",
+     "trangThai": "BHA0101",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 8",
+     "ma": "X036"
+    },
+    {
+     "tt": 11,
+     "nhom": "Tự dùng",
+     "tinHieu": "51 operated",
+     "trangThai": "BHA0101",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 10",
+     "ma": "X037"
+    },
+    {
+     "tt": 12,
+     "nhom": "Tự dùng",
+     "tinHieu": "51N operated",
+     "trangThai": "BHA0101",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 12",
+     "ma": "X038"
+    },
+    {
+     "tt": 13,
+     "nhom": "Tự dùng",
+     "tinHieu": "Device fault",
+     "trangThai": "BHA0101",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 14",
+     "ma": "X039"
+    },
+    {
+     "tt": 14,
+     "nhom": "Tự dùng",
+     "tinHieu": "Guard operated",
+     "trangThai": "BHA0101",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 16",
+     "ma": "X040"
+    },
+    {
+     "tt": 15,
+     "nhom": "Tự dùng",
+     "tinHieu": "BHT01 FAULT TRIP",
+     "trangThai": "BHA0101",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 20",
+     "ma": "X041"
+    },
+    {
+     "tt": 16,
+     "nhom": "Tự dùng",
+     "tinHieu": "49 operated",
+     "trangThai": "BHA0110",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 24",
+     "ma": "X044"
+    },
+    {
+     "tt": 17,
+     "nhom": "Tự dùng",
+     "tinHieu": "50 operated",
+     "trangThai": "BHA0110",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 26",
+     "ma": "X045"
+    },
+    {
+     "tt": 18,
+     "nhom": "Tự dùng",
+     "tinHieu": "51 operated",
+     "trangThai": "BHA0110",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 28",
+     "ma": "X046"
+    },
+    {
+     "tt": 19,
+     "nhom": "Tự dùng",
+     "tinHieu": "51N operated",
+     "trangThai": "BHA0110",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 30",
+     "ma": "X047"
+    },
+    {
+     "tt": 20,
+     "nhom": "Tự dùng",
+     "tinHieu": "Device fault",
+     "trangThai": "BHA0110",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B3\ntách chân 32",
+     "ma": "X048"
+    },
+    {
+     "tt": 21,
+     "nhom": "Tự dùng",
+     "tinHieu": "Guard operated",
+     "trangThai": "BHA0110",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 2",
+     "ma": "X049"
+    },
+    {
+     "tt": 22,
+     "nhom": "Tự dùng",
+     "tinHieu": "BHT01 FAULT TRIP",
+     "trangThai": "BHA0110",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 4",
+     "ma": "X050"
+    },
+    {
+     "tt": 23,
+     "nhom": "Tự dùng",
+     "tinHieu": "BHT01 temperature high",
+     "trangThai": "BHT01",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 8",
+     "ma": "X052"
+    },
+    {
+     "tt": 24,
+     "nhom": "Tự dùng",
+     "tinHieu": "BHT01 FAULT ARLAM",
+     "trangThai": "BHT01",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 10",
+     "ma": "X053"
+    },
+    {
+     "tt": 25,
+     "nhom": "Tự dùng",
+     "tinHieu": "BHT02 temperature high",
+     "trangThai": "BHT02",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 12",
+     "ma": "X054"
+    },
+    {
+     "tt": 26,
+     "nhom": "Tự dùng",
+     "tinHieu": "BHT02 FAULT ARLAM",
+     "trangThai": "BHT02",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 14",
+     "ma": "X055"
+    },
+    {
+     "tt": 27,
+     "nhom": "Tự dùng",
+     "tinHieu": "BFT01LIGHT GAS ARLAM",
+     "trangThai": "BFT01",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 16",
+     "ma": "X056"
+    },
+    {
+     "tt": 28,
+     "nhom": "Tự dùng",
+     "tinHieu": "UPS I alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B7\ntách chân 32",
+     "ma": "X112"
+    },
+    {
+     "tt": 29,
+     "nhom": "Tự dùng",
+     "tinHieu": "UPS I shut",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B8\ntách chân 2",
+     "ma": "X113"
+    },
+    {
+     "tt": 30,
+     "nhom": "Tự dùng",
+     "tinHieu": "Bus I Feeder MCB alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B8\ntách chân 4",
+     "ma": "X114"
+    },
+    {
+     "tt": 31,
+     "nhom": "Tự dùng",
+     "tinHieu": "UPS II alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B8\ntách chân 6",
+     "ma": "X115"
+    },
+    {
+     "tt": 32,
+     "nhom": "Tự dùng",
+     "tinHieu": "UPS II shut",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B8\ntách chân 8",
+     "ma": "X116"
+    },
+    {
+     "tt": 33,
+     "nhom": "Tự dùng",
+     "tinHieu": "Bus II Feeder MCB alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B8\ntách chân 10",
+     "ma": "X117"
+    },
+    {
+     "tt": 34,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection I monitoring module fault",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 20",
+     "ma": "X058"
+    },
+    {
+     "tt": 35,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection I AC fault",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 22",
+     "ma": "X059"
+    },
+    {
+     "tt": 36,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection I battery alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 24",
+     "ma": "X060"
+    },
+    {
+     "tt": 37,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection I AC current abnnomal",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 26",
+     "ma": "X061"
+    },
+    {
+     "tt": 38,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection I rectifier module fault",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 28",
+     "ma": "X062"
+    },
+    {
+     "tt": 39,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection I insulation monitor alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 30",
+     "ma": "X063"
+    },
+    {
+     "tt": 40,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection I battery fuse alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B4\ntách chân 32",
+     "ma": "X064"
+    },
+    {
+     "tt": 41,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection II monitoring module fault",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B5\ntách chân 6",
+     "ma": "X067"
+    },
+    {
+     "tt": 42,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection II AC fault",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B5\ntách chân 8",
+     "ma": "X068"
+    },
+    {
+     "tt": 43,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection II battery alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B5\ntách chân 10",
+     "ma": "X069"
+    },
+    {
+     "tt": 44,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection II AC current abnnomal",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B5\ntách chân 12",
+     "ma": "X070"
+    },
+    {
+     "tt": 45,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection II rectifier module fault",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B5\ntách chân 14",
+     "ma": "X071"
+    },
+    {
+     "tt": 46,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection II insulation monitor alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B5\ntách chân 16",
+     "ma": "X072"
+    },
+    {
+     "tt": 47,
+     "nhom": "Tự dùng",
+     "tinHieu": "DC system subsection II battery fuse alarm",
+     "trangThai": "",
+     "chuThich": "",
+     "viTri": "TỦ LCU4-2 terminal TB-B5\ntách chân 18",
+     "ma": "X073"
+    }
+   ]
   }
  ]
 }

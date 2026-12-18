@@ -1,3 +1,4 @@
+import re
 import uuid
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta
@@ -626,7 +627,7 @@ def ld_json(d: LienDong) -> dict:
 def bang_tin_hieu(nhaMay: str, loai: str, db: Session = Depends(get_db)):
     if nhaMay not in tin_hieu.NHA_MAY or loai not in tin_hieu.LOAI:
         raise HTTPException(404, "Không có mục tín hiệu này.")
-    dong = db.scalars(select(TinHieu).where(TinHieu.nha_may == nhaMay, TinHieu.loai == loai).order_by(TinHieu.tt, TinHieu.id)).all()
+    dong = tin_hieu.cac_dong(db, nhaMay, loai)
     return {"nhaMay": tin_hieu.NHA_MAY[nhaMay], "loai": tin_hieu.LOAI[loai],
             "nguon": logic.get_cd(db, tin_hieu.khoa_nguon(nhaMay, loai)) or None, "dong": [tin_hieu.th_json(d) for d in dong]}
 
@@ -634,7 +635,8 @@ def bang_tin_hieu(nhaMay: str, loai: str, db: Session = Depends(get_db)):
 class TinHieuIn(BaseModel):
     nhaMay: Literal["dn3", "dn4"]
     loai: Literal["ready", "trip", "phu-dich", "mbt-tram"]
-    tt: int = Field(ge=1, le=100000)
+    tt: int | None = Field(default=None, ge=1, le=100000)
+    nhom: str = ""
     tinHieu: str
     trangThai: str = ""
     chuThich: str = ""
@@ -646,19 +648,26 @@ def _ghi_th(db: Session, d: TinHieu, b: TinHieuIn) -> None:
     ten = b.tinHieu.strip()
     if not ten:
         raise HTTPException(400, "Cần nhập tên tín hiệu")
-    trung = db.scalar(select(TinHieu.id).where(TinHieu.nha_may == b.nhaMay, TinHieu.loai == b.loai, TinHieu.tt == b.tt, TinHieu.id != (d.id or 0)))
-    if trung:
-        raise HTTPException(400, f"Số TT {b.tt} đã có trong bảng này")
-    d.nha_may, d.loai, d.tt, d.tin_hieu = b.nhaMay, b.loai, b.tt, ten
+    nhom = re.sub(r"\s+", " ", b.nhom).strip()
+    if b.tt is not None:
+        trung = db.scalar(select(TinHieu.id).where(TinHieu.nha_may == b.nhaMay, TinHieu.loai == b.loai, TinHieu.nhom == nhom,
+                                                   TinHieu.tt == b.tt, TinHieu.id != (d.id or 0)))
+        if trung:
+            raise HTTPException(400, f"Số TT {b.tt} đã có trong {'nhóm ' + nhom if nhom else 'bảng này'}")
+    doi_cho = d.id is None or d.tt != b.tt or (d.nhom or "") != nhom or d.nha_may != b.nhaMay or d.loai != b.loai
+    d.nha_may, d.loai, d.tt, d.nhom, d.tin_hieu = b.nhaMay, b.loai, b.tt, nhom, ten
     d.trang_thai, d.chu_thich, d.ma = b.trangThai.strip(), b.chuThich.strip(), b.ma.strip()
     d.vi_tri = "\n".join(x.strip() for x in b.viTri.strip().split("\n") if x.strip())
+    if doi_cho:
+        db.add(d)
+        db.flush()
+        tin_hieu.dat_cho(db, d)
 
 
 @bs.post("/tin-hieu")
 def them_tin_hieu(b: TinHieuIn, db: Session = Depends(get_db)):
     d = TinHieu()
     _ghi_th(db, d, b)
-    db.add(d)
     db.commit()
     return tin_hieu.th_json(d)
 
@@ -706,21 +715,32 @@ async def _doc_tin_hieu_pdf(file: UploadFile) -> list[dict]:
         raise HTTPException(400, str(e)) from e
 
 
+def _gan_nhom(dong: list[dict], nhom: str) -> list[dict]:
+    """Nạp vào một nhóm: phần con trong file (ví dụ MODBUS) thành "<nhóm> – <phần>"."""
+    nhom = re.sub(r"\s+", " ", nhom).strip()
+    if not nhom:
+        return dong
+    return [{**d, "nhom": f"{nhom} – {d['nhom']}" if d.get("nhom") else nhom} for d in dong]
+
+
 @bs.post("/tin-hieu-nap-xem")
 async def xem_truoc_nap_tin_hieu(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich", "mbt-tram"] = Form(...),
-                                 file: UploadFile = File(...), db: Session = Depends(get_db)):
-    """Đọc PDF và so với bảng hiện có (theo số TT), chưa lưu gì"""
-    moi = await _doc_tin_hieu_pdf(file)
-    cu = db.scalars(select(TinHieu).where(TinHieu.nha_may == nhaMay, TinHieu.loai == loai)).all()
+                                 nhom: str = Form(""), file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """Đọc PDF và so với bảng hiện có (cả bảng, hoặc chỉ nhóm đã chọn), chưa lưu gì"""
+    moi = _gan_nhom(await _doc_tin_hieu_pdf(file), nhom)
+    cu = tin_hieu.cac_dong(db, nhaMay, loai)
+    if nhom.strip():
+        cu = [d for d in cu if tin_hieu.thuoc_nhom(d.nhom or "", re.sub(r"\s+", " ", nhom).strip())]
     return {"soDong": len(moi), **tin_hieu.so_sanh([tin_hieu.th_json(d) for d in cu], moi)}
 
 
 @bs.post("/tin-hieu-nap")
 async def nap_tin_hieu_pdf(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich", "mbt-tram"] = Form(...),
-                           file: UploadFile = File(...), db: Session = Depends(get_db)):
-    """Đọc bảng tín hiệu từ PDF và thay toàn bộ bảng của nhà máy, loại đã chọn"""
-    dong = await _doc_tin_hieu_pdf(file)
-    tin_hieu.thay_bang(db, nhaMay, loai, dong, file.filename)
+                           nhom: str = Form(""), file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """Đọc bảng tín hiệu từ PDF: thay cả bảng (không chọn nhóm) hoặc chỉ thay nhóm đã chọn"""
+    dong = _gan_nhom(await _doc_tin_hieu_pdf(file), nhom)
+    nhom = re.sub(r"\s+", " ", nhom).strip()
+    tin_hieu.thay_bang(db, nhaMay, loai, dong, file.filename, nhom or None)
     db.commit()
     return {"soDong": len(dong), "nguon": file.filename}
 
