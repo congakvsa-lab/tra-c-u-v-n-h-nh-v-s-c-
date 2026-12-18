@@ -10,13 +10,13 @@ import { go, type AppConfig } from "./types"
 import logo from "@/assets/logo.png"
 import truDien from "@/assets/tru-dien.png"
 
-/** Nhóm menu dạng cây: bấm tiêu đề để mở/thu gọn. Nhóm chứa trang đang mở tự mở ra.
- *  Trạng thái mở/thu gọn nhớ trên máy (lần sau mở lại vẫn như cũ). */
+/** Nhóm menu dạng cây: bấm tiêu đề để mở/thu gọn. Nhóm chứa trang đang mở tự mở ra;
+ *  chuyển sang trang thuộc nhóm khác thì nhóm này tự thu lại, chỉ còn tiêu đề. */
 function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: LucideIcon; dangMo: boolean; children: ReactNode }) {
-  const khoa = `menu-mo:${ten}`
-  const [mo, setMo] = useState(() => dangMo || localStorage.getItem(khoa) === "1")
-  useEffect(() => { if (dangMo) setMo(true) }, [dangMo])
-  const doi = (v: boolean) => { setMo(v); localStorage.setItem(khoa, v ? "1" : "0") }
+  void ten
+  const [mo, setMo] = useState(dangMo)
+  useEffect(() => { setMo(dangMo) }, [dangMo])
+  const doi = (v: boolean) => setMo(v)
   return (
     <Collapsible open={mo} onOpenChange={doi} asChild>
       <SidebarGroup className="py-1">

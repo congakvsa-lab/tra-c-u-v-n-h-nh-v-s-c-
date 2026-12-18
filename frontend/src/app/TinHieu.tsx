@@ -33,10 +33,11 @@ function chon(nhaMay: string, loai: string) {
 }
 
 /** Nhánh mở ra, đóng lại trên menu; nhớ trạng thái trên máy này */
-function useMo(khoa: string, buocMo: boolean) {
-  const [mo, setMo] = useState(() => buocMo || localStorage.getItem(khoa) === "1")
-  useEffect(() => { if (buocMo) setMo(true) }, [buocMo])
-  return [mo, () => setMo((v) => { localStorage.setItem(khoa, v ? "0" : "1"); return !v })] as const
+/** Mở khi đang xem mục bên trong, tự thu lại khi chuyển sang chỗ khác; bấm tiêu đề vẫn mở/thu tay được */
+function useMo(_khoa: string, buocMo: boolean) {
+  const [mo, setMo] = useState(buocMo)
+  useEffect(() => { setMo(buocMo) }, [buocMo])
+  return [mo, () => setMo((v) => !v)] as const
 }
 
 function NhanhNhaMay({ nm, dangXem, c }: { nm: (typeof NHA_MAY)[number]; dangXem: boolean; c: Chon }) {
