@@ -73,7 +73,7 @@ export function TrangDau({ ds, onPick, dayDu, phanHe }: { ds: Incident[]; onPick
         <div className={cn("flex flex-col gap-3", dayDu && "pb-24")}>
           {veDau}
           <h2 className="text-[20px] font-bold text-[#0F172A]">{cheDo === "gan-day" ? `Xem gần đây · ${xemHet.length} sự cố` : `Mới duyệt · ${moiHet.length} sự cố gần nhất`}</h2>
-          <div className="bg-card divide-y rounded-xl border">
+          <div className="bg-card flex-1 divide-y rounded-xl border">
             {cheDo === "gan-day"
               ? xemHet.map(({ i, luc: t }) => <Dong key={i.id} i={i} phai={luc(t)} onPick={onPick} />)
               : moiHet.map((i) => <Dong key={i.id} i={i} phai={`${gio(i)} · ${ngay(i.ngayDuyet)}`} onPick={onPick} />)}
@@ -86,7 +86,7 @@ export function TrangDau({ ds, onPick, dayDu, phanHe }: { ds: Incident[]; onPick
       <div className={cn("flex flex-col gap-3", dayDu && "pb-24")}>
         {veDau}
         <h2 className="text-[20px] font-bold text-[#0F172A]">{MUC_LABEL[cheDo]} <span className="text-[15px] font-normal text-[#64748B]">· {list.length} sự cố, mọi phân hệ</span></h2>
-        <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} onClick={() => onPick(i)} />)}</div>
+        <div className="bg-card flex-1 divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} onClick={() => onPick(i)} />)}</div>
       </div>
     )
   }
@@ -113,12 +113,12 @@ export function TrangDau({ ds, onPick, dayDu, phanHe }: { ds: Incident[]; onPick
         <Khoi icon={<Clock className="size-4 text-[#0284C7]" />} tieuDe={`Xem gần đây${xem.length ? ` (${xem.length})` : ""}`}
           xemHet={xemHet.length > xem.length ? () => setCheDo("gan-day") : undefined}>
           {xem.length ? (
-            <div className="bg-card divide-y rounded-xl border">{xem.map(({ i, luc: t }) => <Dong key={i.id} i={i} phai={luc(t)} onPick={onPick} />)}</div>
-          ) : <p className="bg-card rounded-xl border px-3 py-4 text-[13.5px] text-[#64748B]">Chưa xem sự cố nào trên máy này.</p>}
+            <div className="bg-card flex-1 divide-y rounded-xl border">{xem.map(({ i, luc: t }) => <Dong key={i.id} i={i} phai={luc(t)} onPick={onPick} />)}</div>
+          ) : <p className="bg-card flex-1 rounded-xl border px-3 py-4 text-[13.5px] text-[#64748B]">Chưa xem sự cố nào trên máy này.</p>}
         </Khoi>
         <Khoi icon={<ShieldCheck className="size-4 text-[#15803D]" />} tieuDe={`Mới duyệt (${moi.length})`}
           phu={cungNgay ? `ngày ${ngay(moi[0].ngayDuyet)}` : undefined} xemHet={() => setCheDo("moi")}>
-          <div className="bg-card divide-y rounded-xl border">
+          <div className="bg-card flex-1 divide-y rounded-xl border">
             {moi.map((i) => <Dong key={i.id} i={i} phai={cungNgay ? gio(i) : `${gio(i)} · ${ngay(i.ngayDuyet)}`} onPick={onPick} />)}
           </div>
         </Khoi>
