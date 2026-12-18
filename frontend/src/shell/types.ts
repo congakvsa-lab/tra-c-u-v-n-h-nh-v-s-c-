@@ -20,6 +20,8 @@ export type Screen = {
   menuGroup?: string
   /** Đặt mục này ở dưới cùng thanh menu, sau mọi nhóm */
   menuBottom?: boolean
+  /** Trong nhóm menu, thay nút thường bằng thành phần riêng (ví dụ cây mục con nhiều tầng) */
+  menuItem?: ComponentType
 }
 export type AppConfig = {
   name: string; subtitle?: string; subnote?: string; icon: LucideIcon; screens: Screen[]; variants: Variant[]

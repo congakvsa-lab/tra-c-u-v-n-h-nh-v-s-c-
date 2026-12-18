@@ -49,3 +49,7 @@
 - [x] Giao diện: nút tròn góc dưới phải, khung chat, nguồn bấm mở đúng mục, Cuộc mới, báo lỗi rõ (F27, M10)
 
 ## GĐ10. Dùng không mạng trên điện thoại và mã QR — chưa làm
+
+## GĐ11. Tín hiệu tổ máy — đang làm
+- [x] Dữ liệu: chép bảng Tín hiệu ready ĐN3 từ PDF, máy chủ trả bảng theo nhà máy và loại (F28)
+- [x] Giao diện: menu TÀI LIỆU → Tín hiệu tổ máy → nhà máy → 3 loại; trang bảng có ô tìm (F28, M11)

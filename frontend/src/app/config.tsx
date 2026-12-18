@@ -1,4 +1,4 @@
-import { Activity, Factory, FilePenLine, FolderOpen, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine } from "lucide-react"
+import { Activity, Factory, FilePenLine, FolderOpen, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine, Radio } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu } from "./Lookup"
 import { SyncStatus } from "./common"
@@ -6,6 +6,7 @@ import { Editor } from "./Editor"
 import { Review } from "./Review"
 import { BaoCao } from "./BaoCao"
 import { LienDong } from "./LienDong"
+import { TinHieu, TinHieuMenu } from "./TinHieu"
 import { MoPhong, SatHach } from "./MoPhong"
 import { KichBanMau } from "./KichBanMau"
 import { HoiDapMau } from "./HoiDapMau"
@@ -26,6 +27,7 @@ export const config: AppConfig = {
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
     { id: "bao-cao", label: "Báo cáo sự cố", icon: FileText, component: BaoCao, menuGroup: "TÀI LIỆU", headerExtra: SyncStatus },
     { id: "lien-dong", label: "Liên động thiết bị", icon: Link2, component: LienDong, menuGroup: "TÀI LIỆU" },
+    { id: "tin-hieu", label: "Tín hiệu tổ máy", icon: Radio, component: TinHieu, menuGroup: "TÀI LIỆU", menuItem: TinHieuMenu },
     { id: "mo-phong", label: "Diễn tập sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
     { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO" },
     ...(MAU ? [

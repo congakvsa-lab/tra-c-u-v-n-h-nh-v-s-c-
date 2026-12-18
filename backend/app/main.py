@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
 from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, NhanVien, SuCo, TaiLieu
-from app import hoi_dap, mo_phong, sat_hach
+from app import hoi_dap, mo_phong, sat_hach, tin_hieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -620,6 +620,15 @@ THAO_TAC_LD = Literal["Đóng – từ xa", "Đóng – tại chỗ", "Đóng �
 def ld_json(d: LienDong) -> dict:
     return {"id": d.id, "bang": d.bang, "thietBi": d.thiet_bi, "loai": d.loai, "thaoTac": d.thao_tac,
             "dieuKien": d.dieu_kien or [], "ghiChu": d.ghi_chu, "thuTu": d.thu_tu}
+
+
+@app.get("/api/tin-hieu")
+def bang_tin_hieu(nhaMay: str, loai: str):
+    if nhaMay not in tin_hieu.NHA_MAY or loai not in tin_hieu.LOAI:
+        raise HTTPException(404, "Không có mục tín hiệu này.")
+    b = tin_hieu.lay_bang(nhaMay, loai)
+    return {"nhaMay": tin_hieu.NHA_MAY[nhaMay], "loai": tin_hieu.LOAI[loai],
+            "nguon": b["nguon"] if b else None, "dong": b["dong"] if b else []}
 
 
 @app.get("/api/lien-dong")

@@ -126,7 +126,7 @@ export function AppShell({ config }: { config: AppConfig }) {
               {groups.map((g) => (
                 <NhomMenu key={g} ten={g} icon={config.groupIcons?.[g]} dangMo={config.screens.some((s) => s.menuGroup === g && s.id === activeId)}>
                   <SidebarMenu>
-                    {config.screens.filter((s) => s.menuGroup === g && !s.hidden && !s.parent).map((s) => (
+                    {config.screens.filter((s) => s.menuGroup === g && !s.hidden && !s.parent).map((s) => s.menuItem ? <s.menuItem key={s.id} /> : (
                       <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} className="cursor-pointer" onClick={() => go(s.id)}><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                     ))}
                   </SidebarMenu>

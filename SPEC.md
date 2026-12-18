@@ -33,6 +33,7 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 - F25. Tạo kịch bản từ biên bản diễn tập PDF (cần PIN): trong thẻ Kịch bản bấm **Nhập file** và chọn file PDF có chữ (nút này nhận cả file .json như F23 và file PDF biên bản). AI đọc biên bản và điền sẵn vào biểu mẫu Soạn kịch bản (F23): tên, nhóm, nguồn (số và ngày biên bản), tình huống ban đầu, trạng thái thiết bị và máy phát, thông số, diễn biến theo giây, nút hành động, các trường hợp nguyên nhân với tín hiệu riêng, bước xử lý theo thứ tự (ghi mục biên bản, ví dụ "mục 4.1"), thiết bị được bỏ qua liên động. AI đề xuất 2–3 bước bẫy. Ô nào AI không chắc (giây diễn biến, bước bẫy, thiết bị suy ra từ lời văn) thì tô vàng kèm ghi chú. Người soạn sửa, bấm Xem thử, rồi bấm Lưu; chưa bấm Lưu thì không có gì vào kho.
 - F26. Tra cứu chung (theo yêu cầu người dùng, 15/12/2026): mục menu "Tra cứu sự cố" đổi tên thành "Tra cứu". Gõ vào ô tìm của trang này thì ngoài sự cố còn hiện kết quả trong báo cáo sự cố (tìm cả nội dung), liên động thiết bị (theo tên thiết bị, cả hai bảng) và kịch bản đào tạo (theo tên, nguồn), mỗi loại một nhóm có số lượng. Bấm một kết quả thì mở đúng trang và đúng mục: báo cáo đó, bảng liên động đã điền sẵn thiết bị, Mô phỏng với kịch bản đó.
 - F27. Hỏi đáp (chatbox): nút tròn ở góc dưới bên phải, có ở mọi trang; bấm thì khung chat trượt ra bên phải, đóng lại vẫn giữ cuộc trò chuyện cho đến khi tải lại trang hoặc bấm "Cuộc mới". Ai mở ứng dụng cũng hỏi được, không cần PIN. Người dùng gõ câu hỏi bằng lời thường; AI chỉ trả lời từ dữ liệu của ứng dụng: sự cố đã duyệt, báo cáo sự cố (phần chữ), bảng liên động thiết bị, kịch bản diễn tập (không dùng hiểu biết chung). Mỗi ý trong câu trả lời có số nguồn [1], [2]…; dưới câu trả lời là danh sách nguồn (ví dụ "Điều 11 – QT-VH-11", "Báo cáo 22/09/2025 – 232M", "Liên động 271-1 – Trạm 220kV", "Kịch bản: Trip MC 271 không thành công"); bấm nguồn thì mở đúng mục đó ở trang phía sau. Không tìm thấy thì trả lời "Không có trong tài liệu của ứng dụng" và gợi ý vài từ khóa để tìm ở ô Tra cứu. Có câu gợi ý mẫu khi khung còn trống. Không lưu câu hỏi, câu trả lời trên máy chủ. Toàn ứng dụng tối đa 200 câu hỏi mỗi ngày (người có PIN sửa được trong Biên soạn); hết lượt thì báo, các phần khác vẫn dùng bình thường. Dòng nhắc cố định dưới khung: "AI có thể diễn đạt sai. Khi xử lý thật, đối chiếu nguồn."
+- F28. Tín hiệu tổ máy (theo yêu cầu người dùng, 18/12/2026): menu TÀI LIỆU → Tín hiệu tổ máy, mở ra Nhà máy Đồng Nai 3 và Nhà máy Đồng Nai 4, mỗi nhà máy có 3 mục: Tín hiệu ready, Tín hiệu TRIP, Tín hiệu HT phụ dịch. Mỗi mục là một bảng chép từ tài liệu (TT, Tín hiệu đáp ứng, Trạng thái active, Chú thích, Vị trí làm), có ô tìm theo chữ bất kỳ. Mục chưa có tài liệu ghi "Chưa có dữ liệu". Chỉ xem, chưa sửa trong ứng dụng; tài liệu mới do Claude chép vào.
 - F11. Mã QR: in mã cho từng cặp tổ máy và hệ thống (ví dụ "H1 – Điều tốc"), và cho từng hệ thống của nhóm Chung. Quét bằng camera điện thoại thì mở ra danh sách sự cố của thiết bị đó.
 
 ## Dữ liệu
@@ -67,6 +68,8 @@ Nhân viên vận hành tra nhanh các bước xử lý sự cố trên điện 
 | | File gốc | Có | PDF hoặc Word (.docx), tối đa 30 MB. Giữ nguyên file để tải về |
 | | Nội dung chữ | Tự lấy | Chữ đọc ra từ file, dùng để tìm và để hiện file Word trên web |
 | | Người tải lên, ngày tải lên | Ngày: tự ghi | Người tải lên gõ tên nếu muốn |
+| Tín hiệu tổ máy | Nhà máy, loại | Có | ĐN3 hoặc ĐN4; ready, TRIP hoặc HT phụ dịch |
+| | TT, Tín hiệu đáp ứng, Trạng thái active, Chú thích, Vị trí làm | Chép từ tài liệu | Giữ nguyên số TT và cách ghi như bản gốc; ô trống thì để trống |
 | Cài đặt | Mã PIN biên soạn | Có | Đổi được trong phần Biên soạn |
 | Liên động thiết bị | Bảng | Có | Trạm 220kV hoặc Tự dùng. Một thiết bị có thể có ở cả hai bảng (ví dụ 941-3) |
 | | Thiết bị | Có | Ví dụ "271", "271-14", "901-05" |
@@ -101,6 +104,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M8. **Kịch bản mô phỏng** (Biên soạn, thẻ "Kịch bản"; từ GĐ8 nút Nhập file nhận thêm file PDF biên bản theo F25): danh sách kịch bản theo nhóm, nút Thêm, Nhân bản, Xuất file, Nhập file; biểu mẫu soạn theo F23; mục cài đặt chấm điểm.
 - M9. **Sát hạch** (menu ĐÀO TẠO → Sát hạch) và **Tổng hợp sát hạch** (cần PIN): theo F24.
 - M10. **Hỏi đáp** (GĐ9; nút tròn góc dưới phải ở mọi trang): khung chat trượt ra bên phải (trên điện thoại chiếm cả màn hình). Trên cùng: tiêu đề "Hỏi đáp", số câu còn lại hôm nay, nút "Cuộc mới", nút đóng. Giữa: các tin nhắn; câu trả lời có danh sách nguồn bấm được. Dưới: ô gõ câu hỏi, nút Gửi, dòng nhắc đối chiếu nguồn. Khi trống hiện 3–4 câu gợi ý bấm được.
+- M11. **Tín hiệu tổ máy** (menu TÀI LIỆU → Tín hiệu tổ máy → nhà máy → loại tín hiệu): tiêu đề (ví dụ "Tín hiệu ready – Nhà máy Đồng Nai 3"), dòng nguồn tài liệu, ô tìm; bảng 5 cột; thanh tiêu đề và ô tìm dính ở trên khi cuộn; cột Vị trí làm ghi dòng tủ/terminal chữ đậm, chi tiết bên dưới.
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
 
 ## Quy tắc kiểm tra
@@ -149,6 +153,8 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Mã QR chứa địa chỉ ứng dụng kèm tổ máy và hệ thống. Camera điện thoại mở địa chỉ đó; nếu ứng dụng đã được lưu vào máy thì mở được cả khi không có mạng.
 
 - Biên bản diễn tập (file mẫu `samples/ots/bien-ban-82-DN4-CA5.pdf`): 5 trang, **có lớp chữ**. Khung: I. Thời gian và địa điểm; II. Thành phần tham gia (tên người – không lấy); III. Chủ đề; IV. Nội dung: 1. Tình huống giả thiết trước khi diễn tập, 2. Hiện tượng, 3. Nguyên nhân, 4. Xử lý chia theo trường hợp (4.1, 4.2, 4.3.1, 4.3.2…). Mỗi trường hợp thành một trường hợp nguyên nhân trong kịch bản; trường hợp có tín hiệu giống nhau thì cùng nhóm tín hiệu. Biên bản không ghi giây của diễn biến nên AI ước lượng và tô vàng. Mỗi lần đọc một biên bản 5 trang tốn khoảng vài nghìn đồng.
+
+- Tín hiệu tổ máy: tài liệu là PDF có chữ, dạng bảng; đọc bằng cách tách bảng (pymupdf). Dòng bị xuống hàng trong ô được nối lại; ô Vị trí làm giữ xuống dòng khi dòng sau bắt đầu bằng chữ hoa (ví dụ "Alarm thì…", "Trip thì…").
 
 ### Đã thống nhất với người dùng
 - Liên động: bảng dùng cho Trạm 220kV Đồng Nai 3, Đồng Nai 4. Khi chép đã sửa 3 chỗ bản gốc ghi nhầm: dòng 902-3 "901: mở" thành "902: mở"; dòng 274-7 "272-44" thành "271-44"; "tại chổ" thành "tại chỗ". Bảng Tự dùng: 941-3, 942-3 thì cả hai điều kiện (QFB1/QFB2 mở và 941-38/942-38 mở) áp dụng cho cả đóng và mở, giống bảng Trạm 220kV; điều kiện đóng QFB4 hiểu theo từng nhà máy (Đồng Nai 3: 483, 483-38 mở; Đồng Nai 4: 485, QFB3 mở); hai bảng chọn bằng hai nút phía trên. Loại thiết bị xếp theo cách đánh số (không gạch nối: máy cắt; 1 chữ số sau gạch nối: dao cách ly; 2 chữ số: dao tiếp địa) đã được xác nhận. Trạng thái có màu theo quy ước SCADA: đóng đỏ, mở xanh lá (đã xác nhận). Đặt ở menu TÀI LIỆU; sửa trong Biên soạn có PIN; không hiện phần tra ngược (thiết bị khác cần thiết bị này).
@@ -218,6 +224,8 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 - [ ] C47. (GĐ9) Hỏi "Nhiệt độ nước làm mát động cơ diesel tăng cao xử lý thế nào?": câu trả lời có các bước xử lý, nguồn ghi Điều 11 hoặc Điều 24 – QT-VH-11; bấm nguồn mở đúng sự cố đó. Đóng khung chat rồi mở lại: cuộc trò chuyện vẫn còn; bấm "Cuộc mới" thì trống.
 - [ ] C48. (GĐ9) Hỏi điều không có trong dữ liệu (ví dụ "Giá điện bậc thang năm nay bao nhiêu?"): trả lời "Không có trong tài liệu của ứng dụng", không có nguồn.
 - [ ] C49. (GĐ9) Trong Biên soạn đặt giới hạn 1 câu/ngày, hỏi 2 câu: câu thứ hai báo đã hết số câu hỏi hôm nay; Tra cứu vẫn dùng bình thường. Xóa khóa AI rồi hỏi: báo chưa có khóa AI trong khung chat.
+- [ ] C50. (GĐ11) Bấm TÀI LIỆU → Tín hiệu tổ máy → Nhà máy Đồng Nai 3 → Tín hiệu ready: bảng có 118 tín hiệu, hàng đầu TT 1 "GCB open", Vị trí làm "TỦ LCU1(2)-1 teminal TB-A3 / tách chân 24"; gõ "87G" còn hàng TT 72.
+- [ ] C51. (GĐ11) Bấm Nhà máy Đồng Nai 4 → Tín hiệu TRIP (chưa có tài liệu): trang ghi "Chưa có dữ liệu".
 
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
@@ -259,6 +267,10 @@ Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và
 ### GĐ10. Dùng không mạng trên điện thoại và mã QR
 - Chức năng: F10, F11
 - Hoàn thành khi: C15, C16, C17
+
+### GĐ11. Tín hiệu tổ máy (làm trước GĐ10 theo yêu cầu người dùng)
+- Chức năng: F28
+- Hoàn thành khi: C50, C51
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.
