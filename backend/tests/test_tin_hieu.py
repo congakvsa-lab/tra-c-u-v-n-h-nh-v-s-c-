@@ -2,7 +2,7 @@ def test_ready_dn3(client):
     r = client.get("/api/tin-hieu", params={"nhaMay": "dn3", "loai": "ready"})
     assert r.status_code == 200
     d = r.json()
-    assert d["nhaMay"] == "Nhà máy Đồng Nai 3" and d["loai"] == "Tín hiệu ready"
+    assert d["nhaMay"] == "Nhà máy Đồng Nai 3" and d["loai"] == "Ready tổ máy"
     assert d["nguon"] == "Nhà máy Đồng Nai 3. Ready.pdf"
     assert len(d["dong"]) == 118
     dau = d["dong"][0]
@@ -19,7 +19,7 @@ def test_ready_dn3(client):
 
 def test_chua_co_du_lieu(client):
     d = client.get("/api/tin-hieu", params={"nhaMay": "dn4", "loai": "trip"}).json()
-    assert d["loai"] == "Tín hiệu TRIP" and d["dong"] == [] and d["nguon"] is None
+    assert d["loai"] == "TRIP tổ máy" and d["dong"] == [] and d["nguon"] is None
 
 
 def test_muc_khong_co(client):
@@ -166,7 +166,7 @@ def test_doc_pdf_kieu_trip():
 
 def test_muc_mbt_tram(client, bs):
     r = client.get("/api/tin-hieu?nhaMay=dn4&loai=mbt-tram")
-    assert r.status_code == 200 and r.json()["loai"] == "Tín hiệu MBT và trạm" and r.json()["dong"] == []
+    assert r.status_code == 200 and r.json()["loai"] == "MBT và trạm" and r.json()["dong"] == []
     assert bs.post("/api/bien-soan/tin-hieu", json={"nhaMay": "dn3", "loai": "mbt-tram", "tt": 1, "tinHieu": "T1 87T ACTION",
                                                      "trangThai": "", "chuThich": "", "viTri": "", "ma": ""}).status_code == 200
     assert len(client.get("/api/tin-hieu?nhaMay=dn3&loai=mbt-tram").json()["dong"]) == 1
