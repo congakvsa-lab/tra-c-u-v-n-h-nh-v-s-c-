@@ -696,17 +696,30 @@ def sua_nguon_tin_hieu(b: NguonTHIn, db: Session = Depends(get_db)):
     return {"nguon": b.nguon.strip() or None}
 
 
-@bs.post("/tin-hieu-nap")
-async def nap_tin_hieu_pdf(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich"] = Form(...),
-                           file: UploadFile = File(...), db: Session = Depends(get_db)):
-    """Đọc bảng tín hiệu từ PDF và thay toàn bộ bảng của nhà máy, loại đã chọn"""
+async def _doc_tin_hieu_pdf(file: UploadFile) -> list[dict]:
     data = await file.read()
     if not data.startswith(b"%PDF"):
         raise HTTPException(400, "Chỉ nhận file PDF.")
     try:
-        dong = tin_hieu.doc_pdf(data)
+        return tin_hieu.doc_pdf(data)
     except tin_hieu.LoiDoc as e:
         raise HTTPException(400, str(e)) from e
+
+
+@bs.post("/tin-hieu-nap-xem")
+async def xem_truoc_nap_tin_hieu(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich"] = Form(...),
+                                 file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """Đọc PDF và so với bảng hiện có (theo số TT), chưa lưu gì"""
+    moi = await _doc_tin_hieu_pdf(file)
+    cu = db.scalars(select(TinHieu).where(TinHieu.nha_may == nhaMay, TinHieu.loai == loai)).all()
+    return {"soDong": len(moi), **tin_hieu.so_sanh([tin_hieu.th_json(d) for d in cu], moi)}
+
+
+@bs.post("/tin-hieu-nap")
+async def nap_tin_hieu_pdf(nhaMay: Literal["dn3", "dn4"] = Form(...), loai: Literal["ready", "trip", "phu-dich"] = Form(...),
+                           file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """Đọc bảng tín hiệu từ PDF và thay toàn bộ bảng của nhà máy, loại đã chọn"""
+    dong = await _doc_tin_hieu_pdf(file)
     tin_hieu.thay_bang(db, nhaMay, loai, dong, file.filename)
     db.commit()
     return {"soDong": len(dong), "nguon": file.filename}

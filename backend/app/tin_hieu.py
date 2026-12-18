@@ -37,6 +37,22 @@ def thay_bang(db: Session, nha_may: str, loai: str, dong: list[dict], nguon: str
     logic.set_cd(db, khoa_nguon(nha_may, loai), nguon or "")
 
 
+TRUONG = ("tinHieu", "trangThai", "chuThich", "viTri", "ma")
+
+
+def so_sanh(cu: list[dict], moi: list[dict]) -> dict:
+    """So bảng hiện có với bảng mới theo số TT: dòng thêm, dòng đổi nội dung, dòng sẽ mất, dòng giữ nguyên"""
+    a = {d["tt"]: d for d in cu}
+    b = {d["tt"]: d for d in moi}
+    def ngan(d):
+        return {"tt": d["tt"], "tinHieu": d["tinHieu"], "ma": d.get("ma", "")}
+    them = [ngan(b[t]) for t in sorted(b) if t not in a]
+    xoa = [ngan(a[t]) for t in sorted(a) if t not in b]
+    sua = [{**ngan(b[t]), "cot": [k for k in TRUONG if (a[t].get(k) or "") != (b[t].get(k) or "")]}
+           for t in sorted(b) if t in a and any((a[t].get(k) or "") != (b[t].get(k) or "") for k in TRUONG)]
+    return {"them": them, "sua": sua, "xoa": xoa, "giuNguyen": len(b) - len(them) - len(sua)}
+
+
 def nap_ban_dau(db: Session) -> None:
     """Nạp các bảng đã chép sẵn một lần duy nhất (sau đó sửa trong Biên soạn)"""
     if FILE.exists() and not db.scalar(select(TinHieu.id).limit(1)):
@@ -49,6 +65,7 @@ def nap_ban_dau(db: Session) -> None:
 
 def _sach(s: str) -> str:  # bỏ khoảng trắng thừa ngay sau "(" và ngay trước ")"
     s = s.replace("\u00ad", "-")  # gạch nối mềm trong một số file đọc ra thành ký tự lạ
+    s = re.sub(r"\bteminal\b", "terminal", s)  # lỗi chính tả lặp lại trong tài liệu gốc
     return re.sub(r"\s+\)", ")", re.sub(r"\(\s+", "(", s))
 
 

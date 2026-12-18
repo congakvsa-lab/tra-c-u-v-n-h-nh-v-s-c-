@@ -7,7 +7,7 @@ def test_ready_dn3(client):
     assert len(d["dong"]) == 118
     dau = d["dong"][0]
     assert dau["tt"] == 1 and dau["tinHieu"] == "GCB open"
-    assert dau["viTri"] == "TỦ LCU1(2)-1 teminal TB-A3\ntách chân 24" and dau["ma"] == "S044"
+    assert dau["viTri"] == "TỦ LCU1(2)-1 terminal TB-A3\ntách chân 24" and dau["ma"] == "S044"
     # tên dài bị che trong ô của bản gốc vẫn được lấy đủ
     assert [x for x in d["dong"] if x["tt"] == 37][0]["tinHieu"] == "Thrust beraing oil tank oil level high"
     tt = [x["tt"] for x in d["dong"]]
@@ -101,7 +101,7 @@ def test_nap_pdf(bs):
     d = bs.get("/api/tin-hieu", params={"nhaMay": "dn4", "loai": "trip"}).json()
     assert d["nguon"] == "TRIP ĐN4.pdf"
     assert [(x["tt"], x["tinHieu"], x["trangThai"], x["ma"]) for x in d["dong"]] == [(1, "GCB trip (test)", "Not", "S001"), (2, "87G action", "Not", "")]
-    assert d["dong"][0]["viTri"] == "TỦ LCU1-1 teminal TB-A1\ntách chân 2"
+    assert d["dong"][0]["viTri"] == "TỦ LCU1-1 terminal TB-A1\ntách chân 2"
     # nạp lại thì thay toàn bộ, bảng khác không đổi
     r = bs.post("/api/bien-soan/tin-hieu-nap", data={"nhaMay": "dn4", "loai": "trip"}, files={"file": ("x.pdf", _pdf_bang([["TT", "TÍN HIỆU ĐÁP ỨNG", "TRẠNG THÁI", "CHÚ THÍCH", "VỊ TRÍ LÀM", "Mã"], ["9", "Một dòng", "", "", "", ""]]), "application/pdf")})
     assert r.json()["soDong"] == 1
@@ -115,3 +115,28 @@ def test_nap_pdf_loi(bs):
     r = bs.post("/api/bien-soan/tin-hieu-nap", data=DN3, files={"file": ("b.pdf", data, "application/pdf")})
     assert r.status_code == 400 and "Không tìm thấy bảng" in r.json()["detail"]
     assert len(bs.get("/api/tin-hieu", params=DN3).json()["dong"]) == 118
+
+
+def test_xem_truoc_nap(bs):
+    if not FONT:
+        pytest.skip("không có font")
+    # bảng hiện có: TT 1 (sẽ đổi), TT 2 (giữ nguyên), TT 9 (sẽ mất)
+    for tt, ten, vt in [(1, "GCB cũ", "TỦ A"), (2, "Same", "TỦ B"), (9, "Bỏ đi", "")]:
+        assert bs.post("/api/bien-soan/tin-hieu", json={"nhaMay": "dn4", "loai": "phu-dich", "tt": tt, "tinHieu": ten,
+                                                         "trangThai": "", "chuThich": "", "viTri": vt, "ma": ""}).status_code == 200
+    pdf = _pdf_bang([
+        ["TT", "TÍN HIỆU ĐÁP ỨNG", "TRẠNG THÁI", "CHÚ THÍCH", "VỊ TRÍ LÀM", "MÃ"],
+        ["1", "GCB mới", "", "", "TỦ A", ""],
+        ["2", "Same", "", "", "TỦ B", ""],
+        ["3", "Thêm vào", "", "", "", ""],
+    ])
+    r = bs.post("/api/bien-soan/tin-hieu-nap-xem", data={"nhaMay": "dn4", "loai": "phu-dich"},
+                files={"file": ("x.pdf", pdf, "application/pdf")})
+    assert r.status_code == 200, r.text
+    x = r.json()
+    assert x["soDong"] == 3 and x["giuNguyen"] == 1
+    assert [d["tt"] for d in x["them"]] == [3]
+    assert [(d["tt"], d["cot"]) for d in x["sua"]] == [(1, ["tinHieu"])]
+    assert [d["tinHieu"] for d in x["xoa"]] == ["Bỏ đi"]
+    # xem trước không lưu gì
+    assert len(bs.get("/api/tin-hieu?nhaMay=dn4&loai=phu-dich").json()["dong"]) == 3

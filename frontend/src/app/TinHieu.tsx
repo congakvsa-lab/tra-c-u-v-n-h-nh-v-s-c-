@@ -106,8 +106,8 @@ function Hl({ t, k }: { t: string; k: string }) {
 function ViTri({ s, k }: { s: string; k: string }) {
   if (!s) return null
   const [dau, ...con] = s.split("\n")
-  const m = dau.match(/^(TỦ\s+\S+)\s+teminal\s+(\S+)\s*$/)
-  const tu = m ? <span className="whitespace-nowrap"><span className="text-[#94A3B8]"><Hl t={`${m[1]} teminal `} k={k} /></span><span className="font-medium text-[#0369A1]"><Hl t={m[2]} k={k} /></span></span> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]"><Hl t={dau} k={k} /></span> : <span className="text-[#0F172A]"><Hl t={dau} k={k} /></span>
+  const m = dau.match(/^(TỦ\s+\S+)\s+te?rminal\s+(\S+)\s*$/)
+  const tu = m ? <span className="whitespace-nowrap"><span className="text-[#94A3B8]"><Hl t={`${m[1]} terminal `} k={k} /></span><span className="font-medium text-[#0369A1]"><Hl t={m[2]} k={k} /></span></span> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]"><Hl t={dau} k={k} /></span> : <span className="text-[#0F172A]"><Hl t={dau} k={k} /></span>
   // "Alarm thì tách chân số 4-5 ở đồng hồ" + "Trip thì tách chân số 6-7 ở đồng hồ" → gọn một dòng
   const dh = con.map((x) => x.match(/^(Alarm|Trip) thì tách chân số (\S+) ở đồng hồ/))
   const chiTiet = con.length && dh.every(Boolean)

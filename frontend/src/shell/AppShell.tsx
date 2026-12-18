@@ -170,7 +170,7 @@ export function AppShell({ config }: { config: AppConfig }) {
           </div>
         </div>
       )}
-      {config.floating && <config.floating />}
+      {config.floating && activeId !== "bien-soan" && <config.floating />}
       <Toaster richColors position="top-center" />
     </TooltipProvider>
   )
