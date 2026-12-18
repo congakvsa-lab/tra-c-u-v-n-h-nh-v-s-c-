@@ -174,7 +174,7 @@ export function sections(i: Incident, t?: TaiLieu): Section[] {
 }
 
 /** Một dòng sự cố trong danh sách */
-export function IncidentRow({ i, onClick, active }: { i: Incident; onClick: () => void; active?: boolean }) {
+export function IncidentRow({ i, onClick, active, phu }: { i: Incident; onClick: () => void; active?: boolean; phu?: string }) {
   // sự cố đang xem: tô nền xanh nhạt, vạch xanh bên trái, và cuộn tới nếu đang khuất
   const ref = useRef<HTMLButtonElement>(null)
   useEffect(() => { if (active) ref.current?.scrollIntoView({ block: "nearest" }) }, [active])
@@ -188,6 +188,7 @@ export function IncidentRow({ i, onClick, active }: { i: Incident; onClick: () =
           <MucBadge muc={i.muc} className="px-1.5 py-0 text-[11px] leading-4" />
         </span>
         <span className="mt-0.5 block text-[15px] leading-snug font-medium">{i.ten}</span>
+        {phu && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-[#64748B]">{phu}</span>}
       </span>
       <ChevronRight className="text-muted-foreground size-4 shrink-0" />
     </button>

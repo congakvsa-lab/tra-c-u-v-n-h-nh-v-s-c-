@@ -28,6 +28,23 @@ def th_json(d: TinHieu) -> dict:
             "trangThai": d.trang_thai, "chuThich": d.chu_thich, "viTri": d.vi_tri, "ma": d.ma}
 
 
+def tim(db: Session, q: str, gioi_han: int = 40) -> list[dict]:
+    """Tìm tín hiệu trong mọi bảng (cả hai nhà máy): mọi từ gõ vào đều phải có trong tên, chú thích, vị trí, mã,
+    nhóm hoặc trạng thái (không phân biệt dấu, hoa thường). Khớp đúng mã đứng đầu, rồi khớp trong tên tín hiệu."""
+    tu = logic.bo_dau(q).split()
+    if not tu:
+        return []
+    kq = []
+    for d in db.scalars(select(TinHieu).order_by(TinHieu.nha_may, TinHieu.loai, TinHieu.thu_tu, TinHieu.id)):
+        chu = logic.bo_dau(" ".join([d.tin_hieu or "", d.chu_thich or "", d.vi_tri or "", d.ma or "", d.nhom or "", d.trang_thai or ""]))
+        if all(t in chu for t in tu):
+            ten = logic.bo_dau(d.tin_hieu or "")
+            hang = 0 if logic.bo_dau(d.ma or "") == " ".join(tu) else 1 if all(t in ten for t in tu) else 2
+            kq.append((hang, d))
+    kq.sort(key=lambda x: x[0])
+    return [{**th_json(d), "tenBang": f"{LOAI[d.loai]} – {NHA_MAY[d.nha_may].replace('Nhà máy ', '')}"} for _, d in kq[:gioi_han]]
+
+
 def thuoc_nhom(nhom_dong: str, nhom: str) -> bool:
     """Dòng thuộc nhóm (kể cả phần con, ví dụ "Điều tốc – Hệ thống dầu điều tốc báo lỗi" thuộc "Điều tốc")"""
     return nhom_dong == nhom or nhom_dong.startswith(nhom + " – ")

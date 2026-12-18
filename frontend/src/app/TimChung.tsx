@@ -1,11 +1,15 @@
 // Tra cứu chung: khi gõ ở ô tìm của trang Tra cứu, ngoài sự cố còn tìm trong báo cáo sự cố,
 // bảng liên động thiết bị và kịch bản đào tạo. Bấm một kết quả thì mở đúng trang, đúng mục.
 import { useEffect, useState, type ReactNode } from "react"
-import { Activity, FileText, Link2 } from "lucide-react"
+import { Activity, FileText, Link2, Radio } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
+import { cn } from "@/lib/utils"
 import { go } from "@/shell/types"
 import { api } from "./api"
 import { chuan, locKhop, type DuLieuLD } from "./lienDongData"
+import { MaChip, TrangThai, ViTri, Hl, bo, chon } from "./TinHieu"
+import { set, useStore, type TinHieuKQ } from "./store"
 
 type BC = { id: number; ten: string; ngayXayRa: string | null; ngayBaoCao: string | null }
 type KB = { id: string; ten: string; nguon?: string }
@@ -23,7 +27,7 @@ function taiKho(): Promise<Kho> {
   return khoTam
 }
 
-export type KetQuaKhac = { bc: BC[]; ld: { thietBi: string; bang: string }[]; kb: KB[] }
+export type KetQuaKhac = { th: TinHieuKQ[]; bc: BC[]; ld: { thietBi: string; bang: string }[]; kb: KB[] }
 
 /** Tìm trong báo cáo (máy chủ tìm cả nội dung), liên động và kịch bản */
 export function useTimKhac(q: string) {
@@ -35,7 +39,7 @@ export function useTimKhac(q: string) {
     let alive = true
     setKq(null)
     const t = setTimeout(() => {
-      Promise.all([taiKho(), api<{ ketQua: number[] }>(`/bao-cao/tim?q=${encodeURIComponent(s)}`)]).then(([kho, tim]) => {
+      Promise.all([taiKho(), api<{ ketQua: number[] }>(`/bao-cao/tim?q=${encodeURIComponent(s)}`), api<{ ketQua: TinHieuKQ[] }>(`/tin-hieu/tim?q=${encodeURIComponent(s)}`)]).then(([kho, tim, th]) => {
         if (!alive) return
         const bc = tim.ketQua.map((id) => kho.bc.find((b) => b.id === id)).filter((b): b is BC => !!b)
         const k = chuan(s)
@@ -46,7 +50,7 @@ export function useTimKhac(q: string) {
         }
         const kq = boDau(s)
         const kb = kho.kb.filter((x) => boDau(`${x.ten} ${x.nguon ?? ""}`).includes(kq))
-        setKq({ bc, ld, kb }); setLoi(null)
+        setKq({ th: th.ketQua, bc, ld, kb }); setLoi(null)
       }, (e: Error) => alive && setLoi(e.message))
     }, 250)
     return () => { alive = false; clearTimeout(t) }
@@ -63,16 +67,63 @@ function Nhom({ icon, tieuDe, so, children }: { icon: ReactNode; tieuDe: string;
   )
 }
 
+/** Chọn một tín hiệu: màn hình rộng hiện chi tiết ở khung phải; điện thoại mở thẳng bảng tín hiệu và tìm sẵn */
+export function moTinHieu(d: TinHieuKQ) {
+  if (window.innerWidth >= 1024) { sessionStorage.removeItem("su-co-dang-mo"); set({ th: d, id: null }); return }
+  moBangTinHieu(d)
+}
+export function moBangTinHieu(d: TinHieuKQ) {
+  sessionStorage.setItem("tin-hieu-tim", d.ma || d.tinHieu)
+  chon(d.nhaMay, d.loai)
+}
+
+/** Chi tiết một tín hiệu ở khung phải trang Tra cứu */
+export function ChiTietTinHieu({ d }: { d: TinHieuKQ }) {
+  return (
+    <div className="bg-card flex flex-col gap-3 rounded-xl border p-5">
+      <p className="text-[12.5px] font-medium text-[#64748B]">Tín hiệu · {d.tenBang}{d.nhom && ` · ${d.nhom}`}{d.tt != null && ` · TT ${d.tt}`}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-[20px] leading-snug font-bold text-[#0F172A]">{d.tinHieu}</h2>
+        {d.trangThai && <TrangThai t={d.trangThai} k="" />}
+        {d.ma && <MaChip ma={d.ma} k="" className="text-[14px]" />}
+      </div>
+      <dl className="grid gap-x-6 gap-y-3 text-[15px] sm:grid-cols-[120px_1fr]">
+        <dt className="text-[13px] font-semibold text-[#1E293B]">Chú thích</dt><dd className="text-[#334155]">{d.chuThich || <span className="text-[#94A3B8]">—</span>}</dd>
+        <dt className="text-[13px] font-semibold text-[#1E293B]">Vị trí làm</dt><dd className="text-[#334155]">{d.viTri ? <ViTri s={d.viTri} k="" /> : <span className="text-[#94A3B8]">—</span>}</dd>
+      </dl>
+      <div><Button variant="outline" onClick={() => moBangTinHieu(d)}>Mở bảng {d.tenBang}</Button></div>
+    </div>
+  )
+}
+
 const dong = "hover:bg-muted/60 w-full px-3 py-2 text-left text-[14px] first:rounded-t-xl last:rounded-b-xl"
 
 /** Các nhóm kết quả ngoài sự cố, hiện dưới danh sách sự cố */
 export function KetQuaKhacView({ q }: { q: string }) {
   const { kq, loi } = useTimKhac(q)
-  if (loi) return <p className="text-sm text-red-800">Chưa tìm được trong báo cáo, liên động, kịch bản: {loi}</p>
+  const dangXem = useStore().th?.id
+  if (loi) return <p className="text-sm text-red-800">Chưa tìm được trong tín hiệu, báo cáo, liên động, kịch bản: {loi}</p>
   if (!kq) return <div className="flex justify-center py-3"><Spinner /></div>
-  if (!kq.bc.length && !kq.ld.length && !kq.kb.length) return <p className="text-muted-foreground px-1 text-[13px]">Không có báo cáo sự cố, thiết bị liên động hay kịch bản đào tạo nào khớp.</p>
+  if (!kq.th.length && !kq.bc.length && !kq.ld.length && !kq.kb.length) return <p className="text-muted-foreground px-1 text-[13px]">Không có tín hiệu, báo cáo sự cố, thiết bị liên động hay kịch bản đào tạo nào khớp.</p>
+  const k = bo(q.trim())
   return (
     <div className="flex flex-col gap-4">
+      {!!kq.th.length && (
+        <Nhom icon={<Radio className="size-3.5" />} tieuDe="Tín hiệu" so={kq.th.length}>
+          <div className="bg-card divide-y rounded-xl border">
+            {kq.th.map((d) => (
+              <button key={d.id} type="button" onClick={() => moTinHieu(d)}
+                className={cn(dong, dangXem === d.id && "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]")}>
+                <span className="flex items-center gap-2">
+                  {d.ma && <span className="rounded bg-[#F1F5F9] px-1 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0]"><Hl t={d.ma} k={k} /></span>}
+                  <span className="min-w-0 flex-1 font-medium"><Hl t={d.tinHieu} k={k} /></span>
+                </span>
+                <span className="text-muted-foreground block text-[12.5px]">{d.tenBang}{d.nhom && ` · ${d.nhom}`}{d.viTri && <> · {d.viTri.split("\n").join(" · ")}</>}</span>
+              </button>
+            ))}
+          </div>
+        </Nhom>
+      )}
       {!!kq.bc.length && (
         <Nhom icon={<FileText className="size-3.5" />} tieuDe="Báo cáo sự cố" so={kq.bc.length}>
           <div className="bg-card divide-y rounded-xl border">

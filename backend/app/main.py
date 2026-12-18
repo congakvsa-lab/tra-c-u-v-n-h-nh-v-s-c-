@@ -623,6 +623,12 @@ def ld_json(d: LienDong) -> dict:
             "dieuKien": d.dieu_kien or [], "ghiChu": d.ghi_chu, "thuTu": d.thu_tu}
 
 
+@app.get("/api/tin-hieu/tim")
+def tim_tin_hieu(q: str = "", db: Session = Depends(get_db)):
+    """Tìm tín hiệu trong mọi bảng, cho ô tìm chung của trang Tra cứu"""
+    return {"ketQua": tin_hieu.tim(db, q)}
+
+
 @app.get("/api/tin-hieu")
 def bang_tin_hieu(nhaMay: str, loai: str, db: Session = Depends(get_db)):
     if nhaMay not in tin_hieu.NHA_MAY or loai not in tin_hieu.LOAI:

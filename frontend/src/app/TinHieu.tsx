@@ -26,7 +26,7 @@ function useChon(): Chon {
   const [nhaMay, loai] = s.split("/")
   return { nhaMay, loai }
 }
-function chon(nhaMay: string, loai: string) {
+export function chon(nhaMay: string, loai: string) {
   sessionStorage.setItem(KHOA, `${nhaMay}/${loai}`)
   window.dispatchEvent(new Event(SU_KIEN))
   go("tin-hieu")
@@ -172,7 +172,8 @@ export function TinHieu() {
   }, [bang])
   useEffect(() => {
     let song = true
-    setBang(null); setLoi(null); setQ(""); setNhomChon("")
+    setBang(null); setLoi(null); setNhomChon("")
+    setQ(sessionStorage.getItem("tin-hieu-tim") ?? ""); sessionStorage.removeItem("tin-hieu-tim")
     api<BangTH>(`/tin-hieu?nhaMay=${c.nhaMay}&loai=${c.loai}`).then((b) => { if (song) setBang(b) }, (e: Error) => { if (song) setLoi(e.message) })
     return () => { song = false }
   }, [c.nhaMay, c.loai, lan])

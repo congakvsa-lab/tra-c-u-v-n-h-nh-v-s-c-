@@ -221,3 +221,16 @@ def test_nap_pdf_vao_nhom(client, bs):
         ("Điều tốc – MODBUS", 1, "Gov module fault"), ("Tự dùng", 1, "UPS I alarm")]
     assert ds[1]["viTri"] == "TỦ LCU1(2)-2 terminal TB-C7 tách chân 10"
 
+
+
+def test_tim_tin_hieu_moi_bang(client, bs):
+    """Ô tìm chung: tìm tín hiệu trong mọi bảng theo mã, tên, vị trí; không phân biệt dấu; khớp đúng mã đứng đầu"""
+    _them(bs, nhaMay="dn4", loai="ready", tt=1, tinHieu="Breaker zeta voltage failed", chuThich="Mất điện áp zeta",
+          viTri="TỦ LCU9-9 terminal TB-Q9\ntách chân 2", ma="Q9Z1")
+    _them(bs, nhaMay="dn4", loai="trip", tt=1, tinHieu="Q9Z1 relay trip", ma="")
+    r = client.get("/api/tin-hieu/tim?q=q9z1").json()["ketQua"]
+    assert [d["tinHieu"] for d in r] == ["Breaker zeta voltage failed", "Q9Z1 relay trip"]
+    assert r[0]["tenBang"] == "Ready tổ máy – Đồng Nai 4" and r[0]["ma"] == "Q9Z1"
+    assert [d["ma"] for d in client.get("/api/tin-hieu/tim?q=dien ap zeta").json()["ketQua"]] == ["Q9Z1"]
+    assert len(client.get("/api/tin-hieu/tim?q=TB-Q9 chân 2").json()["ketQua"]) == 1
+    assert client.get("/api/tin-hieu/tim?q=").json()["ketQua"] == []

@@ -1,10 +1,10 @@
-import { KetQuaKhacView } from "./TimChung"
+import { ChiTietTinHieu, KetQuaKhacView } from "./TimChung"
+import { TrangDau } from "./TrangDau"
 import { useEffect, useMemo, useState } from "react"
 import { ArrowLeft, Search, X, TriangleAlert } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
@@ -88,7 +88,7 @@ function SearchBox() {
     <div className="flex flex-col gap-2">
       <InputGroup className="h-12">
         <InputGroupAddon><Search /></InputGroupAddon>
-        <InputGroupInput className="text-base" placeholder="Tìm sự cố, báo cáo, thiết bị, kịch bản…" value={query} onChange={(e) => set({ query: e.target.value })} />
+        <InputGroupInput className="text-base" placeholder="Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
     </div>
@@ -115,16 +115,11 @@ function Grouped({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Inc
 }
 
 function Results({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Incident) => void; activeId?: number | null }) {
-  if (!list.length)
-    return (
-      <Empty className="border">
-        <EmptyHeader><EmptyTitle>Không tìm thấy sự cố</EmptyTitle><EmptyDescription>Kết quả trong báo cáo, liên động, kịch bản (nếu có) ở bên dưới.</EmptyDescription></EmptyHeader>
-      </Empty>
-    )
+  if (!list.length) return <p className="text-muted-foreground px-1 text-[13px]">Không có sự cố nào khớp. Xem tín hiệu, báo cáo, liên động, kịch bản bên dưới.</p>
   return (
     <div className="flex flex-col gap-2">
       <h3 className="text-muted-foreground flex items-center gap-1.5 px-1 text-[13px] font-semibold uppercase tracking-wide"><TriangleAlert className="size-3.5" />Sự cố ({list.length})</h3>
-      <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} />)}</div>
+      <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} phu={i.xuLyNgay[0] && `Bước đầu: ${i.xuLyNgay[0].text}`} />)}</div>
     </div>
   )
 }
@@ -208,7 +203,17 @@ export function Lookup({ variant }: ScreenProps) {
           {left}
         </div>
         <div className="hidden min-w-0 lg:block">
-          {current ? <IncidentView i={current} variant={variant} /> : s.data && <p className={cn("text-muted-foreground")}>Chọn sự cố</p>}
+          {s.th ? (
+            <div className="flex flex-col gap-3">
+              <Button variant="ghost" size="sm" className="self-start" onClick={unpick}><ArrowLeft />Trang đầu</Button>
+              <ChiTietTinHieu d={s.th} />
+            </div>
+          ) : current ? (
+            <div className="flex flex-col gap-2">
+              <Button variant="ghost" size="sm" className="self-start" onClick={unpick}><ArrowLeft />Trang đầu</Button>
+              <IncidentView i={current} variant={variant} />
+            </div>
+          ) : s.data && <TrangDau ds={pub} onPick={onPick} />}
         </div>
       </div>
     </div>

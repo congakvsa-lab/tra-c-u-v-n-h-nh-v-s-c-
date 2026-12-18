@@ -15,10 +15,13 @@ type State = {
   query: string
   loc: Muc | "tat-ca" // lọc danh sách hệ thống theo mức sự cố
   unlocked: boolean
+  th: TinHieuKQ | null // tín hiệu đang xem ở khung phải (chọn từ kết quả tìm)
 }
+/** Một tín hiệu trong kết quả tìm chung */
+export type TinHieuKQ = { id: number; nhaMay: string; loai: string; tt: number | null; nhom: string; tinHieu: string; trangThai: string; chuThich: string; viTri: string; ma: string; tenBang: string }
 let state: State = {
   data: null, loading: false, error: null, online: navigator.onLine,
-  id: Number(sessionStorage.getItem("su-co-dang-mo")) || null, toMay: "to-may", heThong: null, query: "", loc: "tat-ca", unlocked: !!getPhien(),
+  id: Number(sessionStorage.getItem("su-co-dang-mo")) || null, toMay: "to-may", heThong: null, query: "", loc: "tat-ca", unlocked: !!getPhien(), th: null,
 }
 const listeners = new Set<() => void>()
 export const set = (patch: Partial<State>) => {
@@ -53,8 +56,18 @@ export function useTraCuu() {
 }
 
 /** Nhớ sự cố đang mở để tải lại trang vẫn đúng */
-export const pick = (id: number) => { sessionStorage.setItem("su-co-dang-mo", String(id)); set({ id }) }
-/** Bỏ chọn sự cố đang xem */
-export const unpick = () => { sessionStorage.removeItem("su-co-dang-mo"); set({ id: null }) }
+export const pick = (id: number) => { sessionStorage.setItem("su-co-dang-mo", String(id)); ghiXem(id); set({ id, th: null }) }
+/** Bỏ chọn sự cố (và tín hiệu) đang xem: khung phải trở về trang đầu */
+export const unpick = () => { sessionStorage.removeItem("su-co-dang-mo"); set({ id: null, th: null }) }
+
+/** "Xem gần đây": nhớ trên máy này 8 sự cố mở gần nhất, kèm lúc mở */
+const KHOA_XEM = "xem-gan-day"
+export type DaXem = { id: number; luc: number }
+export function docXem(): DaXem[] {
+  try { return (JSON.parse(localStorage.getItem(KHOA_XEM) ?? "[]") as DaXem[]).filter((x) => typeof x.id === "number") } catch { return [] }
+}
+function ghiXem(id: number) {
+  try { localStorage.setItem(KHOA_XEM, JSON.stringify([{ id, luc: Date.now() }, ...docXem().filter((x) => x.id !== id)].slice(0, 8))) } catch { /* bộ nhớ đầy: bỏ qua */ }
+}
 export const openIncident = (id: number) => { pick(id); go("su-co") }
 export const openReview = (id: number) => { pick(id); go("soat") }
