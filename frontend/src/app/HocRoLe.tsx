@@ -291,20 +291,23 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                         <span className="w-44 shrink-0 text-right font-mono tabular-nums">{fmt(m[k], 2)} × In = {thuCap.so(m[k], ben)} A</span>
                       </div>
                     ))}
-                    <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                    <div className="flex items-center gap-2 text-[14px]">
                       <span className="w-28 shrink-0">Chiều</span>
-                      {([[0, "Cùng chiều – sự cố trong vùng"], [180, "Ngược chiều – dòng xuyên qua"]] as const).map(([h, t]) => (
-                        <Button key={h} size="sm" variant={m.huong === h ? "default" : "outline"} onClick={() => doiBom({ huong: h })}>{t}</Button>
-                      ))}
+                      <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
+                        {([[0, "Cùng chiều – sự cố trong vùng"], [180, "Ngược chiều – dòng xuyên qua"]] as const).map(([h, t]) => (
+                          <Button key={h} size="sm" className="h-auto min-w-0 whitespace-normal py-1.5 leading-snug" variant={m.huong === h ? "default" : "outline"} onClick={() => doiBom({ huong: h })}>{t}</Button>
+                        ))}
+                      </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 border-t pt-3 text-[14px]">
                       <span>Kết quả:</span>
                       <span className="font-mono tabular-nums">Id {dv.D(v.id)} · Ibias {dv.D(v.ib)}</span>
                       <span>→</span>
                       <Badge className={jBom.trip ? MAU.red : MAU.green}>{jBom.kind === "unr" ? "Cắt không hãm" : jBom.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
-                      <div className="flex-1" />
-                      <Button variant="outline" disabled={!m.dangBom} onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>
-                      <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
+                      <div className="ml-auto flex shrink-0 gap-2">
+                        <Button variant="outline" disabled={!m.dangBom} onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>
+                        <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
+                      </div>
                     </div>
                   </>
                 )}
