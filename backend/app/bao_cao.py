@@ -10,7 +10,7 @@ from pathlib import PurePath
 import mammoth
 import pymupdf as fitz
 
-from app.logic import _khop, cac_chu
+from app.logic import _khop, bo_dau, cac_chu
 from app.pdf_text import chuan_hoa_dau
 
 TOI_DA = 30 * 1024 * 1024  # 30 MB
@@ -39,6 +39,7 @@ class ThongTin:
     thiet_bi: str | None = None
     nha_may: str | None = None  # ĐN3 | ĐN4
     to_may: list[str] = field(default_factory=list)
+    phan_he: list[str] = field(default_factory=list)
 
 
 def ma_bam(noi_dung: bytes) -> str:
@@ -197,7 +198,34 @@ def doc_thong_tin(chu: str, ten_file: str) -> ThongTin:
     to = set(re.findall(r"\bH([12])\b", noi))
     if tt.nha_may and len(to) == 1:
         tt.to_may = [f"dn{tt.nha_may[-1]}-h{to.pop()}"]
+    tt.phan_he = doan_phan_he(tt.ten, tt.thiet_bi, chu, tt.to_may, ten_file)
     return tt
+
+
+# ---------- Phân hệ (đoán, người dùng sửa lại được) ----------
+
+PHAN_HE = ("to-may", "chung", "tram", "dap-tran")
+_DAU_HIEU = {
+    "to-may": r"\bh[12]\b|to may|(?:t6|16) may h|\btm[12]\b|may phat(?! diesel)|kich tu|dieu toc|tuabin|turbine|\bfcb\b|may bien (?:ap|the) (?:chinh|t[12]\b)",
+    "chung": r"\btd ?9[12]\b|tu dung|diesel|ac ?quy|khi nen|dcl ?9[45]\d",
+    "tram": r"\b27[1-8]\b|duong day(?! tu dung)|\bddk\b|[25]00 ?kv|tram (?:phan phoi|pp)\b|thanh cai|\b87l\b|red ?670|so lech doc|\b232m\b",
+    "dap-tran": r"dap tran|cua van",
+}
+
+
+def _cac_phan_he(s: str) -> list[str]:
+    s = bo_dau(s or "").lower()
+    return [p for p in PHAN_HE if re.search(_DAU_HIEU[p], s)]
+
+
+def doan_phan_he(ten: str, thiet_bi: str | None, noi_dung: str = "", to_may: list | None = None, ten_file: str = "") -> list[str]:
+    """Đoán theo tên và thiết bị trước; chưa ra thì theo tổ máy đã chọn; cuối cùng theo đoạn đầu nội dung"""
+    ph = _cac_phan_he(f"{ten} \n {thiet_bi or ''} \n {PurePath(ten_file or '').stem}")
+    if not ph and to_may:
+        ph = [p for p in PHAN_HE if (p == "to-may" and any(t.startswith("dn") for t in to_may)) or (p == "tram" and "chung" in to_may)]
+    if not ph:
+        ph = _cac_phan_he((noi_dung or "")[:2000])
+    return ph
 
 
 # ---------- Tìm (F13) ----------

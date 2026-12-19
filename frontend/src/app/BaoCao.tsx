@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
@@ -27,6 +27,15 @@ const TO_MAY_BC: { id: ToMayBC; label: string }[] = [
   { id: "khac", label: "Khác" },
 ]
 
+type PhanHeBC = "to-may" | "chung" | "tram" | "dap-tran"
+const PHAN_HE_BC: { id: PhanHeBC; label: string }[] = [
+  { id: "to-may", label: "Tổ máy" },
+  { id: "chung", label: "Hệ thống chung" },
+  { id: "tram", label: "Trạm phân phối" },
+  { id: "dap-tran", label: "Đập tràn" },
+]
+const TO_MAY_CHON = TO_MAY_BC.slice(0, 4) // ĐN3 – H1 … ĐN4 – H2
+
 type BaoCaoSuCo = {
   id: number
   ten: string
@@ -36,6 +45,7 @@ type BaoCaoSuCo = {
   thietBi: string | null
   nhaMay: "ĐN3" | "ĐN4" | null
   toMay: ToMayBC[]
+  phanHe: PhanHeBC[]
   loai: "pdf" | "docx"
   tenFile: string
   kichThuoc: number
@@ -50,7 +60,10 @@ type KetQuaTai = { file: string; trangThai: "da-luu" | "trung" | "khong-nhan"; l
 
 const nam = (d: string | null) => d?.slice(6) ?? ""
 const thang = (d: string | null) => (d ? String(Number(d.slice(3, 5))) : "")
-const nhanToMay = (ids: ToMayBC[]) => ids.map((id) => TO_MAY_BC.find((t) => t.id === id)?.label).join(", ")
+const nhanToMay = (ids: ToMayBC[]) => ids.filter((id) => TO_MAY_CHON.some((t) => t.id === id)).map((id) => TO_MAY_BC.find((t) => t.id === id)?.label).join(", ")
+const nhanPhanHe = (ids: PhanHeBC[]) => ids.map((id) => PHAN_HE_BC.find((t) => t.id === id)?.label).join(", ")
+/** dd/mm/yyyy -> yyyymmdd để xếp; chưa có ngày thì rỗng */
+const khoaNgay = (d: string | null) => (d ? d.slice(6) + d.slice(3, 5) + d.slice(0, 2) : "")
 const fileUrl = (id: number, tai = false) => `/api/bao-cao/${id}/file${tai ? "?tai=1" : ""}`
 
 /** Tìm theo nội dung trên máy chủ, đợi người dùng ngừng gõ một chút */
@@ -78,9 +91,8 @@ export function BaoCao() {
   const [ds, setDs] = useState<BaoCaoSuCo[] | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
   const [q, setQ] = useState("")
-  const [locNam, setLocNam] = useState("")
-  const [locThang, setLocThang] = useState("")
-  const [locToMay, setLocToMay] = useState("")
+  const [locThoiGian, setLocThoiGian] = useState("") // "" | "2025" | "2025-9"
+  const [locPhanHe, setLocPhanHe] = useState("") // "" | phân hệ | "tm:dn3-h1"
   const [chiCanBoSung, setChiCanBoSung] = useState(false)
   // mở từ Tra cứu chung: đúng báo cáo đã bấm
   const [id, setId] = useState<number | null>(() => { const x = sessionStorage.getItem("bao-cao-mo"); sessionStorage.removeItem("bao-cao-mo"); return x ? Number(x) : null })
@@ -93,19 +105,28 @@ export function BaoCao() {
   }, [])
   useEffect(() => { tai() }, [tai])
 
-  const cacNam = [...new Set((ds ?? []).map((b) => nam(b.ngayXayRa)).filter(Boolean))].sort().reverse()
+  // năm có báo cáo, mỗi năm kèm các tháng có báo cáo (mới nhất trước)
+  const thoiGian = useMemo(() => {
+    const m = new Map<string, Set<number>>()
+    for (const b of ds ?? []) if (b.ngayXayRa) { const n = nam(b.ngayXayRa); if (!m.has(n)) m.set(n, new Set()); m.get(n)!.add(Number(thang(b.ngayXayRa))) }
+    return [...m].sort((a, b) => b[0].localeCompare(a[0])).map(([n, t]) => ({ nam: n, thang: [...t].sort((a, b) => b - a) }))
+  }, [ds])
   const list = useMemo(() => {
     let xs = ds ?? []
     if (tk.ids) {
       const thuTu = new Map(tk.ids.map((x, i) => [x, i]))
       xs = xs.filter((b) => thuTu.has(b.id)).sort((a, b) => thuTu.get(a.id)! - thuTu.get(b.id)!)
+    } else {
+      // mới nhất lên đầu, báo cáo chưa có ngày xuống cuối
+      xs = [...xs].sort((a, b) => (!a.ngayXayRa ? 1 : 0) - (!b.ngayXayRa ? 1 : 0) || khoaNgay(b.ngayXayRa).localeCompare(khoaNgay(a.ngayXayRa)) || b.id - a.id)
     }
+    const [lnNam, lnThang] = locThoiGian.split("-")
     return xs.filter((b) =>
-      (!locNam || nam(b.ngayXayRa) === locNam) &&
-      (!locThang || thang(b.ngayXayRa) === locThang) &&
-      (!locToMay || b.toMay.includes(locToMay as ToMayBC)) &&
+      (!lnNam || nam(b.ngayXayRa) === lnNam) &&
+      (!lnThang || thang(b.ngayXayRa) === lnThang) &&
+      (!locPhanHe || (locPhanHe.startsWith("tm:") ? b.toMay.includes(locPhanHe.slice(3) as ToMayBC) : b.phanHe.includes(locPhanHe as PhanHeBC))) &&
       (!chiCanBoSung || b.canBoSung))
-  }, [ds, tk.ids, locNam, locThang, locToMay, chiCanBoSung])
+  }, [ds, tk.ids, locThoiGian, locPhanHe, chiCanBoSung])
   const soCanBoSung = (ds ?? []).filter((b) => b.canBoSung).length
   const cur = ds?.find((b) => b.id === id) ?? null
 
@@ -113,35 +134,45 @@ export function BaoCao() {
   const daXoa = (bid: number) => { setDs((xs) => xs?.filter((x) => x.id !== bid) ?? null); setId(null) }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[370px_minmax(0,960px)]">
+    <div className="grid gap-6 lg:grid-cols-[470px_minmax(0,960px)]">
       <div className={cn("flex min-w-0 flex-col gap-3", cur && "hidden lg:flex")}>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-[20px] leading-tight font-semibold">Báo cáo sự cố{ds && <span className="text-[15px] font-normal text-[#64748B]"> · {ds.length}</span>}</h2>
+          <Button onClick={() => setTaiLen(true)}><Upload /> Tải báo cáo lên</Button>
+        </div>
         <InputGroup className="h-12">
           <InputGroupAddon><Search /></InputGroupAddon>
           <InputGroupInput className="text-base" placeholder="Tìm tên, thiết bị, nội dung…" value={q} onChange={(e) => setQ(e.target.value)} />
           {tk.busy && <InputGroupAddon align="inline-end"><Spinner /></InputGroupAddon>}
           {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
         </InputGroup>
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-[20px] leading-tight font-semibold">Báo cáo sự cố</h2>
-          <Button onClick={() => setTaiLen(true)}><Upload /> Tải báo cáo lên</Button>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <NativeSelect className="w-full" aria-label="Năm" value={locNam} onChange={(e) => setLocNam(e.target.value)}>
-            <NativeSelectOption value="">Mọi năm</NativeSelectOption>
-            {cacNam.map((n) => <NativeSelectOption key={n} value={n}>{n}</NativeSelectOption>)}
+        <div className="grid grid-cols-2 gap-2">
+          <NativeSelect className="w-full" aria-label="Thời gian" value={locThoiGian} onChange={(e) => setLocThoiGian(e.target.value)}>
+            <NativeSelectOption value="">Mọi thời gian</NativeSelectOption>
+            {thoiGian.map((n) => (
+              <NativeSelectOptGroup key={n.nam} label={`Năm ${n.nam}`}>
+                <NativeSelectOption value={n.nam}>Cả năm {n.nam}</NativeSelectOption>
+                {n.thang.map((t) => <NativeSelectOption key={t} value={`${n.nam}-${t}`}>Tháng {t}/{n.nam}</NativeSelectOption>)}
+              </NativeSelectOptGroup>
+            ))}
           </NativeSelect>
-          <NativeSelect className="w-full" aria-label="Tháng" value={locThang} onChange={(e) => setLocThang(e.target.value)}>
-            <NativeSelectOption value="">Mọi tháng</NativeSelectOption>
-            {Array.from({ length: 12 }, (_, i) => <NativeSelectOption key={i} value={String(i + 1)}>Tháng {i + 1}</NativeSelectOption>)}
-          </NativeSelect>
-          <NativeSelect className="w-full" aria-label="Tổ máy" value={locToMay} onChange={(e) => setLocToMay(e.target.value)}>
-            <NativeSelectOption value="">Mọi tổ máy</NativeSelectOption>
-            {TO_MAY_BC.map((t) => <NativeSelectOption key={t.id} value={t.id}>{t.label}</NativeSelectOption>)}
+          <NativeSelect className="w-full" aria-label="Phân hệ" value={locPhanHe} onChange={(e) => setLocPhanHe(e.target.value)}>
+            <NativeSelectOption value="">Mọi phân hệ</NativeSelectOption>
+            <NativeSelectOption value="to-may">Tổ máy (tất cả)</NativeSelectOption>
+            {TO_MAY_CHON.map((t) => <NativeSelectOption key={t.id} value={`tm:${t.id}`}>{"\u00A0\u00A0\u00A0"}{t.label}</NativeSelectOption>)}
+            {PHAN_HE_BC.slice(1).map((p) => <NativeSelectOption key={p.id} value={p.id}>{p.label}</NativeSelectOption>)}
           </NativeSelect>
         </div>
         <div className="flex items-center gap-2 text-[13px]">
-          {(soCanBoSung > 0 || chiCanBoSung) && <Button size="sm" variant={chiCanBoSung ? "default" : "outline"} className="h-auto rounded-full px-2.5 py-1" onClick={() => setChiCanBoSung((v) => !v)}>Thiếu thông tin ({soCanBoSung})</Button>}
-          {ds && <span className="text-muted-foreground ml-auto">{list.length} báo cáo</span>}
+          {(soCanBoSung > 0 || chiCanBoSung) && (
+            <Button size="sm" variant={chiCanBoSung ? "default" : "outline"} aria-pressed={chiCanBoSung}
+              className={cn("h-auto gap-1 rounded-full px-2 py-1 text-[12px]", !chiCanBoSung && "text-foreground")} onClick={() => setChiCanBoSung((v) => !v)}>
+              <span className={cn("size-2 rounded-full bg-[#F59E0B]", chiCanBoSung && "ring-2 ring-white/70")} />
+              Thiếu thông tin
+              <span className={cn("tabular-nums", chiCanBoSung ? "opacity-90" : "text-[#64748B]")}>{soCanBoSung}</span>
+            </Button>
+          )}
+          {ds && <span className="text-muted-foreground ml-auto">{list.length === ds.length ? `${list.length} báo cáo` : `${list.length} / ${ds.length} báo cáo`}</span>}
         </div>
         {tk.err && <Alert variant="destructive"><AlertDescription>{tk.err}</AlertDescription></Alert>}
         {loi ? (
@@ -160,18 +191,17 @@ export function BaoCao() {
             )}
             {list.map((b) => (
               <button key={b.id} type="button" onClick={() => setId(b.id)} aria-current={b.id === id ? "true" : undefined}
-                className={cn("flex w-full items-center gap-2 border-b px-3 py-2 text-left last:border-b-0", b.id === id ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]" : "hover:bg-muted/60")}>
+                className={cn("flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left last:border-b-0", b.id === id ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]" : "hover:bg-muted/60")}>
+                <IconFile loai={b.loai} />
                 <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#64748B]">
-                    <span>{b.ngayXayRa ?? "Chưa có ngày"}</span>
-                    {b.soVanBan && <span>· {b.soVanBan}</span>}
-                    <span>· {b.loai === "pdf" ? "PDF" : "Word"}</span>
+                  <span className="block text-[15px] leading-snug font-medium">{b.ten}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12.5px] text-[#475569]">
+                    {[nhanPhanHe(b.phanHe), nhanToMay(b.toMay), b.soVanBan].filter(Boolean).join(" · ")}
                     {b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">Thiếu thông tin</Badge>}
                   </span>
-                  <span className="mt-0.5 block text-[15px] leading-snug font-medium">{b.ten}</span>
-                  {(b.thietBi || b.toMay.length > 0) && <span className="block text-[13px] text-[#475569]">{[b.thietBi, nhanToMay(b.toMay)].filter(Boolean).join(" · ")}</span>}
                 </span>
-                <ChevronRight className="text-muted-foreground size-4 shrink-0" />
+                <span className={cn("shrink-0 pt-0.5 text-[12.5px] tabular-nums", b.ngayXayRa ? "text-[#475569]" : "text-[#94A3B8] italic")}>{b.ngayXayRa ?? "Chưa có ngày"}</span>
+                <ChevronRight className="text-muted-foreground mt-0.5 size-4 shrink-0" />
               </button>
             ))}
           </Card>
@@ -188,6 +218,13 @@ export function BaoCao() {
   )
 }
 
+/** Biểu tượng loại file: PDF đỏ, Word xanh */
+function IconFile({ loai }: { loai: "pdf" | "docx" }) {
+  return loai === "pdf"
+    ? <span title="PDF" className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-[#FEE2E2] text-[#DC2626]"><FileText className="size-4" /></span>
+    : <span title="Word" className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-[#DBEAFE] text-[#2563EB]"><FileType2 className="size-4" /></span>
+}
+
 function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => void; onSua: (b: BaoCaoSuCo) => void; onXoa: () => void }) {
   const [ct, setCt] = useState<ChiTietBC | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
@@ -201,14 +238,15 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
     api<ChiTietBC>(`/bao-cao/${b.id}`).then(setCt, (e: Error) => setLoi(e.message))
   }, [b.id, b.loai])
 
-  const doi = JSON.stringify([f.ten, f.soVanBan, f.ngayBaoCao, f.ngayXayRa, f.thietBi, f.toMay]) !==
-    JSON.stringify([b.ten, b.soVanBan, b.ngayBaoCao, b.ngayXayRa, b.thietBi, b.toMay])
+  const doi = JSON.stringify([f.ten, f.soVanBan, f.ngayBaoCao, f.ngayXayRa, f.thietBi, f.toMay, f.phanHe]) !==
+    JSON.stringify([b.ten, b.soVanBan, b.ngayBaoCao, b.ngayXayRa, b.thietBi, b.toMay, b.phanHe])
   const bat = (t: ToMayBC) => setF({ ...f, toMay: f.toMay.includes(t) ? f.toMay.filter((x) => x !== t) : [...f.toMay, t] })
+  const batPH = (p: PhanHeBC) => setF({ ...f, phanHe: f.phanHe.includes(p) ? f.phanHe.filter((x) => x !== p) : [...f.phanHe, p] })
 
   const luuLai = async () => {
     setLuu(true)
     try {
-      const moi = await api<BaoCaoSuCo>(`/bao-cao/${b.id}`, { method: "PUT", body: { ten: f.ten, soVanBan: f.soVanBan, ngayBaoCao: f.ngayBaoCao, ngayXayRa: f.ngayXayRa, thietBi: f.thietBi, toMay: f.toMay } })
+      const moi = await api<BaoCaoSuCo>(`/bao-cao/${b.id}`, { method: "PUT", body: { ten: f.ten, soVanBan: f.soVanBan, ngayBaoCao: f.ngayBaoCao, ngayXayRa: f.ngayXayRa, thietBi: f.thietBi, toMay: f.toMay, phanHe: f.phanHe } })
       onSua(moi)
       setF(moi)
       toast.success("Đã lưu thông tin")
@@ -243,7 +281,7 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
       {b.canBoSung && (
         <Alert className="border-[#FCD34D] bg-[#FFFBEB]">
           <AlertTitle>Thiếu thông tin</AlertTitle>
-          <AlertDescription>{[!b.ngayXayRa && "chưa có ngày xảy ra sự cố", b.toMay.length === 0 && "chưa chọn tổ máy"].filter(Boolean).join(", ")}. Điền ở phần Thông tin bên dưới rồi bấm Lưu.</AlertDescription>
+          <AlertDescription>{[!b.ngayXayRa && "chưa có ngày xảy ra sự cố", b.phanHe.length === 0 && "chưa chọn phân hệ"].filter(Boolean).join(", ")}. Điền ở phần Thông tin bên dưới rồi bấm Lưu.</AlertDescription>
         </Alert>
       )}
       {!b.coChu && (
@@ -265,9 +303,17 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
             </div>
             <Field><FieldLabel htmlFor="bc-tb">Thiết bị (phần tử bị sự cố)</FieldLabel><Input id="bc-tb" value={f.thietBi ?? ""} onChange={(e) => setF({ ...f, thietBi: e.target.value || null })} /></Field>
             <Field>
-              <FieldLabel>Tổ máy</FieldLabel>
-              <div className="flex flex-wrap gap-x-2 gap-y-2">
-                {TO_MAY_BC.map((t) => (
+              <FieldLabel>Phân hệ</FieldLabel>
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                {PHAN_HE_BC.map((p) => (
+                  <label key={p.id} className="flex items-center gap-1.5 whitespace-nowrap text-[14px]"><Checkbox checked={f.phanHe.includes(p.id)} onCheckedChange={() => batPH(p.id)} />{p.label}</label>
+                ))}
+              </div>
+            </Field>
+            <Field>
+              <FieldLabel>Tổ máy (nếu có)</FieldLabel>
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                {TO_MAY_CHON.map((t) => (
                   <label key={t.id} className="flex items-center gap-1 whitespace-nowrap text-[14px] tracking-[-0.01em]"><Checkbox checked={f.toMay.includes(t.id)} onCheckedChange={() => bat(t.id)} />{t.label}</label>
                 ))}
               </div>

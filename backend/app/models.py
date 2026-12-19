@@ -118,6 +118,7 @@ class BaoCao(Base):
     thiet_bi: Mapped[str | None] = mapped_column(String(500), nullable=True)
     nha_may: Mapped[str | None] = mapped_column(String(10), nullable=True)  # ĐN3 | ĐN4
     to_may: Mapped[list] = mapped_column(JSON, default=list)  # dn3-h1 | dn3-h2 | dn4-h1 | dn4-h2 | chung
+    phan_he: Mapped[list] = mapped_column(JSON, default=list)  # to-may | chung | tram | dap-tran (THUOC), chọn được nhiều
     loai: Mapped[str] = mapped_column(String(10))  # pdf | docx
     file_luu: Mapped[str] = mapped_column(String(100))  # tên file trong BAO_CAO_DIR
     ten_file: Mapped[str] = mapped_column(String(300))  # tên file lúc tải lên

@@ -95,7 +95,8 @@ def test_c18_doc_thong_tin_pdf(pdf232):
     assert b["ngayXayRa"] == "22/09/2025"
     assert b["thietBi"] == "Công tơ 232M – NMTĐ Đồng Nai 4"
     assert b["nhaMay"] == "ĐN4"
-    assert b["toMay"] == [] and b["canBoSung"] is True
+    # điểm đo 232M thuộc trạm phân phối; đã có ngày và phân hệ nên không thiếu thông tin dù chưa rõ tổ máy
+    assert b["toMay"] == [] and b["phanHe"] == ["tram"] and b["canBoSung"] is False
     assert b["loai"] == "pdf" and b["soTrang"] == 3
 
 
@@ -240,3 +241,31 @@ def test_khong_co_ngay_su_co_thi_lay_ngay_bao_cao():
     chu = "Bảo Lộc, ngày 17 tháng 05 năm 2024\nBÁO CÁO\nNội dung không ghi thời điểm sự cố.\n"
     tt = bc.doc_thong_tin(chu, "x.pdf")
     assert str(tt.ngay_xay_ra) == str(tt.ngay_bao_cao) == "2024-05-17"
+
+
+def test_phan_he_sua_va_thieu_thong_tin(client, pdf232):
+    sua = {"ten": pdf232["ten"], "ngayXayRa": "22/09/2025", "toMay": [], "phanHe": ["dap-tran", "tram"]}
+    r = client.put(f"/api/bao-cao/{pdf232['id']}", json=sua)
+    assert r.status_code == 200, r.text
+    assert r.json()["phanHe"] == ["tram", "dap-tran"]
+    assert client.put(f"/api/bao-cao/{pdf232['id']}", json={**sua, "phanHe": ["nha-may"]}).status_code == 400
+    # bỏ hết phân hệ thì thành thiếu thông tin
+    assert client.put(f"/api/bao-cao/{pdf232['id']}", json={**sua, "phanHe": []}).json()["canBoSung"] is True
+    # không gửi phân hệ thì giữ nguyên
+    client.put(f"/api/bao-cao/{pdf232['id']}", json={**sua, "phanHe": ["chung"]})
+    r = client.put(f"/api/bao-cao/{pdf232['id']}", json={k: v for k, v in sua.items() if k != "phanHe"})
+    assert r.json()["phanHe"] == ["chung"]
+
+
+def test_doan_phan_he():
+    d = bc.doan_phan_he
+    assert d("Báo cáo sự cố Trip máy cắt 271, 273 Đồng Nai 3", None) == ["tram"]
+    assert d("Bao cao su co MBA tu dung TD91 DN3", None) == ["chung"]
+    assert d("Báo cáo sự cố cháy tu C41", "Hệ thống đường dây tự dùng 22kV Đồng Nai 4") == ["chung"]
+    assert d("Bao cao XLSC May phat Diesel NM DN3", None) == ["chung"]
+    assert d("Bao cao su co dung to may H2 DN3", None) == ["to-may"]
+    assert d("cv 315 Su co cau truc chan de Dap tran DN4", None) == ["dap-tran"]
+    # tên không nói gì: theo tổ máy đã chọn, rồi theo đầu nội dung
+    assert d("Báo cáo", None, "", ["dn3-h1"]) == ["to-may"]
+    assert d("Báo cáo", None, "Sự cố đường dây 274 Đồng Nai 4") == ["tram"]
+    assert d("Phan tich su co", None) == []

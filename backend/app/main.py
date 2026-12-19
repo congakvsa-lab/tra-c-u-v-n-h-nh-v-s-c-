@@ -93,10 +93,10 @@ def _ngay_vn(d: date | None) -> str | None:
 def bao_cao_json(b: BaoCao, day_du: bool = False) -> dict:
     j = {
         "id": b.id, "ten": b.ten, "soVanBan": b.so_van_ban, "ngayBaoCao": _ngay_vn(b.ngay_bao_cao),
-        "ngayXayRa": _ngay_vn(b.ngay_xay_ra), "thietBi": b.thiet_bi, "nhaMay": b.nha_may, "toMay": b.to_may or [],
+        "ngayXayRa": _ngay_vn(b.ngay_xay_ra), "thietBi": b.thiet_bi, "nhaMay": b.nha_may, "toMay": b.to_may or [], "phanHe": b.phan_he or [],
         "loai": b.loai, "tenFile": b.ten_file, "kichThuoc": b.kich_thuoc, "soTrang": b.so_trang, "coChu": b.co_chu,
         "nguoiTai": b.nguoi_tai, "ngayTai": _ngay_vn(b.tao_luc.date()),
-        "canBoSung": not b.ngay_xay_ra or not b.to_may,
+        "canBoSung": not b.ngay_xay_ra or not b.phan_he,
     }
     if day_du:
         j["html"] = b.html
@@ -113,7 +113,7 @@ def _lay_bc(db: Session, bc_id: int) -> BaoCao:
 
 @app.get("/api/bao-cao")
 def ds_bao_cao(db: Session = Depends(get_db)):
-    ds = db.scalars(select(BaoCao).order_by(BaoCao.ngay_xay_ra.desc().nulls_first(), BaoCao.id.desc()))
+    ds = db.scalars(select(BaoCao).order_by(BaoCao.ngay_xay_ra.desc().nulls_last(), BaoCao.id.desc()))
     return [bao_cao_json(b) for b in ds]
 
 
@@ -140,11 +140,11 @@ async def tai_bao_cao(files: list[UploadFile] = File(...), nguoi: str = Form("")
         if cu:
             kq.append({"file": ten_file, "trangThai": "trung", "lyDo": f"File này đã có: {cu.ten}", "id": cu.id})
             continue
-        tt = bao_cao.doc_thong_tin(doc.chu, ten_file) if doc.co_chu else bao_cao.ThongTin(ten=bao_cao.PurePath(ten_file).stem)
+        tt = bao_cao.doc_thong_tin(doc.chu, ten_file) if doc.co_chu else bao_cao.ThongTin(ten=bao_cao.PurePath(ten_file).stem, phan_he=bao_cao.doan_phan_he(bao_cao.PurePath(ten_file).stem, None))
         ten_luu = f"{uuid.uuid4().hex}.{doc.loai}"
         (BAO_CAO_DIR / ten_luu).write_bytes(noi_dung)
         b = BaoCao(ten=tt.ten[:500], so_van_ban=tt.so_van_ban, ngay_bao_cao=tt.ngay_bao_cao, ngay_xay_ra=tt.ngay_xay_ra,
-                   thiet_bi=tt.thiet_bi, nha_may=tt.nha_may, to_may=tt.to_may, loai=doc.loai, file_luu=ten_luu,
+                   thiet_bi=tt.thiet_bi, nha_may=tt.nha_may, to_may=tt.to_may, phan_he=tt.phan_he, loai=doc.loai, file_luu=ten_luu,
                    ten_file=ten_file, kich_thuoc=len(noi_dung), so_trang=doc.so_trang, co_chu=doc.co_chu,
                    noi_dung=doc.chu, html=doc.html, ma_bam=bam, nguoi_tai=nguoi.strip() or None)
         db.add(b)
@@ -165,6 +165,7 @@ class BaoCaoIn(BaseModel):
     ngayXayRa: str | None = None
     thietBi: str | None = None
     toMay: list[str] = []
+    phanHe: list[str] | None = None
 
 
 def _ngay_hoac_trong(s: str | None, ten: str) -> date | None:
@@ -191,6 +192,10 @@ def sua_bao_cao(bc_id: int, body: BaoCaoIn, db: Session = Depends(get_db)):
     b.ngay_xay_ra = _ngay_hoac_trong(body.ngayXayRa, "Ngày xảy ra sự cố")
     b.thiet_bi = (body.thietBi or "").strip() or None
     b.to_may = [t for t in bao_cao.TO_MAY if t in body.toMay]
+    if body.phanHe is not None:
+        if any(p not in bao_cao.PHAN_HE for p in body.phanHe):
+            raise HTTPException(400, "Phân hệ không đúng danh sách")
+        b.phan_he = [p for p in bao_cao.PHAN_HE if p in body.phanHe]
     db.commit()
     return bao_cao_json(b, day_du=True)
 
