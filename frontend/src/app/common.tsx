@@ -14,7 +14,7 @@ const MUC_TONE: Record<Muc, string> = {
   "khan-cap": "border-[#FCA5A5] bg-[#FEE2E2] text-[#B91C1C]",
   "dung-may": "border-[#FCA5A5] bg-[#FEE2E2] text-[#B91C1C]",
   "khong-tai": "border-[#FCD34D] bg-[#FEF3C7] text-[#B45309]",
-  "bao-dong": "border-[#FCD34D] bg-[#FEF3C7] text-[#B45309]",
+  "bao-dong": "border-[#93C5FD] bg-[#DBEAFE] text-[#1D4ED8]",
 }
 export function MucBadge({ muc, className }: { muc: Muc | null; className?: string }) {
   if (!muc) return null

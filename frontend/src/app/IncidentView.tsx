@@ -14,10 +14,11 @@ import { heThongTen, MucBadge, sections, SourceButton, Steps, trichDan } from ".
 const KHUNG: Record<string, { box: string; title: string; so: string }> = {
   do: { box: "border-l-[#B91C1C] bg-[#FEF2F2]", title: "text-[#B91C1C]", so: "bg-[#B91C1C]" },
   vang: { box: "border-l-[#D97706] bg-[#FFFBEB]", title: "text-[#B45309]", so: "bg-[#D97706]" },
+  lam: { box: "border-l-[#3B82F6] bg-[#EFF6FF]", title: "text-[#1D4ED8]", so: "bg-[#3B82F6]" },
   xanh: { box: "border-l-[#0284C7] bg-[#EFF6FF]", title: "text-[#1E3A8A]", so: "" },
 }
 const toneKhung = (muc: Incident["muc"]) =>
-  KHUNG[muc === "dung-may" || muc === "khan-cap" ? "do" : muc === "khong-tai" || muc === "bao-dong" ? "vang" : "xanh"]
+  KHUNG[muc === "dung-may" || muc === "khan-cap" ? "do" : muc === "khong-tai" ? "vang" : muc === "bao-dong" ? "lam" : "xanh"]
 
 function Header({ i }: { i: Incident }) {
   const { data } = useStore()
