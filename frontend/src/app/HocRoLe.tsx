@@ -304,17 +304,17 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                     : <p className="text-[12px] text-muted-foreground">Bấm một điểm sự cố trên sơ đồ hoặc trong danh sách bên trái.</p>
                 ) : (
                   <>
-                    <div className="flex flex-wrap items-center gap-2 border-b pb-3">
+                    <div className="flex items-center gap-2 border-b pb-3">
                       {([["Id", v.id], ["Ibias", v.ib]] as const).map(([n, x]) => (
-                        <div key={n} className="min-w-[96px] rounded-md border bg-muted/30 px-2.5 py-1">
-                          <div className="text-[12px] text-muted-foreground">{n}</div>
-                          <div className="font-mono text-[16px] font-medium tabular-nums">{dv.D(x)}</div>
+                        <div key={n} className="flex shrink-0 items-baseline gap-1.5 rounded-md border bg-muted/30 px-2 py-1">
+                          <span className="text-[12px] text-muted-foreground">{n}</span>
+                          <span className="font-mono text-[14px] font-medium tabular-nums whitespace-nowrap">{dv.D(x)}</span>
                         </div>
                       ))}
-                      <NhanVung j={jBom} />
+                      <span className="shrink-0 whitespace-nowrap"><NhanVung j={jBom} /></span>
                       <div className="ml-auto flex shrink-0 gap-2">
-                        {m.dangBom && <Button variant="outline" onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>}
-                        <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
+                        {m.dangBom && <Button size="sm" variant="outline" onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>}
+                        <Button size="sm" onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
                       </div>
                     </div>
                     {([["a", m.rl === "g" ? "Trung tính" : "Phía 220 kV", benA], ["b", m.rl === "g" ? "Đầu cực" : "Phía 15,75 kV", "15"]] as const).map(([k, t, ben]) => (
