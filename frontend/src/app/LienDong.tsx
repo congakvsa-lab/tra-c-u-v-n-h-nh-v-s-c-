@@ -2,7 +2,6 @@
 import { Fragment, useMemo, useState } from "react"
 import { ChevronDown, Search, X } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
@@ -71,6 +70,40 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
   )
 }
 
+/** Một phương án điều kiện của một thao tác: các thiết bị cần đóng, cần mở, và điều kiện khác (không phải trạng thái thiết bị).
+ *  Mỗi phần tử của dong/mo là một nhóm thiết bị "hoặc" (thường chỉ một mã, ví dụ ["QFB7", "QFB8"] là QFB7 hoặc QFB8). */
+type PhuongAn = { nhan?: string; dong: string[][]; mo: string[][]; khac: string[] }
+
+function nhomHoac(ds: string[]) {
+  const out: string[][] = []
+  for (let i = 0; i < ds.length; i++) {
+    if (ds[i] === "hoặc") { if (i + 1 < ds.length) out[out.length - 1]?.push(ds[++i]) } else out.push([ds[i]])
+  }
+  return out
+}
+
+/** Gom điều kiện theo trạng thái cần có. "hoặc" giữa các điều kiện → nhiều cách; "[Đồng Nai 3] …" → mỗi nhà máy một dòng */
+function phuongAn(dk: string[]): PhuongAn[] {
+  const moi = (nhan?: string): PhuongAn => ({ nhan, dong: [], mo: [], khac: [] })
+  const ds: PhuongAn[] = [moi()]
+  let coHoac = false
+  for (const x of dk) {
+    if (x === "hoặc") { coHoac = true; ds.push(moi()); continue }
+    const t = tach(x)
+    let pa = ds[ds.length - 1]
+    if (t?.nm) {
+      const cu = ds.find((p) => p.nhan === t.nm)
+      if (cu) pa = cu
+      else if (!pa.nhan && !pa.dong.length && !pa.mo.length && !pa.khac.length) pa.nhan = t.nm
+      else { pa = moi(t.nm); ds.push(pa) }
+    }
+    if (t && (t.tt === "đóng" || t.tt === "mở")) (t.tt === "đóng" ? pa.dong : pa.mo).push(...nhomHoac(t.ds))
+    else pa.khac.push(x)
+  }
+  if (coHoac) ds.forEach((p, i) => { p.nhan = `Cách ${i + 1}` })
+  return ds
+}
+
 function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: string; bang: DongLD[]; k: string; co: (x: string) => boolean; onMo: (x: string) => void; coTieuDe: boolean }) {
   const [dong, setDong] = useState<Record<string, boolean>>({})
   const rowsB = bang.filter((d) => d.bang === b)
@@ -80,101 +113,91 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
   if (!khop.length) return null
   // Chữ loại (Máy cắt, DCL, DTĐ) chỉ hiện khi kết quả tìm có lẫn nhiều loại
   const hienLoai = !!k && new Set(khop.map(loaiCua)).size > 1
-  // Cột thao tác của máy cắt lấy theo bảng; cột "Mở" bỏ nếu không máy cắt nào có điều kiện mở, thay bằng ghi chú dưới bảng
-  const mcRows = rowsB.filter((d) => loaiCua(d.thietBi) === "may-cat")
-  const moTrong = mcRows.filter((d) => d.thaoTac === "Mở").every((d) => d.dieuKien.length === 0)
-  const opMC = [...new Set(mcRows.map((d) => d.thaoTac))].filter((o) => !(moTrong && o === "Mở"))
   return (
     <section className="space-y-3">
       {coTieuDe && <h3 className="pt-2 text-[16px] font-semibold">Bảng {ten}</h3>}
-      {/* Màn hình rộng: hai cột cho đỡ trống. Đủ ba nhóm thì cột trái Máy cắt + Dao cách ly, cột phải Dao tiếp địa (nhóm dài nhất) */}
-      <div className="grid items-start gap-4 xl:grid-cols-2">
+      {/* Ba nhóm xếp chồng, mỗi nhóm rộng hết khung; cùng một kiểu cột: Thiết bị · Thao tác · Cần ĐÓNG · Cần MỞ */}
       {(Object.keys(LOAI) as Loai[]).map((l) => {
         const ds = khop.filter((t) => loaiCua(t) === l)
         if (!ds.length) return null
         const thu = !k && dong[l]
+        const rowsL = rowsB.filter((d) => ds.includes(d.thietBi))
+        // Thao tác "Mở" không có điều kiện ở mọi thiết bị của nhóm: bỏ khỏi bảng, ghi một dòng dưới bảng
+        const moTrong = rowsL.some((d) => d.thaoTac === "Mở") && rowsL.filter((d) => d.thaoTac === "Mở").every((d) => d.dieuKien.length === 0)
+        const coKhac = rowsL.some((d) => phuongAn(d.dieuKien).some((p) => p.khac.length))
         return (
-          <Card key={l} className={cn("gap-0 overflow-hidden py-0", l === "may-cat" && "xl:col-span-2")}>
+          <Card key={l} className="gap-0 overflow-hidden py-0">
             <button className="hover:bg-muted/60 flex w-full items-center gap-2 px-4 py-3 text-left" onClick={() => setDong((x) => ({ ...x, [l]: !x[l] }))} aria-expanded={!thu}>
               <ChevronDown className={cn("size-4 transition-transform", thu && "-rotate-90")} />
               <span className="text-[16px] font-semibold">{LOAI[l].nhom}</span>
               <span className="text-muted-foreground text-[13px]">({ds.length})</span>
             </button>
             {!thu && (
-              <div className="border-t">
-                <table className="w-full text-[14px]">
+              <div className="overflow-x-auto border-t">
+                <table className="w-full table-fixed text-[14px]">
                   <thead className="bg-muted/60 text-left text-[13px]">
                     <tr>
-                      <th className="w-px py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
-                      {l === "may-cat" ? <>{opMC.map((o) => <th key={o} className="w-px py-2 pr-6 pl-0 font-semibold whitespace-nowrap">{o}</th>)}<th /></> : <th className="py-2 pr-4 pl-0 font-semibold">Điều kiện để đóng/ mở</th>}
+                      <th className="w-[120px] py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
+                      <th className="w-[200px] py-2 pr-6 font-semibold whitespace-nowrap">Thao tác</th>
+                      <th className="py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span></th>
+                      <th className="py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span></th>
+                      {coKhac && <th className="py-2 pr-4 font-semibold">Điều kiện khác</th>}
                     </tr>
                   </thead>
-                  <tbody>
-                    {ds.map((tb) => {
-                      const rows = rowsB.filter((d) => d.thietBi === tb)
-                      const o = (op: string) => rows.find((d) => d.thaoTac === op)
-                      const ghi = rows.map((d) => d.ghiChu).filter(Boolean)
-                      return (
-                        <tr key={tb} className={cn("border-t align-top", k && chuan(tb) === k && "bg-primary/5")}>
-                          <td className="py-2 pr-6 pl-4 whitespace-nowrap">
-                            {hienLoai && <span className="text-muted-foreground text-[12px]">{LOAI[l].ngan} </span>}<span className="font-semibold">{tb}</span>
-                            {[...new Set(ghi)].map((g) => <span key={g} className="font-semibold"> ({g})</span>)}
-                          </td>
-                          {l === "may-cat"
-                            ? <>{opMC.map((op) => <td key={op} className="w-px py-2 pr-6 pl-0 xl:whitespace-nowrap"><DieuKienO d={o(op)} co={co} onMo={onMo} motHang /></td>)}<td /></>
-                            : <td className="py-2 pr-4 pl-0">{rows.map((d) => <DieuKienO key={d.id} d={d} co={co} onMo={onMo} nhan={rows.length > 1 ? d.thaoTac : undefined} />)}</td>}
-                        </tr>
-                      )
-                    })}
-                  </tbody>
+                  {ds.map((tb) => {
+                    const rows = rowsB.filter((d) => d.thietBi === tb && !(moTrong && d.thaoTac === "Mở"))
+                    const ghi = [...new Set(rows.map((d) => d.ghiChu).filter(Boolean))]
+                    const dongs = rows.flatMap((d) => phuongAn(d.dieuKien).map((pa, i) => ({ d, pa, dau: i === 0 })))
+                    if (!dongs.length) return null
+                    return (
+                      <tbody key={tb} className={cn("border-t", k && chuan(tb) === k && "bg-primary/5")}>
+                        {dongs.map(({ d, pa, dau }, n) => (
+                          <tr key={n} className={cn("align-top", n > 0 && (dau ? "border-t border-dashed" : ""))}>
+                            {n === 0 && (
+                              <td rowSpan={dongs.length} className="py-2 pr-6 pl-4 whitespace-nowrap">
+                                {hienLoai && <span className="text-muted-foreground text-[12px]">{LOAI[l].ngan} </span>}<span className="font-semibold">{tb}</span>
+                                {ghi.map((g) => <span key={g} className="font-semibold"> ({g})</span>)}
+                              </td>
+                            )}
+                            <td className="py-2 pr-6 text-[#334155]">
+                              {dau && <span className="block whitespace-nowrap">{d.thaoTac}</span>}
+                              {pa.nhan && <span className={cn("block text-[12.5px] font-semibold whitespace-nowrap", pa.nhan.startsWith("Cách") ? "text-[#B45309]" : "text-[#1E3A8A]")}>{pa.nhan.startsWith("Cách") && pa.nhan !== "Cách 1" ? "hoặc " : ""}{pa.nhan}</span>}
+                            </td>
+                            <td className="py-2 pr-4"><CacMa ds={pa.dong} tt="đóng" co={co} onMo={onMo} /></td>
+                            <td className="py-2 pr-4"><CacMa ds={pa.mo} tt="mở" co={co} onMo={onMo} /></td>
+                            {coKhac && <td className="py-2 pr-4 text-[13.5px]">{pa.khac.length ? pa.khac.join("; ") : <span className="text-muted-foreground">—</span>}</td>}
+                          </tr>
+                        ))}
+                      </tbody>
+                    )
+                  })}
                 </table>
               </div>
             )}
-            {!thu && l === "may-cat" && moTrong && <p className="text-muted-foreground border-t px-4 py-2 text-[13px]">Mở máy cắt: không có điều kiện liên động.</p>}
+            {!thu && moTrong && <p className="text-muted-foreground border-t px-4 py-2 text-[13px]">Mở {LOAI[l].nhom.toLowerCase()}: không có điều kiện liên động.</p>}
           </Card>
         )
       })}
-      </div>
     </section>
   )
 }
 
-const TT_MAU: Record<string, string> = { "đóng": "bg-red-100 text-red-800", "mở": "bg-green-100 text-green-800" }
-const chip = "bg-muted rounded-full px-2 py-0.5 text-[13px] font-medium"
-
-function MotDieuKien({ dk, co, onMo }: { dk: string; co: (x: string) => boolean; onMo: (x: string) => void }) {
-  const t = tach(dk)
-  if (!t) return <span>{dk}</span>
-  return (
-    <>
-      {t.nm && <span className="pr-1 text-[13px] font-semibold">{t.nm}:</span>}
-      {t.ds.map((x, i) => x === "hoặc" ? <span key={i} className="px-0.5 text-[13px]">hoặc</span>
-        : co(x) ? <button key={i} onClick={() => onMo(x)} className={cn(chip, "hover:bg-primary/15 hover:text-primary transition-colors")}>{x}</button>
-        : <span key={i} className={chip}>{x}</span>)}
-      <span className="text-muted-foreground px-0.5 text-[13px]">phải</span>
-      <Badge className={cn("font-medium", TT_MAU[t.tt] ?? "")}>{t.tt}</Badge>
-    </>
-  )
+const MA_MAU: Record<"đóng" | "mở", string> = {
+  "đóng": "border-red-200 bg-red-50 text-red-800 hover:bg-red-100",
+  "mở": "border-green-200 bg-green-50 text-green-800 hover:bg-green-100",
 }
 
-function DieuKienO({ d, co, onMo, nhan, motHang }: { d?: DongLD; co: (x: string) => boolean; onMo: (x: string) => void; nhan?: string; motHang?: boolean }) {
-  if (!d || d.dieuKien.length === 0) return <span className="text-muted-foreground">—</span>
-  // Điều kiện riêng từng nhà máy ("[Đồng Nai 3] …") mỗi cái một dòng; còn lại nối trên một dòng bằng "và" hoặc "hoặc"
-  const theoNM = d.dieuKien.some((x) => x.startsWith("["))
-  const dongs = theoNM ? d.dieuKien.map((x) => [x]) : [d.dieuKien]
+/** Các mã thiết bị trong một ô (mã có dòng riêng thì bấm được để tra tiếp) */
+function CacMa({ ds, tt, co, onMo }: { ds: string[][]; tt: "đóng" | "mở"; co: (x: string) => boolean; onMo: (x: string) => void }) {
+  if (!ds.length) return <span className="text-muted-foreground">—</span>
+  const ma = (x: string) => {
+    const c = cn("rounded-full border px-2 py-0.5 text-[13px] font-medium", MA_MAU[tt])
+    return co(x) ? <button key={x} onClick={() => onMo(x)} className={cn(c, "cursor-pointer transition-colors")}>{x}</button> : <span key={x} className={c}>{x}</span>
+  }
   return (
-    <div className="space-y-1.5">
-      {nhan && <p className="text-[12px] font-semibold">{nhan}</p>}
-      {dongs.map((ds, n) => (
-        <div key={n} className={cn("flex items-center gap-1", motHang ? "flex-wrap xl:flex-nowrap" : "flex-wrap")}>
-          {ds.map((dk, i) => dk === "hoặc" ? null : (
-            <Fragment key={i}>
-              {i > 0 && <span className="px-1 text-[13px] font-semibold">{ds[i - 1] === "hoặc" ? "hoặc" : "và"}</span>}
-              <MotDieuKien dk={dk} co={co} onMo={onMo} />
-            </Fragment>
-          ))}
-        </div>
-      ))}
+    <div className="flex flex-wrap items-center gap-1.5">
+      {ds.map((g, i) => g.length === 1 ? <Fragment key={i}>{ma(g[0])}</Fragment>
+        : <span key={i} className="inline-flex flex-wrap items-center gap-1">{g.map((x, j) => <Fragment key={x}>{j > 0 && <span className="text-[12.5px] font-semibold">hoặc</span>}{ma(x)}</Fragment>)}</span>)}
     </div>
   )
 }
