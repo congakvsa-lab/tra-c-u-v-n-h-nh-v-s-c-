@@ -1,7 +1,7 @@
 // M7. Diễn tập sự cố 7 bước (GĐ12): Tình trạng → Hiện tượng → Xử lý ban đầu → Kiểm tra → Nguyên nhân → Hành động → Rút kinh nghiệm.
 // Sơ đồ ĐN4, tủ rơ-le, cảnh báo như cũ. Liên động (R11) và chấm điểm (R16) do máy chủ tính; lượt lưu theo người tập (F37).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { BellOff, BellRing, Check, CheckCircle2, CircleAlert, Dices, GraduationCap, Lightbulb, Play, Printer, RotateCcw, Search, Send, Shuffle, Square, UserRound, X } from "lucide-react"
+import { BellOff, BellRing, Check, CheckCircle2, CircleAlert, Dices, Lightbulb, Play, Printer, RotateCcw, Search, Send, Shuffle, Square, UserRound, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
@@ -330,7 +330,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               {(["hoc", "luyen"] as const).map((c) => (
                 <Button key={c} size="sm" variant={cap === c ? "default" : "ghost"} disabled={dangLam} onClick={() => { setCap(c); setP(null); setKq(null); setBuoc1(false) }}>{TEN_CAP[c]}</Button>
               ))}
-              <Button size="sm" variant="ghost" disabled={dangLam} onClick={() => { location.hash = "sat-hach" }}><GraduationCap className="size-4" />Sát hạch</Button>
             </div>
             <ChonKichBan kho={kho} chon={chon} onChon={chonKB} nhomTen={NHOM_KB} disabled={dangLam} lichOn={tt.lichOn} className="min-w-64 flex-1" />
             {(!p || kq) && <Button variant="outline" title="Chọn ngẫu nhiên một kịch bản (chưa chạy)" onClick={ngauNhien} className="h-11"><Dices className="size-4" />Ngẫu nhiên</Button>}
