@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react"
+import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, Minus, Plus } from "lucide-react"
 import * as pdfjs from "pdfjs-dist"
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist"
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url"
@@ -29,6 +29,10 @@ function loadDoc(url: string) {
   return p
 }
 
+// Mức phóng: 1 = vừa bề ngang khung; nhớ mức đã chọn trên máy này
+const MUC_PHONG = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3]
+const docPhong = () => { const z = Number(localStorage.getItem("pdf-phong")); return MUC_PHONG.includes(z) ? z : 1 }
+
 /** Xem file PDF gốc, mở sẵn ở trang `page`, có nút sang trang trước / sau.
  *  Truyền `taiLieuId` (quy trình) hoặc `url` (file khác, ví dụ báo cáo sự cố) */
 export function PdfViewer({ taiLieuId, url, page, className }: { taiLieuId?: number; url?: string; page: number; className?: string }) {
@@ -38,6 +42,9 @@ export function PdfViewer({ taiLieuId, url, page, className }: { taiLieuId?: num
   const [err, setErr] = useState<string | null>(null)
   const [busy, setBusy] = useState(true)
   const [width, setWidth] = useState(0)
+  const [phong, setPhongState] = useState(docPhong)
+  const setPhong = (z: number) => { setPhongState(z); localStorage.setItem("pdf-phong", String(z)) }
+  const i = MUC_PHONG.indexOf(phong)
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
 
@@ -70,7 +77,7 @@ export function PdfViewer({ taiLieuId, url, page, className }: { taiLieuId?: num
     doc.getPage(Math.min(Math.max(1, p), doc.numPages)).then((pg) => {
       if (!alive || !canvas.current) return
       const base = pg.getViewport({ scale: 1 })
-      const scale = (width - 2) / base.width
+      const scale = ((width - 2) / base.width) * phong
       const ratio = window.devicePixelRatio || 1
       const vp = pg.getViewport({ scale: scale * ratio })
       const c = canvas.current
@@ -82,7 +89,7 @@ export function PdfViewer({ taiLieuId, url, page, className }: { taiLieuId?: num
       task.promise.then(() => alive && setBusy(false), () => undefined)
     })
     return () => { alive = false; task?.cancel() }
-  }, [doc, p, width])
+  }, [doc, p, width, phong])
 
   const total = doc?.numPages ?? 0
   return (
@@ -92,7 +99,13 @@ export function PdfViewer({ taiLieuId, url, page, className }: { taiLieuId?: num
         <span className="text-sm tabular-nums">Trang {p}{total ? ` / ${total}` : ""}</span>
         <Button size="icon-sm" variant="ghost" aria-label="Trang sau" disabled={!total || p >= total} onClick={() => setP(p + 1)}><ChevronRight /></Button>
         {p !== page && <Button size="sm" variant="ghost" onClick={() => setP(page)}>Về trang {page}</Button>}
-        <Button size="sm" variant="ghost" className="ml-auto" asChild>
+        <div className="ml-auto flex items-center gap-0.5 rounded-md border px-0.5" role="group" aria-label="Phóng to, thu nhỏ">
+          <Button size="icon-sm" variant="ghost" aria-label="Thu nhỏ" title="Thu nhỏ" disabled={i <= 0} onClick={() => setPhong(MUC_PHONG[i - 1])}><Minus /></Button>
+          <span className="w-12 text-center text-sm tabular-nums">{Math.round(phong * 100)}%</span>
+          <Button size="icon-sm" variant="ghost" aria-label="Phóng to" title="Phóng to" disabled={i >= MUC_PHONG.length - 1} onClick={() => setPhong(MUC_PHONG[i + 1])}><Plus /></Button>
+        </div>
+        <Button size="sm" variant="ghost" disabled={phong === 1} onClick={() => setPhong(1)} title="Trang vừa bề ngang khung"><Maximize2 /> Vừa khung</Button>
+        <Button size="sm" variant="ghost" asChild>
           <a href={`${src}#page=${p}`} target="_blank" rel="noreferrer"><ExternalLink /> Mở cả file</a>
         </Button>
       </div>
