@@ -57,7 +57,7 @@
 - [x] Chép bảng Tín hiệu TRIP ĐN3 (95 tín hiệu); bộ đọc PDF nhận thêm kiểu trang sau không có tiêu đề, trạng thái NOT, vị trí ngăn bằng ":" (F28)
 - [x] Bảng chia nhóm, dòng không có TT, nạp PDF vào một nhóm; chép Tín hiệu HT phụ dịch ĐN3 từ 7 tài liệu (271 tín hiệu) (F28)
 
-## GĐ12. Diễn tập 7 bước (Hiện tượng → Kiểm tra → Nguyên nhân → Hành động), người tập và lịch ôn trên máy chủ — đang làm
+## GĐ12. Diễn tập 7 bước (Hiện tượng → Kiểm tra → Nguyên nhân → Hành động), người tập và lịch ôn trên máy chủ — xong
 - [x] Dữ liệu: lượt diễn tập theo người, lịch ôn, cài đặt chấm điểm mới; chuyển kết quả sát hạch cũ ("Chấm theo cách cũ") (F37)
 - [x] Kịch bản 50BF: mục kiểm tra (kiểm tra gì, thông số, vị trí, phút, kết quả theo trường hợp), hành động ban đầu, đáp án hình thức báo cáo (F32, F31, F34)
 - [x] Chấm điểm R16 (Kiểm tra 20, Nguyên nhân 20, Hành động 40, Thời gian 20), bốc trường hợp R18, lịch ôn R19
