@@ -307,7 +307,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         <h2 className="text-[24px] leading-tight font-bold text-[#0F172A]">{satHach ? "Sát hạch" : "Diễn tập sự cố"}</h2>
         <p className="mt-1 text-[12.5px] font-medium text-[#64748B]">{satHach
           ? "Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 7"
-          : "Xử lý theo trình tự Hiện tượng → Kiểm tra → Nguyên nhân → Hành động trên sơ đồ Nhà máy Đồng Nai 4"}</p>
+          : "Xử lý theo trình tự Hiện tượng → Kiểm tra → Nguyên nhân → Hành động → Báo cáo trên sơ đồ Nhà máy Đồng Nai 4"}</p>
       </div>
       {/* thanh trên cùng */}
       <Card className="py-3">
@@ -345,8 +345,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 {p.coi ? <BellRing className="size-4" /> : <BellOff className="size-4" />}{p.coi ? "Còi đang kêu" : "Còi tắt"}
               </span>
             )}
-            {p ? <>
-              <span className={cn("font-mono text-2xl font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(kq ? kq.ketQua.tongGiay : dongHo)}</span>
+            {p && !kq ? <>
+              <span className={cn("font-mono text-2xl font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(dongHo)}</span>
               {chuan && <span className={cn("text-[13px]", quaGio ? "font-semibold text-red-600" : "text-muted-foreground")}>{quaGio ? `quá ${chuan} phút chuẩn` : `chuẩn ${chuan} phút`}</span>}
             </> : buoc1 && chuan ? <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">00:00</span> : null}
             {dangLam && <HuyLuot onHuy={() => { setP(null); setKq(null) }} />}
@@ -850,7 +850,7 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
           <div>
             <CardTitle className="text-[20px] font-bold text-[#0F172A]">Bước 7 – Rút kinh nghiệm: {p.kb.ten}</CardTitle>
-            <p className="text-[12.5px] font-medium text-[#64748B]">{TEN_CAP[p.cap]} · Trường hợp: {p.th.ten}{p.th.nguon ? ` · Nguồn: ${p.th.nguon}` : ""}</p>
+            <p className="text-[12.5px] font-medium text-[#64748B]">{TEN_CAP[p.cap]} · Trường hợp: {p.th.ten} · Nguồn: {p.kb.nguon}{p.th.nguon ? `, ${p.th.nguon}` : ""}</p>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -860,10 +860,17 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             {kq.nghiemTrong.map((n) => <Badge key={n} className="bg-red-100 whitespace-normal text-red-800">Lỗi nghiêm trọng: {n}</Badge>)}
           </div>
           <div className={cn("grid gap-2", diem.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3")}>
-            {diem.map(([t, d, m]) => (
-              <div key={t} className="rounded-md border p-2"><p className="text-[13px] text-[#64748B]">{t}</p><p className="text-[20px] font-bold">{String(d ?? 0).replace(".", ",")}<span className="text-muted-foreground text-[14px] font-normal"> / {m}</span></p></div>
-            ))}
+            {diem.map(([t, d, m]) => {
+              const tl = m ? (d ?? 0) / m : 1
+              return <div key={t} className={cn("rounded-md border p-2", tl >= 1 ? "border-green-200 bg-green-50" : tl < 0.5 ? "border-red-200 bg-red-50" : "border-amber-200 bg-amber-50")}><p className="text-[13px] text-[#64748B]">{t}</p><p className="text-[20px] font-bold">{String(d ?? 0).replace(".", ",")}<span className="text-muted-foreground text-[14px] font-normal"> / {m}</span></p></div>
+            })}
           </div>
+          {(() => {
+            const dat = diem.reduce((a, [, d]) => a + (d ?? 0), 0), toiDa = diem.reduce((a, [, , m]) => a + m, 0)
+            if (toiDa === 100) return null
+            const so = (x: number) => String(Math.round(x * 10) / 10).replace(".", ",")
+            return <p className="text-[13px] text-[#64748B]">Quy đổi: {so(dat)}/{toiDa} × 100 = {kq.tong}{!kq.coKiemTra && " (kịch bản chưa có mục Kiểm tra nên phần này không tính)"}</p>
+          })()}
           <p className="text-[14.5px] text-[#334155]">
             Nguyên nhân bạn chọn: <b>{kq.nguyenNhanChon ?? "chưa chọn"}</b>{" "}
             <Badge className={kq.nguyenNhanDung ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.nguyenNhanDung ? "Đúng" : "Sai"}</Badge>
