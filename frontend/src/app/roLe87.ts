@@ -50,10 +50,10 @@ export const FAULTS: Fault[] = [
     why: "Máy phát chỉ cấp dòng xuyên qua mình ra điểm sự cố ở ngoài. Dòng vào phía trung tính bằng dòng ra phía đầu cực, hai véc tơ ngược chiều nên triệt tiêu nhau. Phần dư nhỏ là do sai số CT." },
   { id: "4", ten: "Sự cố bên trong MBA T1", goiY: "Ngoài vùng 87G, trong 87T", x: 204, y: 196,
     n: [3.5, -85], t: [3.44, 95], neg: 180, dT: 5.2, ibT: 3.5, dGT: 5.2, ibGT: 3.5,
-    why: "Với 87G đây là sự cố ngoài vùng: dòng máy phát chảy xuyên qua về phía MBA. 87G đứng yên, còn 87T và 87GT cắt." },
+    why: "Với 87G đây là sự cố ngoài vùng: dòng máy phát chảy xuyên qua về phía MBA. 87G không tác động, còn 87T và 87GT cắt." },
   { id: "5", ten: "Sự cố trên lưới 220 kV", goiY: "Ngoài mọi vùng so lệch", x: 150, y: -40,
     n: [2.2, -85], t: [2.17, 95], neg: 180, dT: 0.05, ibT: 2.2, dGT: 0.05, ibGT: 2.2,
-    why: "Sự cố ở ngoài khối. Cả ba bảo vệ so lệch đều thấy dòng xuyên qua và đứng yên. Sự cố này do bảo vệ đường dây hoặc thanh cái xử lý." },
+    why: "Sự cố ở ngoài khối. Cả ba bảo vệ so lệch đều thấy dòng xuyên qua và không tác động. Sự cố này do bảo vệ đường dây hoặc thanh cái xử lý." },
 ]
 
 /** Máy cắt bị cắt theo bảo vệ; thời gian mở sau lệnh cắt là minh họa (ms) */

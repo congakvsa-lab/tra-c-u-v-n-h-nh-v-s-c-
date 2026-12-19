@@ -34,7 +34,7 @@ type M = {
 }
 
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm dòng"], ["bv", "Bảo vệ"], ["mc", "86 và máy cắt"], ["nh", "Người học thao tác"]]
-const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : ["KHỞI ĐỘNG", "CẮT", "ĐỨNG YÊN"].includes(e.ev) ? "bv" : "mc"
+const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : ["KHỞI ĐỘNG", "CẮT", "KHÔNG TÁC ĐỘNG"].includes(e.ev) ? "bv" : "mc"
 const chep = (s: { g: SoBV; t: SoBV }) => ({ g: { ...s.g }, t: { ...s.t } })
 /** Nhãn vùng: cắt không hãm đỏ đậm, cắt có hãm đỏ nhạt, hãm xanh lá */
 function NhanVung({ j }: { j: { trip: boolean; kind: string } }) {
@@ -113,7 +113,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
       if (j.trip) {
         ds.push({ t: 5, src: n, ev: "KHỞI ĐỘNG", cls: "amber", det: (d) => `Id = ${d.D(j.id)} > ngưỡng ${d.D(j.lim)}` })
         ds.push({ t: j.t, src: n, ev: "CẮT", cls: "red", det: j.kind === "unr" ? "Cắt không hãm (Id ≥ ngưỡng cắt nhanh)" : "Cắt có hãm (điểm làm việc trong vùng cắt)" })
-      } else ds.push({ t: 5, src: n, ev: "ĐỨNG YÊN", cls: "grey", det: (d) => `Id = ${d.D(j.id)} ≤ ngưỡng ${d.D(j.lim)}` })
+      } else ds.push({ t: 5, src: n, ev: "KHÔNG TÁC ĐỘNG", cls: "grey", det: (d) => `Id = ${d.D(j.id)} ≤ ngưỡng ${d.D(j.lim)}` })
     })
     lenhCat(ds, kq, 0); phat(ds)
   }
@@ -131,7 +131,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
       const k: KQ3 = { g: { trip: false, t: 0 }, tr: { trip: false, t: 0 }, gt: { trip: false, t: 0 } }
       if (m.rl === "g") k.g = { trip: true, t: t0 + tt }; else k.tr = { trip: true, t: t0 + tt }
       m.kq = k; lenhCat(ds, k, t0)
-    } else ds.push({ t: t0 + 5, src: n, ev: "ĐỨNG YÊN", cls: "grey", det: "Điểm làm việc trong vùng hãm, rơ le không cắt" })
+    } else ds.push({ t: t0 + 5, src: n, ev: "KHÔNG TÁC ĐỘNG", cls: "grey", det: "Điểm làm việc trong vùng hãm, rơ le không cắt" })
     phat(ds)
   }
   const bom = () => {
@@ -385,7 +385,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                   {!r || !m.fault ? <>Chọn một điểm sự cố. Hai mũi tên là dòng pha A đo ở <b>phía trung tính</b> và <b>phía đầu cực</b> máy phát, cả hai quy ước hướng <b>vào</b> máy phát. Dòng so lệch là tổng của hai mũi tên.</>
                     : m.fault.neg === 0
                       ? <><b>Hai véc tơ gần như cùng chiều.</b> {m.fault.why}<br /><br />Dòng so lệch Id = {dv.D(r.id)} {r.g.trip ? <>vượt ngưỡng, <b>87G cắt</b>.</> : "chưa vượt ngưỡng."}</>
-                      : <><b>Hai véc tơ ngược chiều.</b> {m.fault.why}<br /><br />Dòng so lệch chỉ còn {dv.D(r.id)}, {r.g.trip ? <>vượt ngưỡng {dv.D(r.g.lim)}, <b>87G cắt</b>.</> : <>nhỏ hơn ngưỡng {dv.D(r.g.lim)}, nên <b>87G đứng yên</b>.</>}</>}
+                      : <><b>Hai véc tơ ngược chiều.</b> {m.fault.why}<br /><br />Dòng so lệch chỉ còn {dv.D(r.id)}, {r.g.trip ? <>vượt ngưỡng {dv.D(r.g.lim)}, <b>87G cắt</b>.</> : <>nhỏ hơn ngưỡng {dv.D(r.g.lim)}, nên <b>87G không tác động</b>.</>}</>}
                 </div>
               </div>
             </TabsContent>
