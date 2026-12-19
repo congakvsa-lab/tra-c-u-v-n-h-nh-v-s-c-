@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { ArrowLeft, ChevronRight, Download, FileText, FileType2, Search, Trash2, Upload, X } from "lucide-react"
+import { ArrowLeft, ChevronRight, CloudUpload, Download, FileText, FileType2, MousePointerClick, Search, Trash2, TriangleAlert, Upload, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -16,6 +16,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { PdfViewer } from "./PdfViewer"
+import { Khoi, dongNho } from "./TrangDau"
 
 type ToMayBC = "dn3-h1" | "dn3-h2" | "dn4-h1" | "dn4-h2" | "chung" | "khac"
 const TO_MAY_BC: { id: ToMayBC; label: string }[] = [
@@ -63,6 +64,11 @@ const thang = (d: string | null) => (d ? String(Number(d.slice(3, 5))) : "")
 const nhanToMay = (ids: ToMayBC[]) => ids.filter((id) => TO_MAY_CHON.some((t) => t.id === id)).map((id) => TO_MAY_BC.find((t) => t.id === id)?.label).join(", ")
 const nhanPhanHe = (ids: PhanHeBC[]) => ids.map((id) => PHAN_HE_BC.find((t) => t.id === id)?.label).join(", ")
 /** dd/mm/yyyy -> yyyymmdd để xếp; chưa có ngày thì rỗng */
+/** Thiếu gì: "Thiếu ngày", "Thiếu phân hệ", hoặc cả hai */
+const thieuGi = (b: BaoCaoSuCo) => {
+  const t = [!b.ngayXayRa && "ngày", b.phanHe.length === 0 && "phân hệ"].filter(Boolean)
+  return t.length ? `Thiếu ${t.join(", ")}` : ""
+}
 const khoaNgay = (d: string | null) => (d ? d.slice(6) + d.slice(3, 5) + d.slice(0, 2) : "")
 const fileUrl = (id: number, tai = false) => `/api/bao-cao/${id}/file${tai ? "?tai=1" : ""}`
 
@@ -158,17 +164,16 @@ export function BaoCao() {
             {PHAN_HE_BC.slice(1).map((p) => <NativeSelectOption key={p.id} value={p.id}>{p.label}</NativeSelectOption>)}
           </NativeSelect>
         </div>
-        <div className="flex items-center gap-2 text-[13px]">
-          {(soCanBoSung > 0 || chiCanBoSung) && (
-            <Button size="sm" variant={chiCanBoSung ? "default" : "outline"} aria-pressed={chiCanBoSung}
-              className={cn("h-auto gap-1 rounded-full px-2 py-1 text-[12px]", !chiCanBoSung && "text-foreground")} onClick={() => setChiCanBoSung((v) => !v)}>
-              <span className={cn("size-2 rounded-full bg-[#F59E0B]", chiCanBoSung && "ring-2 ring-white/70")} />
-              Thiếu thông tin
-              <span className={cn("tabular-nums", chiCanBoSung ? "opacity-90" : "text-[#64748B]")}>{soCanBoSung}</span>
-            </Button>
-          )}
-          {ds && <span className="text-muted-foreground ml-auto">{list.length === ds.length ? `${list.length} báo cáo` : `${list.length} / ${ds.length} báo cáo`}</span>}
-        </div>
+        {(soCanBoSung > 0 || chiCanBoSung) && (
+          <div className={cn("flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px]", chiCanBoSung ? "border-[#F59E0B] bg-[#FFFBEB]" : "border-[#FDE68A] bg-[#FFFDF5]")}>
+            <TriangleAlert className="size-4 shrink-0 text-[#D97706]" />
+            <span className="min-w-0 flex-1 text-[#78350F]">{soCanBoSung} báo cáo chưa có ngày hoặc phân hệ</span>
+            <button type="button" className="shrink-0 cursor-pointer font-medium whitespace-nowrap text-[#B45309] hover:underline" aria-pressed={chiCanBoSung} onClick={() => setChiCanBoSung((v) => !v)}>
+              {chiCanBoSung ? "Xem tất cả" : "Bổ sung ngay →"}
+            </button>
+          </div>
+        )}
+        {ds && <div className="text-muted-foreground -mt-1 text-right text-[13px]">{list.length === ds.length ? `${list.length} báo cáo` : `${list.length} / ${ds.length} báo cáo`}</div>}
         {tk.err && <Alert variant="destructive"><AlertDescription>{tk.err}</AlertDescription></Alert>}
         {loi ? (
           <Alert variant="destructive">
@@ -192,7 +197,7 @@ export function BaoCao() {
                   <span className="block text-[15px] leading-snug font-medium">{b.ten}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12.5px] text-[#475569]">
                     {[nhanPhanHe(b.phanHe), nhanToMay(b.toMay), b.soVanBan].filter(Boolean).join(" · ")}
-                    {b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">Thiếu thông tin</Badge>}
+                    {chiCanBoSung && b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">{thieuGi(b)}</Badge>}
                   </span>
                 </span>
                 <span className={cn("shrink-0 pt-0.5 text-[12.5px] tabular-nums", b.ngayXayRa ? "text-[#475569]" : "text-[#94A3B8] italic")}>{b.ngayXayRa ?? "Chưa có ngày"}</span>
@@ -204,7 +209,7 @@ export function BaoCao() {
       </div>
       <div className={cn("min-w-0", !cur && "hidden lg:block")}>
         {cur ? <ChiTiet key={cur.id} b={cur} onBack={() => setId(null)} onSua={daSua} onXoa={() => daXoa(cur.id)} />
-          : <p className="text-muted-foreground">Chọn báo cáo</p>}
+          : <TrangDauBaoCao ds={ds ?? []} onPick={setId} />}
       </div>
       <TaiLen open={taiLen} onOpenChange={setTaiLen}
         onXong={(kq) => { tai(); const luu = kq.find((k) => k.trangThai === "da-luu"); if (luu?.id) setId(luu.id) }}
@@ -213,11 +218,41 @@ export function BaoCao() {
   )
 }
 
+/** Khung phải khi chưa chọn báo cáo: hướng dẫn và các báo cáo mới tải lên */
+function TrangDauBaoCao({ ds, onPick }: { ds: BaoCaoSuCo[]; onPick: (id: number) => void }) {
+  const moi = [...ds].sort((a, b) => b.id - a.id).slice(0, 6)
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
+        <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
+        <div className="flex flex-col gap-0.5">
+          <p className="text-[15px] font-semibold text-[#0F172A]">Chọn một báo cáo ở danh sách bên trái</p>
+          <p className="text-[13.5px] text-[#334155]">Nội dung báo cáo hiện ở đây: đọc ngay trên web, tải bản gốc, sửa thông tin</p>
+        </div>
+      </div>
+      {moi.length > 0 && (
+        <Khoi icon={<CloudUpload className="size-4 text-[#0284C7]" />} tieuDe="Mới tải lên">
+          <div className="bg-card divide-y rounded-xl border">
+            {moi.map((b) => (
+              <button key={b.id} type="button" className={cn(dongNho, "items-center")} onClick={() => onPick(b.id)}>
+                <IconFile loai={b.loai} nho />
+                <span className="min-w-0 flex-1 font-medium">{b.ten}</span>
+                <span className="shrink-0 text-[12.5px] text-[#64748B] tabular-nums">{b.ngayTai}</span>
+              </button>
+            ))}
+          </div>
+        </Khoi>
+      )}
+    </div>
+  )
+}
+
 /** Biểu tượng loại file: PDF đỏ, Word xanh */
-function IconFile({ loai }: { loai: "pdf" | "docx" }) {
+function IconFile({ loai, nho }: { loai: "pdf" | "docx"; nho?: boolean }) {
+  const khung = cn("flex shrink-0 items-center justify-center rounded-md", nho ? "size-6" : "mt-0.5 size-7")
   return loai === "pdf"
-    ? <span title="PDF" className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-[#FEE2E2] text-[#DC2626]"><FileText className="size-4" /></span>
-    : <span title="Word" className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-[#DBEAFE] text-[#2563EB]"><FileType2 className="size-4" /></span>
+    ? <span title="PDF" className={cn(khung, "bg-[#FEE2E2] text-[#DC2626]")}><FileText className={nho ? "size-3.5" : "size-4"} /></span>
+    : <span title="Word" className={cn(khung, "bg-[#DBEAFE] text-[#2563EB]")}><FileType2 className={nho ? "size-3.5" : "size-4"} /></span>
 }
 
 function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => void; onSua: (b: BaoCaoSuCo) => void; onXoa: () => void }) {

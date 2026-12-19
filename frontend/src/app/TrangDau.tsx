@@ -30,7 +30,7 @@ const ngay = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse(
 /** giờ duyệt (giờ lưu lần cuối) dạng 11:03 */
 const gio = (i: Incident) => (i.suaLuc ? i.suaLuc.slice(11, 16) : "")
 
-function Khoi({ icon, tieuDe, phu, xemHet, children }: { icon: React.ReactNode; tieuDe: string; phu?: string; xemHet?: () => void; children: React.ReactNode }) {
+export function Khoi({ icon, tieuDe, phu, xemHet, children }: { icon: React.ReactNode; tieuDe: string; phu?: string; xemHet?: () => void; children: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <div className="flex items-baseline gap-2 px-1">
@@ -43,7 +43,7 @@ function Khoi({ icon, tieuDe, phu, xemHet, children }: { icon: React.ReactNode; 
   )
 }
 
-const dongNho = "hover:bg-[#F0F9FF] flex w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left text-[14px] first:rounded-t-xl last:rounded-b-xl"
+export const dongNho = "hover:bg-[#F0F9FF] flex w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left text-[14px] first:rounded-t-xl last:rounded-b-xl"
 
 /** Một dòng sự cố trong hai danh sách: chấm màu mức, tên, thông tin phụ bên phải */
 function Dong({ i, phai, onPick }: { i: Incident; phai: string; onPick: (i: Incident) => void }) {
