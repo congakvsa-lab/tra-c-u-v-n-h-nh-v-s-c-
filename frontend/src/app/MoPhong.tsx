@@ -852,11 +852,6 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             <CardTitle className="text-[20px] font-bold text-[#0F172A]">Bước 7 – Rút kinh nghiệm: {p.kb.ten}</CardTitle>
             <p className="text-[12.5px] font-medium text-[#64748B]">{TEN_CAP[p.cap]} · Trường hợp: {p.th.ten}{p.th.nguon ? ` · Nguồn: ${p.th.nguon}` : ""}</p>
           </div>
-          <div className="flex flex-wrap gap-2 print:hidden">
-            <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
-            {onLai && <Button variant="outline" onClick={() => onLai(false)}><RotateCcw className="size-4" />Làm lại</Button>}
-            {onLai && p.kb.truongHop.length > 1 && <Button onClick={() => onLai(true)}><Shuffle className="size-4" />Làm lại với nguyên nhân khác</Button>}
-          </div>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap items-center gap-3">
@@ -875,6 +870,7 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             {!kq.nguyenNhanDung && <> · Nguyên nhân đúng: <b>{kq.truongHop}</b></>}
             {" "}· Thời gian {fmtGiay(kq.tongGiay)} / chuẩn {kq.chuanPhut} phút (đã cộng thời gian kiểm tra)
           </p>
+          {p.bc.lyDo && <p className="text-[14px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
           {p.th.baiHoc && <div className="rounded-r-lg border-l-4 border-l-[#0284C7] bg-[#EFF6FF] px-4 py-2 text-[14.5px] text-[#1E3A8A]"><b>Bài học chính:</b> {p.th.baiHoc}</div>}
         </CardContent>
       </Card>
@@ -907,6 +903,29 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
                   </TableRow>
                 )
               })}
+              <TableRow className="hover:bg-transparent"><TableCell colSpan={3} className="bg-muted/60 pt-3 text-[12.5px] font-semibold tracking-wide text-[#475569]">BÁO CÁO</TableCell></TableRow>
+              {!!p.bc.soBo.length && <TableRow>
+                <TableCell className="align-top text-[#64748B]">Báo cáo sơ bộ</TableCell>
+                <TableCell className="align-top whitespace-normal">{p.bc.soBo.join(", ")}</TableCell>
+                <TableCell />
+              </TableRow>}
+              <TableRow>
+                <TableCell className="align-top whitespace-normal">
+                  {dapAn ? <ul className="space-y-0.5">{dapAn.hinhThuc.map((h) => <li key={h} className={cn(!p.bc.hinhThuc.includes(h) && "font-medium text-red-800")}>{h}{!p.bc.hinhThuc.includes(h) && " (thiếu)"}</li>)}</ul>
+                    : <span className="text-[#64748B]">Kịch bản chưa có đáp án tham khảo</span>}
+                </TableCell>
+                <TableCell className="align-top whitespace-normal">
+                  {p.bc.hinhThuc.length ? <ul className="space-y-0.5">{p.bc.hinhThuc.map((h) => <li key={h} className={cn(dapAn && !dapAn.hinhThuc.includes(h) && "text-amber-900")}>{h}{dapAn && !dapAn.hinhThuc.includes(h) && " (thừa)"}</li>)}</ul>
+                    : <span className="text-[#64748B]">Chưa chọn hình thức báo cáo</span>}
+                </TableCell>
+                <TableCell className="align-top">
+                  {(() => {
+                    if (!dapAn) return <span className="text-[12.5px] text-[#64748B]">Không tính điểm</span>
+                    const du = dapAn.hinhThuc.every((h) => p.bc.hinhThuc.includes(h)), thua = p.bc.hinhThuc.some((h) => !dapAn.hinhThuc.includes(h))
+                    return <><Badge className={du && !thua ? DANH_GIA.dung.mau : !du ? DANH_GIA.thieu.mau : DANH_GIA["khong-thuoc"].mau}>{du && !thua ? "Đúng" : !du ? "Thiếu" : "Thừa"}</Badge><span className="block pt-1 text-[12px] text-[#64748B]">Không tính điểm</span></>
+                  })()}
+                </TableCell>
+              </TableRow>
             </TableBody>
           </Table>
           {!lam.length && <p className="text-muted-foreground mt-2 text-[14px]">Bạn chưa làm hành động hay thao tác nào.</p>}
@@ -942,36 +961,22 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
         </Card>
       )}
 
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <Card className="gap-3">
-          <CardHeader><CardTitle className={TIEU_DE}>Báo cáo của bạn và đáp án tham khảo</CardTitle></CardHeader>
-          <CardContent className="space-y-2 text-[14px]">
-            {!!p.bc.soBo.length && <p><span className="font-semibold">Báo cáo sơ bộ:</span> {p.bc.soBo.join(", ")}</p>}
-            <div className="flex flex-wrap gap-1.5">
-              {HINH_THUC_BAO_CAO.filter((h) => p.bc.hinhThuc.includes(h) || dapAn?.hinhThuc.includes(h)).map((h) => {
-                const chon = p.bc.hinhThuc.includes(h), dung = !dapAn || dapAn.hinhThuc.includes(h)
-                return <Badge key={h} className={cn("whitespace-normal", !dapAn ? "bg-muted text-foreground" : chon && dung ? "bg-green-100 text-green-800" : chon ? "bg-amber-100 text-amber-900" : "bg-red-100 text-red-800")}>
-                  {h}{dapAn && (chon && dung ? "" : chon ? " (thừa)" : " (thiếu)")}
-                </Badge>
-              })}
-              {!p.bc.hinhThuc.length && !dapAn && <span className="text-muted-foreground">Chưa chọn hình thức báo cáo.</span>}
+      <Card className="gap-3 print:hidden">
+        <CardHeader><CardTitle className={TIEU_DE}>Ghi chú cho lần sau</CardTitle></CardHeader>
+        <CardContent className="space-y-3">
+          {ghiChuCu && !daLuu && <p className="text-[13px] text-[#64748B]">Ghi chú lần trước: {ghiChuCu}</p>}
+          <Textarea placeholder="Điều cần nhớ cho lần sau, ví dụ: kiểm tra mạch cuộn Trip trước khi kết luận" value={ghiChu} onChange={(e) => { setGhiChu(e.target.value); setDaLuu(false) }} />
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" disabled={dangLuu || !ghiChu.trim()} onClick={() => void luuGhiChu()}>{dangLuu && <Spinner className="size-4" />}Lưu ghi chú</Button>
+            {daLuu && <span className="flex items-center gap-1 text-[13px] text-green-700"><CheckCircle2 className="size-4" />Đã lưu, hiện lại ở lần làm sau bài này</span>}
+            <div className="ml-auto flex flex-wrap gap-2">
+              {onLai && p.kb.truongHop.length > 1 && <Button onClick={() => onLai(true)}><Shuffle className="size-4" />Làm lại với nguyên nhân khác</Button>}
+              {onLai && <Button variant="outline" onClick={() => onLai(false)}><RotateCcw className="size-4" />Làm lại</Button>}
+              <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
             </div>
-            {p.bc.lyDo && <p><span className="font-semibold">Lý do chọn nguyên nhân:</span> {p.bc.lyDo}</p>}
-            <p className="text-[12.5px] font-medium text-[#64748B]">Báo cáo không tính điểm.{!dapAn && " Kịch bản này chưa có đáp án tham khảo."}</p>
-          </CardContent>
-        </Card>
-        <Card className="gap-3 print:hidden">
-          <CardHeader><CardTitle className={TIEU_DE}>Ghi chú của bạn</CardTitle></CardHeader>
-          <CardContent className="space-y-2">
-            {ghiChuCu && !daLuu && <p className="text-[13px] text-[#64748B]">Ghi chú lần trước: {ghiChuCu}</p>}
-            <Textarea placeholder="Điều cần nhớ cho lần sau, ví dụ: kiểm tra mạch cuộn Trip trước khi kết luận" value={ghiChu} onChange={(e) => { setGhiChu(e.target.value); setDaLuu(false) }} />
-            <div className="flex items-center gap-2">
-              <Button variant="outline" disabled={dangLuu || !ghiChu.trim()} onClick={() => void luuGhiChu()}>{dangLuu && <Spinner className="size-4" />}Lưu ghi chú</Button>
-              {daLuu && <span className="flex items-center gap-1 text-[13px] text-green-700"><CheckCircle2 className="size-4" />Đã lưu, hiện lại ở lần làm sau bài này</span>}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }
