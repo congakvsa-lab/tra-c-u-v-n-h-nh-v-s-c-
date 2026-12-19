@@ -300,7 +300,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                 </div>
                 {m.cheDo === "sc" ? (
                   m.fault
-                    ? <p className="text-[14px] leading-relaxed"><b>{m.fault.id}. {m.fault.ten}.</b> {m.fault.why}</p>
+                    ? <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{m.fault.id}. {m.fault.ten}.</b> {m.fault.why}</p>
                     : <p className="text-[12px] text-muted-foreground">Bấm một điểm sự cố trên sơ đồ hoặc trong danh sách bên trái.</p>
                 ) : (
                   <>
