@@ -35,7 +35,7 @@ function MayCat({ x, y, mo, lbl, nho }: { x: number; y: number; mo: boolean; lbl
 
 /** Nhãn dòng điện cạnh biến dòng (canh phải tại x) */
 function NhanDong({ x, y, chu, bom }: { x: number; y: number; chu: string; bom: boolean }) {
-  const w = chu.length * 7.3 + 10
+  const w = chu.length * 7.3 + 12
   return (
     <g>
       <rect x={x - w} y={y - 9} width={w} height={18} rx={4} fill={bom ? "#FFF7ED" : "#EFF6FF"} stroke={bom ? "#FB923C" : "#93C5FD"} />
@@ -55,7 +55,9 @@ function TenVung({ x, y, chu, mau }: { x: number; y: number; chu: string; mau: s
   )
 }
 
-export type DongCT = { tt?: number; dc87g?: number; dc87t?: number; h220?: number; bom: boolean } | null
+/** Dòng qua một CT (× In) và chiều chảy trên sơ đồ: lên (về phía lưới 220 kV) hoặc xuống */
+export type DongMot = { v: number; len: boolean }
+export type DongCT = { tt?: DongMot; dc87g?: DongMot; dc87t?: DongMot; h271?: DongMot; h273?: DongMot; bom: boolean } | null
 
 /* Toạ độ: trục chính X, nhánh tự dùng và kích từ ở X + 110.
    Ranh giới vùng bảo vệ đi xuyên qua đúng các CT của vùng đó. */
@@ -68,8 +70,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
 }) {
   const dungMF = mo.has("901")
   const ln = (x1: number, y1: number, x2: number, y2: number, w = 2, c = LINE) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} />
-  const tag = (x: number, y: number, v: number | undefined, ben: "15" | "220") =>
-    v == null || !dong ? null : <NhanDong x={x} y={y} chu={dv.D(v, ben)} bom={dong.bom} />
+  const tag = (x: number, y: number, d: DongMot | undefined, ben: "15" | "220") =>
+    d == null || !dong ? null : <NhanDong x={x} y={y} chu={(d.len ? "↑ " : "↓ ") + dv.D(d.v, ben)} bom={dong.bom} />
   const vungPath = (d: string, mau: string, cat: boolean) =>
     <path d={d} fill={cat ? mau : "none"} fillOpacity={cat ? 0.06 : 0} stroke={mau} strokeDasharray="6 4" strokeWidth={1.5} />
   return (
@@ -174,7 +176,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
       <text x={KT} y={515} textAnchor="middle" fontSize={12} fill="#94A3B8">→ cuộn rotor</text>
 
       {/* Dòng điện qua từng biến dòng (bên trái CT) */}
-      {dong?.h220 != null && <>{tag(F1 - 14, Y.ti, dong.h220 / 2, "220")}{tag(F2 - 14, Y.ti, dong.h220 / 2, "220")}</>}
+      {tag(F1 - 14, Y.ti, dong?.h271, "220")}
+      {tag(F2 - 14, Y.ti, dong?.h273, "220")}
       {tag(X - 14, Y.ct87t, dong?.dc87t, "15")}
       {tag(X - 14, Y.ct87g, dong?.dc87g, "15")}
       {tag(X - 14, Y.tt, dong?.tt, "15")}

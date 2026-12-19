@@ -113,3 +113,16 @@ export function donVi(dv: DV, ts: Pick<TriSo, "ben15" | "ben220">) {
   return { so, D, ten, ampe }
 }
 export type DonVi = ReturnType<typeof donVi>
+
+/** Dòng qua từng CT khi sự cố (× In, số ước lượng để thấy nguyên lý) và chiều chảy trên sơ đồ (len = về phía lưới 220 kV).
+ *  Sự cố 5 nằm trên đường dây phía MC 271: dòng máy phát đi ra qua MC 271, cộng thêm dòng hệ thống từ đường dây 272
+ *  chảy vào qua MC 273 rồi cũng ra MC 271. Nên TI 271 = máy phát + hệ thống, TI 273 = hệ thống, ngược chiều nhau. */
+export const HE_THONG_SC5 = 3.0
+export function dongSuCo(f: Fault, k: number) {
+  const n = f.n[0] * k, t = f.t[0] * k
+  if (f.id === "1") { const h = t / 2; return { tt: { v: n, len: true }, dc87g: { v: t, len: false }, dc87t: { v: t, len: false }, h271: { v: h, len: false }, h273: { v: h, len: false } } }
+  if (f.id === "5") { const ht = HE_THONG_SC5 * k; return { tt: { v: n, len: true }, dc87g: { v: t, len: true }, dc87t: { v: t, len: true }, h271: { v: t + ht, len: true }, h273: { v: ht, len: false } } }
+  if (f.id === "3" || f.id === "4") { const h = (f.dT - f.t[0]) * k / 2; return { tt: { v: n, len: true }, dc87g: { v: t, len: true }, dc87t: { v: t, len: true }, h271: { v: h, len: false }, h273: { v: h, len: false } } }
+  // Sự cố 2: dòng tải vẫn chạy xuyên qua ra lưới
+  return { tt: { v: n, len: true }, dc87g: { v: t, len: true }, dc87t: { v: t, len: true }, h271: { v: t / 2, len: true }, h273: { v: t / 2, len: true } }
+}

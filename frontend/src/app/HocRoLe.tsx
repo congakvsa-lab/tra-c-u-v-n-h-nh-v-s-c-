@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  BV, CAT, FAULTS, LAMPS, NHAN_SO, TENMC, TMO, T_RELAY, T_UNR, donVi, fmt, judge, tinhSuCo,
+  BV, CAT, FAULTS, LAMPS, NHAN_SO, TENMC, TMO, T_RELAY, T_UNR, donVi, fmt, judge, tinhSuCo, dongSuCo,
   type DV, type DonVi, type Fault, type KQ3, type RL, type SoBV, type TriSo,
 } from "./roLe87"
 import { DoThi, ROA, SoDo, ThuTuNghich, VecTo, type DongCT } from "./HocRoLeHinh"
@@ -160,9 +160,12 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   /* ---------- Số liệu để vẽ ---------- */
   const k3 = m.kq ?? r
   const vung = { g: !!k3?.g.trip, t: !!k3?.tr.trip, gt: !!k3?.gt.trip }
+  // Bơm thử: "ngược chiều" là dòng xuyên qua (vào một đầu, ra đầu kia), "cùng chiều" là hai dòng cùng chảy vào vùng
   const dong: DongCT = m.diem?.bom
-    ? (m.diem.rl === "g" ? { tt: m.diem.a, dc87g: m.diem.b, bom: true } : { h220: m.diem.a, dc87t: m.diem.b, bom: true })
-    : m.fault ? { tt: m.fault.n[0] * m.k, dc87g: m.fault.t[0] * m.k, dc87t: m.fault.t[0] * m.k, h220: (m.fault.dT > 1 ? m.fault.dT - m.fault.t[0] : m.fault.t[0]) * m.k, bom: false } : null
+    ? (m.diem.rl === "g"
+      ? { tt: { v: m.diem.a!, len: true }, dc87g: { v: m.diem.b!, len: m.diem.huong === 180 }, bom: true }
+      : { h271: { v: m.diem.a! / 2, len: m.diem.huong === 180 }, h273: { v: m.diem.a! / 2, len: m.diem.huong === 180 }, dc87t: { v: m.diem.b!, len: true }, bom: true })
+    : m.fault ? { ...dongSuCo(m.fault, m.k), bom: false } : null
   const diem = m.cheDo === "bom" && !m.dangBom ? { ib: giaTriBom().ib, id: giaTriBom().id }
     : m.diem ?? (!r ? null : m.rl === "g" ? { ib: r.ib, id: r.id }
       : r.tr.trip || !r.gt.trip ? { ib: r.tr.ib, id: r.tr.id } : { ib: r.gt.ib, id: r.gt.id })
