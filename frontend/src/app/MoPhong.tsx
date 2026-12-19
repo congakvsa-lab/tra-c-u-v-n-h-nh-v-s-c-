@@ -19,9 +19,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
-import { ChonKichBan, THONG_TIN_TRONG, ThongTinVaOn, type ThongTinNguoi } from "./DienTapPhu"
+import { ChonKichBan, THONG_TIN_TRONG, type ThongTinNguoi } from "./DienTapPhu"
 import {
-  BAO_CAO_TRONG, BUOC_7, HINH_THUC_BAO_CAO, NGUOI_SO_BO, NHOM_KB, TEN_CAP,
+  BAO_CAO_TRONG, HINH_THUC_BAO_CAO, NGUOI_SO_BO, NHOM_KB, TEN_CAP,
   dayDaLam, dienBienDayDu, fmtGiay, khoaBuoc,
   type BaoCao, type CaiDat, type Cap, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TTMayPhat, type TruongHop,
 } from "./moPhongLogic"
@@ -299,7 +299,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   const chuan = kbXem?.thoiGianChuan
   const dongHo = bay + (p?.phutKT ?? 0) * 60
   const quaGio = !!(p && !kq && chuan && dongHo > chuan * 60)
-  const buocHien = !p ? (buoc1 ? 0 : -1) : kq ? 6 : p.buoc
   const capHien = p?.cap ?? cap
 
   return (
@@ -358,10 +357,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         </CardContent>
       </Card>
 
-      <ThanhBuoc hien={buocHien} />
       {!nv && <Alert><UserRound className="size-4" /><AlertDescription>Chọn tên của bạn ở ô đầu thanh trên cùng. Kết quả mọi lượt được lưu theo người tập; ứng dụng nhớ tên trên máy này.</AlertDescription></Alert>}
 
-      {!p && (kb ? <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
+      {!p && (kb ? <div className={cn("grid items-start gap-4", satHach && "xl:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]")}>
           <div className="space-y-4">
             <TinhHuong kb={kb} satHach={satHach} cap={cap} buoc1={buoc1} coNguoi={!!nv} onBatDau={() => setBuoc1(true)} />
             {buoc1 && <Card className="py-2"><CardContent className="px-2"><SoDo tt={kb.banDau.tt} mf={mayPhatBanDau(kb)} doiLuc={{}} onBam={() => toast.info("Bấm Đã nắm tình trạng – Bắt đầu để thao tác trên sơ đồ")} /></CardContent></Card>}
@@ -379,7 +377,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 </ul>
               </CardContent>
             </Card>
-          ) : <ThongTinVaOn kb={kb} tt={tt} kho={kho} onChon={chonKB} coNguoi={!!nv} dat={cd.dat} />}
+          ) : null}
         </div> : satHach
         ? <Card><CardContent className="space-y-2 pt-6 text-[15px]">
             <p>Chọn người thi và nhóm kịch bản, rồi bấm <b>Bốc đề</b>. Ứng dụng bốc ngẫu nhiên một kịch bản và một nguyên nhân, không cho biết tên. Người thi làm đủ 7 bước rồi bấm <b>Kết thúc</b>.</p>
@@ -479,22 +477,6 @@ function HuyLuot({ onHuy }: { onHuy: () => void }) {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
-}
-
-/** Thanh 7 bước; bước đã qua không quay lại được */
-function ThanhBuoc({ hien }: { hien: number }) {
-  return (
-    <ol className="grid grid-cols-4 gap-1 rounded-lg border bg-card p-2 sm:grid-cols-7" aria-label="Các bước diễn tập">
-      {BUOC_7.map((b, i) => (
-        <li key={b} aria-current={i === hien ? "step" : undefined} className={cn("flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[12.5px] leading-tight",
-          i === hien ? "bg-primary font-semibold text-primary-foreground" : i < hien ? "text-foreground" : "text-muted-foreground")}>
-          <span className={cn("flex size-5 shrink-0 items-center justify-center rounded-full border text-[11px]", i === hien ? "border-primary-foreground" : i < hien && "border-green-600 bg-green-600 text-white")}>
-            {i < hien ? <Check className="size-3" /> : i + 1}
-          </span>{b}
-        </li>
-      ))}
-    </ol>
   )
 }
 
