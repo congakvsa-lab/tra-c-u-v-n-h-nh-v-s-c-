@@ -39,19 +39,19 @@ export type Fault = {
 /** n, t: véc tơ dòng phía trung tính / đầu cực (× In, hướng vào máy phát) [độ lớn, góc].
  *  dT, dGT: dòng so lệch 87T / 87GT thấy (× In). Số ước lượng để thấy nguyên lý (người dùng xác nhận 19/12/2026). */
 export const FAULTS: Fault[] = [
-  { id: "1", ten: "Ngắn mạch trong cuộn stato", goiY: "Trong vùng 87G và 87GT", x: 235, y: 500,
+  { id: "1", ten: "Ngắn mạch trong cuộn stato", goiY: "Trong vùng 87G và 87GT", x: 212, y: 484,
     n: [3.4, -80], t: [2.6, -85], neg: 0, dT: 0.04, ibT: 2.6, dGT: 5.9, ibGT: 3.4,
     why: "Dòng từ máy phát (phía trung tính) và dòng từ lưới (phía đầu cực) cùng chảy vào chỗ sự cố, nên hai véc tơ cùng chiều và cộng lại thành dòng so lệch lớn." },
-  { id: "2", ten: "Ngắn mạch gần điểm trung tính", goiY: "Dòng sự cố nhỏ", x: 290, y: 545,
+  { id: "2", ten: "Ngắn mạch gần điểm trung tính", goiY: "Dòng sự cố nhỏ", x: 230, y: 503,
     n: [1.16, -8], t: [0.88, 172], neg: 10, dT: 0.02, ibT: 0.9, dGT: 0.30, ibGT: 1.16,
     why: "Sự cố gần trung tính chỉ chập ít vòng dây nên dòng sự cố nhỏ. Dòng tải vẫn chạy xuyên qua và gần như triệt tiêu nhau, chỉ phần sự cố còn lại làm dòng so lệch, khoảng 0,3 × In. Với trị số chỉnh định thật (hết đoạn 1 ở 0,5 × In), điểm này nằm sát đường đặc tính: phần so lệch có hãm có thể không cắt, lúc đó chức năng so lệch thứ tự nghịch nhạy (xem thẻ Thứ tự nghịch) là phần phát hiện sự cố." },
-  { id: "3", ten: "Ngắn mạch thanh dẫn 15,75 kV", goiY: "Ngoài vùng 87G, trong 87T", x: 268, y: 318,
+  { id: "3", ten: "Ngắn mạch thanh dẫn 15,75 kV", goiY: "Ngoài vùng 87G, trong 87T", x: 230, y: 276,
     n: [4.0, -85], t: [3.92, 95], neg: 180, dT: 6.8, ibT: 4.0, dGT: 6.8, ibGT: 4.0,
     why: "Máy phát chỉ cấp dòng xuyên qua mình ra điểm sự cố ở ngoài. Dòng vào phía trung tính bằng dòng ra phía đầu cực, hai véc tơ ngược chiều nên triệt tiêu nhau. Phần dư nhỏ là do sai số CT." },
-  { id: "4", ten: "Sự cố bên trong MBA T1", goiY: "Ngoài vùng 87G, trong 87T", x: 184, y: 200,
+  { id: "4", ten: "Sự cố bên trong MBA T1", goiY: "Ngoài vùng 87G, trong 87T", x: 204, y: 196,
     n: [3.5, -85], t: [3.44, 95], neg: 180, dT: 5.2, ibT: 3.5, dGT: 5.2, ibGT: 3.5,
     why: "Với 87G đây là sự cố ngoài vùng: dòng máy phát chảy xuyên qua về phía MBA. 87G đứng yên, còn 87T và 87GT cắt." },
-  { id: "5", ten: "Sự cố trên lưới 220 kV", goiY: "Ngoài mọi vùng so lệch", x: 66, y: -42,
+  { id: "5", ten: "Sự cố trên lưới 220 kV", goiY: "Ngoài mọi vùng so lệch", x: 150, y: -40,
     n: [2.2, -85], t: [2.17, 95], neg: 180, dT: 0.05, ibT: 2.2, dGT: 0.05, ibGT: 2.2,
     why: "Sự cố ở ngoài khối. Cả ba bảo vệ so lệch đều thấy dòng xuyên qua và đứng yên. Sự cố này do bảo vệ đường dây hoặc thanh cái xử lý." },
 ]
