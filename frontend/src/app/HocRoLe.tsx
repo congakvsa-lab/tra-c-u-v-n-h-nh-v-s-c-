@@ -209,7 +209,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
         {/* Sơ đồ */}
         <Card className="gap-0 py-0">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b py-3">
-            <CardTitle className="text-[15px]">Sơ đồ một sợi và vùng bảo vệ</CardTitle>
+            <span />
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[12px] text-muted-foreground">Dòng trên CT:</span>
               <div className="inline-flex overflow-hidden rounded-lg border">
@@ -261,19 +261,16 @@ function TrangHoc({ ts }: { ts: TriSo }) {
             </div>
 
             <TabsContent value="ch" className="space-y-3 p-4">
-              <div className="flex flex-wrap items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
                 {diem && jDiem ? <Badge className={jDiem.trip ? MAU.red : MAU.green}>{jDiem.kind === "unr" ? "Cắt không hãm" : jDiem.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
                   : <Badge className={MAU.grey}>Chưa có sự cố</Badge>}
-                {diem && jDiem && <span>Id = {dv.D(diem.id)} · Ibias = {dv.D(diem.ib)} · ngưỡng tại điểm này = {dv.D(jDiem.lim)}{m.diem ? (m.diem.bom ? " · (bơm dòng thử)" : " · (đang khám phá)") : ""}</span>}
-                <span className="ml-auto">Kéo trên đồ thị để khám phá vùng hãm, vùng cắt</span>
+                {diem && jDiem && <span>Id = {dv.D(diem.id)} · Ibias = {dv.D(diem.ib)} · ngưỡng tại điểm này = {dv.D(jDiem.lim)}{m.diem ? (m.diem.bom ? " · (bơm dòng thử)" : "") : ""}</span>}
               </div>
               <DoThi s={SR()} diem={diem} dv={dv} onKeo={(p) => { m.diem = p; ve() }} />
-              {diem && jDiem && <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
+              {diem && jDiem && (m.diem?.bom || !m.diem) && <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
                 {m.diem?.bom
                   ? <>Bơm dòng thử: {m.diem.rl === "g" ? "trung tính" : "phía 220 kV"} {dv.D(m.diem.a!, m.diem.rl === "g" ? "15" : "220")}, {m.diem.rl === "g" ? "đầu cực" : "phía 15,75 kV"} {dv.D(m.diem.b!)}, {m.diem.huong === 180 ? "ngược chiều" : "cùng chiều"}. Dòng so lệch <b>{dv.D(diem.id)}</b> {jDiem.trip ? "lớn hơn" : "không vượt"} ngưỡng <b>{dv.D(jDiem.lim)}</b>, nên {tenRL()} <b>{jDiem.kind === "unr" ? "cắt không hãm" : jDiem.trip ? "tác động" : "đứng yên"}</b>.</>
-                  : m.diem
-                    ? <>Bạn đang khám phá: với dòng hãm <b>{dv.D(diem.ib)}</b>, {tenRL()} chỉ cắt khi dòng so lệch lớn hơn <b>{dv.D(jDiem.lim)}</b>. Dòng xuyên qua càng lớn thì ngưỡng càng cao, để sai số CT khi có sự cố ngoài vùng không làm rơ le cắt nhầm.</>
-                    : <><b>{m.fault!.ten}.</b> {m.fault!.why}</>}
+                  : <><b>{m.fault!.ten}.</b> {m.fault!.why}</>}
               </div>}
 
               <section className="space-y-2 rounded-lg border p-3">
