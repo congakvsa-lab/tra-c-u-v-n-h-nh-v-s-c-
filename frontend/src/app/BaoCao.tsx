@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { ArrowLeft, ChevronRight, CloudUpload, Download, FileText, FileType2, MousePointerClick, Search, Trash2, TriangleAlert, Upload, X } from "lucide-react"
+import { ArrowLeft, ChevronRight, CloudUpload, Ellipsis, Download, FileText, FileType2, MousePointerClick, Search, Trash2, TriangleAlert, Upload, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -14,7 +15,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
-import { api } from "./api"
+import { api, getPhien } from "./api"
 import { PdfViewer } from "./PdfViewer"
 import { Khoi, dongNho } from "./TrangDau"
 
@@ -306,7 +307,15 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
       <h1 className="text-[22px] leading-[1.35] font-bold">{b.ten}</h1>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" asChild><a href={fileUrl(b.id, true)} download={b.tenFile}><Download /> Tải bản gốc</a></Button>
-        <Button variant="outline" className="text-destructive" onClick={() => setHoiXoa(true)}><Trash2 /> Xóa</Button>
+        {/* Xóa chỉ dành cho người đã nhập mã PIN biên soạn, để trong menu ⋯ cho khỏi bấm nhầm */}
+        {getPhien() && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Thêm thao tác"><Ellipsis /></Button></DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuItem variant="destructive" onSelect={() => setHoiXoa(true)}><Trash2 /> Xóa báo cáo…</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
       {b.canBoSung && (
         <Alert className="border-[#FCD34D] bg-[#FFFBEB]">

@@ -84,7 +84,13 @@ def file_pdf(tl_id: int, db: Session = Depends(get_db)):
     return FileResponse(PDF_DIR / t.file_pdf, media_type="application/pdf")
 
 
-# ---------- Báo cáo sự cố (GĐ3, không cần PIN) ----------
+# Người đã nhập mã PIN biên soạn (phiên còn hạn)
+def can_phien(x_phien: str | None = Header(default=None), db: Session = Depends(get_db)):
+    if not logic.phien_hop_le(db, x_phien):
+        raise HTTPException(401, "Cần nhập mã PIN để vào phần Biên soạn")
+
+
+# ---------- Báo cáo sự cố (GĐ3, không cần PIN; riêng xóa cần PIN) ----------
 
 def _ngay_vn(d: date | None) -> str | None:
     return d.strftime("%d/%m/%Y") if d else None
@@ -200,7 +206,7 @@ def sua_bao_cao(bc_id: int, body: BaoCaoIn, db: Session = Depends(get_db)):
     return bao_cao_json(b, day_du=True)
 
 
-@app.delete("/api/bao-cao/{bc_id}")
+@app.delete("/api/bao-cao/{bc_id}", dependencies=[Depends(can_phien)])
 def xoa_bao_cao(bc_id: int, db: Session = Depends(get_db)):
     b = _lay_bc(db, bc_id)
     f = BAO_CAO_DIR / b.file_luu
@@ -232,11 +238,6 @@ def nhap_pin(body: PinIn, db: Session = Depends(get_db)):
         return {"token": logic.thu_pin(db, body.pin)}
     except logic.LoiPin as e:
         raise HTTPException(e.status, e.message)
-
-
-def can_phien(x_phien: str | None = Header(default=None), db: Session = Depends(get_db)):
-    if not logic.phien_hop_le(db, x_phien):
-        raise HTTPException(401, "Cần nhập mã PIN để vào phần Biên soạn")
 
 
 bs = APIRouter(prefix="/api/bien-soan", dependencies=[Depends(can_phien)])

@@ -152,7 +152,10 @@ def test_c23_c24_word_doc_xem_xoa(client, pdf232):
     assert sorted(tim(client, "cau chi")) == sorted([pdf232["id"], b["id"]])
     r = client.get(f"/api/bao-cao/{b['id']}/file", params={"tai": 1})
     assert r.content == docx_mau() and ".docx" in r.headers["content-disposition"]
-    # C24: xóa hẳn
+    # C24: xóa hẳn — chỉ người đã nhập mã PIN biên soạn mới xóa được
+    assert client.delete(f"/api/bao-cao/{b['id']}").status_code == 401
+    assert client.get(f"/api/bao-cao/{b['id']}").status_code == 200
+    client.headers["X-Phien"] = client.post("/api/pin", json={"pin": "1234"}).json()["token"]
     assert client.delete(f"/api/bao-cao/{b['id']}").status_code == 200
     assert tim(client, "cau chi") == [pdf232["id"]]
     assert client.get(f"/api/bao-cao/{b['id']}").status_code == 404
