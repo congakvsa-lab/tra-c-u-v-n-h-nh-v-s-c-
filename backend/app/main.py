@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
 from app.models import BaoCao, HeThong, KichBanMoPhong, LanSoan, LienDong, LuotDienTap, LuotXem, NhanVien, SuCo, TaiLieu, TinHieu
-from app import dien_tap, hoi_dap, mo_phong, sat_hach, tin_hieu
+from app import dien_tap, hoi_dap, mo_phong, ro_le, sat_hach, tin_hieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -1296,6 +1296,45 @@ def xuat_sat_hach(nhanVien: int | None = None, tu: date | None = None, den: date
     ten = f"dien-tap-{datetime.now():%Y%m%d}.xlsx"
     return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     headers={"Content-Disposition": f'attachment; filename="{ten}"'})
+
+# ---------- Học rơ le 87G (GĐ14) ----------
+
+class TriSoBaoVe(BaseModel):
+    idmin: float
+    e1: float
+    e2: float
+    s2: float
+    s3: float
+    unr: float
+
+
+class BenCT(BaseModel):
+    inPrim: float
+    ct: float
+
+
+class TriSoRoLeIn(BaseModel):
+    g: TriSoBaoVe
+    t: TriSoBaoVe
+    ben15: BenCT
+    ben220: BenCT
+    nguon: str = ""
+
+
+@app.get("/api/hoc-ro-le/tri-so")
+def xem_tri_so_ro_le(db: Session = Depends(get_db)):
+    return ro_le.doc(db)
+
+
+@bs.put("/tri-so-ro-le")
+def sua_tri_so_ro_le(b: TriSoRoLeIn, db: Session = Depends(get_db)):
+    gt = b.model_dump()
+    gt["nguon"] = gt["nguon"].strip()
+    loi = ro_le.kiem_tra(gt)
+    if loi:
+        raise HTTPException(400, loi)
+    return ro_le.ghi(db, gt)
+
 
 app.include_router(bs)
 
