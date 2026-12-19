@@ -145,9 +145,12 @@ function TrangPhanHe({ ten, ds, onPick }: { ten: string; ds: Incident[]; onPick:
   const khanCap = ds.filter((i) => i.muc === "khan-cap").sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
-        <MousePointerClick className="size-5 shrink-0 text-[#0284C7]" />
-        <p className="text-[14.5px] text-[#334155]">Chi tiết hiện ở đây: Hiện tượng, nguyên nhân và xử lý sự cố</p>
+      <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
+        <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
+        <div className="flex flex-col gap-0.5">
+          <p className="text-[15px] font-semibold text-[#0F172A]">Chọn một sự cố ở danh sách bên trái</p>
+          <p className="text-[13.5px] text-[#334155]">Chi tiết hiện ở đây: Hiện tượng, nguyên nhân và xử lý sự cố</p>
+        </div>
       </div>
       {!dem ? null : hay.length ? (
         <Khoi icon={<Flame className="size-4 text-[#EA580C]" />} tieuDe={`Hay xem nhất trong ${ten.toLowerCase()}`} phu="mọi người dùng">
