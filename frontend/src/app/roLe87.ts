@@ -103,13 +103,13 @@ export function donVi(dv: DV, ts: Pick<TriSo, "ben15" | "ben220">) {
   const so = (x: number, ben: "15" | "220" = "15") => {
     if (dv === "pu") return fmt(x, 2)
     const p = x * base[ben].inPrim
-    return dv === "so" ? fmt(p, 0) : fmt(p / base[ben].ct, 3)
+    return dv === "so" ? fmt(p, 0) : fmt(p / base[ben].ct, 2)
   }
   const D = (x: number, ben: "15" | "220" = "15") => so(x, ben) + (dv === "pu" ? " × In" : " A")
   const ten = dv === "pu" ? "× In" : dv === "so" ? "A sơ cấp" : "A thứ cấp"
   /** Số cạnh biến dòng: luôn bằng ampe (sơ cấp khi sự cố, thứ cấp khi bơm) */
   const ampe = (x: number, ben: "15" | "220", thuCap: boolean) =>
-    thuCap ? fmt((x * base[ben].inPrim) / base[ben].ct, 3) + " A" : fmt(x * base[ben].inPrim, 0) + " A"
+    thuCap ? fmt((x * base[ben].inPrim) / base[ben].ct, 2) + " A" : fmt(x * base[ben].inPrim, 0) + " A"
   return { so, D, ten, ampe }
 }
 export type DonVi = ReturnType<typeof donVi>

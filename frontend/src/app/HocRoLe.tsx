@@ -152,14 +152,15 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   const jDiem = diem ? judge(SR(), diem.id, diem.ib) : null
   const tim = (f: (e: Ev) => boolean) => m.events.find(f)?.t ?? null
   const bd = m.events.filter((e) => e.ev === "SỰ CỐ" || e.ev === "BƠM").map((e) => e.t)
-  const t0 = bd.length ? Math.max(...bd) : 0, rel = (v: number | null) => (v == null ? null : v - t0)
-  const mos = m.events.filter((e) => e.ev === "MỞ").map((e) => e.t)
-  const oTG: [string, number | null][] = [
-    ["Rơ le 87 tác động", rel(tim((e) => e.ev === "CẮT"))],
-    ["MC đầu cực 901 cắt (minh họa)", rel(tim((e) => e.src === "MC 901" && e.ev === "MỞ"))],
-    ["MC kích từ cắt (minh họa)", rel(tim((e) => e.src === "MC kích từ (FCB)" && e.ev === "MỞ"))],
-    ["Tổng thời gian loại trừ sự cố", mos.length ? rel(Math.max(...mos)) : null],
-  ]
+  const t0 = bd.length ? Math.max(...bd) : 0
+  // Dải diễn biến thời gian: rơ le cắt → 86 khóa → từng máy cắt mở (gộp máy cắt mở cùng lúc)
+  const dbt: [number, string][] = []
+  const cat = tim((e) => e.ev === "CẮT"); if (cat != null) dbt.push([cat - t0, "Rơ le 87 cắt"])
+  const khoa = tim((e) => e.ev === "KHÓA"); if (khoa != null) dbt.push([khoa - t0, "86 khóa"])
+  m.events.filter((e) => e.ev === "MỞ").forEach((e) => {
+    const x = dbt.find(([t, n]) => t === e.t - t0 && n.startsWith("MC")); const ten = e.src.replace(" (FCB)", "").replace(" (400 V)", "")
+    if (x) x[1] += ", " + ten.replace(/^MC /, ""); else dbt.push([e.t - t0, ten])
+  })
   const coDen = m.lampsOn.size > 0
   const v = giaTriBom()
   const jBom = judge(SR(), v.id, v.ib)
@@ -172,43 +173,40 @@ function TrangHoc({ ts }: { ts: TriSo }) {
           <h2 className="text-[20px] leading-tight font-semibold">Học rơ le 87G – So lệch máy phát</h2>
           <p className="text-[13px] text-muted-foreground">Khối H1 – MBA T1 · Đồng Nai 4 · REG670 tủ RJ1A, RJ1B · {ts.nguon}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[13px] text-muted-foreground">Đơn vị dòng điện:</span>
-            <div className="inline-flex overflow-hidden rounded-lg border">
-              {([["pu", "× In"], ["so", "Ampe sơ cấp"], ["th", "Ampe thứ cấp"]] as const).map(([k, t]) => (
-                <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
-                  className={cn("px-3 py-1.5 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
-              ))}
-            </div>
-        <Badge className={m.lock86 ? MAU.redsolid : m.mo.size ? MAU.red : m.fault || m.dangBom ? MAU.amber : MAU.green}>
-          {m.lock86 ? "86 khóa – khối đã cắt" : m.mo.size ? "Máy cắt đang mở" : m.fault ? "Có sự cố – bảo vệ đứng yên" : m.dangBom ? "Đang bơm dòng thử" : "Bình thường"}
-        </Badge>
-        </div>
       </div>
 
-      {/* Thanh chọn bảo vệ và đơn vị */}
-      <Card className="py-3">
-        <CardContent className="flex flex-wrap items-center gap-2 px-4">
+      {/* Thanh chọn bảo vệ, đơn vị và dải diễn biến thời gian */}
+      <Card className="gap-0 py-0">
+        <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           <span className="text-[13px] text-muted-foreground">Bảo vệ:</span>
-          {BV.map((b) => (
-            <Button key={b.id} size="sm" variant={b.co && m.rl === b.id ? "default" : "outline"} className="rounded-full" disabled={!b.co}
-              title={b.co ? undefined : "Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định"} onClick={() => chonRL(b.id as RL)}>
-              <b>{b.ten}</b> · {b.moTa}{!b.co && <span className="text-[11px] opacity-80">(sắp có)</span>}
+          {BV.filter((b) => b.co).map((b) => (
+            <Button key={b.id} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => chonRL(b.id as RL)}>
+              <b>{b.ten}</b> · {b.moTa}
             </Button>
           ))}
+          <span className="text-[12px] text-muted-foreground" title="Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>
+          <div className="flex-1" />
+          <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
+          <div className="inline-flex overflow-hidden rounded-lg border">
+            {([["pu", "× In"], ["so", "Ampe sơ cấp"], ["th", "Ampe thứ cấp"]] as const).map(([k, t]) => (
+              <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
+                className={cn("px-3 py-1 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+            ))}
+          </div>
+        </CardContent>
+        <CardContent className="flex flex-wrap items-center gap-x-1.5 gap-y-1 border-t px-4 py-2 text-[13px]">
+          <span className="text-muted-foreground">Diễn biến (ms, máy cắt là thời gian minh họa):</span>
+          {dbt.length ? <>
+            <span className="font-mono">0</span><span>sự cố</span>
+            {dbt.map(([t, n]) => (
+              <span key={t + n} className="inline-flex items-center gap-1.5"><span className="text-muted-foreground">→</span>
+                <b className="font-mono text-primary">{fmt(t, 0)}</b><span>{n}</span></span>
+            ))}
+          </> : <span className="text-muted-foreground">chưa có. Bấm một điểm sự cố hoặc bơm dòng thử để xem rơ le và các máy cắt tác động lần lượt.</span>}
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {oTG.map(([t, x]) => (
-          <Card key={t} className="gap-0 py-2.5"><CardContent className="px-4">
-            <div className="text-[12px] text-muted-foreground">{t}</div>
-            <div className="text-[22px] font-semibold text-primary">{x == null ? "–" : fmt(x, 0)} <span className="text-[13px] font-medium text-muted-foreground">ms</span></div>
-          </CardContent></Card>
-        ))}
-      </div>
-
-      <div className="grid gap-3 xl:grid-cols-[minmax(420px,5fr)_7fr]">
+      <div className="grid gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
         {/* Sơ đồ */}
         <Card className="gap-0 py-0">
           <CardHeader className="flex flex-row items-center justify-between border-b py-3">
@@ -253,11 +251,11 @@ function TrangHoc({ ts }: { ts: TriSo }) {
           <Tabs defaultValue="ch" className="gap-0">
             <div className="overflow-x-auto border-b px-2 pt-2">
               <TabsList variant="line">
-                <TabsTrigger value="ch">Đặc tính so lệch</TabsTrigger>
-                <TabsTrigger value="vec">Véc tơ dòng điện</TabsTrigger>
+                <TabsTrigger value="ch">Đặc tính</TabsTrigger>
+                <TabsTrigger value="vec">Véc tơ</TabsTrigger>
                 <TabsTrigger value="neg">Thứ tự nghịch</TabsTrigger>
-                <TabsTrigger value="ann">Bảng tín hiệu</TabsTrigger>
-                <TabsTrigger value="set">Trị số chỉnh định</TabsTrigger>
+                <TabsTrigger value="ann">Tín hiệu</TabsTrigger>
+                <TabsTrigger value="set">Trị số</TabsTrigger>
               </TabsList>
             </div>
 
@@ -417,8 +415,8 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
-                Quy đổi: 1 × In phía 15,75 kV ≈ {fmt(ts.ben15.inPrim, 0)} A sơ cấp = {fmt(ts.ben15.inPrim / ts.ben15.ct, 3)} A thứ cấp CT {fmt(ts.ben15.ct, 0)}/1.
-                1 × In phía 220 kV ≈ {fmt(ts.ben220.inPrim, 0)} A sơ cấp = {fmt(ts.ben220.inPrim / ts.ben220.ct, 3)} A thứ cấp CT {fmt(ts.ben220.ct, 0)}/1.
+                Quy đổi: 1 × In phía 15,75 kV ≈ {fmt(ts.ben15.inPrim, 0)} A sơ cấp = {fmt(ts.ben15.inPrim / ts.ben15.ct, 2)} A thứ cấp CT {fmt(ts.ben15.ct, 0)}/1.
+                1 × In phía 220 kV ≈ {fmt(ts.ben220.inPrim, 0)} A sơ cấp = {fmt(ts.ben220.inPrim / ts.ben220.ct, 2)} A thứ cấp CT {fmt(ts.ben220.ct, 0)}/1.
                 Dòng phía 220 kV vào rơ le 87T, 87GT là tổng dòng của TI 271 và TI 273 (đặt giữa dao cách ly 271-1, 273-1 và máy cắt), nên vùng 87T, 87GT bao cả thanh cái C21. TI231 ở ngăn T1 chỉ dùng cho đo đếm.
                 Khi sự cố, mỗi TI được ghi một nửa tổng dòng (giả thiết hai mạch chia đều). Dòng sự cố của 5 điểm và thời gian máy cắt mở là số ước lượng để thấy nguyên lý.
                 Ranh giới thứ tự nghịch dùng mặc định hãng ±{ROA}°. Sửa trị số thật trong Biên soạn → Rơ le. Đây là công cụ học nguyên lý, không thay phiếu chỉnh định chính thức.
