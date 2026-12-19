@@ -227,7 +227,7 @@ function TrangDauBaoCao({ ds, onPick }: { ds: BaoCaoSuCo[]; onPick: (id: number)
         <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
         <div className="flex flex-col gap-0.5">
           <p className="text-[15px] font-semibold text-[#0F172A]">Chọn một báo cáo ở danh sách bên trái</p>
-          <p className="text-[13.5px] text-[#334155]">Nội dung báo cáo hiện ở đây: đọc ngay trên web, tải bản gốc, sửa thông tin</p>
+          <p className="text-[13.5px] text-[#334155]">Nội dung báo cáo hiện ở đây: đọc ngay trên web, tải bản gốc</p>
         </div>
       </div>
       {moi.length > 0 && (
