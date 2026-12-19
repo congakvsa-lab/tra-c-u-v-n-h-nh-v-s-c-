@@ -319,6 +319,7 @@ def json_luot(r: LuotDienTap) -> dict:
         "nguyenNhanChon": r.nn_chon, "nguyenNhanDung": r.nn_dung, "kiemTra": r.kiem_tra, "nguyenNhan": r.nguyen_nhan,
         "hanhDong": r.hanh_dong, "thoiGian": r.thoi_gian, "tong": r.tong, "dat": r.dat, "loiNghiemTrong": r.loi_nghiem_trong,
         "tongGiay": r.tong_giay, "buocSai": r.buoc_sai, "ghiChu": r.ghi_chu, "cachCham": r.cach_cham,
+        "soPhanDoan": sum(1 for x in (r.nhat_ky or []) if isinstance(x, dict) and x.get("loai") == "nn"),
         "trinhTu": r.trinh_tu, "thaoTac": r.thao_tac, "phanHoi": r.phan_hoi,
     }
 

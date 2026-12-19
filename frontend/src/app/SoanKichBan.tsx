@@ -22,12 +22,15 @@ const maMoi = (dau: string) => `${dau}-${Math.random().toString(36).slice(2, 8)}
 /** Một mốc diễn biến ở dạng chữ để điền; chuyển về dạng lưu khi bấm Lưu */
 type MocNhap = { t: string; co: string; canhBao: string; coi: boolean; doi: string; so: string; mayPhat: Partial<Record<"H1" | "H2", TTMayPhat>> }
 type BuocNhap = { loai: "hd"; hd: string; nguon: string } | { loai: "tb"; tb: string; tt: TT; nguon: string }
-type THNhap = { id: string; ten: string; nhomTH: string; nguon: string; boQuaLD: string; ketQua: { hd: string; text: string }[]; dienBien: MocNhap[]; buoc: BuocNhap[] }
+type THNhap = { id: string; ten: string; nhomTH: string; nguon: string; boQuaLD: string; ketQua: { hd: string; text: string }[]; dienBien: MocNhap[]; buoc: BuocNhap[]
+  /** phần GĐ12 chưa soạn được ở biểu mẫu này (GĐ13): giữ nguyên khi lưu */
+  them?: Pick<TruongHop, "baiHoc" | "dapAnBaoCao" | "nguyHiem"> }
 type ThongSoNhap = ThongSo & { giaTri: string }
 export type Nhap = {
   ten: string; nhom: 1 | 2 | 3; nguon: string; thoiGianChuan: string; ghiChu: string
   tt: Record<string, TT>; mayPhat: Partial<Record<"H1" | "H2", TTMayPhat>>
   thongSo: ThongSoNhap[]; dienBien: MocNhap[]; hanhDong: HanhDong[]; truongHop: THNhap[]
+  them?: Pick<KichBan, "mucKiemTra" | "dapAnBaoCao">
 }
 
 const tuMoc = (m: Moc): MocNhap => ({
@@ -49,7 +52,9 @@ export function tuKichBan(kb: KichBan): Nhap {
       id: th.id, ten: th.ten, nhomTH: th.nhomTH, nguon: th.nguon, boQuaLD: th.boQuaLD.join(", "),
       ketQua: Object.entries(th.ketQua ?? {}).map(([hd, text]) => ({ hd, text })), dienBien: (th.dienBien ?? []).map(tuMoc),
       buoc: th.buoc.map((b): BuocNhap => ("tb" in b ? { loai: "tb", tb: b.tb, tt: b.tt, nguon: b.nguon ?? "" } : { loai: "hd", hd: b.hd, nguon: b.nguon ?? "" })),
+      them: { ...(th.baiHoc ? { baiHoc: th.baiHoc } : {}), ...(th.dapAnBaoCao ? { dapAnBaoCao: th.dapAnBaoCao } : {}), ...(th.nguyHiem ? { nguyHiem: th.nguyHiem } : {}) },
     })),
+    them: { ...(kb.mucKiemTra ? { mucKiemTra: kb.mucKiemTra } : {}), ...(kb.dapAnBaoCao ? { dapAnBaoCao: kb.dapAnBaoCao } : {}) },
   }
 }
 
@@ -109,7 +114,7 @@ export function sangKichBan(n: Nhap): { kb: Omit<KichBan, "id" | "nhaMay">; loi:
       id: th.id, ten: th.ten.trim(), nhomTH: th.nhomTH.trim(), nguon: th.nguon.trim(),
       boQuaLD: th.boQuaLD.split(",").map((x) => x.trim()).filter(Boolean),
       buoc: th.buoc.map((b): Buoc => (b.loai === "tb" ? { tb: b.tb, tt: b.tt, ...(b.nguon.trim() ? { nguon: b.nguon.trim() } : {}) } : { hd: b.hd, ...(b.nguon.trim() ? { nguon: b.nguon.trim() } : {}) })),
-      ...(dbr.length ? { dienBien: dbr } : {}), ...(Object.keys(kq).length ? { ketQua: kq } : {}),
+      ...(dbr.length ? { dienBien: dbr } : {}), ...(Object.keys(kq).length ? { ketQua: kq } : {}), ...(th.them ?? {}),
     }
   })
   const tg = soDoc(n.thoiGianChuan)
@@ -120,8 +125,8 @@ export function sangKichBan(n: Nhap): { kb: Omit<KichBan, "id" | "nhaMay">; loi:
       banDau: { tt: n.tt, so: soBD, ghiChu: n.ghiChu.split("\n").map((x) => x.trim()).filter(Boolean), mayPhat: { ...n.mayPhat } as Record<string, TTMayPhat> },
       thongSo: n.thongSo.filter((t) => t.ma.trim() || t.ten.trim()).map((t) => ({ ma: t.ma.trim(), ten: t.ten.trim(), donVi: t.donVi.trim() })),
       dienBien: n.dienBien.filter((m) => !laMocTrong(m)).map((m, j) => moc(m, `Diễn biến chung, mốc ${j + 1}`)),
-      hanhDong: n.hanhDong.map((h) => ({ id: h.id, ten: h.ten.trim(), ...(h.ketQua?.trim() ? { ketQua: h.ketQua.trim() } : {}), ...(h.bay ? { bay: true } : {}) })),
-      truongHop,
+      hanhDong: n.hanhDong.map((h) => ({ id: h.id, ten: h.ten.trim(), ...(h.ketQua?.trim() ? { ketQua: h.ketQua.trim() } : {}), ...(h.bay ? { bay: true } : {}), ...(h.banDau ? { banDau: true } : {}) })),
+      truongHop, ...(n.them ?? {}),
     },
   }
 }

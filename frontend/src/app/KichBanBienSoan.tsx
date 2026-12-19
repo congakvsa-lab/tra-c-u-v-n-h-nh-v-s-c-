@@ -20,8 +20,8 @@ import { SoanKichBan, kichBanTrong, sangKichBan, tuKichBan, type ChuY, type Nhap
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string; an: boolean; soTruongHop: number }
 const O: { k: keyof CaiDat; t: string }[] = [
-  { k: "trinhTu", t: "Trình tự bước" }, { k: "thaoTac", t: "Thao tác sơ đồ" }, { k: "thoiGian", t: "Thời gian" }, { k: "dat", t: "Mức đạt" },
-  { k: "truSaiTB", t: "Trừ mỗi thao tác sai / vi phạm liên động" }, { k: "truBay", t: "Trừ mỗi bước bẫy" }, { k: "truNguyenNhan", t: "Trừ khi sai nguyên nhân" },
+  { k: "kiemTra", t: "Kiểm tra" }, { k: "nguyenNhan", t: "Nguyên nhân" }, { k: "hanhDong", t: "Hành động" }, { k: "thoiGian", t: "Thời gian" },
+  { k: "dat", t: "Mức đạt" }, { k: "truKhongThuoc", t: "Trừ mỗi hành động không thuộc nguyên nhân" }, { k: "truSaiTB", t: "Trừ mỗi thao tác sơ đồ sai" },
 ]
 /** Mở màn hình Mô phỏng với kịch bản này (kể cả kịch bản đang ẩn) */
 export const KHOA_XEM_THU = "mo-phong-xem-thu"
@@ -232,7 +232,7 @@ export function KichBanBienSoan() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Cài đặt chấm điểm</CardTitle>
-          <CardDescription>Áp dụng cho mọi kịch bản. Trình tự + Thao tác + Thời gian phải bằng 100. Đạt khi tổng điểm từ Mức đạt trở lên.</CardDescription>
+          <CardDescription>Áp dụng cho mọi kịch bản. Kiểm tra + Nguyên nhân + Hành động + Thời gian phải bằng 100. Đạt khi tổng điểm từ Mức đạt trở lên và không có lỗi nghiêm trọng (vi phạm liên động, thao tác nguy hiểm).</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-4">
           {O.map((x) => (

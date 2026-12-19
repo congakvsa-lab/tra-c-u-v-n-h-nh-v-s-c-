@@ -154,6 +154,7 @@ def test_tong_hop_loc_theo_cap(bs):
     nop(bs, a, nhat_ky_dung(kb, "th1"))
     nop(bs, a, nhat_ky_dung(kb, "th1"), cap="sat-hach")
     assert [x["cap"] for x in bs.get("/api/bien-soan/sat-hach", params={"cap": "luyen"}).json()] == ["luyen"]
+    assert bs.get("/api/bien-soan/sat-hach", params={"cap": "luyen"}).json()[0]["soPhanDoan"] == 1
     assert len(bs.get("/api/bien-soan/sat-hach").json()) == 3
     assert bs.get("/api/bien-soan/nhan-vien").json()[0]["soLuot"] == 3
 

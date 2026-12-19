@@ -1,5 +1,5 @@
 // Phần phụ của trang Diễn tập sự cố: ô chọn kịch bản có tìm và chia nhóm, thông tin bài,
-// điểm lần trước và danh sách "Cần ôn lại". Lịch sử lưu trên máy này (chế độ diễn tập không chọn người tập).
+// lần làm trước, tiến độ theo trường hợp và danh sách "Cần ôn lại" của người tập (lưu trên máy chủ, F37).
 import { useState } from "react"
 import { Check, ChevronsUpDown, RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -8,56 +8,43 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
+import { TEN_CAP, type Cap, type KichBan } from "./moPhongLogic"
 import { boDau } from "./TimChung"
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3 }
-export type LanTap = { tong: number; dat: boolean; luc: number; canOn: boolean; lanDat: number; han: number }
-const KHOA = "dien-tap-lich-su"
-const NGAY = 86400000
-const GIAN = [1, 3, 7] // hỏi lại sau 1 – 3 – 7 ngày; đạt 3 lần liên tiếp thì gỡ khỏi Cần ôn lại
-
-export function docLichSu(): Record<string, LanTap> {
-  try { return JSON.parse(localStorage.getItem(KHOA) ?? "{}") } catch { return {} }
+export type LichOn = { kichBan: string; han: string; denHan: boolean; lanDat: number }
+export type ThongTinNguoi = {
+  lichOn: LichOn[]
+  /** kịch bản → các trường hợp đã đạt ở cấp Luyện */
+  tienDo: Record<string, string[]>
+  lanTruoc: Record<string, { tong: number; dat: boolean; luc: string; ghiChu: string; cap: Cap }>
 }
-/** ghi kết quả một lượt tập: không đạt → vào Cần ôn lại, hỏi lại sau 1 ngày; đạt khi đang ôn → giãn 3, 7 ngày */
-export function ghiLanTap(id: string, tong: number, dat: boolean) {
-  const ls = docLichSu()
-  const cu = ls[id]
-  const now = Date.now()
-  let x: LanTap
-  if (!dat) x = { tong, dat, luc: now, canOn: true, lanDat: 0, han: now + GIAN[0] * NGAY }
-  else if (cu?.canOn) {
-    const lanDat = cu.lanDat + 1
-    x = lanDat >= GIAN.length ? { tong, dat, luc: now, canOn: false, lanDat: 0, han: 0 } : { tong, dat, luc: now, canOn: true, lanDat, han: now + GIAN[lanDat] * NGAY }
-  } else x = { tong, dat, luc: now, canOn: false, lanDat: 0, han: 0 }
-  ls[id] = x
-  localStorage.setItem(KHOA, JSON.stringify(ls))
-}
-export const denHan = (x?: LanTap) => !!x?.canOn && Date.now() >= x.han
-const ngay = (ms: number) => new Date(ms).toLocaleDateString("vi-VN")
+export const THONG_TIN_TRONG: ThongTinNguoi = { lichOn: [], tienDo: {}, lanTruoc: {} }
+const ngay = (iso: string) => new Date(iso).toLocaleDateString("vi-VN")
 
-function NhanOn({ x }: { x?: LanTap }) {
-  if (!x?.canOn) return null
-  return denHan(x)
+function NhanOn({ x }: { x?: LichOn }) {
+  if (!x) return null
+  return x.denHan
     ? <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100">Đến hạn ôn</Badge>
     : <Badge variant="secondary">Ôn ngày {ngay(x.han)}</Badge>
 }
 
 /** Cần ôn lại: gom theo mốc ngày, bài đến hạn lên đầu */
-function nhomTheoNgay(on: MucKB[], ls: Record<string, LanTap>): [string, MucKB[], boolean][] {
+function nhomTheoNgay(lich: LichOn[], kho: MucKB[]): [string, MucKB[], boolean][] {
   const m = new Map<string, [MucKB[], boolean]>()
-  for (const k of on) {
-    const gap = denHan(ls[k.id])
-    const t = gap ? "Đến hạn ôn" : `Lịch ôn ngày ${ngay(ls[k.id].han)}`
-    if (!m.has(t)) m.set(t, [[], gap])
+  for (const x of lich) {
+    const k = kho.find((y) => y.id === x.kichBan)
+    if (!k) continue
+    const t = x.denHan ? "Đến hạn ôn" : `Lịch ôn ngày ${ngay(x.han)}`
+    if (!m.has(t)) m.set(t, [[], x.denHan])
     m.get(t)![0].push(k)
   }
-  return [...m].map(([t, [ds, gap]]) => [t, ds, gap])
+  return [...m].map(([t, [ds, gap]]) => [t, ds, gap] as [string, MucKB[], boolean]).sort((a, b) => Number(b[2]) - Number(a[2]))
 }
 
 /** Ô chọn kịch bản: bấm mở danh sách chia theo nhóm, có ô tìm (có dấu hay không dấu), đánh dấu bài cần ôn */
-export function ChonKichBan({ kho, chon, onChon, nhomTen, disabled, ls, className }: {
-  kho: MucKB[]; chon: string; onChon: (id: string) => void; nhomTen: Record<1 | 2 | 3, string>; disabled?: boolean; ls: Record<string, LanTap>; className?: string
+export function ChonKichBan({ kho, chon, onChon, nhomTen, disabled, lichOn, className }: {
+  kho: MucKB[]; chon: string; onChon: (id: string) => void; nhomTen: Record<1 | 2 | 3, string>; disabled?: boolean; lichOn: LichOn[]; className?: string
 }) {
   const [mo, setMo] = useState(false)
   const cur = kho.find((k) => k.id === chon)
@@ -82,7 +69,7 @@ export function ChonKichBan({ kho, chon, onChon, nhomTen, disabled, ls, classNam
                     <CommandItem key={k.id} value={`${k.ten} ${k.id}`} onSelect={() => { onChon(k.id); setMo(false) }} className="gap-2">
                       <Check className={cn("size-4", k.id === chon ? "opacity-100" : "opacity-0")} />
                       <span className="flex-1">{k.ten}</span>
-                      <NhanOn x={ls[k.id]} />
+                      <NhanOn x={lichOn.find((x) => x.kichBan === k.id)} />
                     </CommandItem>
                   ))}
                 </CommandGroup>
@@ -95,37 +82,46 @@ export function ChonKichBan({ kho, chon, onChon, nhomTen, disabled, ls, classNam
   )
 }
 
-/** Thông tin bài và danh sách Cần ôn lại, hiện dưới thẻ tình huống khi chưa bắt đầu */
-export function ThongTinVaOn({ soTH, chuan, x, kho, ls, onChon }: {
-  soTH: number; chuan: number; x?: LanTap; kho: MucKB[]; ls: Record<string, LanTap>; onChon: (id: string) => void
+/** Thông tin bài, tiến độ theo trường hợp, lần làm trước và danh sách Cần ôn lại của người tập (khi chưa bắt đầu) */
+export function ThongTinVaOn({ kb, tt, kho, onChon, coNguoi }: {
+  kb: KichBan; tt: ThongTinNguoi; kho: MucKB[]; onChon: (id: string) => void; coNguoi: boolean
 }) {
-  const on = kho.filter((k) => ls[k.id]?.canOn).sort((a, b) => ls[a.id].han - ls[b.id].han)
+  const x = tt.lanTruoc[kb.id]
+  const daDat = tt.tienDo[kb.id] ?? []
+  const chuaDat = kb.truongHop.filter((t) => !daDat.includes(t.id))
+  const dong = (a: string, b: React.ReactNode) => <p className="flex justify-between gap-3"><span className="whitespace-nowrap">{a}</span><span className="text-right font-semibold text-[#0F172A]">{b}</span></p>
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
       <Card className="gap-3">
         <CardHeader><CardTitle className="text-[15px] font-semibold text-[#1E293B]">Thông tin bài</CardTitle></CardHeader>
         <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
-          <p className="flex justify-between"><span>Số trường hợp nguyên nhân</span><span className="font-semibold text-[#0F172A]">{soTH}</span></p>
-          <p className="flex justify-between"><span>Thời gian chuẩn</span><span className="font-semibold text-[#0F172A]">{chuan} phút</span></p>
-          <p className="flex justify-between gap-3"><span className="whitespace-nowrap">Lần làm trước (máy này)</span>
-            <span className="font-semibold text-[#0F172A]">{x ? <>{x.tong} điểm · <span className={cn("rounded-full px-2 py-0.5 text-[13px]", x.dat ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>{x.dat ? "Đạt" : "Không đạt"}</span> · {ngay(x.luc)}</> : "Chưa làm"}</span></p>
+          {dong("Số trường hợp nguyên nhân", kb.truongHop.length)}
+          {dong("Số mục kiểm tra", kb.mucKiemTra?.length ? kb.mucKiemTra.length : "Chưa có")}
+          {dong("Thời gian chuẩn", `${kb.thoiGianChuan} phút`)}
+          {coNguoi && <>
+            {dong("Tiến độ (cấp Luyện)", `Đã đạt ${daDat.length}/${kb.truongHop.length} trường hợp`)}
+            {!!chuaDat.length && !!daDat.length && <p className="text-[12.5px] font-medium text-[#64748B]">Chưa đạt: {chuaDat.map((t) => t.ten).join("; ")}</p>}
+            {dong("Lần làm trước", x ? <>{x.tong} điểm · <span className={cn("rounded-full px-2 py-0.5 text-[13px]", x.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")}>{x.dat ? "Đạt" : "Không đạt"}</span> · {TEN_CAP[x.cap]} · {ngay(x.luc)}</> : "Chưa làm")}
+            {x?.ghiChu && <p className="rounded-md bg-[#F8FAFC] px-2 py-1 text-[13.5px]"><span className="font-semibold">Ghi chú lần trước:</span> {x.ghiChu}</p>}
+          </>}
         </CardContent>
       </Card>
-      <Card className="gap-3">
-        <CardHeader><CardTitle className="flex items-center gap-2 text-[15px] font-semibold text-[#1E293B]"><RotateCcw className="size-4" />Cần ôn lại ({on.length})</CardTitle></CardHeader>
-        <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
-          {!on.length ? <p className="text-[12.5px] font-medium text-[#64748B]">Chưa có bài nào. Bài làm Không đạt sẽ vào đây, hỏi lại sau 1, 3, 7 ngày; đạt 3 lần liên tiếp thì tự gỡ.</p>
-            : nhomTheoNgay(on, ls).map(([tieuDe, ds, gap]) => (
-              <div key={tieuDe} className="space-y-0.5">
-                <p className={cn("pt-1 text-[12.5px] font-semibold", gap ? "text-amber-700" : "text-[#64748B]")}>{tieuDe}</p>
-                {ds.map((k) => (
-                  <button key={k.id} type="button" onClick={() => onChon(k.id)} className="hover:bg-muted w-full rounded-md px-2 py-1.5 text-left">{k.ten}</button>
-                ))}
-              </div>
-            ))}
-          {!!on.length && <p className="pt-1 text-[12.5px] font-medium text-[#64748B]">Lưu trên máy này.</p>}
-        </CardContent>
-      </Card>
+      {coNguoi && (
+        <Card className="gap-3">
+          <CardHeader><CardTitle className="flex items-center gap-2 text-[15px] font-semibold text-[#1E293B]"><RotateCcw className="size-4" />Cần ôn lại ({tt.lichOn.length})</CardTitle></CardHeader>
+          <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
+            {!tt.lichOn.length ? <p className="text-[12.5px] font-medium text-[#64748B]">Chưa có bài nào. Bài Luyện không đạt sẽ vào đây, hỏi lại sau 1, 3, 7 ngày; đạt 3 lần liên tiếp thì tự gỡ.</p>
+              : nhomTheoNgay(tt.lichOn, kho).map(([tieuDe, ds, gap]) => (
+                <div key={tieuDe} className="space-y-0.5">
+                  <p className={cn("pt-1 text-[12.5px] font-semibold", gap ? "text-amber-700" : "text-[#64748B]")}>{tieuDe}</p>
+                  {ds.map((k) => (
+                    <button key={k.id} type="button" onClick={() => onChon(k.id)} className="hover:bg-muted w-full rounded-md px-2 py-1.5 text-left">{k.ten}</button>
+                  ))}
+                </div>
+              ))}
+          </CardContent>
+        </Card>
+      )}
     </div>
   )
 }

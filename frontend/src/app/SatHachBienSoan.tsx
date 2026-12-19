@@ -15,12 +15,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { cn } from "@/lib/utils"
 import { ApiError, api, getPhien } from "./api"
 import { handleErr } from "./bienSoan"
-import { NHOM_KB, fmtGiay } from "./moPhongLogic"
+import { NHOM_KB, TEN_CAP, fmtGiay, type Cap } from "./moPhongLogic"
 
 type NV = { id: number; hoTen: string; chucDanh: string; an: boolean; soLuot: number }
 type Luot = {
   id: number; nhanVienId: number; hoTen: string; luc: string; kichBan: string; kichBanTen: string; nhom: 1 | 2 | 3; truongHop: string
-  trinhTu: number; thaoTac: number; thoiGian: number; tong: number; dat: boolean; phanHoi: number | null; tongGiay: number; buocSai: string[]
+  cap: Cap; cachCham: "moi" | "cu"; kiemTra: number | null; nguyenNhan: number | null; hanhDong: number | null; nguyenNhanChon: string | null; nguyenNhanDung: boolean
+  trinhTu: number | null; thaoTac: number | null; thoiGian: number; tong: number; dat: boolean; phanHoi: number | null; tongGiay: number; buocSai: string[]
+  loiNghiemTrong: string[] | null; soPhanDoan: number; ghiChu: string
 }
 
 function useNhanVien() {
@@ -124,6 +126,7 @@ export function TongHopSatHach() {
   const [tu, setTu] = useState("")
   const [den, setDen] = useState("")
   const [nhom, setNhom] = useState("")
+  const [cap, setCap] = useState("")
   const [luot, setLuot] = useState<Luot[] | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
   const [xem, setXem] = useState<Luot | null>(null)
@@ -134,8 +137,9 @@ export function TongHopSatHach() {
     if (tu) q.set("tu", tu)
     if (den) q.set("den", den)
     if (nhom) q.set("nhom", nhom)
+    if (cap) q.set("cap", cap)
     return q.toString()
-  }, [nguoi, tu, den, nhom])
+  }, [nguoi, tu, den, nhom, cap])
   useEffect(() => {
     let bo = false
     setLoi(null)
@@ -151,27 +155,27 @@ export function TongHopSatHach() {
       const url = URL.createObjectURL(await res.blob())
       const a = document.createElement("a")
       const d = new Date()
-      a.href = url; a.download = `sat-hach-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.xlsx`
+      a.href = url; a.download = `dien-tap-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.xlsx`
       a.click(); URL.revokeObjectURL(url)
     } catch (e) { handleErr(e) } finally { setDangXuat(false) }
   }
 
   const soDat = luot?.filter((x) => x.dat).length ?? 0
   const tb = luot?.length ? Math.round((luot.reduce((a, x) => a + x.tong, 0) / luot.length) * 10) / 10 : null
-  const coLoc = !!(nguoi || tu || den || nhom)
+  const coLoc = !!(nguoi || tu || den || nhom || cap)
 
   return (
     <Card>
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div>
-          <CardTitle>Tổng hợp sát hạch</CardTitle>
-          <CardDescription>Mỗi dòng là một lượt thi ở ĐÀO TẠO → Sát hạch. Xuất Excel lấy đúng các lượt đang hiện.</CardDescription>
+          <CardTitle>Tổng hợp diễn tập và sát hạch</CardTitle>
+          <CardDescription>Mỗi dòng là một lượt Học, Luyện hoặc Sát hạch ở ĐÀO TẠO. Xuất Excel lấy đúng các lượt đang hiện.</CardDescription>
         </div>
         <Button variant="outline" disabled={!luot?.length || dangXuat} onClick={() => void xuat()}>{dangXuat ? <Spinner className="size-4" /> : <Download className="size-4" />}Xuất Excel</Button>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Field><FieldLabel htmlFor="th-nguoi">Người thi</FieldLabel>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <Field><FieldLabel htmlFor="th-nguoi">Người tập</FieldLabel>
             <NativeSelect id="th-nguoi" value={nguoi} onChange={(e) => setNguoi(e.target.value)} className="w-full">
               <NativeSelectOption value="">Mọi người</NativeSelectOption>
               {nvs?.map((n) => <NativeSelectOption key={n.id} value={String(n.id)}>{n.hoTen}{n.an ? " (đã ẩn)" : ""}</NativeSelectOption>)}
@@ -185,26 +189,36 @@ export function TongHopSatHach() {
               {([1, 2, 3] as const).map((n) => <NativeSelectOption key={n} value={String(n)}>{NHOM_KB[n]}</NativeSelectOption>)}
             </NativeSelect>
           </Field>
+          <Field><FieldLabel htmlFor="th-cap">Cấp</FieldLabel>
+            <NativeSelect id="th-cap" value={cap} onChange={(e) => setCap(e.target.value)} className="w-full">
+              <NativeSelectOption value="">Mọi cấp</NativeSelectOption>
+              {(["hoc", "luyen", "sat-hach"] as const).map((c) => <NativeSelectOption key={c} value={c}>{TEN_CAP[c]}</NativeSelectOption>)}
+            </NativeSelect>
+          </Field>
         </div>
         {loi && !luot && <Alert variant="destructive"><AlertDescription>{loi}</AlertDescription></Alert>}
         {!luot ? !loi && <div className="flex justify-center p-6"><Spinner className="size-6" /></div> : !luot.length ? (
-          <p className="text-muted-foreground">{coLoc ? "Không có lượt thi nào khớp bộ lọc." : "Chưa có lượt sát hạch nào."}</p>
+          <p className="text-muted-foreground">{coLoc ? "Không có lượt nào khớp bộ lọc." : "Chưa có lượt diễn tập hay sát hạch nào."}</p>
         ) : <>
           <p className="text-[14px]"><b>{luot.length}</b> lượt · <b>{soDat}</b> đạt · <b>{luot.length - soDat}</b> không đạt · điểm trung bình <b>{tb}</b></p>
           <Table>
             <TableHeader><TableRow>
-              <TableHead className="w-36">Ngày giờ</TableHead><TableHead>Người thi</TableHead><TableHead>Kịch bản</TableHead>
-              <TableHead className="w-20 text-right">Tổng</TableHead><TableHead className="w-28">Kết quả</TableHead><TableHead className="w-24">Thời gian</TableHead><TableHead className="w-28">Bước sai</TableHead>
+              <TableHead className="w-36">Ngày giờ</TableHead><TableHead>Người tập</TableHead><TableHead className="w-24">Cấp</TableHead><TableHead>Kịch bản</TableHead>
+              <TableHead className="w-20 text-right">Tổng</TableHead><TableHead className="w-28">Kết quả</TableHead><TableHead className="w-24">Thời gian</TableHead>
+              <TableHead className="w-24 text-right">Số lần phán đoán</TableHead><TableHead className="w-28">Lỗi nghiêm trọng</TableHead><TableHead className="w-28">Bước sai</TableHead>
             </TableRow></TableHeader>
             <TableBody>
               {luot.map((x) => (
                 <TableRow key={x.id} className="cursor-pointer" onClick={() => setXem(x)}>
                   <TableCell className="font-mono text-[13px]">{ngayGio(x.luc)}</TableCell>
                   <TableCell className="font-medium">{x.hoTen}</TableCell>
+                  <TableCell>{TEN_CAP[x.cap]}{x.cachCham === "cu" && <Badge variant="secondary" className="mt-0.5 block w-fit">Chấm theo cách cũ</Badge>}</TableCell>
                   <TableCell className="whitespace-normal">{x.kichBanTen}<span className="text-muted-foreground block text-[12px]">{x.truongHop}</span></TableCell>
                   <TableCell className="text-right font-semibold tabular-nums">{x.tong}</TableCell>
                   <TableCell>{x.dat ? <Badge className="bg-green-100 text-green-700">Đạt</Badge> : <Badge className="bg-red-100 text-red-700">Không đạt</Badge>}</TableCell>
                   <TableCell className="font-mono text-[13px]">{fmtGiay(x.tongGiay)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{x.cachCham === "moi" ? x.soPhanDoan : ""}</TableCell>
+                  <TableCell>{x.loiNghiemTrong?.length ? <Badge className="bg-red-100 text-red-800">{x.loiNghiemTrong.length} lỗi</Badge> : ""}</TableCell>
                   <TableCell>{x.buocSai.length ? <span className="text-red-700">{x.buocSai.length} lỗi</span> : <span className="text-muted-foreground">—</span>}</TableCell>
                 </TableRow>
               ))}
@@ -219,11 +233,21 @@ export function TongHopSatHach() {
               <DialogTitle>{xem.hoTen} · {ngayGio(xem.luc)}</DialogTitle>
               <DialogDescription>{xem.kichBanTen} · {xem.truongHop}</DialogDescription>
             </DialogHeader>
-            <div className="grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-4">
-              <p>Trình tự: <b>{xem.trinhTu}</b></p><p>Thao tác: <b>{xem.thaoTac}</b></p><p>Thời gian: <b>{xem.thoiGian}</b></p>
-              <p>Tổng: <b>{xem.tong}</b> {xem.dat ? "(Đạt)" : "(Không đạt)"}</p>
-              <p>Phản hồi: <b>{xem.phanHoi === null ? "—" : `${Math.round(xem.phanHoi)} giây`}</b></p><p>Thời gian làm: <b>{fmtGiay(xem.tongGiay)}</b></p>
-            </div>
+            {xem.cachCham === "cu" ? (
+              <div className="grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-4">
+                <p className="col-span-full"><Badge variant="secondary">Chấm theo cách cũ</Badge></p>
+                <p>Trình tự: <b>{xem.trinhTu}</b></p><p>Thao tác: <b>{xem.thaoTac}</b></p><p>Thời gian: <b>{xem.thoiGian}</b></p>
+                <p>Tổng: <b>{xem.tong}</b> {xem.dat ? "(Đạt)" : "(Không đạt)"}</p>
+                {xem.phanHoi !== null && <p>Phản hồi: <b>{Math.round(xem.phanHoi)} giây</b></p>}<p>Thời gian làm: <b>{fmtGiay(xem.tongGiay)}</b></p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-4">
+                <p className="col-span-full">Cấp: <b>{TEN_CAP[xem.cap]}</b> · Nguyên nhân chọn: <b>{xem.nguyenNhanChon ?? "chưa chọn"}</b> {xem.nguyenNhanDung ? "(đúng)" : "(sai)"}</p>
+                {xem.kiemTra !== null && <p>Kiểm tra: <b>{xem.kiemTra}</b></p>}<p>Nguyên nhân: <b>{xem.nguyenNhan}</b></p><p>Hành động: <b>{xem.hanhDong}</b></p><p>Thời gian: <b>{xem.thoiGian}</b></p>
+                <p>Tổng: <b>{xem.tong}</b> {xem.dat ? "(Đạt)" : "(Không đạt)"}</p><p>Thời gian làm: <b>{fmtGiay(xem.tongGiay)}</b></p>
+                {xem.ghiChu && <p className="col-span-full">Ghi chú của người tập: {xem.ghiChu}</p>}
+              </div>
+            )}
             <div>
               <p className="mb-1 font-semibold">Bước sai</p>
               {xem.buocSai.length ? <ul className="list-disc space-y-0.5 pl-5 text-[14px]">{xem.buocSai.map((s, i) => <li key={i}>{s}</li>)}</ul> : <p className="text-muted-foreground text-[14px]">Không có lỗi.</p>}
