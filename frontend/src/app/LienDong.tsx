@@ -136,14 +136,15 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
             </button>
             {!thu && (
               <div className="overflow-x-auto border-t">
-                <table className="w-full table-fixed text-[14px]">
+                <table className="w-full table-fixed text-[14px]" style={{ minWidth: 120 + 180 + (coDong ? 400 : 0) + 400 + (coKhac ? 320 : 0) }}>
                   <thead className="bg-muted/60 text-left text-[13px]">
                     <tr>
                       <th className="w-[120px] py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
-                      <th className="w-[200px] py-2 pr-6 font-semibold whitespace-nowrap">Thao tác</th>
-                      {coDong && <th className="py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span></th>}
-                      <th className="py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span></th>
-                      {coKhac && <th className="py-2 pr-4 font-semibold">Điều kiện khác</th>}
+                      <th className="w-[180px] py-2 pr-4 font-semibold whitespace-nowrap">Thao tác</th>
+                      {coDong && <th className="w-[400px] py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span></th>}
+                      <th className="w-[400px] py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span></th>
+                      {coKhac && <th className="w-[320px] py-2 pr-4 font-semibold">Điều kiện khác</th>}
+                      <th aria-hidden />
                     </tr>
                   </thead>
                   {ds.map((tb) => {
@@ -156,18 +157,19 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                         {dongs.map(({ d, pa, dau }, n) => (
                           <tr key={n} className={cn("align-top", n > 0 && (dau ? "border-t border-dashed" : ""))}>
                             {n === 0 && (
-                              <td rowSpan={dongs.length} className="py-2 pr-6 pl-4 whitespace-nowrap">
+                              <td rowSpan={dongs.length} className="py-1.5 pr-6 pl-4 whitespace-nowrap">
                                 {hienLoai && <span className="text-muted-foreground text-[12px]">{LOAI[l].ngan} </span>}<span className="font-semibold">{tb}</span>
                                 {ghi.map((g) => <span key={g} className="font-semibold"> ({g})</span>)}
                               </td>
                             )}
-                            <td className="py-2 pr-6 text-[#334155]">
+                            <td className="py-1.5 pr-4 text-[#334155]">
                               {dau && <span className="block whitespace-nowrap">{d.thaoTac}</span>}
                               {pa.nhan && <span className={cn("block text-[12.5px] font-semibold whitespace-nowrap", pa.nhan.startsWith("Cách") ? "text-[#B45309]" : "text-[#1E3A8A]")}>{pa.nhan.startsWith("Cách") && pa.nhan !== "Cách 1" ? "hoặc " : ""}{pa.nhan}</span>}
                             </td>
-                            {coDong && <td className="py-2 pr-4"><CacMa ds={pa.dong} tt="đóng" co={co} onMo={onMo} /></td>}
-                            <td className="py-2 pr-4"><CacMa ds={pa.mo} tt="mở" co={co} onMo={onMo} /></td>
-                            {coKhac && <td className="py-2 pr-4 text-[13.5px]">{pa.khac.length ? pa.khac.join("; ") : <span className="text-muted-foreground">—</span>}</td>}
+                            {coDong && <td className="py-1.5 pr-4"><CacMa ds={pa.dong} tt="đóng" co={co} onMo={onMo} /></td>}
+                            <td className="py-1.5 pr-4"><CacMa ds={pa.mo} tt="mở" co={co} onMo={onMo} /></td>
+                            {coKhac && <td className="py-1.5 pr-4 text-[13.5px]">{pa.khac.length ? pa.khac.join("; ") : <span className="text-muted-foreground">—</span>}</td>}
+                            <td aria-hidden />
                           </tr>
                         ))}
                       </tbody>
@@ -193,11 +195,11 @@ const MA_MAU: Record<"đóng" | "mở", string> = {
 function CacMa({ ds, tt, co, onMo }: { ds: string[][]; tt: "đóng" | "mở"; co: (x: string) => boolean; onMo: (x: string) => void }) {
   if (!ds.length) return <span className="text-muted-foreground">—</span>
   const ma = (x: string) => {
-    const c = cn("rounded-full border px-2 py-0.5 text-[13px] font-medium", MA_MAU[tt])
+    const c = cn("rounded-full border px-2 py-px text-[13px] leading-5 font-medium", MA_MAU[tt])
     return co(x) ? <button key={x} onClick={() => onMo(x)} className={cn(c, "cursor-pointer transition-colors")}>{x}</button> : <span key={x} className={c}>{x}</span>
   }
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1">
       {ds.map((g, i) => g.length === 1 ? <Fragment key={i}>{ma(g[0])}</Fragment>
         : <span key={i} className="inline-flex flex-wrap items-center gap-1">{g.map((x, j) => <Fragment key={x}>{j > 0 && <span className="text-[12.5px] font-semibold">hoặc</span>}{ma(x)}</Fragment>)}</span>)}
     </div>
