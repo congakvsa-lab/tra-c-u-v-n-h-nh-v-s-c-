@@ -53,8 +53,8 @@ const DS_HD = (() => {
   return a
 })()
 const DS_TT = [["271-1", "mo"], ["271-4", "mo"], ["271-15", "dong"], ["271-45", "dong"], ["273", "dong"], ["274", "dong"], ["272", "mo"], ["271", "dong"]] as const
-const NGUOI_BAO = ["Trưởng ca", "Điều độ viên Quốc gia (A0)", "Điều độ miền (A2)", "Lãnh đạo PXVH", "Lãnh đạo PXSC", "Lãnh đạo P.KTAT", "Lãnh đạo Công ty", "Lãnh đạo Genco1"]
-const DAP_AN_BAO = ["Trưởng ca", "Điều độ miền (A2)", "Lãnh đạo PXVH", "Lãnh đạo PXSC"]
+const NGUOI_BAO = ["Báo cáo nhanh sự cố cho A0", "Báo cáo nhanh sự cố cho A2", "Báo cáo sự cố", "Nhắn tin báo cáo LĐ EVNGENCO1"]
+const DAP_AN_BAO = NGUOI_BAO
 
 function lcs(a: string[], b: string[]) {
   const d = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0))
@@ -250,7 +250,7 @@ export function DienTap7Mau() {
           <Card><CardHeader><CardTitle>Báo cáo kết luận</CardTitle></CardHeader>
             <CardContent className="space-y-3 text-[14px]">
               <div className="text-muted-foreground">Không tính điểm, chỉ để so với đáp án ở bước 7.</div>
-              <div className="font-medium">Người được báo</div>
+              <div className="font-medium">Hình thức báo cáo</div>
               <div className="grid gap-1.5">
                 {NGUOI_BAO.map((n) => (
                   <Label key={n} className="flex items-center gap-2 font-normal"><Checkbox checked={bao.includes(n)} onCheckedChange={(v) => setBao(v ? [...bao, n] : bao.filter((x) => x !== n))} />{n}</Label>
