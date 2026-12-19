@@ -65,4 +65,4 @@
 - [x] Giao diện: Rút kinh nghiệm, ba cấp Học/Luyện/Sát hạch, chọn người tập, Tổng hợp (F35–F37)
 
 ## GĐ13. Soạn kịch bản theo bảng kiểm tra và bảng hành động — đang làm
-- [ ] Biên soạn: bảng kiểm tra, bảng hành động, đáp án báo cáo, bài học; "Kiểm tra phân biệt" (F38, R17); xuất/nhập file
+- [x] Biên soạn: bảng kiểm tra, bảng hành động, đáp án báo cáo, bài học; "Kiểm tra phân biệt" (F38, R17); xuất/nhập file

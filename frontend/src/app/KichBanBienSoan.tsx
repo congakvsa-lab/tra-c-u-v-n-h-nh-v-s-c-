@@ -76,11 +76,20 @@ export function KichBanBienSoan() {
     setDangSoan(true); setLoiSoan([])
     try {
       const r = soan.ma
-        ? await api<KichBan>(`/bien-soan/kich-ban/${encodeURIComponent(soan.ma)}`, { method: "PUT", body: { kichBan: kb } })
-        : await api<KichBan>("/bien-soan/kich-ban", { body: { kichBan: kb } })
+        ? await api<KichBan & { canhBao?: string[] }>(`/bien-soan/kich-ban/${encodeURIComponent(soan.ma)}`, { method: "PUT", body: { kichBan: kb } })
+        : await api<KichBan & { canhBao?: string[] }>("/bien-soan/kich-ban", { body: { kichBan: kb } })
       toast.success(`Đã lưu kịch bản «${r.ten}»`)
+      if (r.canhBao?.length) toast.warning(`Cần xem lại: ${r.canhBao.join("; ")}`, { duration: 12000 })
       setSoan(null); await tai()
     } catch (e) { setLoiSoan(loiThanhDs(e)); window.scrollTo({ top: 0 }) } finally { setDangSoan(false) }
+  }
+  const phanBiet = async (n: Nhap): Promise<string[] | null> => {
+    const { kb, loi: loiChu } = sangKichBan(n)
+    if (loiChu.length) { setLoiSoan(loiChu); window.scrollTo({ top: 0 }); return null }
+    try {
+      setLoiSoan([])
+      return (await api<{ canhBao: string[] }>("/bien-soan/kich-ban-phan-biet", { body: { kichBan: kb } })).canhBao
+    } catch (e) { setLoiSoan(loiThanhDs(e)); window.scrollTo({ top: 0 }); return null }
   }
   const nhanBan = async (m: MucKB) => {
     try {
@@ -165,7 +174,7 @@ export function KichBanBienSoan() {
 
   if (soan) {
     return <SoanKichBan key={soan.ma ?? "moi"} dau={soan.dau} tieuDe={soan.tieuDe} dang={dangSoan} loiMayChu={loiSoan} chuY={soan.chuY}
-      onLuu={(n) => void luuSoan(n)} onHuy={() => { setSoan(null); setLoiSoan([]) }} onXemThu={soan.ma ? () => xemThu(soan.ma!) : undefined} />
+      onLuu={(n) => void luuSoan(n)} onHuy={() => { setSoan(null); setLoiSoan([]) }} onXemThu={soan.ma ? () => xemThu(soan.ma!) : undefined} onPhanBiet={phanBiet} />
   }
 
   const tatCa = kho.length > 0 && chon.size === kho.length
