@@ -97,6 +97,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   const [kq, setKq] = useState<{ ketQua: KetQua; id: number } | null>(null)
   const [bay, setBay] = useState(0)
   const [dang, setDang] = useState(false)
+  /** đã bấm "Bắt đầu diễn tập": đang ở bước 1, đồng hồ 00:00 đứng yên đến khi bấm "Đã nắm tình trạng – Bắt đầu" */
+  const [buoc1, setBuoc1] = useState(false)
   const pRef = useRef(p); pRef.current = p
 
   const nguoi = nguoiDS?.find((n) => String(n.id) === nv)
@@ -170,7 +172,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
   const moPhien = (k: KichBan, thId: string, c: Cap) => {
     const th = k.truongHop.find((t) => t.id === thId) ?? k.truongHop[0]
-    setKq(null); setBay(0)
+    setKq(null); setBay(0); setBuoc1(false)
     setP({
       kb: k, th, cap: c, buoc: 1, batDau: Date.now(), tt: { ...k.banDau.tt }, so: { ...k.banDau.so }, mf: mayPhatBanDau(k), co: [], canhBao: [], coi: false,
       daPhat: 0, log: [], doiLuc: {}, thuTuHD: tron(k.hanhDong.filter((h) => !h.bay && !h.banDau).map((h) => h.id)),
@@ -189,7 +191,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
     } catch (e) { toast.error((e as Error).message) } finally { setDang(false) }
   }
   /** đổi kịch bản: bỏ lượt và kết quả cũ, chỉ hiện tình trạng; chỉ chạy khi bấm Bắt đầu */
-  const chonKB = (id: string) => { setP(null); setKq(null); setBay(0); setChon(id) }
+  const chonKB = (id: string) => { setP(null); setKq(null); setBay(0); setBuoc1(false); setChon(id) }
   const ngauNhien = () => {
     if (!kho?.length) return
     const ds = kho.length > 1 ? kho.filter((k) => k.id !== chon) : kho
@@ -199,7 +201,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
     setDangBoc(true)
     try {
       const k = await api<KichBan>("/sat-hach/boc-de", { body: { nhom: nhomBoc ? Number(nhomBoc) : null } })
-      setP(null); setKq(null); setBay(0); setKb(k)
+      setP(null); setKq(null); setBay(0); setBuoc1(false); setKb(k)
     } catch (e) { toast.error((e as Error).message) } finally { setDangBoc(false) }
   }
   const giay = () => (p ? (Date.now() - p.batDau) / 1000 : 0)
@@ -297,7 +299,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   const chuan = kbXem?.thoiGianChuan
   const dongHo = bay + (p?.phutKT ?? 0) * 60
   const quaGio = !!(p && !kq && chuan && dongHo > chuan * 60)
-  const buocHien = !p ? 0 : kq ? 6 : p.buoc
+  const buocHien = !p ? (buoc1 ? 0 : -1) : kq ? 6 : p.buoc
   const capHien = p?.cap ?? cap
 
   return (
@@ -328,7 +330,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           </> : <>
             <div className="inline-flex rounded-md border p-0.5" role="group" aria-label="Cấp">
               {(["hoc", "luyen"] as const).map((c) => (
-                <Button key={c} size="sm" variant={cap === c ? "default" : "ghost"} disabled={dangLam} onClick={() => { setCap(c); setP(null); setKq(null) }}>{TEN_CAP[c]}</Button>
+                <Button key={c} size="sm" variant={cap === c ? "default" : "ghost"} disabled={dangLam} onClick={() => { setCap(c); setP(null); setKq(null); setBuoc1(false) }}>{TEN_CAP[c]}</Button>
               ))}
               <Button size="sm" variant="ghost" disabled={dangLam} onClick={() => { location.hash = "sat-hach" }}><GraduationCap className="size-4" />Sát hạch</Button>
             </div>
@@ -349,10 +351,13 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             {p ? <>
               <span className={cn("font-mono text-2xl font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(kq ? kq.ketQua.tongGiay : dongHo)}</span>
               {chuan && <span className={cn("text-[13px]", quaGio ? "font-semibold text-red-600" : "text-muted-foreground")}>{quaGio ? `quá ${chuan} phút chuẩn` : `chuẩn ${chuan} phút`}</span>}
+            </> : buoc1 && chuan ? <>
+              <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">00:00</span>
+              <span className="text-muted-foreground text-[13px]">chuẩn {chuan} phút</span>
             </> : chuan ? <span className="text-[12.5px] font-medium text-[#64748B]">Thời gian chuẩn: {chuan} phút</span> : null}
             {dangLam && <HuyLuot onHuy={() => { setP(null); setKq(null) }} />}
             {/* nút chính duy nhất: ở bước 1 */}
-            {kbXem && (!p || kq) && <Button disabled={!nv || dang || (satHach && (!kb || !!p))} onClick={() => kb && void batDau(kb)} className="h-11 rounded-lg px-5 text-[15px]">{dang ? <Spinner className="size-4" /> : <Play className="size-4" />}Đã nắm tình trạng – Bắt đầu</Button>}
+            {buoc1 && !p && kb && <Button disabled={!nv || dang} onClick={() => void batDau(kb)} className="h-11 rounded-lg px-5 text-[15px]">{dang ? <Spinner className="size-4" /> : <Play className="size-4" />}Đã nắm tình trạng – Bắt đầu</Button>}
           </div>
         </CardContent>
       </Card>
@@ -362,8 +367,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
       {!p && (kb ? <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
           <div className="space-y-4">
-            <TinhHuong kb={kb} satHach={satHach} cap={cap} />
-            <Card className="py-2"><CardContent className="px-2"><SoDo tt={kb.banDau.tt} mf={mayPhatBanDau(kb)} doiLuc={{}} onBam={() => toast.info("Bấm Đã nắm tình trạng – Bắt đầu để thao tác trên sơ đồ")} /></CardContent></Card>
+            <TinhHuong kb={kb} satHach={satHach} cap={cap} buoc1={buoc1} coNguoi={!!nv} onBatDau={() => setBuoc1(true)} />
+            {buoc1 && <Card className="py-2"><CardContent className="px-2"><SoDo tt={kb.banDau.tt} mf={mayPhatBanDau(kb)} doiLuc={{}} onBam={() => toast.info("Bấm Đã nắm tình trạng – Bắt đầu để thao tác trên sơ đồ")} /></CardContent></Card>}
           </div>
           {satHach ? (
             <Card className="gap-3">
@@ -378,7 +383,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 </ul>
               </CardContent>
             </Card>
-          ) : <ThongTinVaOn kb={kb} tt={tt} kho={kho} onChon={chonKB} coNguoi={!!nv} />}
+          ) : <ThongTinVaOn kb={kb} tt={tt} kho={kho} onChon={chonKB} coNguoi={!!nv} dat={cd.dat} />}
         </div> : satHach
         ? <Card><CardContent className="space-y-2 pt-6 text-[15px]">
             <p>Chọn người thi và nhóm kịch bản, rồi bấm <b>Bốc đề</b>. Ứng dụng bốc ngẫu nhiên một kịch bản và một nguyên nhân, không cho biết tên. Người thi làm đủ 7 bước rồi bấm <b>Kết thúc</b>.</p>
@@ -719,7 +724,7 @@ function mauTrangThai(t: string) {
 }
 
 /** Bước 1 – Tình trạng thiết bị trước sự cố, kèm cách làm 7 bước */
-function TinhHuong({ kb, satHach, cap }: { kb: KichBan; satHach?: boolean; cap: Cap }) {
+function TinhHuong({ kb, satHach, cap, buoc1, coNguoi, onBatDau }: { kb: KichBan; satHach?: boolean; cap: Cap; buoc1: boolean; coNguoi: boolean; onBatDau: () => void }) {
   const { nhan, con } = tachTinhHuong(kb.banDau.ghiChu)
   const cachLam = [
     "Đọc tình trạng thiết bị và sơ đồ, bấm Đã nắm tình trạng – Bắt đầu",
@@ -760,6 +765,11 @@ function TinhHuong({ kb, satHach, cap }: { kb: KichBan; satHach?: boolean; cap: 
             ))}
           </ol>
         </div>
+        {!buoc1 && <div className="flex flex-wrap items-center gap-3">
+          <Button disabled={!coNguoi} onClick={onBatDau} className="h-11 rounded-lg px-5 text-[15px]"><Play className="size-4" />{satHach ? "Bắt đầu" : "Bắt đầu diễn tập"}</Button>
+          {!coNguoi && <span className="text-[13px] text-[#64748B]">Chọn tên người tập ở thanh trên cùng trước.</span>}
+        </div>}
+        {buoc1 && <p className="text-[13.5px] text-[#475569]">Đồng hồ đứng ở 00:00. Đọc tình trạng và sơ đồ bên dưới, rồi bấm <b>Đã nắm tình trạng – Bắt đầu</b> ở thanh trên cùng.</p>}
       </CardContent>
     </Card>
   )

@@ -83,8 +83,8 @@ export function ChonKichBan({ kho, chon, onChon, nhomTen, disabled, lichOn, clas
 }
 
 /** Thông tin bài, tiến độ theo trường hợp, lần làm trước và danh sách Cần ôn lại của người tập (khi chưa bắt đầu) */
-export function ThongTinVaOn({ kb, tt, kho, onChon, coNguoi }: {
-  kb: KichBan; tt: ThongTinNguoi; kho: MucKB[]; onChon: (id: string) => void; coNguoi: boolean
+export function ThongTinVaOn({ kb, tt, kho, onChon, coNguoi, dat }: {
+  kb: KichBan; tt: ThongTinNguoi; kho: MucKB[]; onChon: (id: string) => void; coNguoi: boolean; dat: number
 }) {
   const x = tt.lanTruoc[kb.id]
   const daDat = tt.tienDo[kb.id] ?? []
@@ -98,6 +98,7 @@ export function ThongTinVaOn({ kb, tt, kho, onChon, coNguoi }: {
           {dong("Số trường hợp nguyên nhân", kb.truongHop.length)}
           {dong("Số mục kiểm tra", kb.mucKiemTra?.length ? kb.mucKiemTra.length : "Chưa có")}
           {dong("Thời gian chuẩn", `${kb.thoiGianChuan} phút`)}
+          {dong("Điểm đạt", `≥ ${dat} điểm, không lỗi nghiêm trọng`)}
           {coNguoi && <>
             {dong("Tiến độ (cấp Luyện)", `Đã đạt ${daDat.length}/${kb.truongHop.length} trường hợp`)}
             {!!chuaDat.length && !!daDat.length && <p className="text-[12.5px] font-medium text-[#64748B]">Chưa đạt: {chuaDat.map((t) => t.ten).join("; ")}</p>}

@@ -205,7 +205,7 @@ export function TongHopSatHach() {
             <TableHeader><TableRow>
               <TableHead className="w-36">Ngày giờ</TableHead><TableHead>Người tập</TableHead><TableHead className="w-24">Cấp</TableHead><TableHead>Kịch bản</TableHead>
               <TableHead className="w-20 text-right">Tổng</TableHead><TableHead className="w-28">Kết quả</TableHead><TableHead className="w-24">Thời gian</TableHead>
-              <TableHead className="w-24 text-right">Số lần phán đoán</TableHead><TableHead className="w-28">Lỗi nghiêm trọng</TableHead><TableHead className="w-28">Bước sai</TableHead>
+              <TableHead className="w-24">Nguyên nhân</TableHead><TableHead className="w-24 text-right">Số lần phán đoán</TableHead><TableHead className="w-28">Lỗi nghiêm trọng</TableHead><TableHead className="w-28">Bước sai</TableHead>
             </TableRow></TableHeader>
             <TableBody>
               {luot.map((x) => (
@@ -217,6 +217,7 @@ export function TongHopSatHach() {
                   <TableCell className="text-right font-semibold tabular-nums">{x.tong}</TableCell>
                   <TableCell>{x.dat ? <Badge className="bg-green-100 text-green-700">Đạt</Badge> : <Badge className="bg-red-100 text-red-700">Không đạt</Badge>}</TableCell>
                   <TableCell className="font-mono text-[13px]">{fmtGiay(x.tongGiay)}</TableCell>
+                  <TableCell>{x.cachCham === "moi" ? (x.nguyenNhanDung ? <Badge className="bg-green-100 text-green-800">Đúng</Badge> : <Badge className="bg-red-100 text-red-800">Sai</Badge>) : ""}</TableCell>
                   <TableCell className="text-right tabular-nums">{x.cachCham === "moi" ? x.soPhanDoan : ""}</TableCell>
                   <TableCell>{x.loiNghiemTrong?.length ? <Badge className="bg-red-100 text-red-800">{x.loiNghiemTrong.length} lỗi</Badge> : ""}</TableCell>
                   <TableCell>{x.buocSai.length ? <span className="text-red-700">{x.buocSai.length} lỗi</span> : <span className="text-muted-foreground">—</span>}</TableCell>
