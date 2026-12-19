@@ -882,31 +882,31 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
       <Card className="gap-3">
         <CardHeader><CardTitle className={TIEU_DE}>Đối chiếu với trình tự chuẩn ({kq.truongHop})</CardTitle></CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader><TableRow><TableHead className="w-8">#</TableHead><TableHead>Bước chuẩn</TableHead><TableHead>Nguồn</TableHead><TableHead className="w-24">Bạn làm</TableHead><TableHead className="w-36">Đánh giá</TableHead></TableRow></TableHeader>
+          <Table className="table-fixed">
+            <TableHeader><TableRow><TableHead>Bước chuẩn</TableHead><TableHead>Bạn làm</TableHead><TableHead className="w-32">Đánh giá</TableHead></TableRow></TableHeader>
             <TableBody>
-              {chuan.map((x, i) => {
-                const lan = lam.indexOf(x.khoa) + 1
+              {Array.from({ length: Math.max(chuan.length, lam.length) }, (_, i) => {
+                const x = chuan[i], k = lam[i]
+                const thieu = x?.danhGia === "thieu"
+                const d = k ? DANH_GIA[dg.get(k) ?? "khong-thuoc"] : null
                 return (
-                  <TableRow key={x.khoa}>
-                    <TableCell>{i + 1}</TableCell>
-                    <TableCell className="whitespace-normal">{x.khoa.startsWith("tb:") ? <b>{x.ten}</b> : x.ten}
-                      {x.danhGia !== "dung" && x.khoa.startsWith("tb:") && <a href="#lien-dong" className="text-primary block text-[12px] underline print:hidden">Xem bảng liên động</a>}</TableCell>
-                    <TableCell className="text-[12px] whitespace-normal text-[#64748B]">{x.nguon}</TableCell>
-                    <TableCell className="text-[14px]">{lan ? `lần ${lan}` : "—"}</TableCell>
-                    <TableCell><Badge className={DANH_GIA[x.danhGia].mau}>{DANH_GIA[x.danhGia].chu}</Badge></TableCell>
+                  <TableRow key={i}>
+                    <TableCell className={cn("align-top whitespace-normal", thieu && "bg-red-50 text-red-800")}>
+                      {x && <>
+                        <span className="flex gap-1.5"><span className={cn("w-6 shrink-0 text-right", thieu ? "text-red-700" : "text-[#64748B]")}>{i + 1}.</span>
+                          <span>{x.khoa.startsWith("tb:") ? <b>{x.ten}</b> : x.ten}{thieu && <span className="font-semibold"> (thiếu)</span>}
+                            <span className="block text-[12px] text-[#64748B]">{x.nguon}</span>
+                            {x.danhGia !== "dung" && x.khoa.startsWith("tb:") && <a href="#lien-dong" className="text-primary block text-[12px] underline print:hidden">Xem bảng liên động</a>}
+                          </span></span>
+                      </>}
+                    </TableCell>
+                    <TableCell className="align-top whitespace-normal">
+                      {k && <span className="flex gap-1.5"><span className="w-6 shrink-0 text-right text-[#64748B]">{i + 1}.</span><span>{tenKhoa(k)}</span></span>}
+                    </TableCell>
+                    <TableCell className="align-top">{d && <Badge className={d.mau}>{d.chu}</Badge>}</TableCell>
                   </TableRow>
                 )
               })}
-              {lam.map((k, i) => [k, i] as const).filter(([k]) => (dg.get(k) ?? "khong-thuoc") === "khong-thuoc").map(([k, i]) => (
-                <TableRow key={`thua-${k}-${i}`} className="bg-amber-50/50">
-                  <TableCell className="text-[#64748B]">—</TableCell>
-                  <TableCell className="whitespace-normal">{tenKhoa(k)}</TableCell>
-                  <TableCell className="text-[12px] text-[#64748B]">Không thuộc nguyên nhân này</TableCell>
-                  <TableCell className="text-[14px]">lần {i + 1}</TableCell>
-                  <TableCell><Badge className={DANH_GIA["khong-thuoc"].mau}>{DANH_GIA["khong-thuoc"].chu}</Badge></TableCell>
-                </TableRow>
-              ))}
             </TableBody>
           </Table>
           {!lam.length && <p className="text-muted-foreground mt-2 text-[14px]">Bạn chưa làm hành động hay thao tác nào.</p>}
