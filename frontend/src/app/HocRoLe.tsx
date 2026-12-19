@@ -189,7 +189,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
     <div className="mx-auto max-w-[1500px] space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="text-[20px] leading-tight font-semibold">Học rơ le 87G – So lệch máy phát</h2>
+          <h2 className="text-[20px] leading-tight font-semibold">Bảo vệ so lệch</h2>
         </div>
       </div>
 
