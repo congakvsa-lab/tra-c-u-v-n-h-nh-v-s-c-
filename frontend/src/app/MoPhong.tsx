@@ -668,11 +668,9 @@ function BaoCaoKetLuan({ p, onDoi, dang, onKetThuc }: { p: Phien; onDoi: (bc: Ba
   const bat = (ds: string[], x: string, v: boolean) => (v ? [...ds, x] : ds.filter((y) => y !== x))
   return (
     <Card className="gap-3">
-      <CardHeader><CardTitle className={TIEU_DE}>Báo cáo kết luận</CardTitle></CardHeader>
+      <CardHeader><CardTitle className={TIEU_DE}>Báo cáo</CardTitle></CardHeader>
       <CardContent className="space-y-3 text-[14px]">
-        <p className="text-[12.5px] font-medium text-[#64748B]">Không tính điểm; được đặt cạnh đáp án tham khảo ở bước 7.</p>
         <div className="space-y-1.5">
-          <p className="font-semibold">Hình thức báo cáo</p>
           {HINH_THUC_BAO_CAO.map((h) => <Label key={h} className="flex items-center gap-2 font-normal"><Checkbox checked={bc.hinhThuc.includes(h)} onCheckedChange={(v) => dat({ hinhThuc: bat(bc.hinhThuc, h, !!v) })} />{h}</Label>)}
         </div>
         <Button className="w-full" variant="destructive" disabled={dang} onClick={onKetThuc}>{dang ? <Spinner className="size-4" /> : <Square className="size-4" />}Kết thúc</Button>
