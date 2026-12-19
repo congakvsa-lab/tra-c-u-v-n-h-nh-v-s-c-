@@ -201,8 +201,8 @@ const CH = { x0: 60, y0: 330, w: 550, h: 300, xmax: 6, ymax: 12 as number }
 const cx = (v: number) => CH.x0 + (v / CH.xmax) * CH.w
 const cy = (v: number) => CH.y0 - (v / CH.ymax) * CH.h
 
-export function DoThi({ s, diem, dv, onKeo }: {
-  s: SoBV; diem: { ib: number; id: number } | null; dv: DonVi; onKeo: (p: { ib: number; id: number }) => void
+export function DoThi({ s, diem, mo, dv, onKeo }: {
+  s: SoBV; diem: { ib: number; id: number } | null; mo?: boolean; dv: DonVi; onKeo: (p: { ib: number; id: number }) => void
 }) {
   const ref = useRef<SVGSVGElement>(null)
   // Trục đứng vừa đủ thấy ngưỡng cắt không hãm: 87G (10) lên 12, 87T/87GT (6) lên 8
@@ -221,6 +221,7 @@ export function DoThi({ s, diem, dv, onKeo }: {
   }
   const nhanTruc = (i: number) => (dv.ten === "× In" ? String(i) : dv.so(i))
   const yy = diem ? Math.min(diem.id, CH.ymax - 0.05) : 0
+  const xx = diem ? Math.min(diem.ib, CH.xmax - 0.05) : 0
   return (
     <svg ref={ref} viewBox="0 0 640 396" className="h-auto w-full touch-none select-none" role="img" aria-label="Đặc tính so lệch"
       onPointerDown={(e) => { (e.target as Element).setPointerCapture?.(e.pointerId); keo(e) }}
@@ -257,11 +258,12 @@ export function DoThi({ s, diem, dv, onKeo }: {
       <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={13} fill="#B0645D" fontWeight={600}>VÙNG CẮT CÓ HÃM</text>
       <text x={cx(4.5)} y={cy(0.3)} fontSize={13} fill="#3D7A57" fontWeight={600}>VÙNG HÃM</text>
       {diem && (
-        <g>
-          <line x1={cx(diem.ib)} y1={cy(0)} x2={cx(diem.ib)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
-          <line x1={cx(0)} y1={cy(yy)} x2={cx(diem.ib)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
-          <circle cx={cx(diem.ib)} cy={cy(yy)} r={8} fill="#FBBF24" stroke="#92400E" strokeWidth={2} />
-          {diem.id > CH.ymax && <text x={cx(diem.ib) + 12} y={cy(yy) + 4} fontSize={11} fill="#92400E">↑ {fmt(diem.id, 1)}</text>}
+        <g opacity={mo ? 0.45 : 1}>
+          <line x1={cx(xx)} y1={cy(0)} x2={cx(xx)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
+          <line x1={cx(0)} y1={cy(yy)} x2={cx(xx)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
+          <circle cx={cx(xx)} cy={cy(yy)} r={8} fill={mo ? "#FDE68A" : "#FBBF24"} stroke="#92400E" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
+          {diem.id > CH.ymax && <text x={cx(xx) - 12} y={cy(yy) + 4} textAnchor="end" fontSize={12} fill="#92400E">↑ Id {fmt(diem.id, 1)}</text>}
+          {diem.ib > CH.xmax && <text x={cx(xx) - 12} y={cy(yy) + 20} textAnchor="end" fontSize={12} fill="#92400E">→ Ibias {fmt(diem.ib, 1)}</text>}
         </g>
       )}
     </svg>

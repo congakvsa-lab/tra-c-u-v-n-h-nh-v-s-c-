@@ -36,6 +36,12 @@ type M = {
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm dòng"], ["bv", "Bảo vệ"], ["mc", "86 và máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : ["KHỞI ĐỘNG", "CẮT", "ĐỨNG YÊN"].includes(e.ev) ? "bv" : "mc"
 const chep = (s: { g: SoBV; t: SoBV }) => ({ g: { ...s.g }, t: { ...s.t } })
+/** Nhãn vùng: cắt không hãm đỏ đậm, cắt có hãm đỏ nhạt, hãm xanh lá */
+function NhanVung({ j }: { j: { trip: boolean; kind: string } }) {
+  return j.kind === "unr" ? <Badge className={cn("text-[13px]", MAU.redsolid)}>Cắt không hãm</Badge>
+    : j.trip ? <Badge className={cn("text-[13px]", MAU.red)}>Vùng cắt có hãm</Badge>
+    : <Badge className={cn("text-[13px]", MAU.green)}>Vùng hãm</Badge>
+}
 const Z_MAU = { g: "#2563EB", t: "#0D9488", gt: "#9333EA" }
 const NHAN_SO_GON: [keyof SoBV, string][] = [["idmin", "IdMin"], ["e1", "Hết đoạn 1"], ["e2", "Hết đoạn 2"], ["s2", "Độ dốc 2"], ["s3", "Độ dốc 3"], ["unr", "Cắt không hãm"]]
 
@@ -137,7 +143,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   const doiBom = (p: Partial<Pick<M, "a" | "b" | "huong">>) => { Object.assign(m, p); if (m.dangBom) bom(); else ve() }
   const nhapBom = (k: "a" | "b", t: string) => {
     const x = parseFloat(t.replace(",", "."))
-    if (Number.isFinite(x)) doiBom({ [k]: Math.min(6, Math.max(0, Math.round(x * 100) / 100)) }); else ve()
+    if (Number.isFinite(x)) doiBom({ [k]: Math.min(m.rl === "g" ? 12 : 8, Math.max(0, Math.round(x * 100) / 100)) }); else ve()
   }
   const chonRL = (id: RL) => { if (m.rl === id) return; m.rl = id; m.fault = null; m.diem = null; m.dangBom = false; moi(); ve() }
   const doiSo = (k: keyof SoBV, chu: string) => {
@@ -156,7 +162,8 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   const dong: DongCT = m.diem?.bom
     ? (m.diem.rl === "g" ? { tt: m.diem.a, dc87g: m.diem.b, bom: true } : { h220: m.diem.a, dc87t: m.diem.b, bom: true })
     : m.fault ? { tt: m.fault.n[0] * m.k, dc87g: m.fault.t[0] * m.k, dc87t: m.fault.t[0] * m.k, h220: (m.fault.dT > 1 ? m.fault.dT - m.fault.t[0] : m.fault.t[0]) * m.k, bom: false } : null
-  const diem = m.diem ?? (r && m.rl === "g" ? { ib: r.ib, id: r.id } : null)
+  const diem = m.cheDo === "bom" && !m.dangBom ? { ib: giaTriBom().ib, id: giaTriBom().id }
+    : m.diem ?? (r && m.rl === "g" ? { ib: r.ib, id: r.id } : null)
   const jDiem = diem ? judge(SR(), diem.id, diem.ib) : null
   const tim = (f: (e: Ev) => boolean) => m.events.find(f)?.t ?? null
   const bd = m.events.filter((e) => e.ev === "SỰ CỐ" || e.ev === "BƠM").map((e) => e.t)
@@ -170,8 +177,12 @@ function TrangHoc({ ts }: { ts: TriSo }) {
     if (x) x[1] += ", " + ten.replace(/^MC /, ""); else dbt.push([e.t - t0, ten])
   })
   const coDen = m.lampsOn.size > 0
+  const gioiHan = m.rl === "g" ? 12 : 8
+  if (m.a > gioiHan) m.a = gioiHan
+  if (m.b > gioiHan) m.b = gioiHan
   const v = giaTriBom()
   const jBom = judge(SR(), v.id, v.ib)
+  const xemTruoc = m.cheDo === "bom" && !m.dangBom
   const benA = m.rl === "g" ? "15" : "220"
 
   return (
@@ -264,11 +275,11 @@ function TrangHoc({ ts }: { ts: TriSo }) {
 
             <TabsContent value="ch" className="space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
-                {diem && jDiem ? <Badge className={jDiem.trip ? MAU.red : MAU.green}>{jDiem.kind === "unr" ? "Cắt không hãm" : jDiem.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
+                {diem && jDiem ? <NhanVung j={jDiem} />
                   : <Badge className={MAU.grey}>Chưa có điểm làm việc</Badge>}
                 {diem && jDiem && <span className="tabular-nums">Id {dv.D(diem.id)} · Ibias {dv.D(diem.ib)} · ngưỡng {dv.D(jDiem.lim)}</span>}
               </div>
-              <DoThi s={SR()} diem={diem} dv={dv} onKeo={(p) => { m.diem = p; ve() }} />
+              <DoThi s={SR()} diem={diem} mo={xemTruoc} dv={dv} onKeo={(p) => { m.diem = p; ve() }} />
 
               {/* Tạo điểm làm việc: sự cố trên sơ đồ hoặc bơm dòng thử */}
               <section className="space-y-3 rounded-lg border p-3">
@@ -290,18 +301,18 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                   <>
                     {([["a", m.rl === "g" ? "Trung tính" : "Phía 220 kV", benA], ["b", m.rl === "g" ? "Đầu cực" : "Phía 15,75 kV", "15"]] as const).map(([k, t, ben]) => (
                       <div key={k} className="flex items-start gap-3 text-[14px]">
-                        <span className="w-28 shrink-0 pt-1.5">{t}</span>
+                        <span className="flex w-28 shrink-0 items-center gap-1.5 pt-1.5"><span className="size-2.5 shrink-0 rounded-full" style={{ background: k === "a" ? "#2563EB" : "#EA580C" }} />{t}</span>
                         <div className="min-w-0 flex-1 pt-2.5">
-                          <Slider min={0} max={6} step={0.01} value={[m[k]]} onValueChange={([x]) => doiBom({ [k]: x })} />
-                          <div className="mt-1 flex justify-between text-[12px] text-muted-foreground"><span>0</span><span>6 × In</span></div>
+                          <Slider min={0} max={gioiHan} step={0.01} value={[m[k]]} onValueChange={([x]) => doiBom({ [k]: x })} />
+                          <div className="mt-1 flex justify-between text-[12px] text-slate-400"><span>0</span><span>{gioiHan} × In</span></div>
                         </div>
-                        <div className="flex w-[196px] shrink-0 items-center justify-end gap-2">
-                          <InputGroup className="h-8 w-[104px]">
+                        <div className="flex shrink-0 items-center justify-end gap-2">
+                          <InputGroup className="h-8 w-[90px]">
                             <InputGroupInput key={k + m[k]} inputMode="decimal" aria-label={t} defaultValue={fmt(m[k], 2)} className="text-right font-mono tabular-nums"
                               onBlur={(e) => nhapBom(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapBom(k, (e.target as HTMLInputElement).value) }} />
                             <InputGroupAddon align="inline-end" className="text-[12px]">× In</InputGroupAddon>
                           </InputGroup>
-                          <span className="w-[72px] text-right font-mono tabular-nums text-muted-foreground">{thuCap.so(m[k], ben)} A</span>
+                          <span className="w-[60px] text-right font-mono tabular-nums text-muted-foreground">{thuCap.so(m[k], ben)} A</span>
                         </div>
                       </div>
                     ))}
@@ -319,12 +330,12 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                       {([["Id", v.id], ["Ibias", v.ib]] as const).map(([n, x]) => (
                         <div key={n} className="min-w-[96px] rounded-md border bg-muted/30 px-2.5 py-1">
                           <div className="text-[12px] text-muted-foreground">{n}</div>
-                          <div className="font-mono text-[16px] font-semibold tabular-nums">{dv.D(x)}</div>
+                          <div className="font-mono text-[16px] font-medium tabular-nums">{dv.D(x)}</div>
                         </div>
                       ))}
-                      <Badge className={cn("text-[13px]", jBom.trip ? MAU.red : MAU.green)}>{jBom.kind === "unr" ? "Cắt không hãm" : jBom.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
+                      <NhanVung j={jBom} />
                       <div className="ml-auto flex shrink-0 gap-2">
-                        <Button variant="outline" disabled={!m.dangBom} onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>
+                        {m.dangBom && <Button variant="outline" onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>}
                         <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
                       </div>
                     </div>
