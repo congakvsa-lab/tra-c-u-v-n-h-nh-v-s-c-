@@ -125,6 +125,8 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
         // Thao tác "Mở" không có điều kiện ở mọi thiết bị của nhóm: bỏ khỏi bảng, ghi một dòng dưới bảng
         const moTrong = rowsL.some((d) => d.thaoTac === "Mở") && rowsL.filter((d) => d.thaoTac === "Mở").every((d) => d.dieuKien.length === 0)
         const coKhac = rowsL.some((d) => phuongAn(d.dieuKien).some((p) => p.khac.length))
+        // Nhóm không có điều kiện "cần đóng" nào (dao cách ly, dao tiếp địa) thì bỏ cột Cần ĐÓNG
+        const coDong = rowsL.some((d) => phuongAn(d.dieuKien).some((p) => p.dong.length))
         return (
           <Card key={l} className="gap-0 overflow-hidden py-0">
             <button className="hover:bg-muted/60 flex w-full items-center gap-2 px-4 py-3 text-left" onClick={() => setDong((x) => ({ ...x, [l]: !x[l] }))} aria-expanded={!thu}>
@@ -139,7 +141,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                     <tr>
                       <th className="w-[120px] py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
                       <th className="w-[200px] py-2 pr-6 font-semibold whitespace-nowrap">Thao tác</th>
-                      <th className="py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span></th>
+                      {coDong && <th className="py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span></th>}
                       <th className="py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span></th>
                       {coKhac && <th className="py-2 pr-4 font-semibold">Điều kiện khác</th>}
                     </tr>
@@ -163,7 +165,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                               {dau && <span className="block whitespace-nowrap">{d.thaoTac}</span>}
                               {pa.nhan && <span className={cn("block text-[12.5px] font-semibold whitespace-nowrap", pa.nhan.startsWith("Cách") ? "text-[#B45309]" : "text-[#1E3A8A]")}>{pa.nhan.startsWith("Cách") && pa.nhan !== "Cách 1" ? "hoặc " : ""}{pa.nhan}</span>}
                             </td>
-                            <td className="py-2 pr-4"><CacMa ds={pa.dong} tt="đóng" co={co} onMo={onMo} /></td>
+                            {coDong && <td className="py-2 pr-4"><CacMa ds={pa.dong} tt="đóng" co={co} onMo={onMo} /></td>}
                             <td className="py-2 pr-4"><CacMa ds={pa.mo} tt="mở" co={co} onMo={onMo} /></td>
                             {coKhac && <td className="py-2 pr-4 text-[13.5px]">{pa.khac.length ? pa.khac.join("; ") : <span className="text-muted-foreground">—</span>}</td>}
                           </tr>
