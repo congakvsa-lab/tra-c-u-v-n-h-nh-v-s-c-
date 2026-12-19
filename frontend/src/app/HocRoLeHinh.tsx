@@ -201,7 +201,7 @@ export function DoThi({ s, diem, dv, onKeo }: {
           <text x={cx(0) - 8} y={cy(i) + 4} textAnchor="end" fontSize={11} fill="#64748B">{nhanTruc(i)}</text></g>
       ))}
       <text x={cx(CH.xmax)} y={cy(0) + 52} textAnchor="end" fontSize={12} fill="#475569">Dòng hãm Ibias ({dv.ten === "× In" ? "× In" : dv.ten + ", quy về 15,75 kV"})</text>
-      <text x={14} y={cy(CH.ymax) - 8} fontSize={12} fill="#475569">Dòng so lệch Id ({dv.ten})</text>
+      <text x={16} y={cy(CH.ymax / 2)} transform={`rotate(-90 16 ${cy(CH.ymax / 2)})`} textAnchor="middle" fontSize={12} fill="#475569">Dòng so lệch Id ({dv.ten})</text>
       {U < CH.ymax ? (
         <>
           <rect x={cx(0)} y={cy(CH.ymax)} width={CH.w} height={cy(U) - cy(CH.ymax)} fill="#F7DEDA" />
