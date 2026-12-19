@@ -223,13 +223,6 @@ function TrangHoc({ ts }: { ts: TriSo }) {
           </CardHeader>
           <CardContent className="space-y-2 px-4 pt-2 pb-3">
             <SoDo mo={m.mo} vung={vung} dong={dong} dv={dv} suCo={m.fault?.id ?? null} onSuCo={chonSuCo} thuCap={m.ctThu} />
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
-              <span><i className="mr-1 inline-block w-4 border-t-2 border-dashed border-[#2563EB] align-middle" />Vùng 87G</span>
-              <span><i className="mr-1 inline-block w-4 border-t-2 border-dashed border-[#0D9488] align-middle" />Vùng 87T</span>
-              <span><i className="mr-1 inline-block w-4 border-t-2 border-dashed border-[#9333EA] align-middle" />Vùng 87GT (hệ II)</span>
-              <span>Bấm điểm đỏ để tạo sự cố</span>
-              <span><b className="text-blue-700">Số xanh</b>: dòng khi sự cố · <b className="text-orange-800">số cam</b>: dòng khi bơm thử</span>
-            </div>
           </CardContent>
           <CardContent className="space-y-3 border-t px-4 py-3">
             <div className="grid gap-1.5 sm:grid-cols-2">
@@ -275,14 +268,13 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                 <span className="ml-auto">Kéo trên đồ thị để khám phá vùng hãm, vùng cắt</span>
               </div>
               <DoThi s={SR()} diem={diem} dv={dv} onKeo={(p) => { m.diem = p; ve() }} />
-              <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
-                {diem && jDiem ? (m.diem?.bom
+              {diem && jDiem && <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
+                {m.diem?.bom
                   ? <>Bơm dòng thử: {m.diem.rl === "g" ? "trung tính" : "phía 220 kV"} {dv.D(m.diem.a!, m.diem.rl === "g" ? "15" : "220")}, {m.diem.rl === "g" ? "đầu cực" : "phía 15,75 kV"} {dv.D(m.diem.b!)}, {m.diem.huong === 180 ? "ngược chiều" : "cùng chiều"}. Dòng so lệch <b>{dv.D(diem.id)}</b> {jDiem.trip ? "lớn hơn" : "không vượt"} ngưỡng <b>{dv.D(jDiem.lim)}</b>, nên {tenRL()} <b>{jDiem.kind === "unr" ? "cắt không hãm" : jDiem.trip ? "tác động" : "đứng yên"}</b>.</>
                   : m.diem
                     ? <>Bạn đang khám phá: với dòng hãm <b>{dv.D(diem.ib)}</b>, {tenRL()} chỉ cắt khi dòng so lệch lớn hơn <b>{dv.D(jDiem.lim)}</b>. Dòng xuyên qua càng lớn thì ngưỡng càng cao, để sai số CT khi có sự cố ngoài vùng không làm rơ le cắt nhầm.</>
-                    : <><b>{m.fault!.ten}.</b> {m.fault!.why}</>)
-                  : <>Chọn một điểm sự cố trên sơ đồ, hoặc kéo trên đồ thị để xem điểm làm việc rơi vào <b>vùng hãm</b> hay <b>vùng cắt</b>. Đường đặc tính gồm 3 đoạn: đoạn 1 nằm ngang ở {dv.D(SR().idmin)} (nhạy nhất), đoạn 2 dốc {Math.round(SR().s2 * 100)}%, đoạn 3 dốc {Math.round(SR().s3 * 100)}% để chịu được bão hòa CT khi dòng xuyên qua rất lớn. Trên vạch đỏ đậm là vùng cắt không hãm.</>}
-              </div>
+                    : <><b>{m.fault!.ten}.</b> {m.fault!.why}</>}
+              </div>}
 
               <section className="space-y-2 rounded-lg border p-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -300,7 +292,6 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                     </label>
                   ))}
                 </div>
-                <p className="text-[12px] text-muted-foreground">Ô viền cam là số bạn đã sửa. Đồ thị, bảng điểm và kết quả các điểm sự cố đều tính lại theo số mới. Tải lại trang là về số chỉnh định thật.</p>
               </section>
 
               <section className="space-y-3 rounded-lg border p-3">
