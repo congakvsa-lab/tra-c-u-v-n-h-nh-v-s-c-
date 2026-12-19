@@ -319,7 +319,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               <NativeSelectOption value="">{satHach ? "Chọn người thi…" : "Chọn tên người tập…"}</NativeSelectOption>
               {nguoiDS.map((n) => <NativeSelectOption key={n.id} value={String(n.id)}>{n.hoTen}{n.chucDanh ? ` – ${n.chucDanh}` : ""}</NativeSelectOption>)}
             </NativeSelect>
-            {nv && !dangLam && <Button variant="ghost" size="sm" onClick={() => setNv("")}>Đổi người</Button>}
           </div>
           {satHach ? <>
             <NativeSelect aria-label="Nhóm" value={nhomBoc} onChange={(e) => setNhomBoc(e.target.value)} disabled={dangLam} className="min-w-64">
@@ -334,8 +333,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               ))}
               <Button size="sm" variant="ghost" disabled={dangLam} onClick={() => { location.hash = "sat-hach" }}><GraduationCap className="size-4" />Sát hạch</Button>
             </div>
-            <ChonKichBan kho={kho} chon={chon} onChon={chonKB} nhomTen={NHOM_KB} disabled={dangLam} lichOn={tt.lichOn} className="w-full md:w-[42%]" />
-            {(!p || kq) && <Button variant="outline" title="Chọn ngẫu nhiên một kịch bản (chưa chạy)" onClick={ngauNhien} className="h-11 border-dashed border-[#0284C7] bg-[#EFF6FF] text-[#0369A1] hover:bg-[#DBEAFE] hover:text-[#0369A1]"><Dices className="size-4" />Ngẫu nhiên</Button>}
+            <ChonKichBan kho={kho} chon={chon} onChon={chonKB} nhomTen={NHOM_KB} disabled={dangLam} lichOn={tt.lichOn} className="min-w-64 flex-1" />
+            {(!p || kq) && <Button variant="outline" title="Chọn ngẫu nhiên một kịch bản (chưa chạy)" onClick={ngauNhien} className="h-11"><Dices className="size-4" />Ngẫu nhiên</Button>}
             {cap === "hoc" && kb && !dangLam && (
               <NativeSelect aria-label="Trường hợp nguyên nhân" value={thHoc} onChange={(e) => setThHoc(e.target.value)} className="min-w-56">
                 {kb.truongHop.map((t, i) => <NativeSelectOption key={t.id} value={t.id}>Trường hợp {i + 1}: {t.ten}</NativeSelectOption>)}
@@ -351,10 +350,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             {p ? <>
               <span className={cn("font-mono text-2xl font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(kq ? kq.ketQua.tongGiay : dongHo)}</span>
               {chuan && <span className={cn("text-[13px]", quaGio ? "font-semibold text-red-600" : "text-muted-foreground")}>{quaGio ? `quá ${chuan} phút chuẩn` : `chuẩn ${chuan} phút`}</span>}
-            </> : buoc1 && chuan ? <>
-              <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">00:00</span>
-              <span className="text-muted-foreground text-[13px]">chuẩn {chuan} phút</span>
-            </> : chuan ? <span className="text-[12.5px] font-medium text-[#64748B]">Thời gian chuẩn: {chuan} phút</span> : null}
+            </> : buoc1 && chuan ? <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">00:00</span> : null}
             {dangLam && <HuyLuot onHuy={() => { setP(null); setKq(null) }} />}
             {/* nút chính duy nhất: ở bước 1 */}
             {buoc1 && !p && kb && <Button disabled={!nv || dang} onClick={() => void batDau(kb)} className="h-11 rounded-lg px-5 text-[15px]">{dang ? <Spinner className="size-4" /> : <Play className="size-4" />}Đã nắm tình trạng – Bắt đầu</Button>}
@@ -712,7 +708,7 @@ function TinhHuong({ kb, satHach, cap, buoc1, coNguoi, onBatDau }: { kb: KichBan
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[20px] leading-[1.35] font-bold text-[#0F172A]">{kb.ten}</CardTitle>
+        {satHach && <CardTitle className="text-[20px] leading-[1.35] font-bold text-[#0F172A]">{kb.ten}</CardTitle>}
         <p className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#64748B]">
           {satHach ? "Tên kịch bản được che đến bước 7" : `${NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: ${kb.nguon}`}
           {nhan && <span className="bg-muted text-foreground rounded-full border px-2 py-0.5 text-[12px] font-medium">{nhan}</span>}
