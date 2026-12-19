@@ -31,6 +31,7 @@ const LOC: { id: Muc | "tat-ca"; label: string }[] = [
   { id: "khan-cap", label: "Khẩn cấp" },
   { id: "dung-may", label: "Dừng máy" },
   { id: "khong-tai", label: "Không tải" },
+  { id: "bao-dong", label: "Báo động" },
 ]
 
 /** Đổi phân hệ hoặc mức lọc ở cột giữa mà vẫn giữ cột giữa và cột phải cùng ngữ cảnh:
@@ -213,6 +214,7 @@ export function Lookup({ variant }: ScreenProps) {
   const heCuaNhom = new Set((s.data?.heThong ?? []).filter((h) => h.thuoc === s.toMay).map((h) => h.id))
   const dsNhom = pub.filter((i) => i.heThong.some((h) => heCuaNhom.has(h)))
   const idNhom = new Set(dsNhom.map((i) => i.id))
+  const tongCacHe = [...heCuaNhom].reduce((n, h) => n + dsNhom.filter((i) => i.heThong.includes(h)).length, 0)
   const tenNhom = TO_MAY.find((t) => t.id === s.toMay)?.label ?? ""
   useDongBoNhom(current)
   const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))
@@ -236,7 +238,17 @@ export function Lookup({ variant }: ScreenProps) {
     left = (
       <>
         <div className="flex flex-col gap-2">
-          <h2 className="text-lg font-bold text-foreground">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
+          <h2 className="flex items-center gap-1.5 text-lg font-bold text-foreground">
+            {tenNhom}
+            {tongCacHe > dsNhom.length && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button type="button" aria-label="Vì sao tổng các hệ thống lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#0284C7]"><Info className="size-4" /></button>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-xs">Một số sự cố thuộc hai hệ thống (ví dụ vừa Máy phát vừa Kích từ) nên được đếm ở cả hai: tổng các hệ thống ({tongCacHe}) lớn hơn số sự cố của {tenNhom.toLowerCase()} ({dsNhom.length}).</TooltipContent>
+              </Tooltip>
+            )}
+          </h2>
           <div className="flex flex-wrap gap-1" role="group" aria-label="Lọc theo mức sự cố">
             {LOC.map((l) => (
               <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
