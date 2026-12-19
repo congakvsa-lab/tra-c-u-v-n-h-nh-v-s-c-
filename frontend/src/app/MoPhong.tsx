@@ -690,7 +690,7 @@ function TinhHuong({ kb, satHach, cap, buoc1, coNguoi, onBatDau }: { kb: KichBan
   return (
     <Card>
       <CardHeader>
-        {satHach && <CardTitle className="text-[20px] leading-[1.35] font-bold text-[#0F172A]">{kb.ten}</CardTitle>}
+        <CardTitle className="text-[20px] leading-[1.35] font-bold text-[#0F172A]">{kb.ten}</CardTitle>
         <p className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#64748B]">
           {satHach ? "Tên kịch bản được che đến bước 7" : `${NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: ${kb.nguon}`}
           {nhan && <span className="bg-muted text-foreground rounded-full border px-2 py-0.5 text-[12px] font-medium">{nhan}</span>}
