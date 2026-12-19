@@ -1,6 +1,6 @@
 // Biểu mẫu soạn một kịch bản mô phỏng (F23, F38): điền từng ô, trạng thái ban đầu chọn bằng cách bấm thiết bị trên sơ đồ.
-// Bảng kiểm tra (mục × trường hợp), bảng hành động (hành động × trường hợp, ô là số thứ tự bước), thao tác nguy hiểm,
-// đáp án báo cáo, bài học. Máy chủ kiểm tra lại toàn bộ khi lưu (R13) và cảnh báo trường hợp chưa phân biệt được (R17).
+// Bảng kiểm tra (mục × trường hợp), bảng hành động (hành động × trường hợp, ô là số thứ tự bước), đáp án báo cáo.
+// Thao tác nguy hiểm và bài học chính không còn soạn ở đây; kịch bản cũ có sẵn thì giữ nguyên khi lưu. Máy chủ kiểm tra lại toàn bộ khi lưu (R13) và cảnh báo trường hợp chưa phân biệt được (R17).
 import { useState } from "react"
 import { ArrowDown, ArrowUp, Copy, ListChecks, Plus, Trash2 } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -303,8 +303,6 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
 
       <BangHanhDong n={n} set={set} setTH={setTH} chuY={chuY} />
 
-      <BangNguyHiem n={n} set={set} />
-
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Đáp án tham khảo phần Báo cáo</CardTitle>
@@ -402,8 +400,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
               <DsMoc ds={th.dienBien} onDoi={(dienBien) => setTH(i, { dienBien })} />
             </div>
 
-            <div className="grid gap-3 lg:grid-cols-2">
-              <O t="Bài học chính (hiện ở bước 7)"><Textarea rows={3} value={th.baiHoc} onChange={(e) => setTH(i, { baiHoc: e.target.value })} placeholder="Ví dụ: Kiểm tra mạch giám sát cuộn cắt (TCS) định kỳ" /></O>
+            <div>
               <div className="space-y-1.5">
                 <label className="flex items-center gap-2 text-[13px] font-medium">
                   <Checkbox checked={th.dapAnRieng !== null} onCheckedChange={(v) => setTH(i, { dapAnRieng: v ? [...n.hinhThuc] : null })} />
@@ -578,58 +575,6 @@ function BangHanhDong({ n, set, setTH, chuY }: { n: Nhap; set: SetNhap; setTH: (
           </table>
         </div>
         <Button size="sm" variant="outline" onClick={() => set({ hanhDong: [...n.hanhDong, { id: maMoi("hd"), ten: "" }] })}><Plus className="size-4" />Thêm hành động</Button>
-      </CardContent>
-    </Card>
-  )
-}
-
-/** C67: thao tác trên sơ đồ mà làm là lỗi nghiêm trọng, đánh dấu theo từng trường hợp */
-function BangNguyHiem({ n, set }: { n: Nhap; set: SetNhap }) {
-  const doi = (i: number, p: Partial<NguyHiemNhap>) => set({ nguyHiem: n.nguyHiem.map((h, k) => (k === i ? { ...h, ...p } : h)) })
-  const tatCa = n.truongHop.map((t) => t.id)
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">Thao tác nguy hiểm</CardTitle>
-        <CardDescription>Người tập làm thao tác này trên sơ đồ ở trường hợp được đánh dấu là lỗi nghiêm trọng: Không đạt dù điểm cao.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-2">
-        {n.nguyHiem.length > 0 && (
-          <div className="overflow-x-auto rounded-md border">
-            <table className="w-full text-[13px]">
-              <thead className="bg-muted/50 text-left">
-                <tr>
-                  <th className="px-2 py-1.5 font-semibold">Thao tác</th>
-                  {n.truongHop.map((th, j) => <th key={th.id} className="w-12 px-1 py-1.5 text-center font-semibold" title={th.ten}>{nhanTH(j)}</th>)}
-                  <th className="w-px" />
-                </tr>
-              </thead>
-              <tbody>
-                {n.nguyHiem.map((h, i) => (
-                  <tr key={i} className="border-t">
-                    <td className="px-2 py-1">
-                      <div className="flex gap-2">
-                        <NativeSelect aria-label="Đóng hoặc mở" className="w-24 shrink-0" value={h.tt} onChange={(e) => doi(i, { tt: e.target.value as TT })}>
-                          <NativeSelectOption value="dong">Đóng</NativeSelectOption>
-                          <NativeSelectOption value="mo">Mở</NativeSelectOption>
-                        </NativeSelect>
-                        <NativeSelect aria-label="Thiết bị" value={h.tb} onChange={(e) => doi(i, { tb: e.target.value })}>
-                          {THIET_BI.map((t) => <NativeSelectOption key={t.id} value={t.id}>{tenTB(t.id)}</NativeSelectOption>)}
-                        </NativeSelect>
-                        <Button size="sm" variant="ghost" onClick={() => doi(i, { th: h.th.length === tatCa.length ? [] : tatCa })}>{h.th.length === tatCa.length ? "Bỏ hết" : "Mọi trường hợp"}</Button>
-                      </div>
-                    </td>
-                    {n.truongHop.map((th, j) => (
-                      <td key={th.id} className="px-1 py-1 text-center"><Checkbox aria-label={`Nguy hiểm ở ${nhanTH(j)}`} checked={h.th.includes(th.id)} onCheckedChange={(v) => doi(i, { th: bat(h.th, th.id, !!v) })} /></td>
-                    ))}
-                    <td className="px-1 py-1"><Button size="icon" variant="ghost" aria-label="Xóa thao tác nguy hiểm" onClick={() => set({ nguyHiem: n.nguyHiem.filter((_, k) => k !== i) })}><Trash2 className="size-4" /></Button></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <Button size="sm" variant="outline" onClick={() => set({ nguyHiem: [...n.nguyHiem, { tb: THIET_BI[0].id, tt: "dong", th: tatCa }] })}><Plus className="size-4" />Thêm thao tác nguy hiểm</Button>
       </CardContent>
     </Card>
   )
