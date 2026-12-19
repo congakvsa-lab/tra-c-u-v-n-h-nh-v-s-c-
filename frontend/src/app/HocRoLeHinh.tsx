@@ -46,14 +46,14 @@ function NhanDong({ x, y, chu, bom }: { x: number; y: number; chu: string; bom: 
 
 export type DongCT = { tt?: number; dc87g?: number; dc87t?: number; h220?: number; bom: boolean } | null
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, thuCap }: {
-  mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi; thuCap: boolean
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
+  mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void
 }) {
   const X = 235, dungMF = mo.has("901")
   const ln = (x1: number, y1: number, x2: number, y2: number, w = 2, c = INK) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} />
   const tag = (x: number, y: number, v: number | undefined, ben: "15" | "220") =>
-    v == null || !dong ? null : <NhanDong x={x} y={y} chu={dv.ampe(v, ben, thuCap)} bom={dong.bom} />
+    v == null || !dong ? null : <NhanDong x={x} y={y} chu={dv.D(v, ben)} bom={dong.bom} />
   return (
     <svg viewBox="0 -64 560 664" className="h-auto w-full" role="img" aria-label="Sơ đồ một sợi khối H1 – T1 và vùng bảo vệ">
       {/* Vùng bảo vệ */}

@@ -30,7 +30,7 @@ type Diem = { ib: number; id: number; bom?: boolean; a?: number; b?: number; rl?
 type M = {
   S: { g: SoBV; t: SoBV }; fault: Fault | null; k: number; diem: Diem | null
   ack: boolean; lampTest: boolean; lock86: boolean; mo: Set<string>; kq: KQ3 | null; rl: RL; dv: DV
-  events: Ev[]; lampsOn: Set<string>; dangBom: boolean; ctThu: boolean; locLog: string; a: number; b: number; huong: number
+  events: Ev[]; lampsOn: Set<string>; dangBom: boolean; locLog: string; a: number; b: number; huong: number
 }
 
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm dòng"], ["bv", "Bảo vệ"], ["mc", "86 và máy cắt"], ["nh", "Người học thao tác"]]
@@ -59,7 +59,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const ref = useRef<M>({
     S: chep(ts), fault: null, k: 1, diem: null, ack: false, lampTest: false, lock86: false, mo: new Set(), kq: null,
-    rl: "g", dv: "pu", events: [], lampsOn: new Set(), dangBom: false, ctThu: false, locLog: "all", a: 1, b: 1, huong: 180,
+    rl: "g", dv: "pu", events: [], lampsOn: new Set(), dangBom: false, locLog: "all", a: 1, b: 1, huong: 180,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -95,7 +95,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
     }, (e.t - t0) * 14)))
   }
   const chonSuCo = (f: Fault) => {
-    moi(); m.fault = f; m.diem = null; m.dangBom = false; m.ctThu = false
+    moi(); m.fault = f; m.diem = null; m.dangBom = false
     if (m.rl !== "g") m.rl = "g"
     const kq = tinhSuCo(m.S, f, m.k); m.kq = kq
     const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: `${f.ten} (mức dòng ${fmt(m.k, 1)}×)` }]
@@ -208,21 +208,8 @@ function TrangHoc({ ts }: { ts: TriSo }) {
       <div className="grid gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
         {/* Sơ đồ */}
         <Card className="gap-0 py-0">
-          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b py-3">
-            <span />
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12px] text-muted-foreground">Dòng trên CT:</span>
-              <div className="inline-flex overflow-hidden rounded-lg border">
-                {([[false, "Sơ cấp"], [true, "Thứ cấp"]] as const).map(([k, t]) => (
-                  <button key={t} type="button" onClick={() => { m.ctThu = k; ve() }}
-                    className={cn("px-2.5 py-1 text-[12px] not-first:border-l", m.ctThu === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
-                ))}
-              </div>
-              <Badge className={m.lock86 ? MAU.redsolid : MAU.grey}>{m.lock86 ? "86 KHÓA" : "86 bình thường"}</Badge>
-            </div>
-          </CardHeader>
           <CardContent className="space-y-2 px-4 pt-2 pb-3">
-            <SoDo mo={m.mo} vung={vung} dong={dong} dv={dv} suCo={m.fault?.id ?? null} onSuCo={chonSuCo} thuCap={m.ctThu} />
+            <SoDo mo={m.mo} vung={vung} dong={dong} dv={dv} suCo={m.fault?.id ?? null} onSuCo={chonSuCo} />
           </CardContent>
           <CardContent className="space-y-3 border-t px-4 py-3">
             <div className="grid gap-1.5 sm:grid-cols-2">
@@ -310,7 +297,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                     </NativeSelect>
                   </label>
                   <div className="flex items-end gap-2">
-                    <Button onClick={() => { m.dangBom = true; m.ctThu = true; chayBom(true); bom() }}>Bơm dòng</Button>
+                    <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
                     <Button variant="outline" disabled={!m.dangBom} onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi bơm</Button>
                   </div>
                 </div>
