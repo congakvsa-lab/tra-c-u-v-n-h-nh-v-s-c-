@@ -162,7 +162,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
 }
 
 /* ---------- Đồ thị đặc tính ---------- */
-const CH = { x0: 60, y0: 330, w: 550, h: 300, xmax: 6, ymax: 12 }
+const CH = { x0: 60, y0: 330, w: 550, h: 300, xmax: 6, ymax: 12 as number }
 const cx = (v: number) => CH.x0 + (v / CH.xmax) * CH.w
 const cy = (v: number) => CH.y0 - (v / CH.ymax) * CH.h
 
@@ -170,6 +170,8 @@ export function DoThi({ s, diem, dv, onKeo }: {
   s: SoBV; diem: { ib: number; id: number } | null; dv: DonVi; onKeo: (p: { ib: number; id: number }) => void
 }) {
   const ref = useRef<SVGSVGElement>(null)
+  // Trục đứng vừa đủ thấy ngưỡng cắt không hãm: 87G (10) lên 12, 87T/87GT (6) lên 8
+  CH.ymax = Math.min(12, Math.max(4, Math.ceil(s.unr) + 2))
   const pts: [number, number][] = []
   for (let i = 0; i <= 120; i++) { const ib = (i / 120) * CH.xmax; pts.push([cx(ib), cy(Math.min(opLimit(s, ib), CH.ymax))]) }
   const duong = "M" + pts.map((p) => p.join(" ")).join(" L")
@@ -188,26 +190,26 @@ export function DoThi({ s, diem, dv, onKeo }: {
     <svg ref={ref} viewBox="0 0 640 396" className="h-auto w-full touch-none select-none" role="img" aria-label="Đặc tính so lệch"
       onPointerDown={(e) => { (e.target as Element).setPointerCapture?.(e.pointerId); keo(e) }}
       onPointerMove={(e) => { if (e.buttons) keo(e) }}>
-      <path d={`${duong} L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`} fill="#FEE2E2" />
-      <path d={`${duong} L${cx(CH.xmax)} ${cy(0)} L${cx(0)} ${cy(0)} Z`} fill="#ECFDF5" />
+      <path d={`${duong} L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`} fill="#FDF1EF" />
+      <path d={`${duong} L${cx(CH.xmax)} ${cy(0)} L${cx(0)} ${cy(0)} Z`} fill="#EEF7F1" />
       {Array.from({ length: CH.xmax + 1 }, (_, i) => (
-        <g key={"x" + i}><line x1={cx(i)} y1={cy(0)} x2={cx(i)} y2={cy(CH.ymax)} stroke="#E2E8F0" />
+        <g key={"x" + i}><line x1={cx(i)} y1={cy(0)} x2={cx(i)} y2={cy(CH.ymax)} stroke="#E9EDF2" />
           <text x={cx(i)} y={cy(0) + 16} textAnchor="middle" fontSize={11} fill="#64748B">{nhanTruc(i)}</text></g>
       ))}
       {Array.from({ length: CH.ymax + 1 }, (_, i) => (
-        <g key={"y" + i}><line x1={cx(0)} y1={cy(i)} x2={cx(CH.xmax)} y2={cy(i)} stroke="#E2E8F0" />
+        <g key={"y" + i}><line x1={cx(0)} y1={cy(i)} x2={cx(CH.xmax)} y2={cy(i)} stroke="#E9EDF2" />
           <text x={cx(0) - 8} y={cy(i) + 4} textAnchor="end" fontSize={11} fill="#64748B">{nhanTruc(i)}</text></g>
       ))}
       <text x={cx(CH.xmax)} y={cy(0) + 52} textAnchor="end" fontSize={12} fill="#475569">Dòng hãm Ibias ({dv.ten === "× In" ? "× In" : dv.ten + ", quy về 15,75 kV"})</text>
       <text x={14} y={cy(CH.ymax) - 8} fontSize={12} fill="#475569">Dòng so lệch Id ({dv.ten})</text>
       {U < CH.ymax ? (
         <>
-          <rect x={cx(0)} y={cy(CH.ymax)} width={CH.w} height={cy(U) - cy(CH.ymax)} fill="#FCA5A5" fillOpacity={0.55} />
-          <line x1={cx(0)} y1={cy(U)} x2={cx(CH.xmax)} y2={cy(U)} stroke="#B91C1C" strokeWidth={2.4} />
-          <text x={cx(0.15)} y={cy(U) - 6} fontSize={10.5} fill="#7F1D1D" fontWeight={600}>Ngưỡng cắt không hãm {dv.D(U)}</text>
-          <text x={cx(CH.xmax / 2)} y={cy((U + CH.ymax) / 2) + 5} textAnchor="middle" fontSize={14} fill="#7F1D1D" fontWeight={700}>VÙNG CẮT KHÔNG HÃM</text>
+          <rect x={cx(0)} y={cy(CH.ymax)} width={CH.w} height={cy(U) - cy(CH.ymax)} fill="#F7DEDA" />
+          <line x1={cx(0)} y1={cy(U)} x2={cx(CH.xmax)} y2={cy(U)} stroke="#C9625B" strokeWidth={2} />
+          <text x={cx(0.15)} y={cy(U) - 6} fontSize={10.5} fill="#9A4A44" fontWeight={600}>Ngưỡng cắt không hãm {dv.D(U)}</text>
+          <text x={cx(CH.xmax / 2)} y={cy((U + CH.ymax) / 2) + 5} textAnchor="middle" fontSize={13} fill="#9A4A44" fontWeight={600}>VÙNG CẮT KHÔNG HÃM</text>
         </>
-      ) : <text x={cx(CH.xmax) - 4} y={cy(CH.ymax) + 14} textAnchor="end" fontSize={10.5} fill="#991B1B">Cắt không hãm khi Id ≥ {dv.D(U)} (trên khung)</text>}
+      ) : <text x={cx(CH.xmax) - 4} y={cy(CH.ymax) + 14} textAnchor="end" fontSize={10.5} fill="#9A4A44">Cắt không hãm khi Id ≥ {dv.D(U)} (trên khung)</text>}
       <path d={duong} fill="none" stroke={INK} strokeWidth={2.4} />
       {([[s.e1, "Hết đoạn 1: "], [s.e2, "Hết đoạn 2: "]] as const).map(([v, l]) => (
         <g key={l}><line x1={cx(v)} y1={cy(0)} x2={cx(v)} y2={cy(opLimit(s, v))} stroke="#94A3B8" strokeDasharray="3 3" />
@@ -216,8 +218,8 @@ export function DoThi({ s, diem, dv, onKeo }: {
       <text x={cx(0.1)} y={cy(s.idmin) - 6} fontSize={10.5} fill="#334155">IdMin {dv.so(s.idmin)}</text>
       <text x={cx(2.3)} y={cy(opLimit(s, 2.3)) - 8} textAnchor="end" fontSize={10.5} fill="#334155">Độ dốc {Math.round(s.s2 * 100)}%</text>
       <text x={cx(4.6)} y={cy(opLimit(s, 4.6)) - 8} textAnchor="end" fontSize={10.5} fill="#334155">Độ dốc {Math.round(s.s3 * 100)}%</text>
-      <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={15} fill="#B91C1C" fontWeight={600}>VÙNG CẮT CÓ HÃM</text>
-      <text x={cx(4.5)} y={cy(0.3)} fontSize={14} fill="#15803D" fontWeight={600}>VÙNG HÃM</text>
+      <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={13} fill="#B0645D" fontWeight={600}>VÙNG CẮT CÓ HÃM</text>
+      <text x={cx(4.5)} y={cy(0.3)} fontSize={13} fill="#3D7A57" fontWeight={600}>VÙNG HÃM</text>
       {diem && (
         <g>
           <line x1={cx(diem.ib)} y1={cy(0)} x2={cx(diem.ib)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
