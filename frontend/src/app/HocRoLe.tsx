@@ -105,8 +105,9 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   }
   const chonSuCo = (f: Fault) => {
     moi(); m.fault = f; m.diem = null; m.dangBom = false; m.cheDo = "sc"
-    if (m.rl !== "g") m.rl = "g"
     const kq = tinhSuCo(m.S, f, m.k); m.kq = kq
+    // Hiện đặc tính của bảo vệ tác động: 87G cắt thì xem 87G, chỉ 87T/87GT cắt thì xem 87T/87GT
+    m.rl = kq.g.trip ? "g" : kq.tr.trip || kq.gt.trip ? "t" : "g"
     const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: `${f.ten} (mức dòng ${fmt(m.k, 1)}×)` }]
     ;([["87G", kq.g], ["87T", kq.tr], ["87GT", kq.gt]] as const).forEach(([n, j]) => {
       if (j.trip) {
@@ -163,7 +164,8 @@ function TrangHoc({ ts }: { ts: TriSo }) {
     ? (m.diem.rl === "g" ? { tt: m.diem.a, dc87g: m.diem.b, bom: true } : { h220: m.diem.a, dc87t: m.diem.b, bom: true })
     : m.fault ? { tt: m.fault.n[0] * m.k, dc87g: m.fault.t[0] * m.k, dc87t: m.fault.t[0] * m.k, h220: (m.fault.dT > 1 ? m.fault.dT - m.fault.t[0] : m.fault.t[0]) * m.k, bom: false } : null
   const diem = m.cheDo === "bom" && !m.dangBom ? { ib: giaTriBom().ib, id: giaTriBom().id }
-    : m.diem ?? (r && m.rl === "g" ? { ib: r.ib, id: r.id } : null)
+    : m.diem ?? (!r ? null : m.rl === "g" ? { ib: r.ib, id: r.id }
+      : r.tr.trip || !r.gt.trip ? { ib: r.tr.ib, id: r.tr.id } : { ib: r.gt.ib, id: r.gt.id })
   const jDiem = diem ? judge(SR(), diem.id, diem.ib) : null
   const tim = (f: (e: Ev) => boolean) => m.events.find(f)?.t ?? null
   const bd = m.events.filter((e) => e.ev === "SỰ CỐ" || e.ev === "BƠM").map((e) => e.t)
