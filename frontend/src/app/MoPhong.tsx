@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { ChonKichBan, THONG_TIN_TRONG, ThongTinVaOn, type ThongTinNguoi } from "./DienTapPhu"
 import {
-  BAO_CAO_TRONG, BUOC_7, HINH_THUC_BAO_CAO, KHA_NANG, NGUOI_SO_BO, NHOM_KB, TEN_CAP, THU_TUC, TINH_TRANG,
+  BAO_CAO_TRONG, BUOC_7, HINH_THUC_BAO_CAO, NGUOI_SO_BO, NHOM_KB, TEN_CAP,
   dayDaLam, dienBienDayDu, fmtGiay, khoaBuoc,
   type BaoCao, type CaiDat, type Cap, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TTMayPhat, type TruongHop,
 } from "./moPhongLogic"
@@ -403,9 +403,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 {p.buoc === 3 && <BuocKiemTra p={p} onKT={kiemTra} onTiep={() => setP({ ...p, buoc: 4 })} goiY={p.cap === "hoc" ? xinGoiY : undefined} />}
                 {p.buoc === 4 && <BuocNguyenNhan p={p} onChot={chotNN} onTiep={() => setP({ ...p, buoc: 5 })} />}
                 {p.buoc === 5 && <BuocHanhDong p={p} onHD={bamHD} goiY={p.cap === "hoc" ? xinGoiY : undefined} />}
+                {p.buoc === 5 && <BaoCaoKetLuan p={p} onDoi={(bc) => setP({ ...p, bc })} dang={dang} onKetThuc={() => void ketThuc()} />}
               </div>
               <div className="space-y-4">
-                {p.buoc === 5 && <BaoCaoKetLuan p={p} onDoi={(bc) => setP({ ...p, bc })} dang={dang} onKetThuc={() => void ketThuc()} />}
                 <Card className="gap-3">
                   <CardHeader><CardTitle className={TIEU_DE}>Nhật ký thao tác</CardTitle></CardHeader>
                   <CardContent className="max-h-72 space-y-1 overflow-auto text-[13px]">
@@ -666,8 +666,6 @@ function BaoCaoKetLuan({ p, onDoi, dang, onKetThuc }: { p: Phien; onDoi: (bc: Ba
   const bc = p.bc
   const dat = (k: Partial<BaoCao>) => onDoi({ ...bc, ...k })
   const bat = (ds: string[], x: string, v: boolean) => (v ? [...ds, x] : ds.filter((y) => y !== x))
-  const nn = p.kb.truongHop.find((t) => t.id === p.nnChot)
-  const soTT = p.log.filter((x) => x.loai === "hd" || x.loai === "tt").length
   return (
     <Card className="gap-3">
       <CardHeader><CardTitle className={TIEU_DE}>Báo cáo kết luận</CardTitle></CardHeader>
@@ -677,26 +675,6 @@ function BaoCaoKetLuan({ p, onDoi, dang, onKetThuc }: { p: Phien; onDoi: (bc: Ba
           <p className="font-semibold">Hình thức báo cáo</p>
           {HINH_THUC_BAO_CAO.map((h) => <Label key={h} className="flex items-center gap-2 font-normal"><Checkbox checked={bc.hinhThuc.includes(h)} onCheckedChange={(v) => dat({ hinhThuc: bat(bc.hinhThuc, h, !!v) })} />{h}</Label>)}
         </div>
-        <p><span className="font-semibold">Nguyên nhân:</span> {nn?.ten ?? "chưa chốt"}</p>
-        <p><span className="font-semibold">Thao tác đã thực hiện:</span> {soTT} thao tác (theo nhật ký)</p>
-        <div className="space-y-1.5">
-          <p className="font-semibold">Tình trạng hiện tại</p>
-          <RadioGroup value={bc.tinhTrang} onValueChange={(v) => dat({ tinhTrang: v })} className="gap-1.5">
-            {TINH_TRANG.map((t) => <Label key={t} className="flex items-center gap-2 font-normal"><RadioGroupItem value={t} />{t}</Label>)}
-          </RadioGroup>
-        </div>
-        <div className="space-y-1.5">
-          <p className="font-semibold">Khả năng vận hành</p>
-          <RadioGroup value={bc.khaNang} onValueChange={(v) => dat({ khaNang: v })} className="gap-1.5">
-            {KHA_NANG.map((t) => <Label key={t} className="flex items-center gap-2 font-normal"><RadioGroupItem value={t} />{t}</Label>)}
-          </RadioGroup>
-          {bc.khaNang === "Hạn chế công suất" && <Input inputMode="decimal" placeholder="Số MW" value={bc.mw} onChange={(e) => dat({ mw: e.target.value })} className="max-w-40" />}
-        </div>
-        <div className="space-y-1.5">
-          <p className="font-semibold">Thủ tục sau sự cố</p>
-          {THU_TUC.map((h) => <Label key={h} className="flex items-center gap-2 font-normal"><Checkbox checked={bc.thuTuc.includes(h)} onCheckedChange={(v) => dat({ thuTuc: bat(bc.thuTuc, h, !!v) })} />{h}</Label>)}
-        </div>
-        <Textarea placeholder="Kiến nghị (ghi tự do)" value={bc.kienNghi} onChange={(e) => dat({ kienNghi: e.target.value })} />
         <Button className="w-full" variant="destructive" disabled={dang} onClick={onKetThuc}>{dang ? <Spinner className="size-4" /> : <Square className="size-4" />}Kết thúc</Button>
       </CardContent>
     </Card>
@@ -1004,16 +982,6 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
               })}
               {!p.bc.hinhThuc.length && !dapAn && <span className="text-muted-foreground">Chưa chọn hình thức báo cáo.</span>}
             </div>
-            <p><span className="font-semibold">Tình trạng:</span> {p.bc.tinhTrang || "chưa chọn"}{dapAn?.tinhTrang && dapAn.tinhTrang !== p.bc.tinhTrang && <span className="text-[#64748B]"> · đáp án: {dapAn.tinhTrang}</span>}</p>
-            <p><span className="font-semibold">Khả năng vận hành:</span> {p.bc.khaNang ? `${p.bc.khaNang}${p.bc.khaNang === "Hạn chế công suất" && p.bc.mw ? ` (${p.bc.mw} MW)` : ""}` : "chưa chọn"}{dapAn?.khaNang && dapAn.khaNang !== p.bc.khaNang && <span className="text-[#64748B]"> · đáp án: {dapAn.khaNang}</span>}</p>
-            {(!!p.bc.thuTuc.length || !!dapAn?.thuTuc.length) && <div>
-              <p className="font-semibold">Thủ tục sau sự cố</p>
-              <ul className="space-y-0.5">{THU_TUC.filter((t) => p.bc.thuTuc.includes(t) || dapAn?.thuTuc.includes(t)).map((t) => {
-                const chon = p.bc.thuTuc.includes(t), dung = !dapAn || dapAn.thuTuc.includes(t)
-                return <li key={t} className="flex items-center gap-1.5">{chon && dung ? <Check className="size-4 text-green-700" /> : chon ? <CircleAlert className="size-4 text-amber-700" /> : <X className="size-4 text-red-700" />}{t}{dapAn && !(chon && dung) && <span className="text-[#64748B]">{chon ? " (thừa)" : " (thiếu)"}</span>}</li>
-              })}</ul>
-            </div>}
-            {p.bc.kienNghi && <p><span className="font-semibold">Kiến nghị:</span> {p.bc.kienNghi}</p>}
             {p.bc.lyDo && <p><span className="font-semibold">Lý do chọn nguyên nhân:</span> {p.bc.lyDo}</p>}
             <p className="text-[12.5px] font-medium text-[#64748B]">Báo cáo không tính điểm.{!dapAn && " Kịch bản này chưa có đáp án tham khảo."}</p>
           </CardContent>
