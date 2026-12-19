@@ -267,8 +267,8 @@ export function DoThi({ s, diem, mo, dv, onKeo }: {
           <line x1={cx(xx)} y1={cy(0)} x2={cx(xx)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
           <line x1={cx(0)} y1={cy(yy)} x2={cx(xx)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
           <circle cx={cx(xx)} cy={cy(yy)} r={8} fill={mo ? "#FDE68A" : "#FBBF24"} stroke="#92400E" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
-          {diem.id > CH.ymax && <text x={cx(xx) - 12} y={cy(yy) + 4} textAnchor="end" fontSize={12} fill="#92400E">↑ Id {fmt(diem.id, 1)}</text>}
-          {diem.ib > CH.xmax && <text x={cx(xx) - 12} y={cy(yy) + 20} textAnchor="end" fontSize={12} fill="#92400E">→ Ibias {fmt(diem.ib, 1)}</text>}
+          {diem.id > CH.ymax && <text x={cx(xx) - 12} y={cy(yy) + 4} textAnchor="end" fontSize={12} fill="#92400E">↑ Id {dv.D(diem.id)}</text>}
+          {diem.ib > CH.xmax && <text x={cx(xx) - 12} y={cy(yy) + 20} textAnchor="end" fontSize={12} fill="#92400E">→ Ibias {dv.D(diem.ib)}</text>}
         </g>
       )}
     </svg>
