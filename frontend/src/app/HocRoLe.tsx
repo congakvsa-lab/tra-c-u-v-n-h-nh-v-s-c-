@@ -306,8 +306,6 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                     {tenRL()} · Ibias <b className="font-mono">{dv.D(v.ib)}</b> · Id <b className="font-mono">{dv.D(v.id)}</b> · Ngưỡng <b className="font-mono">{dv.D(jBom.lim)}</b></>
                     : <>Kéo hai thanh rồi bấm <b>Bơm dòng</b>: chấm vàng trên đồ thị sẽ nhảy đến điểm làm việc.</>}
                 </div>
-                <p className="text-[12px] text-muted-foreground">Điểm làm việc rơi vào vùng cắt thì rơ le tác động, rơ le 86 khóa và các máy cắt trên sơ đồ lần lượt mở ra. Đang bơm mà kéo thanh vào vùng cắt cũng vậy. Mỗi lần bấm <b>Bơm dòng</b> là một lần thử mới: máy cắt đóng lại, nhật ký cũ được xóa.</p>
-                <p className="text-[12px] text-muted-foreground">Cách tính: dòng so lệch Id = độ lớn tổng hai dòng (ngược chiều thì trừ nhau, cùng chiều thì cộng). Dòng hãm Ibias = dòng lớn hơn trong hai dòng (đúng theo tài liệu REG670, công thức 2, và khớp các điểm thí nghiệm trong biên bản 16/02/2012).</p>
               </section>
 
               <section className="space-y-2 rounded-lg border p-3">
