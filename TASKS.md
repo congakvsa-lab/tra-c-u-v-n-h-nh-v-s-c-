@@ -56,3 +56,13 @@
 - [x] Biên soạn: thẻ Tín hiệu thêm, sửa, xóa dòng, sửa tài liệu nguồn, nạp bảng từ PDF (F28)
 - [x] Chép bảng Tín hiệu TRIP ĐN3 (95 tín hiệu); bộ đọc PDF nhận thêm kiểu trang sau không có tiêu đề, trạng thái NOT, vị trí ngăn bằng ":" (F28)
 - [x] Bảng chia nhóm, dòng không có TT, nạp PDF vào một nhóm; chép Tín hiệu HT phụ dịch ĐN3 từ 7 tài liệu (271 tín hiệu) (F28)
+
+## GĐ12. Diễn tập 7 bước (Hiện tượng → Kiểm tra → Nguyên nhân → Hành động), người tập và lịch ôn trên máy chủ — chưa làm
+- [ ] Dữ liệu: lượt diễn tập theo người, lịch ôn, cài đặt chấm điểm mới; chuyển kết quả sát hạch cũ ("Chấm theo cách cũ") (F37)
+- [ ] Kịch bản 50BF: mục kiểm tra (kiểm tra gì, thông số, vị trí, phút, kết quả theo trường hợp), hành động ban đầu, đáp án hình thức báo cáo (F32, F31, F34)
+- [ ] Chấm điểm R16 (Kiểm tra 20, Nguyên nhân 20, Hành động 40, Thời gian 20), bốc trường hợp R18, lịch ôn R19
+- [ ] Giao diện: thanh 7 bước, bước Kiểm tra, bảng chọn nguyên nhân (báo ngay ở Học/Luyện), bảng hành động không có bước bẫy, báo cáo kết luận (F29–F34)
+- [ ] Giao diện: Rút kinh nghiệm, ba cấp Học/Luyện/Sát hạch, chọn người tập, Tổng hợp (F35–F37)
+
+## GĐ13. Soạn kịch bản theo bảng kiểm tra và bảng hành động — chưa làm
+- [ ] Biên soạn: bảng kiểm tra, bảng hành động, đáp án báo cáo, bài học; "Kiểm tra phân biệt" (F38, R17); xuất/nhập file
