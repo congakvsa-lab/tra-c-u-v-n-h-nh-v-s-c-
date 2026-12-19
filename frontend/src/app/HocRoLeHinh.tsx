@@ -213,7 +213,7 @@ export function DoThi({ s, diem, mo, dv, onKeo }: {
   const U = s.unr
   const keo = (e: React.PointerEvent) => {
     const b = ref.current!.getBoundingClientRect()
-    const sx = ((e.clientX - b.left) / b.width) * 640, sy = ((e.clientY - b.top) / b.height) * 396
+    const sx = ((e.clientX - b.left) / b.width) * 640, sy = 24 + ((e.clientY - b.top) / b.height) * 348
     onKeo({
       ib: Math.max(0, Math.min(CH.xmax, ((sx - CH.x0) / CH.w) * CH.xmax)),
       id: Math.max(0, Math.min(CH.ymax, ((CH.y0 - sy) / CH.h) * CH.ymax)),
@@ -223,7 +223,7 @@ export function DoThi({ s, diem, mo, dv, onKeo }: {
   const yy = diem ? Math.min(diem.id, CH.ymax - 0.05) : 0
   const xx = diem ? Math.min(diem.ib, CH.xmax - 0.05) : 0
   return (
-    <svg ref={ref} viewBox="0 0 640 396" className="h-auto w-full touch-none select-none" role="img" aria-label="Đặc tính so lệch"
+    <svg ref={ref} viewBox="0 24 640 348" className="h-auto w-full touch-none select-none" role="img" aria-label="Đặc tính so lệch"
       onPointerDown={(e) => { (e.target as Element).setPointerCapture?.(e.pointerId); keo(e) }}
       onPointerMove={(e) => { if (e.buttons) keo(e) }}>
       <path d={`${duong} L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`} fill="#FDF1EF" />
