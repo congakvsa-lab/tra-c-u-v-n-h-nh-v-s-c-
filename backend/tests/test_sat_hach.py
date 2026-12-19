@@ -12,9 +12,9 @@ def them_nv(bs, ten, chuc="ĐHV"):
     return r.json()
 
 
-def nop(client, nv_id, kb, th="th1", log=None, tong=300):
-    r = client.post("/api/sat-hach/nop-bai", json={"nhanVien": nv_id, "kichBan": kb["id"], "truongHop": th,
-                                                  "nhatKy": log if log is not None else nhat_ky_dung(kb, th), "tongGiay": tong, "coiLuc": 4})
+def nop(client, nv_id, kb, th="th1", log=None, tong=300, cap="sat-hach"):
+    r = client.post("/api/dien-tap/nop", json={"nhanVien": nv_id, "cap": cap, "kichBan": kb["id"], "truongHop": th,
+                                              "nhatKy": log if log is not None else nhat_ky_dung(kb, th), "tongGiay": tong})
     assert r.status_code == 200, r.text
     return r.json()
 
@@ -39,6 +39,7 @@ def test_boc_de_khong_lo_ten(client):
     assert r.status_code == 200
     kb = r.json()
     assert kb["ten"] == "Đề sát hạch" and kb["nguon"] == ""
+    assert kb["truongHopBoc"] in {t["id"] for t in kb["truongHop"]}
     assert all(t["nguon"] == "" and all(b["nguon"] == "" for b in t["buoc"]) for t in kb["truongHop"])
     assert client.post("/api/sat-hach/boc-de", json={"nhom": 2}).json()["id"] == KB
     r = client.post("/api/sat-hach/boc-de", json={"nhom": 1})
@@ -58,8 +59,8 @@ def test_c41_luu_loc_va_xuat_excel(bs):
     r1 = nop(bs, a["id"], kb)
     assert r1["ketQua"]["tong"] == 100 and r1["ketQua"]["dat"]
     assert r1["kichBan"]["ten"] == "Trip MC 271 không thành công (50BF)"  # lộ tên sau khi nộp để đối chiếu
-    # lượt thứ hai của An: bấm thêm một bước bẫy, bỏ bước cuối
-    log = nhat_ky_dung(kb, "th1")[:-1] + [{"s": 500, "loai": "hd", "hd": next(h["id"] for h in kb["hanhDong"] if h.get("bay")), "text": "bẫy"}]
+    # lượt thứ hai của An: chọn nhầm nguyên nhân SF6, bỏ bước cuối
+    log = [x if x["loai"] != "nn" else {**x, "th": "th3-1"} for x in nhat_ky_dung(kb, "th1")[:-1]]
     r2 = nop(bs, a["id"], kb, log=log)
     nop(bs, b["id"], kb, th="th2")
     ds = bs.get("/api/bien-soan/sat-hach").json()
@@ -68,7 +69,8 @@ def test_c41_luu_loc_va_xuat_excel(bs):
     assert [x["id"] for x in cua_an] == [r2["id"], r1["id"]]
     x2 = cua_an[0]
     assert x2["hoTen"] == "Nguyễn Văn An" and x2["kichBanTen"].startswith("Trip MC 271") and x2["nhom"] == 2
-    assert any(s.startswith("Bước bẫy") for s in x2["buocSai"]) and any(s.startswith("Bỏ sót") for s in x2["buocSai"])
+    assert x2["cap"] == "sat-hach" and x2["cachCham"] == "moi" and not x2["dat"] and x2["nguyenNhan"] == 0
+    assert any(s.startswith("Sai nguyên nhân") for s in x2["buocSai"]) and any(s.startswith("Thiếu") for s in x2["buocSai"])
     assert cua_an[1]["buocSai"] == []
     assert bs.get("/api/bien-soan/sat-hach", params={"nhom": 1}).json() == []
     assert len(bs.get("/api/bien-soan/sat-hach", params={"tu": "2000-01-01", "den": "2999-12-31"}).json()) == 3
@@ -78,9 +80,9 @@ def test_c41_luu_loc_va_xuat_excel(bs):
     assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
     ws = load_workbook(BytesIO(r.content)).active
     rows = list(ws.iter_rows(values_only=True))
-    assert rows[0][:3] == ("Ngày giờ", "Người thi", "Kịch bản")
+    assert rows[0][:3] == ("Ngày giờ", "Người tập", "Kịch bản")
     assert len(rows) == 3 and all(x[1] == "Nguyễn Văn An" for x in rows[1:])
-    assert rows[2][9] == "Đạt" and rows[2][8] == 100
+    assert rows[2][4] == "Sát hạch" and rows[2][12] == "Đạt" and rows[2][11] == 100
 
 
 def test_c42_an_nhan_vien_giu_ket_qua(bs):
@@ -94,5 +96,5 @@ def test_c42_an_nhan_vien_giu_ket_qua(bs):
     assert ds[0]["an"] and ds[0]["soLuot"] == 1
     assert [x["hoTen"] for x in bs.get("/api/bien-soan/sat-hach").json()] == ["Lê Văn Cường"]
     # người đã ẩn không nộp bài được
-    r = bs.post("/api/sat-hach/nop-bai", json={"nhanVien": a["id"], "kichBan": kb["id"], "truongHop": "th1", "nhatKy": [], "tongGiay": 10})
+    r = bs.post("/api/dien-tap/nop", json={"nhanVien": a["id"], "cap": "luyen", "kichBan": kb["id"], "truongHop": "th1", "nhatKy": [], "tongGiay": 10})
     assert r.status_code == 400

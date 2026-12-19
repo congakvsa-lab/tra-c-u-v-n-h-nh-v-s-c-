@@ -212,3 +212,50 @@ class LuotXem(Base):
     __tablename__ = "luot_xem"
     su_co_id: Mapped[int] = mapped_column(ForeignKey("su_co.id", ondelete="CASCADE"), primary_key=True)
     so: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class LuotDienTap(Base):
+    """Một lượt diễn tập 7 bước (GĐ12): Học, Luyện hoặc Sát hạch. Lượt sát hạch cũ (GĐ7) được chép sang với cach_cham = "cu".
+    Chép tên người, tên kịch bản để kết quả vẫn đọc được khi kịch bản bị sửa hay xóa"""
+    __tablename__ = "luot_dien_tap"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nhan_vien_id: Mapped[int] = mapped_column(ForeignKey("nhan_vien.id"))
+    ho_ten: Mapped[str] = mapped_column(String(120))
+    cap: Mapped[str] = mapped_column(String(10))  # hoc | luyen | sat-hach
+    luc: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+    kich_ban_ma: Mapped[str] = mapped_column(String(60))
+    kich_ban_ten: Mapped[str] = mapped_column(String(300))
+    nhom: Mapped[int] = mapped_column(Integer)
+    truong_hop_id: Mapped[str] = mapped_column(String(60), default="")
+    truong_hop: Mapped[str] = mapped_column(String(300))
+    nn_chon: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    nn_dung: Mapped[bool] = mapped_column(Boolean, default=False)
+    kiem_tra: Mapped[float | None] = mapped_column(nullable=True)  # None: kịch bản chưa có mục kiểm tra
+    nguyen_nhan: Mapped[float | None] = mapped_column(nullable=True)
+    hanh_dong: Mapped[float | None] = mapped_column(nullable=True)
+    thoi_gian: Mapped[float] = mapped_column(default=0)
+    tong: Mapped[float] = mapped_column(default=0)
+    dat: Mapped[bool] = mapped_column(Boolean, default=False)
+    loi_nghiem_trong: Mapped[list] = mapped_column(JSON, default=list)
+    muc_da_kt: Mapped[list] = mapped_column(JSON, default=list)
+    nhat_ky: Mapped[list] = mapped_column(JSON, default=list)
+    bao_cao: Mapped[dict] = mapped_column(JSON, default=dict)
+    buoc_sai: Mapped[list] = mapped_column(JSON, default=list)
+    ghi_chu: Mapped[str] = mapped_column(Text, default="")
+    tong_giay: Mapped[float] = mapped_column(default=0)
+    cach_cham: Mapped[str] = mapped_column(String(5), default="moi")  # moi | cu
+    # chỉ có ở lượt chấm theo cách cũ (R12)
+    trinh_tu: Mapped[float | None] = mapped_column(nullable=True)
+    thao_tac: Mapped[float | None] = mapped_column(nullable=True)
+    phan_hoi: Mapped[float | None] = mapped_column(nullable=True)
+
+
+class LichOn(Base):
+    """Cần ôn lại (R19): mỗi người, mỗi kịch bản một dòng"""
+    __tablename__ = "lich_on"
+    __table_args__ = (UniqueConstraint("nhan_vien_id", "kich_ban_ma"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nhan_vien_id: Mapped[int] = mapped_column(ForeignKey("nhan_vien.id"))
+    kich_ban_ma: Mapped[str] = mapped_column(String(60))
+    han: Mapped[date] = mapped_column(Date)
+    lan_dat: Mapped[int] = mapped_column(Integer, default=0)

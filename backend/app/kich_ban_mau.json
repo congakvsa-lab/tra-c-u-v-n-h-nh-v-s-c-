@@ -6,7 +6,7 @@
    "nhom": 2,
    "nhaMay": "DN4",
    "nguon": "Biên bản 82/DN4_CA5 ngày 28/08/2026",
-   "thoiGianChuan": 10,
+   "thoiGianChuan": 20,
    "banDau": {
     "tt": {
      "271": "dong",
@@ -175,26 +175,19 @@
    "hanhDong": [
     {
      "id": "xac-nhan",
-     "ten": "Xác nhận sự cố, reset còi"
+     "ten": "Xác nhận sự cố, reset còi",
+     "banDau": true
     },
     {
      "id": "theo-doi-dung",
      "ten": "Theo dõi quá trình dừng tổ máy H1",
-     "ketQua": "H1 dừng hoàn toàn, các thông số dừng máy bình thường."
-    },
-    {
-     "id": "kt-bao-ve",
-     "ten": "Kiểm tra loại bảo vệ gửi cắt MC 271 (RED670, REL670, REG670)",
-     "ketQua": "RED670 tác động Trip, gửi lệnh cắt MC 271."
-    },
-    {
-     "id": "kt-rec670",
-     "ten": "Kiểm tra REC670: Trip, Retrip, TCS TC1/TC2 OP, BFP TRBU, nguồn DC, trạng thái các MC liên quan",
-     "ketQua": "REC670 báo Trip, Retrip, BFP TRBU, TCS TC1 OP, TCS TC2 OP. Nguồn DC bình thường. MC 271 chỉ thị đóng; 273, 274, 901 đã cắt."
+     "ketQua": "H1 dừng hoàn toàn, các thông số dừng máy bình thường.",
+     "banDau": true
     },
     {
      "id": "bao-cao-dau",
-     "ten": "Báo A0, A2, LĐ PXVH, PXSC, PKT, LĐ Công ty; huy động ca nghỉ hỗ trợ"
+     "ten": "Báo A0, A2, LĐ PXVH, PXSC, PKT, LĐ Công ty; huy động ca nghỉ hỗ trợ",
+     "banDau": true
     },
     {
      "id": "tt-thi-truong",
@@ -204,11 +197,6 @@
      "id": "xac-nhan-loai-tru",
      "ten": "Phối hợp PXSC xác nhận sự cố đã loại trừ, thiết bị còn lại vận hành ổn định",
      "ketQua": "Sự cố đã được loại trừ và giải phóng. MC 271 không thực hiện được lệnh cắt; 2 mạch trip TC1/TC2 báo lỗi."
-    },
-    {
-     "id": "cu-dhv",
-     "ten": "Cử 1 ĐHV LCU lên trạm kiểm tra thực tế MC 271",
-     "ketQua": "Không phát hiện rò khí; đồng hồ áp lực SF6 bình thường (màu xanh). MC 271 ở vị trí đóng."
     },
     {
      "id": "xin-co-lap",
@@ -266,14 +254,6 @@
       },
       {
        "hd": "theo-doi-dung",
-       "nguon": "mục 4.1, Bước 2"
-      },
-      {
-       "hd": "kt-bao-ve",
-       "nguon": "mục 4.1, Bước 2"
-      },
-      {
-       "hd": "kt-rec670",
        "nguon": "mục 4.1, Bước 2"
       },
       {
@@ -341,9 +321,6 @@
       "271-1",
       "271-4"
      ],
-     "ketQua": {
-      "kt-rec670": "REC670 báo Trip, Retrip, BFP TRBU. Nguồn DC bình thường. MC 271 chỉ thị đóng; 273, 274, 901 đã cắt."
-     },
      "buoc": [
       {
        "hd": "xac-nhan",
@@ -351,14 +328,6 @@
       },
       {
        "hd": "theo-doi-dung",
-       "nguon": "mục 4.2"
-      },
-      {
-       "hd": "kt-bao-ve",
-       "nguon": "mục 4.2"
-      },
-      {
-       "hd": "kt-rec670",
        "nguon": "mục 4.2"
       },
       {
@@ -452,26 +421,14 @@
        ]
       }
      ],
-     "ketQua": {
-      "cu-dhv": "Khí SF6 xì mạnh qua khớp nối và gioăng làm kín, đồng hồ áp lực SF6 đang giảm mạnh.",
-      "kt-rec670": "REC670 báo SF6 cấp 1, SF6 cấp 2 (khóa mạch đóng/cắt MC 271), Trip, Retrip, BFP TRBU. MC 271 chỉ thị đóng; 273, 274, 901 đã cắt."
-     },
      "buoc": [
       {
        "hd": "xac-nhan",
        "nguon": "mục 4.3.1, Bước 1"
       },
       {
-       "hd": "kt-rec670",
-       "nguon": "mục 4.3.1, Bước 1"
-      },
-      {
        "hd": "theo-doi-dung",
        "nguon": "mục 4.3.1, Bước 1"
-      },
-      {
-       "hd": "cu-dhv",
-       "nguon": "mục 4.3.1, Bước 2"
       },
       {
        "hd": "bao-cao-dau",
@@ -515,7 +472,117 @@
       }
      ]
     }
-   ]
+   ],
+   "mucKiemTra": [
+    {
+     "id": "bao-ve",
+     "gi": "Loại bảo vệ gửi lệnh cắt MC 271",
+     "thongSo": "Đèn, bản ghi sự kiện RED670, REL670, REG670",
+     "viTri": "Tủ bảo vệ ngăn 271 – phòng điều khiển trung tâm",
+     "phut": 2,
+     "ketQua": {
+      "th1": "RED670 tác động Trip, gửi lệnh cắt MC 271.",
+      "th2": "RED670 tác động Trip, gửi lệnh cắt MC 271.",
+      "th3-1": "RED670 tác động Trip, gửi lệnh cắt MC 271."
+     },
+     "can": [
+      "th1",
+      "th2",
+      "th3-1"
+     ]
+    },
+    {
+     "id": "rec670",
+     "gi": "Rơ-le REC670 ngăn 271",
+     "thongSo": "Tín hiệu Trip, Retrip, BFP TRBU, TCS TC1/TC2, SF6, nguồn DC",
+     "viTri": "Tủ REC670 – phòng điều khiển trung tâm",
+     "phut": 2,
+     "ketQua": {
+      "th1": "Trip, Retrip, BFP TRBU, TCS TC1 OP, TCS TC2 OP. Nguồn DC bình thường.",
+      "th2": "Trip, Retrip, BFP TRBU. Nguồn DC bình thường.",
+      "th3-1": "SF6 cấp 1, SF6 cấp 2 (khóa mạch đóng/cắt MC 271), Trip, Retrip, BFP TRBU."
+     },
+     "can": [
+      "th1",
+      "th2",
+      "th3-1"
+     ]
+    },
+    {
+     "id": "trip-coil",
+     "gi": "Mạch cuộn cắt Trip 1, Trip 2 MC 271",
+     "thongSo": "Điện trở cuộn cắt, tín hiệu TCS TC1/TC2",
+     "viTri": "Tủ máy cắt 271 tại trạm 220kV",
+     "phut": 5,
+     "ketQua": {
+      "th1": "Cả hai cuộn Trip đứt mạch.",
+      "th2": "Bình thường.",
+      "th3-1": "Bình thường."
+     },
+     "can": [
+      "th1"
+     ]
+    },
+    {
+     "id": "co-cau",
+     "gi": "Cơ cấu truyền động và tiếp điểm phụ MC 271",
+     "thongSo": "Chỉ thị vị trí, tiếp điểm phụ",
+     "viTri": "Tủ máy cắt 271 tại trạm 220kV",
+     "phut": 5,
+     "ketQua": {
+      "th1": "Bình thường.",
+      "th2": "Cơ cấu kẹt, tiếp điểm phụ không chuyển.",
+      "th3-1": "Bình thường."
+     },
+     "can": [
+      "th2"
+     ]
+    },
+    {
+     "id": "sf6",
+     "gi": "Áp suất khí SF6 MC 271",
+     "thongSo": "Đồng hồ áp lực SF6 (MPa)",
+     "viTri": "Tủ máy cắt 271 tại trạm 220kV",
+     "phut": 5,
+     "ketQua": {
+      "th1": "Bình thường, kim ở vùng xanh. MC 271 ở vị trí đóng.",
+      "th2": "Bình thường, kim ở vùng xanh. MC 271 ở vị trí đóng.",
+      "th3-1": "Giảm mạnh, khí SF6 xì qua khớp nối và gioăng làm kín."
+     },
+     "can": [
+      "th3-1"
+     ]
+    },
+    {
+     "id": "dc",
+     "gi": "Nguồn DC điều khiển MC 271",
+     "thongSo": "Điện áp DC (V), aptomat",
+     "viTri": "Tủ phân phối DC 220V",
+     "phut": 3,
+     "ketQua": {
+      "th1": "Bình thường, 220 V.",
+      "th2": "Bình thường, 220 V.",
+      "th3-1": "Bình thường, 220 V."
+     },
+     "can": []
+    }
+   ],
+   "dapAnBaoCao": {
+    "hinhThuc": [
+     "Báo cáo nhanh sự cố cho A0",
+     "Báo cáo nhanh sự cố cho A2",
+     "Báo cáo sự cố",
+     "Nhắn tin báo cáo LĐ EVNGENCO1"
+    ],
+    "tinhTrang": "Đang cách ly",
+    "khaNang": "Không khả dụng",
+    "thuTuc": [
+     "Ghi sổ nhật ký vận hành",
+     "Lập phiếu khiếm khuyết / đề nghị sửa chữa",
+     "Treo biển, khóa cách ly thiết bị",
+     "Đăng ký với điều độ khi đưa thiết bị trở lại"
+    ]
+   }
   }
  ]
 }

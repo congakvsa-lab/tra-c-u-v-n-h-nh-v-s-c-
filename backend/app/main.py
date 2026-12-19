@@ -16,8 +16,8 @@ from sqlalchemy.orm import Session
 
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, LuotXem, NhanVien, SuCo, TaiLieu, TinHieu
-from app import hoi_dap, mo_phong, sat_hach, tin_hieu
+from app.models import BaoCao, HeThong, KichBanMoPhong, LanSoan, LienDong, LuotDienTap, LuotXem, NhanVien, SuCo, TaiLieu, TinHieu
+from app import dien_tap, hoi_dap, mo_phong, sat_hach, tin_hieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -901,7 +901,7 @@ def hoi_dap_hoi(b: HoiDapIn, db: Session = Depends(get_db)):
 
 @app.get("/api/mo-phong/cai-dat")
 def xem_cai_dat_cham_diem(db: Session = Depends(get_db)):
-    return mo_phong.doc_cai_dat(db)
+    return dien_tap.doc_cai_dat(db)
 
 
 class KiemTraLDIn(BaseModel):
@@ -922,33 +922,14 @@ def kiem_tra_lien_dong(b: KiemTraLDIn, db: Session = Depends(get_db)):
     return {"viPham": mo_phong.kiem_tra_ld(rows, b.tb, b.tt, b.trangThai)}
 
 
-class ChamDiemIn(BaseModel):
-    kichBan: str
-    truongHop: str
-    nhatKy: list[dict]
-    tongGiay: float
-    coiLuc: float | None = None
-
-
-@app.post("/api/mo-phong/cham-diem")
-def cham_diem(b: ChamDiemIn, db: Session = Depends(get_db)):
-    """R12: chấm điểm một lượt tập. Đợt này không lưu kết quả."""
-    kb = mo_phong.kb_json(_kb(db, b.kichBan))
-    th = _th(kb, b.truongHop)
-    for x in b.nhatKy:
-        if x.get("loai") not in ("hd", "tt", "nn") or not isinstance(x.get("s"), (int, float)):
-            raise HTTPException(400, "Nhật ký thao tác không hợp lệ")
-    return mo_phong.cham_diem(kb, th, b.nhatKy, b.tongGiay, b.coiLuc, mo_phong.doc_cai_dat(db))
-
-
 class CaiDatChamDiemIn(BaseModel):
-    trinhTu: float
-    thaoTac: float
+    kiemTra: float
+    nguyenNhan: float
+    hanhDong: float
     thoiGian: float
     dat: float
+    truKhongThuoc: float
     truSaiTB: float
-    truBay: float
-    truNguyenNhan: float
 
 
 # --- Soạn kịch bản, nhập và xuất file (GĐ6, cần PIN) ---
@@ -1099,9 +1080,9 @@ def sua_cai_dat_cham_diem(b: CaiDatChamDiemIn, db: Session = Depends(get_db)):
     gt = b.model_dump()
     if any(v < 0 or v > 100 for v in gt.values()):
         raise HTTPException(400, "Mỗi con số phải từ 0 đến 100")
-    if abs(b.trinhTu + b.thaoTac + b.thoiGian - 100) > 1e-9:
-        raise HTTPException(400, "Trình tự + Thao tác + Thời gian phải bằng 100")
-    mo_phong.ghi_cai_dat(db, gt)
+    if abs(b.kiemTra + b.nguyenNhan + b.hanhDong + b.thoiGian - 100) > 1e-9:
+        raise HTTPException(400, "Kiểm tra + Nguyên nhân + Hành động + Thời gian phải bằng 100")
+    dien_tap.ghi_cai_dat(db, gt)
     db.commit()
     return gt
 
@@ -1132,35 +1113,91 @@ def boc_de(b: BocDeIn, db: Session = Depends(get_db)):
     kb["ten"] = "Đề sát hạch"
     kb["nguon"] = ""
     kb["truongHop"] = [{**t, "nguon": "", "buoc": [{**x, "nguon": ""} for x in t["buoc"]]} for t in kb["truongHop"]]
+    kb["truongHopBoc"] = random.choice(kb["truongHop"])["id"]
     return kb
 
 
-class NopBaiIn(ChamDiemIn):
-    nhanVien: int
+# ---------- Diễn tập 7 bước (GĐ12): bốc trường hợp, nộp lượt, lịch ôn, thông tin người tập ----------
 
-
-@app.post("/api/sat-hach/nop-bai")
-def nop_bai(b: NopBaiIn, db: Session = Depends(get_db)):
-    """Chấm điểm (R12) và lưu kết quả lượt sát hạch. Trả lại cả kịch bản đầy đủ để xem đối chiếu"""
-    nv = db.get(NhanVien, b.nhanVien)
+def _nguoi(db: Session, nv_id: int) -> NhanVien:
+    nv = db.get(NhanVien, nv_id)
     if not nv or nv.an:
-        raise HTTPException(400, "Người thi không có trong danh sách nhân viên")
+        raise HTTPException(400, "Người tập không có trong danh sách nhân viên")
+    return nv
+
+
+@app.get("/api/dien-tap/nguoi/{nv_id}")
+def dien_tap_nguoi(nv_id: int, db: Session = Depends(get_db)):
+    """Cần ôn lại, tiến độ và lần làm trước của người tập (F37)"""
+    _nguoi(db, nv_id)
+    return dien_tap.thong_tin_nguoi(db, nv_id)
+
+
+class BocTHIn(BaseModel):
+    nhanVien: int
+    kichBan: str
+    cap: Literal["luyen", "sat-hach"]
+
+
+@app.post("/api/dien-tap/boc")
+def dien_tap_boc(b: BocTHIn, db: Session = Depends(get_db)):
+    """R18: bốc trường hợp nguyên nhân cho lượt Luyện (ưu tiên trường hợp chưa làm, rồi chưa đạt)"""
+    _nguoi(db, b.nhanVien)
+    return {"truongHop": dien_tap.boc_truong_hop(db, b.nhanVien, mo_phong.kb_json(_kb(db, b.kichBan)), b.cap)}
+
+
+class NopLuotIn(BaseModel):
+    nhanVien: int
+    cap: Literal["hoc", "luyen", "sat-hach"]
+    kichBan: str
+    truongHop: str
+    nhatKy: list[dict]
+    tongGiay: float
+    baoCao: dict = {}
+
+
+LOAI_NHAT_KY = {"hd", "bo", "tt", "kt", "nn", "bc", "goi-y"}
+
+
+@app.post("/api/dien-tap/nop")
+def dien_tap_nop(b: NopLuotIn, db: Session = Depends(get_db)):
+    """R16: chấm điểm một lượt, lưu theo người; lượt Luyện cập nhật lịch ôn (R19). Trả lại kịch bản đầy đủ để đối chiếu"""
+    nv = _nguoi(db, b.nhanVien)
     k = _kb(db, b.kichBan)
     kb = mo_phong.kb_json(k)
     th = _th(kb, b.truongHop)
     for x in b.nhatKy:
-        if x.get("loai") not in ("hd", "tt", "nn") or not isinstance(x.get("s"), (int, float)):
+        if x.get("loai") not in LOAI_NHAT_KY or not isinstance(x.get("s"), (int, float)):
             raise HTTPException(400, "Nhật ký thao tác không hợp lệ")
-    kq = mo_phong.cham_diem(kb, th, b.nhatKy, b.tongGiay, b.coiLuc, mo_phong.doc_cai_dat(db))
-    r = KetQuaSatHach(
-        nhan_vien_id=nv.id, ho_ten=nv.ho_ten, luc=datetime.now(), kich_ban_ma=k.ma, kich_ban_ten=k.ten, nhom=k.nhom,
-        truong_hop=th["ten"], trinh_tu=kq["trinhTu"], thao_tac=kq["thaoTac"], thoi_gian=kq["thoiGian"], tong=kq["tong"],
-        dat=kq["dat"], phan_hoi=kq["phanHoi"], tong_giay=b.tongGiay, buoc_sai=sat_hach.buoc_sai(kq, kb, th, b.nhatKy),
-        nhat_ky=b.nhatKy,
+        if x["loai"] in ("hd", "bo") and not isinstance(x.get("hd"), str) or x["loai"] == "tt" and x.get("tt") not in ("dong", "mo"):
+            raise HTTPException(400, "Nhật ký thao tác không hợp lệ")
+    kq = dien_tap.cham_diem(kb, th, b.nhatKy, b.tongGiay, dien_tap.doc_cai_dat(db))
+    r = LuotDienTap(
+        nhan_vien_id=nv.id, ho_ten=nv.ho_ten, cap=b.cap, luc=datetime.now(), kich_ban_ma=k.ma, kich_ban_ten=k.ten, nhom=k.nhom,
+        truong_hop_id=th["id"], truong_hop=th["ten"], nn_chon=kq["nguyenNhanChon"], nn_dung=kq["nguyenNhanDung"],
+        kiem_tra=kq["kiemTra"], nguyen_nhan=kq["nguyenNhan"], hanh_dong=kq["hanhDong"], thoi_gian=kq["thoiGian"], tong=kq["tong"],
+        dat=kq["dat"], loi_nghiem_trong=kq["nghiemTrong"], muc_da_kt=kq["daKiemTra"], nhat_ky=b.nhatKy, bao_cao=b.baoCao,
+        buoc_sai=dien_tap.buoc_sai(kq), tong_giay=kq["tongGiay"], cach_cham="moi",
     )
     db.add(r)
+    if b.cap == "luyen":
+        dien_tap.cap_nhat_lich_on(db, nv.id, k.ma, kq["dat"])
     db.commit()
     return {"ketQua": kq, "kichBan": kb, "id": r.id}
+
+
+class GhiChuIn(BaseModel):
+    ghiChu: str
+
+
+@app.put("/api/dien-tap/luot/{luot_id}/ghi-chu")
+def dien_tap_ghi_chu(luot_id: int, b: GhiChuIn, db: Session = Depends(get_db)):
+    r = db.get(LuotDienTap, luot_id)
+    if not r:
+        raise HTTPException(404, "Không tìm thấy lượt diễn tập này")
+    r.ghi_chu = b.ghiChu.strip()[:2000]
+    db.commit()
+    return {"ghiChu": r.ghi_chu}
 
 
 class NhanVienIn(BaseModel):
@@ -1202,7 +1239,7 @@ def kich_ban_tu_pdf(file: UploadFile = File(...)):
 
 @bs.get("/nhan-vien")
 def ds_nhan_vien(db: Session = Depends(get_db)):
-    so = dict(db.execute(select(KetQuaSatHach.nhan_vien_id, func.count()).group_by(KetQuaSatHach.nhan_vien_id)).all())
+    so = dict(db.execute(select(LuotDienTap.nhan_vien_id, func.count()).group_by(LuotDienTap.nhan_vien_id)).all())
     rows = db.scalars(select(NhanVien).order_by(NhanVien.an, NhanVien.ho_ten)).all()
     return [_nv_json(r, so.get(r.id, 0)) for r in rows]
 
@@ -1220,31 +1257,34 @@ def sua_nhan_vien(nv_id: int, b: NhanVienIn, db: Session = Depends(get_db)):
     return _nv_json(_ghi_nv(db, b, nv))
 
 
-def _loc_kq(db: Session, nhanVien: int | None, tu: date | None, den: date | None, nhom: int | None) -> list[KetQuaSatHach]:
-    q = select(KetQuaSatHach)
+def _loc_kq(db: Session, nhanVien: int | None, tu: date | None, den: date | None, nhom: int | None,
+            cap: str | None = None) -> list[LuotDienTap]:
+    q = select(LuotDienTap)
     if nhanVien is not None:
-        q = q.where(KetQuaSatHach.nhan_vien_id == nhanVien)
+        q = q.where(LuotDienTap.nhan_vien_id == nhanVien)
     if tu:
-        q = q.where(KetQuaSatHach.luc >= datetime.combine(tu, datetime.min.time()))
+        q = q.where(LuotDienTap.luc >= datetime.combine(tu, datetime.min.time()))
     if den:
-        q = q.where(KetQuaSatHach.luc < datetime.combine(den + timedelta(days=1), datetime.min.time()))
+        q = q.where(LuotDienTap.luc < datetime.combine(den + timedelta(days=1), datetime.min.time()))
     if nhom is not None:
-        q = q.where(KetQuaSatHach.nhom == nhom)
-    return list(db.scalars(q.order_by(KetQuaSatHach.luc.desc(), KetQuaSatHach.id.desc())).all())
+        q = q.where(LuotDienTap.nhom == nhom)
+    if cap:
+        q = q.where(LuotDienTap.cap == cap)
+    return list(db.scalars(q.order_by(LuotDienTap.luc.desc(), LuotDienTap.id.desc())).all())
 
 
 @bs.get("/sat-hach")
 def tong_hop_sat_hach(nhanVien: int | None = None, tu: date | None = None, den: date | None = None, nhom: int | None = None,
-                      db: Session = Depends(get_db)):
-    return [sat_hach.json_kq(r) for r in _loc_kq(db, nhanVien, tu, den, nhom)]
+                      cap: Literal["hoc", "luyen", "sat-hach"] | None = None, db: Session = Depends(get_db)):
+    return [dien_tap.json_luot(r) for r in _loc_kq(db, nhanVien, tu, den, nhom, cap)]
 
 
 @bs.get("/sat-hach/xuat")
 def xuat_sat_hach(nhanVien: int | None = None, tu: date | None = None, den: date | None = None, nhom: int | None = None,
-                  db: Session = Depends(get_db)):
+                  cap: Literal["hoc", "luyen", "sat-hach"] | None = None, db: Session = Depends(get_db)):
     """Xuất Excel đúng các lượt theo bộ lọc đang xem"""
-    data = sat_hach.excel(_loc_kq(db, nhanVien, tu, den, nhom))
-    ten = f"sat-hach-{datetime.now():%Y%m%d}.xlsx"
+    data = sat_hach.excel(_loc_kq(db, nhanVien, tu, den, nhom, cap))
+    ten = f"dien-tap-{datetime.now():%Y%m%d}.xlsx"
     return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     headers={"Content-Disposition": f'attachment; filename="{ten}"'})
 

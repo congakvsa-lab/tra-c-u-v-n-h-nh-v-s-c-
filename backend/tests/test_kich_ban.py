@@ -41,8 +41,9 @@ def test_nhan_ban_doi_sang_272_c39(bs):
     log = [{"s": 10, "loai": "nn", "th": "th1", "text": ""}] + [
         {"s": 20 + i, "loai": "hd", "hd": b["hd"], "text": ""} if "hd" in b else {"s": 20 + i, "loai": "tt", "tb": b["tb"], "tt": b["tt"], "text": ""}
         for i, b in enumerate(th["buoc"])]
-    kq = bs.post("/api/mo-phong/cham-diem", json={"kichBan": ma, "truongHop": "th1", "nhatKy": log, "tongGiay": 60}).json()
-    assert kq["tong"] == 100
+    nv = bs.post("/api/bien-soan/nhan-vien", json={"hoTen": "Người thử"}).json()
+    kq = bs.post("/api/dien-tap/nop", json={"nhanVien": nv["id"], "cap": "hoc", "kichBan": ma, "truongHop": "th1", "nhatKy": log, "tongGiay": 60}).json()["ketQua"]
+    assert kq["hanhDong"] == 40 and kq["nguyenNhan"] == 20
     # xóa tên rồi lưu: báo thiếu tên
     r = bs.put(f"/api/bien-soan/kich-ban/{ma}", json={"kichBan": {**moi, "ten": " "}})
     assert r.status_code == 400 and "Thiếu tên kịch bản" in r.json()["detail"]

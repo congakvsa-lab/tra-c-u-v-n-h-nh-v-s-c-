@@ -1,4 +1,5 @@
-"""Mô phỏng sự cố – Đào tạo vận hành (GĐ5): nạp kịch bản mẫu, kiểm tra liên động (R11), chấm điểm (R12)"""
+"""Mô phỏng sự cố – Đào tạo vận hành (GĐ5): nạp kịch bản mẫu, kiểm tra liên động (R11), soạn kịch bản (GĐ6).
+Chấm điểm 7 bước (R16) ở app/dien_tap.py"""
 import json
 import re
 from pathlib import Path
@@ -6,15 +7,14 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import CaiDat, KichBanMoPhong
+from app.models import KichBanMoPhong
 
-CAI_DAT_MAC_DINH = {"trinhTu": 50, "thaoTac": 30, "thoiGian": 20, "dat": 80, "truSaiTB": 10, "truBay": 5, "truNguyenNhan": 10}
 NHOM_KB = {1: "Nhóm 1 – Tổ máy và hệ thống phụ trợ", 2: "Nhóm 2 – Máy biến áp và Trạm 220kV",
            3: "Nhóm 3 – Tự dùng và mất điện toàn nhà máy"}
 NHA_MAY = "Đồng Nai 4"
 
 
-# ---------- Kho kịch bản, cài đặt ----------
+# ---------- Kho kịch bản ----------
 
 def nap_kich_ban(db: Session) -> None:
     """Nạp kịch bản mẫu một lần duy nhất (sau đó soạn trong Biên soạn; xóa hết cũng không nạp lại)"""
@@ -25,20 +25,6 @@ def nap_kich_ban(db: Session) -> None:
             db.add(KichBanMoPhong(ma=kb["id"], ten=kb["ten"], nhom=kb["nhom"], nha_may=kb.get("nhaMay", "DN4"),
                                   nguon=kb.get("nguon", ""), noi_dung=kb, thu_tu=k + 1))
     set_cd(db, "kich_ban_nap", "1")
-
-
-def doc_cai_dat(db: Session) -> dict:
-    cd = db.get(CaiDat, "cham_diem")
-    gia_tri = dict(CAI_DAT_MAC_DINH)
-    if cd:
-        gia_tri.update(json.loads(cd.gia_tri))
-    return gia_tri
-
-
-def ghi_cai_dat(db: Session, gia_tri: dict) -> dict:
-    from app.logic import set_cd
-    set_cd(db, "cham_diem", json.dumps(gia_tri))
-    return gia_tri
 
 
 def kb_json(k: KichBanMoPhong) -> dict:
@@ -106,52 +92,6 @@ def kiem_tra_ld(rows: list[dict], tb: str, tt: str, st: dict) -> str | None:
         if not co_nhom_dat:
             return loi_doc(loi_dau)
     return None
-
-
-# ---------- Chấm điểm (R12) ----------
-
-def _lcs(a: list, b: list) -> int:
-    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
-    for i in range(1, len(a) + 1):
-        for j in range(1, len(b) + 1):
-            d[i][j] = d[i - 1][j - 1] + 1 if a[i - 1] == b[j - 1] else max(d[i - 1][j], d[i][j - 1])
-    return d[len(a)][len(b)]
-
-
-def cham_diem(kb: dict, th: dict, log: list[dict], tong_giay: float, coi_luc: float | None, cd: dict) -> dict:
-    bay_ids = {h["id"] for h in kb["hanhDong"] if h.get("bay")}
-    ten_hd = {h["id"]: h["ten"] for h in kb["hanhDong"]}
-    hd_chuan = [b["hd"] for b in th["buoc"] if "hd" in b]
-    hd_lam = [x["hd"] for x in log if x["loai"] == "hd" and x["hd"] not in bay_ids]
-    bay = [ten_hd.get(x["hd"], x["hd"]) for x in log if x["loai"] == "hd" and x["hd"] in bay_ids]
-    tt_chuan = [f'{b["tb"]}:{b["tt"]}' for b in th["buoc"] if "tb" in b]
-    tt_log = [x for x in log if x["loai"] == "tt"]
-    tt_lam = [f'{x["tb"]}:{x["tt"]}' for x in tt_log]
-    sai_tb = [x for x in tt_log if f'{x["tb"]}:{x["tt"]}' not in set(tt_chuan) or x.get("viPham")]
-    nn = [x["th"] for x in log if x["loai"] == "nn"]
-    th_chon = next((x for x in kb["truongHop"] if nn and x["id"] == nn[-1]), None)
-    nn_dung = bool(th_chon) and th_chon["nhomTH"] == th["nhomTH"]
-
-    buoc_dung = _lcs(hd_lam, hd_chuan)
-    tt_dung = _lcs(tt_lam, tt_chuan)
-    trinh_tu = max(0.0, cd["trinhTu"] * (buoc_dung / len(hd_chuan) if hd_chuan else 1)
-                   - cd["truBay"] * len(bay) - (0 if nn_dung else cd["truNguyenNhan"]))
-    thao_tac = max(0.0, cd["thaoTac"] * (tt_dung / len(tt_chuan) if tt_chuan else 1) - cd["truSaiTB"] * len(sai_tb))
-    chuan = kb["thoiGianChuan"] * 60
-    thoi_gian = cd["thoiGian"] if tong_giay <= chuan else max(0.0, cd["thoiGian"] * (1 - (tong_giay - chuan) / chuan))
-
-    def r(x: float) -> float:
-        return round(x * 10) / 10
-
-    tong = r(trinh_tu + thao_tac + thoi_gian)
-    dau_tien = log[0]["s"] if log else None
-    return {
-        "trinhTu": r(trinh_tu), "thaoTac": r(thao_tac), "thoiGian": r(thoi_gian), "tong": tong, "dat": tong >= cd["dat"],
-        "buocDung": buoc_dung, "buocChuan": len(hd_chuan), "ttDung": tt_dung, "ttChuan": len(tt_chuan),
-        "bay": bay, "saiTB": sai_tb, "nguyenNhanDung": nn_dung, "nguyenNhanChon": th_chon["ten"] if th_chon else None,
-        "phanHoi": max(0, dau_tien - coi_luc) if coi_luc is not None and dau_tien is not None else None,
-        "tongGiay": tong_giay, "datTu": cd["dat"],
-    }
 
 
 # ---------- Soạn kịch bản, nhập và xuất file (GĐ6) ----------
@@ -353,6 +293,8 @@ def chuan_hoa(kb) -> tuple[dict, list[str]]:
     sach = {"ten": ten, "nhom": nhom, "nhaMay": "DN4", "nguon": _chu(kb.get("nguon")), "thoiGianChuan": tg,
             "banDau": ban_dau, "thongSo": thong_so, "dienBien": dien_bien(kb.get("dienBien"), "Diễn biến chung"),
             "hanhDong": hanh_dong, "truongHop": truong_hop}
+    from app.dien_tap import chuan_hoa_them
+    chuan_hoa_them(kb, sach, loi, THIET_BI)
     return sach, loi
 
 
