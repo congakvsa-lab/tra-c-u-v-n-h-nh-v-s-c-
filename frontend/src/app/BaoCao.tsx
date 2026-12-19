@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
@@ -147,14 +147,9 @@ export function BaoCao() {
           {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
         </InputGroup>
         <div className="grid grid-cols-2 gap-2">
-          <NativeSelect className="w-full" aria-label="Thời gian" value={locThoiGian} onChange={(e) => setLocThoiGian(e.target.value)}>
-            <NativeSelectOption value="">Mọi thời gian</NativeSelectOption>
-            {thoiGian.map((n) => (
-              <NativeSelectOptGroup key={n.nam} label={`Năm ${n.nam}`}>
-                <NativeSelectOption value={n.nam}>Cả năm {n.nam}</NativeSelectOption>
-                {n.thang.map((t) => <NativeSelectOption key={t} value={`${n.nam}-${t}`}>Tháng {t}/{n.nam}</NativeSelectOption>)}
-              </NativeSelectOptGroup>
-            ))}
+          <NativeSelect className="w-full" aria-label="Năm" value={locThoiGian} onChange={(e) => setLocThoiGian(e.target.value)}>
+            <NativeSelectOption value="">Mọi năm</NativeSelectOption>
+            {thoiGian.map((n) => <NativeSelectOption key={n.nam} value={n.nam}>Năm {n.nam}</NativeSelectOption>)}
           </NativeSelect>
           <NativeSelect className="w-full" aria-label="Phân hệ" value={locPhanHe} onChange={(e) => setLocPhanHe(e.target.value)}>
             <NativeSelectOption value="">Mọi phân hệ</NativeSelectOption>
