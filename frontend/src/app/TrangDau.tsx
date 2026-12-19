@@ -1,11 +1,12 @@
 // Trang đầu của trang Tra cứu (khi chưa chọn sự cố hay tín hiệu):
 // thẻ theo mức có số, "Xem gần đây" (nhớ trên máy này), "Mới duyệt"; mỗi danh sách có "Xem tất cả".
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { ArrowLeft, ChevronRight, CircleStop, Clock, Flame, MousePointerClick, OctagonAlert, PauseCircle, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { IncidentRow } from "./common"
-import { docDemXem, docXem } from "./store"
+import { docXem } from "./store"
+import { api } from "./api"
 import { MUC_LABEL, type Incident, type Muc } from "./types"
 
 /** Màu ba thẻ mức: đỏ, cam, vàng (chấm màu trước mỗi sự cố trong danh sách dùng cùng màu) */
@@ -135,12 +136,13 @@ export function TrangDau({ ds, onPick, dayDu, phanHe, ten }: { ds: Incident[]; o
   )
 }
 
-/** Khung phải của một phân hệ khi chưa chọn sự cố: câu hướng dẫn và 5 sự cố hay xem nhất của phân hệ (đếm trên máy này) */
+/** Khung phải của một phân hệ khi chưa chọn sự cố: câu hướng dẫn và 5 sự cố hay xem nhất của phân hệ (đếm chung mọi người dùng);
+ * chưa có lượt xem nào thì hiện các sự cố Khẩn cấp của phân hệ */
 function TrangPhanHe({ ten, ds, onPick }: { ten: string; ds: Incident[]; onPick: (i: Incident) => void }) {
-  const hay = useMemo(() => {
-    const dem = docDemXem()
-    return ds.filter((i) => dem[i.id]).map((i) => ({ i, n: dem[i.id] })).sort((a, b) => b.n - a.n).slice(0, 5)
-  }, [ds])
+  const [dem, setDem] = useState<Record<string, number> | null>(null)
+  useEffect(() => { api<Record<string, number>>("/luot-xem").then(setDem).catch(() => setDem({})) }, [])
+  const hay = useMemo(() => !dem ? [] : ds.filter((i) => dem[i.id]).map((i) => ({ i, n: dem[i.id] })).sort((a, b) => b.n - a.n).slice(0, 5), [ds, dem])
+  const khanCap = ds.filter((i) => i.muc === "khan-cap").sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
@@ -150,11 +152,15 @@ function TrangPhanHe({ ten, ds, onPick }: { ten: string; ds: Incident[]; onPick:
           <p className="text-[13.5px] text-[#334155]">Chi tiết hiện ở đây: dấu hiệu nhận biết, nguyên nhân, các bước xử lý và tín hiệu liên quan.</p>
         </div>
       </div>
-      <Khoi icon={<Flame className="size-4 text-[#EA580C]" />} tieuDe={`Hay xem nhất trong ${ten.toLowerCase()}`}>
-        {hay.length ? (
-          <div className="bg-card divide-y rounded-xl border">{hay.map(({ i, n }) => <Dong key={i.id} i={i} phai={`${n} lần`} onPick={onPick} />)}</div>
-        ) : <p className="bg-card rounded-xl border px-3 py-2.5 text-[13.5px] text-[#64748B]">Chưa mở sự cố nào của {ten.toLowerCase()} trên máy này.</p>}
-      </Khoi>
+      {!dem ? null : hay.length ? (
+        <Khoi icon={<Flame className="size-4 text-[#EA580C]" />} tieuDe={`Hay xem nhất trong ${ten.toLowerCase()}`} phu="mọi người dùng">
+          <div className="bg-card divide-y rounded-xl border">{hay.map(({ i, n }) => <Dong key={i.id} i={i} phai={`${n} lượt xem`} onPick={onPick} />)}</div>
+        </Khoi>
+      ) : khanCap.length ? (
+        <Khoi icon={<OctagonAlert className="size-4 text-[#DC2626]" />} tieuDe={`Sự cố khẩn cấp của ${ten.toLowerCase()} (${khanCap.length})`}>
+          <div className="bg-card divide-y rounded-xl border">{khanCap.map((i) => <Dong key={i.id} i={i} phai={`Điều ${i.dieu}`} onPick={onPick} />)}</div>
+        </Khoi>
+      ) : null}
     </div>
   )
 }

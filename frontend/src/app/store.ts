@@ -57,7 +57,10 @@ export function useTraCuu() {
 }
 
 /** Nhớ sự cố đang mở để tải lại trang vẫn đúng */
-export const pick = (id: number) => { sessionStorage.setItem("su-co-dang-mo", String(id)); ghiXem(id); set({ id, th: null }) }
+export const pick = (id: number) => {
+  sessionStorage.setItem("su-co-dang-mo", String(id)); ghiXem(id); set({ id, th: null })
+  void api(`/su-co/${id}/xem`, { method: "POST" }).catch(() => { /* không có mạng: bỏ qua lượt đếm */ })
+}
 /** Bỏ chọn sự cố (và tín hiệu) đang xem: khung phải trở về trang đầu */
 export const unpick = () => { sessionStorage.removeItem("su-co-dang-mo"); set({ id: null, th: null }) }
 
@@ -70,15 +73,7 @@ export function docXem(): DaXem[] {
 function ghiXem(id: number) {
   try {
     localStorage.setItem(KHOA_XEM, JSON.stringify([{ id, luc: Date.now() }, ...docXem().filter((x) => x.id !== id)].slice(0, 8)))
-    const dem = docDemXem()
-    dem[id] = (dem[id] ?? 0) + 1
-    localStorage.setItem(KHOA_DEM, JSON.stringify(dem))
   } catch { /* bộ nhớ đầy: bỏ qua */ }
-}
-/** Số lần mở từng sự cố trên máy này (cho "Hay xem nhất") */
-const KHOA_DEM = "xem-dem"
-export function docDemXem(): Record<number, number> {
-  try { return JSON.parse(localStorage.getItem(KHOA_DEM) ?? "{}") as Record<number, number> } catch { return {} }
 }
 /** Bấm "Tra cứu" trên menu: xóa ô tìm, bỏ sự cố đang xem, cột trái hiện các phân hệ, con trỏ vào ô tìm */
 export const veTongQuan = () => {

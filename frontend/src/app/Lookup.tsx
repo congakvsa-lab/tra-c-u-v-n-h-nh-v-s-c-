@@ -238,17 +238,6 @@ export function Lookup({ variant }: ScreenProps) {
     left = (
       <>
         <div className="flex flex-col gap-2">
-          <h2 className="flex items-center gap-1.5 text-lg font-bold text-foreground">
-            {tenNhom}
-            {tongCacHe > dsNhom.length && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button type="button" aria-label="Vì sao tổng các hệ thống lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#0284C7]"><Info className="size-4" /></button>
-                </TooltipTrigger>
-                <TooltipContent className="max-w-xs">Một số sự cố thuộc hai hệ thống (ví dụ vừa Máy phát vừa Kích từ) nên được đếm ở cả hai: tổng các hệ thống ({tongCacHe}) lớn hơn số sự cố của {tenNhom.toLowerCase()} ({dsNhom.length}).</TooltipContent>
-              </Tooltip>
-            )}
-          </h2>
           <div className="flex flex-wrap gap-1" role="group" aria-label="Lọc theo mức sự cố">
             {LOC.map((l) => (
               <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
@@ -264,7 +253,7 @@ export function Lookup({ variant }: ScreenProps) {
           <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
             {systems.map((h) => (
               <AccordionItem key={h.id} value={String(h.id)} className="px-3">
-                <AccordionTrigger className="text-[15px] text-foreground [&_svg]:text-foreground"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-foreground">{h.list.length}</Badge></span></AccordionTrigger>
+                <AccordionTrigger className="text-[15px] text-foreground [&_svg]:text-foreground"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-foreground min-w-9 justify-center tabular-nums">{h.list.length}</Badge></span></AccordionTrigger>
                 <AccordionContent><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
               </AccordionItem>
             ))}
@@ -293,6 +282,19 @@ export function Lookup({ variant }: ScreenProps) {
       <SyncBar />
       <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,960px)]">
         <div className="flex flex-col gap-3">
+          {s.data && !s.tongQuan && (
+            <h2 className="flex items-center gap-1.5 text-[20px] font-bold text-foreground">
+              {tenNhom} <span className="text-[15px] font-normal text-[#64748B]">· {dsNhom.length} sự cố</span>
+              {tongCacHe > dsNhom.length && (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button type="button" aria-label="Vì sao tổng các hệ thống lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#0284C7]"><Info className="size-4" /></button>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">Một số sự cố thuộc hai hệ thống (ví dụ vừa Máy phát vừa Kích từ) nên được đếm ở cả hai: tổng các hệ thống ({tongCacHe}) lớn hơn số sự cố của {tenNhom.toLowerCase()} ({dsNhom.length}).</TooltipContent>
+                </Tooltip>
+              )}
+            </h2>
+          )}
           <SearchBox />
           {left}
         </div>

@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, NhanVien, SuCo, TaiLieu, TinHieu
+from app.models import BaoCao, HeThong, KetQuaSatHach, KichBanMoPhong, LanSoan, LienDong, LuotXem, NhanVien, SuCo, TaiLieu, TinHieu
 from app import hoi_dap, mo_phong, sat_hach, tin_hieu
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
@@ -630,6 +630,24 @@ def tin_hieu_su_co(sid: int, db: Session = Depends(get_db)):
     if not sc:
         raise HTTPException(404, "Không tìm thấy sự cố.")
     return {"ketQua": tin_hieu.lien_quan(db, sc.ten, sc.tin_hieu, sc.hien_tuong)}
+
+
+@app.post("/api/su-co/{sid}/xem")
+def ghi_luot_xem(sid: int, db: Session = Depends(get_db)):
+    """Cộng một lần mở sự cố (đếm chung mọi người dùng, cho "Hay xem nhất")"""
+    if not db.get(SuCo, sid):
+        raise HTTPException(404, "Không tìm thấy sự cố.")
+    lx = db.get(LuotXem, sid) or LuotXem(su_co_id=sid, so=0)
+    lx.so += 1
+    db.add(lx)
+    db.commit()
+    return {"so": lx.so}
+
+
+@app.get("/api/luot-xem")
+def luot_xem(db: Session = Depends(get_db)):
+    """Số lần mở từng sự cố: {id: số lần}"""
+    return {str(x.su_co_id): x.so for x in db.scalars(select(LuotXem))}
 
 
 @app.get("/api/tin-hieu/tim")

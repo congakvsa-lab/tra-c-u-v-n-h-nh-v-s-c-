@@ -204,3 +204,10 @@ class KetQuaSatHach(Base):
     tong_giay: Mapped[float] = mapped_column(default=0)
     buoc_sai: Mapped[list] = mapped_column(JSON, default=list)
     nhat_ky: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class LuotXem(Base):
+    """Số lần mở từng sự cố ở trang tra cứu, đếm chung mọi người dùng (cho "Hay xem nhất")"""
+    __tablename__ = "luot_xem"
+    su_co_id: Mapped[int] = mapped_column(ForeignKey("su_co.id", ondelete="CASCADE"), primary_key=True)
+    so: Mapped[int] = mapped_column(Integer, default=0)

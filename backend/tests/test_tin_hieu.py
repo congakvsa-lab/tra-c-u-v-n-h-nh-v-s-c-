@@ -253,3 +253,11 @@ def test_tin_hieu_lien_quan_cua_su_co(client):
         kq = tin_hieu.lien_quan(db, "Bảo vệ so lệch", ["U1 Q9Z GEN DIFF ACTION"], ["Có mã Q9Z2 trên màn hình"])
     assert sorted(x["ma"] for x in kq) == ["Q9Z1", "Q9Z2"] and kq[0]["tenBang"] == "TRIP tổ máy – Đồng Nai 4"
     assert client.get("/api/su-co/999999/tin-hieu").status_code == 404
+
+
+def test_luot_xem_dem_chung(client, gd1):
+    sid = next(iter(gd1.values()))
+    assert client.post(f"/api/su-co/{sid}/xem").json() == {"so": 1}
+    assert client.post(f"/api/su-co/{sid}/xem").json() == {"so": 2}
+    assert client.get("/api/luot-xem").json() == {str(sid): 2}
+    assert client.post("/api/su-co/999999/xem").status_code == 404
