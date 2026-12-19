@@ -408,7 +408,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               <div className="space-y-4">
                 <Card className="gap-3">
                   <CardHeader><CardTitle className={TIEU_DE}>Nhật ký thao tác</CardTitle></CardHeader>
-                  <CardContent className="max-h-72 space-y-1 overflow-auto text-[13px]">
+                  <CardContent className="space-y-1 text-[13px]">
                     {!p.log.length && <p className="text-muted-foreground">Chưa có thao tác.</p>}
                     {[...p.log].reverse().map((x, i) => (
                       <p key={i} className={cn(x.loai === "tt" && x.viPham && "text-red-700")}>
