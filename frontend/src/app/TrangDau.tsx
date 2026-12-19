@@ -15,7 +15,7 @@ const THE: { muc: Muc; icon: typeof OctagonAlert; mau: string }[] = [
   { muc: "dung-may", icon: CircleStop, mau: "border-[#F5A524] bg-[#FFF4E5] text-[#C2410C] hover:border-[#EA580C]" },
   { muc: "khong-tai", icon: PauseCircle, mau: "border-[#FCD34D] bg-[#FFFBEB] text-[#B45309] hover:border-[#F59E0B]" },
 ]
-export const CHAM: Record<Muc, string> = { "khan-cap": "bg-[#DC2626]", "dung-may": "bg-[#EA580C]", "khong-tai": "bg-[#EAB308]", "bao-dong": "bg-[#94A3B8]" }
+export const CHAM: Record<Muc, string> = { "khan-cap": "bg-[#DC2626]", "dung-may": "bg-[#EA580C]", "khong-tai": "bg-[#EAB308]", "bao-dong": "bg-[#60A5FA]" }
 
 /** "2 giờ trước", "hôm qua", hoặc ngày */
 function luc(t: number) {
@@ -154,7 +154,11 @@ function TrangPhanHe({ ten, ds, onPick }: { ten: string; ds: Incident[]; onPick:
       </div>
       {!dem ? null : hay.length ? (
         <Khoi icon={<Flame className="size-4 text-[#EA580C]" />} tieuDe={`Hay xem nhất trong ${ten.toLowerCase()}`} phu="mọi người dùng">
-          <div className="bg-card divide-y rounded-xl border">{hay.map(({ i, n }) => <Dong key={i.id} i={i} phai={`${n} lượt xem`} onPick={onPick} />)}</div>
+          <div className="bg-card divide-y rounded-xl border">
+            {hay.map(({ i, n }) => <Dong key={i.id} i={i} phai={n >= 5 ? `${n} lượt xem` : `Điều ${i.dieu}`} onPick={onPick} />)}
+            {/* chưa đủ 5 sự cố hay xem: thêm sự cố Khẩn cấp của phân hệ cho đủ */}
+            {khanCap.filter((i) => !hay.some((h) => h.i.id === i.id)).slice(0, 5 - hay.length).map((i) => <Dong key={i.id} i={i} phai={`Khẩn cấp · Điều ${i.dieu}`} onPick={onPick} />)}
+          </div>
         </Khoi>
       ) : khanCap.length ? (
         <Khoi icon={<OctagonAlert className="size-4 text-[#DC2626]" />} tieuDe={`Sự cố khẩn cấp của ${ten.toLowerCase()} (${khanCap.length})`}>

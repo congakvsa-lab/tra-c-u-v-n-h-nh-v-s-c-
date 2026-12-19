@@ -241,10 +241,10 @@ export function Lookup({ variant }: ScreenProps) {
           <div className="flex flex-wrap gap-1" role="group" aria-label="Lọc theo mức sự cố">
             {LOC.map((l) => (
               <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
-                className={cn("h-auto gap-1 rounded-full px-2 py-1 text-[12.5px]", s.loc !== l.id && "text-foreground")} onClick={() => doiNguCanh(s.toMay, l.id)}>
+                className={cn("h-auto gap-1 rounded-full px-2 py-1 text-[12px]", s.loc !== l.id && "text-foreground")} onClick={() => doiNguCanh(s.toMay, l.id)}>
                 {l.id !== "tat-ca" && <span className={cn("size-2 rounded-full", CHAM[l.id], s.loc === l.id && "ring-2 ring-white/70")} />}
                 {l.label}
-                <span className={cn("tabular-nums", s.loc === l.id ? "opacity-90" : "text-[#64748B]")}>{l.id === "tat-ca" ? dsNhom.length : dsNhom.filter((i) => i.muc === l.id).length}</span>
+                {l.id !== "tat-ca" && <span className={cn("tabular-nums", s.loc === l.id ? "opacity-90" : "text-[#64748B]")}>{dsNhom.filter((i) => i.muc === l.id).length}</span>}
               </Button>
             ))}
           </div>
@@ -280,7 +280,7 @@ export function Lookup({ variant }: ScreenProps) {
   return (
     <div className="flex flex-col gap-3">
       <SyncBar />
-      <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,960px)]">
+      <div className="grid gap-6 lg:grid-cols-[470px_minmax(0,960px)]">
         <div className="flex flex-col gap-3">
           {s.data && !s.tongQuan && (
             <h2 className="flex items-center gap-1.5 text-[20px] font-bold text-foreground">
