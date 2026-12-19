@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem thử – Học rơ le 87G</title>
+<style>
+  :root{
+    --nav:#0D3A9C; --nav2:#0A2F85; --pri:#1D4ED8; --pri2:#2563EB; --bg:#EEF3FB; --card:#fff;
+    --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --red:#DC2626; --red-l:#FEE2E2; --amber:#F59E0B; --amber-l:#FEF3C7;
+    --green:#15803D; --green-l:#DCFCE7; --blue-l:#DBEAFE;
+    --z87g:#2563EB; --z87t:#0D9488; --z87gt:#9333EA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Roboto,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+  .mono{font-family:"JetBrains Mono",Consolas,monospace}
+  header{background:linear-gradient(90deg,var(--nav),var(--nav2));color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  header .sub{opacity:.8;font-size:13px}
+  header .sp{flex:1}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+  .b-amber{background:var(--amber-l);color:#78350F}
+  .b-red{background:var(--red-l);color:#991B1B}
+  .b-green{background:var(--green-l);color:#166534}
+  .b-grey{background:#F1F5F9;color:#475569}
+  .b-blue{background:var(--blue-l);color:var(--pri)}
+  .b-redsolid{background:var(--red);color:#fff}
+  main{padding:16px 20px;display:grid;gap:14px;max-width:1500px;margin:0 auto}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .tile .k{color:var(--muted);font-size:12px}
+  .tile .v{font-size:22px;font-weight:600;color:var(--pri)}
+  .tile .v small{font-size:13px;font-weight:500;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:minmax(420px,5fr) 7fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:0}
+  .card-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .card-h h2{font-size:15px;margin:0;font-weight:600}
+  .card-b{padding:12px 14px}
+  .faults{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .fbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;text-align:left;cursor:pointer;font:inherit;font-size:13px}
+  .fbtn:hover{border-color:var(--pri2)}
+  .fbtn.on{border-color:var(--red);background:#FFF5F5}
+  .fbtn b{display:block;font-weight:500}
+  .fbtn span{color:var(--muted);font-size:12px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  label.sl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  input[type=range]{width:160px}
+  button.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+  button.btn:hover:not(:disabled){border-color:var(--pri2)}
+  button.btn:disabled{opacity:.45;cursor:not-allowed}
+  button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+  button.pri:hover:not(:disabled){background:var(--pri2)}
+  .tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line)}
+  .tab{border:0;background:none;font:inherit;padding:10px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
+  .tab.on{color:var(--pri);border-bottom-color:var(--pri);font-weight:500}
+  .pane{display:none;padding:12px 14px}
+  .pane.on{display:block}
+  .explain{background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.55}
+  .explain b{color:var(--ink)}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+  .chip:hover:not(:disabled){border-color:var(--pri2)}
+  .chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+  .chip:disabled{color:#94A3B8;background:#F8FAFC;cursor:not-allowed}
+  .chip small{font-size:11px;opacity:.8;margin-left:4px}
+  .chip .n{display:inline-block;min-width:18px;text-align:center;margin-left:6px;padding:0 5px;border-radius:999px;background:#F1F5F9;color:#475569;font-size:11px}
+  .chip.on .n{background:rgba(255,255,255,.25);color:#fff}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{border:0;background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--blue-l);color:var(--pri);font-weight:600}
+  .lbl{color:var(--muted);font-size:13px}
+  .ann{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .lamp{border:1px solid var(--line);border-radius:6px;padding:10px 6px;text-align:center;font-size:11px;font-weight:600;background:#F8FAFC;color:#475569;min-height:48px;display:flex;align-items:center;justify-content:center}
+  .lamp.red{background:var(--red);color:#fff;border-color:var(--red)}
+  .lamp.amber{background:var(--amber);color:#111;border-color:var(--amber)}
+  .lamp.blink{animation:bl 0.8s steps(1) infinite}
+  @keyframes bl{50%{opacity:.35}}
+  table{border-collapse:collapse;width:100%}
+  .inj{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .inj h3{margin:0 0 8px;font-size:14px;font-weight:600}
+  .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px}
+  .sets label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#334155}
+  .sets input{width:72px;padding:4px 6px;border:1px solid #CBD5E1;border-radius:6px;font:inherit;text-align:right;background:#FFFBEB}
+  .sets input.doi{border-color:#D97706;background:#FEF3C7}
+  .bom{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:4px}
+  .bom label{font-size:13px;color:#334155;display:block}
+  .bom input[type=range]{width:100%}
+  .bom select{font:inherit;padding:4px 6px;border:1px solid #CBD5E1;border-radius:6px}
+  .kq{margin-top:10px;padding:8px 10px;border-radius:8px;background:#F8FAFC;font-size:13px}
+  .diem td,.diem th{padding:5px 8px;border-bottom:1px solid var(--line);font-size:13px;text-align:left}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);font-size:13px}
+  th{color:var(--muted);font-weight:500;background:#F8FAFC}
+  .log{max-height:220px;overflow:auto}
+  svg text{font-family:Roboto,"Segoe UI",Arial,sans-serif}
+  .fpt{cursor:pointer}
+  .fpt:hover circle{stroke-width:3}
+  .note{color:var(--muted);font-size:12px}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:14px;height:0;border-top:2px dashed;vertical-align:middle;margin-right:4px}
+  @media (max-width:1100px){.grid2{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.ann{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Học rơ le · 87G – So lệch máy phát</h1>
+    <div class="sub">Khối H1 – MBA T1 · Đồng Nai 4 · REG670 tủ RJ1A</div>
+  </div>
+  <div class="sp"></div>
+  <span class="badge b-amber">Bản xem thử · trị số từ biên bản thí nghiệm 16/02/2012</span>
+  <span id="hdrState" class="badge b-green">Bình thường</span>
+</header>
+
+<main>
+  <section class="card"><div class="card-b row" style="gap:8px">
+    <span class="lbl">Bảo vệ:</span><div class="row" id="bvList" style="gap:6px"></div>
+    <div style="flex:1"></div>
+    <span class="lbl">Đơn vị dòng điện:</span>
+    <div class="seg" id="dvSeg"><button data-v="pu" class="on">× In</button><button data-v="so">Ampe sơ cấp</button><button data-v="th">Ampe thứ cấp</button></div>
+  </div></section>
+  <div class="tiles">
+    <div class="tile"><div class="k">Rơ le 87 tác động</div><div class="v" id="tRelay">– <small>ms</small></div></div>
+    <div class="tile"><div class="k">MC đầu cực 901 cắt <span class="note">(minh họa)</span></div><div class="v" id="tCB">– <small>ms</small></div></div>
+    <div class="tile"><div class="k">MC kích từ cắt <span class="note">(minh họa)</span></div><div class="v" id="tFCB">– <small>ms</small></div></div>
+    <div class="tile"><div class="k">Tổng thời gian loại trừ sự cố</div><div class="v" id="tTot">– <small>ms</small></div></div>
+  </div>
+
+  <div class="grid2">
+    <!-- Sơ đồ -->
+    <section class="card">
+      <div class="card-h"><h2>Sơ đồ một sợi và vùng bảo vệ</h2><div class="sp" style="flex:1"></div><span id="lock86" class="badge b-grey">86 bình thường</span></div>
+      <div class="card-b" style="padding-bottom:4px">
+        <svg id="sld" viewBox="0 -64 560 664" width="100%" style="max-height:664px"></svg>
+        <div class="legend">
+          <span><i style="border-color:var(--z87g)"></i>Vùng 87G</span>
+          <span><i style="border-color:var(--z87t)"></i>Vùng 87T</span>
+          <span><i style="border-color:var(--z87gt)"></i>Vùng 87GT (hệ II)</span>
+          <span><span style="color:var(--red);font-weight:700">⚡</span> Bấm điểm đỏ để tạo sự cố</span>
+          <span><b style="color:#1D4ED8">Số xanh</b>: dòng sơ cấp qua CT khi sự cố · <b style="color:#9A3412">số cam</b>: dòng thứ cấp bơm vào rơ le</span>
+        </div>
+      </div>
+      <div class="card-b" style="border-top:1px solid var(--line)">
+        <div class="faults" id="faults"></div>
+        <div class="row" style="margin-top:10px">
+          <label class="sl">Mức dòng sự cố <input type="range" id="kSl" min="0.5" max="2" step="0.1" value="1"><span id="kVal" class="mono">1,0×</span></label>
+          <div style="flex:1"></div>
+          <button class="btn" id="btnClear">Xóa sự cố</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bên phải -->
+    <section class="card">
+      <div class="tabs">
+        <button class="tab on" data-t="ch">Đặc tính so lệch</button>
+        <button class="tab" data-t="vec">Véc tơ dòng điện</button>
+        <button class="tab" data-t="neg">Thứ tự nghịch</button>
+        <button class="tab" data-t="ann">Bảng tín hiệu</button>
+        <button class="tab" data-t="set">Trị số chỉnh định</button>
+      </div>
+
+      <div class="pane on" id="p-ch">
+        <div class="row" style="margin-bottom:8px">
+          <span id="chState" class="badge b-grey">Chưa có sự cố</span>
+          <span class="note" id="chVals"></span>
+          <div style="flex:1"></div>
+          <span class="note">Kéo điểm vàng để khám phá vùng hãm / vùng cắt</span>
+        </div>
+        <svg id="chart" viewBox="0 0 640 396" width="100%"></svg>
+        <div class="explain" id="chExplain" style="margin-top:8px"></div>
+
+        <div class="inj">
+          <div class="row"><h3 id="tdSets">Trị số chỉnh định 87G (sửa để thử, không lưu)</h3><div style="flex:1"></div><button class="btn" id="btnGoc">Về số chỉnh định thật</button></div>
+          <div class="sets" id="sets"></div>
+          <div class="note" style="margin-top:6px">Ô viền cam là số bạn đã sửa. Đồ thị, bảng điểm và kết quả các điểm sự cố đều tính lại theo số mới.</div>
+        </div>
+
+        <div class="inj">
+          <div class="row"><h3>Bơm dòng thử vào rơ le <span id="tenBom">87G</span></h3><div style="flex:1"></div>
+            <select id="selRL" style="display:none"><option value="g">87G – so lệch máy phát (RJ1A)</option><option value="t">87T – so lệch MBA T1 (RJ1A)</option></select></div>
+          <div class="bom">
+            <label><span id="lbN">Dòng phía trung tính máy phát</span>: <b class="mono" id="vN">1,00 × In</b>
+              <input type="range" id="slN" min="0" max="6" step="0.01" value="1"></label>
+            <label><span id="lbT">Dòng phía đầu cực máy phát</span>: <b class="mono" id="vT">1,00 × In</b>
+              <input type="range" id="slT" min="0" max="6" step="0.01" value="1"></label>
+            <label>Chiều hai dòng điện
+              <select id="selG"><option value="180">Ngược chiều – dòng xuyên qua (sự cố ngoài vùng)</option><option value="0">Cùng chiều – cùng chảy vào vùng bảo vệ (sự cố trong vùng)</option></select></label>
+            <div style="display:flex;align-items:end;gap:8px"><button class="btn pri" id="btnBom">Bơm dòng</button><button class="btn" id="btnBoBom">Thôi bơm</button></div>
+          </div>
+          <div class="kq" id="kqBom">Kéo hai thanh rồi bấm <b>Bơm dòng</b>: chấm vàng trên đồ thị sẽ nhảy đến điểm làm việc.</div>
+          <div class="note" style="margin-top:6px">Điểm làm việc rơi vào vùng cắt thì rơ le tác động, rơ le 86 khóa và các máy cắt trên sơ đồ lần lượt mở ra. Đang bơm mà kéo thanh vào vùng cắt cũng vậy. Mỗi lần bấm <b>Bơm dòng</b> là một lần thử mới: máy cắt đóng lại, nhật ký cũ được xóa.</div>
+          <div class="note" style="margin-top:6px">Cách tính: dòng so lệch Id = độ lớn tổng hai dòng (ngược chiều thì trừ nhau, cùng chiều thì cộng). Dòng hãm Ibias = dòng lớn hơn trong hai dòng (đúng theo tài liệu REG670, công thức 2, và khớp các điểm thí nghiệm trong biên bản 16/02/2012).</div>
+        </div>
+
+        <div class="inj">
+          <h3>Các điểm gãy của đặc tính</h3>
+          <table class="diem"><thead><tr><th>Điểm</th><th>Dòng hãm Ibias</th><th>Dòng so lệch Id</th></tr></thead><tbody id="diem"></tbody></table>
+        </div>
+      </div>
+
+      <div class="pane" id="p-vec">
+        <div style="display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start">
+          <svg id="vec" viewBox="0 0 340 300" width="100%"></svg>
+          <div class="explain" id="vecExplain"></div>
+        </div>
+      </div>
+
+      <div class="pane" id="p-neg">
+        <div style="display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start">
+          <svg id="neg" viewBox="0 0 340 320" width="100%"></svg>
+          <div class="explain" id="negExplain"></div>
+        </div>
+      </div>
+
+      <div class="pane" id="p-ann">
+        <div class="ann" id="ann"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="bAck">Xác nhận</button>
+          <button class="btn" id="bTest">Thử đèn</button>
+          <button class="btn" id="bReset">Giải trừ đèn</button>
+          <button class="btn" id="b86">Giải trừ 86</button>
+          <button class="btn pri" id="bClose">Đóng lại các máy cắt</button>
+        </div>
+        <div class="explain" id="annExplain" style="margin-top:10px"></div>
+      </div>
+
+      <div class="pane" id="p-set">
+        <table>
+          <thead><tr><th>Trị số</th><th>87G (RJ1A)</th><th>87T (RJ1A)</th><th>87GT (RJ1B)</th></tr></thead>
+          <tbody>
+            <tr><td>Ngưỡng cắt nhạy (IdMin)</td><td>0,2 × In</td><td>0,5 × In</td><td>0,5 × In</td></tr>
+            <tr><td>Hết đoạn 1 (EndSection1)</td><td>0,5 × In</td><td>1,25 × In</td><td>1,25 × In</td></tr>
+            <tr><td>Hết đoạn 2 (EndSection2)</td><td>3,0 × In</td><td>3,0 × In</td><td>3,0 × In</td></tr>
+            <tr><td>Độ dốc đoạn 2 / đoạn 3</td><td>30% / 80%</td><td>50% / 80%</td><td>50% / 80%</td></tr>
+            <tr><td>Cắt không hãm</td><td>10 × In</td><td>6 × In</td><td>6 × In</td></tr>
+            <tr><td>Chặn hài bậc 2 / bậc 5</td><td>–</td><td>15% / 25%</td><td>15% / 25%</td></tr>
+            <tr><td>Thời gian cắt đo được (T&gt; / T&gt;&gt;)</td><td>30 / 20 ms</td><td>30 / 20 ms</td><td>30 / 20 ms</td></tr>
+            <tr><td>CT</td><td class="mono">TT 10000/1 · đầu cực 10000/1</td><td class="mono">TI 271 + TI 273 (1200/1) · đầu cực 10000/1 · TD 500/1</td><td class="mono">TI 271 + TI 273 (1200/1) · TT 10000/1 · TD 500/1</td></tr>
+            <tr><td>Cắt</td><td>901 + MC kích từ + Shut down</td><td colspan="2">271 + 273 + 901 + QFB1 (phía 400 V) + MC kích từ + Shut down</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Quy đổi: 1 × In phía 15,75 kV = 200 MVA ÷ (√3 × 15,75 kV) ≈ 7.331 A sơ cấp = 0,733 A thứ cấp CT 10000/1. 1 × In phía 220 kV = 200 MVA ÷ (√3 × 230 kV) ≈ 502 A sơ cấp = 0,418 A thứ cấp CT 1200/1. Dòng phía 220 kV vào rơ le 87T, 87GT là tổng dòng của TI 271 và TI 273 (đặt giữa dao cách ly 271-1, 273-1 và máy cắt), nên vùng 87T, 87GT bao cả thanh cái C21. TI231 ở ngăn T1 chỉ dùng cho đo đếm. Trên sơ đồ, khi sự cố mỗi TI được ghi một nửa tổng dòng (giả thiết hai mạch chia đều). Dòng so lệch và dòng hãm tính bằng ampe được quy về phía 15,75 kV. Ranh giới thứ tự nghịch dùng mặc định hãng ±60°. Đây là công cụ học nguyên lý, không thay phiếu chỉnh định chính thức.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-h"><h2>Nhật ký sự kiện</h2><span class="badge b-grey" id="logN">0</span><div class="row" id="locLog" style="gap:6px;margin-left:10px"></div><div style="flex:1"></div><button class="btn" id="btnLamLai">Làm lại từ đầu</button></div>
+    <div class="log">
+      <table><thead><tr><th style="width:110px">Thời gian (ms)</th><th style="width:120px">Nguồn</th><th style="width:130px">Sự kiện</th><th>Chi tiết</th></tr></thead><tbody id="logB"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- Trị số ---------- */
+const S = {
+  g:  {idmin:0.2, e1:0.5, e2:3.0, s2:0.30, s3:0.80, unr:10},
+  t:  {idmin:0.5, e1:1.25, e2:3.0, s2:0.50, s3:0.80, unr:6},
+  roa:60
+};
+const GOC = {g:{...S.g}, t:{...S.t}};
+const NHAN_G = [['idmin','Ngưỡng cắt nhạy IdMin'],['e1','Hết đoạn 1 (Ibias)'],['e2','Hết đoạn 2 (Ibias)'],['s2','Độ dốc đoạn 2'],['s3','Độ dốc đoạn 3'],['unr','Cắt không hãm']];
+const T = {relay:30, relayUnr:20, cb901:60, fcb:80}; // ms, CB minh họa
+function opLimit(st, ib){
+  if (ib<=st.e1) return st.idmin;
+  if (ib<=st.e2) return st.idmin + st.s2*(ib-st.e1);
+  return st.idmin + st.s2*(st.e2-st.e1) + st.s3*(ib-st.e2);
+}
+const fmt = (x,d=2)=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- Các điểm sự cố ----------
+   n, t: véc tơ dòng phía trung tính / đầu cực của 87G (×In, hướng vào máy phát), dạng [độ lớn, góc]
+   zones: vùng chứa điểm sự cố; dT, dGT: dòng so lệch thấy bởi 87T / 87GT (×In)  */
+const FAULTS = [
+  {id:'F1', name:'Ngắn mạch trong cuộn stato', hint:'Trong vùng 87G và 87GT', x:235, y:500,
+   n:[3.4,-80], t:[2.6,-85], neg:0, dT:0.04, ibT:2.6, dGT:5.9, ibGT:3.4,
+   why:'Dòng từ máy phát (phía trung tính) và dòng từ lưới (phía đầu cực) cùng chảy vào chỗ sự cố, nên hai véc tơ cùng chiều và cộng lại thành dòng so lệch lớn.'},
+  {id:'F2', name:'Ngắn mạch gần điểm trung tính', hint:'Dòng sự cố nhỏ', x:290, y:545,
+   n:[1.16,-8], t:[0.88,172], neg:10, dT:0.02, ibT:0.9, dGT:0.30, ibGT:1.16,
+   why:'Sự cố gần trung tính chỉ chập ít vòng dây nên dòng sự cố nhỏ. Dòng tải vẫn chạy xuyên qua và gần như triệt tiêu nhau, chỉ phần sự cố còn lại làm dòng so lệch, khoảng 0,3 × In. Với trị số chỉnh định thật (hết đoạn 1 ở 0,5 × In), điểm này nằm sát đường đặc tính: phần so lệch có hãm có thể không cắt, lúc đó chức năng so lệch thứ tự nghịch nhạy (xem thẻ Thứ tự nghịch) là phần phát hiện sự cố.'},
+  {id:'F3', name:'Ngắn mạch thanh dẫn 15,75 kV', hint:'Ngoài vùng 87G, trong 87T', x:268, y:318,
+   n:[4.0,-85], t:[3.92,95], neg:180, dT:6.8, ibT:4.0, dGT:6.8, ibGT:4.0,
+   why:'Máy phát chỉ cấp dòng xuyên qua mình ra điểm sự cố ở ngoài. Dòng vào phía trung tính bằng dòng ra phía đầu cực, hai véc tơ ngược chiều nên triệt tiêu nhau. Phần dư nhỏ là do sai số CT.'},
+  {id:'F4', name:'Sự cố bên trong MBA T1', hint:'Ngoài vùng 87G, trong 87T', x:184, y:200,
+   n:[3.5,-85], t:[3.44,95], neg:180, dT:5.2, ibT:3.5, dGT:5.2, ibGT:3.5,
+   why:'Với 87G đây là sự cố ngoài vùng: dòng máy phát chảy xuyên qua về phía MBA. 87G đứng yên, còn 87T và 87GT cắt.'},
+  {id:'F5', name:'Sự cố trên lưới 220 kV', hint:'Ngoài mọi vùng so lệch', x:66, y:-42,
+   n:[2.2,-85], t:[2.17,95], neg:180, dT:0.05, ibT:2.2, dGT:0.05, ibGT:2.2,
+   why:'Sự cố ở ngoài khối. Cả ba bảo vệ so lệch đều thấy dòng xuyên qua và đứng yên. Sự cố này do bảo vệ đường dây hoặc thanh cái xử lý.'},
+];
+
+/* ---------- Trạng thái ---------- */
+let st = {fault:null, k:1, manual:null, ack:false, lampTest:false, lock86:false, mo:new Set(), kq:null, rl:'g', cleared:false};
+const CAT={g:['901','FCB'], t:['271','273','901','QFB1','FCB']};
+const TMO={'901':60,'271':65,'273':65,'QFB1':75,'FCB':80};
+const TENMC={'901':'MC 901','271':'MC 271','273':'MC 273','QFB1':'QFB1 (400 V)','FCB':'MC kích từ (FCB)'};
+const SR=()=>st.rl==='g'?S.g:S.t, TENRL=()=>st.rl==='g'?'87G':'87T';
+let hen=[];
+/* Đơn vị dòng điện */
+const BASE={'15':{prim:7331.4,ct:10000},'220':{prim:502.0,ct:1200}};
+st.dv='pu';
+function soDV(x,ben='15'){ if(st.dv==='pu') return fmt(x,2); const p=x*BASE[ben].prim; return st.dv==='so'?fmt(p,0):fmt(p/BASE[ben].ct,3); }
+function D(x,ben='15'){ return soDV(x,ben)+(st.dv==='pu'?' × In':' A'); }
+const tenDV=()=>st.dv==='pu'?'× In':(st.dv==='so'?'A sơ cấp':'A thứ cấp');
+/* Danh sách bảo vệ: thêm bảo vệ mới chỉ cần thêm một dòng ở đây và phần tính riêng của nó */
+const BV=[
+  {id:'g', ten:'87G', moTa:'So lệch máy phát', co:true},
+  {id:'t', ten:'87T / 87GT', moTa:'So lệch MBA T1', co:true},
+  {id:'64S', ten:'64S', moTa:'Chạm đất stato', co:false},
+  {id:'40', ten:'40', moTa:'Mất kích từ', co:false},
+  {id:'21', ten:'21', moTa:'Khoảng cách', co:false},
+];
+function drawBV(){
+  const box=document.getElementById('bvList'); box.innerHTML='';
+  BV.forEach(b=>{const x=document.createElement('button'); x.className='chip'+(b.co&&st.rl===b.id?' on':''); x.disabled=!b.co;
+    x.innerHTML=`<b>${b.ten}</b> · ${b.moTa}`+(b.co?'':'<small>(sắp có)</small>');
+    x.title=b.co?'':'Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định';
+    x.onclick=()=>{ if(st.rl===b.id) return; selRL.value=b.id; selRL.onchange(); };
+    box.appendChild(x);});
+  document.getElementById('tenBom').textContent=TENRL();
+}
+document.querySelectorAll('#dvSeg button').forEach(b=>b.onclick=()=>{st.dv=b.dataset.v;
+  document.querySelectorAll('#dvSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  giaTriBom(); drawSets(); if(dangBom) bom(); render();});
+/* Dòng điện qua từng biến dòng, theo × In của phía đó */
+function dongCT(){
+  const m=st.manual;
+  if(m&&m.bom) return m.rl==='g'?{tt:m.a, dc87g:m.b, bom:true}:{h220:m.a, dc87t:m.b, bom:true};
+  const f=st.fault; if(!f) return null; const k=st.k;
+  return {tt:f.n[0]*k, dc87g:f.t[0]*k, dc87t:f.t[0]*k, h220:(f.dT>1?f.dT-f.t[0]:f.t[0])*k};
+}
+function tagCT(s,x,y,v,ben,bom){
+  if(v==null) return;
+  const g=el('g',{},s);
+  const A=v*BASE[ben].prim, txt=bom?fmt(A/BASE[ben].ct,3)+' A':fmt(A,0)+' A';
+  const t=el('text',{x:x,y:y+4,'text-anchor':'end','font-size':10.5,'font-weight':600,fill:bom?'#9A3412':'#1D4ED8',class:'mono'},g,txt);
+  const w=t.getComputedTextLength?t.getComputedTextLength():50;
+  const rc=el('rect',{x:x-w-5,y:y-8,width:w+10,height:16,rx:4,fill:bom?'#FFF7ED':'#EFF6FF',stroke:bom?'#FB923C':'#93C5FD'},g);
+  g.insertBefore(rc,t);
+}
+let events = [];
+
+/* ---------- Tính toán ---------- */
+const rad = d=>d*Math.PI/180;
+function vec(m,a){return {x:m*Math.cos(rad(a)), y:m*Math.sin(rad(a))};}
+function calc(){
+  const f = st.fault; if(!f) return null;
+  const k = st.k;
+  const n = vec(f.n[0]*k, f.n[1]), t = vec(f.t[0]*k, f.t[1]);
+  const d = {x:n.x+t.x, y:n.y+t.y};
+  const id = Math.hypot(d.x,d.y), ib = Math.max(f.n[0],f.t[0])*k;
+  const g = judge(S.g, id, ib, f.neg);
+  const tr = judge(S.t, f.dT*k, f.ibT*k, f.neg===0?180:0);
+  const gt = judge(S.t, f.dGT*k, f.ibGT*k, 0);
+  return {n,t,d,id,ib,g,tr,gt};
+}
+function judge(s, id, ib, ang){
+  const lim = opLimit(s, ib);
+  if (id >= s.unr) return {trip:true, kind:'unr', lim, id, ib, t:T.relayUnr};
+  if (id > lim)    return {trip:true, kind:'res', lim, id, ib, t:T.relay};
+  return {trip:false, kind:'stab', lim, id, ib};
+}
+
+/* ---------- Sơ đồ ---------- */
+const svgNS='http://www.w3.org/2000/svg';
+function el(tag, at, parent, txt){const e=document.createElementNS(svgNS,tag); for(const k in at) e.setAttribute(k,at[k]); if(txt!=null) e.textContent=txt; parent&&parent.appendChild(e); return e;}
+function drawSLD(r){
+  const s=document.getElementById('sld'); s.innerHTML='';
+  const X=235, ink='#0F172A';
+  const k=st.kq||r, tripG=k&&k.g.trip, tripT=k&&k.tr.trip, tripGT=k&&k.gt.trip;
+  const mo=b=>st.mo.has(b);
+  // Vùng bảo vệ
+  el('rect',{x:62,y:2,width:462,height:560,rx:10,fill:tripGT?'rgba(147,51,234,.05)':'none',stroke:'var(--z87gt)','stroke-dasharray':'6 5','stroke-width':1.5},s);
+  el('text',{x:520,y:580,'text-anchor':'end','font-size':12,fill:'var(--z87gt)','font-weight':600},s,'87GT');
+  el('rect',{x:74,y:9,width:394,height:341,rx:8,fill:tripT?'rgba(13,148,136,.08)':'none',stroke:'var(--z87t)','stroke-dasharray':'6 5','stroke-width':1.5},s);
+  el('text',{x:150,y:28,'font-size':12,fill:'var(--z87t)','font-weight':600},s,'87T');
+  el('rect',{x:135,y:395,width:265,height:160,rx:8,fill:tripG?'rgba(37,99,235,.08)':'none',stroke:'var(--z87g)','stroke-dasharray':'6 5','stroke-width':1.8},s);
+  el('text',{x:145,y:466,'font-size':12,fill:'var(--z87g)','font-weight':700},s,'87G');
+
+  // Thanh cái C21 220 kV và hai máy cắt mạch vòng
+  el('line',{x1:70,y1:56,x2:470,y2:56,stroke:ink,'stroke-width':4},s);
+  el('text',{x:100,y:72,'font-size':11,'font-weight':600},s,'Thanh cái C21 · 220 kV');
+  // Hai ngăn lộ: thanh cái → DCL x-1 → TI (cấp dòng cho 87T, 87GT) → máy cắt → đi mạch vòng
+  [[90,'271','MC 274 · ĐZ Đắk Nông II'],[450,'273','MC 272 · ĐZ Đắk Nông I']].forEach(([x,b,di])=>{
+    el('line',{x1:x,y1:-50,x2:x,y2:-35,stroke:ink,'stroke-width':2},s);
+    breaker(s,x,-22,mo(b),'MC '+b,x>300?'trai':'phai');
+    el('line',{x1:x,y1:-9,x2:x,y2:15,stroke:ink,'stroke-width':2},s);
+    ct(s,x,34,'TI '+b);
+    el('text',{x:x>300?x+6:x-6,y:-54,'text-anchor':x>300?'end':'start','font-size':10,fill:'#94A3B8'},s,(x>300?'':'↑ ')+'đi '+di+(x>300?' ↑':''));
+  });
+  // Ngăn T1: thanh cái → DCL 231-3 → TI231 (chỉ đo đếm) → T1
+  el('line',{x1:X,y1:56,x2:X,y2:150,stroke:ink,'stroke-width':2},s);
+  ct(s,X,100,'TI231');
+  // MBA T1 YNd11: cuộn 220 kV nối sao (đỏ), trung tính nối đất qua CT; cuộn 15,75 kV tam giác (xanh)
+  const DO='#DC2626', XA='#2563EB';
+  el('circle',{cx:X,cy:214,r:26,fill:'#fff',stroke:XA,'stroke-width':2},s);
+  el('circle',{cx:X,cy:214,r:21,fill:'none',stroke:XA,'stroke-width':1.6},s);
+  el('circle',{cx:X,cy:176,r:26,fill:'rgba(255,255,255,.6)',stroke:DO,'stroke-width':2},s);
+  el('circle',{cx:X,cy:176,r:21,fill:'none',stroke:DO,'stroke-width':1.6},s);
+  el('line',{x1:X,y1:178,x2:X-9,y2:168,stroke:DO,'stroke-width':2},s);
+  el('line',{x1:X,y1:178,x2:X+9,y2:168,stroke:DO,'stroke-width':2},s);
+  el('line',{x1:X,y1:178,x2:X,y2:190,stroke:DO,'stroke-width':2},s);
+  el('path',{d:`M${X} ${203} L${X+11} ${222} L${X-11} ${222} Z`,fill:'none',stroke:XA,'stroke-width':2.4},s);
+  // trung tính 220 kV
+  el('line',{x1:X+26,y1:176,x2:X+82,y2:176,stroke:DO,'stroke-width':2},s);
+  el('circle',{cx:X+26,cy:176,r:3,fill:'#fff',stroke:DO,'stroke-width':1.6},s);
+  [X+42,X+56].forEach(cx0=>{el('circle',{cx:cx0,cy:176,r:6,fill:'#fff',stroke:DO,'stroke-width':1.6},s); el('line',{x1:cx0-3,y1:166,x2:cx0+3,y2:166,stroke:DO,'stroke-width':1.4},s); el('line',{x1:cx0,y1:166,x2:cx0,y2:170,stroke:DO,'stroke-width':1.4},s);});
+  el('line',{x1:X+82,y1:176,x2:X+82,y2:186,stroke:DO,'stroke-width':2},s);
+  el('line',{x1:X+74,y1:186,x2:X+90,y2:186,stroke:DO,'stroke-width':2},s);
+  el('line',{x1:X+77,y1:190,x2:X+87,y2:190,stroke:DO,'stroke-width':2},s);
+  el('line',{x1:X+80,y1:194,x2:X+84,y2:194,stroke:DO,'stroke-width':2},s);
+  el('text',{x:X+34,y:214,'font-size':12,'font-weight':600},s,'T1 200 MVA');
+  el('text',{x:X+34,y:229,'font-size':11,fill:'#64748B'},s,'230/15,75 kV · YNd11');
+  el('line',{x1:X,y1:240,x2:X,y2:300,stroke:ink,'stroke-width':2},s);
+  // Nhánh tự dùng TD91 → QFB1
+  el('line',{x1:X,y1:262,x2:400,y2:262,stroke:ink,'stroke-width':2},s);
+  el('text',{x:310,y:256,'font-size':10.5,fill:'#64748B'},s,'941-3');
+  el('line',{x1:400,y1:262,x2:400,y2:268,stroke:ink,'stroke-width':2},s); ct(s,400,281,'',2);
+  el('text',{x:384,y:296,'text-anchor':'end','font-size':10,fill:'#94A3B8'},s,'CT 500/1');
+  el('line',{x1:400,y1:282,x2:400,y2:296,stroke:ink,'stroke-width':2},s);
+  el('circle',{cx:400,cy:304,r:8,fill:'#fff',stroke:ink,'stroke-width':1.6},s);
+  el('circle',{cx:400,cy:316,r:8,fill:'#fff',stroke:ink,'stroke-width':1.6},s);
+  el('text',{x:412,y:313,'font-size':10.5,fill:'#475569'},s,'TD91');
+  el('line',{x1:400,y1:324,x2:400,y2:356,stroke:ink,'stroke-width':2},s);
+  breaker(s,400,369,mo('QFB1'),'QFB1','duoi');
+  el('line',{x1:400,y1:382,x2:400,y2:392,stroke:ink,'stroke-width':2},s);
+  el('line',{x1:385,y1:392,x2:415,y2:392,stroke:ink,'stroke-width':3},s);
+  el('text',{x:420,y:396,'text-anchor':'start','font-size':9.5,fill:'#94A3B8'},s,'0,4 kV');
+
+  // Thanh dẫn 15,75 kV
+  el('line',{x1:X,y1:300,x2:X,y2:332,stroke:ink,'stroke-width':2},s);
+  ct(s,X,338,'CT đầu cực 10000/1 (87T)');
+  el('line',{x1:X,y1:346,x2:X,y2:362,stroke:ink,'stroke-width':2},s);
+  // GCB 901
+  breaker(s,X,375,mo('901'),'MC 901');
+  el('line',{x1:X,y1:388,x2:X,y2:404,stroke:ink,'stroke-width':2},s);
+  ct(s,X,410,'CT đầu cực 10000/1 (87G)');
+  el('line',{x1:X,y1:418,x2:X,y2:452,stroke:ink,'stroke-width':2},s);
+  // Máy phát
+  const dungMF=mo('901'); // 901 mở: máy phát nền trắng; đang phát: nền đỏ
+  el('circle',{cx:X,cy:478,r:26,fill:dungMF?'#fff':'#DC2626',stroke:dungMF?ink:'#DC2626','stroke-width':2},s);
+  el('path',{d:`M${X-13} ${478} q6.5 -12 13 0 t13 0`,fill:'none',stroke:dungMF?ink:'#fff','stroke-width':2.4},s);
+  el('text',{x:X+34,y:474,'font-size':12,'font-weight':600},s,'H1 · 170 MW');
+  el('text',{x:X+34,y:489,'font-size':11,fill:'#64748B'},s,'15,75 kV · cos φ 0,85');
+  el('line',{x1:X,y1:504,x2:X,y2:520,stroke:ink,'stroke-width':2},s);
+  ct(s,X,526,'CT trung tính 10000/1');
+  el('line',{x1:X,y1:534,x2:X,y2:570,stroke:ink,'stroke-width':2},s);
+  el('line',{x1:X-12,y1:572,x2:X+12,y2:572,stroke:ink,'stroke-width':2},s);
+  el('line',{x1:X-7,y1:577,x2:X+7,y2:577,stroke:ink,'stroke-width':2},s);
+  el('line',{x1:X-3,y1:582,x2:X+3,y2:582,stroke:ink,'stroke-width':2},s);
+  // Kích từ: TE1 → chỉnh lưu → FCB → cuộn rotor
+  el('line',{x1:X,y1:436,x2:440,y2:436,stroke:ink,'stroke-width':1.6},s);
+  el('line',{x1:440,y1:436,x2:440,y2:448,stroke:ink,'stroke-width':1.6},s);
+  el('circle',{cx:440,cy:455,r:7,fill:'#fff',stroke:ink,'stroke-width':1.4},s);
+  el('circle',{cx:440,cy:465,r:7,fill:'#fff',stroke:ink,'stroke-width':1.4},s);
+  el('text',{x:452,y:463,'font-size':10.5,fill:'#475569'},s,'TE1');
+  el('line',{x1:440,y1:472,x2:440,y2:478,stroke:ink,'stroke-width':1.6},s);
+  el('path',{d:'M432 478 L448 478 L440 490 Z',fill:'#fff',stroke:ink,'stroke-width':1.4},s);
+  el('line',{x1:440,y1:490,x2:440,y2:500,stroke:ink,'stroke-width':1.6},s);
+  breaker(s,440,513,mo('FCB'),'FCB','duoi');
+  el('line',{x1:440,y1:526,x2:440,y2:540,stroke:ink,'stroke-width':1.6},s);
+  el('text',{x:440,y:552,'text-anchor':'middle','font-size':9.5,fill:'#94A3B8'},s,'→ cuộn rotor');
+
+  // Dòng điện qua từng biến dòng
+  const dc=dongCT();
+  if(dc){ if(dc.h220!=null){ tagCT(s,70,34,dc.h220/2,'220',dc.bom); tagCT(s,430,34,dc.h220/2,'220',dc.bom); } tagCT(s,X-20,338,dc.dc87t,'15',dc.bom); tagCT(s,X-20,410,dc.dc87g,'15',dc.bom); tagCT(s,X-20,526,dc.tt,'15',dc.bom); }
+  // Điểm sự cố
+  for(const f of FAULTS){
+    const on = st.fault&&st.fault.id===f.id;
+    const g = el('g',{class:'fpt'},s);
+    el('circle',{cx:f.x,cy:f.y,r:on?11:8,fill:on?'var(--red)':'#fff',stroke:'var(--red)','stroke-width':2},g);
+    el('text',{x:f.x,y:f.y+4,'text-anchor':'middle','font-size':on?12:10,fill:on?'#fff':'var(--red)','font-weight':700},g,on?'⚡':f.id.slice(1));
+    el('title',{},g,f.name);
+    g.addEventListener('click',()=>setFault(f));
+  }
+}
+function ct(s,x,y,lbl,n=3,ngang){ // n vòng tròn, dây đi xuyên qua; ngang: đặt trên dây nằm ngang
+  const r=n===3?6:5.5, k=2*r-1, c0=-(n-1)/2*k, mau='#2563EB';
+  if(ngang) el('line',{x1:x+c0-r-2,y1:y,x2:x-c0+r+2,y2:y,stroke:'#0F172A','stroke-width':2},s);
+  else el('line',{x1:x,y1:y+c0-r-2,x2:x,y2:y-c0+r+2,stroke:'#0F172A','stroke-width':2},s);
+  for(let i=0;i<n;i++) el('circle',ngang?{cx:x+c0+i*k,cy:y,r,fill:'none',stroke:mau,'stroke-width':1.8}:{cx:x,cy:y+c0+i*k,r,fill:'none',stroke:mau,'stroke-width':1.8},s);
+  if(lbl) el('text',{x:x+16,y:y+4,'font-size':10.5,fill:'#475569'},s,lbl);
+}
+function breaker(s,x,y,open,lbl,ben){
+  el('rect',{x:x-11,y:y-13,width:22,height:26,fill:open?'#ECFDF5':'#FEF2F2',stroke:open?'#16A34A':'#DC2626','stroke-width':2,rx:2},s);
+  if(open) el('line',{x1:x-6,y1:y+8,x2:x+7,y2:y-9,stroke:'#16A34A','stroke-width':2.4},s);
+  else el('line',{x1:x,y1:y-9,x2:x,y2:y+9,stroke:'#DC2626','stroke-width':2.4},s);
+  el('title',{},s,lbl+(open?': mở':': đóng'));
+  if(ben==='duoi'||ben==='phai') el('text',{x:x+16,y:y+4,'font-size':11.5,'font-weight':600},s,lbl);
+  else if(ben==='trai') el('text',{x:x-16,y:y+4,'text-anchor':'end','font-size':11.5,'font-weight':600},s,lbl);
+  else el('text',{x:x-20,y:y+4,'text-anchor':'end','font-size':11.5,'font-weight':600},s,lbl);
+}
+
+/* ---------- Đặc tính ---------- */
+const CH={x0:60,y0:330,w:550,h:300,xmax:6,ymax:12};
+const cx = v=>CH.x0+v/CH.xmax*CH.w, cy = v=>CH.y0-v/CH.ymax*CH.h;
+function drawChart(r){
+  const s=document.getElementById('chart'); s.innerHTML='';
+  // vùng
+  let pts=[]; for(let i=0;i<=120;i++){const ib=i/120*CH.xmax; pts.push([cx(ib),cy(Math.min(opLimit(SR(),ib),CH.ymax))]);}
+  el('path',{d:'M'+pts.map(p=>p.join(' ')).join(' L')+` L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`,fill:'#FEE2E2'},s);
+  el('path',{d:'M'+pts.map(p=>p.join(' ')).join(' L')+` L${cx(CH.xmax)} ${cy(0)} L${cx(0)} ${cy(0)} Z`,fill:'#ECFDF5'},s);
+  // lưới
+  for(let i=0;i<=CH.xmax;i++){el('line',{x1:cx(i),y1:cy(0),x2:cx(i),y2:cy(CH.ymax),stroke:'#E2E8F0'},s); el('text',{x:cx(i),y:cy(0)+16,'text-anchor':'middle','font-size':11,fill:'#64748B'},s,st.dv==='pu'?i:soDV(i));}
+  for(let i=0;i<=CH.ymax;i++){el('line',{x1:cx(0),y1:cy(i),x2:cx(CH.xmax),y2:cy(i),stroke:'#E2E8F0'},s); el('text',{x:cx(0)-8,y:cy(i)+4,'text-anchor':'end','font-size':11,fill:'#64748B'},s,st.dv==='pu'?i:soDV(i));}
+  el('text',{x:cx(CH.xmax),y:cy(0)+52,'text-anchor':'end','font-size':12,fill:'#475569'},s,'Dòng hãm Ibias ('+(st.dv==='pu'?'× In':tenDV()+', quy về 15,75 kV')+')');
+  el('text',{x:14,y:cy(CH.ymax)-8,'font-size':12,fill:'#475569'},s,'Dòng so lệch Id ('+tenDV()+')');
+  // đường đặc tính
+  el('path',{d:'M'+pts.map(p=>p.join(' ')).join(' L'),fill:'none',stroke:'#0F172A','stroke-width':2.4},s);
+  // mốc
+  [[SR().e1,'Hết đoạn 1: '+soDV(SR().e1)],[SR().e2,'Hết đoạn 2: '+soDV(SR().e2)]].forEach(([v,l])=>{
+    el('line',{x1:cx(v),y1:cy(0),x2:cx(v),y2:cy(opLimit(SR(),v)),stroke:'#94A3B8','stroke-dasharray':'3 3'},s);
+    el('text',{x:cx(v),y:cy(0)+30,'text-anchor':'middle','font-size':10.5,fill:'#64748B'},s,l);});
+  el('text',{x:cx(0.1),y:cy(SR().idmin)-6,'font-size':10.5,fill:'#334155'},s,'IdMin '+soDV(SR().idmin));
+  el('text',{x:cx(2.3),y:cy(opLimit(SR(),2.3))-8,'text-anchor':'end','font-size':10.5,fill:'#334155'},s,'Độ dốc '+Math.round(SR().s2*100)+'%');
+  el('text',{x:cx(4.6),y:cy(opLimit(SR(),4.6))-8,'text-anchor':'end','font-size':10.5,fill:'#334155'},s,'Độ dốc '+Math.round(SR().s3*100)+'%');
+  // Cắt không hãm: Id ≥ ngưỡng thì cắt ngay, không xét dòng hãm
+  const U=SR().unr;
+  if(U<CH.ymax){
+    el('rect',{x:cx(0),y:cy(CH.ymax),width:CH.w,height:cy(U)-cy(CH.ymax),fill:'#FCA5A5','fill-opacity':.55},s);
+    el('line',{x1:cx(0),y1:cy(U),x2:cx(CH.xmax),y2:cy(U),stroke:'#B91C1C','stroke-width':2.4},s);
+    el('text',{x:cx(0.15),y:cy(U)-6,'font-size':10.5,fill:'#7F1D1D','font-weight':600},s,'Ngưỡng cắt không hãm '+D(U));
+    el('text',{x:cx(CH.xmax/2),y:cy((U+CH.ymax)/2)+5,'text-anchor':'middle','font-size':14,fill:'#7F1D1D','font-weight':700},s,'VÙNG CẮT KHÔNG HÃM');
+  }
+  el('text',{x:cx(0.6),y:cy(Math.min(U,CH.ymax)*0.6),'font-size':15,fill:'#B91C1C','font-weight':600},s,'VÙNG CẮT CÓ HÃM');
+  el('text',{x:cx(4.5),y:cy(0.3),'font-size':14,fill:'#15803D','font-weight':600},s,'VÙNG HÃM');
+  if(U>=CH.ymax) el('text',{x:cx(CH.xmax)-4,y:cy(CH.ymax)+14,'text-anchor':'end','font-size':10.5,fill:'#991B1B'},s,'Cắt không hãm khi Id ≥ '+D(U)+' (trên khung)');
+  // điểm
+  let p=null, src='';
+  if(st.manual){p=st.manual; src='manual';} else if(r&&st.rl==='g'){p={ib:r.ib,id:r.id}; src='fault';}
+  if(p){
+    const yy=Math.min(p.id,CH.ymax-0.05);
+    el('line',{x1:cx(p.ib),y1:cy(0),x2:cx(p.ib),y2:cy(yy),stroke:'#D97706','stroke-dasharray':'4 3'},s);
+    el('line',{x1:cx(0),y1:cy(yy),x2:cx(p.ib),y2:cy(yy),stroke:'#D97706','stroke-dasharray':'4 3'},s);
+    el('circle',{cx:cx(p.ib),cy:cy(yy),r:8,fill:'#FBBF24',stroke:'#92400E','stroke-width':2},s);
+    if(p.id>CH.ymax) el('text',{x:cx(p.ib)+12,y:cy(yy)+4,'font-size':11,fill:'#92400E'},s,'↑ '+fmt(p.id,1));
+  }
+  // kéo
+  s.onpointerdown=e=>{s.setPointerCapture(e.pointerId); move(e);};
+  s.onpointermove=e=>{if(e.buttons) move(e);};
+  function move(e){
+    const b=s.getBoundingClientRect(), sx=(e.clientX-b.left)/b.width*640, sy=(e.clientY-b.top)/b.height*396;
+    const ib=Math.max(0,Math.min(CH.xmax,(sx-CH.x0)/CH.w*CH.xmax)), id=Math.max(0,Math.min(CH.ymax,(CH.y0-sy)/CH.h*CH.ymax));
+    st.manual={ib,id}; renderChartOnly();
+  }
+  // trạng thái
+  const badge=document.getElementById('chState'), vals=document.getElementById('chVals'), ex=document.getElementById('chExplain');
+  if(p){
+    const j=judge(SR(),p.id,p.ib,0);
+    badge.className='badge '+(j.trip?'b-red':'b-green');
+    badge.textContent=j.kind==='unr'?'Cắt không hãm':(j.trip?'Vùng cắt':'Vùng hãm');
+    vals.textContent=`Id = ${D(p.id)} · Ibias = ${D(p.ib)} · ngưỡng tại điểm này = ${D(j.lim)}`+(src==='manual'?(st.manual.bom?' · (bơm dòng thử)':' · (đang khám phá)'):'');
+    ex.innerHTML = src==='manual' && st.manual.bom
+      ? `Bơm dòng thử: ${st.manual.bom}. Dòng so lệch <b>${D(p.id)}</b> ${j.trip?'lớn hơn':'không vượt'} ngưỡng <b>${D(j.lim)}</b>, nên ${TENRL()} <b>${j.kind==='unr'?'cắt không hãm':(j.trip?'tác động':'đứng yên')}</b>.`
+      : src==='manual'
+      ? `Bạn đang khám phá: với dòng hãm <b>${D(p.ib)}</b>, ${TENRL()} chỉ cắt khi dòng so lệch lớn hơn <b>${D(j.lim)}</b>. Dòng xuyên qua càng lớn thì ngưỡng càng cao, để sai số CT khi có sự cố ngoài vùng không làm rơ le cắt nhầm.`
+      : `<b>${st.fault.name}.</b> ${st.fault.why}`;
+  } else {
+    badge.className='badge b-grey'; badge.textContent='Chưa có sự cố'; vals.textContent='';
+    ex.innerHTML='Chọn một điểm sự cố trên sơ đồ, hoặc kéo trên đồ thị để xem điểm làm việc rơi vào <b>vùng hãm</b> hay <b>vùng cắt</b>. Đường đặc tính gồm 3 đoạn: đoạn 1 nằm ngang ở '+fmt(SR().idmin)+' × In (nhạy nhất), đoạn 2 dốc '+Math.round(SR().s2*100)+'%, đoạn 3 dốc '+Math.round(SR().s3*100)+'% để chịu được bão hòa CT khi dòng xuyên qua rất lớn.';
+  }
+}
+function renderChartOnly(){drawChart(calc());}
+
+/* ---------- Véc tơ ---------- */
+function drawVec(r){
+  const s=document.getElementById('vec'); s.innerHTML='';
+  const O={x:170,y:150}, sc=r?Math.min(28,110/Math.max(r.n.x**2+r.n.y**2,r.t.x**2+r.t.y**2,r.d.x**2+r.d.y**2)**.5):28;
+  el('circle',{cx:O.x,cy:O.y,r:120,fill:'none',stroke:'#E2E8F0'},s);
+  el('line',{x1:O.x-130,y1:O.y,x2:O.x+130,y2:O.y,stroke:'#E2E8F0'},s);
+  el('line',{x1:O.x,y1:O.y-130,x2:O.x,y2:O.y+130,stroke:'#E2E8F0'},s);
+  const defs=el('defs',{},s);
+  [['a1','#2563EB'],['a2','#EA580C'],['a3','#DC2626']].forEach(([id,c])=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs); el('path',{d:'M0 0 L10 5 L0 10 z',fill:c},m);});
+  const ex=document.getElementById('vecExplain');
+  if(!r){ex.innerHTML='Chọn một điểm sự cố. Hai mũi tên là dòng pha A đo ở <b>phía trung tính</b> và <b>phía đầu cực</b> máy phát, cả hai quy ước hướng <b>vào</b> máy phát. Dòng so lệch là tổng của hai mũi tên.'; return;}
+  const arrow=(v,c,m,lbl,dash)=>{const x=O.x+v.x*sc, y=O.y+v.y*sc; el('line',{x1:O.x,y1:O.y,x2:x,y2:y,stroke:c,'stroke-width':3,'marker-end':`url(#${m})`,'stroke-dasharray':dash||''},s); el('text',{x:x+(v.x>=0?6:-6),y:y+(v.y>=0?14:-6),'text-anchor':v.x>=0?'start':'end','font-size':12,fill:c,'font-weight':600},s,lbl);};
+  arrow(r.n,'#2563EB','a1','IL1n (trung tính)');
+  arrow(r.t,'#EA580C','a2','IL1t (đầu cực)');
+  if(r.id>0.05) arrow(r.d,'#DC2626','a3','Id','6 4');
+  el('text',{x:10,y:292,'font-size':11,fill:'#64748B'},s,`|IL1n| = ${fmt(Math.hypot(r.n.x,r.n.y))} · |IL1t| = ${fmt(Math.hypot(r.t.x,r.t.y))} · Id = ${fmt(r.id)} (× In)`);
+  const inside = st.fault.neg===0;
+  ex.innerHTML = inside
+    ? `<b>Hai véc tơ gần như cùng chiều.</b> ${st.fault.why}<br><br>Dòng so lệch Id = ${fmt(r.id)} × In ${r.g.trip?'vượt ngưỡng, <b>87G cắt</b>.':'chưa vượt ngưỡng.'}`
+    : `<b>Hai véc tơ ngược chiều.</b> ${st.fault.why}<br><br>Dòng so lệch chỉ còn ${fmt(r.id)} × In, nhỏ hơn ngưỡng ${fmt(r.g.lim)} × In, nên <b>87G đứng yên</b>.`;
+}
+
+/* ---------- Thứ tự nghịch ---------- */
+function drawNeg(r){
+  const s=document.getElementById('neg'); s.innerHTML='';
+  const O={x:170,y:160}, R=120;
+  // vùng trong
+  const a=S.roa, p1=vec(R,-a), p2=vec(R,a);
+  el('path',{d:`M${O.x} ${O.y} L${O.x+p1.x} ${O.y+p1.y} A${R} ${R} 0 0 1 ${O.x+p2.x} ${O.y+p2.y} Z`,fill:'#FEE2E2'},s);
+  el('path',{d:`M${O.x} ${O.y} L${O.x+p2.x} ${O.y+p2.y} A${R} ${R} 0 1 1 ${O.x+p1.x} ${O.y+p1.y} Z`,fill:'#ECFDF5'},s);
+  el('circle',{cx:O.x,cy:O.y,r:R,fill:'none',stroke:'#94A3B8'},s);
+  [0,90,180,270].forEach(d=>{const v=vec(R+14,-d); el('text',{x:O.x+v.x,y:O.y+v.y+4,'text-anchor':'middle','font-size':11,fill:'#64748B'},s,d+'°');});
+  el('text',{x:O.x+48,y:O.y-6,'font-size':12,fill:'#B91C1C','font-weight':600},s,'Trong vùng');
+  el('text',{x:O.x-100,y:O.y-6,'font-size':12,fill:'#15803D','font-weight':600},s,'Ngoài vùng');
+  el('text',{x:O.x+R-4,y:O.y-R+10,'text-anchor':'end','font-size':11,fill:'#64748B'},s,'Ranh giới ±60°');
+  const defs=el('defs',{},s); const m=el('marker',{id:'an',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs); el('path',{d:'M0 0 L10 5 L0 10 z',fill:'#0F172A'},m);
+  const m2=el('marker',{id:'an2',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs); el('path',{d:'M0 0 L10 5 L0 10 z',fill:'#D97706'},m2);
+  el('line',{x1:O.x,y1:O.y,x2:O.x+R*0.8,y2:O.y,stroke:'#0F172A','stroke-width':3,'marker-end':'url(#an)'},s);
+  el('text',{x:O.x+R*0.8,y:O.y+18,'text-anchor':'end','font-size':11},s,'I2 trung tính (chuẩn)');
+  const ex=document.getElementById('negExplain');
+  if(!r){ex.innerHTML='Rơ le so sánh <b>góc lệch</b> giữa dòng thứ tự nghịch ở hai đầu cuộn stato. Sự cố <b>trong vùng</b>: hai dòng cùng chiều, góc gần 0°. Sự cố <b>ngoài vùng</b>: ngược chiều, góc gần 180°. Đây là tiêu chí phụ giúp 87G cắt rất nhanh và không cắt nhầm khi CT bão hòa.'; return;}
+  const ang=st.fault.neg, v=vec(R*0.8,-ang);
+  el('line',{x1:O.x,y1:O.y,x2:O.x+v.x,y2:O.y+v.y,stroke:'#D97706','stroke-width':3,'marker-end':'url(#an2)'},s);
+  el('text',{x:O.x+v.x+(ang>90?-6:6),y:O.y+v.y-8,'text-anchor':ang>90?'end':'start','font-size':11,fill:'#92400E','font-weight':600},s,'I2 đầu cực · '+ang+'°');
+  const inside=Math.abs(ang)<=S.roa;
+  ex.innerHTML = inside
+    ? `Góc lệch <b>${ang}°</b>, nằm trong ±60°, nên rơ le kết luận <b>sự cố trong vùng</b>. Khi đó các tín hiệu chặn (nếu có) bị bỏ qua và 87G cắt ngay.`
+    : `Góc lệch <b>${ang}°</b>, nằm ngoài ±60°, nên rơ le kết luận <b>sự cố ngoài vùng</b> và chặn lệnh cắt, kể cả khi CT bão hòa làm xuất hiện dòng so lệch giả.`;
+}
+
+/* ---------- Bảng tín hiệu ---------- */
+const LAMPS=[
+  {k:'87G',t:'U1 RJ1A 87G ACTION',on:r=>r.g.trip},
+  {k:'87T',t:'U1 RJ1A 87T ACTION',on:r=>r.tr.trip},
+  {k:'87GT',t:'U1 RJ1B 87GT ACTION',on:r=>r.gt.trip},
+  {k:'ET',t:'U1 ELECTRIC TRIP',on:r=>r.g.trip||r.tr.trip||r.gt.trip},
+  {k:'GCB',t:'GCB TRIP',on:r=>r.g.trip||r.tr.trip||r.gt.trip},
+  {k:'FCB',t:'FIELD CB TRIP',on:r=>r.g.trip||r.tr.trip||r.gt.trip},
+  {k:'SD',t:'SHUT DOWN',on:r=>r.g.trip||r.tr.trip||r.gt.trip},
+  {k:'86',t:'86 LOCKOUT',on:r=>r.g.trip||r.tr.trip||r.gt.trip},
+  {k:'220',t:'MC 271 / 273 TRIP',on:r=>r.tr.trip||r.gt.trip, amber:true},
+  {k:'QFB1',t:'QFB1 TRIP (400 V)',on:r=>r.tr.trip||r.gt.trip, amber:true},
+  {k:'50BF',t:'U1 RJ1A 50BF ACTION',on:()=>false},
+  {k:'DC',t:'U1 RJ1A A PROT. DEV DC FAILURE',on:()=>false},
+];
+let lampsOn=new Set();
+function drawAnn(){
+  const box=document.getElementById('ann'); box.innerHTML='';
+  for(const L of LAMPS){
+    const on = st.lampTest || lampsOn.has(L.k);
+    const d=document.createElement('div');
+    d.className='lamp mono'+(on?(L.amber?' amber':' red'):'')+(on&&!st.ack&&!st.lampTest?' blink':'');
+    d.textContent=L.t; box.appendChild(d);
+  }
+  const any=lampsOn.size>0;
+  document.getElementById('bAck').disabled=!any||st.ack;
+  document.getElementById('bReset').disabled=!any||!st.ack||st.fault!=null;
+  document.getElementById('b86').disabled=!st.lock86||st.fault!=null;
+  document.getElementById('bClose').disabled=!st.mo.size||st.lock86;
+  const ex=document.getElementById('annExplain');
+  let msg;
+  if(!any && !st.mo.size) msg='Chưa có tín hiệu. Tạo sự cố trên sơ đồ hoặc bơm dòng để xem đèn nào sáng.';
+  else if(!st.ack) msg='Đèn đang <b>nhấp nháy</b>: bấm <b>Xác nhận</b> để chuyển sang sáng cố định (đã ghi nhận).';
+  else if(st.fault) msg='Đã xác nhận. Trong thực tế phải kiểm tra, tìm và xử lý nguyên nhân trước. Ở đây bấm <b>Xóa sự cố</b> (dưới sơ đồ) để giả định đã xử lý xong.';
+  else if(any) msg='Sự cố đã xử lý. Bấm <b>Giải trừ đèn</b>, sau đó <b>Giải trừ 86</b>.';
+  else if(st.lock86) msg='Đèn đã tắt nhưng <b>rơ le 86 vẫn khóa</b>: chưa đóng lại được máy cắt. Bấm <b>Giải trừ 86</b>.';
+  else if(st.mo.size) msg='86 đã giải trừ. Bây giờ mới đóng lại được các máy cắt.';
+  ex.innerHTML=msg+'<br><span class="note">Trình tự này để minh họa nguyên lý; thao tác thật theo quy trình vận hành của nhà máy.</span>';
+}
+
+/* ---------- Thời gian, nhật ký ---------- */
+function setTiles(){
+  const set=(id,v)=>document.getElementById(id).innerHTML=(v==null?'–':fmt(v,0))+' <small>ms</small>';
+  const tim=f=>{const e=events.find(f); return e?e.t:null;};
+  const bd=events.filter(e=>e.ev==='SỰ CỐ'||e.ev==='BƠM').map(e=>e.t), t0=bd.length?Math.max(...bd):0, rel=v=>v==null?null:v-t0;
+  const mos=events.filter(e=>e.ev==='MỞ').map(e=>e.t);
+  set('tRelay',rel(tim(e=>e.ev==='CẮT'))); set('tCB',rel(tim(e=>e.src==='MC 901'&&e.ev==='MỞ')));
+  set('tFCB',rel(tim(e=>e.src==='MC kích từ (FCB)'&&e.ev==='MỞ'))); set('tTot',mos.length?rel(Math.max(...mos)):null);
+}
+function logEv(t,src,ev,cls,det){events.push({t,src,ev,cls,det}); drawLog();}
+const NHOM_LOG=[['all','Tất cả'],['sc','Sự cố, bơm dòng'],['bv','Bảo vệ'],['mc','86 và máy cắt'],['nh','Người học thao tác']];
+let locLog='all';
+function nhomEv(e){ if(e.src==='Người học') return 'nh'; if(['SỰ CỐ','BƠM','KẾT THÚC'].includes(e.ev)) return 'sc'; if(['KHỞI ĐỘNG','CẮT','ĐỨNG YÊN'].includes(e.ev)) return 'bv'; return 'mc'; }
+function drawLog(){
+  const b=document.getElementById('logB'); b.innerHTML='';
+  const ds=events.filter(e=>locLog==='all'||nhomEv(e)===locLog);
+  ds.forEach(e=>{const tr=document.createElement('tr'); const det=typeof e.det==='function'?e.det():e.det; tr.innerHTML=`<td class="mono">${fmt(e.t,1)}</td><td>${e.src}</td><td><span class="badge ${e.cls}">${e.ev}</span></td><td>${det}</td>`; b.appendChild(tr);});
+  if(!ds.length){const tr=document.createElement('tr'); tr.innerHTML=`<td colspan="4" style="color:var(--muted)">${events.length?'Không có sự kiện nào thuộc nhóm này.':'Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm dòng thử.'}</td>`; b.appendChild(tr);}
+  document.getElementById('logN').textContent=locLog==='all'?events.length:ds.length+' / '+events.length;
+  const box=document.getElementById('locLog'); box.innerHTML='';
+  NHOM_LOG.forEach(([k,t])=>{const n=k==='all'?events.length:events.filter(e=>nhomEv(e)===k).length;
+    const x=document.createElement('button'); x.className='chip'+(locLog===k?' on':''); x.innerHTML=t+`<span class="n">${n}</span>`;
+    x.onclick=()=>{locLog=k; drawLog();}; box.appendChild(x);});
+}
+
+/* ---------- Điều khiển ---------- */
+function dungPhat(){hen.forEach(clearTimeout); hen=[];}
+function moi(){dungPhat(); st.lock86=false; st.mo=new Set(); st.ack=false; events=[]; lampsOn=new Set(); st.kq=null;}
+function lenhCat(ds, k, t0){ // thêm lệnh 86 và các máy cắt mở; k: kết quả {g,tr,gt}
+  const cat=[]; let first=null;
+  [[k.g,'g'],[k.tr,'t'],[k.gt,'t']].forEach(([j,l])=>{ if(j.trip){ first=first==null?j.t:Math.min(first,j.t); CAT[l].forEach(b=>{if(!cat.includes(b)) cat.push(b);}); }});
+  if(first==null){ ds.push({t:(t0||0)+40,src:'Mô phỏng',ev:'KẾT THÚC',cls:'b-grey',det:'Không bảo vệ so lệch nào tác động, các máy cắt vẫn đóng'}); return; }
+  ds.push({t:first+2,src:'86',ev:'KHÓA',cls:'b-red',det:'Rơ le khóa 86 tác động, phát lệnh cắt: '+cat.map(b=>TENMC[b]).join(', '),
+    act:()=>{st.lock86=true; LAMPS.forEach(L=>{if(L.on(k)) lampsOn.add(L.k);});}});
+  cat.forEach(b=>ds.push({t:first+TMO[b],src:TENMC[b],ev:'MỞ',cls:'b-green',det:'Máy cắt đã mở (thời gian minh họa)',act:()=>st.mo.add(b)}));
+  ds.push({t:first+100,src:'LCU',ev:'SHUT DOWN',cls:'b-amber',det:'Lệnh dừng tổ máy'});
+}
+function phat(ds){ // phát lần lượt theo thời gian, chậm lại để nhìn thấy máy cắt mở
+  ds.sort((a,b)=>a.t-b.t); const t0=ds[0].t; render();
+  ds.forEach((e,i)=>hen.push(setTimeout(()=>{events.push(e); if(e.act) e.act(); if(i===ds.length-1) hen=[]; render();}, (e.t-t0)*14)));
+}
+function setFault(f){
+  moi(); st.fault=f; st.manual=null; dangBom=false;
+  if(st.rl!=='g'){st.rl='g'; selRL.value='g'; capNhatRL();}
+  const r=calc(); st.kq=r;
+  const ds=[{t:0,src:'Mô phỏng',ev:'SỰ CỐ',cls:'b-redsolid',det:f.name+` (mức dòng ${fmt(st.k,1)}×)`}];
+  [['87G',r.g],['87T',r.tr],['87GT',r.gt]].forEach(([n,j])=>{
+    if(j.trip){ ds.push({t:5,src:n,ev:'KHỞI ĐỘNG',cls:'b-amber',det:()=>`Id = ${D(j.id)} > ngưỡng ${D(j.lim)}`});
+      ds.push({t:j.t,src:n,ev:'CẮT',cls:'b-red',det:j.kind==='unr'?'Cắt không hãm (Id ≥ ngưỡng cắt nhanh)':'Cắt có hãm (điểm làm việc trong vùng cắt)'}); }
+    else ds.push({t:5,src:n,ev:'ĐỨNG YÊN',cls:'b-grey',det:()=>`Id = ${D(j.id)} ≤ ngưỡng ${D(j.lim)}`});
+  });
+  lenhCat(ds,r,0); phat(ds);
+}
+document.getElementById('kSl').oninput=e=>{st.k=+e.target.value; document.getElementById('kVal').textContent=fmt(st.k,1)+'×'; if(st.fault){setFault(st.fault);} };
+document.getElementById('btnClear').onclick=()=>{ if(!st.fault&&!st.manual) return; st.fault=null; st.manual=null; if(lampsOn.size) logEv(events.length?events[events.length-1].t+1:0,'Người học','XÓA SỰ CỐ','b-grey','Giả định sự cố đã được xử lý'); render(); };
+document.getElementById('bAck').onclick=()=>{st.ack=true; logEv(lastT(),'Người học','XÁC NHẬN','b-grey','Đèn chuyển sáng cố định'); render();};
+document.getElementById('bTest').onclick=()=>{st.lampTest=true; drawAnn(); setTimeout(()=>{st.lampTest=false; drawAnn();},1500);};
+document.getElementById('bReset').onclick=()=>{lampsOn.clear(); logEv(lastT(),'Người học','GIẢI TRỪ ĐÈN','b-grey','Tắt đèn tín hiệu'); render();};
+document.getElementById('b86').onclick=()=>{st.lock86=false; logEv(lastT(),'Người học','GIẢI TRỪ 86','b-green','Rơ le 86 trở về'); render();};
+document.getElementById('bClose').onclick=()=>{const ds=[...st.mo].map(b=>TENMC[b]).join(', '); st.mo=new Set(); st.kq=null; logEv(lastT(),'Người học','ĐÓNG LẠI','b-green','Đóng lại '+ds+' (minh họa)'); render();};
+document.getElementById('btnLamLai').onclick=()=>{moi(); st.fault=null; st.manual=null; dangBom=false; document.getElementById('kqBom').innerHTML='Kéo hai thanh rồi bấm <b>Bơm dòng</b>: chấm vàng trên đồ thị sẽ nhảy đến điểm làm việc.'; render();};
+const lastT=()=>events.length?events[events.length-1].t+1:0;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));});
+
+function drawFaultList(){
+  const box=document.getElementById('faults'); box.innerHTML='';
+  FAULTS.forEach(f=>{const b=document.createElement('button'); b.className='fbtn'+(st.fault&&st.fault.id===f.id?' on':''); b.innerHTML=`<b>${f.id.slice(1)}. ${f.name}</b><span>${f.hint}</span>`; b.onclick=()=>setFault(f); box.appendChild(b);});
+}
+function render(){
+  const r=calc();
+  drawSLD(r); drawChart(r); drawVec(r); drawNeg(r); drawAnn(); drawFaultList(); setTiles(); drawLog(); drawBV();
+  const l=document.getElementById('lock86'); l.className='badge '+(st.lock86?'b-redsolid':'b-grey'); l.textContent=st.lock86?'86 KHÓA':'86 bình thường';
+  const h=document.getElementById('hdrState');
+  const daCat=st.mo.size>0;
+  h.className='badge '+(st.lock86||daCat?'b-red':(st.fault||dangBom?'b-amber':'b-green'));
+  h.textContent=st.lock86?'86 khóa – khối đã cắt':(daCat?'Máy cắt đang mở':(st.fault?'Có sự cố – bảo vệ đứng yên':(dangBom?'Đang bơm dòng thử':'Bình thường')));
+}
+function drawSets(){
+  const box=document.getElementById('sets'); box.innerHTML='';
+  NHAN_G.forEach(([k,lbl])=>{const l=document.createElement('label'); l.innerHTML=`<span>${lbl}</span>`;
+    const i=document.createElement('input'); i.type='number'; i.step=(k==='s2'||k==='s3')?'0.05':'0.05'; i.min='0'; i.value=SR()[k];
+    if(SR()[k]!==GOC[st.rl][k]) i.className='doi';
+    i.onchange=()=>{const v=parseFloat(i.value); if(isNaN(v)||v<0){i.value=SR()[k];return;} SR()[k]=v;
+      if(SR().e2<SR().e1){SR().e2=SR().e1;} drawSets(); render(); if(dangBom) bom();};
+    l.appendChild(i); box.appendChild(l);});
+  const tb=document.getElementById('diem'), g=SR();
+  tb.innerHTML=[['1 · Khởi động',0,g.idmin],['2 · Hết đoạn 1',g.e1,opLimit(g,g.e1)],['3 · Hết đoạn 2',g.e2,opLimit(g,g.e2)],['4 · Cắt không hãm','mọi giá trị',g.unr]]
+    .map(([n,x,y])=>`<tr><td>${n}</td><td class="mono">${typeof x==='number'?D(x):x}</td><td class="mono">${D(y)}</td></tr>`).join('');
+}
+document.getElementById('btnGoc').onclick=()=>{Object.assign(SR(),GOC[st.rl]); drawSets(); render(); if(dangBom) bom();};
+function giaTriBom(){const a=+slN.value, b=+slT.value, g=+selG.value;
+  document.getElementById('vN').textContent=D(a,st.rl==='g'?'15':'220'); document.getElementById('vT').textContent=D(b,'15');
+  const id=g===180?Math.abs(a-b):a+b, ib=Math.max(a,b); return {a,b,g,id,ib};}
+const slN=document.getElementById('slN'), slT=document.getElementById('slT'), selG=document.getElementById('selG');
+let dangBom=false;
+const selRL=document.getElementById('selRL');
+function capNhatRL(){
+  document.getElementById('lbN').textContent=st.rl==='g'?'Dòng phía trung tính máy phát':'Dòng phía 220 kV: TI 271 + TI 273 (đã quy đổi)';
+  document.getElementById('lbT').textContent=st.rl==='g'?'Dòng phía đầu cực máy phát':'Dòng phía 15,75 kV (đã quy đổi)';
+  document.getElementById('tdSets').textContent='Trị số chỉnh định '+(st.rl==='g'?'87G':'87T / 87GT')+' (sửa để thử, không lưu)';
+  drawSets();
+}
+selRL.onchange=()=>{st.rl=selRL.value; st.fault=null; st.manual=null; dangBom=false; moi(); capNhatRL(); render();};
+function danhGia(){const v=giaTriBom(); return {v, j:judge(SR(),v.id,v.ib,0)};}
+function bom(){const {v,j}=danhGia();
+  st.manual={ib:v.ib,id:v.id,a:v.a,b:v.b,rl:st.rl,bom:`${st.rl==='g'?'trung tính':'phía 220 kV'} ${D(v.a,st.rl==='g'?'15':'220')}, ${st.rl==='g'?'đầu cực':'phía 15,75 kV'} ${D(v.b)}, ${v.g===180?'ngược chiều':'cùng chiều'}`};
+  const kq=document.getElementById('kqBom');
+  kq.innerHTML=`<span class="badge ${j.trip?'b-red':'b-green'}">${j.kind==='unr'?'Cắt không hãm':(j.trip?'Tác động':'Đứng yên')}</span> &nbsp;${TENRL()} · Ibias <b class="mono">${D(v.ib)}</b> · Id <b class="mono">${D(v.id)}</b> · Ngưỡng <b class="mono">${D(j.lim)}</b>`;
+  renderChartOnly();
+  // đang bơm mà điểm làm việc đi vào vùng cắt: rơ le tác động ngay
+  if(dangBom && j.trip && !st.lock86 && !st.mo.size && !hen.length) chayBom(false);
+}
+function chayBom(moiLan){
+  const {v,j}=danhGia();
+  if(moiLan){ moi(); st.fault=null; }
+  const t0=moiLan?0:lastT();
+  const n=TENRL(), tt=j.kind==='unr'?T.relayUnr:T.relay;
+  const ds=[{t:t0,src:'Bơm dòng',ev:'BƠM',cls:'b-blue',det:()=>`${n}: Id ${D(v.id)}, Ibias ${D(v.ib)}, ngưỡng ${D(j.lim)}`}];
+  const k={g:{trip:false},tr:{trip:false},gt:{trip:false}};
+  if(j.trip){
+    ds.push({t:t0+5,src:n,ev:'KHỞI ĐỘNG',cls:'b-amber',det:'Dòng so lệch vượt ngưỡng'});
+    ds.push({t:t0+tt,src:n,ev:'CẮT',cls:'b-red',det:j.kind==='unr'?'Cắt không hãm':'Cắt có hãm (điểm làm việc trong vùng cắt)'});
+    const kk=st.rl==='g'?k.g:k.tr; kk.trip=true; kk.t=t0+tt;
+    st.kq=k; lenhCat(ds,k,t0);
+  } else ds.push({t:t0+5,src:n,ev:'ĐỨNG YÊN',cls:'b-grey',det:'Điểm làm việc trong vùng hãm, rơ le không cắt'});
+  phat(ds);
+}
+[slN,slT,selG].forEach(e=>e.oninput=()=>{giaTriBom(); if(dangBom) bom();});
+document.getElementById('btnBom').onclick=()=>{dangBom=true; chayBom(true); bom();};
+document.getElementById('btnBoBom').onclick=()=>{dangBom=false; st.manual=null; document.getElementById('kqBom').innerHTML='Kéo hai thanh rồi bấm <b>Bơm dòng</b>: chấm vàng trên đồ thị sẽ nhảy đến điểm làm việc.'; render();};
+giaTriBom(); drawSets();
+render();
+</script>
+</body>
+</html>

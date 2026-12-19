@@ -66,3 +66,10 @@
 
 ## GĐ13. Soạn kịch bản theo bảng kiểm tra và bảng hành động — xong
 - [x] Biên soạn: bảng kiểm tra, bảng hành động, đáp án báo cáo, bài học; "Kiểm tra phân biệt" (F38, R17); xuất/nhập file
+
+## GĐ14. Học rơ le 87G (Đồng Nai 4) — chưa làm
+- [ ] Lưu trị số rơ le trên máy chủ, nạp sẵn số 87G, 87T/87GT (F47)
+- [ ] Biên soạn → thẻ Rơ le: sửa trị số, cần PIN (F47)
+- [ ] Trang Học rơ le 87G theo bản xem thử: sơ đồ, vùng bảo vệ, 5 điểm sự cố, diễn biến và máy cắt mở (F39, F40, F41)
+- [ ] Thẻ đặc tính, véc tơ, thứ tự nghịch, bảng tín hiệu, trị số; bơm dòng thử; sửa thử trị số (F42, F43)
+- [ ] Đơn vị dòng điện, lọc nhật ký, thanh chọn bảo vệ, menu ĐÀO TẠO dưới Sát hạch (F44, F45, F46)
