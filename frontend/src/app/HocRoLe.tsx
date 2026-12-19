@@ -171,7 +171,6 @@ function TrangHoc({ ts }: { ts: TriSo }) {
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="text-[20px] leading-tight font-semibold">Học rơ le 87G – So lệch máy phát</h2>
-          <p className="text-[13px] text-muted-foreground">Khối H1 – MBA T1 · Đồng Nai 4 · REG670 tủ RJ1A, RJ1B · {ts.nguon}</p>
         </div>
       </div>
 
@@ -194,16 +193,16 @@ function TrangHoc({ ts }: { ts: TriSo }) {
             ))}
           </div>
         </CardContent>
-        <CardContent className="flex flex-wrap items-center gap-x-1.5 gap-y-1 border-t px-4 py-2 text-[13px]">
-          <span className="text-muted-foreground">Diễn biến (ms, máy cắt là thời gian minh họa):</span>
-          {dbt.length ? <>
+        {dbt.length > 0 && (
+          <CardContent className="flex flex-wrap items-center gap-x-1.5 gap-y-1 border-t px-4 py-2 text-[13px]">
+            <span className="text-muted-foreground">Diễn biến (ms):</span>
             <span className="font-mono">0</span><span>sự cố</span>
             {dbt.map(([t, n]) => (
               <span key={t + n} className="inline-flex items-center gap-1.5"><span className="text-muted-foreground">→</span>
                 <b className="font-mono text-primary">{fmt(t, 0)}</b><span>{n}</span></span>
             ))}
-          </> : <span className="text-muted-foreground">chưa có. Bấm một điểm sự cố hoặc bơm dòng thử để xem rơ le và các máy cắt tác động lần lượt.</span>}
-        </CardContent>
+          </CardContent>
+        )}
       </Card>
 
       <div className="grid gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
