@@ -11,8 +11,8 @@ from app.models import CaiDat, KichBanMoPhong, LichOn, LuotDienTap
 
 CAP = ("hoc", "luyen", "sat-hach")
 TEN_CAP = {"hoc": "Học", "luyen": "Luyện", "sat-hach": "Sát hạch"}
-CAI_DAT_MAC_DINH = {"kiemTra": 20, "nguyenNhan": 20, "hanhDong": 40, "thoiGian": 20, "dat": 80, "truKhongThuoc": 5, "truSaiTB": 10}
-KHOA_CAI_DAT = "cham_diem_7"
+CAI_DAT_MAC_DINH = {"banDau": 30, "nguyenNhan": 30, "hanhDong": 40, "dat": 80, "truKhongThuoc": 5, "truSaiTB": 10}
+KHOA_CAI_DAT = "cham_diem_3"  # R16 (19/12/2026): Xử lý ban đầu 30, Nguyên nhân 30, Hành động 40
 HINH_THUC_BAO_CAO = ["Báo cáo nhanh sự cố cho A0", "Báo cáo nhanh sự cố cho A2", "Báo cáo sự cố", "Nhắn tin báo cáo LĐ EVNGENCO1"]
 THU_TUC = ["Ghi sổ nhật ký vận hành", "Lập phiếu khiếm khuyết / đề nghị sửa chữa", "Treo biển, khóa cách ly thiết bị",
            "Đăng ký với điều độ khi đưa thiết bị trở lại"]
@@ -190,25 +190,33 @@ def cham_diem(kb: dict, th: dict, log: list[dict], giay_thuc: float, cd: dict) -
         if x.get("loai") == "kt" and x.get("muc") not in da_kt and any(m["id"] == x.get("muc") for m in muc):
             da_kt.append(x["muc"])
     can_kt = [m["id"] for m in muc if th["id"] in m["can"]]
-    kiem_tra = cd["kiemTra"] * (sum(1 for m in can_kt if m in da_kt) / len(can_kt) if can_kt else 1)
 
     nn = [x.get("th") for x in log if x.get("loai") == "nn"]
     chon = nn[-1] if nn else None
     dung = nn_dung(kb, th, chon)
     nguyen_nhan = cd["nguyenNhan"] if dung else 0
 
+    # hành động ban đầu (bước 3) và hành động theo nguyên nhân (bước 6) chấm riêng, cùng một cách
+    hd_bd = {h["id"] for h in kb.get("hanhDong", []) if h.get("banDau")}
+    la_bd = lambda k: k.startswith("hd:") and k[3:] in hd_bd  # noqa: E731
     chuan = [khoa_buoc(b) for b in th["buoc"]]
     lam = day_da_lam(log)
-    khop = _lcs_khop(chuan, lam)
     khong_thuoc = [k for k in lam if k not in chuan]
     hd_sai = [k for k in dict.fromkeys(khong_thuoc) if k.startswith("hd:")]
     tt_sai = [k for k in khong_thuoc if k.startswith("tb:")]
-    hanh_dong = max(0.0, cd["hanhDong"] * (len(khop) / len(chuan) if chuan else 1)
-                    - cd["truKhongThuoc"] * len(hd_sai) - cd["truSaiTB"] * len(tt_sai))
+
+    def phan(toi_da: float, c: list[str], l: list[str], sai_hd: list[str], sai_tt: list[str]) -> tuple[float, set[str]]:
+        kh = _lcs_khop(c, l)
+        diem = toi_da * (len(kh) / len(c) if c else 1) - cd["truKhongThuoc"] * len(sai_hd) - cd["truSaiTB"] * len(sai_tt)
+        return max(0.0, diem), {l[j] for j in kh}
+
+    chuan_bd = [k for k in chuan if la_bd(k)]
+    co_bd = bool(chuan_bd)
+    ban_dau, khop_bd = phan(cd["banDau"], chuan_bd, [k for k in lam if la_bd(k)], [k for k in hd_sai if la_bd(k)], [])
+    hanh_dong, khop_hd = phan(cd["hanhDong"], [k for k in chuan if not la_bd(k)], [k for k in lam if not la_bd(k)],
+                              [k for k in hd_sai if not la_bd(k)], tt_sai)
 
     tong_giay = giay_thuc + phut_kiem_tra(kb, log) * 60
-    gioi_han = kb["thoiGianChuan"] * 60
-    thoi_gian = cd["thoiGian"] if tong_giay <= gioi_han else max(0.0, cd["thoiGian"] * (2 - tong_giay / gioi_han))
 
     nguy = {f"tb:{x['tt']}:{x['tb']}" for x in th.get("nguyHiem", [])}
     nghiem_trong = []
@@ -221,25 +229,25 @@ def cham_diem(kb: dict, th: dict, log: list[dict], giay_thuc: float, cd: dict) -
         if f"tb:{x['tt']}:{x['tb']}" in nguy:
             nghiem_trong.append(f"Thao tác nguy hiểm: {ten}")
 
-    tong_toi_da = (cd["kiemTra"] if co_kt else 0) + cd["nguyenNhan"] + cd["hanhDong"] + cd["thoiGian"]
-    cong = (kiem_tra if co_kt else 0) + nguyen_nhan + hanh_dong + thoi_gian
+    tong_toi_da = (cd["banDau"] if co_bd else 0) + cd["nguyenNhan"] + cd["hanhDong"]
+    cong = (ban_dau if co_bd else 0) + nguyen_nhan + hanh_dong
     tong = round(cong * 100 / tong_toi_da) if tong_toi_da else 0
 
     # bảng đối chiếu: bước chuẩn (đúng / sai thứ tự / thiếu) rồi các bước không thuộc nguyên nhân này
     nguon = {khoa_buoc(b): b.get("nguon", "") for b in th["buoc"]}
     lam_tap = set(lam)
-    khop_k = {lam[j] for j in khop}
+    khop_k = khop_bd | khop_hd
     doi_chieu = [{"khoa": k, "ten": ten_khoa(kb, k), "nguon": nguon.get(k, ""),
                   "danhGia": "dung" if k in khop_k else "sai-thu-tu" if k in lam_tap else "thieu"} for k in chuan]
     doi_chieu += [{"khoa": k, "ten": ten_khoa(kb, k), "nguon": "", "danhGia": "khong-thuoc"} for k in dict.fromkeys(khong_thuoc)]
     th_chon = next((t for t in kb["truongHop"] if t["id"] == chon), None)
     return {
-        "coKiemTra": co_kt, "kiemTra": r(kiem_tra) if co_kt else None, "nguyenNhan": r(nguyen_nhan), "hanhDong": r(hanh_dong),
-        "thoiGian": r(thoi_gian), "tong": tong, "dat": tong >= cd["dat"] and not nghiem_trong, "datTu": cd["dat"],
+        "coBanDau": co_bd, "banDau": r(ban_dau) if co_bd else None, "coKiemTra": co_kt, "kiemTra": None,
+        "nguyenNhan": r(nguyen_nhan), "hanhDong": r(hanh_dong), "thoiGian": None, "tong": tong, "dat": tong >= cd["dat"] and not nghiem_trong, "datTu": cd["dat"],
         "nghiemTrong": nghiem_trong, "nguyenNhanDung": dung, "nguyenNhanChon": th_chon["ten"] if th_chon else None,
         "nguyenNhanChonId": chon, "truongHop": th["ten"], "truongHopId": th["id"],
         "daKiemTra": da_kt, "canKiemTra": can_kt, "doiChieu": doi_chieu, "tongGiay": tong_giay, "chuanPhut": kb["thoiGianChuan"],
-        "toiDa": {k: cd[k] for k in ("kiemTra", "nguyenNhan", "hanhDong", "thoiGian")},
+        "toiDa": {k: cd[k] for k in ("banDau", "nguyenNhan", "hanhDong")},
     }
 
 
@@ -316,7 +324,7 @@ def json_luot(r: LuotDienTap) -> dict:
     return {
         "id": r.id, "nhanVienId": r.nhan_vien_id, "hoTen": r.ho_ten, "cap": r.cap, "luc": r.luc.isoformat(timespec="seconds"),
         "kichBan": r.kich_ban_ma, "kichBanTen": r.kich_ban_ten, "nhom": r.nhom, "truongHop": r.truong_hop,
-        "nguyenNhanChon": r.nn_chon, "nguyenNhanDung": r.nn_dung, "kiemTra": r.kiem_tra, "nguyenNhan": r.nguyen_nhan,
+        "nguyenNhanChon": r.nn_chon, "nguyenNhanDung": r.nn_dung, "banDau": r.ban_dau, "kiemTra": r.kiem_tra, "nguyenNhan": r.nguyen_nhan,
         "hanhDong": r.hanh_dong, "thoiGian": r.thoi_gian, "tong": r.tong, "dat": r.dat, "loiNghiemTrong": r.loi_nghiem_trong,
         "tongGiay": r.tong_giay, "buocSai": r.buoc_sai, "ghiChu": r.ghi_chu, "cachCham": r.cach_cham,
         "soPhanDoan": sum(1 for x in (r.nhat_ky or []) if isinstance(x, dict) and x.get("loai") == "nn"),

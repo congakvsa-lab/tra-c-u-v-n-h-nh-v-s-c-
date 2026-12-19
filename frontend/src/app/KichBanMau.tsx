@@ -69,7 +69,7 @@ function KhoMau({ onTuPdf }: { onTuPdf: () => void }) {
   const kb = KHO_MAU[0]
   const th = kb.truongHop[0]
   const o: { k: keyof CaiDat; t: string }[] = [
-    { k: "kiemTra", t: "Kiểm tra" }, { k: "nguyenNhan", t: "Nguyên nhân" }, { k: "hanhDong", t: "Hành động" }, { k: "thoiGian", t: "Thời gian" },
+    { k: "banDau", t: "Xử lý ban đầu" }, { k: "nguyenNhan", t: "Nguyên nhân" }, { k: "hanhDong", t: "Hành động" },
   { k: "dat", t: "Mức đạt" }, { k: "truKhongThuoc", t: "Trừ mỗi hành động không thuộc nguyên nhân" }, { k: "truSaiTB", t: "Trừ mỗi thao tác sơ đồ sai" },
   ]
   return (

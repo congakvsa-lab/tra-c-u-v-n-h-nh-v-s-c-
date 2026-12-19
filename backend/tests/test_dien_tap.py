@@ -1,4 +1,4 @@
-"""GĐ12 – Diễn tập 7 bước: chấm điểm (R16), bốc trường hợp (R18), lịch ôn (R19), lưu lượt theo người"""
+"""GĐ12 – Diễn tập 7 bước: chấm điểm 3 phần (R16: Xử lý ban đầu 30, Nguyên nhân 30, Hành động 40), bốc trường hợp (R18), lịch ôn (R19), lưu lượt theo người"""
 from datetime import date, timedelta
 
 from tests.test_mo_phong import KB, nhat_ky_dung
@@ -23,33 +23,42 @@ def nop(client, nv_id, log, th="th1", giay=300, cap="luyen"):
 def test_lam_dung_du_100_diem(bs):
     a, kb = nv(bs), kb_cua(bs)
     kq = nop(bs, a, nhat_ky_dung(kb, "th1"))["ketQua"]
-    # kiểm tra bao-ve 2' + rec670 2' + trip-coil 5' = 9 phút cộng vào đồng hồ: 300 + 540 giây ≤ 20 phút chuẩn
+    # kiểm tra bao-ve 2' + rec670 2' + trip-coil 5' = 9 phút cộng vào thời gian làm (chỉ để tham khảo)
     assert kq["tongGiay"] == 840 and kq["chuanPhut"] == 20
-    assert (kq["kiemTra"], kq["nguyenNhan"], kq["hanhDong"], kq["thoiGian"], kq["tong"]) == (20, 20, 40, 20, 100)
+    assert (kq["banDau"], kq["nguyenNhan"], kq["hanhDong"], kq["tong"]) == (30, 30, 40, 100)
+    assert kq["kiemTra"] is None and kq["thoiGian"] is None and kq["toiDa"] == {"banDau": 30, "nguyenNhan": 30, "hanhDong": 40}
     assert kq["dat"] and kq["nguyenNhanDung"] and kq["canKiemTra"] == ["bao-ve", "rec670", "trip-coil"]
     assert all(x["danhGia"] == "dung" for x in kq["doiChieu"])
 
 
-def test_thieu_kiem_tra_tru_theo_ti_le(bs):
+def test_kiem_tra_va_thoi_gian_khong_tinh_diem(bs):
     a, kb = nv(bs), kb_cua(bs)
     log = [x for x in nhat_ky_dung(kb, "th1") if x.get("muc") != "trip-coil"]
+    kq = nop(bs, a, log, giay=5000)["ketQua"]
+    assert kq["daKiemTra"] == ["bao-ve", "rec670"] and kq["tong"] == 100 and kq["tongGiay"] == 5000 + 240
+
+
+def test_xu_ly_ban_dau_theo_ti_le(bs):
+    a, kb = nv(bs), kb_cua(bs)
+    log = [x for x in nhat_ky_dung(kb, "th1") if x.get("hd") != "theo-doi-dung"]
     kq = nop(bs, a, log)["ketQua"]
-    assert kq["kiemTra"] == 13.3 and kq["daKiemTra"] == ["bao-ve", "rec670"] and kq["tong"] == 93
+    assert kq["banDau"] == 20 and kq["hanhDong"] == 40 and kq["tong"] == 90
+    assert {x["ten"]: x["danhGia"] for x in kq["doiChieu"]}["Theo dõi quá trình dừng tổ máy H1"] == "thieu"
 
 
 def test_c57_nguyen_nhan_sai_va_cung_nhom(bs):
     a, kb = nv(bs), kb_cua(bs)
     # có mục kiểm tra phân biệt được th1 và th2 (cuộn Trip) nên chọn th2 cho th1 là sai
     kq = nop(bs, a, nhat_ky_dung(kb, "th1", nn="th2"))["ketQua"]
-    assert not kq["nguyenNhanDung"] and kq["nguyenNhan"] == 0 and kq["tong"] == 80
+    assert not kq["nguyenNhanDung"] and kq["nguyenNhan"] == 0 and kq["tong"] == 70 and not kq["dat"]
     # bỏ hết mục kiểm tra: th1, th2 cùng nhóm tín hiệu, không phân biệt được nên đều tính đúng
     kb2 = {k: v for k, v in kb.items() if k != "mucKiemTra"}
     assert bs.put(f"/api/bien-soan/kich-ban/{KB}", json={"kichBan": kb2}).status_code == 200
     kq = nop(bs, a, nhat_ky_dung(kb2, "th1", nn="th2"))["ketQua"]
-    assert kq["nguyenNhanDung"] and kq["coKiemTra"] is False and kq["kiemTra"] is None and kq["tong"] == 100
-    # chọn nhầm nhóm khác (SF6): mất phần Nguyên nhân, thang đổi về 100 khi không có Kiểm tra: 60/80 = 75, không đạt
+    assert kq["nguyenNhanDung"] and kq["coKiemTra"] is False and kq["tong"] == 100
+    # chọn nhầm nhóm khác (SF6): mất phần Nguyên nhân 30
     kq = nop(bs, a, nhat_ky_dung(kb2, "th1", nn="th3-1"))["ketQua"]
-    assert kq["tong"] == 75 and not kq["dat"] and kq["nguyenNhanChon"].startswith("Áp lực khí SF6")
+    assert kq["tong"] == 70 and not kq["dat"] and kq["nguyenNhanChon"].startswith("Áp lực khí SF6")
 
 
 def test_hanh_dong_khong_thuoc_va_bo_chon(bs):
@@ -81,12 +90,13 @@ def test_sai_thiet_bi_vi_pham_va_nguy_hiem(bs):
     assert r["loiNghiemTrong"] == ["Thao tác nguy hiểm: Mở 272"] and "Thao tác nguy hiểm: Mở 272" in r["buocSai"]
 
 
-def test_thoi_gian_giam_dan(bs):
+def test_kich_ban_khong_co_hanh_dong_ban_dau_quy_doi_100(bs):
     a, kb = nv(bs), kb_cua(bs)
-    log = nhat_ky_dung(kb, "th1")  # + 540 giây kiểm tra, chuẩn 1200 giây
-    assert nop(bs, a, log, giay=660)["ketQua"]["thoiGian"] == 20
-    assert nop(bs, a, log, giay=1260)["ketQua"]["thoiGian"] == 10
-    assert nop(bs, a, log, giay=1860)["ketQua"]["thoiGian"] == 0
+    kb2 = {**kb, "hanhDong": [{k: v for k, v in h.items() if k != "banDau"} for h in kb["hanhDong"]]}
+    assert bs.put(f"/api/bien-soan/kich-ban/{KB}", json={"kichBan": kb2}).status_code == 200
+    kq = nop(bs, a, nhat_ky_dung(kb2, "th1", nn="th3-1"))["ketQua"]
+    # chỉ còn Nguyên nhân 30 + Hành động 40 = 70; được 40 → 40/70 × 100 = 57
+    assert kq["coBanDau"] is False and kq["banDau"] is None and kq["tong"] == 57
 
 
 def test_sai_thu_tu(bs):
@@ -97,7 +107,7 @@ def test_sai_thu_tu(bs):
     kq = nop(bs, a, log)["ketQua"]
     dg = {x["ten"]: x["danhGia"] for x in kq["doiChieu"]}
     assert sorted([dg["Đóng 273"], dg["Đóng 274"]]) == ["dung", "sai-thu-tu"]
-    assert kq["hanhDong"] == round(40 * 13 / 14, 1)
+    assert kq["hanhDong"] == round(40 * 10 / 11, 1) and kq["banDau"] == 30
 
 
 def test_r18_boc_truong_hop_uu_tien_chua_lam(bs):
@@ -106,7 +116,7 @@ def test_r18_boc_truong_hop_uu_tien_chua_lam(bs):
     nop(bs, a, nhat_ky_dung(kb, "th1"))
     nop(bs, a, nhat_ky_dung(kb, "th2"), th="th2")
     assert {boc() for _ in range(10)} == {"th3-1"}
-    nop(bs, a, nhat_ky_dung(kb, "th3-1", nn="th1", kiem_tra=False), th="th3-1")  # làm rồi nhưng chưa đạt (60 điểm)
+    nop(bs, a, nhat_ky_dung(kb, "th3-1", nn="th1", kiem_tra=False), th="th3-1")  # làm rồi nhưng chưa đạt (70 điểm)
     assert {boc() for _ in range(10)} == {"th3-1"}
     # Học không tính vào tiến độ
     b = nv(bs, "Trần Thị Bình")
@@ -171,13 +181,13 @@ def test_nhat_ky_sai_mau_va_nguoi_khong_co(bs):
 
 
 def test_cai_dat_cham_diem(client, bs):
-    assert client.get("/api/mo-phong/cai-dat").json() == {"kiemTra": 20, "nguyenNhan": 20, "hanhDong": 40, "thoiGian": 20,
+    assert client.get("/api/mo-phong/cai-dat").json() == {"banDau": 30, "nguyenNhan": 30, "hanhDong": 40,
                                                           "dat": 80, "truKhongThuoc": 5, "truSaiTB": 10}
-    moi = {"kiemTra": 10, "nguyenNhan": 30, "hanhDong": 40, "thoiGian": 20, "dat": 70, "truKhongThuoc": 2, "truSaiTB": 5}
+    moi = {"banDau": 20, "nguyenNhan": 30, "hanhDong": 50, "dat": 70, "truKhongThuoc": 2, "truSaiTB": 5}
     assert client.put("/api/bien-soan/cai-dat-cham-diem", json=moi, headers={"X-Phien": "sai"}).status_code == 401
     assert bs.put("/api/bien-soan/cai-dat-cham-diem", json=moi).status_code == 200
     assert client.get("/api/mo-phong/cai-dat").json() == moi
-    r = bs.put("/api/bien-soan/cai-dat-cham-diem", json={**moi, "kiemTra": 30})
+    r = bs.put("/api/bien-soan/cai-dat-cham-diem", json={**moi, "banDau": 30})
     assert r.status_code == 400
     # điểm mới được dùng ngay
     a, kb = nv(bs), kb_cua(bs)

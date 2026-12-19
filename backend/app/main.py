@@ -923,10 +923,9 @@ def kiem_tra_lien_dong(b: KiemTraLDIn, db: Session = Depends(get_db)):
 
 
 class CaiDatChamDiemIn(BaseModel):
-    kiemTra: float
+    banDau: float
     nguyenNhan: float
     hanhDong: float
-    thoiGian: float
     dat: float
     truKhongThuoc: float
     truSaiTB: float
@@ -1080,8 +1079,8 @@ def sua_cai_dat_cham_diem(b: CaiDatChamDiemIn, db: Session = Depends(get_db)):
     gt = b.model_dump()
     if any(v < 0 or v > 100 for v in gt.values()):
         raise HTTPException(400, "Mỗi con số phải từ 0 đến 100")
-    if abs(b.kiemTra + b.nguyenNhan + b.hanhDong + b.thoiGian - 100) > 1e-9:
-        raise HTTPException(400, "Kiểm tra + Nguyên nhân + Hành động + Thời gian phải bằng 100")
+    if abs(b.banDau + b.nguyenNhan + b.hanhDong - 100) > 1e-9:
+        raise HTTPException(400, "Xử lý ban đầu + Nguyên nhân + Hành động phải bằng 100")
     dien_tap.ghi_cai_dat(db, gt)
     db.commit()
     return gt
@@ -1175,7 +1174,7 @@ def dien_tap_nop(b: NopLuotIn, db: Session = Depends(get_db)):
     r = LuotDienTap(
         nhan_vien_id=nv.id, ho_ten=nv.ho_ten, cap=b.cap, luc=datetime.now(), kich_ban_ma=k.ma, kich_ban_ten=k.ten, nhom=k.nhom,
         truong_hop_id=th["id"], truong_hop=th["ten"], nn_chon=kq["nguyenNhanChon"], nn_dung=kq["nguyenNhanDung"],
-        kiem_tra=kq["kiemTra"], nguyen_nhan=kq["nguyenNhan"], hanh_dong=kq["hanhDong"], thoi_gian=kq["thoiGian"], tong=kq["tong"],
+        ban_dau=kq["banDau"], kiem_tra=None, nguyen_nhan=kq["nguyenNhan"], hanh_dong=kq["hanhDong"], thoi_gian=0, tong=kq["tong"],
         dat=kq["dat"], loi_nghiem_trong=kq["nghiemTrong"], muc_da_kt=kq["daKiemTra"], nhat_ky=b.nhatKy, bao_cao=b.baoCao,
         buoc_sai=dien_tap.buoc_sai(kq), tong_giay=kq["tongGiay"], cach_cham="moi",
     )

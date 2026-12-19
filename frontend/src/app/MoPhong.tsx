@@ -841,8 +841,8 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
   const tenKhoa = (k: string) => kq.doiChieu.find((x) => x.khoa === k)?.ten ?? (k.startsWith("tb:") ? `${k.split(":")[1] === "dong" ? "Đóng" : "Mở"} ${tenTB(k.split(":")[2])}` : tenHD(p.kb, k.slice(3)))
   const dapAn = p.th.dapAnBaoCao ?? p.kb.dapAnBaoCao
   const diem: [string, number | null, number][] = [
-    ...(kq.coKiemTra ? [["Kiểm tra", kq.kiemTra, kq.toiDa.kiemTra] as [string, number | null, number]] : []),
-    ["Nguyên nhân", kq.nguyenNhan, kq.toiDa.nguyenNhan], ["Hành động", kq.hanhDong, kq.toiDa.hanhDong], ["Thời gian", kq.thoiGian, kq.toiDa.thoiGian],
+    ...(kq.coBanDau ? [["Xử lý ban đầu", kq.banDau, kq.toiDa.banDau] as [string, number | null, number]] : []),
+    ["Nguyên nhân", kq.nguyenNhan, kq.toiDa.nguyenNhan], ["Hành động", kq.hanhDong, kq.toiDa.hanhDong],
   ]
   return (
     <div className="space-y-4">
@@ -859,7 +859,7 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             <Badge className={kq.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</Badge>
             {kq.nghiemTrong.map((n) => <Badge key={n} className="bg-red-100 whitespace-normal text-red-800">Lỗi nghiêm trọng: {n}</Badge>)}
           </div>
-          <div className={cn("grid gap-2", diem.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3")}>
+          <div className={cn("grid gap-2", diem.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
             {diem.map(([t, d, m]) => {
               const tl = m ? (d ?? 0) / m : 1
               return <div key={t} className={cn("rounded-md border p-2", tl >= 1 ? "border-green-200 bg-green-50" : tl < 0.5 ? "border-red-200 bg-red-50" : "border-amber-200 bg-amber-50")}><p className="text-[13px] text-[#64748B]">{t}</p><p className="text-[20px] font-bold">{String(d ?? 0).replace(".", ",")}<span className="text-muted-foreground text-[14px] font-normal"> / {m}</span></p></div>
@@ -869,13 +869,13 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             const dat = diem.reduce((a, [, d]) => a + (d ?? 0), 0), toiDa = diem.reduce((a, [, , m]) => a + m, 0)
             if (toiDa === 100) return null
             const so = (x: number) => String(Math.round(x * 10) / 10).replace(".", ",")
-            return <p className="text-[13px] text-[#64748B]">Quy đổi: {so(dat)}/{toiDa} × 100 = {kq.tong}{!kq.coKiemTra && " (kịch bản chưa có mục Kiểm tra nên phần này không tính)"}</p>
+            return <p className="text-[13px] text-[#64748B]">Quy đổi: {so(dat)}/{toiDa} × 100 = {kq.tong}{!kq.coBanDau && " (kịch bản chưa có hành động ban đầu nên phần Xử lý ban đầu không tính)"}</p>
           })()}
           <p className="text-[14.5px] text-[#334155]">
             Nguyên nhân bạn chọn: <b>{kq.nguyenNhanChon ?? "chưa chọn"}</b>{" "}
             <Badge className={kq.nguyenNhanDung ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.nguyenNhanDung ? "Đúng" : "Sai"}</Badge>
             {!kq.nguyenNhanDung && <> · Nguyên nhân đúng: <b>{kq.truongHop}</b></>}
-            {" "}· Thời gian {fmtGiay(kq.tongGiay)} / chuẩn {kq.chuanPhut} phút (đã cộng thời gian kiểm tra)
+            {" "}· Thời gian {fmtGiay(kq.tongGiay)} / chuẩn {kq.chuanPhut} phút (đã cộng thời gian kiểm tra; chỉ để tham khảo, không tính điểm)
           </p>
           {p.bc.lyDo && <p className="text-[14px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
           {p.th.baiHoc && <div className="rounded-r-lg border-l-4 border-l-[#0284C7] bg-[#EFF6FF] px-4 py-2 text-[14.5px] text-[#1E3A8A]"><b>Bài học chính:</b> {p.th.baiHoc}</div>}

@@ -230,6 +230,7 @@ class LuotDienTap(Base):
     truong_hop: Mapped[str] = mapped_column(String(300))
     nn_chon: Mapped[str | None] = mapped_column(String(300), nullable=True)
     nn_dung: Mapped[bool] = mapped_column(Boolean, default=False)
+    ban_dau: Mapped[float | None] = mapped_column(nullable=True)  # Xử lý ban đầu (R16 từ 19/12/2026); None: lượt chấm trước đó hoặc kịch bản không có hành động ban đầu
     kiem_tra: Mapped[float | None] = mapped_column(nullable=True)  # None: kịch bản chưa có mục kiểm tra
     nguyen_nhan: Mapped[float | None] = mapped_column(nullable=True)
     hanh_dong: Mapped[float | None] = mapped_column(nullable=True)

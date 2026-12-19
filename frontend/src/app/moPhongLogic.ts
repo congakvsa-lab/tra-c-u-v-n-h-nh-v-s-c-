@@ -46,8 +46,8 @@ export type KichBan = {
   truongHopBoc?: string
 }
 /** R16: bốn phần cộng lại 100; trừ mỗi hành động không thuộc nguyên nhân, mỗi thao tác sơ đồ sai */
-export type CaiDat = { kiemTra: number; nguyenNhan: number; hanhDong: number; thoiGian: number; dat: number; truKhongThuoc: number; truSaiTB: number }
-export const CAI_DAT_MAC_DINH: CaiDat = { kiemTra: 20, nguyenNhan: 20, hanhDong: 40, thoiGian: 20, dat: 80, truKhongThuoc: 5, truSaiTB: 10 }
+export type CaiDat = { banDau: number; nguyenNhan: number; hanhDong: number; dat: number; truKhongThuoc: number; truSaiTB: number }
+export const CAI_DAT_MAC_DINH: CaiDat = { banDau: 30, nguyenNhan: 30, hanhDong: 40, dat: 80, truKhongThuoc: 5, truSaiTB: 10 }
 
 export type Cap = "hoc" | "luyen" | "sat-hach"
 export const TEN_CAP: Record<Cap, string> = { hoc: "Học", luyen: "Luyện", "sat-hach": "Sát hạch" }
@@ -78,11 +78,11 @@ export const laTT = (b: Buoc): b is { tb: string; tt: TT; nguon?: string } => "t
 
 export type DanhGia = "dung" | "sai-thu-tu" | "thieu" | "khong-thuoc"
 export type KetQua = {
-  coKiemTra: boolean; kiemTra: number | null; nguyenNhan: number; hanhDong: number; thoiGian: number; tong: number; dat: boolean; datTu: number
+  coBanDau: boolean; banDau: number | null; coKiemTra: boolean; nguyenNhan: number; hanhDong: number; tong: number; dat: boolean; datTu: number
   nghiemTrong: string[]; nguyenNhanDung: boolean; nguyenNhanChon: string | null; nguyenNhanChonId: string | null
   truongHop: string; truongHopId: string; daKiemTra: string[]; canKiemTra: string[]
   doiChieu: { khoa: string; ten: string; nguon: string; danhGia: DanhGia }[]
-  tongGiay: number; chuanPhut: number; toiDa: { kiemTra: number; nguyenNhan: number; hanhDong: number; thoiGian: number }
+  tongGiay: number; chuanPhut: number; toiDa: { banDau: number; nguyenNhan: number; hanhDong: number }
 }
 
 /** Dãy hành động và thao tác sơ đồ đang làm (như máy chủ): bấm lại một hành động là bỏ khỏi dãy */

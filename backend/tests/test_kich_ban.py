@@ -43,7 +43,7 @@ def test_nhan_ban_doi_sang_272_c39(bs):
         for i, b in enumerate(th["buoc"])]
     nv = bs.post("/api/bien-soan/nhan-vien", json={"hoTen": "Người thử"}).json()
     kq = bs.post("/api/dien-tap/nop", json={"nhanVien": nv["id"], "cap": "hoc", "kichBan": ma, "truongHop": "th1", "nhatKy": log, "tongGiay": 60}).json()["ketQua"]
-    assert kq["hanhDong"] == 40 and kq["nguyenNhan"] == 20
+    assert kq["hanhDong"] == 40 and kq["nguyenNhan"] == 30
     # xóa tên rồi lưu: báo thiếu tên
     r = bs.put(f"/api/bien-soan/kich-ban/{ma}", json={"kichBan": {**moi, "ten": " "}})
     assert r.status_code == 400 and "Thiếu tên kịch bản" in r.json()["detail"]

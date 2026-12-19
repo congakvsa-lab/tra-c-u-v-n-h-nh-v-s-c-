@@ -20,7 +20,7 @@ import { SoanKichBan, kichBanTrong, sangKichBan, tuKichBan, type ChuY, type Nhap
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string; an: boolean; soTruongHop: number }
 const O: { k: keyof CaiDat; t: string }[] = [
-  { k: "kiemTra", t: "Kiểm tra" }, { k: "nguyenNhan", t: "Nguyên nhân" }, { k: "hanhDong", t: "Hành động" }, { k: "thoiGian", t: "Thời gian" },
+  { k: "banDau", t: "Xử lý ban đầu" }, { k: "nguyenNhan", t: "Nguyên nhân" }, { k: "hanhDong", t: "Hành động" },
   { k: "dat", t: "Mức đạt" }, { k: "truKhongThuoc", t: "Trừ mỗi hành động không thuộc nguyên nhân" }, { k: "truSaiTB", t: "Trừ mỗi thao tác sơ đồ sai" },
 ]
 /** Mở màn hình Mô phỏng với kịch bản này (kể cả kịch bản đang ẩn) */
@@ -232,7 +232,7 @@ export function KichBanBienSoan() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Cài đặt chấm điểm</CardTitle>
-          <CardDescription>Áp dụng cho mọi kịch bản. Kiểm tra + Nguyên nhân + Hành động + Thời gian phải bằng 100. Đạt khi tổng điểm từ Mức đạt trở lên và không có lỗi nghiêm trọng (vi phạm liên động, thao tác nguy hiểm).</CardDescription>
+          <CardDescription>Áp dụng cho mọi kịch bản. Xử lý ban đầu + Nguyên nhân + Hành động phải bằng 100; bước Kiểm tra và thời gian làm không tính điểm. Đạt khi tổng điểm từ Mức đạt trở lên và không có lỗi nghiêm trọng (vi phạm liên động, thao tác nguy hiểm).</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-4">
           {O.map((x) => (

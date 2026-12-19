@@ -20,7 +20,7 @@ import { NHOM_KB, TEN_CAP, fmtGiay, type Cap } from "./moPhongLogic"
 type NV = { id: number; hoTen: string; chucDanh: string; an: boolean; soLuot: number }
 type Luot = {
   id: number; nhanVienId: number; hoTen: string; luc: string; kichBan: string; kichBanTen: string; nhom: 1 | 2 | 3; truongHop: string
-  cap: Cap; cachCham: "moi" | "cu"; kiemTra: number | null; nguyenNhan: number | null; hanhDong: number | null; nguyenNhanChon: string | null; nguyenNhanDung: boolean
+  cap: Cap; cachCham: "moi" | "cu"; banDau: number | null; kiemTra: number | null; nguyenNhan: number | null; hanhDong: number | null; nguyenNhanChon: string | null; nguyenNhanDung: boolean
   trinhTu: number | null; thaoTac: number | null; thoiGian: number; tong: number; dat: boolean; phanHoi: number | null; tongGiay: number; buocSai: string[]
   loiNghiemTrong: string[] | null; soPhanDoan: number; ghiChu: string
 }
@@ -244,7 +244,7 @@ export function TongHopSatHach() {
             ) : (
               <div className="grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-4">
                 <p className="col-span-full">Cấp: <b>{TEN_CAP[xem.cap]}</b> · Nguyên nhân chọn: <b>{xem.nguyenNhanChon ?? "chưa chọn"}</b> {xem.nguyenNhanDung ? "(đúng)" : "(sai)"}</p>
-                {xem.kiemTra !== null && <p>Kiểm tra: <b>{xem.kiemTra}</b></p>}<p>Nguyên nhân: <b>{xem.nguyenNhan}</b></p><p>Hành động: <b>{xem.hanhDong}</b></p><p>Thời gian: <b>{xem.thoiGian}</b></p>
+                {xem.banDau !== null && <p>Xử lý ban đầu: <b>{xem.banDau}</b></p>}{xem.kiemTra !== null && <p>Kiểm tra: <b>{xem.kiemTra}</b></p>}<p>Nguyên nhân: <b>{xem.nguyenNhan}</b></p><p>Hành động: <b>{xem.hanhDong}</b></p>{(xem.kiemTra !== null || xem.thoiGian > 0) && <p>Thời gian (điểm): <b>{xem.thoiGian}</b></p>}
                 <p>Tổng: <b>{xem.tong}</b> {xem.dat ? "(Đạt)" : "(Không đạt)"}</p><p>Thời gian làm: <b>{fmtGiay(xem.tongGiay)}</b></p>
                 {xem.ghiChu && <p className="col-span-full">Ghi chú của người tập: {xem.ghiChu}</p>}
               </div>
