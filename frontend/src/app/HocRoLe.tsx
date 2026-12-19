@@ -1,12 +1,12 @@
 // ĐÀO TẠO → Học rơ le 87G (GĐ14, F39–F46). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
 import { useCallback, useEffect, useReducer, useRef, useState } from "react"
-import { RotateCcw } from "lucide-react"
+import { ChevronRight, RotateCcw } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  BV, CAT, FAULTS, LAMPS, NHAN_SO, TENMC, TMO, T_RELAY, T_UNR, donVi, fmt, judge, opLimit, tinhSuCo,
+  BV, CAT, FAULTS, LAMPS, NHAN_SO, TENMC, TMO, T_RELAY, T_UNR, donVi, fmt, judge, tinhSuCo,
   type DV, type DonVi, type Fault, type KQ3, type RL, type SoBV, type TriSo,
 } from "./roLe87"
 import { DoThi, ROA, SoDo, ThuTuNghich, VecTo, type DongCT } from "./HocRoLeHinh"
@@ -30,12 +30,14 @@ type Diem = { ib: number; id: number; bom?: boolean; a?: number; b?: number; rl?
 type M = {
   S: { g: SoBV; t: SoBV }; fault: Fault | null; k: number; diem: Diem | null
   ack: boolean; lampTest: boolean; lock86: boolean; mo: Set<string>; kq: KQ3 | null; rl: RL; dv: DV
-  events: Ev[]; lampsOn: Set<string>; dangBom: boolean; locLog: string; a: number; b: number; huong: number
+  events: Ev[]; lampsOn: Set<string>; dangBom: boolean; cheDo: "sc" | "bom"; locLog: string; a: number; b: number; huong: number
 }
 
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm dòng"], ["bv", "Bảo vệ"], ["mc", "86 và máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : ["KHỞI ĐỘNG", "CẮT", "ĐỨNG YÊN"].includes(e.ev) ? "bv" : "mc"
 const chep = (s: { g: SoBV; t: SoBV }) => ({ g: { ...s.g }, t: { ...s.t } })
+const Z_MAU = { g: "#2563EB", t: "#0D9488", gt: "#9333EA" }
+const NHAN_SO_GON: [keyof SoBV, string][] = [["idmin", "IdMin"], ["e1", "Hết đoạn 1"], ["e2", "Hết đoạn 2"], ["s2", "Độ dốc 2"], ["s3", "Độ dốc 3"], ["unr", "Cắt không hãm"]]
 
 export function HocRoLe() {
   const [ts, setTs] = useState<TriSo | null>(null)
@@ -59,13 +61,14 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const ref = useRef<M>({
     S: chep(ts), fault: null, k: 1, diem: null, ack: false, lampTest: false, lock86: false, mo: new Set(), kq: null,
-    rl: "g", dv: "pu", events: [], lampsOn: new Set(), dangBom: false, locLog: "all", a: 1, b: 1, huong: 180,
+    rl: "g", dv: "pu", events: [], lampsOn: new Set(), dangBom: false, cheDo: "sc", locLog: "all", a: 1, b: 1, huong: 180,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
   useEffect(() => () => hen.current.forEach(clearTimeout), [])
 
   const dv = donVi(m.dv, ts)
+  const thuCap = donVi("th", ts)
   const SR = () => m.S[m.rl]
   const tenRL = () => (m.rl === "g" ? "87G" : "87T")
   const r = m.fault ? tinhSuCo(m.S, m.fault, m.k) : null
@@ -95,7 +98,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
     }, (e.t - t0) * 14)))
   }
   const chonSuCo = (f: Fault) => {
-    moi(); m.fault = f; m.diem = null; m.dangBom = false
+    moi(); m.fault = f; m.diem = null; m.dangBom = false; m.cheDo = "sc"
     if (m.rl !== "g") m.rl = "g"
     const kq = tinhSuCo(m.S, f, m.k); m.kq = kq
     const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: `${f.ten} (mức dòng ${fmt(m.k, 1)}×)` }]
@@ -134,8 +137,9 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   const doiBom = (p: Partial<Pick<M, "a" | "b" | "huong">>) => { Object.assign(m, p); if (m.dangBom) bom(); else ve() }
   const chonRL = (id: RL) => { if (m.rl === id) return; m.rl = id; m.fault = null; m.diem = null; m.dangBom = false; moi(); ve() }
   const doiSo = (k: keyof SoBV, chu: string) => {
-    const v = Number(chu.replace(",", "."))
-    if (Number.isNaN(v) || v < 0) { ve(); return }
+    const v0 = Number(chu.replace("%", "").replace(",", ".").trim())
+    if (Number.isNaN(v0) || v0 < 0) { ve(); return }
+    const v = k === "s2" || k === "s3" ? v0 / 100 : v0
     const s = SR(); s[k] = v; if (s.e2 < s.e1) s.e2 = s.e1
     if (m.dangBom) bom(); else ve()
   }
@@ -205,36 +209,43 @@ function TrangHoc({ ts }: { ts: TriSo }) {
         )}
       </Card>
 
-      <div className="grid gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
-        {/* Sơ đồ */}
-        <Card className="gap-0 py-0">
-          <CardContent className="space-y-2 px-4 pt-2 pb-3">
+      <div className="grid items-start gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
+        {/* Cột trái: sơ đồ và chọn điểm sự cố (giữ cố định khi cuộn) */}
+        <Card className="gap-0 py-0 xl:sticky xl:top-3">
+          <CardContent className="px-4 pt-2 pb-3">
             <SoDo mo={m.mo} vung={vung} dong={dong} dv={dv} suCo={m.fault?.id ?? null} onSuCo={chonSuCo} />
           </CardContent>
-          <CardContent className="space-y-3 border-t px-4 py-3">
-            <div className="grid gap-1.5 sm:grid-cols-2">
-              {FAULTS.map((f) => (
-                <button key={f.id} type="button" onClick={() => chonSuCo(f)}
-                  className={cn("rounded-lg border px-3 py-1.5 text-left text-[13px] hover:border-primary", m.fault?.id === f.id && "border-red-600 bg-red-50")}>
-                  <b className="block font-medium">{f.id}. {f.ten}</b><span className="text-[12px] text-muted-foreground">{f.goiY}</span>
-                </button>
-              ))}
+          <CardContent className="space-y-2 border-t px-4 py-3">
+            <h3 className="text-[16px] font-semibold">Chọn điểm sự cố</h3>
+            <div className="space-y-1">
+              {FAULTS.map((f) => {
+                const kq = tinhSuCo(m.S, f, m.k)
+                const cat = ([["87G", kq.g.trip, Z_MAU.g], ["87T", kq.tr.trip, Z_MAU.t], ["87GT", kq.gt.trip, Z_MAU.gt]] as const).filter((x) => x[1])
+                return (
+                  <button key={f.id} type="button" onClick={() => chonSuCo(f)}
+                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.fault?.id === f.id && "border-red-600 bg-red-50")}>
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
+                    <span className="min-w-0 flex-1 truncate">{f.ten}</span>
+                    {cat.length ? cat.map(([t, , c]) => <span key={t} className="rounded px-1.5 py-0.5 text-[12px] font-semibold" style={{ color: c, background: c + "1A" }}>{t}</span>)
+                      : <span className="text-[12px] text-muted-foreground">không bảo vệ nào cắt</span>}
+                  </button>
+                )
+              })}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[13px] text-muted-foreground">Mức dòng sự cố</span>
-              <Slider className="w-40" min={0.5} max={2} step={0.1} value={[m.k]} onValueChange={([x]) => { m.k = x; if (m.fault) chonSuCo(m.fault); else ve() }} />
-              <span className="font-mono text-[13px]">{fmt(m.k, 1)}×</span>
-              <div className="flex-1" />
+            <div className="flex items-center gap-3 pt-1">
+              <span className="text-[14px]">Mức dòng</span>
+              <Slider className="flex-1" min={0.5} max={2} step={0.1} value={[m.k]} onValueChange={([x]) => { m.k = x; if (m.fault) chonSuCo(m.fault); else ve() }} />
+              <span className="w-10 font-mono text-[14px] tabular-nums">{fmt(m.k, 1)}×</span>
               <Button variant="outline" size="sm" disabled={!m.fault && !m.diem} onClick={() => {
                 const coDenTruoc = m.lampsOn.size > 0
                 m.fault = null; m.diem = null
                 if (coDenTruoc) ghi("Người học", "XÓA SỰ CỐ", "grey", "Giả định sự cố đã được xử lý"); else ve()
-              }}>Xóa sự cố</Button>
+              }}>Xóa</Button>
             </div>
           </CardContent>
         </Card>
 
-        {/* Bên phải */}
+        {/* Cột phải */}
         <Card className="gap-0 py-0">
           <Tabs defaultValue="ch" className="gap-0">
             <div className="overflow-x-auto border-b px-2 pt-2">
@@ -248,77 +259,85 @@ function TrangHoc({ ts }: { ts: TriSo }) {
             </div>
 
             <TabsContent value="ch" className="space-y-3 p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 {diem && jDiem ? <Badge className={jDiem.trip ? MAU.red : MAU.green}>{jDiem.kind === "unr" ? "Cắt không hãm" : jDiem.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
-                  : <Badge className={MAU.grey}>Chưa có sự cố</Badge>}
-                {diem && jDiem && <span>Id = {dv.D(diem.id)} · Ibias = {dv.D(diem.ib)} · ngưỡng tại điểm này = {dv.D(jDiem.lim)}{m.diem ? (m.diem.bom ? " · (bơm dòng thử)" : "") : ""}</span>}
+                  : <Badge className={MAU.grey}>Chưa có điểm làm việc</Badge>}
+                {diem && jDiem && <span className="tabular-nums">Id {dv.D(diem.id)} · Ibias {dv.D(diem.ib)} · ngưỡng {dv.D(jDiem.lim)}</span>}
               </div>
               <DoThi s={SR()} diem={diem} dv={dv} onKeo={(p) => { m.diem = p; ve() }} />
-              {diem && jDiem && (m.diem?.bom || !m.diem) && <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
-                {m.diem?.bom
-                  ? <>Bơm dòng thử: {m.diem.rl === "g" ? "trung tính" : "phía 220 kV"} {dv.D(m.diem.a!, m.diem.rl === "g" ? "15" : "220")}, {m.diem.rl === "g" ? "đầu cực" : "phía 15,75 kV"} {dv.D(m.diem.b!)}, {m.diem.huong === 180 ? "ngược chiều" : "cùng chiều"}. Dòng so lệch <b>{dv.D(diem.id)}</b> {jDiem.trip ? "lớn hơn" : "không vượt"} ngưỡng <b>{dv.D(jDiem.lim)}</b>, nên {tenRL()} <b>{jDiem.kind === "unr" ? "cắt không hãm" : jDiem.trip ? "tác động" : "đứng yên"}</b>.</>
-                  : <><b>{m.fault!.ten}.</b> {m.fault!.why}</>}
-              </div>}
 
-              <section className="space-y-2 rounded-lg border p-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-[14px] font-semibold">Trị số chỉnh định {m.rl === "g" ? "87G" : "87T / 87GT"} (sửa để thử, không lưu)</h3>
-                  <div className="flex-1" />
-                  <Button size="sm" variant="outline" onClick={veSoThat}><RotateCcw className="size-4" />Về số chỉnh định thật</Button>
-                </div>
-                <div className="grid gap-2 sm:grid-cols-3">
-                  {NHAN_SO.map(([k, t]) => (
-                    <label key={m.rl + k} className="flex items-center justify-between gap-2 text-[13px]">
-                      <span>{t}</span>
-                      <Input key={m.rl + k + SR()[k]} type="number" step="0.05" min="0" defaultValue={SR()[k]} onBlur={(e) => doiSo(k, e.target.value)}
-                        onKeyDown={(e) => { if (e.key === "Enter") doiSo(k, (e.target as HTMLInputElement).value) }}
-                        className={cn("h-8 w-20 text-right", SR()[k] !== ts[m.rl][k] && "border-orange-400 bg-orange-50")} />
-                    </label>
-                  ))}
-                </div>
-              </section>
-
+              {/* Tạo điểm làm việc: sự cố trên sơ đồ hoặc bơm dòng thử */}
               <section className="space-y-3 rounded-lg border p-3">
-                <h3 className="text-[14px] font-semibold">Bơm dòng thử vào rơ le {tenRL()}</h3>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="space-y-2 text-[13px]">
-                    <span>{m.rl === "g" ? "Dòng phía trung tính máy phát" : "Dòng phía 220 kV: TI 271 + TI 273 (đã quy đổi)"}: <b className="font-mono">{dv.D(m.a, benA)}</b></span>
-                    <Slider min={0} max={6} step={0.01} value={[m.a]} onValueChange={([x]) => doiBom({ a: x })} />
-                  </label>
-                  <label className="space-y-2 text-[13px]">
-                    <span>{m.rl === "g" ? "Dòng phía đầu cực máy phát" : "Dòng phía 15,75 kV (đã quy đổi)"}: <b className="font-mono">{dv.D(m.b)}</b></span>
-                    <Slider min={0} max={6} step={0.01} value={[m.b]} onValueChange={([x]) => doiBom({ b: x })} />
-                  </label>
-                  <label className="space-y-1 text-[13px]">
-                    <span>Chiều hai dòng điện</span>
-                    <NativeSelect value={String(m.huong)} onChange={(e) => doiBom({ huong: Number(e.target.value) })}>
-                      <NativeSelectOption value="180">Ngược chiều – dòng xuyên qua (sự cố ngoài vùng)</NativeSelectOption>
-                      <NativeSelectOption value="0">Cùng chiều – cùng chảy vào vùng bảo vệ (sự cố trong vùng)</NativeSelectOption>
-                    </NativeSelect>
-                  </label>
-                  <div className="flex items-end gap-2">
-                    <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
-                    <Button variant="outline" disabled={!m.dangBom} onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi bơm</Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-[16px] font-semibold">Tạo điểm làm việc</h3>
+                  <div className="flex-1" />
+                  <div className="inline-flex overflow-hidden rounded-lg border">
+                    {([["sc", "Sự cố trên sơ đồ"], ["bom", "Bơm dòng thử " + tenRL()]] as const).map(([k, t]) => (
+                      <button key={k} type="button" onClick={() => { m.cheDo = k; ve() }}
+                        className={cn("px-3 py-1.5 text-[14px] not-first:border-l", m.cheDo === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+                    ))}
                   </div>
                 </div>
-                <div className="rounded-lg bg-muted/40 px-3 py-2 text-[13px]">
-                  {m.dangBom ? <><Badge className={jBom.trip ? MAU.red : MAU.green}>{jBom.kind === "unr" ? "Cắt không hãm" : jBom.trip ? "Tác động" : "Đứng yên"}</Badge>{" "}
-                    {tenRL()} · Ibias <b className="font-mono">{dv.D(v.ib)}</b> · Id <b className="font-mono">{dv.D(v.id)}</b> · Ngưỡng <b className="font-mono">{dv.D(jBom.lim)}</b></>
-                    : <>Kéo hai thanh rồi bấm <b>Bơm dòng</b>: chấm vàng trên đồ thị sẽ nhảy đến điểm làm việc.</>}
-                </div>
+                {m.cheDo === "sc" ? (
+                  m.fault
+                    ? <p className="text-[14px] leading-relaxed"><b>{m.fault.id}. {m.fault.ten}.</b> {m.fault.why}</p>
+                    : <p className="text-[12px] text-muted-foreground">Bấm một điểm sự cố trên sơ đồ hoặc trong danh sách bên trái.</p>
+                ) : (
+                  <>
+                    {([["a", m.rl === "g" ? "Trung tính" : "Phía 220 kV", benA], ["b", m.rl === "g" ? "Đầu cực" : "Phía 15,75 kV", "15"]] as const).map(([k, t, ben]) => (
+                      <div key={k} className="flex items-center gap-3 text-[14px]">
+                        <span className="w-28 shrink-0">{t}</span>
+                        <Slider className="flex-1" min={0} max={6} step={0.01} value={[m[k]]} onValueChange={([x]) => doiBom({ [k]: x })} />
+                        <span className="w-44 shrink-0 text-right font-mono tabular-nums">{fmt(m[k], 2)} × In = {thuCap.so(m[k], ben)} A</span>
+                      </div>
+                    ))}
+                    <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                      <span className="w-28 shrink-0">Chiều</span>
+                      {([[0, "Cùng chiều – sự cố trong vùng"], [180, "Ngược chiều – dòng xuyên qua"]] as const).map(([h, t]) => (
+                        <Button key={h} size="sm" variant={m.huong === h ? "default" : "outline"} onClick={() => doiBom({ huong: h })}>{t}</Button>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 border-t pt-3 text-[14px]">
+                      <span>Kết quả:</span>
+                      <span className="font-mono tabular-nums">Id {dv.D(v.id)} · Ibias {dv.D(v.ib)}</span>
+                      <span>→</span>
+                      <Badge className={jBom.trip ? MAU.red : MAU.green}>{jBom.kind === "unr" ? "Cắt không hãm" : jBom.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
+                      <div className="flex-1" />
+                      <Button variant="outline" disabled={!m.dangBom} onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>
+                      <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
+                    </div>
+                  </>
+                )}
               </section>
 
-              <section className="space-y-2 rounded-lg border p-3">
-                <h3 className="text-[14px] font-semibold">Các điểm gãy của đặc tính</h3>
-                <Table>
-                  <TableHeader><TableRow><TableHead>Điểm</TableHead><TableHead>Dòng hãm Ibias</TableHead><TableHead>Dòng so lệch Id</TableHead></TableRow></TableHeader>
-                  <TableBody>
-                    {([["1 · Khởi động", 0, SR().idmin], ["2 · Hết đoạn 1", SR().e1, opLimit(SR(), SR().e1)], ["3 · Hết đoạn 2", SR().e2, opLimit(SR(), SR().e2)], ["4 · Cắt không hãm", null, SR().unr]] as const).map(([n, x, y]) => (
-                      <TableRow key={n}><TableCell>{n}</TableCell><TableCell className="font-mono">{x == null ? "mọi giá trị" : dv.D(x)}</TableCell><TableCell className="font-mono">{dv.D(y)}</TableCell></TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </section>
+              {/* Trị số chỉnh định: mặc định đóng, mở ra khi muốn tìm hiểu sâu */}
+              <Collapsible className="rounded-lg border">
+                <div className="flex items-center gap-2 p-3">
+                  <CollapsibleTrigger className="group flex flex-1 items-center gap-1.5 text-left text-[16px] font-semibold">
+                    <ChevronRight className="size-4 transition-transform group-data-[state=open]:rotate-90" />
+                    Trị số chỉnh định {m.rl === "g" ? "87G" : "87T / 87GT"}
+                    {NHAN_SO.some(([k]) => SR()[k] !== ts[m.rl][k]) && <span className="ml-1 text-[12px] font-normal text-amber-700">· đang xem số thử</span>}
+                  </CollapsibleTrigger>
+                  <Button size="sm" variant="outline" onClick={veSoThat}><RotateCcw className="size-4" />Về số thật</Button>
+                </div>
+                <CollapsibleContent>
+                  <div className="grid grid-cols-2 gap-3 border-t p-3 sm:grid-cols-3">
+                    {NHAN_SO_GON.map(([k, t]) => {
+                      const doc = k === "s2" || k === "s3", gt = doc ? Math.round(SR()[k] * 1000) / 10 : SR()[k], sua = SR()[k] !== ts[m.rl][k]
+                      return (
+                        <label key={m.rl + k} className="space-y-1">
+                          <span className="flex items-center gap-1.5 text-[14px]">{t}{sua && <span className="size-2 rounded-full bg-amber-400" title="Khác số chỉnh định thật" />}</span>
+                          <InputGroup className="h-9">
+                            <InputGroupInput key={m.rl + k + gt} inputMode="decimal" defaultValue={String(gt).replace(".", ",")} className="text-right font-mono tabular-nums"
+                              onBlur={(e) => doiSo(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") doiSo(k, (e.target as HTMLInputElement).value) }} />
+                            <InputGroupAddon align="inline-end" className="text-[12px]">{doc ? "%" : "× In"}</InputGroupAddon>
+                          </InputGroup>
+                        </label>
+                      )
+                    })}
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
             </TabsContent>
 
             <TabsContent value="vec" className="p-4">

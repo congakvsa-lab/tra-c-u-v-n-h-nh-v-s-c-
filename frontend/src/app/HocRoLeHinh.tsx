@@ -14,7 +14,7 @@ function CT({ x, y, lbl }: { x: number; y: number; lbl?: string }) {
       <line x1={x} y1={y - 12} x2={x} y2={y + 12} stroke={LINE} strokeWidth={2} />
       <circle cx={x} cy={y - 5} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} />
       <circle cx={x} cy={y + 5} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} />
-      {lbl && <text x={x + 13} y={y + 4} fontSize={11} fill={XAM} stroke="#fff" strokeWidth={4} paintOrder="stroke">{lbl}</text>}
+      {lbl && <text x={x + 13} y={y + 4} fontSize={12} fill={XAM} stroke="#fff" strokeWidth={4} paintOrder="stroke">{lbl}</text>}
     </g>
   )
 }
@@ -28,29 +28,29 @@ function MayCat({ x, y, mo, lbl, nho }: { x: number; y: number; mo: boolean; lbl
       <rect x={x - 11 * k} y={y - 13 * k} width={22 * k} height={26 * k} rx={2} fill={mo ? "#ECFDF5" : "#FEF2F2"} stroke={mau} strokeWidth={2} />
       {mo ? <line x1={x - 6 * k} y1={y + 8 * k} x2={x + 7 * k} y2={y - 9 * k} stroke={mau} strokeWidth={2.4} />
         : <line x1={x} y1={y - 9 * k} x2={x} y2={y + 9 * k} stroke={mau} strokeWidth={2.4} />}
-      <text x={x - 16 * k} y={y + 4} textAnchor="end" fontSize={nho ? 11 : 13} fontWeight={700} fill={nho ? XAM : INK}>{lbl}</text>
+      <text x={x - 16 * k} y={y + 4} textAnchor="end" fontSize={nho ? 12 : 13} fontWeight={700} fill={nho ? XAM : INK}>{lbl}</text>
     </g>
   )
 }
 
 /** Nhãn dòng điện cạnh biến dòng (canh phải tại x) */
 function NhanDong({ x, y, chu, bom }: { x: number; y: number; chu: string; bom: boolean }) {
-  const w = chu.length * 6.4 + 10
+  const w = chu.length * 7.3 + 10
   return (
     <g>
-      <rect x={x - w} y={y - 8} width={w} height={16} rx={4} fill={bom ? "#FFF7ED" : "#EFF6FF"} stroke={bom ? "#FB923C" : "#93C5FD"} />
-      <text x={x - 5} y={y + 4} textAnchor="end" fontSize={10.5} fontWeight={600} fill={bom ? "#9A3412" : "#1D4ED8"} fontFamily="JetBrains Mono, Consolas, monospace">{chu}</text>
+      <rect x={x - w} y={y - 9} width={w} height={18} rx={4} fill={bom ? "#FFF7ED" : "#EFF6FF"} stroke={bom ? "#FB923C" : "#93C5FD"} />
+      <text x={x - 5} y={y + 4} textAnchor="end" fontSize={12} fontWeight={600} fill={bom ? "#9A3412" : "#1D4ED8"} fontFamily="JetBrains Mono, Consolas, monospace">{chu}</text>
     </g>
   )
 }
 
 /** Tên vùng: nhãn nhỏ có nền màu, đặt ở góc dưới bên trái mỗi vùng */
 function TenVung({ x, y, chu, mau }: { x: number; y: number; chu: string; mau: string }) {
-  const w = chu.length * 7.4 + 10
+  const w = chu.length * 8 + 10
   return (
     <g>
-      <rect x={x} y={y - 16} width={w} height={15} rx={3} fill="#fff" stroke={mau} strokeWidth={1} />
-      <text x={x + w / 2} y={y - 5} textAnchor="middle" fontSize={11} fontWeight={700} fill={mau}>{chu}</text>
+      <rect x={x} y={y - 17} width={w} height={16} rx={3} fill="#fff" stroke={mau} strokeWidth={1} />
+      <text x={x + w / 2} y={y - 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={mau}>{chu}</text>
     </g>
   )
 }
@@ -59,7 +59,7 @@ export type DongCT = { tt?: number; dc87g?: number; dc87t?: number; h220?: numbe
 
 /* Toạ độ: trục chính X, nhánh tự dùng và kích từ ở X + 110.
    Ranh giới vùng bảo vệ đi xuyên qua đúng các CT của vùng đó. */
-const X = 230, NH = 340, F1 = 150, F2 = 370
+const X = 230, NH = 340, KT = 400, F1 = 150, F2 = 370
 const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct87t: 300, mc901: 345, ct87g: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
 
 export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
@@ -73,18 +73,18 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
   const vungPath = (d: string, mau: string, cat: boolean) =>
     <path d={d} fill={cat ? mau : "none"} fillOpacity={cat ? 0.06 : 0} stroke={mau} strokeDasharray="6 4" strokeWidth={1.5} />
   return (
-    <svg viewBox="0 -72 560 700" className="h-auto w-full" role="img" aria-label="Sơ đồ một sợi khối H1 – T1 và vùng bảo vệ">
+    <svg viewBox="0 -72 560 712" className="h-auto w-full" role="img" aria-label="Sơ đồ một sợi khối H1 – T1 và vùng bảo vệ">
       {/* Vùng bảo vệ: đường gấp khúc qua các CT */}
-      {vungPath(`M44 40 H426 V289 H292 V405 H426 V529 H44 Z`, Z87GT, vung.gt)}
+      {vungPath(`M44 40 H426 V289 H292 V405 H452 V529 H44 Z`, Z87GT, vung.gt)}
       {vungPath(`M70 22 H418 V281 H300 V300 H70 Z`, Z87T, vung.t)}
-      {vungPath(`M110 386 H400 V521 H110 Z`, Z87G, vung.g)}
+      {vungPath(`M110 386 H434 V521 H110 Z`, Z87G, vung.g)}
       <TenVung x={74} y={297} chu="87T" mau={Z87T} />
       <TenVung x={114} y={518} chu="87G" mau={Z87G} />
       <TenVung x={48} y={526} chu="87GT" mau={Z87GT} />
 
       {/* Thanh cái C21 và hai ngăn lộ 271, 273 */}
       {ln(130, Y.bus, 400, Y.bus, 4)}
-      <text x={X + 8} y={Y.bus + 16} fontSize={11} fill={XAM}>Thanh cái C21 · 220 kV</text>
+      <text x={X + 8} y={Y.bus + 16} fontSize={12} fill={XAM}>Thanh cái C21 · 220 kV</text>
       {([[F1, "271", "MC 274 · ĐZ Đắk Nông II"], [F2, "273", "MC 272 · ĐZ Đắk Nông I"]] as const).map(([x, b, di]) => (
         <g key={b}>
           {ln(x, -50, x, Y.mc - 13)}
@@ -92,7 +92,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
           {ln(x, Y.mc + 13, x, Y.ti - 12)}
           <CT x={x} y={Y.ti} lbl={`TI ${b} · 1200/1`} />
           {ln(x, Y.ti + 12, x, Y.bus)}
-          <text x={x} y={-56} textAnchor="middle" fontSize={10} fill="#94A3B8">↑ đi {di}</text>
+          <text x={x} y={-56} textAnchor="middle" fontSize={12} fill="#94A3B8">↑ đi {di}</text>
         </g>
       ))}
 
@@ -114,13 +114,13 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
       ))}
       {ln(X + 82, Y.hv, X + 82, Y.hv + 10, 2, LINE)}{ln(X + 74, Y.hv + 10, X + 90, Y.hv + 10)}{ln(X + 77, Y.hv + 14, X + 87, Y.hv + 14)}{ln(X + 80, Y.hv + 18, X + 84, Y.hv + 18)}
       <text x={X - 34} y={Y.hv - 14} textAnchor="end" fontSize={13} fontWeight={700}>T1</text>
-      <text x={X + 34} y={Y.lv + 2} fontSize={11} fill={XAM}>200 MVA</text>
-      <text x={X + 34} y={Y.lv + 16} fontSize={11} fill={XAM}>230/15,75 kV · YNd11</text>
+      <text x={X + 34} y={Y.lv + 2} fontSize={12} fill={XAM}>200 MVA</text>
+      <text x={X + 34} y={Y.lv + 16} fontSize={12} fill={XAM}>230/15,75 kV · YNd11</text>
       {ln(X, Y.lv + 26, X, Y.ct87t - 12)}
 
       {/* Nhánh tự dùng: 941-3 → TI 500/1 → TD91 → QFB1 */}
       {ln(X, Y.tee, NH, Y.tee)}
-      <text x={(X + NH) / 2} y={Y.tee - 6} textAnchor="middle" fontSize={10.5} fill={XAM}>941-3</text>
+      <text x={(X + NH) / 2} y={Y.tee - 6} textAnchor="middle" fontSize={12} fill={XAM}>941-3</text>
       {ln(NH, Y.tee, NH, Y.ctTD - 12)}
       <CT x={NH} y={Y.ctTD} lbl="TI 500/1" />
       {ln(NH, Y.ctTD + 12, NH, 300)}
@@ -130,7 +130,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
       {ln(NH, 328, NH, 342)}
       <MayCat x={NH} y={355} mo={mo.has("QFB1")} lbl="QFB1" />
       {ln(NH, 368, NH, 378)}{ln(NH - 15, 378, NH + 15, 378, 3)}
-      <text x={NH + 20} y={382} fontSize={10.5} fill={XAM}>0,4 kV</text>
+      <text x={NH + 20} y={382} fontSize={12} fill={XAM}>0,4 kV</text>
 
       {/* Thanh dẫn 15,75 kV, MC 901 */}
       <CT x={X} y={Y.ct87t} lbl="TI 87T · 10000/1" />
@@ -144,33 +144,34 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
       <circle cx={X} cy={Y.mf} r={26} fill={dungMF ? "#fff" : "#EF8A82"} stroke={dungMF ? LINE : "#C8554D"} strokeWidth={2} />
       <path d={`M${X - 13} ${Y.mf} q6.5 -12 13 0 t13 0`} fill="none" stroke={dungMF ? LINE : "#fff"} strokeWidth={2.4} />
       <text x={X - 34} y={Y.mf - 14} textAnchor="end" fontSize={13} fontWeight={700}>H1</text>
-      <text x={X + 34} y={Y.mf - 4} fontSize={11} fill={XAM}>170 MW</text>
-      <text x={X + 34} y={Y.mf + 10} fontSize={11} fill={XAM}>15,75 kV</text>
+      <text x={X + 34} y={Y.mf - 4} fontSize={12} fill={XAM}>170 MW</text>
+      <text x={X + 34} y={Y.mf + 10} fontSize={12} fill={XAM}>15,75 kV</text>
       {ln(X, Y.mf + 26, X, Y.tt - 12)}
-      <CT x={X} y={Y.tt} lbl="TI trung tính · 10000/1" />
+      <CT x={X} y={Y.tt} />
+      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={XAM}>TI trung tính · 10000/1</text>
 
       {/* Trung tính máy phát nối đất qua MBA nối đất trung tính (NGT) và điện trở */}
-      {ln(X, Y.tt + 12, X, 549)}
-      <circle cx={X} cy={556} r={7} fill="#fff" stroke={LINE} strokeWidth={1.6} />
-      <circle cx={X} cy={567} r={7} fill="#fff" stroke={LINE} strokeWidth={1.6} />
-      <text x={X + 14} y={565} fontSize={11} fill={XAM}>NGT 15750/240 V</text>
-      {ln(X, 574, X, 581)}
-      <rect x={X - 5} y={581} width={10} height={18} fill="#fff" stroke={LINE} strokeWidth={1.6} />
-      <text x={X + 14} y={594} fontSize={11} fill={XAM}>R</text>
-      {ln(X, 599, X, 608)}
-      {ln(X - 12, 608, X + 12, 608)}{ln(X - 7, 613, X + 7, 613)}{ln(X - 3, 618, X + 3, 618)}
+      {ln(X, Y.tt + 12, X, 561)}
+      <circle cx={X} cy={568} r={7} fill="#fff" stroke={LINE} strokeWidth={1.6} />
+      <circle cx={X} cy={579} r={7} fill="#fff" stroke={LINE} strokeWidth={1.6} />
+      <text x={X + 14} y={577} fontSize={12} fill={XAM}>NGT 15750/240 V</text>
+      {ln(X, 586, X, 593)}
+      <rect x={X - 5} y={593} width={10} height={18} fill="#fff" stroke={LINE} strokeWidth={1.6} />
+      <text x={X + 14} y={606} fontSize={12} fill={XAM}>R</text>
+      {ln(X, 611, X, 620)}
+      {ln(X - 12, 620, X + 12, 620)}{ln(X - 7, 625, X + 7, 625)}{ln(X - 3, 630, X + 3, 630)}
 
       {/* Nhánh phụ kích từ (thu nhỏ, màu nhạt): TE1 → chỉnh lưu → FCB → cuộn rotor */}
-      {ln(X, Y.teeKT, NH, Y.teeKT, 1.6, XAM)}{ln(NH, Y.teeKT, NH, 430, 1.6, XAM)}
-      <circle cx={NH} cy={436} r={6} fill="#fff" stroke={XAM} strokeWidth={1.4} />
-      <circle cx={NH} cy={445} r={6} fill="#fff" stroke={XAM} strokeWidth={1.4} />
-      <text x={NH - 12} y={444} textAnchor="end" fontSize={11} fontWeight={700} fill={XAM}>TE1</text>
-      {ln(NH, 451, NH, 456, 1.6, XAM)}
-      <path d={`M${NH - 7} 456 L${NH + 7} 456 L${NH} 466 Z`} fill="#fff" stroke={XAM} strokeWidth={1.4} />
-      {ln(NH, 466, NH, 479, 1.6, XAM)}
-      <MayCat x={NH} y={489} mo={mo.has("FCB")} lbl="FCB" nho />
-      {ln(NH, 499, NH, 506, 1.6, XAM)}
-      <text x={NH} y={515} textAnchor="middle" fontSize={9.5} fill="#94A3B8">→ cuộn rotor</text>
+      {ln(X, Y.teeKT, KT, Y.teeKT, 1.6, XAM)}{ln(KT, Y.teeKT, KT, 430, 1.6, XAM)}
+      <circle cx={KT} cy={436} r={6} fill="#fff" stroke={XAM} strokeWidth={1.4} />
+      <circle cx={KT} cy={445} r={6} fill="#fff" stroke={XAM} strokeWidth={1.4} />
+      <text x={KT - 12} y={444} textAnchor="end" fontSize={12} fontWeight={700} fill={XAM}>TE1</text>
+      {ln(KT, 451, KT, 456, 1.6, XAM)}
+      <path d={`M${KT - 7} 456 L${KT + 7} 456 L${KT} 466 Z`} fill="#fff" stroke={XAM} strokeWidth={1.4} />
+      {ln(KT, 466, KT, 479, 1.6, XAM)}
+      <MayCat x={KT} y={489} mo={mo.has("FCB")} lbl="FCB" nho />
+      {ln(KT, 499, KT, 506, 1.6, XAM)}
+      <text x={KT} y={515} textAnchor="middle" fontSize={12} fill="#94A3B8">→ cuộn rotor</text>
 
       {/* Dòng điện qua từng biến dòng (bên trái CT) */}
       {dong?.h220 != null && <>{tag(F1 - 14, Y.ti, dong.h220 / 2, "220")}{tag(F2 - 14, Y.ti, dong.h220 / 2, "220")}</>}
@@ -187,7 +188,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
             <circle cx={f.x} cy={f.y} r={on ? 10 : 8} fill={on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
             {on
               ? <path d={`M${f.x + 1.5} ${f.y - 7} L${f.x - 4} ${f.y + 1} L${f.x} ${f.y + 1} L${f.x - 1.5} ${f.y + 7} L${f.x + 4} ${f.y - 1} L${f.x} ${f.y - 1} Z`} fill="#fff" />
-              : <text x={f.x} y={f.y + 4} textAnchor="middle" fontSize={10} fill={DO} fontWeight={700}>{f.id}</text>}
+              : <text x={f.x} y={f.y + 4} textAnchor="middle" fontSize={12} fill={DO} fontWeight={700}>{f.id}</text>}
           </g>
         )
       })}
@@ -234,7 +235,7 @@ export function DoThi({ s, diem, dv, onKeo }: {
         <g key={"y" + i}><line x1={cx(0)} y1={cy(i)} x2={cx(CH.xmax)} y2={cy(i)} stroke="#E9EDF2" />
           <text x={cx(0) - 8} y={cy(i) + 4} textAnchor="end" fontSize={11} fill="#64748B">{nhanTruc(i)}</text></g>
       ))}
-      <text x={cx(CH.xmax)} y={cy(0) + 52} textAnchor="end" fontSize={12} fill="#475569">Dòng hãm Ibias ({dv.ten === "× In" ? "× In" : dv.ten + ", quy về 15,75 kV"})</text>
+      <text x={cx(CH.xmax)} y={cy(0) + 36} textAnchor="end" fontSize={12} fill="#475569">Dòng hãm Ibias ({dv.ten === "× In" ? "× In" : dv.ten + ", quy về 15,75 kV"})</text>
       <text x={16} y={cy(CH.ymax / 2)} transform={`rotate(-90 16 ${cy(CH.ymax / 2)})`} textAnchor="middle" fontSize={12} fill="#475569">Dòng so lệch Id ({dv.ten})</text>
       {U < CH.ymax ? (
         <>
@@ -245,12 +246,13 @@ export function DoThi({ s, diem, dv, onKeo }: {
         </>
       ) : <text x={cx(CH.xmax) - 4} y={cy(CH.ymax) + 14} textAnchor="end" fontSize={10.5} fill="#9A4A44">Cắt không hãm khi Id ≥ {dv.D(U)} (trên khung)</text>}
       <path d={duong} fill="none" stroke={INK} strokeWidth={2.4} />
-      {([[s.e1, "Hết đoạn 1: "], [s.e2, "Hết đoạn 2: "]] as const).map(([v, l]) => (
+      {([[s.e1, "1"], [s.e2, "2"]] as const).map(([v, l]) => (
         <g key={l}><line x1={cx(v)} y1={cy(0)} x2={cx(v)} y2={cy(opLimit(s, v))} stroke="#94A3B8" strokeDasharray="3 3" />
-          <text x={cx(v)} y={cy(0) + 30} textAnchor="middle" fontSize={10.5} fill="#64748B">{l + dv.so(v)}</text></g>
+          <circle cx={cx(v)} cy={cy(opLimit(s, v))} r={3.5} fill={INK} />
+          <text x={cx(v) + 6} y={cy(opLimit(s, v)) + (l === "1" ? -20 : 18)} fontSize={11} fill="#334155" stroke="#fff" strokeWidth={3} paintOrder="stroke" fontFamily="JetBrains Mono, Consolas, monospace">({dv.so(v)} ; {dv.so(opLimit(s, v))})</text></g>
       ))}
       <text x={cx(0.1)} y={cy(s.idmin) - 6} fontSize={10.5} fill="#334155">IdMin {dv.so(s.idmin)}</text>
-      <text x={cx(2.3)} y={cy(opLimit(s, 2.3)) - 8} textAnchor="end" fontSize={10.5} fill="#334155">Độ dốc {Math.round(s.s2 * 100)}%</text>
+      <text x={cx(s.e2) - 10} y={cy(opLimit(s, s.e2 - 0.3)) - 8} textAnchor="end" fontSize={10.5} fill="#334155">Độ dốc {Math.round(s.s2 * 100)}%</text>
       <text x={cx(4.6)} y={cy(opLimit(s, 4.6)) - 8} textAnchor="end" fontSize={10.5} fill="#334155">Độ dốc {Math.round(s.s3 * 100)}%</text>
       <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={13} fill="#B0645D" fontWeight={600}>VÙNG CẮT CÓ HÃM</text>
       <text x={cx(4.5)} y={cy(0.3)} fontSize={13} fill="#3D7A57" fontWeight={600}>VÙNG HÃM</text>
