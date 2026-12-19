@@ -819,7 +819,7 @@ const DANH_GIA: Record<string, { chu: string; mau: string }> = {
   dung: { chu: "Đúng", mau: "bg-green-100 text-green-800" },
   "sai-thu-tu": { chu: "Sai thứ tự", mau: "bg-amber-100 text-amber-900" },
   thieu: { chu: "Thiếu", mau: "bg-red-100 text-red-800" },
-  "khong-thuoc": { chu: "Không thuộc nguyên nhân này", mau: "bg-amber-100 text-amber-900" },
+  "khong-thuoc": { chu: "Thừa", mau: "bg-amber-100 text-amber-900" },
 }
 
 /** Bước 7 – Rút kinh nghiệm (F35) */
@@ -879,40 +879,39 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
         </CardContent>
       </Card>
 
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <Card className="gap-3">
-          <CardHeader><CardTitle className={TIEU_DE}>Bạn đã làm</CardTitle></CardHeader>
-          <CardContent>
-            {!lam.length ? <p className="text-muted-foreground text-[14px]">Chưa làm hành động hay thao tác nào.</p> : (
-              <ol className="space-y-1.5 text-[14px]">
-                {lam.map((k, i) => {
-                  const d = DANH_GIA[dg.get(k) ?? "khong-thuoc"]
-                  return <li key={`${k}-${i}`} className="flex items-start gap-2"><span className="w-5 shrink-0 text-right text-[#64748B]">{i + 1}.</span><span className="flex-1">{tenKhoa(k)}</span><Badge className={cn("shrink-0", d.mau)}>{d.chu}</Badge></li>
-                })}
-              </ol>
-            )}
-          </CardContent>
-        </Card>
-        <Card className="gap-3">
-          <CardHeader><CardTitle className={TIEU_DE}>Chuẩn ({kq.truongHop})</CardTitle></CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader><TableRow><TableHead className="w-8">#</TableHead><TableHead>Bước</TableHead><TableHead>Nguồn</TableHead><TableHead className="w-28">Bạn</TableHead></TableRow></TableHeader>
-              <TableBody>
-                {chuan.map((x, i) => (
+      <Card className="gap-3">
+        <CardHeader><CardTitle className={TIEU_DE}>Đối chiếu với trình tự chuẩn ({kq.truongHop})</CardTitle></CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader><TableRow><TableHead className="w-8">#</TableHead><TableHead>Bước chuẩn</TableHead><TableHead>Nguồn</TableHead><TableHead className="w-24">Bạn làm</TableHead><TableHead className="w-36">Đánh giá</TableHead></TableRow></TableHeader>
+            <TableBody>
+              {chuan.map((x, i) => {
+                const lan = lam.indexOf(x.khoa) + 1
+                return (
                   <TableRow key={x.khoa}>
                     <TableCell>{i + 1}</TableCell>
                     <TableCell className="whitespace-normal">{x.khoa.startsWith("tb:") ? <b>{x.ten}</b> : x.ten}
                       {x.danhGia !== "dung" && x.khoa.startsWith("tb:") && <a href="#lien-dong" className="text-primary block text-[12px] underline print:hidden">Xem bảng liên động</a>}</TableCell>
                     <TableCell className="text-[12px] whitespace-normal text-[#64748B]">{x.nguon}</TableCell>
+                    <TableCell className="text-[14px]">{lan ? `lần ${lan}` : "—"}</TableCell>
                     <TableCell><Badge className={DANH_GIA[x.danhGia].mau}>{DANH_GIA[x.danhGia].chu}</Badge></TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      </div>
+                )
+              })}
+              {lam.map((k, i) => [k, i] as const).filter(([k]) => (dg.get(k) ?? "khong-thuoc") === "khong-thuoc").map(([k, i]) => (
+                <TableRow key={`thua-${k}-${i}`} className="bg-amber-50/50">
+                  <TableCell className="text-[#64748B]">—</TableCell>
+                  <TableCell className="whitespace-normal">{tenKhoa(k)}</TableCell>
+                  <TableCell className="text-[12px] text-[#64748B]">Không thuộc nguyên nhân này</TableCell>
+                  <TableCell className="text-[14px]">lần {i + 1}</TableCell>
+                  <TableCell><Badge className={DANH_GIA["khong-thuoc"].mau}>{DANH_GIA["khong-thuoc"].chu}</Badge></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          {!lam.length && <p className="text-muted-foreground mt-2 text-[14px]">Bạn chưa làm hành động hay thao tác nào.</p>}
+        </CardContent>
+      </Card>
 
       {!!muc.length && (
         <Card className="gap-3">
