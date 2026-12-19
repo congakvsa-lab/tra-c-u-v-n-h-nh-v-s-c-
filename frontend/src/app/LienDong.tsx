@@ -136,7 +136,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
             </button>
             {!thu && (
               <div className="overflow-x-auto border-t">
-                <table className="w-full table-fixed text-[14px]" style={{ minWidth: 120 + 180 + (coDong ? 360 : 0) + 360 + (coKhac ? 300 : 0) }}>
+                <table className="w-full table-auto text-[14px]">
                   <thead className="bg-muted/60 text-left text-[13px]">
                     <tr>
                       <th className="w-[120px] py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
