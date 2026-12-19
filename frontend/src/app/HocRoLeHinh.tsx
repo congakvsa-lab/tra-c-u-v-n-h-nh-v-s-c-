@@ -141,7 +141,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
       {ln(X, Y.ct87g + 12, X, Y.mf - 26)}
 
       {/* Máy phát: đỏ khi 901 đóng (đang phát), trắng khi 901 mở */}
-      <circle cx={X} cy={Y.mf} r={26} fill={dungMF ? "#fff" : DO} stroke={dungMF ? LINE : DO} strokeWidth={2} />
+      <circle cx={X} cy={Y.mf} r={26} fill={dungMF ? "#fff" : "#EF8A82"} stroke={dungMF ? LINE : "#C8554D"} strokeWidth={2} />
       <path d={`M${X - 13} ${Y.mf} q6.5 -12 13 0 t13 0`} fill="none" stroke={dungMF ? LINE : "#fff"} strokeWidth={2.4} />
       <text x={X - 34} y={Y.mf - 14} textAnchor="end" fontSize={13} fontWeight={700}>H1</text>
       <text x={X + 34} y={Y.mf - 4} fontSize={11} fill={XAM}>170 MW</text>
