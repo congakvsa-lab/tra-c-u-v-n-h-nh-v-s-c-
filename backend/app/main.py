@@ -968,15 +968,25 @@ def them_kich_ban(b: KichBanIn, db: Session = Depends(get_db)):
     mo_phong.ghi(k, sach)
     db.add(k)
     db.commit()
-    return mo_phong.kb_json(k)
+    return {**mo_phong.kb_json(k), "canhBao": dien_tap.phan_biet(sach)}
 
 
 @bs.put("/kich-ban/{ma}")
 def sua_kich_ban(ma: str, b: KichBanIn, db: Session = Depends(get_db)):
     k = _kb(db, ma)
-    mo_phong.ghi(k, _hop_le(db, b.kichBan, tru_ma=ma))
+    sach = _hop_le(db, b.kichBan, tru_ma=ma)
+    mo_phong.ghi(k, sach)
     db.commit()
-    return mo_phong.kb_json(k)
+    return {**mo_phong.kb_json(k), "canhBao": dien_tap.phan_biet(sach)}
+
+
+@bs.post("/kich-ban-phan-biet")
+def phan_biet_kich_ban(b: KichBanIn):
+    """R17: chỉ cảnh báo, không lưu. Kịch bản sai mẫu thì báo chỗ sai như khi lưu."""
+    sach, loi = mo_phong.chuan_hoa(b.kichBan)
+    if loi:
+        raise HTTPException(400, "\n".join(loi))
+    return {"canhBao": dien_tap.phan_biet(sach)}
 
 
 @bs.post("/kich-ban/{ma}/nhan-ban")

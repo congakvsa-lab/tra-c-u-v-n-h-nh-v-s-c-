@@ -64,5 +64,5 @@
 - [x] Giao diện: thanh 7 bước, bước Kiểm tra, bảng chọn nguyên nhân (báo ngay ở Học/Luyện), bảng hành động không có bước bẫy, báo cáo kết luận (F29–F34)
 - [x] Giao diện: Rút kinh nghiệm, ba cấp Học/Luyện/Sát hạch, chọn người tập, Tổng hợp (F35–F37)
 
-## GĐ13. Soạn kịch bản theo bảng kiểm tra và bảng hành động — chưa làm
+## GĐ13. Soạn kịch bản theo bảng kiểm tra và bảng hành động — đang làm
 - [ ] Biên soạn: bảng kiểm tra, bảng hành động, đáp án báo cáo, bài học; "Kiểm tra phân biệt" (F38, R17); xuất/nhập file

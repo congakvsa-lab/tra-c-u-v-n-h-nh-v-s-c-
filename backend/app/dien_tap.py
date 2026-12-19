@@ -110,6 +110,32 @@ def chuan_hoa_them(kb: dict, sach: dict, loi: list[str], thiet_bi: set[str]) -> 
             t["nguyHiem"] = nh
 
 
+def _kq_chuan(x: str | None) -> str:
+    """Kết quả để so: ô trống là "Bình thường" (như khi diễn tập), bỏ dấu chấm cuối, không phân biệt hoa thường"""
+    x = " ".join((x or "").split()).rstrip(". ").lower()
+    return x or "bình thường"
+
+
+def phan_biet(kb: dict) -> list[str]:
+    """R17: cảnh báo hai trường hợp cùng nhóm tín hiệu (tín hiệu giống nhau) mà mọi mục kiểm tra cho cùng kết quả,
+    và trường hợp chưa có mục cần kiểm tra. Khác nhóm thì đã phân biệt được bằng tín hiệu."""
+    ths = [t for t in (kb.get("truongHop") or []) if isinstance(t, dict)]
+    muc = [m for m in (kb.get("mucKiemTra") or []) if isinstance(m, dict)]
+    so = {t.get("id"): i for i, t in enumerate(ths, 1)}
+    out = []
+    for i, a in enumerate(ths):
+        for b in ths[i + 1:]:
+            if not a.get("nhomTH") or a.get("nhomTH") != b.get("nhomTH"):
+                continue
+            kq = lambda m, t: _kq_chuan((m.get("ketQua") or {}).get(t.get("id")))
+            if not any(kq(m, a) != kq(m, b) for m in muc):
+                out.append(f"Trường hợp {so[a.get('id')]} và {so[b.get('id')]} không phân biệt được bằng mục kiểm tra nào")
+    for t in ths:
+        if not any(t.get("id") in (m.get("can") or []) for m in muc):
+            out.append(f"Trường hợp {so[t.get('id')]} chưa có mục cần kiểm tra")
+    return out
+
+
 # ---------- Chấm điểm (R16) ----------
 
 def khoa_buoc(b: dict) -> str:
