@@ -9,6 +9,7 @@ import { LienDong } from "./LienDong"
 import { TinHieu, TinHieuMenu } from "./TinHieu"
 import { MoPhong, SatHach } from "./MoPhong"
 import { KichBanMau } from "./KichBanMau"
+import { DienTap7Mau } from "./DienTap7Mau"
 import { HoiDapMau } from "./HoiDapMau"
 import { HoiDap } from "./HoiDap"
 
@@ -31,6 +32,7 @@ export const config: AppConfig = {
     { id: "mo-phong", label: "Diễn tập sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
     { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO" },
     ...(MAU ? [
+      { id: "dien-tap-7", label: "Diễn tập 7 bước (mẫu)", icon: Activity, component: DienTap7Mau, menuGroup: "ĐÀO TẠO" },
       { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO" },
     ] : []),
   ],
