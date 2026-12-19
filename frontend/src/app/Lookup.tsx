@@ -207,6 +207,9 @@ export function Lookup({ variant }: ScreenProps) {
     .map((h) => ({ ...h, list: pub.filter((i) => i.heThong.includes(h.id) && (s.loc === "tat-ca" || i.muc === s.loc)) }))
     .filter((h) => s.loc === "tat-ca" || h.list.length)
   const current = pub.find((i) => i.id === s.id)
+  // sự cố của phân hệ đang mở (khung phải chỉ nói về phân hệ này)
+  const heCuaNhom = new Set((s.data?.heThong ?? []).filter((h) => h.thuoc === s.toMay).map((h) => h.id))
+  const dsNhom = pub.filter((i) => i.heThong.some((h) => heCuaNhom.has(h)))
   useDongBoNhom(current)
   const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))
 
@@ -281,7 +284,7 @@ export function Lookup({ variant }: ScreenProps) {
               <Button variant="ghost" size="sm" className="self-start" onClick={unpick}><ArrowLeft />Trang đầu</Button>
               <IncidentView i={current} variant={variant} />
             </div>
-          ) : s.data && <TrangDau ds={pub} onPick={onPick} />}
+          ) : s.data && <TrangDau ds={s.query.trim() ? pub : dsNhom} onPick={onPick} ten={s.query.trim() ? undefined : TO_MAY.find((t) => t.id === s.toMay)?.label} />}
         </div>
       </div>
     </div>
