@@ -1,0 +1,118 @@
+// Biên soạn → Rơ le (GĐ14, F47): sửa trị số chỉnh định thật dùng cho trang Học rơ le 87G.
+import { useCallback, useEffect, useState } from "react"
+import { toast } from "sonner"
+import { RefreshCw } from "lucide-react"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
+import { Textarea } from "@/components/ui/textarea"
+import { api } from "./api"
+import { NHAN_SO, type SoBV, type TriSo } from "./roLe87"
+
+type Chu = Record<string, string>
+const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
+const vn = (x: number) => String(Math.round(x * 10000) / 10000).replace(".", ",")
+const BEN = [["ben15", "Phía 15,75 kV"], ["ben220", "Phía 220 kV (TI 271, TI 273)"]] as const
+
+function sangChu(ts: TriSo): Chu {
+  const c: Chu = { nguon: ts.nguon }
+  for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
+  for (const [b] of BEN) { c[`${b}.inPrim`] = vn(ts[b].inPrim); c[`${b}.ct`] = vn(ts[b].ct) }
+  return c
+}
+
+export function RoLeBienSoan() {
+  const [goc, setGoc] = useState<TriSo | null>(null)
+  const [c, setC] = useState<Chu>({})
+  const [loiTai, setLoiTai] = useState<string | null>(null)
+  const [loi, setLoi] = useState<string | null>(null)
+  const [dang, setDang] = useState(false)
+  const tai = useCallback(() => {
+    setLoiTai(null)
+    api<TriSo>("/hoc-ro-le/tri-so").then((t) => { setGoc(t); setC(sangChu(t)) }).catch((e: Error) => setLoiTai(e.message))
+  }, [])
+  useEffect(tai, [tai])
+
+  if (loiTai) return (
+    <Alert variant="destructive"><AlertTitle>Không tải được trị số rơ le</AlertTitle>
+      <AlertDescription className="flex items-center gap-2">{loiTai}<Button size="sm" variant="outline" onClick={tai}><RefreshCw /> Thử lại</Button></AlertDescription></Alert>
+  )
+  if (!goc) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
+
+  const doi = sangChu(goc)
+  const coSua = Object.keys(c).some((k) => c[k] !== doi[k])
+  const so = (k: string) => Number((c[k] ?? "").trim().replace(",", "."))
+  const luu = async () => {
+    setLoi(null)
+    const bv = (r: "g" | "t") => Object.fromEntries(NHAN_SO.map(([k]) => [k, laDoc(k) ? so(`${r}.${k}`) / 100 : so(`${r}.${k}`)]))
+    const body = {
+      g: bv("g"), t: bv("t"),
+      ben15: { inPrim: so("ben15.inPrim"), ct: so("ben15.ct") }, ben220: { inPrim: so("ben220.inPrim"), ct: so("ben220.ct") },
+      nguon: c.nguon.trim(),
+    }
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct]
+    if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
+    setDang(true)
+    try {
+      const t = await api<TriSo>("/bien-soan/tri-so-ro-le", { method: "PUT", body })
+      setGoc(t); setC(sangChu(t)); toast.success("Đã lưu trị số chỉnh định rơ le")
+    } catch (e) { setLoi((e as Error).message) } finally { setDang(false) }
+  }
+  const o = (k: string, hau?: string) => (
+    <div className="flex items-center gap-1.5">
+      <Input value={c[k] ?? ""} onChange={(e) => setC({ ...c, [k]: e.target.value })} inputMode="decimal"
+        className={"h-8 w-24 text-right" + (c[k] !== doi[k] ? " border-blue-500" : "")} />
+      {hau && <span className="text-[12px] text-muted-foreground">{hau}</span>}
+    </div>
+  )
+
+  return (
+    <div className="space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Trị số chỉnh định rơ le so lệch – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở ĐÀO TẠO → Học rơ le 87G: đồ thị đặc tính, kết quả các điểm sự cố, bơm dòng thử và nút "Về số chỉnh định thật" đều lấy số ở đây. Người học sửa thử trên trang học không ảnh hưởng số này.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-[14px]">
+              <thead><tr className="border-b text-left text-[13px] text-muted-foreground">
+                <th className="py-2 pr-3 font-medium">Trị số</th><th className="py-2 pr-3 font-medium">87G (RJ1A)</th><th className="py-2 font-medium">87T / 87GT (RJ1A, RJ1B)</th>
+              </tr></thead>
+              <tbody>
+                {NHAN_SO.map(([k, t]) => (
+                  <tr key={k} className="border-b last:border-0">
+                    <td className="py-1.5 pr-3">{t}</td>
+                    <td className="py-1.5 pr-3">{o(`g.${k}`, laDoc(k) ? "%" : "× In")}</td>
+                    <td className="py-1.5">{o(`t.${k}`, laDoc(k) ? "%" : "× In")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="grid max-w-2xl gap-3 sm:grid-cols-2">
+            {BEN.map(([b, t]) => (
+              <div key={b} className="space-y-1.5 rounded-lg border p-3">
+                <div className="text-[13px] font-semibold">{t}</div>
+                <label className="flex items-center justify-between gap-2 text-[13px]">Dòng định mức sơ cấp (In){o(`${b}.inPrim`, "A")}</label>
+                <label className="flex items-center justify-between gap-2 text-[13px]">Tỉ số CT{o(`${b}.ct`, "/1")}</label>
+              </div>
+            ))}
+          </div>
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu (hiện dưới tiêu đề trang học)</span>
+            <Textarea rows={2} value={c.nguon ?? ""} onChange={(e) => setC({ ...c, nguon: e.target.value })} />
+          </label>
+          {loi && <Alert variant="destructive"><AlertTitle>Chưa lưu</AlertTitle><AlertDescription>{loi}</AlertDescription></Alert>}
+          <div className="flex flex-wrap items-center gap-2">
+            <Button disabled={dang || !coSua} onClick={() => void luu()}>{dang && <Spinner className="size-4" />}Lưu trị số</Button>
+            <Button variant="outline" disabled={dang || !coSua} onClick={() => { setC(doi); setLoi(null) }}>Bỏ thay đổi</Button>
+            {coSua && <span className="text-[13px] text-blue-700">Có thay đổi chưa lưu (ô viền xanh)</span>}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}

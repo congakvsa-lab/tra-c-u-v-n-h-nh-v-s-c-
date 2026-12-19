@@ -1,4 +1,4 @@
-import { Activity, Factory, FilePenLine, FolderOpen, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine, Radio } from "lucide-react"
+import { Activity, Factory, FilePenLine, FolderOpen, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine, Radio, Zap } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu, TraCuuMenuItem, useSubmenuMoTraCuu } from "./Lookup"
 import { SyncStatus } from "./common"
@@ -12,6 +12,7 @@ import { KichBanMau } from "./KichBanMau"
 import { DienTap7Mau } from "./DienTap7Mau"
 import { HoiDapMau } from "./HoiDapMau"
 import { HoiDap } from "./HoiDap"
+import { HocRoLe } from "./HocRoLe"
 
 const MAU = import.meta.env.MODE === "mockup"
 
@@ -31,6 +32,7 @@ export const config: AppConfig = {
     { id: "tin-hieu", label: "Tín hiệu tổ máy", icon: Radio, component: TinHieu, menuGroup: "TÀI LIỆU", menuItem: TinHieuMenu },
     { id: "mo-phong", label: "Diễn tập sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
     { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO" },
+    { id: "hoc-ro-le", label: "Học rơ le 87G", icon: Zap, component: HocRoLe, menuGroup: "ĐÀO TẠO" },
     ...(MAU ? [
       { id: "dien-tap-7", label: "Diễn tập 7 bước (mẫu)", icon: Activity, component: DienTap7Mau, menuGroup: "ĐÀO TẠO" },
       { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO" },
