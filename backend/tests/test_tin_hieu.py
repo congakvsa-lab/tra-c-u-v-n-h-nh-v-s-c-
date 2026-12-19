@@ -237,3 +237,19 @@ def test_tim_tin_hieu_moi_bang(client, bs):
     assert [d["ma"] for d in client.get("/api/tin-hieu/tim?q=dien ap zeta").json()["ketQua"]] == ["Q9Z1"]
     assert len(client.get("/api/tin-hieu/tim?q=TB-Q9 chân 2").json()["ketQua"]) == 1
     assert client.get("/api/tin-hieu/tim?q=").json()["ketQua"] == []
+
+
+def test_tin_hieu_lien_quan_cua_su_co(client):
+    """Sự cố nhắc tên tín hiệu (đủ dài) hoặc mã tín hiệu thì tín hiệu đó hiện trong mục Tín hiệu liên quan"""
+    from app import tin_hieu
+    from app.database import SessionLocal
+    with SessionLocal() as db:
+        tin_hieu.thay_bang(db, "dn4", "trip", [
+            {"tt": 1, "tinHieu": "Q9Z GEN DIFF ACTION", "trangThai": "Not", "chuThich": "", "viTri": "TỦ A", "ma": "Q9Z1"},
+            {"tt": 2, "tinHieu": "Q9Z OTHER", "trangThai": "", "chuThich": "", "viTri": "", "ma": "Q9Z2"},
+            {"tt": 3, "tinHieu": "Q9Z OIL LEVEL LOW ALARM", "trangThai": "", "chuThich": "", "viTri": "", "ma": ""},
+        ], None)
+        db.commit()
+        kq = tin_hieu.lien_quan(db, "Bảo vệ so lệch", ["U1 Q9Z GEN DIFF ACTION"], ["Có mã Q9Z2 trên màn hình"])
+    assert sorted(x["ma"] for x in kq) == ["Q9Z1", "Q9Z2"] and kq[0]["tenBang"] == "TRIP tổ máy – Đồng Nai 4"
+    assert client.get("/api/su-co/999999/tin-hieu").status_code == 404

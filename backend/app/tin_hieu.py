@@ -45,6 +45,23 @@ def tim(db: Session, q: str, gioi_han: int = 40) -> list[dict]:
     return [{**th_json(d), "tenBang": f"{LOAI[d.loai]} – {NHA_MAY[d.nha_may].replace('Nhà máy ', '')}"} for _, d in kq[:gioi_han]]
 
 
+def _chu(s: str) -> str:  # bỏ dấu, chỉ giữ chữ và số, cách nhau một khoảng trắng
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", logic.bo_dau(s)).split())
+
+
+def lien_quan(db: Session, ten: str, tin_hieu: list, hien_tuong: list, gioi_han: int = 12) -> list[dict]:
+    """Tín hiệu trong các bảng mà sự cố nhắc tới: tên tín hiệu (từ 10 ký tự) có trong tên, tín hiệu hoặc hiện tượng
+    của sự cố, hoặc mã tín hiệu (X065…) được ghi trong đó"""
+    chu = " " + _chu(" ".join([ten or "", *map(str, tin_hieu or []), *map(str, hien_tuong or [])])) + " "
+    kq = []
+    for d in db.scalars(select(TinHieu).order_by(TinHieu.nha_may, TinHieu.loai, TinHieu.thu_tu, TinHieu.id)):
+        n = _chu(d.tin_hieu or "")
+        ma = _chu(d.ma or "")
+        if (len(n) >= 10 and f" {n} " in chu) or (len(ma) >= 3 and f" {ma} " in chu):
+            kq.append({**th_json(d), "tenBang": f"{LOAI[d.loai]} – {NHA_MAY[d.nha_may].replace('Nhà máy ', '')}"})
+    return kq[:gioi_han]
+
+
 def thuoc_nhom(nhom_dong: str, nhom: str) -> bool:
     """Dòng thuộc nhóm (kể cả phần con, ví dụ "Điều tốc – Hệ thống dầu điều tốc báo lỗi" thuộc "Điều tốc")"""
     return nhom_dong == nhom or nhom_dong.startswith(nhom + " – ")

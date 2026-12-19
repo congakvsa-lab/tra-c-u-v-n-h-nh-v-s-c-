@@ -1,11 +1,11 @@
 // Trang đầu của trang Tra cứu (khi chưa chọn sự cố hay tín hiệu):
 // thẻ theo mức có số, "Xem gần đây" (nhớ trên máy này), "Mới duyệt"; mỗi danh sách có "Xem tất cả".
 import { useMemo, useState } from "react"
-import { ArrowLeft, ChevronRight, CircleStop, Clock, OctagonAlert, PauseCircle, ShieldCheck } from "lucide-react"
+import { ArrowLeft, ChevronRight, CircleStop, Clock, Flame, MousePointerClick, OctagonAlert, PauseCircle, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { IncidentRow } from "./common"
-import { docXem } from "./store"
+import { docDemXem, docXem } from "./store"
 import { MUC_LABEL, type Incident, type Muc } from "./types"
 
 /** Màu ba thẻ mức: đỏ, cam, vàng (chấm màu trước mỗi sự cố trong danh sách dùng cùng màu) */
@@ -14,7 +14,7 @@ const THE: { muc: Muc; icon: typeof OctagonAlert; mau: string }[] = [
   { muc: "dung-may", icon: CircleStop, mau: "border-[#F5A524] bg-[#FFF4E5] text-[#C2410C] hover:border-[#EA580C]" },
   { muc: "khong-tai", icon: PauseCircle, mau: "border-[#FCD34D] bg-[#FFFBEB] text-[#B45309] hover:border-[#F59E0B]" },
 ]
-const CHAM: Record<Muc, string> = { "khan-cap": "bg-[#DC2626]", "dung-may": "bg-[#EA580C]", "khong-tai": "bg-[#EAB308]", "bao-dong": "bg-[#94A3B8]" }
+export const CHAM: Record<Muc, string> = { "khan-cap": "bg-[#DC2626]", "dung-may": "bg-[#EA580C]", "khong-tai": "bg-[#EAB308]", "bao-dong": "bg-[#94A3B8]" }
 
 /** "2 giờ trước", "hôm qua", hoặc ngày */
 function luc(t: number) {
@@ -66,6 +66,8 @@ export function TrangDau({ ds, onPick, dayDu, phanHe, ten }: { ds: Incident[]; o
   const xem = xemHet.slice(0, 5), moi = moiHet.slice(0, 5)
   // cùng một ngày duyệt thì ghi ngày một lần ở tiêu đề, mỗi dòng chỉ ghi giờ
   const cungNgay = moi.length > 0 && moi.every((i) => i.ngayDuyet === moi[0].ngayDuyet)
+
+  if (ten && !cheDo) return <TrangPhanHe ten={ten} ds={ds} onPick={onPick} />
 
   if (cheDo) {
     const veDau = <Button variant="ghost" size="sm" className="self-start" onClick={() => setCheDo(null)}><ArrowLeft />Trang đầu</Button>
@@ -129,6 +131,30 @@ export function TrangDau({ ds, onPick, dayDu, phanHe, ten }: { ds: Incident[]; o
           </div>
         </Khoi>
       </div>
+    </div>
+  )
+}
+
+/** Khung phải của một phân hệ khi chưa chọn sự cố: câu hướng dẫn và 5 sự cố hay xem nhất của phân hệ (đếm trên máy này) */
+function TrangPhanHe({ ten, ds, onPick }: { ten: string; ds: Incident[]; onPick: (i: Incident) => void }) {
+  const hay = useMemo(() => {
+    const dem = docDemXem()
+    return ds.filter((i) => dem[i.id]).map((i) => ({ i, n: dem[i.id] })).sort((a, b) => b.n - a.n).slice(0, 5)
+  }, [ds])
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
+        <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
+        <div className="flex flex-col gap-0.5">
+          <p className="text-[15px] font-semibold text-[#0F172A]">Chọn một sự cố ở danh sách bên trái</p>
+          <p className="text-[13.5px] text-[#334155]">Chi tiết hiện ở đây: dấu hiệu nhận biết, nguyên nhân, các bước xử lý và tín hiệu liên quan.</p>
+        </div>
+      </div>
+      <Khoi icon={<Flame className="size-4 text-[#EA580C]" />} tieuDe={`Hay xem nhất trong ${ten.toLowerCase()}`}>
+        {hay.length ? (
+          <div className="bg-card divide-y rounded-xl border">{hay.map(({ i, n }) => <Dong key={i.id} i={i} phai={`${n} lần`} onPick={onPick} />)}</div>
+        ) : <p className="bg-card rounded-xl border px-3 py-2.5 text-[13.5px] text-[#64748B]">Chưa mở sự cố nào của {ten.toLowerCase()} trên máy này.</p>}
+      </Khoi>
     </div>
   )
 }

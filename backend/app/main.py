@@ -623,6 +623,15 @@ def ld_json(d: LienDong) -> dict:
             "dieuKien": d.dieu_kien or [], "ghiChu": d.ghi_chu, "thuTu": d.thu_tu}
 
 
+@app.get("/api/su-co/{sid}/tin-hieu")
+def tin_hieu_su_co(sid: int, db: Session = Depends(get_db)):
+    """Tín hiệu trong các bảng tín hiệu mà sự cố nhắc tới, cho mục "Tín hiệu liên quan" ở trang sự cố"""
+    sc = db.get(SuCo, sid)
+    if not sc:
+        raise HTTPException(404, "Không tìm thấy sự cố.")
+    return {"ketQua": tin_hieu.lien_quan(db, sc.ten, sc.tin_hieu, sc.hien_tuong)}
+
+
 @app.get("/api/tin-hieu/tim")
 def tim_tin_hieu(q: str = "", db: Session = Depends(get_db)):
     """Tìm tín hiệu trong mọi bảng, cho ô tìm chung của trang Tra cứu"""

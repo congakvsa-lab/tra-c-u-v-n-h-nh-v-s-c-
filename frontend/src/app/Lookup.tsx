@@ -1,5 +1,5 @@
 import { ChiTietTinHieu, KetQuaKhacView } from "./TimChung"
-import { TrangDau } from "./TrangDau"
+import { CHAM, TrangDau } from "./TrangDau"
 import { useEffect, useMemo, useState } from "react"
 import { ArrowLeft, ChevronRight, Info, Search, X, TriangleAlert } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -136,13 +136,15 @@ function useSearch(query: string, list: Incident[]) {
 
 function SearchBox() {
   // ở trang tổng quan, gõ chữ đầu tiên thì bố cục đổi sang hai cột: ô tìm vẽ lại nên tự giữ con trỏ
-  const { query, tongQuan } = useStore()
+  const { query, tongQuan, toMay } = useStore()
+  // trong một phân hệ thì chỉ tìm trong phân hệ đó; tìm cả nhà máy ở trang tổng quan (bấm "Tra cứu")
+  const goi = tongQuan ? "Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" : `Tìm trong ${(TO_MAY.find((t) => t.id === toMay)?.label ?? "").toLowerCase()}…`
   return (
     <div className="flex flex-col gap-2">
       <InputGroup className="h-12 bg-white focus-within:border-[#0284C7]! focus-within:ring-0! focus-within:shadow-[0_0_0_1px_#0284C7]">
         <InputGroupAddon><Search /></InputGroupAddon>
         <InputGroupInput id="o-tim-tra-cuu" autoFocus={tongQuan && !!query}
-          onFocus={(e) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n) }} className="text-base" placeholder="Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" value={query} onChange={(e) => set({ query: e.target.value })} />
+          onFocus={(e) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n) }} className="text-base" placeholder={goi} value={query} onChange={(e) => set({ query: e.target.value })} />
         {query && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => set({ query: "" })}><X /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
     </div>
@@ -210,6 +212,8 @@ export function Lookup({ variant }: ScreenProps) {
   // sự cố của phân hệ đang mở (khung phải chỉ nói về phân hệ này)
   const heCuaNhom = new Set((s.data?.heThong ?? []).filter((h) => h.thuoc === s.toMay).map((h) => h.id))
   const dsNhom = pub.filter((i) => i.heThong.some((h) => heCuaNhom.has(h)))
+  const idNhom = new Set(dsNhom.map((i) => i.id))
+  const tenNhom = TO_MAY.find((t) => t.id === s.toMay)?.label ?? ""
   useDongBoNhom(current)
   const onPick = (i: Incident) => (window.innerWidth >= 1024 ? pick(i.id) : openIncident(i.id))
 
@@ -218,8 +222,13 @@ export function Lookup({ variant }: ScreenProps) {
   else if (s.query.trim())
     left = (
       <div className="flex flex-col gap-5">
-        {err ? <p className="text-sm text-red-800">{err}</p> : !results || busy ? <div className="flex justify-center py-6"><Spinner /></div> : <Results list={results} onPick={onPick} activeId={s.id} />}
-        <KetQuaKhacView q={s.query} />
+        {!s.tongQuan && (
+          <p className="text-[13px] text-[#64748B]">Đang tìm trong {tenNhom.toLowerCase()}.{" "}
+            <button type="button" className="cursor-pointer font-medium text-[#0284C7] hover:underline" onClick={() => set({ tongQuan: true, id: null, th: null })}>Tìm cả nhà máy →</button></p>
+        )}
+        {err ? <p className="text-sm text-red-800">{err}</p> : !results || busy ? <div className="flex justify-center py-6"><Spinner /></div>
+          : <Results list={s.tongQuan ? results : results.filter((i) => idNhom.has(i.id))} onPick={onPick} activeId={s.id} />}
+        {s.tongQuan && <KetQuaKhacView q={s.query} />}
       </div>
     )
   else if (s.tongQuan) left = <TongQuanPhanHe pub={pub} />
@@ -228,11 +237,13 @@ export function Lookup({ variant }: ScreenProps) {
       <>
         <div className="flex flex-col gap-2">
           <h2 className="text-lg font-bold text-foreground">{TO_MAY.find((t) => t.id === s.toMay)?.label}</h2>
-          <div className="flex flex-nowrap gap-1.5" role="group" aria-label="Lọc theo mức sự cố">
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Lọc theo mức sự cố">
             {LOC.map((l) => (
               <Button key={l.id} size="sm" variant={s.loc === l.id ? "default" : "outline"} aria-pressed={s.loc === l.id}
-                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px]", s.loc !== l.id && "text-foreground")} onClick={() => doiNguCanh(s.toMay, l.id)}>
+                className={cn("h-auto gap-1 rounded-full px-2 py-1 text-[12.5px]", s.loc !== l.id && "text-foreground")} onClick={() => doiNguCanh(s.toMay, l.id)}>
+                {l.id !== "tat-ca" && <span className={cn("size-2 rounded-full", CHAM[l.id], s.loc === l.id && "ring-2 ring-white/70")} />}
                 {l.label}
+                <span className={cn("tabular-nums", s.loc === l.id ? "opacity-90" : "text-[#64748B]")}>{l.id === "tat-ca" ? dsNhom.length : dsNhom.filter((i) => i.muc === l.id).length}</span>
               </Button>
             ))}
           </div>
@@ -268,7 +279,7 @@ export function Lookup({ variant }: ScreenProps) {
   return (
     <div className="flex flex-col gap-3">
       <SyncBar />
-      <div className="grid gap-6 lg:grid-cols-[370px_minmax(0,960px)]">
+      <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,960px)]">
         <div className="flex flex-col gap-3">
           <SearchBox />
           {left}
@@ -284,7 +295,7 @@ export function Lookup({ variant }: ScreenProps) {
               <Button variant="ghost" size="sm" className="self-start" onClick={unpick}><ArrowLeft />Trang đầu</Button>
               <IncidentView i={current} variant={variant} />
             </div>
-          ) : s.data && <TrangDau ds={s.query.trim() ? pub : dsNhom} onPick={onPick} ten={s.query.trim() ? undefined : TO_MAY.find((t) => t.id === s.toMay)?.label} />}
+          ) : s.data && <TrangDau ds={s.tongQuan ? pub : dsNhom} onPick={onPick} ten={s.tongQuan ? undefined : tenNhom} />}
         </div>
       </div>
     </div>
