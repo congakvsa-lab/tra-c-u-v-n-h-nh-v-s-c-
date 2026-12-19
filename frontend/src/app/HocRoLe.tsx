@@ -135,6 +135,10 @@ function TrangHoc({ ts }: { ts: TriSo }) {
     ve()
   }
   const doiBom = (p: Partial<Pick<M, "a" | "b" | "huong">>) => { Object.assign(m, p); if (m.dangBom) bom(); else ve() }
+  const nhapBom = (k: "a" | "b", t: string) => {
+    const x = parseFloat(t.replace(",", "."))
+    if (Number.isFinite(x)) doiBom({ [k]: Math.min(6, Math.max(0, Math.round(x * 100) / 100)) }); else ve()
+  }
   const chonRL = (id: RL) => { if (m.rl === id) return; m.rl = id; m.fault = null; m.diem = null; m.dangBom = false; moi(); ve() }
   const doiSo = (k: keyof SoBV, chu: string) => {
     const v0 = Number(chu.replace("%", "").replace(",", ".").trim())
@@ -285,25 +289,40 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                 ) : (
                   <>
                     {([["a", m.rl === "g" ? "Trung tính" : "Phía 220 kV", benA], ["b", m.rl === "g" ? "Đầu cực" : "Phía 15,75 kV", "15"]] as const).map(([k, t, ben]) => (
-                      <div key={k} className="flex items-center gap-3 text-[14px]">
-                        <span className="w-28 shrink-0">{t}</span>
-                        <Slider className="flex-1" min={0} max={6} step={0.01} value={[m[k]]} onValueChange={([x]) => doiBom({ [k]: x })} />
-                        <span className="w-44 shrink-0 text-right font-mono tabular-nums">{fmt(m[k], 2)} × In = {thuCap.so(m[k], ben)} A</span>
+                      <div key={k} className="flex items-start gap-3 text-[14px]">
+                        <span className="w-28 shrink-0 pt-1.5">{t}</span>
+                        <div className="min-w-0 flex-1 pt-2.5">
+                          <Slider min={0} max={6} step={0.01} value={[m[k]]} onValueChange={([x]) => doiBom({ [k]: x })} />
+                          <div className="mt-1 flex justify-between text-[12px] text-muted-foreground"><span>0</span><span>6 × In</span></div>
+                        </div>
+                        <div className="flex w-[196px] shrink-0 items-center justify-end gap-2">
+                          <InputGroup className="h-8 w-[104px]">
+                            <InputGroupInput key={k + m[k]} inputMode="decimal" aria-label={t} defaultValue={fmt(m[k], 2)} className="text-right font-mono tabular-nums"
+                              onBlur={(e) => nhapBom(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapBom(k, (e.target as HTMLInputElement).value) }} />
+                            <InputGroupAddon align="inline-end" className="text-[12px]">× In</InputGroupAddon>
+                          </InputGroup>
+                          <span className="w-[72px] text-right font-mono tabular-nums text-muted-foreground">{thuCap.so(m[k], ben)} A</span>
+                        </div>
                       </div>
                     ))}
-                    <div className="flex items-center gap-2 text-[14px]">
-                      <span className="w-28 shrink-0">Chiều</span>
-                      <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
-                        {([[0, "Cùng chiều – sự cố trong vùng"], [180, "Ngược chiều – dòng xuyên qua"]] as const).map(([h, t]) => (
-                          <Button key={h} size="sm" className="h-auto min-w-0 whitespace-normal py-1.5 leading-snug" variant={m.huong === h ? "default" : "outline"} onClick={() => doiBom({ huong: h })}>{t}</Button>
+                    <div className="flex items-center gap-3 text-[14px]">
+                      <span className="w-28 shrink-0">Chiều dòng</span>
+                      <div className="inline-flex overflow-hidden rounded-lg border">
+                        {([[180, "⇄ Ngược chiều", "Dòng xuyên qua vùng – vận hành bình thường"], [0, "⇉ Cùng chiều", "Sự cố trong vùng"]] as const).map(([h, t, g]) => (
+                          <button key={h} type="button" title={g} onClick={() => doiBom({ huong: h })}
+                            className={cn("whitespace-nowrap px-3 py-1.5 text-[13px] not-first:border-l", m.huong === h ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
                         ))}
                       </div>
+                      <span className="text-[12px] text-muted-foreground">{m.huong === 180 ? "dòng xuyên qua vùng" : "sự cố trong vùng"}</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 border-t pt-3 text-[14px]">
-                      <span>Kết quả:</span>
-                      <span className="font-mono tabular-nums">Id {dv.D(v.id)} · Ibias {dv.D(v.ib)}</span>
-                      <span>→</span>
-                      <Badge className={jBom.trip ? MAU.red : MAU.green}>{jBom.kind === "unr" ? "Cắt không hãm" : jBom.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
+                    <div className="flex flex-wrap items-center gap-2 border-t pt-3">
+                      {([["Id", v.id], ["Ibias", v.ib]] as const).map(([n, x]) => (
+                        <div key={n} className="min-w-[96px] rounded-md border bg-muted/30 px-2.5 py-1">
+                          <div className="text-[12px] text-muted-foreground">{n}</div>
+                          <div className="font-mono text-[16px] font-semibold tabular-nums">{dv.D(x)}</div>
+                        </div>
+                      ))}
+                      <Badge className={cn("text-[13px]", jBom.trip ? MAU.red : MAU.green)}>{jBom.kind === "unr" ? "Cắt không hãm" : jBom.trip ? "Vùng cắt" : "Vùng hãm"}</Badge>
                       <div className="ml-auto flex shrink-0 gap-2">
                         <Button variant="outline" disabled={!m.dangBom} onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>
                         <Button onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
@@ -321,7 +340,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                     Trị số chỉnh định {m.rl === "g" ? "87G" : "87T / 87GT"}
                     {NHAN_SO.some(([k]) => SR()[k] !== ts[m.rl][k]) && <span className="ml-1 text-[12px] font-normal text-amber-700">· đang xem số thử</span>}
                   </CollapsibleTrigger>
-                  <Button size="sm" variant="outline" onClick={veSoThat}><RotateCcw className="size-4" />Về số thật</Button>
+                  {NHAN_SO.some(([k]) => SR()[k] !== ts[m.rl][k]) && <Button size="sm" variant="outline" onClick={veSoThat}><RotateCcw className="size-4" />Về số thật</Button>}
                 </div>
                 <CollapsibleContent>
                   <div className="grid grid-cols-2 gap-3 border-t p-3 sm:grid-cols-3">
