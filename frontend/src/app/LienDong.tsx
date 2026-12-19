@@ -40,14 +40,14 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
   const sang = (b: BangLD) => (k ? soKhop(b) > 0 : the === b)
 
   return (
-    <div className="mx-auto max-w-[1600px] space-y-4 p-4">
-      {/* Một hàng: tên trang + nguồn bên trái, chọn bảng + ô tìm bên phải; cả hàng dính ở trên khi cuộn */}
-      <div className="bg-background sticky top-0 z-10 -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
-        <div className="min-w-0 flex-1 basis-[380px]">
-          <h2 className="text-[20px] leading-tight font-semibold">Liên động thiết bị</h2>
-          <p className="text-muted-foreground mt-1 text-[13px]">{BANG_LD[the].nguon}</p>
-        </div>
-        <div className="flex min-w-0 flex-[1.3] basis-[560px] flex-wrap items-center gap-3">
+    <div className="mx-auto w-full max-w-[1600px] min-w-0 space-y-4 p-4">
+      {/* Hàng trên: tên trang + nguồn. Hàng dưới: chọn bảng + ô tìm, dính ở trên khi cuộn */}
+      <div>
+        <h2 className="text-[20px] leading-tight font-semibold">Liên động thiết bị</h2>
+        <p className="text-muted-foreground mt-1 text-[13px]">{BANG_LD[the].nguon}</p>
+      </div>
+      <div className="bg-background sticky top-0 z-10 -mx-1 px-1 py-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <div className="flex gap-2" role="tablist">
             {CAC_BANG.map((b) => (
               <Button key={b} role="tab" aria-selected={the === b} variant={sang(b) ? "default" : "outline"} size="sm" className="h-10" onClick={() => { setThe(b); setQ("") }}>
@@ -55,7 +55,7 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
               </Button>
             ))}
           </div>
-          <InputGroup className="h-12 min-w-[260px] flex-1 bg-card">
+          <InputGroup className="h-12 max-w-[640px] min-w-0 flex-[1_1_320px] bg-card">
             <InputGroupAddon><Search /></InputGroupAddon>
             <InputGroupInput className="text-base" placeholder="Gõ tên thiết bị, ví dụ 271, 941-3, QFB5" value={q} onChange={(e) => setQ(e.target.value)} />
             {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
@@ -128,7 +128,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
         // Nhóm không có điều kiện "cần đóng" nào (dao cách ly, dao tiếp địa) thì bỏ cột Cần ĐÓNG
         const coDong = rowsL.some((d) => phuongAn(d.dieuKien).some((p) => p.dong.length))
         return (
-          <Card key={l} className="gap-0 overflow-hidden py-0">
+          <Card key={l} className="w-full max-w-full min-w-0 gap-0 overflow-hidden py-0">
             <button className="hover:bg-muted/60 flex w-full items-center gap-2 px-4 py-3 text-left" onClick={() => setDong((x) => ({ ...x, [l]: !x[l] }))} aria-expanded={!thu}>
               <ChevronDown className={cn("size-4 transition-transform", thu && "-rotate-90")} />
               <span className="text-[16px] font-semibold">{LOAI[l].nhom}</span>
@@ -136,14 +136,14 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
             </button>
             {!thu && (
               <div className="overflow-x-auto border-t">
-                <table className="w-full table-fixed text-[14px]" style={{ minWidth: 120 + 180 + (coDong ? 400 : 0) + 400 + (coKhac ? 320 : 0) }}>
+                <table className="w-full table-fixed text-[14px]" style={{ minWidth: 120 + 180 + (coDong ? 360 : 0) + 360 + (coKhac ? 300 : 0) }}>
                   <thead className="bg-muted/60 text-left text-[13px]">
                     <tr>
                       <th className="w-[120px] py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
                       <th className="w-[180px] py-2 pr-4 font-semibold whitespace-nowrap">Thao tác</th>
-                      {coDong && <th className="w-[400px] py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span></th>}
-                      <th className="w-[400px] py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span></th>
-                      {coKhac && <th className="w-[320px] py-2 pr-4 font-semibold">Điều kiện khác</th>}
+                      {coDong && <th className="w-[360px] py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span></th>}
+                      <th className="w-[360px] py-2 pr-4 font-semibold"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span></th>
+                      {coKhac && <th className="w-[300px] py-2 pr-4 font-semibold">Điều kiện khác</th>}
                       <th aria-hidden />
                     </tr>
                   </thead>
