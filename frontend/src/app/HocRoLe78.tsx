@@ -1,5 +1,5 @@
 // Mô phỏng làm việc → Rơ le → 78 · Mất đồng bộ (GĐ17, F62–F67). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
-import { useEffect, useMemo, useReducer, useRef } from "react"
+import { useEffect, useId, useMemo, useReducer, useRef } from "react"
 import { Play, RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -52,6 +52,7 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
   for (let a = -buoc; a >= ymin; a -= buoc) vachX.push(a)
   const nhan = (a: number) => (thu ? fmt(a, 0) : fmt(a / s.k, 1))
   const keo = useRef(false)
+  const idCat = "cat78-" + useId().replace(/:/g, "")
   const toZ = (e: React.PointerEvent<SVGSVGElement>) => {
     const b = e.currentTarget.getBoundingClientRect()
     const R = ((e.clientX - b.left) / b.width) * W / sc + xmin, X = ymax - ((e.clientY - b.top) / b.height) * H / sc
@@ -60,7 +61,13 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
   const kep = (p: { x: number; y: number }) => ({ x: Math.min(W - 10, Math.max(10, p.x)), y: Math.min(H - 10, Math.max(10, p.y)) })
   let dot: { x: number; y: number; ngoai: boolean } | null = null
   if (z) { const p = P(z); const ngoai = p.x < 10 || p.x > W - 10 || p.y < 10 || p.y > H - 10; dot = { ...kep(p), ngoai } }
-  const mkPath = (ds: Z[]) => ds.map(P).map(kep).map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ")
+  // Đường đi không ép vào mép khung (ép vào mép sẽ vẽ thành viền đè lên chữ); phần ra ngoài khung được cắt bỏ
+  const gioi = (p: { x: number; y: number }) => ({ x: Math.min(6 * W, Math.max(-5 * W, p.x)), y: Math.min(6 * H, Math.max(-5 * H, p.y)) })
+  // Khi δ qua 0° tổng trở nhảy qua vô cùng: ngắt nét ở đó để không vẽ đường nối ngang qua đồ thị
+  const mkPath = (ds: Z[]) => ds.map(P).map((p, i, a) => {
+    const q = gioi(p), nhay = i === 0 || Math.abs(p.x - a[i - 1].x) > 2 * W || Math.abs(p.y - a[i - 1].y) > 2 * H
+    return `${nhay ? "M" : "L"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`
+  }).join(" ")
   const path = mkPath(duong), pathDi = mkPath(duong.slice(0, daDi + 1)), pathVet = vet.length > 1 ? mkPath(vet) : ""
   const A = { x: px(0), y: py(h.A) }, B = { x: px(0), y: py(h.B) }, C = { x: px(0), y: py(h.C) }
   const E = { x: px(h.DE), y: py(h.D) }, F = { x: px(-h.DF), y: py(h.D) }
@@ -79,11 +86,12 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
       </g>)}
       <line x1={0} y1={py(0)} x2={W} y2={py(0)} stroke="#94A3B8" />
       <line x1={px(0)} y1={0} x2={px(0)} y2={H} stroke="#94A3B8" />
-      <text x={W - 8} y={py(0) - 6} textAnchor="end" fontSize={12} fill="#475569">R ({dv.ten})</text>
+      <text x={W - 8} y={py(0) - 24} textAnchor="end" fontSize={12} fill="#475569">R ({dv.ten})</text>
       <text x={px(0) + 6} y={14} fontSize={12} fill="#475569">X ({dv.ten})</text>
       <text x={W - 8} y={18} textAnchor="end" fontSize={12} fill="#0F766E">Tổ máy phát công suất (vùng tải) →</text>
       <text x={8} y={H - 10} fontSize={12} fill="#9A3412">← Trượt cực: điểm tổng trở đi từ phải sang trái</text>
 
+      <defs><clipPath id={idCat}><rect x={0} y={0} width={W} height={H} /></clipPath></defs>
       {/* Hình thoi: nửa phải (khởi động) và nửa trái (cắt) */}
       <path d={`M${A.x} ${A.y} L${E.x} ${E.y} L${B.x} ${B.y} Z`} fill="#FFF7ED" />
       <path d={`M${A.x} ${A.y} L${F.x} ${F.y} L${B.x} ${B.y} Z`} fill="#FEF2F2" />
@@ -91,26 +99,26 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
       <line x1={F.x} y1={F.y} x2={E.x} y2={E.y} stroke="#94A3B8" strokeDasharray="4 3" />
       {/* Đoạn AB: B–C vùng 1 (đỏ), C–A vùng 2 */}
       <line x1={B.x} y1={B.y} x2={C.x} y2={C.y} stroke="#DC2626" strokeWidth={5} strokeLinecap="round" />
-      <line x1={C.x} y1={C.y} x2={A.x} y2={A.y} stroke={s.v2 ? "#EA580C" : "#CBD5E1"} strokeWidth={5} strokeDasharray={s.v2 ? undefined : "4 3"} />
+      <line x1={C.x} y1={C.y} x2={A.x} y2={A.y} stroke={s.v2 ? "#EA580C" : "#FB923C"} strokeWidth={5} strokeDasharray={s.v2 ? undefined : "5 3"} />
       {chu(A.x + 8, A.y - 4, `A · ${dv.D(h.A / s.k)} (ZA ${s.za} %)`)}
       {chu(B.x + 8, B.y + 14, `B · −${dv.D(-h.B / s.k)} (ZB ${s.zb} %)`)}
       {chu(C.x - 7, C.y + 4, "C", { a: "end", c: "#B91C1C", w: 700 })}
       <text x={C.x - 7} y={C.y + 16} textAnchor="end" fontSize={10} fill="#94A3B8" stroke="#fff" strokeWidth={3} paintOrder="stroke">{dv.D(h.C / s.k)}</text>
       {chu(px(0) - 8, py((h.B + h.C) / 2), "vùng 1", { a: "end", c: "#B91C1C", w: 600 })}
-      {chu(px(0) - 8, py((h.C + h.A) / 2) + 4, s.v2 ? "vùng 2" : "vùng 2 (tắt)", { a: "end", c: "#64748B", w: 500 })}
+      {chu(px(0) - 8, py((h.C + h.A) / 2) + 4, s.v2 ? "vùng 2" : "vùng 2 (tắt)", { a: "end", c: "#C2410C", w: 600 })}
       {chu(E.x + 6, E.y + 4, `E · ${s.sa}°`)}
       {chu(F.x - 6, F.y + 4, `F · ${s.ta}°`, { a: "end" })}
       <circle cx={px(h.G)} cy={py(0)} r={4} fill="#fff" stroke="#1D4ED8" strokeWidth={2} />
       <circle cx={px(-h.H)} cy={py(0)} r={4} fill="#fff" stroke="#1D4ED8" strokeWidth={2} />
-      {chu(px(h.G) + 6, py(0) - 6, `G ${dv.D(h.G / s.k)}`, { c: "#64748B", w: 500 })}
-      {chu(px(-h.H) - 6, py(0) - 6, `H −${dv.D(h.H / s.k)}`, { a: "end", c: "#64748B", w: 500 })}
+      {chu(px(h.G) + 6, py(0) - 24, `G ${dv.D(h.G / s.k)}`, { c: "#64748B", w: 500 })}
+      {chu(px(-h.H) - 6, py(0) - 24, `H −${dv.D(h.H / s.k)}`, { a: "end", c: "#64748B", w: 500 })}
       {chu(px(h.DE * 0.4), py(h.D - h.DA * 0.45), "khởi động", { c: "#C2410C", w: 500 })}
       {chu(px(-h.DF * 0.5), py(h.D - h.DA * 0.45), "cắt khi ra khỏi", { a: "middle", c: "#B91C1C", w: 500 })}
 
       {/* Quỹ đạo: cả đường tính được (nét đứt mờ) và phần đã đi (nét liền) */}
-      {path && <path d={path} fill="none" stroke="#A16207" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
-      {pathDi && <path d={pathDi} fill="none" stroke="#A16207" strokeWidth={2.5} />}
-      {pathVet && <path d={pathVet} fill="none" stroke="#A16207" strokeWidth={2} strokeDasharray="6 3" />}
+      {path && <path clipPath={`url(#${idCat})`} d={path} fill="none" stroke="#A16207" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
+      {pathDi && <path clipPath={`url(#${idCat})`} d={pathDi} fill="none" stroke="#A16207" strokeWidth={2.5} />}
+      {pathVet && <path clipPath={`url(#${idCat})`} d={pathVet} fill="none" stroke="#A16207" strokeWidth={2} strokeDasharray="6 3" />}
       {dot && (
         <g>
           <circle cx={dot.x} cy={dot.y} r={8} fill="#F59E0B" fillOpacity={xem ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
