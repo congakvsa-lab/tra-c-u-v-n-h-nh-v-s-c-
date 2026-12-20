@@ -20,7 +20,7 @@ import {
 import { DoThi, ROA, SoDo, ThuTuNghich, VecTo, type DongCT } from "./HocRoLeHinh"
 import { NutCheDo, Trang21 } from "./HocRoLe21"
 import { layS21, T_XOA_DZ, Z_SC, vung21 } from "./roLe21"
-import { MAC_DINH_40 } from "./roLe40"
+import { layS40 } from "./roLe40"
 import { Trang40 } from "./HocRoLe40"
 
 /** Giao diện mẫu (mở bằng bấm đúp, không có máy chủ): dùng trị số nạp sẵn */
@@ -70,7 +70,7 @@ export function HocRoLe() {
     </Alert>
   )
   if (!ts) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
-  if (bv === "40") return <Trang40 ts={ts} s21={layS21(ts)} s40={MAC_DINH_40} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
+  if (bv === "40") return <Trang40 ts={ts} s21={layS21(ts)} s40={layS40(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "21") return <Trang21 ts={ts} s21={layS21(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   return <TrangHoc key={bv} ts={ts} rl0={bv as RL} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
 }

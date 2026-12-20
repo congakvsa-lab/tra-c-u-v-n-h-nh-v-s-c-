@@ -1,6 +1,6 @@
 // Bảo vệ mất kích từ 40 (GĐ16, Đồng Nai 4, H1): số liệu và cách tính, chạy trên trình duyệt.
 // Trị số theo phiếu chỉnh định REG670 (UEX1) và biên bản thí nghiệm H1; người dùng xác nhận 20/12/2026.
-import { fmt } from "./roLe87"
+import { fmt, type TriSo } from "./roLe87"
 
 export type TriSo40 = {
   zb: number // tổng trở cơ sở ZB (Ω thứ cấp) theo phiếu chỉnh định: 86,9
@@ -16,6 +16,11 @@ export const MAC_DINH_40: TriSo40 = {
   zb: 86.9, off: 10, dk: 100, t: 0.5, k: 69.84,
   xd: 0.8606, xdp: 0.2548, xq: 0.6147, td0: 6, xt: 0.13, xs: 0.05,
   nguon: "Phiếu chỉnh định REG670 (UEX1); biên bản thí nghiệm bảo vệ 40 tổ máy H1; lý lịch máy phát SF170-24/7250",
+}
+
+/** Trị số 40 lấy từ máy chủ (Biên soạn → Rơ le); hệ số quy đổi k dùng chung với 21. Chưa có thì dùng số mặc định */
+export function layS40(ts: TriSo): TriSo40 {
+  return { ...MAC_DINH_40, ...(ts.kt ?? {}), k: ts.kc?.k ?? MAC_DINH_40.k, nguon: ts.nguon40 || MAC_DINH_40.nguon }
 }
 
 /** Hình vòng tròn (Ω thứ cấp): đỉnh ở −offset, đáy ở −(offset + đường kính) trên trục X */

@@ -135,7 +135,10 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
   const dv = donVi40(m.dv, s40)
   const dvA = donVi("so", ts)
   const S87 = { g: ts.g, t: ts.t }
-  const qd = useMemo(() => { const { P, Q } = PQ(m.mw); return quyDao40(s40, P, Q) }, [m.mw, s40])
+  // Trị số đến từ máy chủ là đối tượng mới mỗi lần vẽ: so theo nội dung để chỉ tính lại quỹ đạo khi số thật sự đổi
+  const khoaS40 = JSON.stringify(s40)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const qd = useMemo(() => { const { P, Q } = PQ(m.mw); return quyDao40(s40, P, Q) }, [m.mw, khoaS40])
   const tVao = qd.find((p) => trong40(s40, p.z))?.t ?? null
   const fault = FAULTS.find((f) => f.id === m.sc) ?? null
 

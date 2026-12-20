@@ -4,7 +4,8 @@
 export type SoBV = { idmin: number; e1: number; e2: number; s2: number; s3: number; unr: number }
 export type Ben = { inPrim: number; ct: number }
 export type So21 = { z1: number; z2: number; t1: number; t2: number; g1: number; g2: number; k: number; zT1: number; zMF: number }
-export type TriSo = { g: SoBV; t: SoBV; ben15: Ben; ben220: Ben; nguon: string; kc?: So21; nguon21?: string }
+export type So40 = { zb: number; off: number; dk: number; t: number; xd: number; xdp: number; xq: number; td0: number; xt: number; xs: number }
+export type TriSo = { g: SoBV; t: SoBV; ben15: Ben; ben220: Ben; nguon: string; kc?: So21; nguon21?: string; kt?: So40; nguon40?: string }
 export type RL = "g" | "t"
 export type DV = "pu" | "so" | "th"
 
@@ -79,7 +80,7 @@ export const BV: { id: string; ten: string; moTa: string; co: boolean }[] = [
   { id: "g", ten: "87G", moTa: "So lệch máy phát", co: true },
   { id: "t", ten: "87T / 87GT", moTa: "So lệch MBA T1", co: true },
   { id: "64S", ten: "64S", moTa: "Chạm đất stato", co: false },
-  { id: "40", ten: "40", moTa: "Mất kích từ", co: import.meta.env.MODE === "mockup" }, // GĐ16: hiện trong ứng dụng thật khi xây xong
+  { id: "40", ten: "40", moTa: "Mất kích từ", co: true },
   // 21 (GĐ15): đang ở bước duyệt, chỉ hiện trong giao diện mẫu
   { id: "21", ten: "21", moTa: "Khoảng cách", co: true },
 ]

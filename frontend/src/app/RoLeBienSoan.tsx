@@ -1,4 +1,4 @@
-// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87 và 21).
+// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54, GĐ16 F61): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87 và 21).
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { RefreshCw } from "lucide-react"
@@ -9,8 +9,9 @@ import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { api } from "./api"
-import { NHAN_SO, type So21, type SoBV, type TriSo } from "./roLe87"
+import { NHAN_SO, type So21, type So40, type SoBV, type TriSo } from "./roLe87"
 import { MAC_DINH_21 } from "./roLe21"
+import { MAC_DINH_40 } from "./roLe40"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -24,6 +25,14 @@ const KC: [keyof So21, string, string][] = [
   ["zT1", "Tổng trở MBA T1", "Ω sơ cấp"], ["zMF", "Xd\" máy phát", "Ω sơ cấp"],
 ]
 const kcCua = (ts: TriSo): So21 => ts.kc ?? MAC_DINH_21
+const KT: [keyof So40, string, string][] = [
+  ["zb", "Tổng trở cơ sở ZB", "Ω thứ cấp"], ["t", "Thời gian trễ", "s"],
+  ["off", "Offset (đỉnh vòng tròn)", "% ZB"], ["dk", "Đường kính", "% ZB"],
+  ["xd", "Xd máy phát", "tương đối"], ["xdp", "X'd máy phát", "tương đối"],
+  ["xq", "Xq máy phát", "tương đối"], ["td0", "T'd0 (giả định)", "s"],
+  ["xt", "MBA T1", "tương đối"], ["xs", "Lưới 220 kV tương đương (giả định)", "tương đối"],
+]
+const ktCua = (ts: TriSo): So40 => ts.kt ?? MAC_DINH_40
 
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
@@ -31,6 +40,8 @@ function sangChu(ts: TriSo): Chu {
   for (const [b] of BEN) { c[`${b}.inPrim`] = vn(ts[b].inPrim); c[`${b}.ct`] = vn(ts[b].ct) }
   for (const [k] of KC) c[`kc.${k}`] = vn(kcCua(ts)[k])
   c.nguon21 = ts.nguon21 ?? MAC_DINH_21.nguon
+  for (const [k] of KT) c[`kt.${k}`] = vn(ktCua(ts)[k])
+  c.nguon40 = ts.nguon40 ?? MAC_DINH_40.nguon
   return c
 }
 
@@ -64,8 +75,10 @@ export function RoLeBienSoan() {
       nguon: c.nguon.trim(),
       kc: Object.fromEntries(KC.map(([k]) => [k, so(`kc.${k}`)])),
       nguon21: (c.nguon21 ?? "").trim(),
+      kt: Object.fromEntries(KT.map(([k]) => [k, so(`kt.${k}`)])),
+      nguon40: (c.nguon40 ?? "").trim(),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc)]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt)]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -140,6 +153,29 @@ export function RoLeBienSoan() {
           <label className="block max-w-2xl space-y-1 text-[13px]">
             <span>Nguồn số liệu 21</span>
             <Textarea rows={2} value={c.nguon21 ?? ""} onChange={(e) => setC({ ...c, nguon21: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Trị số bảo vệ mất kích từ 40 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "40 · Mất kích từ": vòng tròn trên mặt phẳng R–X, thời gian cắt, bơm thử và đường đi của tổng trở khi mất kích từ (tính từ Xd, X'd, Xq, T'd0, T1, lưới). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {KT.map(([k, t, hau]) => {
+              const zb = so("kt.zb"), th = (k === "off" || k === "dk") && !Number.isNaN(so(`kt.${k}`) * zb)
+              return (
+                <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                  <span>{t}{th && <span className="block text-[12px] text-muted-foreground">= {vn(Math.round(so(`kt.${k}`) * zb) / 100)} Ω thứ cấp</span>}</span>
+                  {o(`kt.${k}`, hau)}
+                </label>
+              )
+            })}
+          </div>
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 40</span>
+            <Textarea rows={2} value={c.nguon40 ?? ""} onChange={(e) => setC({ ...c, nguon40: e.target.value })} />
           </label>
         </CardContent>
       </Card>

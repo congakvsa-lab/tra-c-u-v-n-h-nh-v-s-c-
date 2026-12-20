@@ -83,6 +83,6 @@
 
 ## GĐ16. Bảo vệ mất kích từ 40 (Đồng Nai 4) — đang làm
 - [x] Lưu trị số 40 (ZB, offset, đường kính, thời gian, Xd, X'd, Xq, T'd0, T1, lưới, nguồn) cùng trị số rơ le; API đọc/sửa (cần PIN) (F61)
-- [ ] Biên soạn → Rơ le: thêm phần sửa trị số 40 (F61)
-- [ ] Trang Rơ le: nút 40 hiện trong ứng dụng thật, lấy trị số 40 từ máy chủ (F56–F60)
+- [x] Biên soạn → Rơ le: thêm phần sửa trị số 40 (F61)
+- [x] Trang Rơ le: nút 40 hiện trong ứng dụng thật, lấy trị số 40 từ máy chủ (F56–F60)
 - [ ] Test, build, kiểm tra theo C84–C88
