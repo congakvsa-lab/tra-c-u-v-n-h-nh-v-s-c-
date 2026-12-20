@@ -253,6 +253,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ15, người dùng xác nhận 20/12/2026) Biên bản 21 và 21N chỉ thử vòng pha – đất; mô phỏng coi vòng pha – pha có cùng bán kính.
 - (GĐ16, 20/12/2026) Bảo vệ 40: dùng ZB 86,9 Ω thứ cấp theo phiếu (offset 8,69, đường kính 86,9), trễ 0,5 s; số đo H1 chỉ hiện trong ghi chú. 40 chỉ cắt MC 901, FCB vẫn đóng, không dừng máy, tổ máy về không tải có kích từ; có báo còi (ô CÒI, Xác nhận thì tắt). Đèn "U1(2) RJ1A 40 ACTION", "U1(2) RJ1B 40 ACTION" tại CCR và LCU1(2). Dòng, áp cùng CT, TU với 21.
 - (GĐ16, 20/12/2026) Quỹ đạo mất kích từ tính gần thực tế từ số máy phát (người dùng không chấp nhận chỉ ước lượng); thiếu T'd0 thì dùng 6 s.
+- (GĐ16, 20/12/2026) Bơm thử: rơ le 40 cắt theo thời gian cài đặt 0,5 s; số đo 0,54–0,56 s chỉ ghi chú. Không có số liệu mất kích từ thực tế để đối chiếu, giữ T'd0 = 6 s.
 
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
