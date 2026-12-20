@@ -85,12 +85,12 @@ function MatPhang40({ s, s21, z, duong, daDi, xem, dv, onKeo }: {
       <text x={px(0) - r21 * 0.72 - 4} y={py(0) - r21 * 0.72 - 4} textAnchor="end" fontSize={11} fill="#64748B">vùng 2 của 21</text>
 
       {/* Vòng tròn 40 */}
-      <circle cx={px(0)} cy={py(v.cy)} r={v.r * sc} fill="#FEE2E2" fillOpacity={0.65} stroke="#DC2626" strokeWidth={1.8} />
+      <circle cx={px(0)} cy={py(v.cy)} r={v.r * sc} fill="#FEF2F2" stroke="#1D4ED8" strokeWidth={3} />
       <line x1={px(0) - 26} y1={py(-v.off)} x2={px(0) + 26} y2={py(-v.off)} stroke="#DC2626" strokeDasharray="3 3" />
       <line x1={px(0) - 26} y1={py(-v.day)} x2={px(0) + 26} y2={py(-v.day)} stroke="#DC2626" strokeDasharray="3 3" />
-      <text x={px(0) + 30} y={py(-v.off) + 4} fontSize={12} fontWeight={700} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Đỉnh · −{dv.D(v.off / s.k)} (offset {s.off} % ZB)</text>
-      <text x={px(0) + 30} y={py(-v.day) + 4} fontSize={12} fontWeight={700} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Đáy · −{dv.D(v.day / s.k)}</text>
-      <text x={px(0)} y={py(v.cy) + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">40 · đường kính {dv.D(v.dk / s.k)} · {fmt(s.t, 1)} s</text>
+      <text x={px(0) + 30} y={py(-v.off) + 4} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Đỉnh · −{dv.D(v.off / s.k)} (offset {s.off} % ZB)</text>
+      <text x={px(0) + 30} y={py(-v.day) + 4} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Đáy · −{dv.D(v.day / s.k)}</text>
+      <text x={px(0)} y={py(v.cy) + 4} textAnchor="middle" fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">40 · đường kính {dv.D(v.dk / s.k)} · {fmt(s.t, 1)} s</text>
 
       {/* Xd và X'd trên trục −X để so với cách chỉnh định */}
       {([[xdpTh, "X'd"], [xdTh, "Xd"]] as const).map(([x, t]) => (
@@ -109,7 +109,7 @@ function MatPhang40({ s, s21, z, duong, daDi, xem, dv, onKeo }: {
       {pathDi && <path d={pathDi} fill="none" stroke="#A16207" strokeWidth={2.5} />}
       {dot && (
         <g>
-          <circle cx={dot.x} cy={dot.y} r={8} fill="#FACC15" fillOpacity={xem ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
+          <circle cx={dot.x} cy={dot.y} r={8} fill="#F59E0B" fillOpacity={xem ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
           {dot.ngoai && <text x={dot.x - 12} y={dot.y + 18} textAnchor="end" fontSize={12} fill="#A16207">{dv.D(z!.m)} ∠{fmt(z!.a, 0)}° (ngoài đồ thị)</text>}
         </g>
       )}
@@ -333,7 +333,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 {z && trong != null
                   ? <Badge className={cn("text-[13px]", trong ? MAU.redsolid : MAU.green)}>{trong ? "Trong vòng tròn" : "Ngoài vòng tròn"}</Badge>
-                  : <Badge className={MAU.grey}>Chưa có điểm làm việc</Badge>}
+                  : <span className="text-[13px] text-muted-foreground">Chưa có điểm làm việc</span>}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
                 {m.sc === "6" && <span className="ml-auto font-mono text-[13px] tabular-nums text-muted-foreground">t = {fmt(m.dangChay ? bayGio() / 1000 : (m.events.at(-1)?.t ?? 0) / 1000, 1)} s</span>}
               </div>

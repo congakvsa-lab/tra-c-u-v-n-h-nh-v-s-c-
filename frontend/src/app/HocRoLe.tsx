@@ -316,7 +316,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
             <TabsContent value="ch" className="space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 {diem && jDiem ? <NhanVung j={jDiem} />
-                  : <Badge className={MAU.grey}>Chưa có điểm làm việc</Badge>}
+                  : <span className="text-[13px] text-muted-foreground">Chưa có điểm làm việc</span>}
                 {diem && jDiem && <span className="tabular-nums">Id {dv.D(diem.id)} · Ibias {dv.D(diem.ib)} · ngưỡng {dv.D(jDiem.lim)}</span>}
               </div>
               <DoThi s={SR()} diem={diem} mo={xemTruoc} dv={dv} onKeo={(p) => { m.diem = p; ve() }} />

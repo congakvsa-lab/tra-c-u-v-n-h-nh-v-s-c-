@@ -273,42 +273,43 @@ export function DoThi({ s, diem, mo, dv, onKeo }: {
     <svg ref={ref} viewBox="0 24 640 348" className="h-auto w-full touch-none select-none" role="img" aria-label="Đặc tính so lệch"
       onPointerDown={(e) => { (e.target as Element).setPointerCapture?.(e.pointerId); keo(e) }}
       onPointerMove={(e) => { if (e.buttons) keo(e) }}>
-      <path d={`${duong} L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`} fill="#FDF1EF" />
-      <path d={`${duong} L${cx(CH.xmax)} ${cy(0)} L${cx(0)} ${cy(0)} Z`} fill="#EEF7F1" />
+      <path d={`${duong} L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`} fill="#FFFBF5" />
+      <path d={`${duong} L${cx(CH.xmax)} ${cy(0)} L${cx(0)} ${cy(0)} Z`} fill="#F0FDF4" />
+      <defs><pattern id="hrl-gach" width={8} height={8} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={8} height={8} fill="#FEF2F2" /><line x1={0} y1={0} x2={0} y2={8} stroke="#FECACA" strokeWidth={3} /></pattern></defs>
       {Array.from({ length: CH.xmax + 1 }, (_, i) => (
-        <g key={"x" + i}><line x1={cx(i)} y1={cy(0)} x2={cx(i)} y2={cy(CH.ymax)} stroke="#E9EDF2" />
+        <g key={"x" + i}>
           <text x={cx(i)} y={cy(0) + 16} textAnchor="middle" fontSize={11} fill="#64748B">{nhanTruc(i)}</text></g>
       ))}
       {Array.from({ length: CH.ymax + 1 }, (_, i) => (
-        <g key={"y" + i}><line x1={cx(0)} y1={cy(i)} x2={cx(CH.xmax)} y2={cy(i)} stroke="#E9EDF2" />
+        <g key={"y" + i}><line x1={cx(0)} y1={cy(i)} x2={cx(CH.xmax)} y2={cy(i)} stroke="#F1F5F9" />
           <text x={cx(0) - 8} y={cy(i) + 4} textAnchor="end" fontSize={11} fill="#64748B">{nhanTruc(i)}</text></g>
       ))}
       <text x={cx(CH.xmax)} y={cy(0) + 36} textAnchor="end" fontSize={12} fill="#475569">Dòng hãm Ibias ({dv.ten === "× In" ? "× In" : dv.ten + ", quy về 15,75 kV"})</text>
       <text x={16} y={cy(CH.ymax / 2)} transform={`rotate(-90 16 ${cy(CH.ymax / 2)})`} textAnchor="middle" fontSize={12} fill="#475569">Dòng so lệch Id ({dv.ten})</text>
       {U < CH.ymax ? (
         <>
-          <rect x={cx(0)} y={cy(CH.ymax)} width={CH.w} height={cy(U) - cy(CH.ymax)} fill="#F7DEDA" />
-          <line x1={cx(0)} y1={cy(U)} x2={cx(CH.xmax)} y2={cy(U)} stroke="#C9625B" strokeWidth={2} />
-          <text x={cx(0.15)} y={cy(U) - 6} fontSize={10.5} fill="#9A4A44" fontWeight={600}>Ngưỡng cắt không hãm {dv.D(U)}</text>
-          <text x={cx(CH.xmax / 2)} y={cy((U + CH.ymax) / 2) + 5} textAnchor="middle" fontSize={13} fill="#9A4A44" fontWeight={600}>VÙNG CẮT KHÔNG HÃM</text>
+          <rect x={cx(0)} y={cy(CH.ymax)} width={CH.w} height={cy(U) - cy(CH.ymax)} fill="url(#hrl-gach)" />
+          <line x1={cx(0)} y1={cy(U)} x2={cx(CH.xmax)} y2={cy(U)} stroke="#DC2626" strokeWidth={1.5} strokeDasharray="6 4" />
+          <text x={cx(0.15)} y={cy(U) - 6} fontSize={11} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Ngưỡng cắt không hãm {dv.D(U)}</text>
+          <text x={cx(CH.xmax / 2)} y={cy((U + CH.ymax) / 2) + 5} textAnchor="middle" fontSize={13} fill="#B91C1C" fontWeight={600} stroke="#FEF2F2" strokeWidth={4} paintOrder="stroke">Vùng cắt không hãm</text>
         </>
       ) : <text x={cx(CH.xmax) - 4} y={cy(CH.ymax) + 14} textAnchor="end" fontSize={10.5} fill="#9A4A44">Cắt không hãm khi Id ≥ {dv.D(U)} (trên khung)</text>}
-      <path d={duong} fill="none" stroke={INK} strokeWidth={2.4} />
+      <path d={duong} fill="none" stroke="#1D4ED8" strokeWidth={3} strokeLinejoin="round" />
       {([[s.e1, "1"], [s.e2, "2"]] as const).map(([v, l]) => (
         <g key={l}><line x1={cx(v)} y1={cy(0)} x2={cx(v)} y2={cy(opLimit(s, v))} stroke="#94A3B8" strokeDasharray="3 3" />
-          <circle cx={cx(v)} cy={cy(opLimit(s, v))} r={3.5} fill={INK} />
-          <text x={cx(v) + 6} y={cy(opLimit(s, v)) + (l === "1" ? -20 : 18)} fontSize={11} fill="#334155" stroke="#fff" strokeWidth={3} paintOrder="stroke" fontFamily="JetBrains Mono, Consolas, monospace">({dv.so(v)} ; {dv.so(opLimit(s, v))})</text></g>
+          <circle cx={cx(v)} cy={cy(opLimit(s, v))} r={4} fill="#fff" stroke="#1D4ED8" strokeWidth={2} />
+          <text x={cx(v) + 6} y={cy(opLimit(s, v)) + (l === "1" ? -20 : 18)} fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">({dv.so(v)} ; {dv.so(opLimit(s, v))})</text></g>
       ))}
       <text x={cx(0.1)} y={cy(s.idmin) - 6} fontSize={10.5} fill="#334155">IdMin {dv.so(s.idmin)}</text>
       <text x={cx(s.e2) - 10} y={cy(opLimit(s, s.e2 - 0.3)) - 8} textAnchor="end" fontSize={10.5} fill="#334155">Độ dốc {Math.round(s.s2 * 100)}%</text>
       <text x={cx(4.6)} y={cy(opLimit(s, 4.6)) - 8} textAnchor="end" fontSize={10.5} fill="#334155">Độ dốc {Math.round(s.s3 * 100)}%</text>
-      <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={13} fill="#B0645D" fontWeight={600}>VÙNG CẮT CÓ HÃM</text>
-      <text x={cx(4.5)} y={cy(0.3)} fontSize={13} fill="#3D7A57" fontWeight={600}>VÙNG HÃM</text>
+      <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={13} fill="#C2410C" fontWeight={600}>Vùng cắt có hãm</text>
+      <text x={cx(4.5)} y={cy(0.3)} fontSize={13} fill="#15803D" fontWeight={600}>Vùng hãm</text>
       {diem && (
         <g opacity={mo ? 0.45 : 1}>
           <line x1={cx(xx)} y1={cy(0)} x2={cx(xx)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
           <line x1={cx(0)} y1={cy(yy)} x2={cx(xx)} y2={cy(yy)} stroke="#D97706" strokeDasharray="4 3" />
-          <circle cx={cx(xx)} cy={cy(yy)} r={8} fill={mo ? "#FDE68A" : "#FBBF24"} stroke="#92400E" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
+          <circle cx={cx(xx)} cy={cy(yy)} r={8} fill={mo ? "#FDE68A" : "#F59E0B"} stroke="#92400E" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
           {diem.id > CH.ymax && <text x={cx(xx) - 12} y={cy(yy) + 4} textAnchor="end" fontSize={12} fill="#92400E">↑ Id {dv.D(diem.id)}</text>}
           {diem.ib > CH.xmax && <text x={cx(xx) - 12} y={cy(yy) + 20} textAnchor="end" fontSize={12} fill="#92400E">→ Ibias {dv.D(diem.ib)}</text>}
         </g>

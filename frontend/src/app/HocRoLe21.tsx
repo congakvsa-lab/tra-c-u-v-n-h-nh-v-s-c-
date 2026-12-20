@@ -75,14 +75,14 @@ function MatPhangRX({ s, z, mo, dv, onKeo }: { s: TriSo21; z: Z | null; mo: bool
       <text x={10} y={H - 10} fontSize={12} fill="#9A3412">↓ phía máy phát</text>
 
       {/* Hai vùng: vòng tròn tâm ở gốc (không hướng) */}
-      <circle cx={cx} cy={cy} r={s.z2 * sc} fill="#FEF3C7" fillOpacity={0.55} stroke="#D97706" strokeWidth={1.8} />
-      <circle cx={cx} cy={cy} r={s.z1 * sc} fill="#FEE2E2" fillOpacity={0.7} stroke="#DC2626" strokeWidth={1.8} />
-      <text x={cx + s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} fontSize={12} fontWeight={700} fill="#B45309">Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</text>
-      <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={700} fill="#B91C1C">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>
+      <circle cx={cx} cy={cy} r={s.z2 * sc} fill="#FFF7ED" stroke="#1D4ED8" strokeWidth={2} />
+      <circle cx={cx} cy={cy} r={s.z1 * sc} fill="#FEF2F2" stroke="#1D4ED8" strokeWidth={3} />
+      <text x={cx + s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} fontSize={12} fontWeight={600} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</text>
+      <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>
 
       {/* Góc đặc tính: đường kính của vòng tròn nghiêng theo góc cài đặt. Vòng tròn tâm ở gốc (tầm với thuận = ngược)
           nên góc không làm đổi hình vùng; góc chỉ có tác dụng khi tầm với thuận khác tầm với ngược. */}
-      {([[s.z1, s.g1, "#7C3AED", 34], [s.z2, s.g2, "#2563EB", 52]] as const).map(([zr, g, mau, rc]) => {
+      {([[s.z1, s.g1, "#7C3AED", 34], [s.z2, s.g2, "#0891B2", 52]] as const).map(([zr, g, mau, rc]) => {
         const a = P(zr, g), b = P(zr, g + 180), c = P(rc / sc, g)
         return (
           <g key={g + "" + zr}>
@@ -102,7 +102,7 @@ function MatPhangRX({ s, z, mo, dv, onKeo }: { s: TriSo21; z: Z | null; mo: bool
 
       {dot && (
         <g>
-          <circle cx={dot.x} cy={dot.y} r={8} fill="#FACC15" fillOpacity={mo ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
+          <circle cx={dot.x} cy={dot.y} r={8} fill="#F59E0B" fillOpacity={mo ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
           {dot.ngoai && <text x={dot.x - 12} y={dot.y - 12} textAnchor="end" fontSize={12} fill="#A16207">→ {dv.D(z!.m)} (ngoài đồ thị)</text>}
         </g>
       )}
@@ -314,7 +314,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
 
             <TabsContent value="ch" className="space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
-                {z && v ? <NhanVung21 v={v} /> : <Badge className={MAU.grey}>Chưa có điểm làm việc</Badge>}
+                {z && v ? <NhanVung21 v={v} /> : <span className="text-[13px] text-muted-foreground">Chưa có điểm làm việc</span>}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
               </div>
               <MatPhangRX s={s21} z={z} mo={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangBom) return; m.fault = null; m.z = p; ve() }} />
