@@ -94,7 +94,8 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
       <line x1={C.x} y1={C.y} x2={A.x} y2={A.y} stroke={s.v2 ? "#EA580C" : "#CBD5E1"} strokeWidth={5} strokeDasharray={s.v2 ? undefined : "4 3"} />
       {chu(A.x + 8, A.y - 4, `A · ${dv.D(h.A / s.k)} (ZA ${s.za} %)`)}
       {chu(B.x + 8, B.y + 14, `B · −${dv.D(-h.B / s.k)} (ZB ${s.zb} %)`)}
-      {chu(C.x - 8, C.y + 4, `C · ${dv.D(h.C / s.k)}`, { a: "end", c: "#B91C1C" })}
+      {chu(C.x - 7, C.y + 4, "C", { a: "end", c: "#B91C1C", w: 700 })}
+      <text x={C.x - 7} y={C.y + 16} textAnchor="end" fontSize={10} fill="#94A3B8" stroke="#fff" strokeWidth={3} paintOrder="stroke">{dv.D(h.C / s.k)}</text>
       {chu(px(0) - 8, py((h.B + h.C) / 2), "vùng 1", { a: "end", c: "#B91C1C", w: 600 })}
       {chu(px(0) - 8, py((h.C + h.A) / 2) + 4, s.v2 ? "vùng 2" : "vùng 2 (tắt)", { a: "end", c: "#64748B", w: 500 })}
       {chu(E.x + 6, E.y + 4, `E · ${s.sa}°`)}
