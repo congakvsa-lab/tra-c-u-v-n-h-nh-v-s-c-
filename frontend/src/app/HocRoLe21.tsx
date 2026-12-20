@@ -147,9 +147,10 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
       mc.forEach((b) => ds.push({ t: xoa! + (b === "FCB" ? 80 : b === "901" ? 60 : b === "QFB1" ? 75 : 65), src: TENMC[b], ev: "MỞ", cls: "green", det: "Máy cắt đã mở (do 87 cắt)" }))
       xoa += 80
     } else if (f.id === "5") {
-      // Sự cố trên đường dây ngăn 271: bảo vệ đường dây chỉ cắt MC 271 (và MC 274 ở đầu kia); MC 273 vẫn đóng
-      ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Bảo vệ đường dây ngăn 271 cắt sự cố (thời gian minh họa)" })
-      ds.push({ t: T_XOA_DZ + 65, src: TENMC["271"], ev: "MỞ", cls: "green", det: "Bảo vệ đường dây cắt MC 271 (và MC 274 ở đầu kia). MC 273 vẫn đóng, tổ máy vẫn phát qua đường dây còn lại" })
+      // Sự cố trên đường dây ngăn 271: cắt MC 271 và MC 273, tổ máy tách khỏi lưới 220 kV (người dùng xác nhận 20/12/2026)
+      ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Cắt sự cố trên đường dây ngăn 271: lệnh cắt MC 271 và MC 273 (thời gian minh họa)" })
+      ds.push({ t: T_XOA_DZ + 65, src: TENMC["271"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở" })
+      ds.push({ t: T_XOA_DZ + 65, src: TENMC["273"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở; tổ máy tách khỏi lưới 220 kV" })
       xoa = T_XOA_DZ + 65
     }
     if (v.v2) ds.push(xoa != null
