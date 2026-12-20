@@ -130,12 +130,10 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
       <circle cx={X} cy={Y.hv} r={21} fill="none" stroke={DO} strokeWidth={1.6} />
       {ln(X, Y.hv + 2, X - 9, Y.hv - 8, 2, DO)}{ln(X, Y.hv + 2, X + 9, Y.hv - 8, 2, DO)}{ln(X, Y.hv + 2, X, Y.hv + 14, 2, DO)}
       <path d={`M${X} ${Y.lv - 11} L${X + 11} ${Y.lv + 8} L${X - 11} ${Y.lv + 8} Z`} fill="none" stroke={XANH} strokeWidth={2.4} />
-      {/* trung tính cuộn 220 kV nối đất qua 2 CT */}
+      {/* trung tính cuộn 220 kV nối đất qua CT trung tính */}
       {/* CT nằm trên đường ngang: cùng ký hiệu, cùng cỡ với các CT khác (2 vòng tròn bán kính 6 dọc theo đường) */}
       {ln(X + 26, Y.hv, X + 94, Y.hv, 2, DO)}
-      {[X + 46, X + 72].map((c) => (
-        <g key={c}><circle cx={c - 5} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} /><circle cx={c + 5} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} /></g>
-      ))}
+      <circle cx={X + 55} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} /><circle cx={X + 65} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} />
       {ln(X + 94, Y.hv, X + 94, Y.hv + 10, 2, LINE)}{ln(X + 86, Y.hv + 10, X + 102, Y.hv + 10)}{ln(X + 89, Y.hv + 14, X + 99, Y.hv + 14)}{ln(X + 92, Y.hv + 18, X + 96, Y.hv + 18)}
       <text x={X - 34} y={Y.hv - 14} textAnchor="end" fontSize={13} fontWeight={700}>T1</text>
       <text x={X + 34} y={Y.lv + 2} fontSize={12} fill={XAM}>200 MVA</text>
