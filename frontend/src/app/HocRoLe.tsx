@@ -132,8 +132,12 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
     if (tatCa) {
       // Các bảo vệ khác cùng làm việc: bảo vệ đường dây (sự cố 5) và 21 dự phòng
       const catDau = ([kq.g, kq.tr, kq.gt].filter((j) => j.trip).map((j) => j.t))
-      if (f.id === "5") ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Bảo vệ đường dây cắt sự cố trên đường dây (thời gian minh họa)" })
-      const xoa = catDau.length ? Math.min(...catDau) + 80 : f.id === "5" ? T_XOA_DZ + 60 : null
+      if (f.id === "5") {
+        // Sự cố trên đường dây ngăn 271: bảo vệ đường dây chỉ cắt MC 271 (và MC 274 ở đầu kia); MC 273 vẫn đóng
+        ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Bảo vệ đường dây ngăn 271 cắt sự cố (thời gian minh họa)" })
+        ds.push({ t: T_XOA_DZ + 65, src: TENMC["271"], ev: "MỞ", cls: "green", det: "Bảo vệ đường dây cắt MC 271 (và MC 274 ở đầu kia). MC 273 vẫn đóng, tổ máy vẫn phát qua đường dây còn lại", act: () => m.mo.add("271") })
+      }
+      const xoa = catDau.length ? Math.min(...catDau) + 80 : f.id === "5" ? T_XOA_DZ + 65 : null
       const z = Z_SC[f.id], v = vung21(MAC_DINH_21, z.m)
       if (v.v2) {
         ds.push({ t: 6, src: "21", ev: "KHỞI ĐỘNG", cls: "amber", det: `|Z| = ${fmt(z.m, 3)} Ω sơ cấp, trong ${v.v1 ? "vùng 1 và vùng 2" : "vùng 2"}` })

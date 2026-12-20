@@ -147,8 +147,10 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
       mc.forEach((b) => ds.push({ t: xoa! + (b === "FCB" ? 80 : b === "901" ? 60 : b === "QFB1" ? 75 : 65), src: TENMC[b], ev: "MỞ", cls: "green", det: "Máy cắt đã mở (do 87 cắt)" }))
       xoa += 80
     } else if (f.id === "5") {
-      ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Bảo vệ đường dây cắt sự cố trên đường dây (thời gian minh họa)" })
-      xoa = T_XOA_DZ + 60
+      // Sự cố trên đường dây ngăn 271: bảo vệ đường dây chỉ cắt MC 271 (và MC 274 ở đầu kia); MC 273 vẫn đóng
+      ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Bảo vệ đường dây ngăn 271 cắt sự cố (thời gian minh họa)" })
+      ds.push({ t: T_XOA_DZ + 65, src: TENMC["271"], ev: "MỞ", cls: "green", det: "Bảo vệ đường dây cắt MC 271 (và MC 274 ở đầu kia). MC 273 vẫn đóng, tổ máy vẫn phát qua đường dây còn lại" })
+      xoa = T_XOA_DZ + 65
     }
     if (v.v2) ds.push(xoa != null
       ? { t: xoa + 5, src: "21", ev: "TRỞ VỀ", cls: "green", det: `Dòng sự cố đã mất trước ${fmt(s21.t1, 1)} s. 21 là bảo vệ dự phòng nên không cắt` }
