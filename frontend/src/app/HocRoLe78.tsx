@@ -427,13 +427,13 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                 </div>
                 <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
                   <span className="whitespace-nowrap">Tốc độ xem:</span>
-                  <div className="inline-flex overflow-hidden rounded-md border">
+                  <div className="inline-flex shrink-0 overflow-hidden rounded-md border">
                     {([[true, `Chậm ${CHAM} lần`], [false, "Thời gian thật"]] as const).map(([v, t]) => (
                       <button key={t} type="button" disabled={m.dangChay} onClick={() => { m.cham = v; ve() }}
-                        className={cn("whitespace-nowrap px-2 py-0.5 not-first:border-l", m.cham === v ? "bg-blue-100 font-semibold text-blue-800" : "bg-background hover:bg-muted")}>{t}</button>
+                        className={cn("whitespace-nowrap px-3 py-0.5 not-first:border-l", m.cham === v ? "bg-blue-100 font-semibold text-blue-800" : "bg-background hover:bg-muted")}>{t}</button>
                     ))}
                   </div>
-                  <span className="ml-auto whitespace-nowrap">Thời gian thật: <span className="font-mono text-[13px] tabular-nums text-foreground">{fmt(m.tMo, 2)} s</span></span>
+                  
                 </div>
               </div>
             </div>
