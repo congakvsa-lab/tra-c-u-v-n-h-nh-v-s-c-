@@ -267,6 +267,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ16, 20/12/2026) Quỹ đạo mất kích từ tính gần thực tế từ số máy phát (người dùng không chấp nhận chỉ ước lượng); thiếu T'd0 thì dùng 6 s.
 - (GĐ16, 20/12/2026) Bơm thử: rơ le 40 cắt theo thời gian cài đặt 0,5 s; số đo 0,54–0,56 s chỉ ghi chú. Không có số liệu mất kích từ thực tế để đối chiếu, giữ T'd0 = 6 s.
 - (GĐ17, 20/12/2026) Bảo vệ 78: lấy trị số theo "tài liệu 78" (bản sau, thực tế); bộ 17,83/23,40/11,21 % là bản cũ, bỏ. Đường bao vẽ thẳng (hình thoi) như tài liệu vì thử thật điểm H = 24 V ∠180° thì cắt. Không có thời gian trễ. Chỉ cắt MC 901, FCB vẫn đóng; đèn U1(2) RJ1B 78 ACTION, GCB TRIP.
+- (GĐ17, 20/12/2026) Biên bản thử "78R1 25 Ω ∠0° 2,05 s / 78R2 25 Ω ∠180° 4,5 s" là bản cũ (người dùng xác nhận), không dùng; 78 không có thời gian chờ, H vẫn giả định 3 s.
 - (GĐ17, 20/12/2026) Người dùng chọn: thêm điểm ⑦ có thanh trượt thời gian loại trừ sự cố và công suất; bơm thử có ba nút điểm và nút chạy trình tự G → C → H, vẫn nhập tay; thêm thẻ Diễn biến (δ, P, I theo thời gian).
 
 ## Tiêu chí chấp nhận
