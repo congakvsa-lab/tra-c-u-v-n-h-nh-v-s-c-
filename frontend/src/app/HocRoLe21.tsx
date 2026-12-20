@@ -362,7 +362,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                   </div>
                 )}
               </section>
-              {m.fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{m.fault.id}. {m.fault.ten}.</b> Bảo vệ 21 lấy dòng ở CT trung tính, áp ở TU9H1, tính tổng trở Z = U ÷ I. Sự cố này cho {dv.D(m.z!.m)}, {!vung21(s21, m.z!.m).v2 ? "nằm ngoài vùng nên 21 không khởi động."
+              {m.fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{m.fault.id}. {m.fault.ten}.</b> Bảo vệ 21 lấy dòng ở CT trung tính, áp ở TU901, tính tổng trở Z = U ÷ I. Sự cố này cho {dv.D(m.z!.m)}, {!vung21(s21, m.z!.m).v2 ? "nằm ngoài vùng nên 21 không khởi động."
                 : tatCa ? "nằm trong vùng nên 21 khởi động; nhưng bảo vệ chính cắt nhanh hơn nhiều so với thời gian trễ 2 s, nên 21 trở về."
                 : m.fault.id === "5" ? "nằm trong vùng 1 và vùng 2. Chỉ xét 21 (coi như bảo vệ đường dây không làm việc): sau 2,0 s vùng 1 cắt MC 271, MC 273, máy phát tách khỏi chỗ sự cố nên vùng 2 trở về, tổ máy vẫn chạy."
                 : "nằm trong vùng. Chỉ xét 21 (coi như bảo vệ chính không làm việc): 21 đếm hết thời gian trễ rồi cắt, vùng 1 cắt phía 220 kV, vùng 2 cắt MC 901, FCB và dừng máy."}</p>}
@@ -398,7 +398,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
-                Dòng lấy ở CT trung tính 10000/1, áp lấy ở TU9H1 15750/110 (phía máy phát của MC 901, nên vẫn đo được khi MC 901 mở).
+                Dòng lấy ở CT trung tính 10000/1, áp lấy ở TU901 15750/110 (phía máy phát của MC 901, nên vẫn đo được khi MC 901 mở).
                 Ω thứ cấp = Ω sơ cấp × {fmt(s21.k, 2)}. Góc đặc tính ({s21.g1}°, {s21.g2}°) là góc nghiêng của đường kính vòng tròn (nét đứt tím, xanh dương trên đồ thị): góc làm vùng vươn xa theo hướng sự cố (80–85°, như đường MBA T1) và ngắn lại theo hướng tải (khoảng 30°). Vì tầm với thuận bằng tầm với ngược nên ở H1 vòng tròn có tâm ở gốc, góc không làm đổi hình vùng; đó là lý do biên bản thử ở 0°, +90°, −90° đều ra cùng một trị số. Vùng 2 theo biên bản thí nghiệm (0,26 Ω, 2,5 s), phiếu chỉnh định cần cập nhật.
                 Tổng trở MBA T1 {fmt(s21.zT1, 3)} Ω (uk 13 %), máy phát {fmt(s21.zMF, 3)} Ω (Xd" 0,1799). Tổng trở ở 5 điểm sự cố là số ước lượng để thấy nguyên lý.
                 Nguồn: {s21.nguon}. Sửa trị số thật trong Biên soạn → Rơ le.

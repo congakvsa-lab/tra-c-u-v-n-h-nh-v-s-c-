@@ -379,7 +379,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
                 )}
               </section>
               {m.sc === "6" && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">6. Mất kích từ.</b> Dòng kích từ mất, từ thông rotor giảm dần theo T'd0 ({fmt(s40.td0, 0)} s). Máy phát vẫn được tua bin đẩy {m.mw} MW nhưng không còn phát vô công mà nhận vô công từ lưới, nên điểm tổng trở trượt từ vùng tải ({dv.D(qd[0].z.m)} ∠{fmt(qd[0].z.a, 0)}°) xuống dưới trục R và đi vào vòng tròn{tVao != null ? ` sau khoảng ${fmt(tVao, 1)} s` : ""}. Hết {fmt(s40.t, 1)} s trễ, 40 cắt MC 901; FCB vẫn đóng, tổ máy về không tải. Phát ít công suất thì điểm bắt đầu ở xa hơn và tổ máy mất đồng bộ chậm hơn nhiều, nhưng thời gian 40 cắt thay đổi ít. Đường đi là tính gần đúng (bỏ qua bộ tự động điều chỉnh điện áp và dao động tốc độ).</p>}
-              {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 40 dùng cùng dòng (CT trung tính) và áp (TU9H1) với 21. Ngắn mạch cho tổng trở {dv.D(Z_SC[fault.id].m)} ∠{Z_SC[fault.id].a}°, {fault.id === "1" ? "nằm giữa gốc và đỉnh vòng tròn: đây là lý do vòng tròn được đặt lệch xuống (offset), để 40 không cắt nhầm khi ngắn mạch ở phía máy phát." : "nằm ngoài vòng tròn nên 40 không tác động."}</p>}
+              {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 40 dùng cùng dòng (CT trung tính) và áp (TU901) với 21. Ngắn mạch cho tổng trở {dv.D(Z_SC[fault.id].m)} ∠{Z_SC[fault.id].a}°, {fault.id === "1" ? "nằm giữa gốc và đỉnh vòng tròn: đây là lý do vòng tròn được đặt lệch xuống (offset), để 40 không cắt nhầm khi ngắn mạch ở phía máy phát." : "nằm ngoài vòng tròn nên 40 không tác động."}</p>}
             </TabsContent>
 
             <TabsContent value="ann" className="space-y-3 p-4">
@@ -415,7 +415,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
-                Dòng lấy ở CT trung tính 10000/1, áp lấy ở TU9H1 15750/110, dùng chung với 21. Ω thứ cấp = Ω sơ cấp × {fmt(s40.k, 2)}.
+                Dòng lấy ở CT trung tính 10000/1, áp lấy ở TU901 15750/110, dùng chung với 21. Ω thứ cấp = Ω sơ cấp × {fmt(s40.k, 2)}.
                 Cách chỉnh định quen dùng là offset khoảng X'd/2 ({fmt(s40.xdp * s40.zb / 2, 1)} Ω) và đường kính khoảng Xd ({fmt(s40.xd * s40.zb, 1)} Ω); số đặt {fmt(v40.off, 2)} Ω và {fmt(v40.dk, 1)} Ω gần với cách đó, rộng hơn một chút.
                 Biên bản thử H1 (bơm 1 A, −90°, 3 pha): đỉnh 8,8 V, đáy 95,5 V, thời gian 0,54–0,56 s. Thử từng pha cần 26,07 V (gấp 3) vì 40 đo thành phần thứ tự thuận.
                 Quỹ đạo mất kích từ tính gần đúng: T1 {fmt(s40.xt, 2)}, lưới 220 kV {fmt(s40.xs, 2)} (giả định, đơn vị tương đối), hệ số công suất trước sự cố 0,95.

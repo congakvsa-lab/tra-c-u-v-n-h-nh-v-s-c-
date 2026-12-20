@@ -86,7 +86,7 @@ export const CAM21 = "#EA580C"
 export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
-  /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU9H1 */
+  /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
   tenKC?: string
   /** Điểm ⑥ mất kích từ (chỉ trang 40), đặt trên nhánh kích từ */
   diem6?: { on: boolean; bam: () => void }
@@ -169,11 +169,11 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       <MayCat x={X} y={Y.mc901} mo={mo.has("901")} lbl="MC 901" />
       {ln(X, Y.mc901 + 13, X, Y.ct2 - 12)}
       {/* CT thứ 2 từ dưới lên (dưới MC 901): phía 15,75 kV của 87T */}
-      {/* TU9H1: phía máy phát của MC 901, cấp áp cho 21 */}
+      {/* TU901: phía máy phát của MC 901, cấp áp cho 21 */}
       {/* TU 3 cuộn như sơ đồ nhất thứ: cuộn sơ cấp sao, cuộn thứ cấp sao, cuộn tam giác hở */}
       <TU x={X - 44} y={Y.tu} mau={bv21 ? CAM21 : XANH} />
       {ln(X, Y.tu, X - 37, Y.tu, 2, bv21 ? CAM21 : LINE)}
-      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>TU9H1{bv21 ? ` · áp vào ${tenKC}` : ""}</text>
+      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>TU901{bv21 ? ` · áp vào ${tenKC}` : ""}</text>
       <CT x={X} y={Y.ct2} lbl="TI 87T · 10000/1" />
       {ln(X, Y.ct2 + 12, X, Y.mf - 26)}
 

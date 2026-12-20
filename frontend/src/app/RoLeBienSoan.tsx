@@ -136,7 +136,7 @@ export function RoLeBienSoan() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Trị số bảo vệ khoảng cách 21 – Đồng Nai 4, tổ máy H1</CardTitle>
-          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "21 · Khoảng cách": hai vòng tròn trên mặt phẳng R–X, thời gian cắt, kết quả các điểm sự cố và bơm thử. Dòng lấy từ CT trung tính, áp lấy từ TU9H1.</CardDescription>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "21 · Khoảng cách": hai vòng tròn trên mặt phẳng R–X, thời gian cắt, kết quả các điểm sự cố và bơm thử. Dòng lấy từ CT trung tính, áp lấy từ TU901.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
