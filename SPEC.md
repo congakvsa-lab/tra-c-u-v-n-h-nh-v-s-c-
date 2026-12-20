@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -73,6 +73,15 @@ Cùng trang Mô phỏng làm việc → Rơ le. Chỉ học trực quan như GĐ
 - F54. Biên soạn → Rơ le có thêm phần 21: bán kính vùng 1, vùng 2 (Ω sơ cấp), thời gian trễ vùng 1, vùng 2 (s), hệ số quy đổi (69,84), tổng trở MBA T1 và Xd" máy phát (Ω), ghi nguồn. Trang mô phỏng lấy số từ đây.
 - F55. (GĐ15, người dùng đề nghị 20/12/2026, áp dụng cho cả 87G, 87T/87GT và 21) Ở đầu khung "Chọn điểm sự cố" có nút chọn **Chỉ [bảo vệ đang chọn]** (mặc định) / **Tất cả bảo vệ**. Chỉ bảo vệ đang chọn: khi sự cố chỉ bảo vệ đó được tính và ghi nhật ký, các bảo vệ khác coi như không có, không tự chuyển sang bảo vệ khác; danh sách sự cố chỉ ghi kết quả của bảo vệ đó. Tất cả bảo vệ: mọi bảo vệ cùng làm việc như thực tế (87G, 87T, 87GT, bảo vệ đường dây với sự cố ⑤ cắt MC 271 và MC 273, 21 dự phòng khởi động rồi trở về); đặc tính tự chuyển sang bảo vệ tác động như F41. Bơm thử luôn chỉ vào bảo vệ đang chọn (như hợp bộ thí nghiệm). Đổi chế độ thì làm lại từ đầu.
 
+### Bảo vệ mất kích từ 40 (GĐ16 – Đồng Nai 4, số liệu người dùng cung cấp 20/12/2026)
+Cùng trang Mô phỏng làm việc → Rơ le. Chỉ học trực quan như GĐ14, GĐ15. Trị số theo phiếu chỉnh định REG670 (UEX1), đối chiếu biên bản thí nghiệm H1 (khớp). Dòng lấy ở CT trung tính, áp lấy ở TU9H1, dùng chung với 21.
+- F56. Thanh chọn bảo vệ có thêm nút **40 · Mất kích từ**. Chọn 40: tiêu đề trang "Bảo vệ mất kích từ"; đơn vị Ω sơ cấp / Ω thứ cấp như 21; "Sắp có" còn 64S. Sơ đồ ghi "TI trung tính · dòng vào 40", "TU9H1 · áp vào 40" (tô cam).
+- F57. Thẻ **Đặc tính** là mặt phẳng R–X với vòng tròn 40 nằm dưới trục R: đỉnh ở −offset = 10 % ZB = −8,69 Ω thứ cấp, đường kính 100 % ZB = 86,9 Ω, đáy ở −95,59 Ω (ZB = 86,9 Ω thứ cấp theo phiếu); trễ 0,5 s. Vẽ thêm vạch −X'd (22,14 Ω) và −Xd (74,79 Ω) trên trục X, vòng vùng 2 của 21 (nét mờ) để so, và điểm sự cố ① (5,94 Ω ∠−90°) để thấy vì sao cần offset. Kéo trên đồ thị để thử một điểm bất kỳ.
+- F58. Thêm **điểm sự cố ⑥ Mất kích từ** (trên sơ đồ đặt cạnh nhánh kích từ, và trong danh sách). Có thanh trượt **Công suất trước sự cố** 40–170 MW (mặc định 170 MW). Bấm ⑥: chấm vàng chạy theo thời gian thật trên **quỹ đạo tính gần đúng** từ điểm tải xuống dưới trục R; vào vòng tròn thì 40 KHỞI ĐỘNG, đủ 0,5 s thì CẮT: chỉ mở MC 901, FCB vẫn đóng, không dừng máy, tổ máy về không tải; đèn U1 RJ1A 40 ACTION, U1 RJ1B 40 ACTION, GCB TRIP và ô CÒI nhấp nháy. Nút "Khôi phục kích từ" khi đang chạy: chưa cắt thì 40 TRỞ VỀ. Danh sách ghi thời gian 40 cắt ước tính (ví dụ "40 cắt ~4,1 s").
+- F59. Cách tính quỹ đạo (người dùng chọn tính gần thực tế): máy phát cực lồi (Xd 0,8606, X'd 0,2548, Xq 0,6147) nối lưới qua T1 (0,13) và lưới 220 kV tương đương (0,05, giả định); mất kích từ thì sức điện động quá độ giảm theo T'd0 = 6 s (giả định, lý lịch không có); tua bin giữ nguyên công suất, hệ số công suất trước sự cố 0,95. Bỏ qua bộ tự động điều chỉnh điện áp và dao động tốc độ. Hết điểm cân bằng là mất đồng bộ.
+- F60. Ngắn mạch ①–⑤: 40 KHÔNG TÁC ĐỘNG (nằm ngoài vòng tròn; ① nằm giữa gốc và đỉnh vòng nhờ offset). Chế độ **Chỉ 40** / **Tất cả bảo vệ** như F55: Tất cả thì 87, bảo vệ đường dây và 21 làm việc như trang 21; ở ⑥ thì 87 và 21 không tác động. Bơm thử kiểu hợp bộ (3 pha, I, U, góc) có hai nút điểm biên bản: "Đỉnh vòng tròn · 8,69 V" và "Đáy vòng tròn · 95,59 V" (1 A, −90°), kèm số đo thật (8,8 V · 0,54 s; 95,5 V · 0,56 s) và câu giải thích thử từng pha cần gấp 3 (26,07 V) vì 40 đo thứ tự thuận. Hợp bộ tự ngừng bơm khi 40 cắt. Thẻ Tín hiệu (bấm Xác nhận thì tắt còi) và thẻ Trị số (ZB, offset, đường kính, đáy, thời gian, Xd, X'd, Xq, T'd0, so với cách chỉnh định X'd/2 và Xd).
+- F61. Biên soạn → Rơ le có thêm phần 40: ZB (Ω thứ cấp), offset và đường kính (% ZB), thời gian trễ (s), Xd, X'd, Xq, T'd0 (s), T1 và lưới tương đương (đơn vị tương đối), ghi nguồn. Trang mô phỏng lấy số từ đây.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -133,6 +142,7 @@ Cùng trang Mô phỏng làm việc → Rơ le. Chỉ học trực quan như GĐ
 | Cài đặt chấm điểm 7 bước (GĐ12) | Kiểm tra, Nguyên nhân, Hành động, Thời gian, mức đạt, trừ khi làm hành động không thuộc nguyên nhân, trừ khi thao tác sơ đồ sai | Có | Mặc định 20, 20, 40, 20, đạt 80, trừ 5, trừ 10 |
 | Trị số rơ le (GĐ14) | Bảo vệ (87G, 87T/87GT), IdMin, hết đoạn 1, hết đoạn 2, độ dốc 2, độ dốc 3, cắt không hãm (× In), dòng định mức sơ cấp mỗi phía, tỉ số CT mỗi phía, nguồn | Có | Nạp sẵn: 87G 0,2 / 0,5 / 3,0 / 30% / 80% / 10; 87T, 87GT 0,5 / 1,25 / 3,0 / 50% / 80% / 6; 15,75 kV: 7.331,4 A, CT 10000/1; 220 kV: 502 A, CT 1200/1; nguồn: phiếu chỉnh định, biên bản thí nghiệm RJ1A, RJ1B 16/02/2012 |
 | Trị số rơ le 21 (GĐ15) | Bán kính vùng 1, vùng 2 (Ω sơ cấp), thời gian trễ vùng 1, vùng 2 (s), góc đặc tính vùng 1, vùng 2 (độ), hệ số quy đổi sơ cấp → thứ cấp, tổng trở T1 (Ω), Xd" máy phát (Ω), nguồn | Có | Nạp sẵn: 0,2 / 0,26 Ω; 2,0 / 2,5 s; 80° / 85°; 69,84; T1 0,161 Ω (uk 13 %); máy phát 0,223 Ω (Xd" 0,1799); nguồn: biên bản thí nghiệm 21 H1, H2 |
+| Trị số rơ le 40 (GĐ16) | ZB 86,9 Ω thứ cấp, offset 10 % ZB, đường kính 100 % ZB, trễ 0,5 s; Xd 0,8606, X'd 0,2548, Xq 0,6147, T'd0 6 s; T1 0,13, lưới 0,05 (đơn vị tương đối); nguồn | Có | Lưu cùng trị số rơ le; Biên soạn sửa được (cần PIN) |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -194,6 +204,9 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ12) 4 mục thủ tục sau sự cố ở F34 theo thông lệ chung; cần đối chiếu quy trình xử lý sự cố của nhà máy. Đáp án tham khảo của kịch bản 50BF (đề xuất theo biên bản 82, Bước 7: "báo cáo nhanh A0/A2/TCT, nhắn tin LĐ TCT, làm tường trình"): đủ 4 hình thức báo cáo; tình trạng "Đang cách ly"; MC 271 "Không khả dụng"; đủ 4 thủ tục. Không tính điểm.
 - (GĐ12) Hành động "Xử lý ban đầu" (bước 3) của kịch bản 50BF do Claude đề xuất: "Xác nhận sự cố, reset còi", "Theo dõi quá trình dừng tổ máy H1", "Báo A0, A2, LĐ PXVH…" (biên bản ghi bước theo từng trường hợp). Các hành động "Kiểm tra loại bảo vệ gửi cắt MC 271" và "Kiểm tra REC670…" chuyển thành mục kiểm tra ở bước 4. Người soạn sửa được ở GĐ13.
 
+- (GĐ16) T'd0 = 6 s là giả định (lý lịch máy phát không ghi). T'd0 quyết định chủ yếu thời gian 40 cắt khi mất kích từ: 6 s → khoảng 4,1 s ở 170 MW; 8 s → khoảng 5,3 s. Sửa được trong Biên soạn.
+- (GĐ16) Lưới 220 kV tương đương 0,05 (đơn vị tương đối) và hệ số công suất trước sự cố 0,95 là giả định; ảnh hưởng nhỏ (dưới 0,5 s).
+
 ## Dùng AI
 - Đầu vào: file PDF quy trình (có lớp chữ), chỉ phần Chương VII và VIII (trang 83–162 của QT-VH-09 lần 4).
 - AI trả về: mỗi điều một sự cố, đủ các mục ở Dữ liệu, kèm đoạn nguyên văn làm nguồn cho từng dòng, số trang, hệ thống, mức, từ khóa gợi ý.
@@ -238,6 +251,8 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ15, người dùng xác nhận 20/12/2026) Tổng trở 21 nhìn thấy ở 5 điểm sự cố, tính từ Xd" 0,1799 và uk T1 13 % (tổng trở cơ bản 1,240 Ω): ① giữa cuộn stato ≈ 0,5 × 0,223 × (2,6 ÷ 3,4) = 0,085 Ω, nửa dưới (phía máy phát); ② gần trung tính ≈ áp đầu cực ÷ dòng tải = 1,07 Ω, ngoài vùng (21 không phân biệt được với tải, sự cố này do 87G, 64S phát hiện); ③ ≈ 0; ④ 0–0,161 Ω, lấy 0,08 Ω; ⑤ 0,161 Ω. Là số ước lượng để thấy nguyên lý. Không thêm dòng tóm tắt tầm với vào thẻ Trị số; không thêm ghi chú 21N.
 - (GĐ15, người dùng xác nhận 20/12/2026) Đèn: vùng 1 cắt sáng U1 RJ1A 21G ACTION và U1 ELECTRIC TRIP; vùng 2 sáng U1 RJ1B 21G ACTION (và ELECTRIC TRIP). Vùng 1 cắt MC 271 + MC 273, vùng 2 cắt MC 901 + FCB + dừng máy (biên bản thử).
 - (GĐ15, người dùng xác nhận 20/12/2026) Biên bản 21 và 21N chỉ thử vòng pha – đất; mô phỏng coi vòng pha – pha có cùng bán kính.
+- (GĐ16, 20/12/2026) Bảo vệ 40: dùng ZB 86,9 Ω thứ cấp theo phiếu (offset 8,69, đường kính 86,9), trễ 0,5 s; số đo H1 chỉ hiện trong ghi chú. 40 chỉ cắt MC 901, FCB vẫn đóng, không dừng máy, tổ máy về không tải có kích từ; có báo còi (ô CÒI, Xác nhận thì tắt). Đèn "U1(2) RJ1A 40 ACTION", "U1(2) RJ1B 40 ACTION" tại CCR và LCU1(2). Dòng, áp cùng CT, TU với 21.
+- (GĐ16, 20/12/2026) Quỹ đạo mất kích từ tính gần thực tế từ số máy phát (người dùng không chấp nhận chỉ ước lượng); thiếu T'd0 thì dùng 6 s.
 
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
@@ -331,6 +346,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C81. (GĐ15) Chọn 21, chế độ Tất cả bảo vệ, bấm sự cố ③: chấm vàng ở gốc, nhật ký ghi 21 KHỞI ĐỘNG vùng 1 và vùng 2, 87T và 87GT CẮT 20 ms, rồi 21 TRỞ VỀ; 21 không cắt. Sự cố ②: "Ngoài vùng", 21 không khởi động. Sự cố ⑤: bảo vệ đường dây cắt 100 ms, MC 271 và MC 273 mở, 21 TRỞ VỀ.
 - [x] C82. (GĐ15) Biên soạn → Rơ le (có PIN): sửa bán kính vùng 2 thành 0,25 Ω, lưu; mở trang 21: vòng vùng 2 ghi 17,46 Ω thứ cấp, bơm 1 A 18,16 V thì "Ngoài vùng". Các trị số 87 không đổi.
 - [x] C83. (GĐ15) Chọn 87G, chế độ "Chỉ 87G", bấm sự cố ③: nhật ký chỉ có SỰ CỐ, 87G KHÔNG TÁC ĐỘNG, KẾT THÚC; vẫn ở đặc tính 87G, máy cắt vẫn đóng; danh sách ghi "87G không cắt" ở sự cố ③. Đổi sang "Tất cả bảo vệ", bấm lại ③: chuyển sang đặc tính 87T, 87T và 87GT cắt, 21 khởi động rồi trở về. Chọn 21, "Chỉ 21", sự cố ①: sau 2,0 s MC 271, MC 273 mở, sau 2,5 s MC 901, FCB mở, SHUT DOWN; sự cố ⑤: vùng 1 cắt ở 2,0 s rồi 21 TRỞ VỀ, MC 901 vẫn đóng.
+- [ ] C84. (GĐ16) Thanh chọn bảo vệ có "40 · Mất kích từ"; bấm vào: tiêu đề "Bảo vệ mất kích từ", sơ đồ ghi "áp vào 40", "dòng vào 40"; khi chọn Ω thứ cấp, vòng tròn ghi "Đỉnh · −8,69 Ω", "Đáy · −95,59 Ω", "40 · đường kính 86,90 Ω · 0,5 s", vạch −X'd 22,14 Ω, −Xd 74,79 Ω.
+- [ ] C85. (GĐ16) Công suất 170 MW, bấm ⑥: chấm vàng bắt đầu ở 97,08 Ω ∠18° (thứ cấp); khoảng 3,6 s nhật ký ghi 40 KHỞI ĐỘNG, khoảng 4,1 s 40 CẮT, MC 901 MỞ; FCB vẫn đóng, không có SHUT DOWN; đèn RJ1A 40 ACTION, RJ1B 40 ACTION, GCB TRIP, CÒI nhấp nháy; bấm Xác nhận thì ô CÒI tắt. Kéo thanh trượt về 60 MW: danh sách ghi "40 cắt ~4,9 s", điểm bắt đầu 271,47 Ω.
+- [ ] C86. (GĐ16) Bấm "Đỉnh vòng tròn · 8,69 V" rồi Bơm: 40 KHỞI ĐỘNG, sau 0,5 s CẮT, MC 901 mở, NGỪNG BƠM. Bơm 1 A, 8,60 V, −90°: "Ngoài vòng tròn", không tác động. Bơm 1 A, 95,59 V, −90°: trong vòng; 96,00 V: ngoài.
+- [ ] C87. (GĐ16) Chế độ "Chỉ 40", bấm ①: nhật ký ghi 40 KHÔNG TÁC ĐỘNG kèm câu "nằm giữa gốc và đỉnh vòng tròn (offset)"; ②–⑤ đều 40 không tác động. "Tất cả bảo vệ", bấm ③: 87T, 87GT cắt, 21 khởi động rồi trở về, 40 không tác động. "Tất cả bảo vệ", bấm ⑥: 87 và 21 không tác động, 40 cắt như C85.
+- [ ] C88. (GĐ16) Biên soạn → Rơ le (có PIN): sửa thời gian 40 thành 1,0 s và T'd0 thành 8 s, lưu; trang 40 ở 170 MW: danh sách ghi "40 cắt ~5,8 s"; bấm ⑥ thì 40 KHỞI ĐỘNG khoảng 4,8 s, CẮT khoảng 5,8 s. Trị số 87 và 21 không đổi.
+
 
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
@@ -392,6 +413,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ15. Bảo vệ khoảng cách 21 (Đồng Nai 4)
 - Chức năng: F48, F49, F50, F51, F52, F53, F54, F55
 - Hoàn thành khi: C78, C79, C80, C81, C82, C83
+
+### GĐ16. Bảo vệ mất kích từ 40 (Đồng Nai 4)
+- Chức năng: F56, F57, F58, F59, F60, F61
+- Hoàn thành khi: C84, C85, C86, C87, C88
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.

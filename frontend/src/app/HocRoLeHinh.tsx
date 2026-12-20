@@ -83,9 +83,13 @@ const X = 230, NH = 410, KT = 400, F1 = 150, F2 = 370
 const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, tu: 366, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
 
 export const CAM21 = "#EA580C"
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
+  /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU9H1 */
+  tenKC?: string
+  /** Điểm ⑥ mất kích từ (chỉ trang 40), đặt trên nhánh kích từ */
+  diem6?: { on: boolean; bam: () => void }
 }) {
   const dungMF = mo.has("901")
   const ln = (x1: number, y1: number, x2: number, y2: number, w = 2, c = LINE) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} />
@@ -165,7 +169,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
       {/* TU 3 cuộn như sơ đồ nhất thứ: cuộn sơ cấp sao, cuộn thứ cấp sao, cuộn tam giác hở */}
       <TU x={X - 44} y={Y.tu} mau={bv21 ? CAM21 : XANH} />
       {ln(X, Y.tu, X - 37, Y.tu, 2, bv21 ? CAM21 : LINE)}
-      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>TU9H1{bv21 ? " · áp vào 21" : ""}</text>
+      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>TU9H1{bv21 ? ` · áp vào ${tenKC}` : ""}</text>
       <CT x={X} y={Y.ct2} lbl="TI 87T · 10000/1" />
       {ln(X, Y.ct2 + 12, X, Y.mf - 26)}
 
@@ -177,7 +181,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
       <text x={X + 34} y={Y.mf + 10} fontSize={12} fill={XAM}>15,75 kV</text>
       {ln(X, Y.mf + 26, X, Y.tt - 12)}
       <CT x={X} y={Y.tt} mau={bv21 ? CAM21 : XANH_CT} />
-      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={bv21 ? CAM21 : XAM} fontWeight={bv21 ? 700 : 400}>TI trung tính · 10000/1{bv21 ? " · dòng vào 21" : ""}</text>
+      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={bv21 ? CAM21 : XAM} fontWeight={bv21 ? 700 : 400}>TI trung tính · 10000/1{bv21 ? ` · dòng vào ${tenKC}` : ""}</text>
 
       {/* Trung tính máy phát nối đất qua MBA nối đất trung tính (NGT) và điện trở */}
       {ln(X, Y.tt + 12, X, 561)}
@@ -222,6 +226,15 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
           </g>
         )
       })}
+      {diem6 && (
+        <g className="cursor-pointer" onClick={diem6.bam}>
+          <title>Mất kích từ</title>
+          <circle cx={KT + 22} cy={489} r={diem6.on ? 10 : 8} fill={diem6.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+          {diem6.on
+            ? <path d={`M${KT + 23.5} 482 L${KT + 18} 490 L${KT + 22} 490 L${KT + 20.5} 496 L${KT + 26} 488 L${KT + 22} 488 Z`} fill="#fff" />
+            : <text x={KT + 22} y={493} textAnchor="middle" fontSize={12} fill={DO} fontWeight={700}>6</text>}
+        </g>
+      )}
     </svg>
   )
 }

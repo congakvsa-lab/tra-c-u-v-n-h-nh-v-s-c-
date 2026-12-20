@@ -20,6 +20,8 @@ import {
 import { DoThi, ROA, SoDo, ThuTuNghich, VecTo, type DongCT } from "./HocRoLeHinh"
 import { NutCheDo, Trang21 } from "./HocRoLe21"
 import { layS21, T_XOA_DZ, Z_SC, vung21 } from "./roLe21"
+import { MAC_DINH_40 } from "./roLe40"
+import { Trang40 } from "./HocRoLe40"
 
 /** Giao diện mẫu (mở bằng bấm đúp, không có máy chủ): dùng trị số nạp sẵn */
 const MAU_TS: TriSo = { g: { idmin: 0.2, e1: 0.5, e2: 3, s2: 0.3, s3: 0.8, unr: 10 }, t: { idmin: 0.5, e1: 1.25, e2: 3, s2: 0.5, s3: 0.8, unr: 6 }, ben15: { inPrim: 7331.4, ct: 10000 }, ben220: { inPrim: 502, ct: 1200 }, nguon: "mẫu" }
@@ -68,6 +70,7 @@ export function HocRoLe() {
     </Alert>
   )
   if (!ts) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
+  if (bv === "40") return <Trang40 ts={ts} s21={layS21(ts)} s40={MAC_DINH_40} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "21") return <Trang21 ts={ts} s21={layS21(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   return <TrangHoc key={bv} ts={ts} rl0={bv as RL} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
 }
@@ -231,7 +234,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
         <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           <span className="text-[13px] text-muted-foreground">Bảo vệ:</span>
           {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "21" ? onDoiBV("21") : chonRL(b.id as RL))}>
+            <Button key={b.id} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
               <b>{b.ten}</b> · {b.moTa}
             </Button>
           ))}
