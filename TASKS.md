@@ -76,7 +76,7 @@
 
 ## GĐ15. Bảo vệ khoảng cách 21 (Đồng Nai 4) — đang làm
 - [x] Lưu trị số 21 (bán kính, thời gian, góc, hệ số quy đổi, tổng trở T1, Xd", nguồn) cùng trị số rơ le; API đọc/sửa (cần PIN) (F54)
-- [ ] Biên soạn → Rơ le: thêm phần sửa trị số 21 (F54)
-- [ ] Trang Rơ le: nút 21 hiện trong ứng dụng thật, lấy trị số 21 từ máy chủ (F48–F53)
-- [ ] Nút Chỉ bảo vệ đang chọn / Tất cả bảo vệ cho 87 và 21 (F55)
+- [x] Biên soạn → Rơ le: thêm phần sửa trị số 21 (F54)
+- [x] Trang Rơ le: nút 21 hiện trong ứng dụng thật, lấy trị số 21 từ máy chủ (F48–F53)
+- [x] Nút Chỉ bảo vệ đang chọn / Tất cả bảo vệ cho 87 và 21 (F55)
 - [ ] Test, build, kiểm tra theo C78–C83

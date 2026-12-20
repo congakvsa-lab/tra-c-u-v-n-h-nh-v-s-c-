@@ -1,4 +1,4 @@
-// Biên soạn → Rơ le (GĐ14, F47): sửa trị số chỉnh định thật dùng cho trang Học rơ le 87G.
+// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87 và 21).
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { RefreshCw } from "lucide-react"
@@ -9,17 +9,28 @@ import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { api } from "./api"
-import { NHAN_SO, type SoBV, type TriSo } from "./roLe87"
+import { NHAN_SO, type So21, type SoBV, type TriSo } from "./roLe87"
+import { MAC_DINH_21 } from "./roLe21"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
 const vn = (x: number) => String(Math.round(x * 10000) / 10000).replace(".", ",")
 const BEN = [["ben15", "Phía 15,75 kV"], ["ben220", "Phía 220 kV (TI 271, TI 273)"]] as const
+const KC: [keyof So21, string, string][] = [
+  ["z1", "Bán kính vùng 1", "Ω sơ cấp"], ["z2", "Bán kính vùng 2", "Ω sơ cấp"],
+  ["t1", "Thời gian trễ vùng 1", "s"], ["t2", "Thời gian trễ vùng 2", "s"],
+  ["g1", "Góc đặc tính vùng 1", "°"], ["g2", "Góc đặc tính vùng 2", "°"],
+  ["k", "Hệ số quy đổi (Ω thứ cấp = Ω sơ cấp × hệ số)", ""],
+  ["zT1", "Tổng trở MBA T1", "Ω sơ cấp"], ["zMF", "Xd\" máy phát", "Ω sơ cấp"],
+]
+const kcCua = (ts: TriSo): So21 => ts.kc ?? MAC_DINH_21
 
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
   for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
   for (const [b] of BEN) { c[`${b}.inPrim`] = vn(ts[b].inPrim); c[`${b}.ct`] = vn(ts[b].ct) }
+  for (const [k] of KC) c[`kc.${k}`] = vn(kcCua(ts)[k])
+  c.nguon21 = ts.nguon21 ?? MAC_DINH_21.nguon
   return c
 }
 
@@ -51,8 +62,10 @@ export function RoLeBienSoan() {
       g: bv("g"), t: bv("t"),
       ben15: { inPrim: so("ben15.inPrim"), ct: so("ben15.ct") }, ben220: { inPrim: so("ben220.inPrim"), ct: so("ben220.ct") },
       nguon: c.nguon.trim(),
+      kc: Object.fromEntries(KC.map(([k]) => [k, so(`kc.${k}`)])),
+      nguon21: (c.nguon21 ?? "").trim(),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc)]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -105,14 +118,37 @@ export function RoLeBienSoan() {
             <span>Nguồn số liệu (hiện dưới tiêu đề trang học)</span>
             <Textarea rows={2} value={c.nguon ?? ""} onChange={(e) => setC({ ...c, nguon: e.target.value })} />
           </label>
-          {loi && <Alert variant="destructive"><AlertTitle>Chưa lưu</AlertTitle><AlertDescription>{loi}</AlertDescription></Alert>}
-          <div className="flex flex-wrap items-center gap-2">
-            <Button disabled={dang || !coSua} onClick={() => void luu()}>{dang && <Spinner className="size-4" />}Lưu trị số</Button>
-            <Button variant="outline" disabled={dang || !coSua} onClick={() => { setC(doi); setLoi(null) }}>Bỏ thay đổi</Button>
-            {coSua && <span className="text-[13px] text-blue-700">Có thay đổi chưa lưu (ô viền xanh)</span>}
-          </div>
         </CardContent>
       </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Trị số bảo vệ khoảng cách 21 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "21 · Khoảng cách": hai vòng tròn trên mặt phẳng R–X, thời gian cắt, kết quả các điểm sự cố và bơm thử. Dòng lấy từ CT trung tính, áp lấy từ TU9H1.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {KC.map(([k, t, hau]) => {
+              const th = (k === "z1" || k === "z2") && !Number.isNaN(so(`kc.${k}`) * so("kc.k"))
+              return (
+                <label key={k} className={"flex items-center justify-between gap-2 text-[13px]" + (k === "k" ? " sm:col-span-2" : "")}>
+                  <span>{t}{th && <span className="block text-[12px] text-muted-foreground">= {vn(Math.round(so(`kc.${k}`) * so("kc.k") * 100) / 100)} Ω thứ cấp</span>}</span>
+                  {o(`kc.${k}`, hau)}
+                </label>
+              )
+            })}
+          </div>
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 21</span>
+            <Textarea rows={2} value={c.nguon21 ?? ""} onChange={(e) => setC({ ...c, nguon21: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      {loi && <Alert variant="destructive"><AlertTitle>Chưa lưu</AlertTitle><AlertDescription>{loi}</AlertDescription></Alert>}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button disabled={dang || !coSua} onClick={() => void luu()}>{dang && <Spinner className="size-4" />}Lưu trị số</Button>
+        <Button variant="outline" disabled={dang || !coSua} onClick={() => { setC(doi); setLoi(null) }}>Bỏ thay đổi</Button>
+        {coSua && <span className="text-[13px] text-blue-700">Có thay đổi chưa lưu (ô viền xanh)</span>}
+      </div>
     </div>
   )
 }

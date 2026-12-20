@@ -1,6 +1,6 @@
 // Bảo vệ khoảng cách 21 (GĐ15, Đồng Nai 4): số liệu và cách tính, chạy trên trình duyệt.
 // Số đo thực tế theo biên bản thí nghiệm 21 H1, H2 (người dùng chọn 20/12/2026).
-import { fmt } from "./roLe87"
+import { fmt, type TriSo } from "./roLe87"
 
 export type TriSo21 = {
   z1: number; z2: number // bán kính vùng 1, vùng 2 (Ω sơ cấp), vòng tròn tâm ở gốc (không hướng)
@@ -13,6 +13,11 @@ export type TriSo21 = {
 export const MAC_DINH_21: TriSo21 = {
   z1: 0.2, z2: 0.26, t1: 2.0, t2: 2.5, g1: 80, g2: 85, k: 69.84, zT1: 0.161, zMF: 0.223,
   nguon: "Biên bản thí nghiệm bảo vệ 21 tổ máy H1, H2 (số đo thực tế)",
+}
+
+/** Trị số 21 lấy từ máy chủ (Biên soạn → Rơ le); chưa có thì dùng số mặc định */
+export function layS21(ts: TriSo): TriSo21 {
+  return ts.kc ? { ...ts.kc, nguon: ts.nguon21 || MAC_DINH_21.nguon } : MAC_DINH_21
 }
 
 /** Tổng trở 21 nhìn thấy ở 5 điểm sự cố (Ω sơ cấp, góc độ). Góc dương: phía lưới (qua MBA T1); âm: phía máy phát.

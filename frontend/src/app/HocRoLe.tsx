@@ -19,7 +19,7 @@ import {
 } from "./roLe87"
 import { DoThi, ROA, SoDo, ThuTuNghich, VecTo, type DongCT } from "./HocRoLeHinh"
 import { NutCheDo, Trang21 } from "./HocRoLe21"
-import { MAC_DINH_21, T_XOA_DZ, Z_SC, vung21 } from "./roLe21"
+import { layS21, T_XOA_DZ, Z_SC, vung21 } from "./roLe21"
 
 /** Giao diện mẫu (mở bằng bấm đúp, không có máy chủ): dùng trị số nạp sẵn */
 const MAU_TS: TriSo = { g: { idmin: 0.2, e1: 0.5, e2: 3, s2: 0.3, s3: 0.8, unr: 10 }, t: { idmin: 0.5, e1: 1.25, e2: 3, s2: 0.5, s3: 0.8, unr: 6 }, ben15: { inPrim: 7331.4, ct: 10000 }, ben220: { inPrim: 502, ct: 1200 }, nguon: "mẫu" }
@@ -68,7 +68,7 @@ export function HocRoLe() {
     </Alert>
   )
   if (!ts) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
-  if (bv === "21") return <Trang21 ts={ts} s21={MAC_DINH_21} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
+  if (bv === "21") return <Trang21 ts={ts} s21={layS21(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   return <TrangHoc key={bv} ts={ts} rl0={bv as RL} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
 }
 
@@ -139,7 +139,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
         ds.push({ t: T_XOA_DZ + 65, src: TENMC["273"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở; tổ máy tách khỏi lưới 220 kV", act: () => m.mo.add("273") })
       }
       const xoa = catDau.length ? Math.min(...catDau) + 80 : f.id === "5" ? T_XOA_DZ + 65 : null
-      const z = Z_SC[f.id], v = vung21(MAC_DINH_21, z.m)
+      const z = Z_SC[f.id], v = vung21(layS21(ts), z.m)
       if (v.v2) {
         ds.push({ t: 6, src: "21", ev: "KHỞI ĐỘNG", cls: "amber", det: `|Z| = ${fmt(z.m, 3)} Ω sơ cấp, trong ${v.v1 ? "vùng 1 và vùng 2" : "vùng 2"}` })
         if (xoa != null) ds.push({ t: xoa + 5, src: "21", ev: "TRỞ VỀ", cls: "green", det: "Sự cố đã được bảo vệ chính cắt trước khi hết thời gian trễ; 21 là bảo vệ dự phòng" })

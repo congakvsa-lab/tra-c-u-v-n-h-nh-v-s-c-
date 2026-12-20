@@ -3,7 +3,8 @@
 
 export type SoBV = { idmin: number; e1: number; e2: number; s2: number; s3: number; unr: number }
 export type Ben = { inPrim: number; ct: number }
-export type TriSo = { g: SoBV; t: SoBV; ben15: Ben; ben220: Ben; nguon: string }
+export type So21 = { z1: number; z2: number; t1: number; t2: number; g1: number; g2: number; k: number; zT1: number; zMF: number }
+export type TriSo = { g: SoBV; t: SoBV; ben15: Ben; ben220: Ben; nguon: string; kc?: So21; nguon21?: string }
 export type RL = "g" | "t"
 export type DV = "pu" | "so" | "th"
 
@@ -80,7 +81,7 @@ export const BV: { id: string; ten: string; moTa: string; co: boolean }[] = [
   { id: "64S", ten: "64S", moTa: "Chạm đất stato", co: false },
   { id: "40", ten: "40", moTa: "Mất kích từ", co: false },
   // 21 (GĐ15): đang ở bước duyệt, chỉ hiện trong giao diện mẫu
-  { id: "21", ten: "21", moTa: "Khoảng cách", co: import.meta.env.MODE === "mockup" },
+  { id: "21", ten: "21", moTa: "Khoảng cách", co: true },
 ]
 
 export const LAMPS: { k: string; t: string; on: (k: KQ3) => boolean; amber?: boolean }[] = [
