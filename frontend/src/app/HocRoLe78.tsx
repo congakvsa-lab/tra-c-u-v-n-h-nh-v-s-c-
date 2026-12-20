@@ -466,14 +466,14 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                 <div>
                   <h3 className="text-[16px] font-semibold">Bơm thử</h3>
                   <p className="text-[12px] text-muted-foreground">Hợp bộ thí nghiệm · 3 pha · phía thứ cấp · dòng thử 1 A</p>
-                </div>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
+                <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
                   <span className="text-[12px] text-muted-foreground">Điểm theo tài liệu:</span>
                   {DIEM_BB78.map((d) => (
                     <button key={d.id} type="button" disabled={m.dangChay} onClick={() => diemBB(d.id)} title={`Chấm điểm ${d.id} (${d.y}) lên đồ thị`}
                       className="font-mono tabular-nums text-slate-700 underline decoration-slate-300 decoration-dotted underline-offset-4 hover:text-blue-700 disabled:opacity-50">
                       <b className="font-sans">{d.id}</b> {fmt(d.U, 1)} V ∠{d.goc}°</button>
                   ))}
+                </div>
                 </div>
 
                 <div className="space-y-3">
