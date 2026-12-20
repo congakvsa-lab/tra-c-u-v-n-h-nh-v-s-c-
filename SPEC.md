@@ -185,10 +185,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
-- (GĐ15) Tổng trở 21 nhìn thấy ở 5 điểm sự cố là số ước lượng từ uk T1 13 % và Xd" 0,1799 để thấy nguyên lý, không phải tính ngắn mạch.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
-- (GĐ15) Vùng 1 cắt MC 271 + MC 273, vùng 2 cắt MC 901 + FCB + dừng máy, theo biên bản thử (người dùng xác nhận 20/12/2026). Giả định vùng 1 cũng làm sáng đèn U1 ELECTRIC TRIP và RJ1A 21G ACTION; vùng 2 sáng RJ1B 21G ACTION.
-- (GĐ15) Biên bản chỉ thử vòng pha – đất (A-N, B-N, C-N). Mô phỏng coi vòng pha – pha có cùng bán kính.
 - (GĐ8) Biên bản chỉ ghi "cô lập MC X" (không ghi tên dao): AI diễn ra thành mở hai dao cách ly hai phía MC X, rồi đóng hai dao tiếp địa hai phía MC X (như kịch bản 50BF đã xác nhận), tô vàng để người soạn kiểm tra. Áp dụng cho mọi máy cắt 271–274.
 - Muốn dùng không mạng trên điện thoại thì địa chỉ ứng dụng phải là địa chỉ bảo mật (https). Trong mạng nội bộ, việc này cần bộ phận IT cấp chứng chỉ, hoặc cài một chứng chỉ tự tạo lên từng điện thoại một lần. Xem Ghi chú kỹ thuật.
 - Mô phỏng: trường hợp 3.2 (relay áp lực SF6 làm việc không chính xác) có hai nhánh tùy kết quả PXSC xử lý, nên chưa đưa vào kịch bản mẫu; người soạn thêm ở GĐ6.
@@ -238,6 +235,9 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 
 - (GĐ9) Hỏi đáp: dữ liệu quá nhiều để gửi hết mỗi câu (238 sự cố khoảng 330.000 ký tự, 58 báo cáo khoảng 155.000 ký tự), nên làm hai bước. Bước 1: ứng dụng gửi AI câu hỏi kèm **danh mục ngắn** (tên và mã của mọi sự cố đã duyệt, báo cáo, thiết bị liên động, kịch bản), cộng thêm kết quả của ô Tra cứu chung cho câu hỏi; AI chọn tối đa khoảng 8 mục cần đọc. Bước 2: ứng dụng gửi nội dung đầy đủ của các mục đó; AI viết câu trả lời có số nguồn. Danh mục ngắn giữ nguyên giữa các câu nên được AI nhớ tạm, đỡ tốn tiền. Ước chừng vài trăm đến khoảng một nghìn đồng mỗi câu, mất vài giây đến khoảng 20 giây.
 - (GĐ14, người dùng xác nhận 19/12/2026) Học rơ le: dòng sự cố của 5 điểm sự cố là số ước lượng để thấy nguyên lý, không phải tính ngắn mạch; thời gian máy cắt mở minh họa MC 901 60 ms, MC 271 và MC 273 65 ms, QFB1 75 ms, FCB 80 ms; TI 271, TI 273 tỉ số 1200/1; khi sự cố dòng phía 220 kV chia đều cho TI 271 và TI 273, trừ sự cố 5 (trên đường dây phía MC 271): TI 271 = dòng máy phát + dòng hệ thống từ đường dây 272 (ước lượng 3 × In), TI 273 = dòng hệ thống, ngược chiều nhau (theo góp ý 19/12/2026); mỗi nhãn dòng trên CT có mũi tên ↑ (về phía lưới 220 kV) hoặc ↓ cho biết chiều dòng; cần thẻ Biên soạn → Rơ le (F47) để chỉnh định; 64S, 40, 21 trên thanh chọn bảo vệ chỉ là ví dụ chỗ trống; ranh giới thứ tự nghịch ±60° theo mặc định của hãng (tài liệu REG670).
+- (GĐ15, người dùng xác nhận 20/12/2026) Tổng trở 21 nhìn thấy ở 5 điểm sự cố, tính từ Xd" 0,1799 và uk T1 13 % (tổng trở cơ bản 1,240 Ω): ① giữa cuộn stato ≈ 0,5 × 0,223 × (2,6 ÷ 3,4) = 0,085 Ω, nửa dưới (phía máy phát); ② gần trung tính ≈ áp đầu cực ÷ dòng tải = 1,07 Ω, ngoài vùng (21 không phân biệt được với tải, sự cố này do 87G, 64S phát hiện); ③ ≈ 0; ④ 0–0,161 Ω, lấy 0,08 Ω; ⑤ 0,161 Ω. Là số ước lượng để thấy nguyên lý. Không thêm dòng tóm tắt tầm với vào thẻ Trị số; không thêm ghi chú 21N.
+- (GĐ15, người dùng xác nhận 20/12/2026) Đèn: vùng 1 cắt sáng U1 RJ1A 21G ACTION và U1 ELECTRIC TRIP; vùng 2 sáng U1 RJ1B 21G ACTION (và ELECTRIC TRIP). Vùng 1 cắt MC 271 + MC 273, vùng 2 cắt MC 901 + FCB + dừng máy (biên bản thử).
+- (GĐ15, người dùng xác nhận 20/12/2026) Biên bản 21 và 21N chỉ thử vòng pha – đất; mô phỏng coi vòng pha – pha có cùng bán kính.
 
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
