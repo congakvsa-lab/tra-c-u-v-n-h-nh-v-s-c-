@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -371,10 +371,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C89. (GĐ17) Thanh chọn bảo vệ có "BV 78"; bấm vào: tiêu đề "Bảo vệ mất đồng bộ", sơ đồ ghi "áp vào 78", "dòng vào 78"; Ω thứ cấp: hình thoi có A +19,38, C +12,17, B −25,17, cắt trục R ở +33,56 và −23,10; "Sắp có" còn 64S.
 - [x] C90. (GĐ17) 170 MW, thời gian loại trừ 0,30 s, bấm ⑦: nhật ký ghi khoảng 0,30 s 78 KHỞI ĐỘNG, khoảng 0,36 s đếm 1/1 lần trượt vùng 1, khoảng 0,46 s 78 CẮT; MC 901 mở, FCB đóng, máy phát màu vàng; đèn U1(2) RJ1B 78 ACTION và GCB TRIP sáng. Danh sách ghi "78 cắt ~0,46 s".
 - [x] C91. (GĐ17) 170 MW, 0,20 s, bấm ⑦: 78 KHỞI ĐỘNG rồi TRỞ VỀ (khoảng 0,43 s), không cắt, MC 901 đóng. 120 MW, 0,30 s: không cắt; 120 MW, 0,40 s: cắt khoảng 0,53 s.
-- [ ] C92. (GĐ17) Bấm điểm G, C, H: chấm điểm hiện đúng chỗ trên đồ thị (G nửa phải, C trên đoạn B–C, H ngoài bên trái).
+- [x] C92. (GĐ17) Bấm điểm G, C, H: chấm điểm hiện đúng chỗ trên đồ thị (G nửa phải, C trên đoạn B–C, H ngoài bên trái).
 - [x] C93. (GĐ17) Chế độ "Chỉ 78", bấm ①–⑤: 78 KHÔNG TÁC ĐỘNG. "Tất cả bảo vệ", ⑦ 0,30 s: 21 khởi động rồi trở về, 87 và 40 không tác động, 78 cắt. Thẻ Diễn biến: δ qua 180° khoảng 0,36 s, P đổi dấu sau 180°, dòng lớn nhất lúc δ gần 180°.
 - [ ] C94. (GĐ17) Biên soạn → Rơ le (có PIN): sửa ZC thành 10 %, lưu; trang 78: điểm C 12,1 V ∠90° nằm ở vùng 2, chạy trình tự G → C → H không cắt; trị số 87, 21, 40 không đổi.
-- [ ] C95. (GĐ17) Bơm dao động: tình huống mẫu 1 (X −5 Ω, δmax 240°) → KHỞI ĐỘNG (δ ≈ 50°), ĐẾM 1/1 (δ 180°), QUAY LẠI bỏ số đếm, TRỞ VỀ, MC 901 đóng; mẫu 2 (X 15 Ω, 360°) → KHỞI ĐỘNG, KHÔNG ĐẾM (vùng 2 tắt), KHÔNG CẮT; mẫu 3 (X −5 Ω, 360°) → KHỞI ĐỘNG, ĐẾM 1/1, CẮT khi δ ≈ 298°, MC 901 mở, NGỪNG BƠM. Dòng ghi chú với X −5 Ω: khởi động δ ≈ 49°, ra bên trái δ ≈ 298°.
+- [x] C95. (GĐ17) Bơm dao động: tình huống mẫu 1 (X −5 Ω, δmax 240°) → KHỞI ĐỘNG (δ ≈ 50°), ĐẾM 1/1 (δ 180°), QUAY LẠI bỏ số đếm, TRỞ VỀ, MC 901 đóng; mẫu 2 (X 15 Ω, 360°) → KHỞI ĐỘNG, KHÔNG ĐẾM (vùng 2 tắt), KHÔNG CẮT; mẫu 3 (X −5 Ω, 360°) → KHỞI ĐỘNG, ĐẾM 1/1, CẮT khi δ ≈ 298°, MC 901 mở, NGỪNG BƠM. Dòng ghi chú với X −5 Ω: khởi động δ ≈ 49°, ra bên trái δ ≈ 298°.
 
 
 ## Giai đoạn
