@@ -1,4 +1,4 @@
-// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54, GĐ16 F61): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87 và 21).
+// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54, GĐ16 F61, GĐ17 F67): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87, 21, 40, 78).
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { RefreshCw } from "lucide-react"
@@ -34,8 +34,7 @@ const KT: [keyof So40, string, string][] = [
   ["xt", "MBA T1", "tương đối"], ["xs", "Lưới 220 kV tương đương (giả định)", "tương đối"],
 ]
 const ktCua = (ts: TriSo): So40 => ts.kt ?? MAC_DINH_40
-// 78 chỉ có ở bản xem thử (GĐ17), máy chủ chưa lưu
-const CO78 = import.meta.env.MODE === "mockup"
+const CO78 = true // GĐ17: phần 78 đã lưu thật trên máy chủ
 const DB: [keyof TriSo78, string, string][] = [
   ["zbase", "Tổng trở cơ sở ZBase", "Ω thứ cấp"], ["za", "ZA (phía lưới)", "% ZBase"],
   ["zb", "ZB (phía máy phát)", "% ZBase"], ["zc", "ZC (ranh giới vùng 1)", "% ZBase"],

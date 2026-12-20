@@ -84,7 +84,7 @@ export const BV: { id: string; ten: string; ngan?: string; moTa: string; co: boo
   // 21 (GĐ15): đang ở bước duyệt, chỉ hiện trong giao diện mẫu
   { id: "21", ten: "21", moTa: "Khoảng cách", co: true },
   // 78 (GĐ17): đang ở bước duyệt, chỉ hiện trong giao diện mẫu
-  { id: "78", ten: "78", moTa: "Mất đồng bộ", co: import.meta.env.MODE === "mockup" },
+  { id: "78", ten: "78", moTa: "Mất đồng bộ", co: true },
 ]
 
 export const LAMPS: { k: string; t: string; on: (k: KQ3) => boolean; amber?: boolean }[] = [
