@@ -1,4 +1,4 @@
-// Mô phỏng làm việc → Rơ le → 78 · Mất đồng bộ (GĐ17, F62–F67). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+// Mô phỏng nguyên lý → Rơ le → 78 · Mất đồng bộ (GĐ17, F62–F67). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
 import { useEffect, useId, useMemo, useReducer, useRef } from "react"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"

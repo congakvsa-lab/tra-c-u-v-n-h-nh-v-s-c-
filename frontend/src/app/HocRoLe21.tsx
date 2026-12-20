@@ -1,4 +1,4 @@
-// Mô phỏng làm việc → Rơ le → 21 · Khoảng cách (GĐ15, F48–F53). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+// Mô phỏng nguyên lý → Rơ le → 21 · Khoảng cách (GĐ15, F48–F53). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
 import { useEffect, useReducer, useRef } from "react"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"

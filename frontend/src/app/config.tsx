@@ -33,7 +33,7 @@ export const config: AppConfig = {
     { id: "tin-hieu", label: "Tín hiệu tổ máy", icon: Radio, component: TinHieu, menuGroup: "TÀI LIỆU", menuItem: TinHieuMenu },
     { id: "mo-phong", label: "Diễn tập sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO" },
     { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO" },
-    { id: "hoc-ro-le", label: "Mô phỏng làm việc – Rơ le", icon: Zap, component: HocRoLe, menuGroup: "ĐÀO TẠO", menuItem: MoPhongLamViecMenu },
+    { id: "hoc-ro-le", label: "Mô phỏng nguyên lý – Rơ le", icon: Zap, component: HocRoLe, menuGroup: "ĐÀO TẠO", menuItem: MoPhongLamViecMenu },
     ...(MAU ? [
       { id: "dien-tap-7", label: "Diễn tập 7 bước (mẫu)", icon: Activity, component: DienTap7Mau, menuGroup: "ĐÀO TẠO" },
       { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO" },

@@ -1,4 +1,4 @@
-// Menu ĐÀO TẠO → "Mô phỏng làm việc" (mở ra các mục con). Hiện có: Rơ le.
+// Menu ĐÀO TẠO → "Mô phỏng nguyên lý" (mở ra các mục con). Hiện có: Rơ le.
 import { useEffect, useState } from "react"
 import { ChevronRight } from "lucide-react"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
@@ -17,7 +17,7 @@ export function MoPhongLamViecMenu() {
   return (
     <SidebarMenuItem>
       <SidebarMenuButton className="cursor-pointer" onClick={() => setMo((v) => !v)} aria-expanded={mo}>
-        <span className="flex-1">Mô phỏng làm việc</span>
+        <span className="flex-1">Mô phỏng nguyên lý</span>
         <ChevronRight className={cn("size-4 transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
