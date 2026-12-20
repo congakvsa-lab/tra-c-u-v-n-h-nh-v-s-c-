@@ -32,15 +32,15 @@ function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: L
   return (
     <Collapsible open={mo} onOpenChange={doi} asChild>
       <SidebarGroup className="py-1">
-        <SidebarGroupLabel asChild className="h-9 text-[11px] font-bold tracking-wider text-white/80 hover:bg-white/10 hover:text-white">
+        <SidebarGroupLabel asChild className="h-8 text-[14px] font-semibold text-white hover:bg-white/10 hover:text-white">
           <CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-2">
             {Icon && <Icon className="size-4" />}
-            <span className="flex-1 text-left">{ten}</span>
+            <span className="flex-1 text-left">{ten.charAt(0) + ten.slice(1).toLowerCase()}</span>
             <ChevronRight className={"size-4 transition-transform duration-200" + (mo ? " rotate-90" : "")} />
           </CollapsibleTrigger>
         </SidebarGroupLabel>
         <CollapsibleContent>
-          <SidebarGroupContent className="pl-4">{children}</SidebarGroupContent>
+          <SidebarGroupContent className="ml-3 mt-0.5 border-l border-white/20 pl-2">{children}</SidebarGroupContent>
         </CollapsibleContent>
       </SidebarGroup>
     </Collapsible>
