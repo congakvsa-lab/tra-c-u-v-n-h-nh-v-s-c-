@@ -28,6 +28,7 @@ type M = {
   kd: boolean; dem: number; tMo: number // tMo: thời điểm (s, thời gian mô phỏng) đang hiển thị của ⑦
   vet: Z[] // các điểm đã bơm theo trình tự
   Uc: number // áp điểm C dùng trong trình tự (V)
+  Xn: number // độ cao đường đi khi bơm trượt ngang (Ω thứ cấp)
 }
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC", "CẮT SỰ CỐ"].includes(e.ev) && e.src !== "78" ? "sc" : e.ev === "MỞ" ? "mc" : "bv"
@@ -164,7 +165,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
   const h = hinh78(s78)
   const ref = useRef<M>({
     dv: "th", sc: null, z: null, I: 1, U: 33, goc: 0, mw: 170, tcl: 0.3, cham: true, dangChay: false, t0: 0, cat: false,
-    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", kd: false, dem: 0, tMo: 0, vet: [], Uc: 12.1,
+    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", kd: false, dem: 0, tMo: 0, vet: [], Uc: 12.1, Xn: 0,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -282,13 +283,31 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
       ghi("78", "KHÔNG CẮT", "grey", "Ra khỏi hình thoi bên trái nhưng chưa đếm được lần trượt nào", tMs + 5)
     }
   }
+  /* Bơm trượt ngang: hợp bộ đổi U, góc (I = 1 A) để tổng trở đi theo đường ngang X = Xn từ phải sang trái trong 3 s, giống trượt cực thật */
+  const BUOC_MS = 30, T_QUA = 3000
   const bom = () => {
-    const z = zCua(m.I, m.U, m.goc); if (!z) return
-    moi(); m.sc = null; m.z = z; m.vet = [z]; m.dangChay = true; m.t0 = Date.now()
-    if (m.I < 0.073) { ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `I = ${fmt(m.I, 2)} A nhỏ hơn dòng tối thiểu 0,073 A (0,1 × In): 78 không làm việc`, 0); m.dangChay = false; return }
-    ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (d) => `Bơm 3 pha I = ${fmt(m.I, 2)} A, U = ${fmt(m.U, 2)} V, góc ${m.goc}° → |Z| = ${d.D(z.m)}`, 0)
-    xetDiem(z, 0)
-    if (!m.kd) m.dangChay = false
+    moi(); m.sc = null; m.dangChay = true; m.t0 = Date.now()
+    const Xn = m.Xn, R0 = h.DE + 10, R1 = -(h.DF + 10), n = Math.round(T_QUA / BUOC_MS)
+    let ra = false, daKd = false
+    ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (d) => `Bơm trượt ngang I = 1 A, tổng trở đi theo đường X = ${d.so(Xn / s78.k)} từ phải sang trái trong ${T_QUA / 1000} s`, 0)
+    for (let i = 0; i <= n; i++) henLuc(i * BUOC_MS, () => {
+      if (m.cat || !m.dangChay) return
+      const R = R0 + ((R1 - R0) * i) / n, U = Math.hypot(R, Xn), goc = (Math.atan2(Xn, R) * 180) / Math.PI
+      const z: Z = { m: U / s78.k, a: goc }
+      m.z = z; m.vet.push(z); m.I = 1; m.U = Math.round(U * 100) / 100; m.goc = Math.round(goc)
+      const vt = viTri78(h, R, Xn), t = i * BUOC_MS
+      if (!ra && (vt === "phai" || m.kd)) {
+        if (m.kd && vt === null && R < 0) ra = true
+        xetDiem(z, t); if (m.kd) daKd = true
+      }
+      if (i === n && !m.cat) {
+        m.dangChay = false
+        ghi("Hợp bộ thí nghiệm", "THÔI BƠM", "blue", "Hết đường đi", t + 10)
+        if (!daKd) ghi("78", "KHÔNG TÁC ĐỘNG", "grey", "Đường đi nằm ngoài hình thoi, 78 không khởi động", t + 12)
+        else ghi("78", "TRỞ VỀ", "green", "Mất dòng, áp bơm", t + 12)
+        m.kd = false
+      }
+    })
   }
   const chayTrinhTu = () => {
     moi(); m.sc = null; m.dangChay = true; m.t0 = Date.now()
@@ -310,20 +329,21 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
     if (daKd && !m.sc) ghi("78", "TRỞ VỀ", "green", "Mất dòng, áp bơm", t)
     m.kd = false
   }
-  const nhap = (k: "I" | "U" | "goc", t: string) => {
+  const nhapXn = (t: string) => {
     const x = parseFloat(t.replace(",", "."))
-    if (Number.isFinite(x)) { m[k] = k === "goc" ? Math.max(-180, Math.min(180, Math.round(x))) : Math.max(0, Math.round(x * 100) / 100); m.sc = null; m.z = null; m.vet = [] }
+    if (Number.isFinite(x)) { m.Xn = Math.max(-60, Math.min(60, Math.round(x * 100) / 100)); m.sc = null; m.z = null; m.vet = [] }
     ve()
   }
-  const diemBB = (id: "G" | "C" | "H") => { if (m.dangChay) return; const d = DIEM_BB78.find((x) => x.id === id)!; m.I = 1; m.U = id === "C" ? m.Uc : d.U; m.goc = d.goc; m.sc = null; m.z = null; m.vet = []; ve() }
+  const diemBB = (id: "G" | "C" | "H") => { if (m.dangChay) return; const d = DIEM_BB78.find((x) => x.id === id)!; m.I = 1; m.U = id === "C" ? m.Uc : d.U; m.goc = d.goc; m.sc = null; m.z = zCua(1, m.U, m.goc); m.vet = []; ve() }
   const lamLai = () => { moi(); m.sc = null; m.z = null; ve() }
 
   const xemTruoc = !m.dangChay && !m.sc && !m.z
-  const z = m.z ?? (m.sc ? null : zCua(m.I, m.U, m.goc))
+  const z = m.z
   const vt = z ? (() => { const { R, X } = zRX(z, s78.k); return viTri78(h, Math.abs(R) < 0.005 ? 0 : R, X) })() : null
   const coDen = m.lampsOn.size > 0
   const dong = fault ? { tt: { v: fault.n[0], len: true }, bom: false } : null
-  const duong = m.sc === "7" ? kq.mau.filter((q) => !q.suCo).map((q) => q.z) : []
+  const duongBom: Z[] = [h.DE + 10, -(h.DF + 10)].map((R) => ({ m: Math.hypot(R, m.Xn) / s78.k, a: (Math.atan2(m.Xn, R) * 180) / Math.PI }))
+  const duong = m.sc === "7" ? kq.mau.filter((q) => !q.suCo).map((q) => q.z) : xemTruoc ? duongBom : []
   const daDi = m.sc === "7" ? Math.max(0, kq.mau.filter((q) => !q.suCo).findIndex((q) => q.t >= m.tMo)) : 0
   const ketQua7 = kq.cat != null ? `78 cắt ~${fmt(kq.cat, 2)} s` : "dao động, 78 không cắt"
   const moc = m.sc === "7" ? [
@@ -439,16 +459,18 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   <Button size="sm" variant="outline" className="ml-1 h-7" disabled={m.dangChay} onClick={chayTrinhTu}><Play className="size-3.5" />Chạy trình tự G → C → H</Button>
                 </div>
                 <div className="flex flex-wrap items-end gap-3 text-[14px]">
-                  {([["I", "Dòng", "A"], ["U", "Áp", "V"], ["goc", "Góc U so với I", "°"]] as const).map(([k, t, dvi]) => (
-                    <label key={k} className="space-y-1">
-                      <span className="block text-[13px] text-muted-foreground">{t}</span>
-                      <InputGroup className="h-9 w-[120px]">
-                        <InputGroupInput key={k + m[k]} inputMode="decimal" disabled={m.dangChay} defaultValue={k === "goc" ? String(m[k]) : fmt(m[k], 2)} className="text-right font-mono tabular-nums"
-                          onBlur={(e) => nhap(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhap(k, (e.target as HTMLInputElement).value) }} />
-                        <InputGroupAddon align="inline-end" className="text-[12px]">{dvi}</InputGroupAddon>
-                      </InputGroup>
-                    </label>
-                  ))}
+                  <label className="space-y-1" title="Tổng trở đi ngang ở độ cao này, từ ngoài bên phải sang ngoài bên trái hình thoi">
+                    <span className="block text-[13px] text-muted-foreground">Độ cao đường đi X (Ω thứ cấp)</span>
+                    <InputGroup className="h-9 w-[140px]">
+                      <InputGroupInput key={"xn" + m.Xn} inputMode="decimal" disabled={m.dangChay} defaultValue={fmt(m.Xn, 1)} className="text-right font-mono tabular-nums"
+                        onBlur={(e) => nhapXn(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapXn((e.target as HTMLInputElement).value) }} />
+                      <InputGroupAddon align="inline-end" className="text-[12px]">Ω</InputGroupAddon>
+                    </InputGroup>
+                  </label>
+                  <div className="space-y-1 text-[13px]">
+                    <span className="block text-muted-foreground">Hợp bộ đang bơm</span>
+                    <span className="flex h-9 items-center font-mono tabular-nums">{m.dangChay && !m.sc ? `I 1,00 A · U ${fmt(m.U, 2)} V ∠${m.goc}°` : "—"}</span>
+                  </div>
                   <label className="space-y-1" title="Áp của điểm C dùng trong trình tự; thử 13 V để thấy đi qua vùng 2 (đang tắt) thì không đếm">
                     <span className="block text-[13px] text-muted-foreground">Áp điểm C trong trình tự</span>
                     <InputGroup className="h-9 w-[120px]">
@@ -459,10 +481,29 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   </label>
                   <div className="ml-auto flex gap-2">
                     {m.dangChay && <Button size="sm" variant="outline" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
-                    <Button size="sm" disabled={m.dangChay || m.I <= 0} onClick={bom}>Bơm</Button>
+                    <Button size="sm" disabled={m.dangChay} onClick={bom}>Bơm</Button>
                   </div>
                 </div>
-                <p className="text-[12px] text-muted-foreground">78 chỉ cắt khi điểm tổng trở <b>đi qua</b> hình thoi: vào nửa phải (khởi động), qua đoạn B–C (đếm), ra khỏi bên trái (cắt). Bơm một điểm đứng yên thì nhiều nhất là khởi động. Trình tự G → C → H làm đúng như tài liệu thử.</p>
+                <p className="text-[12px] text-muted-foreground">78 chỉ cắt khi điểm tổng trở <b>đi qua</b> hình thoi: vào nửa phải (khởi động), qua đoạn B–C (đếm), ra khỏi bên trái (cắt). Nhập độ cao X rồi bấm <b>Bơm</b>: hợp bộ giữ I = 1 A, đổi áp và góc để tổng trở đi ngang từ phải sang trái trong 3 s, giống khi trượt cực thật. Độ cao X cho biết tâm dao động nằm ở đâu:</p>
+                <table className="w-full text-[13px]">
+                  <thead><tr className="border-b text-left text-[12px] text-muted-foreground"><th className="py-1 pr-2 font-medium">Độ cao X (Ω thứ cấp)</th><th className="py-1 pr-2 font-medium">Kết quả</th><th className="py-1 pr-2 font-medium">Ý nghĩa</th><th /></tr></thead>
+                  <tbody>
+                    {([
+                      [`${fmt(h.B, 2)} đến ${fmt(h.C, 2)} (đoạn B–C)`, `Khởi động → đếm → cắt (${s78.n1} lần)`, "Tâm dao động trong máy phát, MBA T1", Math.round((h.B + h.C) / 2), "text-red-700"],
+                      [`${fmt(h.C, 2)} đến ${fmt(h.A, 2)} (đoạn C–A)`, s78.v2 ? `Khởi động → đếm → cắt (${s78.n2} lần)` : "Khởi động, không đếm, không cắt (vùng 2 tắt)", "Tâm dao động ở lưới", Math.round((h.C + h.A) / 2), s78.v2 ? "text-red-700" : "text-amber-700"],
+                      [`Trên ${fmt(h.A, 2)} hoặc dưới ${fmt(h.B, 2)}`, "Không tác động", "Đi ngoài hình thoi", Math.round(h.A) + 5, "text-muted-foreground"],
+                    ] as const).map(([k, kq2, y, vd, mau]) => (
+                      <tr key={k} className="border-b last:border-0">
+                        <td className="py-1 pr-2 font-mono tabular-nums">{k}</td>
+                        <td className={cn("py-1 pr-2 font-medium", mau)}>{kq2}</td>
+                        <td className="py-1 pr-2 text-muted-foreground">{y}</td>
+                        <td className="py-1 text-right"><button type="button" disabled={m.dangChay} onClick={() => { m.Xn = vd; m.sc = null; m.z = null; m.vet = []; ve() }}
+                          className="whitespace-nowrap rounded-full border px-2 py-0.5 text-[12px] hover:bg-muted disabled:opacity-50">X = {vd}</button></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="text-[12px] text-muted-foreground">Bấm "X = …" để điền sẵn rồi bấm Bơm. Muốn 78 cắt sau nhiều lần trượt thì sửa số lần trượt trong Biên soạn → Rơ le. Trình tự G → C → H làm đúng như tài liệu thử.</p>
               </section>
               {m.sc === "7" && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">7. Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm.</b> Trong lúc sự cố, tổ máy không đưa được công suất ra lưới nên tua bin đẩy rotor quay nhanh lên, góc δ tăng. Cắt sự cố nhanh thì rotor kịp hãm lại, điểm tổng trở chỉ dao động ở bên phải. Cắt chậm quá thì δ vượt 180°: điểm tổng trở đi ngang qua hình thoi, qua đoạn B–C (tâm dao động nằm trong máy phát, MBA), 78 đếm 1 lần trượt và cắt MC 901 khi δ qua {s78.ta}° phía bên kia. Phát ít công suất thì chịu được thời gian cắt sự cố lâu hơn. Tính gần đúng với H = {fmt(s78.h, 1)} s (giả định), bỏ qua lực cản và bộ điều tốc.</p>}
               {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 78 dùng cùng dòng (CT trung tính) và áp (TU901) với 21 và 40. Khi ngắn mạch, tổng trở nhảy thẳng tới một chỗ rồi đứng đó, không đi ngang qua hình thoi, nên 78 không tác động. Ngắn mạch do 87 và 21 xử lý.</p>}
