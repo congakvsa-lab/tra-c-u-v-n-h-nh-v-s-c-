@@ -59,9 +59,9 @@ function TenVung({ x, y, chu, mau }: { x: number; y: number; chu: string; mau: s
 export type DongMot = { v: number; len: boolean }
 export type DongCT = { tt?: DongMot; dc87g?: DongMot; dc87t?: DongMot; h271?: DongMot; h273?: DongMot; bom: boolean } | null
 
-/* Toạ độ: trục chính X, nhánh tự dùng và kích từ ở X + 110.
+/* Toạ độ: trục chính X, nhánh tự dùng (TD91) ở X + 180, nhánh kích từ ở X + 170.
    Ranh giới vùng bảo vệ đi xuyên qua đúng các CT của vùng đó. */
-const X = 230, NH = 340, KT = 400, F1 = 150, F2 = 370
+const X = 230, NH = 410, KT = 400, F1 = 150, F2 = 370
 const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
 
 export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
@@ -77,9 +77,9 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
   return (
     <svg viewBox="0 -72 560 712" className="h-auto w-full" role="img" aria-label="Sơ đồ một sợi khối H1 – T1 và vùng bảo vệ">
       {/* Vùng bảo vệ: đường gấp khúc qua các CT */}
-      {vungPath(`M44 40 H426 V289 H292 V405 H452 V529 H44 Z`, Z87GT, vung.gt)}
-      {vungPath(`M70 22 H418 V281 H284 V390 H70 Z`, Z87T, vung.t)}
-      {vungPath(`M110 300 H276 V398 H434 V521 H110 Z`, Z87G, vung.g)}
+      {vungPath(`M44 40 H486 V289 H352 V405 H452 V529 H44 Z`, Z87GT, vung.gt)}
+      {vungPath(`M70 22 H478 V281 H344 V390 H70 Z`, Z87T, vung.t)}
+      {vungPath(`M110 300 H336 V398 H434 V521 H110 Z`, Z87G, vung.g)}
       <TenVung x={74} y={387} chu="87T" mau={Z87T} />
       <TenVung x={114} y={518} chu="87G" mau={Z87G} />
       <TenVung x={48} y={526} chu="87GT" mau={Z87GT} />
