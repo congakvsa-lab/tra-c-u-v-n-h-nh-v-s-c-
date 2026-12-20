@@ -24,7 +24,7 @@ type M = {
   dangBom: boolean; t0: number; cat: Set<1 | 2>; events: Ev[]; lampsOn: Set<string>; ack: boolean; mo: Set<string>; locLog: string
 }
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
-const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : e.ev === "MỞ" || e.ev === "SHUT DOWN" ? "mc" : "bv"
+const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : e.ev === "MỞ" || e.ev === "SHUT DOWN" ? "mc" : "bv"
 const rad = (d: number) => (d * Math.PI) / 180
 
 /** Nhãn vùng của một tổng trở */
@@ -188,6 +188,16 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
     CAT21[n].forEach((b) => henLuc(65, () => { m.mo.add(b); ghi(TENMC[b], "MỞ", "green", "Máy cắt đã mở (thời gian minh họa)", Date.now() - m.t0) }))
     if (n === 2) henLuc(100, () => ghi("LCU", "SHUT DOWN", "amber", "Lệnh dừng tổ máy", Date.now() - m.t0))
     const xong = () => { m.dangBom = false; if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null } }
+    if (!m.fault) {
+      // Bơm thử: hợp bộ thí nghiệm tự ngừng bơm khi nhận tín hiệu cắt đầu tiên, nên vùng còn lại trở về
+      if (n === 1 && hen2.current) clearTimeout(hen2.current)
+      henLuc(70, () => {
+        ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm dòng, áp", Date.now() - m.t0)
+        if (n === 1) ghi("21", "TRỞ VỀ", "green", "Mất dòng, áp trước khi vùng 2 hết thời gian trễ, vùng 2 trở về", Date.now() - m.t0)
+        xong()
+      })
+      return
+    }
     if (n === 1 && m.fault?.id === "5") {
       // Sự cố trên đường dây: MC 271, 273 mở thì máy phát không còn cấp vào chỗ sự cố, dòng mất, vùng 2 trở về
       if (hen2.current) clearTimeout(hen2.current)
@@ -203,7 +213,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
     ghi("21", "KHỞI ĐỘNG", "amber", v.v1 ? "Trong vùng 1 và vùng 2, bắt đầu đếm thời gian" : "Trong vùng 2, bắt đầu đếm thời gian", 5)
     dongHo.current = window.setInterval(ve, 100)
     if (v.v1) henLuc(s21.t1 * 1000, () => catVung(1))
-    henLuc(s21.t2 * 1000, () => catVung(2))
+    hen2.current = henLuc(s21.t2 * 1000, () => catVung(2))
   }
   const thoi = () => {
     const chuaCat = m.dangBom && m.cat.size < 2 && m.events.some((e) => e.ev === "KHỞI ĐỘNG")
