@@ -76,9 +76,9 @@ export function tinhSuCo(S: { g: SoBV; t: SoBV }, f: Fault, k: number): TinhSC {
 }
 
 /** Danh sách bảo vệ trên thanh chọn. Thêm bảo vệ mới: thêm một mục (và phần tính riêng của nó). */
-export const BV: { id: string; ten: string; moTa: string; co: boolean }[] = [
+export const BV: { id: string; ten: string; ngan?: string; moTa: string; co: boolean }[] = [
   { id: "g", ten: "87G", moTa: "So lệch máy phát", co: true },
-  { id: "t", ten: "87T / 87GT", moTa: "So lệch MBA T1", co: true },
+  { id: "t", ten: "87T / 87GT", ngan: "87T/GT", moTa: "So lệch MBA T1", co: true },
   { id: "64S", ten: "64S", moTa: "Chạm đất stato", co: false },
   { id: "40", ten: "40", moTa: "Mất kích từ", co: true },
   // 21 (GĐ15): đang ở bước duyệt, chỉ hiện trong giao diện mẫu

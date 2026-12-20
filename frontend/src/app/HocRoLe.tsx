@@ -234,8 +234,8 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
         <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           <span className="text-[13px] text-muted-foreground">Bảo vệ:</span>
           {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
-              <b>{b.ten}</b> · {b.moTa}
+            <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
+              <b>BV {b.ngan ?? b.ten}</b>
             </Button>
           ))}
           <span className="text-[12px] text-muted-foreground" title="Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>
