@@ -40,7 +40,7 @@ function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: L
           </CollapsibleTrigger>
         </SidebarGroupLabel>
         <CollapsibleContent>
-          <SidebarGroupContent className="ml-3 mt-0.5 border-l border-white/20 pl-2">{children}</SidebarGroupContent>
+          <SidebarGroupContent className="ml-3 mt-0.5 pl-2">{children}</SidebarGroupContent>
         </CollapsibleContent>
       </SidebarGroup>
     </Collapsible>

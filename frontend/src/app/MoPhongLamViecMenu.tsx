@@ -21,7 +21,7 @@ export function MoPhongLamViecMenu() {
         <ChevronRight className={cn("size-4 transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
-        <SidebarMenu className="ml-3 mt-0.5 border-l border-white/20 pl-2">
+        <SidebarMenu className="ml-3 mt-0.5 pl-2">
           {MUC_CON.map((m) => (
             <SidebarMenuItem key={m.id}>
               <SidebarMenuButton size="sm" className="cursor-pointer text-[13px]" isActive={location.hash.slice(1) === m.id} onClick={() => go(m.id)}>
