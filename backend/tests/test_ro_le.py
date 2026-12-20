@@ -40,3 +40,49 @@ def test_sua_tri_so_bao_loi(client, bs):
         assert chu in r.json()["detail"], (sua, r.json())
     # Không lưu gì khi lỗi
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+# GĐ15: trị số bảo vệ khoảng cách 21 (F54, C82)
+def test_tri_so_21_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    assert d["kc"] == {"z1": 0.2, "z2": 0.26, "t1": 2.0, "t2": 2.5, "g1": 80.0, "g2": 85.0,
+                       "k": 69.84, "zT1": 0.161, "zMF": 0.223}
+    assert "21" in d["nguon21"]
+
+
+def test_sua_tri_so_21(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["kc"]["z2"] = 0.25
+    d["nguon21"] = "  Thử  "
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+    assert r.status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["kc"]["z2"] == 0.25 and m["nguon21"] == "Thử"
+    # 17,46 Ω thứ cấp như C82
+    assert round(m["kc"]["z2"] * m["kc"]["k"], 2) == 17.46
+    # Trị số 87 không đổi
+    assert m["g"]["idmin"] == 0.2 and m["t"]["unr"] == 6.0
+
+
+def test_sua_87_khong_gui_21_thi_giu_21(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["kc"]["z1"] = 0.19
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    d2 = {k: v for k, v in d.items() if k not in ("kc", "nguon21")}
+    d2["g"]["idmin"] = 0.25
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["kc"]["z1"] == 0.19 and m["g"]["idmin"] == 0.25
+
+
+def test_sua_tri_so_21_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("z1", 0, "lớn hơn 0"), ("z2", 0.1, "vùng 2"), ("t2", 1.0, "thời gian"),
+                      ("g1", 120, "góc"), ("k", -1, "lớn hơn 0")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["kc"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc
