@@ -74,9 +74,9 @@
 - [x] Thẻ đặc tính, véc tơ, thứ tự nghịch, bảng tín hiệu, trị số; bơm dòng thử; sửa thử trị số (F42, F43)
 - [x] Đơn vị dòng điện, lọc nhật ký, thanh chọn bảo vệ, menu ĐÀO TẠO dưới Sát hạch (F44, F45, F46)
 
-## GĐ15. Bảo vệ khoảng cách 21 (Đồng Nai 4) — đang làm
+## GĐ15. Bảo vệ khoảng cách 21 (Đồng Nai 4) — xong
 - [x] Lưu trị số 21 (bán kính, thời gian, góc, hệ số quy đổi, tổng trở T1, Xd", nguồn) cùng trị số rơ le; API đọc/sửa (cần PIN) (F54)
 - [x] Biên soạn → Rơ le: thêm phần sửa trị số 21 (F54)
 - [x] Trang Rơ le: nút 21 hiện trong ứng dụng thật, lấy trị số 21 từ máy chủ (F48–F53)
 - [x] Nút Chỉ bảo vệ đang chọn / Tất cả bảo vệ cho 87 và 21 (F55)
-- [ ] Test, build, kiểm tra theo C78–C83
+- [x] Test, build, kiểm tra theo C78–C83
