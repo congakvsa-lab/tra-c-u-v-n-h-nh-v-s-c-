@@ -341,11 +341,11 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
 
               <section className="space-y-3 rounded-lg border p-3">
                 <h3 className="text-[16px] font-semibold">Bơm thử (hợp bộ thí nghiệm, 3 pha, phía thứ cấp)</h3>
-                <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                  <span className="text-muted-foreground">Điểm biên bản (bơm 1 A, −90°):</span>
+                <div className="flex items-center gap-1.5 whitespace-nowrap text-[12px]">
+                  <span className="text-muted-foreground">Điểm biên bản (1 A, −90°):</span>
                   {DIEM_BB40.map((d) => (
                     <button key={d.vi} type="button" disabled={m.dangChay} onClick={() => diemBB(d.vi)} title={`Số đo thật: ${d.doU} · ${d.doT}`}
-                      className="rounded-full border px-2.5 py-1 hover:bg-muted disabled:opacity-50">{d.ten} · {fmt(d.vi === "dinh" ? v40.off : v40.day, 2)} V</button>
+                      className="rounded-full border px-2 py-0.5 hover:bg-muted disabled:opacity-50">{d.ten} · {fmt(d.vi === "dinh" ? v40.off : v40.day, 2)} V</button>
                   ))}
                 </div>
                 <div className="flex flex-wrap items-end gap-3 text-[14px]">
