@@ -1,4 +1,4 @@
-"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47) và 21 (GĐ15, F54).
+"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54) và 40 (GĐ16, F61).
 
 Lưu trong bảng cai_dat (một khóa, dạng JSON). Mọi tính toán của trang học chạy trên trình duyệt;
 máy chủ chỉ cấp và lưu trị số."""
@@ -23,6 +23,11 @@ MAC_DINH = {
     "kc": {"z1": 0.2, "z2": 0.26, "t1": 2.0, "t2": 2.5, "g1": 80.0, "g2": 85.0,
            "k": 69.84, "zT1": 0.161, "zMF": 0.223},
     "nguon21": "Biên bản thí nghiệm bảo vệ 21 tổ máy H1, H2 (số đo thực tế)",
+    # Bảo vệ mất kích từ 40: ZB (Ω thứ cấp), offset và đường kính (% ZB), trễ (s); máy phát Xd, X'd, Xq
+    # (tương đối, 200 MVA), T'd0 (s, giả định); T1 và lưới 220 kV tương đương (tương đối, lưới là giả định)
+    "kt": {"zb": 86.9, "off": 10.0, "dk": 100.0, "t": 0.5, "xd": 0.8606, "xdp": 0.2548, "xq": 0.6147,
+           "td0": 6.0, "xt": 0.13, "xs": 0.05},
+    "nguon40": "Phiếu chỉnh định REG670 (UEX1); biên bản thí nghiệm bảo vệ 40 tổ máy H1; lý lịch máy phát SF170-24/7250",
 }
 
 
@@ -31,10 +36,10 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
-        for k in ("nguon", "nguon21"):
+        for k in ("nguon", "nguon21", "nguon40"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -65,6 +70,15 @@ def kiem_tra(gt: dict) -> str | None:
         return "21: thời gian vùng 2 phải lớn hơn hoặc bằng vùng 1"
     if kc["g1"] > 90 or kc["g2"] > 90:
         return "21: góc đặc tính ghi bằng độ, từ 0 đến 90"
+    kt = gt["kt"]
+    if any(kt[x] <= 0 for x in kt):
+        return "40: mọi trị số phải lớn hơn 0"
+    if kt["off"] > 100 or kt["dk"] > 300:
+        return "40: offset và đường kính ghi theo % ZB, ví dụ 10 và 100"
+    if kt["xdp"] >= kt["xd"]:
+        return "40: X'd phải nhỏ hơn Xd"
+    if any(kt[x] > 5 for x in ("xd", "xdp", "xq", "xt", "xs")):
+        return "40: Xd, X'd, Xq, T1, lưới ghi theo đơn vị tương đối, ví dụ 0,8606"
     return None
 
 

@@ -86,3 +86,38 @@ def test_sua_tri_so_21_bao_loi(client, bs):
         assert r.status_code == 400, x
         assert chu in r.json()["detail"], (x, r.json())
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+# GĐ16: trị số bảo vệ mất kích từ 40 (F61, C88)
+def test_tri_so_40_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    assert d["kt"] == {"zb": 86.9, "off": 10.0, "dk": 100.0, "t": 0.5, "xd": 0.8606, "xdp": 0.2548,
+                       "xq": 0.6147, "td0": 6.0, "xt": 0.13, "xs": 0.05}
+    assert "UEX1" in d["nguon40"]
+
+
+def test_sua_tri_so_40(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["kt"]["t"] = 1.0
+    d["kt"]["td0"] = 8
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["kt"]["t"] == 1.0 and m["kt"]["td0"] == 8.0
+    # Trị số 87 và 21 không đổi
+    assert m["g"]["idmin"] == 0.2 and m["kc"]["z2"] == 0.26
+    # Gửi bản không có phần 40 thì giữ số đã lưu
+    d2 = {k: v for k, v in m.items() if k not in ("kt", "nguon40")}
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    assert client.get("/api/hoc-ro-le/tri-so").json()["kt"]["t"] == 1.0
+
+
+def test_sua_tri_so_40_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("t", 0, "lớn hơn 0"), ("off", 1000, "% ZB"), ("xdp", 0.9, "X'd"), ("xq", 61.47, "tương đối")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["kt"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc
