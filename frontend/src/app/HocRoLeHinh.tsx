@@ -83,13 +83,15 @@ const X = 230, NH = 410, KT = 400, F1 = 150, F2 = 370
 const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, tu: 366, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
 
 export const CAM21 = "#EA580C"
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
   tenKC?: string
   /** Điểm ⑥ mất kích từ (chỉ trang 40), đặt trên nhánh kích từ */
   diem6?: { on: boolean; bam: () => void }
+  /** Điểm ⑦ ngắn mạch trên lưới 220 kV, cắt chậm (chỉ trang 78), đặt phía trên giữa hai ngăn lộ */
+  diem7?: { on: boolean; bam: () => void }
 }) {
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
@@ -230,6 +232,16 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
           </g>
         )
       })}
+      {diem7 && (
+        <g className="cursor-pointer" onClick={diem7.bam}>
+          <title>Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm</title>
+          <text x={260} y={-58} textAnchor="middle" fontSize={11} fill={DO}>lưới 220 kV</text>
+          <circle cx={260} cy={-38} r={diem7.on ? 10 : 8} fill={diem7.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+          {diem7.on
+            ? <path d="M261.5 -45 L256 -37 L260 -37 L258.5 -31 L264 -39 L260 -39 Z" fill="#fff" />
+            : <text x={260} y={-34} textAnchor="middle" fontSize={12} fill={DO} fontWeight={700}>7</text>}
+        </g>
+      )}
       {diem6 && (
         <g className="cursor-pointer" onClick={diem6.bam}>
           <title>Mất kích từ</title>

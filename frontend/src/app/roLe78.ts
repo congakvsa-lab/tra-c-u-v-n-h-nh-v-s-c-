@@ -1,0 +1,126 @@
+// Bảo vệ mất đồng bộ 78 (GĐ17, Đồng Nai 4, H1): số liệu và cách tính, chạy trên trình duyệt.
+// Trị số theo "tài liệu 78" (REG670, chức năng trượt cực), người dùng chốt 20/12/2026.
+// Đường bao vẽ thẳng (hình thoi A–E–B–F) như tài liệu: thử thật điểm H = 24 V ∠180° thì rơ le cắt.
+import { fmt, type TriSo } from "./roLe87"
+
+export type TriSo78 = {
+  za: number; zb: number; zc: number // % ZBase: phía lưới (A), phía máy phát (B), ranh giới vùng 1 (C)
+  zbase: number // ZBase (Ω thứ cấp) = 86,903
+  sa: number; ta: number // góc khởi động, góc cắt (độ)
+  n1: number // số lần trượt vùng 1
+  v2: boolean; n2: number // vùng 2 bật/tắt, số lần trượt vùng 2
+  h: number // hằng số quán tính H (s), giả định
+  xdd: number // tổng trở đường dây tới điểm sự cố ⑦ (đơn vị tương đối), giả định
+  k: number // Ω thứ cấp = Ω sơ cấp × k (dùng chung với 21)
+  nguon: string
+}
+export const MAC_DINH_78: TriSo78 = {
+  za: 22.3, zb: 28.96, zc: 14, zbase: 86.903, sa: 60, ta: 80, n1: 1, v2: false, n2: 2, h: 3, xdd: 0.06, k: 69.84,
+  nguon: "Tài liệu 78 (REG670 – chức năng trượt cực), tổ máy H1",
+}
+type TS78 = TriSo & { db?: Partial<TriSo78>; nguon78?: string }
+/** Trị số 78 lấy từ máy chủ (Biên soạn → Rơ le); chưa có thì dùng số mặc định */
+export function layS78(ts: TriSo): TriSo78 {
+  const t = ts as TS78
+  return { ...MAC_DINH_78, ...(t.db ?? {}), k: ts.kc?.k ?? MAC_DINH_78.k, nguon: t.nguon78 || MAC_DINH_78.nguon }
+}
+
+const rad = (d: number) => (d * Math.PI) / 180
+/** Hình thoi (Ω thứ cấp): A, B, C trên trục X; D trung điểm AB; E, F hai đỉnh trên đường ngang qua D */
+export function hinh78(s: TriSo78) {
+  const A = (s.zbase * s.za) / 100, B = -(s.zbase * s.zb) / 100, C = (s.zbase * s.zc) / 100
+  const D = (A + B) / 2, DA = (A - B) / 2
+  const DE = DA / Math.tan(rad(s.sa / 2)), DF = DA / Math.tan(rad(s.ta / 2))
+  // Chỗ hình thoi cắt trục R (điểm G bên phải, H bên trái như tài liệu)
+  const G = DE * (1 - Math.abs(D) / DA), Hh = DF * (1 - Math.abs(D) / DA)
+  return { A, B, C, D, DA, DE, DF, G, H: Hh }
+}
+export type Hinh78 = ReturnType<typeof hinh78>
+const r2 = (x: number) => Math.round(x * 100) / 100
+/** Điểm (R, X Ω thứ cấp) nằm ở nửa phải, nửa trái hình thoi, hay ngoài. So trên số làm tròn 2 chữ số như hợp bộ. */
+export function viTri78(h: Hinh78, R: number, X: number): "phai" | "trai" | null {
+  const y = Math.abs(X - h.D)
+  if (r2(y) > r2(h.DA)) return null
+  if (R >= 0) return r2(R) <= r2(h.DE * (1 - y / h.DA)) ? "phai" : null
+  return r2(-R) <= r2(h.DF * (1 - y / h.DA)) ? "trai" : null
+}
+/** Đi qua trục X ở đoạn nào: vùng 1 (B–C) hay vùng 2 (C–A) */
+export const doanCat = (h: Hinh78, X: number) => (X >= h.B && X <= h.C ? 1 : X > h.C && X <= h.A ? 2 : 0)
+
+export type Z = { m: number; a: number } // Ω sơ cấp, độ
+export const zRX = (z: Z, k: number) => ({ R: z.m * k * Math.cos(rad(z.a)), X: z.m * k * Math.sin(rad(z.a)) })
+
+export type DV78 = "so" | "th"
+export function donVi78(dv: DV78, s: TriSo78) {
+  const so = (z: number) => (dv === "so" ? fmt(z, 3) : fmt(z * s.k, 2))
+  return { so, D: (z: number) => so(z) + " Ω", ten: dv === "so" ? "Ω sơ cấp" : "Ω thứ cấp" }
+}
+export type DonVi78 = ReturnType<typeof donVi78>
+
+/** Ba điểm thử theo tài liệu: bơm 1 A */
+export const DIEM_BB78: { id: "G" | "C" | "H"; U: number; goc: number; y: string }[] = [
+  { id: "G", U: 33, goc: 0, y: "khởi động" },
+  { id: "C", U: 12.1, goc: 90, y: "trong vùng 1" },
+  { id: "H", U: 24, goc: 180, y: "vùng cắt" },
+]
+
+export const LAMPS78: { k: string; t: string; amber?: boolean }[] = [
+  { k: "B", t: "U1(2) RJ1B 78 ACTION" },
+  { k: "GCB", t: "GCB TRIP" },
+  { k: "COI", t: "CÒI", amber: true },
+]
+
+export type Mau78 = { t: number; z: Z; d: number; p: number; i: number; suCo: boolean }
+export type Ev78 = { t: number; ev: "KHỞI ĐỘNG" | "ĐẾM" | "CẮT" | "TRỞ VỀ"; vung?: number; d: number; z: Z; dem?: number }
+/** Dao động sau sự cố ⑦ (tính gần đúng): máy phát sau X'd nối lưới vô cùng lớn qua T1 và lưới tương đương
+ *  (lấy từ ZA: lưới = ZA − T1). Trong lúc sự cố công suất điện bằng 0, rơ le thấy tổng trở tới điểm sự cố
+ *  (T1 + đường dây). Sức điện động sau X'd không đổi, bỏ qua lực cản và bộ điều tốc.
+ *  Trả về các mẫu (mỗi 5 ms) và sự kiện rơ le 78 theo hình thoi; dừng khi 78 cắt hoặc hết tMax. */
+export function dongBo78(s: TriSo78, xdp: number, xt: number, mw: number, tcl: number, tMax = 3) {
+  const h = hinh78(s), zbSo = s.zbase / s.k
+  const xs = s.za / 100 - xt, X = xdp + xt + xs
+  const P = mw / 200, Q = P * Math.tan(Math.acos(0.95))
+  // Điện áp đầu cực 1∠0, I = P − jQ; V lưới = Ut − jI(XT + Xs); E' = Ut + jI·X'd
+  const vR = 1 + Q * (xt + xs), vI = -P * (xt + xs), eR = 1 + Q * xdp, eI = P * xdp
+  const Vm = Math.hypot(vR, vI), Em = Math.hypot(eR, eI)
+  let d = Math.atan2(eI, eR) - Math.atan2(vI, vR), w = 0
+  const w0 = 2 * Math.PI * 50, dt = 0.0005
+  const mau: Mau78[] = [], ev: Ev78[] = []
+  let kd = false, dem = 0, truoc: { R: number; X: number } | null = null
+  for (let n = 0; n * dt <= tMax + 1e-9; n++) {
+    const t = n * dt
+    const suCo = t < tcl
+    let zr: number, zi: number, Ip: number, Pe: number
+    if (suCo) {
+      zr = 0; zi = xt + s.xdd; Ip = Em / (xdp + xt + s.xdd); Pe = 0
+    } else {
+      // I = (E'∠δ − V)/(jX); U = V + jI(XT + Xs); Z = U / I
+      const iR = (Em * Math.sin(d)) / X, iI = -(Em * Math.cos(d) - Vm) / X
+      const uR = Vm - iI * (xt + xs), uI = iR * (xt + xs)
+      const den = iR * iR + iI * iI
+      zr = (uR * iR + uI * iI) / den; zi = (uI * iR - uR * iI) / den
+      Ip = Math.sqrt(den); Pe = ((Em * Vm) / X) * Math.sin(d)
+    }
+    const z: Z = { m: Math.hypot(zr, zi) * zbSo, a: (Math.atan2(zi, zr) * 180) / Math.PI }
+    if (n % 10 === 0) mau.push({ t, z, d: (d * 180) / Math.PI, p: Pe * 200, i: Ip, suCo })
+    if (!suCo) {
+      const { R, X: Xx } = zRX(z, s.k), vt = viTri78(h, R, Xx)
+      const dd = (d * 180) / Math.PI
+      if (vt === "phai" && !kd) { kd = true; ev.push({ t, ev: "KHỞI ĐỘNG", d: dd, z }) }
+      if (kd && truoc && truoc.R > 0 && R <= 0) {
+        // nội suy chỗ cắt trục X
+        const Xc = truoc.X + ((Xx - truoc.X) * truoc.R) / (truoc.R - R), vg = doanCat(h, Xc)
+        if (vg === 1 || (vg === 2 && s.v2)) { dem++; ev.push({ t, ev: "ĐẾM", vung: vg, d: dd, z, dem }) }
+        else if (vg === 2) ev.push({ t, ev: "ĐẾM", vung: 2, d: dd, z, dem: 0 })
+      }
+      if (kd && vt === null) {
+        if (R < 0 && dem >= (s.n1 || 1)) { ev.push({ t, ev: "CẮT", d: dd, z }); mau.push({ t, z, d: dd, p: Pe * 200, i: Ip, suCo }); break }
+        if (R > 0 && dem === 0) { kd = false; ev.push({ t, ev: "TRỞ VỀ", d: dd, z }) }
+      }
+      truoc = { R, X: Xx }
+    }
+    w += ((P - Pe) * w0 / (2 * s.h)) * dt
+    d += w * dt
+  }
+  return { mau, ev, cat: ev.find((e) => e.ev === "CẮT")?.t ?? null }
+}

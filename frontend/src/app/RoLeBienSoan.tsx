@@ -12,6 +12,7 @@ import { api } from "./api"
 import { NHAN_SO, type So21, type So40, type SoBV, type TriSo } from "./roLe87"
 import { MAC_DINH_21 } from "./roLe21"
 import { MAC_DINH_40 } from "./roLe40"
+import { layS78, type TriSo78 } from "./roLe78"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -33,6 +34,15 @@ const KT: [keyof So40, string, string][] = [
   ["xt", "MBA T1", "tương đối"], ["xs", "Lưới 220 kV tương đương (giả định)", "tương đối"],
 ]
 const ktCua = (ts: TriSo): So40 => ts.kt ?? MAC_DINH_40
+// 78 chỉ có ở bản xem thử (GĐ17), máy chủ chưa lưu
+const CO78 = import.meta.env.MODE === "mockup"
+const DB: [keyof TriSo78, string, string][] = [
+  ["zbase", "Tổng trở cơ sở ZBase", "Ω thứ cấp"], ["za", "ZA (phía lưới)", "% ZBase"],
+  ["zb", "ZB (phía máy phát)", "% ZBase"], ["zc", "ZC (ranh giới vùng 1)", "% ZBase"],
+  ["sa", "Góc khởi động StartAngle", "°"], ["ta", "Góc cắt TripAngle", "°"],
+  ["n1", "Số lần trượt vùng 1 (N1Limit)", "lần"], ["n2", "Số lần trượt vùng 2 (N2Limit)", "lần"],
+  ["h", "Hằng số quán tính H (giả định)", "s"], ["xdd", "Đường dây tới điểm ⑦ (giả định)", "tương đối"],
+]
 
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
@@ -42,6 +52,12 @@ function sangChu(ts: TriSo): Chu {
   c.nguon21 = ts.nguon21 ?? MAC_DINH_21.nguon
   for (const [k] of KT) c[`kt.${k}`] = vn(ktCua(ts)[k])
   c.nguon40 = ts.nguon40 ?? MAC_DINH_40.nguon
+  if (CO78) {
+    const d = layS78(ts)
+    for (const [k] of DB) c[`db.${k}`] = vn(d[k] as number)
+    c["db.v2"] = d.v2 ? "1" : "0"
+    c.nguon78 = d.nguon
+  }
   return c
 }
 
@@ -77,8 +93,9 @@ export function RoLeBienSoan() {
       nguon21: (c.nguon21 ?? "").trim(),
       kt: Object.fromEntries(KT.map(([k]) => [k, so(`kt.${k}`)])),
       nguon40: (c.nguon40 ?? "").trim(),
+      ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt)]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -179,6 +196,38 @@ export function RoLeBienSoan() {
           </label>
         </CardContent>
       </Card>
+      {CO78 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Trị số bảo vệ mất đồng bộ 78 – Đồng Nai 4, tổ máy H1</CardTitle>
+            <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "BV 78": hình thoi trên mặt phẳng R–X, đếm số lần trượt cực, bơm thử G → C → H và tình huống ⑦ (ngắn mạch lưới cắt chậm). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+              {DB.map(([k, t, hau]) => {
+                const zb = so("db.zbase"), th = (k === "za" || k === "zb" || k === "zc") && !Number.isNaN(so(`db.${k}`) * zb)
+                return (
+                  <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                    <span>{t}{th && <span className="block text-[12px] text-muted-foreground">= {vn(Math.round(so(`db.${k}`) * zb) / 100)} Ω thứ cấp</span>}</span>
+                    {o(`db.${k}`, hau)}
+                  </label>
+                )
+              })}
+              <label className="flex items-center justify-between gap-2 text-[13px]">
+                <span>Vùng 2 (đoạn C–A)</span>
+                <span className="flex items-center gap-1.5">
+                  <input type="checkbox" className="size-4" checked={c["db.v2"] === "1"} onChange={(e) => setC({ ...c, "db.v2": e.target.checked ? "1" : "0" })} />
+                  <span className="text-[12px] text-muted-foreground">{c["db.v2"] === "1" ? "Bật" : "Tắt"}</span>
+                </span>
+              </label>
+            </div>
+            <label className="block max-w-2xl space-y-1 text-[13px]">
+              <span>Nguồn số liệu 78</span>
+              <Textarea rows={2} value={c.nguon78 ?? ""} onChange={(e) => setC({ ...c, nguon78: e.target.value })} />
+            </label>
+          </CardContent>
+        </Card>
+      )}
       {loi && <Alert variant="destructive"><AlertTitle>Chưa lưu</AlertTitle><AlertDescription>{loi}</AlertDescription></Alert>}
       <div className="flex flex-wrap items-center gap-2">
         <Button disabled={dang || !coSua} onClick={() => void luu()}>{dang && <Spinner className="size-4" />}Lưu trị số</Button>
