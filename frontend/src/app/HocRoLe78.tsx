@@ -462,7 +462,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
               </div>
               <MatPhang78 s={s78} z={z} duong={duong} daDi={daDi} vet={m.vet} xem={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangChay) return; m.sc = null; m.z = p; m.vet = []; ve() }} />
 
-              <section className="space-y-4 rounded-lg border p-4">
+              <section className="space-y-4 border-t pt-4">
                 <div>
                   <h3 className="text-[16px] font-semibold">Bơm thử</h3>
                   <p className="text-[12px] text-muted-foreground">Hợp bộ thí nghiệm · 3 pha · phía thứ cấp · dòng thử 1 A</p>
@@ -492,9 +492,9 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   </div>
                   <div className="grid grid-cols-3 gap-3">
                     {([
-                      ["Xn", "Độ cao X", "Ω", m.Xn, 1, `B–C: ${fmt(xMin, 1)} … ${fmt(h.C, 1)} · C–A: ${fmt(h.C, 1)} … ${fmt(h.A, 1)}`],
-                      ["dmax", "Góc lệch lớn nhất δmax", "°", m.dmax, 0, "dưới 180: dao động nhẹ · 360: trượt hết vòng"],
-                      ["tdd", "Thời gian dao động", "s", m.tdd, 1, "0,5 … 10 s, chỉ đổi tốc độ chạy"],
+                      ["Xn", "Độ cao X", "Ω", m.Xn, 1, [`B–C: ${fmt(xMin, 1)} … ${fmt(h.C, 1)}`, `C–A: ${fmt(h.C, 1)} … ${fmt(h.A, 1)}`]],
+                      ["dmax", "Góc lệch lớn nhất δmax", "°", m.dmax, 0, ["dưới 180: dao động nhẹ", "360: trượt hết vòng"]],
+                      ["tdd", "Thời gian dao động", "s", m.tdd, 1, ["0,5 … 10 s", "chỉ đổi tốc độ chạy"]],
                     ] as const).map(([k, t, dvi, v, so, goiY]) => (
                       <label key={k} className="min-w-0 space-y-1">
                         <span className="block truncate text-[13px] text-muted-foreground">{t}</span>
@@ -503,13 +503,13 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                             onBlur={(e) => nhapDD(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapDD(k, (e.target as HTMLInputElement).value) }} />
                           <InputGroupAddon align="inline-end" className="w-6 justify-start text-[13px] text-slate-600">{dvi}</InputGroupAddon>
                         </InputGroup>
-                        <span className="block text-[11px] leading-snug text-muted-foreground">{goiY}</span>
+                        {goiY.map((g) => <span key={g} className="block truncate text-[11px] leading-snug text-muted-foreground tabular-nums">{g}</span>)}
                       </label>
                     ))}
                   </div>
                   <div className="flex items-center gap-3 rounded-lg bg-muted/50 px-3 py-2">
                     <span className="min-w-0 flex-1 text-[13px]"><span className="text-muted-foreground">Hợp bộ: </span>
-                      <span className="font-mono tabular-nums">{m.dangChay && !m.sc ? `δ ${Math.round(m.dd)}° · I 1,00 A · U ${fmt(m.U, 1)} V ∠${m.goc}°` : "chưa bơm"}</span></span>
+                      {m.dangChay && !m.sc ? <span className="font-mono tabular-nums">δ {Math.round(m.dd)}° · I 1,00 A · U {fmt(m.U, 1)} V ∠{m.goc}°</span> : <span>chưa bơm</span>}</span>
                     {m.dangChay && <Button variant="outline" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
                     <Button className="min-w-28" disabled={m.dangChay} onClick={bom}>Bơm</Button>
                   </div>
@@ -517,12 +517,25 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   {ng.vao == null
                     ? <div className="rounded-lg border-l-4 border-green-600 bg-green-50 px-3 py-2 text-[13px]"><b className="text-green-800">78 không tác động</b> · đường dao động đi ngoài hình thoi.</div>
                     : <div className="space-y-2">
-                        <ol className="grid grid-cols-3 gap-2 text-[12px]">
-                          <li className="rounded-md border px-2 py-1.5"><span className="block text-muted-foreground">1. Khởi động</span><span className="font-mono tabular-nums">δ ≈ {Math.round(ng.vao)}°</span></li>
-                          <li className="rounded-md border px-2 py-1.5"><span className="block text-muted-foreground">2. Qua trục X · δ = 180°</span>
-                            <span>{ng.qua === 1 ? "đoạn B–C: đếm" : s78.v2 ? "đoạn C–A: đếm" : "đoạn C–A (vùng 2 tắt): không đếm"}</span></li>
-                          <li className="rounded-md border px-2 py-1.5"><span className="block text-muted-foreground">3. Ra bên trái</span><span className="font-mono tabular-nums">δ ≈ {ng.ra != null ? Math.round(ng.ra) : "—"}°</span></li>
-                        </ol>
+                        {(() => {
+                          const toi1 = m.dmax >= ng.vao, toi2 = m.dmax >= 180, toi3 = ng.ra != null && m.dmax >= ng.ra, dem = ng.qua === 1 || (ng.qua === 2 && s78.v2)
+                          const the = (ten: string, gt: string, mau: "amber" | "red" | "green" | "grey") => (
+                            <li className={cn("min-w-0 flex-1 rounded-md border-l-4 px-2 py-1.5", { amber: "border-amber-500 bg-amber-50", red: "border-red-600 bg-red-50", green: "border-green-600 bg-green-50", grey: "border-slate-300 bg-muted/40 text-muted-foreground" }[mau])}>
+                              <span className="block truncate text-[12px] text-muted-foreground">{ten}</span>
+                              <span className="block truncate text-[13px] font-medium tabular-nums">{gt}</span>
+                            </li>)
+                          const mui = <li aria-hidden className="self-center text-muted-foreground">→</li>
+                          return (
+                            <ol className="flex items-stretch gap-1.5">
+                              {the("1. Khởi động", `δ ≈ ${Math.round(ng.vao!)}°`, toi1 ? "amber" : "grey")}
+                              {mui}
+                              {the("2. Qua trục X (δ 180°)", ng.qua === 1 ? "B–C: đếm" : dem ? "C–A: đếm" : "C–A: không đếm", toi2 ? (dem ? "amber" : "grey") : "grey")}
+                              {mui}
+                              {toi3 || !toi2
+                                ? the("3. Ra bên trái", `δ ≈ ${ng.ra != null ? Math.round(ng.ra) : "—"}°`, toi3 ? (dem ? "red" : "grey") : "grey")
+                                : the("3. Quay đầu", `ở δ ${m.dmax}°, trở về`, "green")}
+                            </ol>)
+                        })()}
                         {(() => {
                           const catDuoc = hang === 3 || (hang === 2 && s78.v2)
                           const ly = hang === 0 ? (m.dmax < ng.vao ? `δmax ${m.dmax}° chưa tới góc khởi động: không khởi động` : m.dmax < 180 ? `δmax ${m.dmax}° chưa tới 180°: khởi động rồi trở về` : `δmax ${m.dmax}° chưa tới góc ra bên trái: khởi động, quay đầu, trở về`)
@@ -535,25 +548,25 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                       </div>}
 
                   <table className="w-full table-fixed text-[13px]">
-                    <colgroup><col className="w-[34%]" /><col className="w-[22%]" /><col className="w-[12%]" /><col className="w-[32%]" /></colgroup>
-                    <thead><tr className="border-b text-left text-[12px] text-muted-foreground"><th className="py-1 pr-2 font-medium">Tình huống</th><th className="py-1 pr-2 font-medium">Qua trục X</th><th className="py-1 pr-2 font-medium">δmax</th><th className="py-1 font-medium">Kết quả</th></tr></thead>
+                    <colgroup><col className="w-[30%]" /><col className="w-[42%]" /><col className="w-[28%]" /></colgroup>
+                    <thead><tr className="border-b text-left text-[12px] text-muted-foreground"><th className="py-1 pr-2 font-medium">Tình huống</th><th className="py-1 pr-2 font-medium">Đường đi</th><th className="py-1 font-medium">Kết quả 78</th></tr></thead>
                     <tbody>
                       {([
-                        ["Dao động mạnh, giữ được đồng bộ", "B–C", "< góc ra", "Đếm rồi quay đầu: không cắt", false],
-                        ["Trượt cực, tâm dao động ở lưới", "C–A", "360°", s78.v2 ? "Đếm, ra bên trái: CẮT" : "Không đếm, ra bên trái: không cắt", s78.v2],
-                        ["Trượt cực, tâm dao động trong máy phát, MBA T1", "B–C", "360°", `Đếm ${s78.n1} lần, ra bên trái: CẮT MC 901`, true],
-                        ["Dao động nhẹ / đi ngoài hình thoi", `> ${fmt(h.A, 1)} Ω`, "< 180°", "Không tác động hoặc trở về", false],
-                      ] as const).map(([t, x, dm, kq2, cat], k) => (
-                        <tr key={t} className={cn("border-b align-top last:border-0", hang === (k === 3 ? 0 : k + 1) && "bg-blue-50")}>
-                          <td className="py-1.5 pr-2">{t}</td>
-                          <td className="py-1.5 pr-2 font-mono tabular-nums">{x}</td>
-                          <td className="py-1.5 pr-2 font-mono tabular-nums">{dm}</td>
-                          <td className={cn("py-1.5 font-medium", cat ? "text-red-700" : "text-green-700")}>{kq2}</td>
+                        ["Quay đầu", "qua B–C, δmax chưa tới góc ra", "Không cắt", false],
+                        ["Trượt cực ở lưới", "qua C–A, δmax 360°", s78.v2 ? "CẮT MC 901" : "Không cắt", s78.v2],
+                        ["Trượt cực trong tổ máy", "qua B–C, δmax 360°", "CẮT MC 901", true],
+                        ["Dao động nhẹ", "δmax dưới 180°, hoặc đi trên A", "Không cắt", false],
+                      ] as const).map(([t, x, kq2, cat], k) => (
+                        <tr key={t} className={cn("border-b last:border-0", hang === (k === 3 ? 0 : k + 1) && "bg-blue-50")}>
+                          <td className="truncate py-1.5 pr-2 font-medium">{t}</td>
+                          <td className="truncate py-1.5 pr-2 text-slate-600">{x}</td>
+                          <td className={cn("truncate py-1.5 font-semibold", cat ? "text-red-700" : "text-green-700")}>{kq2}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  <p className="text-[12px] text-muted-foreground">Màu: <span className="font-medium text-red-700">đỏ</span> là 78 cắt, <span className="font-medium text-green-700">xanh</span> là 78 không cắt; dòng tô xanh nhạt là trường hợp đang nhập. 78 chỉ cắt khi đủ ba điều kiện: khởi động, đếm (qua B–C sang trái), ra khỏi hình thoi bên trái. Đường cong tính với áp máy phát = {fmt(s78.ke, 2)} × áp lưới (giả định, sửa trong Biên soạn → Rơ le).</p>
+                  <p className="text-[13px]">78 chỉ cắt khi đủ ba điều kiện: <b>khởi động</b> → <b>đếm</b> (qua B–C sang trái) → <b>ra khỏi hình thoi bên trái</b>. Dòng tô xanh nhạt là trường hợp đang nhập.</p>
+                  <p className="rounded-md bg-muted/50 px-3 py-1.5 text-[12px] text-muted-foreground">Giả định: áp máy phát = {fmt(s78.ke, 2)} × áp lưới (sửa trong Biên soạn → Rơ le).</p>
                 </div>
               </section>
               {m.sc === "7" && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">7. Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm.</b> Trong lúc sự cố, tổ máy không đưa được công suất ra lưới nên tua bin đẩy rotor quay nhanh lên, góc δ tăng. Cắt sự cố nhanh thì rotor kịp hãm lại, điểm tổng trở chỉ dao động ở bên phải. Cắt chậm quá thì δ vượt 180°: điểm tổng trở đi ngang qua hình thoi, qua đoạn B–C (tâm dao động nằm trong máy phát, MBA), 78 đếm 1 lần trượt và cắt MC 901 khi δ qua {s78.ta}° phía bên kia. Phát ít công suất thì chịu được thời gian cắt sự cố lâu hơn. Tính gần đúng với H = {fmt(s78.h, 1)} s (giả định), bỏ qua lực cản và bộ điều tốc.</p>}
