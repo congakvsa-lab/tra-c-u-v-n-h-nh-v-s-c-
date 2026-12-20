@@ -5,12 +5,13 @@ import { fmt } from "./roLe87"
 export type TriSo21 = {
   z1: number; z2: number // bán kính vùng 1, vùng 2 (Ω sơ cấp), vòng tròn tâm ở gốc (không hướng)
   t1: number; t2: number // thời gian trễ (s)
+  g1: number; g2: number // góc đặc tính (độ) theo phiếu chỉnh định: vùng 1 (pha – đất) 80°, vùng 2 (pha – pha) 85°
   k: number // Ω thứ cấp = Ω sơ cấp × k (CT 10000/1, TU 15750/110)
   zT1: number; zMF: number // tổng trở MBA T1 (uk 13 %) và Xd" máy phát (Ω sơ cấp)
   nguon: string
 }
 export const MAC_DINH_21: TriSo21 = {
-  z1: 0.2, z2: 0.26, t1: 2.0, t2: 2.5, k: 69.84, zT1: 0.161, zMF: 0.223,
+  z1: 0.2, z2: 0.26, t1: 2.0, t2: 2.5, g1: 80, g2: 85, k: 69.84, zT1: 0.161, zMF: 0.223,
   nguon: "Biên bản thí nghiệm bảo vệ 21 tổ máy H1, H2 (số đo thực tế)",
 }
 

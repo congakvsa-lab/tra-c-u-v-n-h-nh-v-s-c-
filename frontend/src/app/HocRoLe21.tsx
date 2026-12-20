@@ -77,8 +77,21 @@ function MatPhangRX({ s, z, mo, dv, onKeo }: { s: TriSo21; z: Z | null; mo: bool
       {/* Hai vùng: vòng tròn tâm ở gốc (không hướng) */}
       <circle cx={cx} cy={cy} r={s.z2 * sc} fill="#FEF3C7" fillOpacity={0.55} stroke="#D97706" strokeWidth={1.8} />
       <circle cx={cx} cy={cy} r={s.z1 * sc} fill="#FEE2E2" fillOpacity={0.7} stroke="#DC2626" strokeWidth={1.8} />
-      <text x={cx + s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} fontSize={12} fontWeight={700} fill="#B45309">Vùng 2 · {dv.D(s.z2)} · {fmt(s.t2, 1)} s</text>
-      <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={700} fill="#B91C1C">Vùng 1 · {dv.D(s.z1)} · {fmt(s.t1, 1)} s</text>
+      <text x={cx + s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} fontSize={12} fontWeight={700} fill="#B45309">Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</text>
+      <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={700} fill="#B91C1C">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>
+
+      {/* Góc đặc tính: đường kính của vòng tròn nghiêng theo góc cài đặt. Vòng tròn tâm ở gốc (tầm với thuận = ngược)
+          nên góc không làm đổi hình vùng; góc chỉ có tác dụng khi tầm với thuận khác tầm với ngược. */}
+      {([[s.z1, s.g1, "#7C3AED", 34], [s.z2, s.g2, "#2563EB", 52]] as const).map(([zr, g, mau, rc]) => {
+        const a = P(zr, g), b = P(zr, g + 180), c = P(rc / sc, g)
+        return (
+          <g key={g + "" + zr}>
+            <line x1={b.x} y1={b.y} x2={a.x} y2={a.y} stroke={mau} strokeWidth={2} strokeDasharray="7 4" />
+            <path d={`M${cx + rc} ${cy} A${rc} ${rc} 0 0 0 ${c.x} ${c.y}`} fill="none" stroke={mau} strokeWidth={1.6} />
+            <text x={c.x + 8 + rc * 0.15} y={c.y + rc * 0.45} fontSize={12} fontWeight={700} fill={mau} stroke="#fff" strokeWidth={3} paintOrder="stroke">{g}°</text>
+          </g>
+        )
+      })}
 
       {/* Tổng trở MBA T1 và máy phát */}
       <line x1={cx} y1={cy} x2={T1.x} y2={T1.y} stroke="#0D9488" strokeWidth={3} />
@@ -377,16 +390,16 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
 
             <TabsContent value="set" className="space-y-2 p-4">
               <Table>
-                <TableHeader><TableRow><TableHead>Vùng</TableHead><TableHead>Bán kính (sơ cấp / thứ cấp)</TableHead><TableHead>Dạng</TableHead><TableHead>Trễ</TableHead><TableHead>Cắt</TableHead></TableRow></TableHeader>
+                <TableHeader><TableRow><TableHead>Vùng</TableHead><TableHead>Bán kính (sơ cấp / thứ cấp)</TableHead><TableHead>Góc</TableHead><TableHead>Dạng</TableHead><TableHead>Trễ</TableHead><TableHead>Cắt</TableHead></TableRow></TableHeader>
                 <TableBody className="text-[13px]">
-                  <TableRow><TableCell>Vùng 1</TableCell><TableCell className="font-mono">{fmt(s21.z1, 3)} Ω / {fmt(s21.z1 * s21.k, 2)} Ω</TableCell><TableCell>Vòng tròn tâm ở gốc</TableCell><TableCell className="font-mono">{fmt(s21.t1, 1)} s</TableCell><TableCell className="whitespace-normal">MC 271 + MC 273</TableCell></TableRow>
-                  <TableRow><TableCell>Vùng 2</TableCell><TableCell className="font-mono">{fmt(s21.z2, 3)} Ω / {fmt(s21.z2 * s21.k, 2)} Ω</TableCell><TableCell>Vòng tròn tâm ở gốc</TableCell><TableCell className="font-mono">{fmt(s21.t2, 1)} s</TableCell><TableCell className="whitespace-normal">MC 901 + MC kích từ + Shut down</TableCell></TableRow>
-                  <TableRow><TableCell>Phiếu chỉnh định (để so)</TableCell><TableCell colSpan={4} className="whitespace-normal">Pha – đất: thuận 0,2 Ω, ngược 0,2 Ω, 80°, 2 s, cắt phía 220 kV · Pha – pha: thuận 0,005 Ω, ngược 0,2 Ω, 85°, 2 s</TableCell></TableRow>
+                  <TableRow><TableCell>Vùng 1</TableCell><TableCell className="font-mono">{fmt(s21.z1, 3)} Ω / {fmt(s21.z1 * s21.k, 2)} Ω</TableCell><TableCell className="font-mono">{s21.g1}°</TableCell><TableCell>Vòng tròn tâm ở gốc</TableCell><TableCell className="font-mono">{fmt(s21.t1, 1)} s</TableCell><TableCell className="whitespace-normal">MC 271 + MC 273</TableCell></TableRow>
+                  <TableRow><TableCell>Vùng 2</TableCell><TableCell className="font-mono">{fmt(s21.z2, 3)} Ω / {fmt(s21.z2 * s21.k, 2)} Ω</TableCell><TableCell className="font-mono">{s21.g2}°</TableCell><TableCell>Vòng tròn tâm ở gốc</TableCell><TableCell className="font-mono">{fmt(s21.t2, 1)} s</TableCell><TableCell className="whitespace-normal">MC 901 + MC kích từ + Shut down</TableCell></TableRow>
+                  <TableRow><TableCell>Phiếu chỉnh định (để so)</TableCell><TableCell colSpan={5} className="whitespace-normal">Pha – đất: thuận 0,2 Ω, ngược 0,2 Ω, 80°, 2 s, cắt phía 220 kV · Pha – pha: thuận 0,005 Ω, ngược 0,2 Ω, 85°, 2 s</TableCell></TableRow>
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
                 Dòng lấy ở CT trung tính 10000/1, áp lấy ở TU9H1 15750/110 (phía máy phát của MC 901, nên vẫn đo được khi MC 901 mở).
-                Ω thứ cấp = Ω sơ cấp × {fmt(s21.k, 2)}. Vùng 2 theo biên bản thí nghiệm (0,26 Ω, 2,5 s), phiếu chỉnh định cần cập nhật.
+                Ω thứ cấp = Ω sơ cấp × {fmt(s21.k, 2)}. Góc đặc tính ({s21.g1}°, {s21.g2}°) là góc nghiêng của đường kính vòng tròn (nét đứt tím, xanh dương trên đồ thị): góc làm vùng vươn xa theo hướng sự cố (80–85°, như đường MBA T1) và ngắn lại theo hướng tải (khoảng 30°). Vì tầm với thuận bằng tầm với ngược nên ở H1 vòng tròn có tâm ở gốc, góc không làm đổi hình vùng; đó là lý do biên bản thử ở 0°, +90°, −90° đều ra cùng một trị số. Vùng 2 theo biên bản thí nghiệm (0,26 Ω, 2,5 s), phiếu chỉnh định cần cập nhật.
                 Tổng trở MBA T1 {fmt(s21.zT1, 3)} Ω (uk 13 %), máy phát {fmt(s21.zMF, 3)} Ω (Xd" 0,1799). Tổng trở ở 5 điểm sự cố là số ước lượng để thấy nguyên lý.
                 Nguồn: {s21.nguon}. Sửa trị số thật trong Biên soạn → Rơ le.
               </p>
