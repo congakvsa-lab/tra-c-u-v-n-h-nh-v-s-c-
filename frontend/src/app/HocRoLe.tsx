@@ -238,7 +238,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
           <span className="text-[13px] text-muted-foreground">Bảo vệ:</span>
           {BV.filter((b) => b.co).map((b) => (
             <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
-              <b>BV {b.ngan ?? b.ten}</b>
+              <b>{b.ngan ?? b.ten}</b>
             </Button>
           ))}
           <span className="text-[12px] text-muted-foreground" title="Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>

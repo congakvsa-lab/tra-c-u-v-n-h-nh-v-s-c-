@@ -200,7 +200,7 @@ export function RoLeBienSoan() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Trị số bảo vệ mất đồng bộ 78 – Đồng Nai 4, tổ máy H1</CardTitle>
-            <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "BV 78": hình thoi trên mặt phẳng R–X, đếm số lần trượt cực, bơm dao động và tình huống ⑦ (ngắn mạch lưới cắt chậm). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
+            <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "78": hình thoi trên mặt phẳng R–X, đếm số lần trượt cực, bơm dao động và tình huống ⑦ (ngắn mạch lưới cắt chậm). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">

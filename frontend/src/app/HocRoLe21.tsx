@@ -259,7 +259,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
           <span className="text-[13px] text-muted-foreground">Bảo vệ:</span>
           {BV.filter((b) => b.co).map((b) => (
             <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "21" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
-              <b>BV {b.ngan ?? b.ten}</b>
+              <b>{b.ngan ?? b.ten}</b>
             </Button>
           ))}
           <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>
