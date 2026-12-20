@@ -36,6 +36,11 @@ const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, 
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC", "CẮT SỰ CỐ"].includes(e.ev) && e.src !== "78" ? "sc" : e.ev === "MỞ" ? "mc" : "bv"
 const rad = (d: number) => (d * Math.PI) / 180
 const CHAM = 10 // phát chậm 10 lần
+const MAU_DD = [
+  { ten: "Quay đầu", mo: "B–C · δmax 240°", x: -5, dm: 240 },
+  { ten: "Qua C–A", mo: "C–A · δmax 360°", x: 15, dm: 360 },
+  { ten: "Trượt cực", mo: "B–C · δmax 360°", x: -5, dm: 360 },
+] as const
 
 /* ---------- Mặt phẳng tổng trở R–X cho 78 (đơn vị vẽ: Ω thứ cấp) ---------- */
 function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
@@ -350,6 +355,8 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
   const dDen = m.dmax >= 360 ? 360 - D0_DD : m.dmax
   const duongBom: Z[] = Array.from({ length: Math.round((dDen - D0_DD) / 2) + 1 }, (_, i) => zCuaD(Math.min(dDen, D0_DD + i * 2)))
   const ng = nguongDD(s78, s40.xdp, m.Xn)
+  // Trường hợp đang nhập: 0 dao động nhẹ / ngoài hình thoi, 1 đếm rồi quay đầu, 2 qua C–A ra trái, 3 qua B–C ra trái
+  const hang = ng.vao == null || m.dmax < 180 ? 0 : ng.ra != null && m.dmax >= ng.ra ? (ng.qua === 1 ? 3 : 2) : ng.qua === 1 ? 1 : 0
   const duong = m.sc === "7" ? kq.mau.filter((q) => !q.suCo).map((q) => q.z) : xemTruoc ? duongBom : []
   const daDi = m.sc === "7" ? Math.max(0, kq.mau.filter((q) => !q.suCo).findIndex((q) => q.t >= m.tMo)) : 0
   const ketQua7 = kq.cat != null ? `78 cắt ~${fmt(kq.cat, 2)} s` : "dao động, 78 không cắt"
@@ -455,78 +462,99 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
               </div>
               <MatPhang78 s={s78} z={z} duong={duong} daDi={daDi} vet={m.vet} xem={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangChay) return; m.sc = null; m.z = p; m.vet = []; ve() }} />
 
-              <section className="space-y-3 rounded-lg border p-3">
-                <h3 className="text-[16px] font-semibold">Bơm thử (hợp bộ thí nghiệm, 3 pha, phía thứ cấp)</h3>
-                <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
-                  <span className="text-muted-foreground">Điểm theo tài liệu (1 A):</span>
+              <section className="space-y-4 rounded-lg border p-4">
+                <div>
+                  <h3 className="text-[16px] font-semibold">Bơm thử</h3>
+                  <p className="text-[12px] text-muted-foreground">Hợp bộ thí nghiệm · 3 pha · phía thứ cấp · dòng thử 1 A</p>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
+                  <span className="text-[12px] text-muted-foreground">Điểm theo tài liệu:</span>
                   {DIEM_BB78.map((d) => (
-                    <button key={d.id} type="button" disabled={m.dangChay} onClick={() => diemBB(d.id)} title={d.y}
-                      className="whitespace-nowrap rounded-full border px-2 py-0.5 hover:bg-muted disabled:opacity-50">{d.id} · {fmt(d.U, 1)} V ∠{d.goc}°</button>
+                    <button key={d.id} type="button" disabled={m.dangChay} onClick={() => diemBB(d.id)} title={`Chấm điểm ${d.id} (${d.y}) lên đồ thị`}
+                      className="font-mono tabular-nums text-slate-700 underline decoration-slate-300 decoration-dotted underline-offset-4 hover:text-blue-700 disabled:opacity-50">
+                      <b className="font-sans">{d.id}</b> {fmt(d.U, 1)} V ∠{d.goc}°</button>
                   ))}
                 </div>
-                <h4 className="text-[14px] font-semibold">Bơm dao động</h4>
-                <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
-                  <span className="text-muted-foreground">Tình huống mẫu:</span>
-                  {([
-                    ["1. Vào B–C rồi quay đầu", -5, 240],
-                    ["2. Qua C–A, ra bên trái", 15, 360],
-                    ["3. Qua B–C, ra bên trái", -5, 360],
-                  ] as const).map(([t, x, dm]) => (
-                    <button key={t} type="button" disabled={m.dangChay} onClick={() => datDD(x, dm)}
-                      className={cn("whitespace-nowrap rounded-full border px-2 py-0.5 hover:bg-muted disabled:opacity-50", m.Xn === x && m.dmax === dm && "border-blue-500 bg-blue-50 text-blue-800")}>{t}</button>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-end gap-3 text-[14px]">
-                  {([
-                    ["Xn", "Độ cao qua trục X", "Ω", m.Xn, 1, "Chỗ đường dao động đi qua trục X (lúc δ = 180°), tức tâm dao động"],
-                    ["dmax", "Góc lệch lớn nhất δmax", "°", m.dmax, 0, "Rotor lệch tới góc này thì quay đầu; 360 là trượt hết một vòng"],
-                    ["tdd", "Thời gian dao động", "s", m.tdd, 1, "Thời gian của cả lượt dao động (chỉ ảnh hưởng tốc độ chạy)"],
-                  ] as const).map(([k, t, dvi, v, so, y]) => (
-                    <label key={k} className="space-y-1" title={y}>
-                      <span className="block text-[13px] text-muted-foreground">{t}</span>
-                      <InputGroup className="h-9 w-[120px]">
-                        <InputGroupInput key={k + v} inputMode="decimal" disabled={m.dangChay} defaultValue={fmt(v, so)} className="text-right font-mono tabular-nums"
-                          onBlur={(e) => nhapDD(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapDD(k, (e.target as HTMLInputElement).value) }} />
-                        <InputGroupAddon align="inline-end" className="text-[12px]">{dvi}</InputGroupAddon>
-                      </InputGroup>
-                    </label>
-                  ))}
-                  <div className="space-y-1 text-[13px]">
-                    <span className="block text-muted-foreground">Hợp bộ đang bơm</span>
-                    <span className="flex h-9 items-center font-mono tabular-nums">{m.dangChay && !m.sc ? `δ ${Math.round(m.dd)}° · U ${fmt(m.U, 1)} V ∠${m.goc}°` : "—"}</span>
+
+                <div className="space-y-3 border-t pt-4">
+                  <h4 className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">Bơm dao động</h4>
+                  <div className="grid grid-cols-3 overflow-hidden rounded-lg border" role="radiogroup" aria-label="Tình huống mẫu">
+                    {MAU_DD.map((t, k) => {
+                      const chon = m.Xn === t.x && m.dmax === t.dm
+                      return (
+                        <button key={t.ten} type="button" role="radio" aria-checked={chon} disabled={m.dangChay} onClick={() => datDD(t.x, t.dm)}
+                          className={cn("px-2 py-1.5 text-center not-first:border-l disabled:opacity-60", chon ? "bg-primary text-primary-foreground" : "bg-background hover:bg-muted")}>
+                          <span className="block text-[13px] font-semibold">{k + 1} · {t.ten}</span>
+                          <span className={cn("block text-[11px]", chon ? "text-primary-foreground/80" : "text-muted-foreground")}>{t.mo}</span>
+                        </button>
+                      )
+                    })}
                   </div>
-                  <div className="ml-auto flex gap-2">
-                    {m.dangChay && <Button size="sm" variant="outline" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
-                    <Button size="sm" disabled={m.dangChay} onClick={bom}>Bơm</Button>
-                  </div>
-                </div>
-                <p className="text-[13px]">
-                  Với độ cao {fmt(m.Xn, 1)} Ω: {ng.vao == null ? <b className="text-muted-foreground">đường dao động đi ngoài hình thoi, 78 không tác động.</b> : <>
-                    khởi động khi δ ≈ <b>{Math.round(ng.vao)}°</b>; qua trục X lúc δ = 180° ở <b className={ng.qua === 1 ? "text-red-700" : "text-orange-700"}>{ng.qua === 1 ? "đoạn B–C (vùng 1, có đếm)" : s78.v2 ? "đoạn C–A (vùng 2, có đếm)" : "đoạn C–A (vùng 2 tắt, không đếm)"}</b>; ra khỏi bên trái khi δ ≈ <b>{ng.ra != null ? Math.round(ng.ra) : "—"}°</b>.
-                    {" "}Với δmax = {m.dmax}°: <b className={m.dmax >= (ng.ra ?? 999) && (ng.qua === 1 || s78.v2) ? "text-red-700" : "text-green-700"}>{
-                      m.dmax < ng.vao ? "chưa vào hình thoi, 78 không khởi động"
-                        : m.dmax < 180 ? "khởi động rồi trở về (dao động nhẹ)"
-                        : m.dmax < (ng.ra ?? 999) ? (ng.qua === 1 || s78.v2 ? "khởi động, đếm, quay đầu về bên phải: không cắt" : "khởi động, không đếm, quay đầu: không cắt")
-                        : (ng.qua === 1 || s78.v2 ? "khởi động, đếm, ra bên trái: 78 CẮT" : "khởi động, không đếm, ra bên trái: không cắt")}</b></>}
-                </p>
-                <table className="w-full text-[13px]">
-                  <thead><tr className="border-b text-left text-[12px] text-muted-foreground"><th className="py-1 pr-2 font-medium">Đường dao động</th><th className="py-1 pr-2 font-medium">Kết quả</th><th className="py-1 font-medium">Ý nghĩa</th></tr></thead>
-                  <tbody>
+                  <div className="grid grid-cols-3 gap-3">
                     {([
-                      [`Qua trục X ở đoạn B–C (${fmt(Math.max(h.B, xMin), 1)} đến ${fmt(h.C, 1)} Ω), δmax dưới góc ra bên trái`, "Khởi động → đếm → quay đầu → trở về, không cắt", "Dao động mạnh nhưng giữ được đồng bộ", "text-green-700"],
-                      [`Qua trục X ở đoạn C–A (${fmt(h.C, 1)} đến ${fmt(h.A, 1)} Ω), δmax = 360°`, s78.v2 ? "Khởi động → đếm → ra bên trái → cắt" : "Khởi động → không đếm → ra bên trái, không cắt", "Trượt cực, tâm dao động ở lưới", s78.v2 ? "text-red-700" : "text-orange-700"],
-                      [`Qua trục X ở đoạn B–C, δmax = 360°`, `Khởi động → đếm (${s78.n1} lần) → ra bên trái → CẮT MC 901`, "Trượt cực, tâm dao động trong máy phát, MBA T1", "text-red-700"],
-                      [`Trên ${fmt(h.A, 1)} Ω, hoặc δmax dưới 180°`, "Không tác động, hoặc khởi động rồi trở về", "Đi ngoài hình thoi / dao động nhẹ", "text-muted-foreground"],
-                    ] as const).map(([k, kq2, y, mau]) => (
-                      <tr key={k} className="border-b last:border-0 align-top">
-                        <td className="py-1 pr-2">{k}</td>
-                        <td className={cn("py-1 pr-2 font-medium", mau)}>{kq2}</td>
-                        <td className="py-1 text-muted-foreground">{y}</td>
-                      </tr>
+                      ["Xn", "Độ cao X", "Ω", m.Xn, 1, `B–C: ${fmt(xMin, 1)} … ${fmt(h.C, 1)} · C–A: ${fmt(h.C, 1)} … ${fmt(h.A, 1)}`],
+                      ["dmax", "Góc lệch lớn nhất δmax", "°", m.dmax, 0, "dưới 180: dao động nhẹ · 360: trượt hết vòng"],
+                      ["tdd", "Thời gian dao động", "s", m.tdd, 1, "0,5 … 10 s, chỉ đổi tốc độ chạy"],
+                    ] as const).map(([k, t, dvi, v, so, goiY]) => (
+                      <label key={k} className="min-w-0 space-y-1">
+                        <span className="block truncate text-[13px] text-muted-foreground">{t}</span>
+                        <InputGroup className="h-9">
+                          <InputGroupInput key={k + v} inputMode="decimal" disabled={m.dangChay} defaultValue={fmt(v, so)} className="text-right font-mono tabular-nums"
+                            onBlur={(e) => nhapDD(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapDD(k, (e.target as HTMLInputElement).value) }} />
+                          <InputGroupAddon align="inline-end" className="w-6 justify-start text-[13px] text-slate-600">{dvi}</InputGroupAddon>
+                        </InputGroup>
+                        <span className="block text-[11px] leading-snug text-muted-foreground">{goiY}</span>
+                      </label>
                     ))}
-                  </tbody>
-                </table>
-                <p className="text-[12px] text-muted-foreground">78 chỉ cắt khi đủ cả ba: <b>khởi động</b> (vào nửa phải), <b>đếm</b> (đi qua đoạn B–C sang trái) và <b>ra khỏi hình thoi bên trái</b>. Quay đầu về bên phải thì bỏ số đếm và trở về. Đường cong tính theo áp máy phát = {fmt(s78.ke, 2)} × áp lưới (giả định, sửa trong Biên soạn → Rơ le); độ cao thấp nhất có thể là {fmt(xMin, 1)} Ω.</p>
+                  </div>
+                  <div className="flex items-center gap-3 rounded-lg bg-muted/50 px-3 py-2">
+                    <span className="min-w-0 flex-1 text-[13px]"><span className="text-muted-foreground">Hợp bộ: </span>
+                      <span className="font-mono tabular-nums">{m.dangChay && !m.sc ? `δ ${Math.round(m.dd)}° · I 1,00 A · U ${fmt(m.U, 1)} V ∠${m.goc}°` : "chưa bơm"}</span></span>
+                    {m.dangChay && <Button variant="outline" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
+                    <Button className="min-w-28" disabled={m.dangChay} onClick={bom}>Bơm</Button>
+                  </div>
+
+                  {ng.vao == null
+                    ? <div className="rounded-lg border-l-4 border-green-600 bg-green-50 px-3 py-2 text-[13px]"><b className="text-green-800">78 không tác động</b> · đường dao động đi ngoài hình thoi.</div>
+                    : <div className="space-y-2">
+                        <ol className="grid grid-cols-3 gap-2 text-[12px]">
+                          <li className="rounded-md border px-2 py-1.5"><span className="block text-muted-foreground">1. Khởi động</span><span className="font-mono tabular-nums">δ ≈ {Math.round(ng.vao)}°</span></li>
+                          <li className="rounded-md border px-2 py-1.5"><span className="block text-muted-foreground">2. Qua trục X · δ = 180°</span>
+                            <span>{ng.qua === 1 ? "đoạn B–C: đếm" : s78.v2 ? "đoạn C–A: đếm" : "đoạn C–A (vùng 2 tắt): không đếm"}</span></li>
+                          <li className="rounded-md border px-2 py-1.5"><span className="block text-muted-foreground">3. Ra bên trái</span><span className="font-mono tabular-nums">δ ≈ {ng.ra != null ? Math.round(ng.ra) : "—"}°</span></li>
+                        </ol>
+                        {(() => {
+                          const catDuoc = hang === 3 || (hang === 2 && s78.v2)
+                          const ly = hang === 0 ? (m.dmax < ng.vao ? `δmax ${m.dmax}° chưa tới góc khởi động: không khởi động` : m.dmax < 180 ? `δmax ${m.dmax}° chưa tới 180°: khởi động rồi trở về` : `δmax ${m.dmax}° chưa tới góc ra bên trái: khởi động, quay đầu, trở về`)
+                            : hang === 1 ? `δmax ${m.dmax}° chưa tới góc ra bên trái: đếm rồi quay đầu, bỏ số đếm, trở về`
+                            : hang === 2 ? (s78.v2 ? "qua vùng 2 có đếm, ra bên trái" : "không đếm được lần trượt nào nên ra bên trái vẫn không cắt")
+                            : "đủ ba điều kiện: khởi động, đếm, ra bên trái"
+                          return <div className={cn("rounded-lg border-l-4 px-3 py-2 text-[13px]", catDuoc ? "border-red-600 bg-red-50" : "border-green-600 bg-green-50")}>
+                            <b className={catDuoc ? "text-red-800" : "text-green-800"}>{catDuoc ? "78 CẮT MC 901" : "78 không cắt"}</b> · {ly}</div>
+                        })()}
+                      </div>}
+
+                  <table className="w-full table-fixed text-[13px]">
+                    <colgroup><col className="w-[34%]" /><col className="w-[22%]" /><col className="w-[12%]" /><col className="w-[32%]" /></colgroup>
+                    <thead><tr className="border-b text-left text-[12px] text-muted-foreground"><th className="py-1 pr-2 font-medium">Tình huống</th><th className="py-1 pr-2 font-medium">Qua trục X</th><th className="py-1 pr-2 font-medium">δmax</th><th className="py-1 font-medium">Kết quả</th></tr></thead>
+                    <tbody>
+                      {([
+                        ["Dao động mạnh, giữ được đồng bộ", "B–C", "< góc ra", "Đếm rồi quay đầu: không cắt", false],
+                        ["Trượt cực, tâm dao động ở lưới", "C–A", "360°", s78.v2 ? "Đếm, ra bên trái: CẮT" : "Không đếm, ra bên trái: không cắt", s78.v2],
+                        ["Trượt cực, tâm dao động trong máy phát, MBA T1", "B–C", "360°", `Đếm ${s78.n1} lần, ra bên trái: CẮT MC 901`, true],
+                        ["Dao động nhẹ / đi ngoài hình thoi", `> ${fmt(h.A, 1)} Ω`, "< 180°", "Không tác động hoặc trở về", false],
+                      ] as const).map(([t, x, dm, kq2, cat], k) => (
+                        <tr key={t} className={cn("border-b align-top last:border-0", hang === (k === 3 ? 0 : k + 1) && "bg-blue-50")}>
+                          <td className="py-1.5 pr-2">{t}</td>
+                          <td className="py-1.5 pr-2 font-mono tabular-nums">{x}</td>
+                          <td className="py-1.5 pr-2 font-mono tabular-nums">{dm}</td>
+                          <td className={cn("py-1.5 font-medium", cat ? "text-red-700" : "text-green-700")}>{kq2}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="text-[12px] text-muted-foreground">Màu: <span className="font-medium text-red-700">đỏ</span> là 78 cắt, <span className="font-medium text-green-700">xanh</span> là 78 không cắt; dòng tô xanh nhạt là trường hợp đang nhập. 78 chỉ cắt khi đủ ba điều kiện: khởi động, đếm (qua B–C sang trái), ra khỏi hình thoi bên trái. Đường cong tính với áp máy phát = {fmt(s78.ke, 2)} × áp lưới (giả định, sửa trong Biên soạn → Rơ le).</p>
+                </div>
               </section>
               {m.sc === "7" && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">7. Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm.</b> Trong lúc sự cố, tổ máy không đưa được công suất ra lưới nên tua bin đẩy rotor quay nhanh lên, góc δ tăng. Cắt sự cố nhanh thì rotor kịp hãm lại, điểm tổng trở chỉ dao động ở bên phải. Cắt chậm quá thì δ vượt 180°: điểm tổng trở đi ngang qua hình thoi, qua đoạn B–C (tâm dao động nằm trong máy phát, MBA), 78 đếm 1 lần trượt và cắt MC 901 khi δ qua {s78.ta}° phía bên kia. Phát ít công suất thì chịu được thời gian cắt sự cố lâu hơn. Tính gần đúng với H = {fmt(s78.h, 1)} s (giả định), bỏ qua lực cản và bộ điều tốc.</p>}
               {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 78 dùng cùng dòng (CT trung tính) và áp (TU901) với 21 và 40. Khi ngắn mạch, tổng trở nhảy thẳng tới một chỗ rồi đứng đó, không đi ngang qua hình thoi, nên 78 không tác động. Ngắn mạch do 87 và 21 xử lý.</p>}
