@@ -19,6 +19,24 @@ function CT({ x, y, lbl, mau = XANH_CT }: { x: number; y: number; lbl?: string; 
   )
 }
 
+/** Biến điện áp 3 cuộn: 3 vòng tròn xếp tam giác (sơ cấp nối vào đường dây ở bên phải), ký hiệu sao và tam giác hở */
+function TU({ x, y, mau }: { x: number; y: number; mau: string }) {
+  const sao = (cx: number, cy: number) => (
+    <g stroke={mau} strokeWidth={1.3}>
+      <line x1={cx} y1={cy} x2={cx - 3} y2={cy - 3} /><line x1={cx} y1={cy} x2={cx + 3} y2={cy - 3} /><line x1={cx} y1={cy} x2={cx} y2={cy + 4} />
+    </g>
+  )
+  const c = [{ cx: x, cy: y }, { cx: x - 11, cy: y - 6 }, { cx: x - 11, cy: y + 6 }]
+  return (
+    <g>
+      <title>Biến điện áp 3 cuộn dây</title>
+      {c.map((p, i) => <circle key={i} cx={p.cx} cy={p.cy} r={7} fill="#fff" fillOpacity={0.85} stroke={mau} strokeWidth={1.6} />)}
+      {sao(c[0].cx, c[0].cy)}{sao(c[1].cx, c[1].cy)}
+      <path d={`M${c[2].cx - 1} ${c[2].cy - 4} L${c[2].cx - 4} ${c[2].cy + 3} L${c[2].cx + 4} ${c[2].cy + 3} L${c[2].cx + 1} ${c[2].cy - 4}`} fill="none" stroke={mau} strokeWidth={1.3} />
+    </g>
+  )
+}
+
 /** Máy cắt: đỏ vạch dọc = đóng, xanh lá vạch chéo = mở (quy ước SCADA); tên đặt bên trái */
 function MayCat({ x, y, mo, lbl, nho }: { x: number; y: number; mo: boolean; lbl: string; nho?: boolean }) {
   const mau = mo ? "#16A34A" : DO, k = nho ? 0.8 : 1
@@ -62,7 +80,7 @@ export type DongCT = { tt?: DongMot; dc87g?: DongMot; dc87t?: DongMot; h271?: Do
 /* Toạ độ: trục chính X, nhánh tự dùng (TD91) ở X + 180, nhánh kích từ ở X + 170.
    Ranh giới vùng bảo vệ đi xuyên qua đúng các CT của vùng đó. */
 const X = 230, NH = 410, KT = 400, F1 = 150, F2 = 370
-const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, tu: 368, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
+const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, tu: 366, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
 
 export const CAM21 = "#EA580C"
 export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
@@ -113,11 +131,12 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
       {ln(X, Y.hv + 2, X - 9, Y.hv - 8, 2, DO)}{ln(X, Y.hv + 2, X + 9, Y.hv - 8, 2, DO)}{ln(X, Y.hv + 2, X, Y.hv + 14, 2, DO)}
       <path d={`M${X} ${Y.lv - 11} L${X + 11} ${Y.lv + 8} L${X - 11} ${Y.lv + 8} Z`} fill="none" stroke={XANH} strokeWidth={2.4} />
       {/* trung tính cuộn 220 kV nối đất qua 2 CT */}
-      {ln(X + 26, Y.hv, X + 82, Y.hv, 2, DO)}
-      {[X + 42, X + 56].map((c) => (
-        <g key={c}><circle cx={c} cy={Y.hv - 3} r={5} fill="none" stroke={XANH_CT} strokeWidth={1.5} /><circle cx={c} cy={Y.hv + 3} r={5} fill="none" stroke={XANH_CT} strokeWidth={1.5} /></g>
+      {/* CT nằm trên đường ngang: cùng ký hiệu, cùng cỡ với các CT khác (2 vòng tròn bán kính 6 dọc theo đường) */}
+      {ln(X + 26, Y.hv, X + 94, Y.hv, 2, DO)}
+      {[X + 46, X + 72].map((c) => (
+        <g key={c}><circle cx={c - 5} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} /><circle cx={c + 5} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} /></g>
       ))}
-      {ln(X + 82, Y.hv, X + 82, Y.hv + 10, 2, LINE)}{ln(X + 74, Y.hv + 10, X + 90, Y.hv + 10)}{ln(X + 77, Y.hv + 14, X + 87, Y.hv + 14)}{ln(X + 80, Y.hv + 18, X + 84, Y.hv + 18)}
+      {ln(X + 94, Y.hv, X + 94, Y.hv + 10, 2, LINE)}{ln(X + 86, Y.hv + 10, X + 102, Y.hv + 10)}{ln(X + 89, Y.hv + 14, X + 99, Y.hv + 14)}{ln(X + 92, Y.hv + 18, X + 96, Y.hv + 18)}
       <text x={X - 34} y={Y.hv - 14} textAnchor="end" fontSize={13} fontWeight={700}>T1</text>
       <text x={X + 34} y={Y.lv + 2} fontSize={12} fill={XAM}>200 MVA</text>
       <text x={X + 34} y={Y.lv + 16} fontSize={12} fill={XAM}>230/15,75 kV · YNd11</text>
@@ -145,10 +164,10 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
       {ln(X, Y.mc901 + 13, X, Y.ct2 - 12)}
       {/* CT thứ 2 từ dưới lên (dưới MC 901): phía 15,75 kV của 87T */}
       {/* TU9H1: phía máy phát của MC 901, cấp áp cho 21 */}
-      {ln(X, Y.tu, X - 56, Y.tu, 2, bv21 ? CAM21 : LINE)}
-      <circle cx={X - 63} cy={Y.tu} r={7} fill="#fff" stroke={bv21 ? CAM21 : LINE} strokeWidth={1.6} />
-      <circle cx={X - 74} cy={Y.tu} r={7} fill="#fff" stroke={bv21 ? CAM21 : LINE} strokeWidth={1.6} />
-      <text x={X - 86} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>TU9H1{bv21 ? " · áp vào 21" : ""}</text>
+      {/* TU 3 cuộn như sơ đồ nhất thứ: cuộn sơ cấp sao, cuộn thứ cấp sao, cuộn tam giác hở */}
+      <TU x={X - 44} y={Y.tu} mau={bv21 ? CAM21 : XANH} />
+      {ln(X, Y.tu, X - 37, Y.tu, 2, bv21 ? CAM21 : LINE)}
+      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>TU9H1{bv21 ? " · áp vào 21" : ""}</text>
       <CT x={X} y={Y.ct2} lbl="TI 87T · 10000/1" />
       {ln(X, Y.ct2 + 12, X, Y.mf - 26)}
 
