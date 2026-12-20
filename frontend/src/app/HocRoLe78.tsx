@@ -359,7 +359,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
   const hang = ng.vao == null || m.dmax < 180 ? 0 : ng.ra != null && m.dmax >= ng.ra ? (ng.qua === 1 ? 3 : 2) : ng.qua === 1 ? 1 : 0
   const duong = m.sc === "7" ? kq.mau.filter((q) => !q.suCo).map((q) => q.z) : xemTruoc ? duongBom : []
   const daDi = m.sc === "7" ? Math.max(0, kq.mau.filter((q) => !q.suCo).findIndex((q) => q.t >= m.tMo)) : 0
-  const ketQua7 = kq.cat != null ? `78 cắt ~${fmt(kq.cat, 2)} s` : "dao động, 78 không cắt"
+  const ketQua7 = kq.cat != null ? `78 cắt ~${fmt(kq.cat, 2)} s` : "78 không cắt"
   const moc = m.sc === "7" ? [
     { t: m.tcl, ten: "cắt sự cố", mau: "#2563EB" },
     ...kq.ev.filter((e) => e.ev !== "TRỞ VỀ").slice(0, 3).map((e) => ({ t: e.t, ten: e.ev === "KHỞI ĐỘNG" ? "78 khởi động" : e.ev === "ĐẾM" ? "đếm" : "78 cắt", mau: e.ev === "CẮT" ? "#DC2626" : "#D97706" })),
@@ -403,17 +403,17 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
             <div className="space-y-1">
               {FAULTS.map((f) => (
                 <button key={f.id} type="button" onClick={() => chonNganMach(f)}
-                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
+                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-primary bg-blue-50")}>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", "border-slate-400 text-slate-600")}>{f.id}</span>
                   <span className="min-w-0 flex-1 truncate">{f.ten}</span>
-                  <span className="text-[12px] text-muted-foreground">78 không cắt</span>
+                  <span className="shrink-0 rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">78 không cắt</span>
                 </button>
               ))}
-              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "7" && "border-red-600 bg-red-50")}>
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "7" && "border-primary bg-blue-50")}>
                 <button type="button" onClick={chonSuCo7} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">7</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.cat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>7</span>
                   <span className="min-w-0 flex-1">Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm</span>
-                  <span className={cn("rounded px-1.5 py-0.5 text-[12px] font-semibold", kq.cat != null ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")}>{ketQua7}</span>
+                  <span className={cn("shrink-0 rounded px-1.5 py-0.5 text-[12px] font-semibold", kq.cat != null ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")}>{ketQua7}</span>
                 </button>
                 <div className="flex items-center gap-3 text-[13px]">
                   <span className="w-40 shrink-0 text-muted-foreground">Thời gian loại trừ sự cố</span>
