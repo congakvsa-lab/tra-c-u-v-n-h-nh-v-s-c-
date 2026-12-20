@@ -92,6 +92,10 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   diem6?: { on: boolean; bam: () => void }
 }) {
   const dungMF = mo.has("901")
+  // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
+  const mf = !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
+    : !mo.has("FCB") ? { nen: "#F6D77A", vien: "#C9A227", song: "#7A5C00" }
+    : { nen: "#fff", vien: LINE, song: LINE }
   const ln = (x1: number, y1: number, x2: number, y2: number, w = 2, c = LINE) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} />
   const tag = (x: number, y: number, d: DongMot | undefined, ben: "15" | "220") =>
     d == null || !dong ? null : <NhanDong x={x} y={y} chu={(d.len ? "↑ " : "↓ ") + dv.D(d.v, ben)} bom={dong.bom} />
@@ -174,8 +178,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {ln(X, Y.ct2 + 12, X, Y.mf - 26)}
 
       {/* Máy phát: đỏ khi 901 đóng (đang phát), trắng khi 901 mở */}
-      <circle cx={X} cy={Y.mf} r={26} fill={dungMF ? "#fff" : "#EF8A82"} stroke={dungMF ? LINE : "#C8554D"} strokeWidth={2} />
-      <path d={`M${X - 13} ${Y.mf} q6.5 -12 13 0 t13 0`} fill="none" stroke={dungMF ? LINE : "#fff"} strokeWidth={2.4} />
+      <circle cx={X} cy={Y.mf} r={26} fill={mf.nen} stroke={mf.vien} strokeWidth={2} />
+      <path d={`M${X - 13} ${Y.mf} q6.5 -12 13 0 t13 0`} fill="none" stroke={mf.song} strokeWidth={2.4} />
       <text x={X - 34} y={Y.mf - 14} textAnchor="end" fontSize={13} fontWeight={700}>H1</text>
       <text x={X + 34} y={Y.mf - 4} fontSize={12} fill={XAM}>170 MW</text>
       <text x={X + 34} y={Y.mf + 10} fontSize={12} fill={XAM}>15,75 kV</text>
