@@ -98,7 +98,19 @@ function MatPhangRX({ s, z, mo, dv, onKeo }: { s: TriSo21; z: Z | null; mo: bool
 }
 
 /* ---------- Trang 21 ---------- */
-export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV: (id: string) => void }) {
+/** Khi có sự cố: chỉ bảo vệ đang chọn làm việc (học riêng từng bảo vệ) hay tất cả bảo vệ cùng làm việc */
+export function NutCheDo({ tatCa, onDoi, ten }: { tatCa: boolean; onDoi: (v: boolean) => void; ten: string }) {
+  return (
+    <div className="inline-flex overflow-hidden rounded-lg border">
+        {([[false, "Chỉ " + ten, "Chỉ bảo vệ đang chọn làm việc, các bảo vệ khác coi như không có"], [true, "Tất cả bảo vệ", "Mọi bảo vệ cùng làm việc như thực tế"]] as const).map(([v, t, g]) => (
+          <button key={t} type="button" title={g} onClick={() => onDoi(v)}
+            className={cn("whitespace-nowrap px-3 py-1 text-[13px] not-first:border-l", tatCa === v ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+        ))}
+    </div>
+  )
+}
+
+export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: TriSo21; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const ref = useRef<M>({
     dv: "th", fault: null, z: null, I: 1, U: 18.16, goc: 0, dangBom: false, t0: 0, cat: new Set(), events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all",
@@ -114,10 +126,12 @@ export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV
 
   const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = new Set(); m.dangBom = false }
   const ghi = (src: string, ev: string, cls: Cls, det: Ev["det"], t?: number) => { m.events.push({ t: t ?? (m.events.length ? m.events[m.events.length - 1].t + 1 : 0), src, ev, cls, det }); ve() }
-  const henLuc = (ms: number, f: () => void) => hen.current.push(window.setTimeout(() => { f(); ve() }, ms))
+  const henLuc = (ms: number, f: () => void) => { const id = window.setTimeout(() => { f(); ve() }, ms); hen.current.push(id); return id }
+  const hen2 = useRef<number | null>(null)
 
   /* Sự cố trên sơ đồ: 21 khởi động, bảo vệ chính cắt trước nên 21 trở về (phát chậm 14 lần để thấy) */
-  const chonSuCo = (f: Fault) => {
+  const chonSuCo = (f: Fault) => (tatCa ? chonSuCoTatCa(f) : chonSuCoRieng(f))
+  const chonSuCoTatCa = (f: Fault) => {
     moi(); m.fault = f; const z = Z_SC[f.id]; m.z = z
     const v = vung21(s21, z.m), k = tinhSuCo(S87, f, 1)
     const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: f.ten }]
@@ -145,6 +159,22 @@ export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV
     ds.forEach((e) => henLuc(e.t * 14, () => { m.events.push(e); if (e.ev === "MỞ") m.mo.add(e.src === TENMC.FCB ? "FCB" : e.src.replace("MC ", "")) }))
   }
 
+  /* Chỉ 21 làm việc (bảo vệ chính coi như không có): 21 đếm hết thời gian trễ rồi cắt, thời gian chạy thật */
+  const chonSuCoRieng = (f: Fault) => {
+    moi(); m.fault = f; const z = Z_SC[f.id]; m.z = z; m.t0 = Date.now()
+    const v = vung21(s21, z.m)
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", f.ten + " (chỉ xét 21)", 0)
+    if (!v.v2) {
+      ghi("21", "KHÔNG TÁC ĐỘNG", "grey", (d) => `|Z| = ${d.D(z.m)} lớn hơn bán kính vùng 2 (${d.D(s21.z2)})`, 5)
+      ghi("Mô phỏng", "KẾT THÚC", "grey", "21 không thấy sự cố này; cần bảo vệ khác phát hiện", 6); return
+    }
+    m.dangBom = true
+    ghi("21", "KHỞI ĐỘNG", "amber", (d) => `|Z| = ${d.D(z.m)} ∠${z.a}° nằm trong ${v.v1 ? "vùng 1 và vùng 2" : "vùng 2"}, bắt đầu đếm thời gian`, 5)
+    dongHo.current = window.setInterval(ve, 100)
+    if (v.v1) henLuc(s21.t1 * 1000, () => catVung(1))
+    hen2.current = henLuc(s21.t2 * 1000, () => catVung(2))
+  }
+
   /* Bơm thử kiểu hợp bộ thí nghiệm: thời gian chạy thật */
   const zBom = (): Z | null => (m.I > 0 ? { m: m.U / m.I / s21.k, a: m.goc } : null)
   const catVung = (n: 1 | 2) => {
@@ -154,7 +184,12 @@ export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV
     if (n === 1) m.lampsOn.add("220"); else ["GCB", "FCB", "SD"].forEach((x) => m.lampsOn.add(x))
     CAT21[n].forEach((b) => henLuc(65, () => { m.mo.add(b); ghi(TENMC[b], "MỞ", "green", "Máy cắt đã mở (thời gian minh họa)", Date.now() - m.t0) }))
     if (n === 2) henLuc(100, () => ghi("LCU", "SHUT DOWN", "amber", "Lệnh dừng tổ máy", Date.now() - m.t0))
-    if (!vung21(s21, zBom()!.m).v1 || m.cat.size === 2) henLuc(150, () => { m.dangBom = false; if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null } })
+    const xong = () => { m.dangBom = false; if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null } }
+    if (n === 1 && m.fault?.id === "5") {
+      // Sự cố trên đường dây: MC 271, 273 mở thì máy phát không còn cấp vào chỗ sự cố, dòng mất, vùng 2 trở về
+      if (hen2.current) clearTimeout(hen2.current)
+      henLuc(90, () => { ghi("21", "TRỞ VỀ", "green", "MC 271, MC 273 đã mở: máy phát không còn cấp vào sự cố trên đường dây, dòng mất nên vùng 2 trở về", Date.now() - m.t0); xong() })
+    } else if (!vung21(s21, m.z!.m).v1 || m.cat.size === 2) henLuc(150, xong)
   }
   const bom = () => {
     const z = zBom(); if (!z) return
@@ -170,8 +205,9 @@ export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV
   const thoi = () => {
     const chuaCat = m.dangBom && m.cat.size < 2 && m.events.some((e) => e.ev === "KHỞI ĐỘNG")
     dungPhat(); m.dangBom = false
-    ghi("Hợp bộ thí nghiệm", "THÔI BƠM", "blue", "Ngừng bơm dòng, áp", Date.now() - m.t0)
-    if (chuaCat) ghi("21", "TRỞ VỀ", "green", "Ngừng bơm trước khi hết thời gian trễ, rơ le trở về", Date.now() - m.t0)
+    if (m.fault) ghi("Người học", "XÓA SỰ CỐ", "grey", "Giả định sự cố đã được loại trừ", Date.now() - m.t0)
+    else ghi("Hợp bộ thí nghiệm", "THÔI BƠM", "blue", "Ngừng bơm dòng, áp", Date.now() - m.t0)
+    if (chuaCat) ghi("21", "TRỞ VỀ", "green", "Mất dòng, áp trước khi hết thời gian trễ, rơ le trở về", Date.now() - m.t0)
   }
   const nhap = (k: "I" | "U" | "goc", t: string) => {
     const x = parseFloat(t.replace(",", "."))
@@ -218,7 +254,10 @@ export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV
             <SoDo mo={m.mo} vung={{ g: false, t: false, gt: false }} dong={dong} dv={dvA} suCo={m.fault?.id ?? null} onSuCo={chonSuCo} bv21 />
           </CardContent>
           <CardContent className="space-y-2 border-t px-4 py-3">
-            <h3 className="text-[16px] font-semibold">Chọn điểm sự cố</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[16px] font-semibold">Chọn điểm sự cố</h3>
+              <NutCheDo tatCa={tatCa} onDoi={(v) => { onTatCa(v); lamLai() }} ten="21" />
+            </div>
             <div className="space-y-1">
               {FAULTS.map((f) => {
                 const vv = vung21(s21, Z_SC[f.id].m)
@@ -275,7 +314,7 @@ export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV
                     </label>
                   ))}
                   <div className="ml-auto flex gap-2">
-                    {m.dangBom && <Button size="sm" variant="outline" onClick={thoi}>Thôi</Button>}
+                    {m.dangBom && <Button size="sm" variant="outline" onClick={thoi}>{m.fault ? "Xóa sự cố" : "Thôi"}</Button>}
                     <Button size="sm" disabled={m.dangBom || m.I <= 0} onClick={bom}>Bơm</Button>
                   </div>
                 </div>
@@ -297,7 +336,10 @@ export function Trang21({ ts, s21, onDoiBV }: { ts: TriSo; s21: TriSo21; onDoiBV
                   </div>
                 )}
               </section>
-              {m.fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{m.fault.id}. {m.fault.ten}.</b> Bảo vệ 21 lấy dòng ở CT trung tính, áp ở TU9H1, tính tổng trở Z = U ÷ I. Sự cố này cho {dv.D(m.z!.m)}, {vung21(s21, m.z!.m).v2 ? "nằm trong vùng nên 21 khởi động; nhưng bảo vệ chính cắt nhanh hơn nhiều so với thời gian trễ 2 s, nên 21 trở về." : "nằm ngoài vùng nên 21 không khởi động."}</p>}
+              {m.fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{m.fault.id}. {m.fault.ten}.</b> Bảo vệ 21 lấy dòng ở CT trung tính, áp ở TU9H1, tính tổng trở Z = U ÷ I. Sự cố này cho {dv.D(m.z!.m)}, {!vung21(s21, m.z!.m).v2 ? "nằm ngoài vùng nên 21 không khởi động."
+                : tatCa ? "nằm trong vùng nên 21 khởi động; nhưng bảo vệ chính cắt nhanh hơn nhiều so với thời gian trễ 2 s, nên 21 trở về."
+                : m.fault.id === "5" ? "nằm trong vùng 1 và vùng 2. Chỉ xét 21 (coi như bảo vệ đường dây không làm việc): sau 2,0 s vùng 1 cắt MC 271, MC 273, máy phát tách khỏi chỗ sự cố nên vùng 2 trở về, tổ máy vẫn chạy."
+                : "nằm trong vùng. Chỉ xét 21 (coi như bảo vệ chính không làm việc): 21 đếm hết thời gian trễ rồi cắt, vùng 1 cắt phía 220 kV, vùng 2 cắt MC 901, FCB và dừng máy."}</p>}
             </TabsContent>
 
             <TabsContent value="ann" className="space-y-3 p-4">

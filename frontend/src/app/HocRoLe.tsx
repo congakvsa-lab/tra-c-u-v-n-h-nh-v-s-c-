@@ -18,8 +18,8 @@ import {
   type DV, type DonVi, type Fault, type KQ3, type RL, type SoBV, type TriSo,
 } from "./roLe87"
 import { DoThi, ROA, SoDo, ThuTuNghich, VecTo, type DongCT } from "./HocRoLeHinh"
-import { Trang21 } from "./HocRoLe21"
-import { MAC_DINH_21 } from "./roLe21"
+import { NutCheDo, Trang21 } from "./HocRoLe21"
+import { MAC_DINH_21, T_XOA_DZ, Z_SC, vung21 } from "./roLe21"
 
 /** Giao diện mẫu (mở bằng bấm đúp, không có máy chủ): dùng trị số nạp sẵn */
 const MAU_TS: TriSo = { g: { idmin: 0.2, e1: 0.5, e2: 3, s2: 0.3, s3: 0.8, unr: 10 }, t: { idmin: 0.5, e1: 1.25, e2: 3, s2: 0.5, s3: 0.8, unr: 6 }, ben15: { inPrim: 7331.4, ct: 10000 }, ben220: { inPrim: 502, ct: 1200 }, nguon: "mẫu" }
@@ -54,6 +54,7 @@ export function HocRoLe() {
   const [ts, setTs] = useState<TriSo | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
   const [bv, setBv] = useState("g")
+  const [tatCa, setTatCa] = useState(false)
   const tai = useCallback(() => {
     setLoi(null)
     if (import.meta.env.MODE === "mockup") { setTs(MAU_TS); return }
@@ -67,11 +68,11 @@ export function HocRoLe() {
     </Alert>
   )
   if (!ts) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
-  if (bv === "21") return <Trang21 ts={ts} s21={MAC_DINH_21} onDoiBV={setBv} />
-  return <TrangHoc key={bv} ts={ts} rl0={bv as RL} onDoiBV={setBv} />
+  if (bv === "21") return <Trang21 ts={ts} s21={MAC_DINH_21} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
+  return <TrangHoc key={bv} ts={ts} rl0={bv as RL} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
 }
 
-function TrangHoc({ ts, rl0, onDoiBV }: { ts: TriSo; rl0: RL; onDoiBV: (id: string) => void }) {
+function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const ref = useRef<M>({
     S: chep(ts), fault: null, k: 1, diem: null, ack: false, lampTest: false, lock86: false, mo: new Set(), kq: null,
@@ -85,6 +86,7 @@ function TrangHoc({ ts, rl0, onDoiBV }: { ts: TriSo; rl0: RL; onDoiBV: (id: stri
   const thuCap = donVi("th", ts)
   const SR = () => m.S[m.rl]
   const tenRL = () => (m.rl === "g" ? "87G" : "87T")
+  const tenNhom = () => (m.rl === "g" ? "87G" : "87T / 87GT")
   const r = m.fault ? tinhSuCo(m.S, m.fault, m.k) : null
   const lastT = () => (m.events.length ? m.events[m.events.length - 1].t + 1 : 0)
   const ghi = (src: string, ev: string, cls: Cls, det: string) => { m.events.push({ t: lastT(), src, ev, cls, det }); ve() }
@@ -92,12 +94,12 @@ function TrangHoc({ ts, rl0, onDoiBV }: { ts: TriSo; rl0: RL; onDoiBV: (id: stri
   /* ---------- Diễn biến ---------- */
   const dungPhat = () => { hen.current.forEach(clearTimeout); hen.current = [] }
   const moi = () => { dungPhat(); m.lock86 = false; m.mo = new Set(); m.ack = false; m.events = []; m.lampsOn = new Set(); m.kq = null }
-  const lenhCat = (ds: Ev[], k: KQ3, t0: number) => {
+  const lenhCat = (ds: Ev[], k: KQ3, t0: number, khongCat = "Không bảo vệ so lệch nào tác động, các máy cắt vẫn đóng") => {
     const cat: string[] = []; let dau: number | null = null
     ;([[k.g, "g"], [k.tr, "t"], [k.gt, "t"]] as const).forEach(([j, l]) => {
       if (j.trip) { dau = dau == null ? j.t : Math.min(dau, j.t); CAT[l].forEach((b) => { if (!cat.includes(b)) cat.push(b) }) }
     })
-    if (dau == null) { ds.push({ t: t0 + 40, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: "Không bảo vệ so lệch nào tác động, các máy cắt vẫn đóng" }); return }
+    if (dau == null) { ds.push({ t: t0 + 40, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: khongCat }); return }
     const t1: number = dau
     ds.push({ t: t1 + 2, src: "86", ev: "KHÓA", cls: "red", det: "Rơ le khóa 86 tác động, phát lệnh cắt: " + cat.map((b) => TENMC[b]).join(", "),
       act: () => { m.lock86 = true; LAMPS.forEach((L) => { if (L.on(k)) m.lampsOn.add(L.k) }) } })
@@ -113,17 +115,32 @@ function TrangHoc({ ts, rl0, onDoiBV }: { ts: TriSo; rl0: RL; onDoiBV: (id: stri
   }
   const chonSuCo = (f: Fault) => {
     moi(); m.fault = f; m.diem = null; m.dangBom = false; m.cheDo = "sc"
-    const kq = tinhSuCo(m.S, f, m.k); m.kq = kq
-    // Hiện đặc tính của bảo vệ tác động: 87G cắt thì xem 87G, chỉ 87T/87GT cắt thì xem 87T/87GT
-    m.rl = kq.g.trip ? "g" : kq.tr.trip || kq.gt.trip ? "t" : "g"
-    const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: `${f.ten} (mức dòng ${fmt(m.k, 1)}×)` }]
-    ;([["87G", kq.g], ["87T", kq.tr], ["87GT", kq.gt]] as const).forEach(([n, j]) => {
+    const kq0 = tinhSuCo(m.S, f, m.k)
+    // Chỉ bảo vệ đang chọn: các bảo vệ khác coi như không có
+    const tat = <T extends { trip: boolean }>(j: T): T => ({ ...j, trip: false })
+    const kq = tatCa ? kq0 : m.rl === "g" ? { ...kq0, tr: tat(kq0.tr), gt: tat(kq0.gt) } : { ...kq0, g: tat(kq0.g) }
+    m.kq = kq
+    // Tất cả bảo vệ: hiện đặc tính của bảo vệ tác động (87G cắt thì xem 87G, chỉ 87T/87GT cắt thì xem 87T/87GT)
+    if (tatCa) m.rl = kq.g.trip ? "g" : kq.tr.trip || kq.gt.trip ? "t" : "g"
+    const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: `${f.ten} (mức dòng ${fmt(m.k, 1)}×)${tatCa ? "" : " · chỉ xét " + tenNhom()}` }]
+    ;([["87G", kq.g], ["87T", kq.tr], ["87GT", kq.gt]] as const).filter(([n]) => tatCa || (m.rl === "g") === (n === "87G")).forEach(([n, j]) => {
       if (j.trip) {
         ds.push({ t: 5, src: n, ev: "KHỞI ĐỘNG", cls: "amber", det: (d) => `Id = ${d.D(j.id)} > ngưỡng ${d.D(j.lim)}` })
         ds.push({ t: j.t, src: n, ev: "CẮT", cls: "red", det: j.kind === "unr" ? "Cắt không hãm (Id ≥ ngưỡng cắt nhanh)" : "Cắt có hãm (điểm làm việc trong vùng cắt)" })
       } else ds.push({ t: 5, src: n, ev: "KHÔNG TÁC ĐỘNG", cls: "grey", det: (d) => `Id = ${d.D(j.id)} ≤ ngưỡng ${d.D(j.lim)}` })
     })
-    lenhCat(ds, kq, 0); phat(ds)
+    if (tatCa) {
+      // Các bảo vệ khác cùng làm việc: bảo vệ đường dây (sự cố 5) và 21 dự phòng
+      const catDau = ([kq.g, kq.tr, kq.gt].filter((j) => j.trip).map((j) => j.t))
+      if (f.id === "5") ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Bảo vệ đường dây cắt sự cố trên đường dây (thời gian minh họa)" })
+      const xoa = catDau.length ? Math.min(...catDau) + 80 : f.id === "5" ? T_XOA_DZ + 60 : null
+      const z = Z_SC[f.id], v = vung21(MAC_DINH_21, z.m)
+      if (v.v2) {
+        ds.push({ t: 6, src: "21", ev: "KHỞI ĐỘNG", cls: "amber", det: `|Z| = ${fmt(z.m, 3)} Ω sơ cấp, trong ${v.v1 ? "vùng 1 và vùng 2" : "vùng 2"}` })
+        if (xoa != null) ds.push({ t: xoa + 5, src: "21", ev: "TRỞ VỀ", cls: "green", det: "Sự cố đã được bảo vệ chính cắt trước khi hết thời gian trễ; 21 là bảo vệ dự phòng" })
+      }
+    }
+    lenhCat(ds, kq, 0, tatCa ? undefined : tenNhom() + " không tác động, các máy cắt vẫn đóng (chỉ xét " + tenNhom() + ")"); phat(ds)
   }
 
   /* ---------- Bơm dòng thử ---------- */
@@ -242,18 +259,22 @@ function TrangHoc({ ts, rl0, onDoiBV }: { ts: TriSo; rl0: RL; onDoiBV: (id: stri
             <SoDo mo={m.mo} vung={vung} dong={dong} dv={dv} suCo={m.fault?.id ?? null} onSuCo={chonSuCo} />
           </CardContent>
           <CardContent className="space-y-2 border-t px-4 py-3">
-            <h3 className="text-[16px] font-semibold">Chọn điểm sự cố</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[16px] font-semibold">Chọn điểm sự cố</h3>
+              <NutCheDo tatCa={tatCa} onDoi={(v) => { onTatCa(v); lamLai() }} ten={tenNhom()} />
+            </div>
             <div className="space-y-1">
               {FAULTS.map((f) => {
                 const kq = tinhSuCo(m.S, f, m.k)
-                const cat = ([["87G", kq.g.trip, Z_MAU.g], ["87T", kq.tr.trip, Z_MAU.t], ["87GT", kq.gt.trip, Z_MAU.gt]] as const).filter((x) => x[1])
+                const cat = ([["87G", kq.g.trip, Z_MAU.g], ["87T", kq.tr.trip, Z_MAU.t], ["87GT", kq.gt.trip, Z_MAU.gt]] as const)
+                  .filter((x) => x[1] && (tatCa || (m.rl === "g") === (x[0] === "87G")))
                 return (
                   <button key={f.id} type="button" onClick={() => chonSuCo(f)}
                     className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.fault?.id === f.id && "border-red-600 bg-red-50")}>
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
                     <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                     {cat.length ? cat.map(([t, , c]) => <span key={t} className="rounded px-1.5 py-0.5 text-[12px] font-semibold" style={{ color: c, background: c + "1A" }}>{t}</span>)
-                      : <span className="text-[12px] text-muted-foreground">không bảo vệ nào cắt</span>}
+                      : <span className="text-[12px] text-muted-foreground">{tatCa ? "không bảo vệ so lệch nào cắt" : tenNhom() + " không cắt"}</span>}
                   </button>
                 )
               })}
