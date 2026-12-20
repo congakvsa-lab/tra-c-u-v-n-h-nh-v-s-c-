@@ -8,12 +8,12 @@ const Z87G = "#2563EB", Z87T = "#0D9488", Z87GT = "#9333EA"
 const LINE = "#334155", XAM = "#64748B"
 
 /** Biến dòng: 2 vòng tròn nhỏ (bán kính 6) nằm trên đường dây, mọi CT cùng cỡ */
-function CT({ x, y, lbl }: { x: number; y: number; lbl?: string }) {
+function CT({ x, y, lbl, mau = XANH_CT }: { x: number; y: number; lbl?: string; mau?: string }) {
   return (
     <g>
       <line x1={x} y1={y - 12} x2={x} y2={y + 12} stroke={LINE} strokeWidth={2} />
-      <circle cx={x} cy={y - 5} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} />
-      <circle cx={x} cy={y + 5} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} />
+      <circle cx={x} cy={y - 5} r={6} fill="none" stroke={mau} strokeWidth={1.8} />
+      <circle cx={x} cy={y + 5} r={6} fill="none" stroke={mau} strokeWidth={1.8} />
       {lbl && <text x={x + 13} y={y + 4} fontSize={12} fill={XAM} stroke="#fff" strokeWidth={4} paintOrder="stroke">{lbl}</text>}
     </g>
   )
@@ -62,11 +62,12 @@ export type DongCT = { tt?: DongMot; dc87g?: DongMot; dc87t?: DongMot; h271?: Do
 /* Toạ độ: trục chính X, nhánh tự dùng (TD91) ở X + 180, nhánh kích từ ở X + 170.
    Ranh giới vùng bảo vệ đi xuyên qua đúng các CT của vùng đó. */
 const X = 230, NH = 410, KT = 400, F1 = 150, F2 = 370
-const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
+const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, tu: 368, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
+export const CAM21 = "#EA580C"
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
-  suCo: string | null; onSuCo: (f: Fault) => void
+  suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
 }) {
   const dungMF = mo.has("901")
   const ln = (x1: number, y1: number, x2: number, y2: number, w = 2, c = LINE) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} />
@@ -76,13 +77,15 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
     <path d={d} fill={cat ? mau : "none"} fillOpacity={cat ? 0.06 : 0} stroke={mau} strokeDasharray="6 4" strokeWidth={1.5} />
   return (
     <svg viewBox="0 -72 560 712" className="h-auto w-full" role="img" aria-label="Sơ đồ một sợi khối H1 – T1 và vùng bảo vệ">
-      {/* Vùng bảo vệ: đường gấp khúc qua các CT */}
+      {/* Vùng bảo vệ: đường gấp khúc qua các CT (bảo vệ 21 đo tổng trở nên không vẽ vùng) */}
+      {!bv21 && <>
       {vungPath(`M44 40 H486 V289 H352 V405 H452 V529 H44 Z`, Z87GT, vung.gt)}
-      {vungPath(`M70 22 H478 V281 H344 V390 H70 Z`, Z87T, vung.t)}
-      {vungPath(`M110 300 H336 V398 H434 V521 H110 Z`, Z87G, vung.g)}
-      <TenVung x={74} y={387} chu="87T" mau={Z87T} />
-      <TenVung x={114} y={518} chu="87G" mau={Z87G} />
-      <TenVung x={48} y={526} chu="87GT" mau={Z87GT} />
+        {vungPath(`M70 22 H478 V281 H344 V390 H70 Z`, Z87T, vung.t)}
+        {vungPath(`M110 300 H336 V398 H434 V521 H110 Z`, Z87G, vung.g)}
+        <TenVung x={74} y={387} chu="87T" mau={Z87T} />
+        <TenVung x={114} y={518} chu="87G" mau={Z87G} />
+        <TenVung x={48} y={526} chu="87GT" mau={Z87GT} />
+      </>}
 
       {/* Thanh cái C21 và hai ngăn lộ 271, 273 */}
       {ln(130, Y.bus, 400, Y.bus, 4)}
@@ -141,6 +144,11 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
       <MayCat x={X} y={Y.mc901} mo={mo.has("901")} lbl="MC 901" />
       {ln(X, Y.mc901 + 13, X, Y.ct2 - 12)}
       {/* CT thứ 2 từ dưới lên (dưới MC 901): phía 15,75 kV của 87T */}
+      {/* TU9H1: phía máy phát của MC 901, cấp áp cho 21 */}
+      {ln(X, Y.tu, X - 56, Y.tu, 2, bv21 ? CAM21 : LINE)}
+      <circle cx={X - 63} cy={Y.tu} r={7} fill="#fff" stroke={bv21 ? CAM21 : LINE} strokeWidth={1.6} />
+      <circle cx={X - 74} cy={Y.tu} r={7} fill="#fff" stroke={bv21 ? CAM21 : LINE} strokeWidth={1.6} />
+      <text x={X - 86} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>TU9H1{bv21 ? " · áp vào 21" : ""}</text>
       <CT x={X} y={Y.ct2} lbl="TI 87T · 10000/1" />
       {ln(X, Y.ct2 + 12, X, Y.mf - 26)}
 
@@ -151,8 +159,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo }: {
       <text x={X + 34} y={Y.mf - 4} fontSize={12} fill={XAM}>170 MW</text>
       <text x={X + 34} y={Y.mf + 10} fontSize={12} fill={XAM}>15,75 kV</text>
       {ln(X, Y.mf + 26, X, Y.tt - 12)}
-      <CT x={X} y={Y.tt} />
-      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={XAM}>TI trung tính · 10000/1</text>
+      <CT x={X} y={Y.tt} mau={bv21 ? CAM21 : XANH_CT} />
+      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={bv21 ? CAM21 : XAM} fontWeight={bv21 ? 700 : 400}>TI trung tính · 10000/1{bv21 ? " · dòng vào 21" : ""}</text>
 
       {/* Trung tính máy phát nối đất qua MBA nối đất trung tính (NGT) và điện trở */}
       {ln(X, Y.tt + 12, X, 561)}

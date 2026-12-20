@@ -79,7 +79,8 @@ export const BV: { id: string; ten: string; moTa: string; co: boolean }[] = [
   { id: "t", ten: "87T / 87GT", moTa: "So lệch MBA T1", co: true },
   { id: "64S", ten: "64S", moTa: "Chạm đất stato", co: false },
   { id: "40", ten: "40", moTa: "Mất kích từ", co: false },
-  { id: "21", ten: "21", moTa: "Khoảng cách", co: false },
+  // 21 (GĐ15): đang ở bước duyệt, chỉ hiện trong giao diện mẫu
+  { id: "21", ten: "21", moTa: "Khoảng cách", co: import.meta.env.MODE === "mockup" },
 ]
 
 export const LAMPS: { k: string; t: string; on: (k: KQ3) => boolean; amber?: boolean }[] = [

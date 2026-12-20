@@ -18,6 +18,11 @@ import {
   type DV, type DonVi, type Fault, type KQ3, type RL, type SoBV, type TriSo,
 } from "./roLe87"
 import { DoThi, ROA, SoDo, ThuTuNghich, VecTo, type DongCT } from "./HocRoLeHinh"
+import { Trang21 } from "./HocRoLe21"
+import { MAC_DINH_21 } from "./roLe21"
+
+/** Giao diện mẫu (mở bằng bấm đúp, không có máy chủ): dùng trị số nạp sẵn */
+const MAU_TS: TriSo = { g: { idmin: 0.2, e1: 0.5, e2: 3, s2: 0.3, s3: 0.8, unr: 10 }, t: { idmin: 0.5, e1: 1.25, e2: 3, s2: 0.5, s3: 0.8, unr: 6 }, ben15: { inPrim: 7331.4, ct: 10000 }, ben220: { inPrim: 502, ct: 1200 }, nguon: "mẫu" }
 
 type Cls = "redsolid" | "red" | "amber" | "green" | "grey" | "blue"
 const MAU: Record<Cls, string> = {
@@ -48,8 +53,10 @@ const NHAN_SO_GON: [keyof SoBV, string][] = [["idmin", "IdMin"], ["e1", "Hết �
 export function HocRoLe() {
   const [ts, setTs] = useState<TriSo | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
+  const [bv, setBv] = useState("g")
   const tai = useCallback(() => {
     setLoi(null)
+    if (import.meta.env.MODE === "mockup") { setTs(MAU_TS); return }
     api<TriSo>("/hoc-ro-le/tri-so").then(setTs).catch((e: Error) => setLoi(e.message))
   }, [])
   useEffect(tai, [tai])
@@ -60,14 +67,15 @@ export function HocRoLe() {
     </Alert>
   )
   if (!ts) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
-  return <TrangHoc ts={ts} />
+  if (bv === "21") return <Trang21 ts={ts} s21={MAC_DINH_21} onDoiBV={setBv} />
+  return <TrangHoc key={bv} ts={ts} rl0={bv as RL} onDoiBV={setBv} />
 }
 
-function TrangHoc({ ts }: { ts: TriSo }) {
+function TrangHoc({ ts, rl0, onDoiBV }: { ts: TriSo; rl0: RL; onDoiBV: (id: string) => void }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const ref = useRef<M>({
     S: chep(ts), fault: null, k: 1, diem: null, ack: false, lampTest: false, lock86: false, mo: new Set(), kq: null,
-    rl: "g", dv: "pu", events: [], lampsOn: new Set(), dangBom: false, cheDo: "sc", locLog: "all", a: 1, b: 1, huong: 180,
+    rl: rl0, dv: "pu", events: [], lampsOn: new Set(), dangBom: false, cheDo: "sc", locLog: "all", a: 1, b: 1, huong: 180,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -201,7 +209,7 @@ function TrangHoc({ ts }: { ts: TriSo }) {
         <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           <span className="text-[13px] text-muted-foreground">Bảo vệ:</span>
           {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => chonRL(b.id as RL)}>
+            <Button key={b.id} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "21" ? onDoiBV("21") : chonRL(b.id as RL))}>
               <b>{b.ten}</b> · {b.moTa}
             </Button>
           ))}

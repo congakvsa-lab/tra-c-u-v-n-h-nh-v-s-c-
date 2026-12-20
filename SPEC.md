@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -62,6 +62,16 @@ Menu ĐÀO TẠO → **Mô phỏng làm việc → Rơ le** (mục cha mở ra c
 - F46. Thanh chọn bảo vệ trên cùng: 87G · So lệch máy phát; 87T / 87GT · So lệch MBA T1; các ô mờ "sắp có" (ví dụ 64S chạm đất stato, 40 mất kích từ, 21 khoảng cách) để thêm bảo vệ khác về sau, mỗi bảo vệ là một giai đoạn riêng, không phải làm lại màn hình.
 - F47. Biên soạn (cần PIN) → thẻ "Rơ le": sửa trị số chỉnh định thật của 87G và 87T / 87GT (IdMin, hết đoạn 1, hết đoạn 2, độ dốc đoạn 2, độ dốc đoạn 3, cắt không hãm), dòng định mức, tỉ số CT, ghi nguồn. Trang Học rơ le lấy số từ đây; nút "Về số chỉnh định thật" trả về số này.
 
+### Bảo vệ khoảng cách 21 (GĐ15 – Đồng Nai 4, số liệu người dùng cung cấp 20/12/2026)
+Cùng trang Mô phỏng làm việc → Rơ le. Chỉ học trực quan như GĐ14. Dùng **số đo thực tế** trong biên bản thí nghiệm (người dùng chọn, vì chỉnh định có thể đã được cài lại); phiếu chỉnh định ghi vùng pha – pha khác (ZPP 0,005 Ω, ZREV 0,2 Ω, 85°, 2 s) nên ghi chú "phiếu cần cập nhật".
+- F48. Thanh chọn bảo vệ có thêm nút **21 · Khoảng cách**. Chọn 21: tiêu đề trang đổi thành "Bảo vệ khoảng cách"; ô Đơn vị đổi thành Ω sơ cấp / Ω thứ cấp (Ω thứ cấp = Ω sơ cấp × 69,84, do CT 10000/1 và TU 15750/110); "Sắp có" còn 64S, 40.
+- F49. Sơ đồ vẽ thêm **TU9H1** (phía máy phát của MC 901, giữa TI 87T và MC 901). Khi chọn 21: CT trung tính và TU9H1 tô cam, ghi "dòng vào 21" và "áp vào 21"; không vẽ vùng 87.
+- F50. Thẻ **Đặc tính** đổi thành mặt phẳng tổng trở R–X: hai vòng tròn tâm ở gốc (không hướng), Vùng 1 bán kính 0,2 Ω sơ cấp (13,97 Ω thứ cấp), Vùng 2 bán kính 0,26 Ω sơ cấp (18,16 Ω thứ cấp); ghi nửa trên là phía lưới, nửa dưới là phía máy phát; vẽ đoạn tổng trở MBA T1 (0,161 Ω, 85°); chấm vàng là tổng trở đo được, kéo được để khám phá. Hàng trên đồ thị ghi vùng (Trong vùng 1 / Trong vùng 2 / Ngoài vùng), |Z|, góc, R, X.
+- F51. Năm điểm sự cố dùng lại của GĐ14. Mỗi điểm có tổng trở 21 nhìn thấy (ước lượng, sơ cấp): ① 0,085 Ω ∠−90° (phía máy phát), ② 1,07 Ω ∠32° (gần như tải), ③ gần 0, ④ 0,08 Ω ∠85°, ⑤ 0,161 Ω ∠85°. Bấm điểm sự cố: 21 KHỞI ĐỘNG vùng nào nó nằm trong; 87 hoặc bảo vệ đường dây cắt trước (87 theo GĐ14; sự cố ⑤ do bảo vệ đường dây cắt ở 100 ms, minh họa), dòng mất nên 21 TRỞ VỀ trước khi hết thời gian trễ; nhật ký ghi rõ "21 là bảo vệ dự phòng".
+- F52. Bơm thử giống hợp bộ thí nghiệm (phía thứ cấp): ô dòng (A), ô áp (V), ô góc (°) giữa áp và dòng; Z = U ÷ I ∠góc; chấm xem trước chạy trên R–X khi gõ. Sáu nút điểm biên bản: Vùng 1 (13,97 V) và Vùng 2 (18,16 V), mỗi vùng 0°, +90°, −90°, bơm 1 A, kèm số đo thật bên cạnh (14,00 V · 2,02 s; 18,20 V · 2,52 s). Bấm **Bơm**: rơ le khởi động, thanh đếm thời gian chạy thật; |Z| ≤ bán kính vùng 1 thì sau 2,0 s cắt MC 271 + MC 273; |Z| ≤ bán kính vùng 2 thì sau 2,5 s cắt MC 901 + FCB + dừng máy. Bấm **Thôi** trước khi hết giờ thì rơ le trở về, không cắt.
+- F53. Thẻ Tín hiệu khi chọn 21: U1 RJ1A 21G ACTION, U1 RJ1B 21G ACTION, U1 ELECTRIC TRIP, GCB TRIP, FIELD CB TRIP, SHUT DOWN, MC 271 / 273 TRIP; xác nhận, giải trừ, đóng lại như GĐ14. Thẻ Trị số ghi bảng hai vùng (tầm với, góc, thời gian, cắt), số theo phiếu chỉnh định để so, và dòng "Vùng 2 theo biên bản thí nghiệm, phiếu chỉnh định cần cập nhật".
+- F54. Biên soạn → Rơ le có thêm phần 21: bán kính vùng 1, vùng 2 (Ω sơ cấp), thời gian trễ vùng 1, vùng 2 (s), hệ số quy đổi (69,84), tổng trở MBA T1 và Xd" máy phát (Ω), ghi nguồn. Trang mô phỏng lấy số từ đây.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -121,6 +131,7 @@ Menu ĐÀO TẠO → **Mô phỏng làm việc → Rơ le** (mục cha mở ra c
 | Lịch ôn (GĐ12) | Người tập, kịch bản, ngày hẹn, số lần đạt liên tiếp | Có | Chỉ tính lượt Luyện |
 | Cài đặt chấm điểm 7 bước (GĐ12) | Kiểm tra, Nguyên nhân, Hành động, Thời gian, mức đạt, trừ khi làm hành động không thuộc nguyên nhân, trừ khi thao tác sơ đồ sai | Có | Mặc định 20, 20, 40, 20, đạt 80, trừ 5, trừ 10 |
 | Trị số rơ le (GĐ14) | Bảo vệ (87G, 87T/87GT), IdMin, hết đoạn 1, hết đoạn 2, độ dốc 2, độ dốc 3, cắt không hãm (× In), dòng định mức sơ cấp mỗi phía, tỉ số CT mỗi phía, nguồn | Có | Nạp sẵn: 87G 0,2 / 0,5 / 3,0 / 30% / 80% / 10; 87T, 87GT 0,5 / 1,25 / 3,0 / 50% / 80% / 6; 15,75 kV: 7.331,4 A, CT 10000/1; 220 kV: 502 A, CT 1200/1; nguồn: phiếu chỉnh định, biên bản thí nghiệm RJ1A, RJ1B 16/02/2012 |
+| Trị số rơ le 21 (GĐ15) | Bán kính vùng 1, vùng 2 (Ω sơ cấp), thời gian trễ vùng 1, vùng 2 (s), hệ số quy đổi sơ cấp → thứ cấp, tổng trở T1 (Ω), Xd" máy phát (Ω), nguồn | Có | Nạp sẵn: 0,2 / 0,26 Ω; 2,0 / 2,5 s; 69,84; T1 0,161 Ω (uk 13 %); máy phát 0,223 Ω (Xd" 0,1799); nguồn: biên bản thí nghiệm 21 H1, H2 |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -141,7 +152,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M10. **Hỏi đáp** (GĐ9; nút tròn góc dưới phải ở mọi trang): khung chat trượt ra bên phải (trên điện thoại chiếm cả màn hình). Trên cùng: tiêu đề "Hỏi đáp", số câu còn lại hôm nay, nút "Cuộc mới", nút đóng. Giữa: các tin nhắn; câu trả lời có danh sách nguồn bấm được. Dưới: ô gõ câu hỏi, nút Gửi, dòng nhắc đối chiếu nguồn. Khi trống hiện 3–4 câu gợi ý bấm được.
 - M11. **Tín hiệu tổ máy** (menu TÀI LIỆU → Tín hiệu tổ máy → nhà máy → loại tín hiệu): tiêu đề (ví dụ "Tín hiệu ready – Nhà máy Đồng Nai 3"), dòng nguồn tài liệu, ô tìm; bảng 5 cột (thêm cột Mã khi tài liệu có); thanh tiêu đề, ô tìm và hàng tiêu đề cột dính ở trên khi cuộn; chữ thân bảng nhỏ, dòng gọn để thấy nhiều tín hiệu; chỉ cột Tín hiệu đáp ứng in đậm; cột Vị trí làm: phần tủ (lặp lại) màu xám, phần thay đổi (terminal, chân) màu đậm, các chi tiết nối bằng " · " trên cùng dòng; hai dòng "Alarm/Trip thì tách chân số … ở đồng hồ" hiện gọn "tách chân ở đồng hồ: Alarm 4-5 · Trip 6-7" (dữ liệu gốc giữ nguyên); cột Mã là ô nền nhạt chữ đều nét, bấm để chép mã. Rê chuột qua dòng thì dòng tô nền xanh nhạt; khi tìm, chỗ trùng từ khóa được tô vàng và dòng nguồn ghi số kết quả, ví dụ "17 / 118 tín hiệu".
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
-- M12. **Học rơ le 87G** (menu ĐÀO TẠO → Mô phỏng làm việc → Rơ le, tiêu đề "Bảo vệ so lệch", dưới Sát hạch): giữ đúng bố cục bản xem thử `docs/xem-thu-hoc-role-87g.html`: trên cùng thanh chọn bảo vệ và đơn vị; dải diễn biến thời gian (chỉ hiện khi có sự cố); cột trái giữ cố định khi cuộn: sơ đồ một sợi, "Chọn điểm sự cố" (5 dòng gọn, mỗi dòng có nhãn màu các bảo vệ sẽ cắt), thanh mức dòng, Xóa; cột phải các thẻ F42, dưới đồ thị Đặc tính là khung "Tạo điểm làm việc" (chuyển giữa Sự cố trên sơ đồ / Bơm dòng thử) và khung "Trị số chỉnh định" mặc định đóng (lưới 3 cột, đơn vị trong ô, độ dốc ghi %, ô đã sửa có chấm vàng); dưới cùng nhật ký sự kiện. Màu, chữ theo DESIGN.md; nằm trong khung chung của ứng dụng.
+- M12. **Học rơ le 87G** (menu ĐÀO TẠO → Mô phỏng làm việc → Rơ le, tiêu đề "Bảo vệ so lệch", dưới Sát hạch): giữ đúng bố cục bản xem thử `docs/xem-thu-hoc-role-87g.html`: trên cùng thanh chọn bảo vệ và đơn vị; dải diễn biến thời gian (chỉ hiện khi có sự cố); cột trái giữ cố định khi cuộn: sơ đồ một sợi, "Chọn điểm sự cố" (5 dòng gọn, mỗi dòng có nhãn màu các bảo vệ sẽ cắt), thanh mức dòng, Xóa; cột phải các thẻ F42, dưới đồ thị Đặc tính là khung "Tạo điểm làm việc" (chuyển giữa Sự cố trên sơ đồ / Bơm dòng thử) và khung "Trị số chỉnh định" mặc định đóng (lưới 3 cột, đơn vị trong ô, độ dốc ghi %, ô đã sửa có chấm vàng); dưới cùng nhật ký sự kiện. Màu, chữ theo DESIGN.md; nằm trong khung chung của ứng dụng. (GĐ15) Chọn 21 thì cùng bố cục: thẻ Đặc tính là mặt phẳng R–X, khung "Tạo điểm làm việc" là bơm dòng, áp, góc kiểu hợp bộ thí nghiệm có sáu nút điểm biên bản và thanh đếm thời gian; thẻ Véc tơ và Thứ tự nghịch ẩn.
 
 ## Quy tắc kiểm tra
 - R1 (`khong_co_nguon`). Một dòng do AI soạn mà đoạn nguyên văn của nó không tìm thấy trong chữ của các trang được trích (so sánh bỏ qua khoảng trắng, xuống dòng và tiêu đề trang) thì đánh dấu **"Không thấy trong bản gốc"**.
@@ -173,6 +184,10 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ15) Tổng trở 21 nhìn thấy ở 5 điểm sự cố là số ước lượng từ uk T1 13 % và Xd" 0,1799 để thấy nguyên lý, không phải tính ngắn mạch.
+- (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
+- (GĐ15) Vùng 1 cắt MC 271 + MC 273 (theo biên bản thử: 11CB + 21CB). Giả định vùng 1 cũng làm sáng đèn U1 ELECTRIC TRIP và RJ1A 21G ACTION; vùng 2 sáng RJ1B 21G ACTION.
+- (GĐ15) Biên bản chỉ thử vòng pha – đất (A-N, B-N, C-N). Mô phỏng coi vòng pha – pha có cùng bán kính.
 - (GĐ8) Biên bản chỉ ghi "cô lập MC X" (không ghi tên dao): AI diễn ra thành mở hai dao cách ly hai phía MC X, rồi đóng hai dao tiếp địa hai phía MC X (như kịch bản 50BF đã xác nhận), tô vàng để người soạn kiểm tra. Áp dụng cho mọi máy cắt 271–274.
 - Muốn dùng không mạng trên điện thoại thì địa chỉ ứng dụng phải là địa chỉ bảo mật (https). Trong mạng nội bộ, việc này cần bộ phận IT cấp chứng chỉ, hoặc cài một chứng chỉ tự tạo lên từng điện thoại một lần. Xem Ghi chú kỹ thuật.
 - Mô phỏng: trường hợp 3.2 (relay áp lực SF6 làm việc không chính xác) có hai nhánh tùy kết quả PXSC xử lý, nên chưa đưa vào kịch bản mẫu; người soạn thêm ở GĐ6.
@@ -309,6 +324,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C75. (GĐ14) Đồ thị 87G: trục dọc tới 12, vạch cắt không hãm ở 10; chọn 87T thì trục dọc tới 8, vạch ở 6 (trục dọc luôn cao hơn ngưỡng cắt không hãm 2 đơn vị, tối đa 12). Sửa thử cắt không hãm 87G thành 8: ô viền cam, vạch xuống 8, trục dọc còn 10; bấm "Về số chỉnh định thật" (hoặc tải lại trang) thì về 10.
 - [ ] C76. (GĐ14) Sau sự cố 1, nút lọc nhật ký "86 và máy cắt" ghi 7, bấm vào chỉ còn 7 dòng (KHÓA, 5 dòng MỞ, SHUT DOWN), số đếm ghi "7 / 13". Đổi đơn vị sang Ampe sơ cấp: dòng chi tiết KHỞI ĐỘNG đổi sang ampe.
 - [ ] C77. (GĐ14) Biên soạn → Rơ le (có PIN): sửa IdMin 87G thành 0,25, lưu; mở Học rơ le: đồ thị ghi "IdMin 0,25", khung Trị số chỉnh định ô IdMin ghi 0,25. Không nhập PIN thì không sửa được. Các ô 64S, 40, 21 trên thanh chọn bảo vệ mờ, không bấm được.
+- [ ] C78. (GĐ15) Thanh chọn bảo vệ có "21 · Khoảng cách"; bấm vào: tiêu đề "Bảo vệ khoảng cách", đơn vị Ω sơ cấp / Ω thứ cấp, sơ đồ có TU9H1 giữa TI 87T và MC 901, CT trung tính và TU9H1 tô cam; mặt phẳng R–X có hai vòng tròn tâm ở gốc, ghi "Vùng 1 · 13,97 Ω" và "Vùng 2 · 18,16 Ω" khi chọn Ω thứ cấp.
+- [ ] C79. (GĐ15) Bấm nút điểm biên bản "Vùng 2 · 0°" rồi Bơm (1 A, 18,16 V, 0°): hàng kết quả "Trong vùng 2", |Z| 18,16 Ω; thanh đếm chạy; sau 2,5 s nhật ký ghi 21 CẮT vùng 2, MC 901 và FCB mở, SHUT DOWN; đèn RJ1B 21G ACTION và ELECTRIC TRIP sáng; MC 271, MC 273 vẫn đóng.
+- [ ] C80. (GĐ15) Bơm 1 A, 13,97 V, 90°: sau 2,0 s cắt MC 271 + MC 273 (vùng 1), đến 2,5 s cắt tiếp MC 901 + FCB (vùng 2). Bơm 1 A, 19,00 V: "Ngoài vùng", không cắt. Bơm 1 A, 18,16 V rồi bấm Thôi ở giây thứ 1: nhật ký ghi TRỞ VỀ, không máy cắt nào mở.
+- [ ] C81. (GĐ15) Chọn 21, bấm sự cố ③: chấm vàng ở gốc, nhật ký ghi 21 KHỞI ĐỘNG vùng 1 và vùng 2, 87T và 87GT CẮT 20 ms, rồi 21 TRỞ VỀ; 21 không cắt. Sự cố ②: "Ngoài vùng", 21 không khởi động. Sự cố ⑤: bảo vệ đường dây cắt 100 ms, 21 TRỞ VỀ.
+- [ ] C82. (GĐ15) Biên soạn → Rơ le (có PIN): sửa bán kính vùng 2 thành 0,25 Ω, lưu; mở trang 21: vòng vùng 2 ghi 17,46 Ω thứ cấp, bơm 1 A 18,16 V thì "Ngoài vùng". Các trị số 87 không đổi.
 
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
@@ -366,6 +386,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ14. Học rơ le 87G (Đồng Nai 4)
 - Chức năng: F39, F40, F41, F42, F43, F44, F45, F46, F47
 - Hoàn thành khi: C70, C71, C72, C73, C74, C75, C76, C77
+
+### GĐ15. Bảo vệ khoảng cách 21 (Đồng Nai 4)
+- Chức năng: F48, F49, F50, F51, F52, F53, F54
+- Hoàn thành khi: C78, C79, C80, C81, C82
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.
