@@ -569,7 +569,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                 </div>
               </section>
               {m.sc === "7" && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">7. Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm.</b> Trong lúc sự cố, tổ máy không đưa được công suất ra lưới nên tua bin đẩy rotor quay nhanh lên, góc δ tăng. Cắt sự cố nhanh thì rotor kịp hãm lại, điểm tổng trở chỉ dao động ở bên phải. Cắt chậm quá thì δ vượt 180°: điểm tổng trở đi ngang qua hình thoi, qua đoạn B–C (tâm dao động nằm trong máy phát, MBA), 78 đếm 1 lần trượt và cắt MC 901 khi δ qua {s78.ta}° phía bên kia. Phát ít công suất thì chịu được thời gian cắt sự cố lâu hơn. Tính gần đúng với H = {fmt(s78.h, 1)} s (giả định), bỏ qua lực cản và bộ điều tốc.</p>}
-              {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 78 dùng cùng dòng (CT trung tính) và áp (TU901) với 21 và 40. Khi ngắn mạch, tổng trở nhảy thẳng tới một chỗ rồi đứng đó, không đi ngang qua hình thoi, nên 78 không tác động. Ngắn mạch do 87 và 21 xử lý.</p>}
+              {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 78 dùng cùng dòng (CT trung tính) và cùng vị trí lấy áp với 21 và 40 (78 lấy áp ở TU9H1, đặt cùng chỗ với TU901). Khi ngắn mạch, tổng trở nhảy thẳng tới một chỗ rồi đứng đó, không đi ngang qua hình thoi, nên 78 không tác động. Ngắn mạch do 87 và 21 xử lý.</p>}
             </TabsContent>
 
             <TabsContent value="db" className="space-y-2 p-4">
@@ -615,7 +615,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
-                Dòng lấy ở CT trung tính 10000/1, áp lấy ở TU901 15750/110, dùng chung với 21 và 40. Ω thứ cấp = Ω sơ cấp × {fmt(s78.k, 2)}.
+                Dòng lấy ở CT trung tính 10000/1, áp lấy ở TU9H1 15750/110 (cùng vị trí với TU901 của 21 và 40). Ω thứ cấp = Ω sơ cấp × {fmt(s78.k, 2)}.
                 Điều kiện làm việc: dòng lớn hơn 0,1 × In (0,073 A thứ cấp), U·cosφ nhỏ hơn 0,92 × định mức.
                 ZA gồm MBA T1 (0,13) và lưới tương đương ({fmt(s78.za / 100 - s40.xt, 3)}); ZB gần X'd ({fmt(s40.xdp, 4)}).
                 Dao động tính gần đúng: H = {fmt(s78.h, 1)} s (giả định), đường dây tới điểm sự cố ⑦ {fmt(s78.xdd, 2)} (giả định, đơn vị tương đối).
