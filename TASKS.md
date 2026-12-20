@@ -80,3 +80,9 @@
 - [x] Trang Rơ le: nút 21 hiện trong ứng dụng thật, lấy trị số 21 từ máy chủ (F48–F53)
 - [x] Nút Chỉ bảo vệ đang chọn / Tất cả bảo vệ cho 87 và 21 (F55)
 - [x] Test, build, kiểm tra theo C78–C83
+
+## GĐ16. Bảo vệ mất kích từ 40 (Đồng Nai 4) — chưa làm
+- [ ] Lưu trị số 40 (ZB, offset, đường kính, thời gian, Xd, X'd, Xq, T'd0, T1, lưới, nguồn) cùng trị số rơ le; API đọc/sửa (cần PIN) (F61)
+- [ ] Biên soạn → Rơ le: thêm phần sửa trị số 40 (F61)
+- [ ] Trang Rơ le: nút 40 hiện trong ứng dụng thật, lấy trị số 40 từ máy chủ (F56–F60)
+- [ ] Test, build, kiểm tra theo C84–C88
