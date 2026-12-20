@@ -87,8 +87,8 @@
 - [x] Trang Rơ le: nút 40 hiện trong ứng dụng thật, lấy trị số 40 từ máy chủ (F56–F60)
 - [x] Test, build, kiểm tra theo C84–C88
 
-## GĐ17. Bảo vệ mất đồng bộ 78 (Đồng Nai 4) — chưa làm
-- [ ] Máy chủ lưu và kiểm tra trị số 78 (db, nguon78) cùng trị số rơ le, có test (F67)
+## GĐ17. Bảo vệ mất đồng bộ 78 (Đồng Nai 4) — đang làm
+- [x] Máy chủ lưu và kiểm tra trị số 78 (db, nguon78) cùng trị số rơ le, có test (F67)
 - [ ] Biên soạn → Rơ le: phần trị số 78 lưu thật (F67)
 - [ ] Trang Rơ le: nút BV 78 hiện trên bản thật; hình thoi, điểm ⑦, bơm thử G → C → H, Diễn biến, Tín hiệu, Trị số (F62–F66)
 - [ ] Build, khởi động lại, kiểm tra C89–C94

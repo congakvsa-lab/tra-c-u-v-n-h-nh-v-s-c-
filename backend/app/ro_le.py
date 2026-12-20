@@ -1,4 +1,4 @@
-"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54) và 40 (GĐ16, F61).
+"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54), 40 (GĐ16, F61) và 78 (GĐ17, F67).
 
 Lưu trong bảng cai_dat (một khóa, dạng JSON). Mọi tính toán của trang học chạy trên trình duyệt;
 máy chủ chỉ cấp và lưu trị số."""
@@ -28,6 +28,11 @@ MAC_DINH = {
     "kt": {"zb": 86.9, "off": 10.0, "dk": 100.0, "t": 0.5, "xd": 0.8606, "xdp": 0.2548, "xq": 0.6147,
            "td0": 6.0, "xt": 0.13, "xs": 0.05},
     "nguon40": "Phiếu chỉnh định REG670 (UEX1); biên bản thí nghiệm bảo vệ 40 tổ máy H1; lý lịch máy phát SF170-24/7250",
+    # Bảo vệ mất đồng bộ 78: ZA, ZB, ZC (% ZBase), ZBase (Ω thứ cấp), góc khởi động / cắt (độ), số lần trượt
+    # vùng 1, vùng 2 bật/tắt và số lần trượt vùng 2; H (s) và đường dây tới điểm ⑦ (tương đối) là giả định
+    "db": {"za": 22.3, "zb": 28.96, "zc": 14.0, "zbase": 86.903, "sa": 60.0, "ta": 80.0,
+           "n1": 1.0, "v2": False, "n2": 2.0, "h": 3.0, "xdd": 0.06},
+    "nguon78": "Tài liệu 78 (REG670 – chức năng trượt cực), tổ máy H1",
 }
 
 
@@ -39,7 +44,9 @@ def doc(db: Session) -> dict:
         for k in ("g", "t", "ben15", "ben220", "kc", "kt"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
-        for k in ("nguon", "nguon21", "nguon40"):
+        if isinstance(luu.get("db"), dict):
+            gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
+        for k in ("nguon", "nguon21", "nguon40", "nguon78"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -79,6 +86,21 @@ def kiem_tra(gt: dict) -> str | None:
         return "40: X'd phải nhỏ hơn Xd"
     if any(kt[x] > 5 for x in ("xd", "xdp", "xq", "xt", "xs")):
         return "40: Xd, X'd, Xq, T1, lưới ghi theo đơn vị tương đối, ví dụ 0,8606"
+    d = gt["db"]
+    if any(d[x] <= 0 for x in d if x != "v2"):
+        return "78: mọi trị số phải lớn hơn 0"
+    if any(d[x] > 100 for x in ("za", "zb", "zc")):
+        return "78: ZA, ZB, ZC ghi theo % ZBase, ví dụ 22,3"
+    if d["zc"] >= d["za"]:
+        return "78: ZC phải nhỏ hơn ZA (ranh giới vùng 1 nằm giữa B và A)"
+    if d["sa"] >= 180 or d["ta"] >= 180:
+        return "78: góc khởi động và góc cắt ghi bằng độ, nhỏ hơn 180"
+    if d["n1"] != int(d["n1"]) or d["n2"] != int(d["n2"]):
+        return "78: số lần trượt phải là số nguyên"
+    if d["h"] > 20:
+        return "78: hằng số quán tính H ghi bằng giây, thường từ 1 đến 10"
+    if d["xdd"] > 5:
+        return "78: tổng trở đường dây tới điểm ⑦ ghi theo đơn vị tương đối, ví dụ 0,06"
     return None
 
 
