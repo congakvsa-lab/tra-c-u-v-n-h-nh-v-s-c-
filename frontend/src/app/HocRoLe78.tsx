@@ -476,8 +476,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   ))}
                 </div>
 
-                <div className="space-y-3 border-t pt-4">
-                  <h4 className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">Bơm dao động</h4>
+                <div className="space-y-3">
                   <div className="grid grid-cols-3 overflow-hidden rounded-lg border" role="radiogroup" aria-label="Tình huống mẫu">
                     {MAU_DD.map((t, k) => {
                       const chon = m.Xn === t.x && m.dmax === t.dm
