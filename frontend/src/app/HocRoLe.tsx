@@ -185,8 +185,6 @@ function TrangHoc({ ts }: { ts: TriSo }) {
   const gioiHan = m.rl === "g" ? 12 : 8
   if (m.a > gioiHan) m.a = gioiHan
   if (m.b > gioiHan) m.b = gioiHan
-  const v = giaTriBom()
-  const jBom = judge(SR(), v.id, v.ib)
   const xemTruoc = m.cheDo === "bom" && !m.dangBom
   const benA = m.rl === "g" ? "15" : "220"
 
@@ -304,19 +302,6 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                     : <p className="text-[12px] text-muted-foreground">Bấm một điểm sự cố trên sơ đồ hoặc trong danh sách bên trái.</p>
                 ) : (
                   <>
-                    <div className="flex items-center gap-2 border-b pb-3">
-                      {([["Id", v.id], ["Ibias", v.ib]] as const).map(([n, x]) => (
-                        <div key={n} className="flex shrink-0 items-baseline gap-1.5 rounded-md border bg-muted/30 px-2 py-1">
-                          <span className="text-[12px] text-muted-foreground">{n}</span>
-                          <span className="font-mono text-[14px] font-medium tabular-nums whitespace-nowrap">{dv.D(x)}</span>
-                        </div>
-                      ))}
-                      <span className="shrink-0 whitespace-nowrap"><NhanVung j={jBom} /></span>
-                      <div className="ml-auto flex shrink-0 gap-2">
-                        {m.dangBom && <Button size="sm" variant="outline" onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>}
-                        <Button size="sm" onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
-                      </div>
-                    </div>
                     {([["a", m.rl === "g" ? "Trung tính" : "Phía 220 kV", benA], ["b", m.rl === "g" ? "Đầu cực" : "Phía 15,75 kV", "15"]] as const).map(([k, t, ben]) => (
                       <div key={k} className="flex items-start gap-3 text-[14px]">
                         <span className="flex w-28 shrink-0 items-center gap-1.5 pt-1.5"><span className="size-2.5 shrink-0 rounded-full" style={{ background: k === "a" ? "#2563EB" : "#EA580C" }} />{t}</span>
@@ -342,7 +327,10 @@ function TrangHoc({ ts }: { ts: TriSo }) {
                             className={cn("whitespace-nowrap px-3 py-1.5 text-[13px] not-first:border-l", m.huong === h ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
                         ))}
                       </div>
-                      <span className="text-[12px] text-muted-foreground">{m.huong === 180 ? "dòng xuyên qua vùng" : "sự cố trong vùng"}</span>
+                      <div className="ml-auto flex shrink-0 gap-2">
+                        {m.dangBom && <Button size="sm" variant="outline" onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>}
+                        <Button size="sm" onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
+                      </div>
                     </div>
                   </>
                 )}
