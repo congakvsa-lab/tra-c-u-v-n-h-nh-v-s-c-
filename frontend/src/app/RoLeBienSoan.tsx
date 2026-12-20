@@ -41,6 +41,7 @@ const DB: [keyof TriSo78, string, string][] = [
   ["sa", "Góc khởi động StartAngle", "°"], ["ta", "Góc cắt TripAngle", "°"],
   ["n1", "Số lần trượt vùng 1 (N1Limit)", "lần"], ["n2", "Số lần trượt vùng 2 (N2Limit)", "lần"],
   ["h", "Hằng số quán tính H (giả định)", "s"], ["xdd", "Đường dây tới điểm ⑦ (giả định)", "tương đối"],
+  ["ke", "Áp máy phát / áp lưới khi bơm dao động (giả định)", "lần"],
 ]
 
 function sangChu(ts: TriSo): Chu {
@@ -199,7 +200,7 @@ export function RoLeBienSoan() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Trị số bảo vệ mất đồng bộ 78 – Đồng Nai 4, tổ máy H1</CardTitle>
-            <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "BV 78": hình thoi trên mặt phẳng R–X, đếm số lần trượt cực, bơm thử G → C → H và tình huống ⑦ (ngắn mạch lưới cắt chậm). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
+            <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "BV 78": hình thoi trên mặt phẳng R–X, đếm số lần trượt cực, bơm dao động và tình huống ⑦ (ngắn mạch lưới cắt chậm). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">

@@ -10,12 +10,13 @@ export type TriSo78 = {
   n1: number // số lần trượt vùng 1
   v2: boolean; n2: number // vùng 2 bật/tắt, số lần trượt vùng 2
   h: number // hằng số quán tính H (s), giả định
+  ke: number // tỉ số áp máy phát (sau X'd) / áp lưới khi bơm dao động, giả định
   xdd: number // tổng trở đường dây tới điểm sự cố ⑦ (đơn vị tương đối), giả định
   k: number // Ω thứ cấp = Ω sơ cấp × k (dùng chung với 21)
   nguon: string
 }
 export const MAC_DINH_78: TriSo78 = {
-  za: 22.3, zb: 28.96, zc: 14, zbase: 86.903, sa: 60, ta: 80, n1: 1, v2: false, n2: 2, h: 3, xdd: 0.06, k: 69.84,
+  za: 22.3, zb: 28.96, zc: 14, zbase: 86.903, sa: 60, ta: 80, n1: 1, v2: false, n2: 2, h: 3, ke: 1.1, xdd: 0.06, k: 69.84,
   nguon: "Tài liệu 78 (REG670 – chức năng trượt cực), tổ máy H1",
 }
 type TS78 = TriSo & { db?: Partial<TriSo78>; nguon78?: string }
@@ -123,4 +124,28 @@ export function dongBo78(s: TriSo78, xdp: number, xt: number, mw: number, tcl: n
     d += w * dt
   }
   return { mau, ev, cat: ev.find((e) => e.ev === "CẮT")?.t ?? null }
+}
+
+/* ---------- Bơm dao động (20/12/2026): đường tổng trở theo mô hình hai nguồn ----------
+ * Máy phát E' = ke·U lưới, góc δ, sau X'd; lưới sau Xe (T1 + lưới). Rơ le ở đầu cực máy phát nhìn về phía lưới:
+ * Z = jXe + j(X'd + Xe) / (ke·e^{jδ} − 1) (đơn vị tương đối, × ZBase ra Ω thứ cấp).
+ * Xe chọn sao cho ở δ = 180° đường đi qua trục X đúng độ cao X0 người học nhập. ke cố định (mặc định 1,1) cho đường cong nhẹ như thực tế. */
+export const D0_DD = 30 // góc lệch lúc tổ máy đang phát bình thường (độ)
+/** Độ cao thấp nhất (Ω thứ cấp) mà đường dao động có thể đi qua: thấp hơn thì phải có lưới tổng trở âm */
+export const xMinDD = (s: TriSo78, xdp: number) => (-xdp / (s.ke + 1)) * s.zbase
+export function zDD(s: TriSo78, xdp: number, X0: number, d: number) {
+  const x0 = X0 / s.zbase, xe = ((s.ke + 1) * x0 + xdp) / s.ke, xt = xdp + xe
+  const a = s.ke * Math.cos(rad(d)) - 1, b = s.ke * Math.sin(rad(d)), n = a * a + b * b
+  return { R: ((xt * b) / n) * s.zbase, X: (xe + (xt * a) / n) * s.zbase }
+}
+/** Góc δ lúc vào hình thoi (khởi động) và lúc ra khỏi bên trái, theo độ cao X0 */
+export function nguongDD(s: TriSo78, xdp: number, X0: number) {
+  const h = hinh78(s)
+  let vao: number | null = null, ra: number | null = null
+  for (let d = D0_DD; d <= 360 - D0_DD; d += 0.5) {
+    const { R, X } = zDD(s, xdp, X0, d), vt = viTri78(h, R, X)
+    if (vao == null && vt === "phai") vao = d
+    if (vao != null && vt === null && R < 0) { ra = d; break }
+  }
+  return { vao, ra, qua: doanCat(h, zDD(s, xdp, X0, 180).X) }
 }

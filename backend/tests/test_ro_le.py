@@ -127,7 +127,7 @@ def test_sua_tri_so_40_bao_loi(client, bs):
 def test_tri_so_78_mac_dinh(client):
     d = client.get("/api/hoc-ro-le/tri-so").json()
     assert d["db"] == {"za": 22.3, "zb": 28.96, "zc": 14.0, "zbase": 86.903, "sa": 60.0, "ta": 80.0,
-                       "n1": 1.0, "v2": False, "n2": 2.0, "h": 3.0, "xdd": 0.06}
+                       "n1": 1.0, "v2": False, "n2": 2.0, "h": 3.0, "xdd": 0.06, "ke": 1.1}
     assert "78" in d["nguon78"]
 
 
@@ -150,7 +150,7 @@ def test_sua_tri_so_78(client, bs):
 def test_sua_tri_so_78_bao_loi(client, bs):
     goc = client.get("/api/hoc-ro-le/tri-so").json()
     for x, v, chu in [("h", 0, "lớn hơn 0"), ("za", 223, "% ZBase"), ("zc", 30, "nhỏ hơn ZA"),
-                      ("ta", 200, "nhỏ hơn 180"), ("n1", 1.5, "số nguyên"), ("xdd", 6, "tương đối")]:
+                      ("ta", 200, "nhỏ hơn 180"), ("n1", 1.5, "số nguyên"), ("xdd", 6, "tương đối"), ("ke", 3, "0,5 đến 2")]:
         d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
         d["db"][x] = v
         r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)

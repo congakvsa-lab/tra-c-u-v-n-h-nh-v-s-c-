@@ -1350,6 +1350,7 @@ class TriSo78(BaseModel):
     n2: float
     h: float
     xdd: float
+    ke: float = 1.1
 
 
 class TriSoRoLeIn(BaseModel):

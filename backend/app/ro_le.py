@@ -29,9 +29,10 @@ MAC_DINH = {
            "td0": 6.0, "xt": 0.13, "xs": 0.05},
     "nguon40": "Phiếu chỉnh định REG670 (UEX1); biên bản thí nghiệm bảo vệ 40 tổ máy H1; lý lịch máy phát SF170-24/7250",
     # Bảo vệ mất đồng bộ 78: ZA, ZB, ZC (% ZBase), ZBase (Ω thứ cấp), góc khởi động / cắt (độ), số lần trượt
-    # vùng 1, vùng 2 bật/tắt và số lần trượt vùng 2; H (s) và đường dây tới điểm ⑦ (tương đối) là giả định
+    # vùng 1, vùng 2 bật/tắt và số lần trượt vùng 2; H (s), đường dây tới điểm ⑦ (tương đối) và tỉ số áp máy phát / áp lưới
+    # khi bơm dao động (ke) là giả định
     "db": {"za": 22.3, "zb": 28.96, "zc": 14.0, "zbase": 86.903, "sa": 60.0, "ta": 80.0,
-           "n1": 1.0, "v2": False, "n2": 2.0, "h": 3.0, "xdd": 0.06},
+           "n1": 1.0, "v2": False, "n2": 2.0, "h": 3.0, "xdd": 0.06, "ke": 1.1},
     "nguon78": "Tài liệu 78 (REG670 – chức năng trượt cực), tổ máy H1",
 }
 
@@ -101,6 +102,8 @@ def kiem_tra(gt: dict) -> str | None:
         return "78: hằng số quán tính H ghi bằng giây, thường từ 1 đến 10"
     if d["xdd"] > 5:
         return "78: tổng trở đường dây tới điểm ⑦ ghi theo đơn vị tương đối, ví dụ 0,06"
+    if not 0.5 <= d["ke"] <= 2:
+        return "78: tỉ số áp máy phát / áp lưới ghi từ 0,5 đến 2, ví dụ 1,1"
     return None
 
 
