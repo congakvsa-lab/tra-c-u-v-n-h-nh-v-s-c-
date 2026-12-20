@@ -433,7 +433,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                         className={cn("whitespace-nowrap px-2 py-0.5 not-first:border-l", m.cham === v ? "bg-blue-100 font-semibold text-blue-800" : "bg-background hover:bg-muted")}>{t}</button>
                     ))}
                   </div>
-                  <span className="whitespace-nowrap">(nhật ký ghi thời gian thật)</span>
+                  <span className="ml-auto whitespace-nowrap">Thời gian thật: <span className="font-mono text-[13px] tabular-nums text-foreground">{fmt(m.tMo, 2)} s</span></span>
                 </div>
               </div>
             </div>
