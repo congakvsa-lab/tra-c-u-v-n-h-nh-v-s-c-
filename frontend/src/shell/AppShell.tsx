@@ -91,13 +91,6 @@ export function AppShell({ config }: { config: AppConfig }) {
       <div className="absolute bottom-8 left-1/2 aspect-[360/553] h-[51%] -translate-x-1/2 -rotate-[4.4deg] opacity-[0.08]">
         <img src={truDien} alt="" className="absolute bottom-0 left-[-194.44%] h-[226.58%] w-auto max-w-none" />
       </div>
-      <svg viewBox="0 0 260 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-36 w-full opacity-75">
-        {/* mỗi dải: [màu, mép trên bên trái, mép trên bên phải, mép dưới bên trái, mép dưới bên phải]; to ở dưới trái (phần dưới khung bị cắt), nhỏ dần về phải, sát đáy */}
-        {([["#2F6BE8", 124, 100, 158, 106], ["#E83034", 158, 106, 194, 112], ["#FFC20E", 194, 112, 234, 118]] as const).map(([c, tl, tr, bl, br]) => (
-          <path key={c} fill={c} d={`M0 ${tl} Q 90 ${tr + (tl - tr) * 0.2} 260 ${tr} L260 ${br} Q 90 ${br + (bl - br) * 0.2} 0 ${bl} Z`} />
-        ))}
-        <path fill="#0A2F85" d="M0 234 Q 90 141 260 118 L260 160 L0 160 Z" />
-      </svg>
     </div>
   )
   const body = <main className="@container/main flex min-w-0 flex-1 flex-col gap-6 p-4 pb-[104px] lg:p-6 lg:pb-[104px]"><screen.component variant={variant} /></main>
