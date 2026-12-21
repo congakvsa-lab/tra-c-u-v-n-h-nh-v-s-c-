@@ -79,7 +79,7 @@ export function tinhSuCo(S: { g: SoBV; t: SoBV }, f: Fault, k: number): TinhSC {
 export const BV: { id: string; ten: string; ngan?: string; moTa: string; co: boolean }[] = [
   { id: "g", ten: "87G", moTa: "So lệch máy phát", co: true },
   { id: "t", ten: "87T / 87GT", ngan: "87T/GT", moTa: "So lệch MBA T1", co: true },
-  // 64S (GĐ18): đang ở bước duyệt
+  // 64S (GĐ18): đã làm thật
   { id: "64S", ten: "64S", moTa: "Chạm đất stato", co: true },
   { id: "40", ten: "40", moTa: "Mất kích từ", co: true },
   // 21 (GĐ15): đang ở bước duyệt, chỉ hiện trong giao diện mẫu

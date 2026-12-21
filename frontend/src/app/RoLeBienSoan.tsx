@@ -1,4 +1,4 @@
-// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54, GĐ16 F61, GĐ17 F67): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87, 21, 40, 78).
+// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54, GĐ16 F61, GĐ17 F67, GĐ18 F74): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87, 21, 40, 78, 64S).
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { RefreshCw } from "lucide-react"
@@ -13,6 +13,7 @@ import { NHAN_SO, type So21, type So40, type SoBV, type TriSo } from "./roLe87"
 import { MAC_DINH_21 } from "./roLe21"
 import { MAC_DINH_40 } from "./roLe40"
 import { layS78, type TriSo78 } from "./roLe78"
+import { layS64, type TriSo64 } from "./roLe64"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -44,6 +45,16 @@ const DB: [keyof TriSo78, string, string][] = [
   ["ke", "Áp máy phát / áp lưới khi bơm dao động (giả định)", "lần"],
 ]
 
+const CD: [Exclude<keyof TriSo64, "nguon">, string, string][] = [
+  ["u59", "59N: ngưỡng (cuộn tam giác hở TU901)", "% áp pha"], ["t59", "59N: thời gian", "s"],
+  ["uf", "64N sóng cơ bản UNFund>", "% áp pha"], ["tf", "64N sóng cơ bản tUNFund", "s"],
+  ["beta", "64N hài bậc 3: Beta", ""], ["t3", "64N hài bậc 3: t3rdH (chỉ báo)", "s"],
+  ["ut3blk", "UT3BlkLevel (dưới thì khóa)", "%"], ["un3", "UN3rdH< (chỉ ghi, không dùng)", "%"],
+  ["ubN", "Áp pha cơ sở phía trung tính", "V thứ cấp"], ["ubTD", "Áp pha cơ sở tam giác hở", "V thứ cấp"],
+  ["ubT3", "Áp pha cơ sở hài bậc 3 đầu cực", "V thứ cấp"],
+  ["e3", "Hài bậc 3 lúc bình thường (ước lượng)", "% áp pha"], ["a", "Phần hài bậc 3 ở trung tính (ước lượng)", "%"],
+]
+
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
   for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
@@ -58,6 +69,9 @@ function sangChu(ts: TriSo): Chu {
     c["db.v2"] = d.v2 ? "1" : "0"
     c.nguon78 = d.nguon
   }
+  const s64 = layS64(ts)
+  for (const [k] of CD) c[`cd.${k}`] = vn(s64[k])
+  c.nguon64 = s64.nguon
   return c
 }
 
@@ -93,9 +107,11 @@ export function RoLeBienSoan() {
       nguon21: (c.nguon21 ?? "").trim(),
       kt: Object.fromEntries(KT.map(([k]) => [k, so(`kt.${k}`)])),
       nguon40: (c.nguon40 ?? "").trim(),
+      cd: Object.fromEntries(CD.map(([k]) => [k, so(`cd.${k}`)])),
+      nguon64: (c.nguon64 ?? "").trim(),
       ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -228,6 +244,30 @@ export function RoLeBienSoan() {
           </CardContent>
         </Card>
       )}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Trị số bảo vệ chạm đất stato 64S (59N + 64N) – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "64S": cuộn stato, hai thước điện áp sóng cơ bản và biểu đồ sóng hài bậc 3. Ngưỡng ghi theo % điện áp pha; số V thứ cấp tự tính bên dưới.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {CD.map(([k, t, hau]) => {
+              const coSo = k === "u59" ? so("cd.ubTD") : k === "uf" || k === "un3" ? so("cd.ubN") : k === "ut3blk" ? so("cd.ubT3") : NaN
+              const v = (so(`cd.${k}`) / 100) * coSo
+              return (
+                <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                  <span>{t}{!Number.isNaN(v) && <span className="block text-[12px] text-muted-foreground">= {vn(Math.round(v * 1000) / 1000)} V thứ cấp</span>}</span>
+                  {o(`cd.${k}`, hau)}
+                </label>
+              )
+            })}
+          </div>
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 64S</span>
+            <Textarea rows={2} value={c.nguon64 ?? ""} onChange={(e) => setC({ ...c, nguon64: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
       {loi && <Alert variant="destructive"><AlertTitle>Chưa lưu</AlertTitle><AlertDescription>{loi}</AlertDescription></Alert>}
       <div className="flex flex-wrap items-center gap-2">
         <Button disabled={dang || !coSua} onClick={() => void luu()}>{dang && <Spinner className="size-4" />}Lưu trị số</Button>
