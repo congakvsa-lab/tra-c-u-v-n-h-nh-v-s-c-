@@ -499,8 +499,8 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   <div className="grid grid-cols-4 gap-3">
                     {([
                       ["Xn", "Độ cao X", "Ω", m.Xn, 1, [`B–C: ${fmt(xMin, 1)} … ${fmt(h.C, 1)}`, `C–A: ${fmt(h.C, 1)} … ${fmt(h.A, 1)}`]],
-                      ["dmax", "Góc lệch lớn nhất δmax", "°", m.dmax, 0, ["dưới 180: dao động nhẹ", "360: trượt hết vòng"]],
-                      ["tdd", "Thời gian dao động", "s", m.tdd, 1, ["0,5 … 10 s", "chỉ đổi tốc độ chạy"]],
+                      ["dmax", "Góc lệch", "°", m.dmax, 0, ["dưới 180: dao động nhẹ", "360: trượt hết vòng"]],
+                      ["tdd", "Thời gian", "s", m.tdd, 1, ["0,5 … 10 s", "chỉ đổi tốc độ chạy"]],
                     ] as const).map(([k, t, dvi, v, so, goiY]) => (
                       <label key={k} className="min-w-0 space-y-1">
                         <span className="flex items-center gap-1 text-[13px] text-muted-foreground"><span className="truncate">{t}</span>
@@ -516,7 +516,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                       </label>
                     ))}
                     <div className="min-w-0 space-y-1">
-                      <span className="block truncate text-[13px] text-muted-foreground">Hợp bộ: {m.dangChay && !m.sc ? "đang bơm" : "chưa bơm"}</span>
+                      <span className="block truncate text-[13px] text-muted-foreground">{m.dangChay && !m.sc ? "Đang bơm" : "Chưa bơm"}</span>
                       <div className="flex gap-2">
                         {m.dangChay && <Button variant="outline" className="h-9 flex-1" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
                         <Button className="h-9 flex-1" disabled={m.dangChay} onClick={bom}>Bơm</Button>
