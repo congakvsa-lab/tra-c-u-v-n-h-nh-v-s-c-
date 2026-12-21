@@ -8,7 +8,6 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig, type Screen } from "./types"
 import logo from "@/assets/logo.png"
-import truDien from "@/assets/tru-dien.png"
 
 /** Nhóm menu dạng cây: bấm tiêu đề để mở/thu gọn. Nhóm chứa trang đang mở tự mở ra;
  *  chuyển sang trang thuộc nhóm khác thì nhóm này tự thu lại, chỉ còn tiêu đề. */
@@ -81,18 +80,6 @@ export function AppShell({ config }: { config: AppConfig }) {
       </div>
     </div>
   )
-  // Trang trí thanh bên: hình trụ điện mờ và các dải màu xanh, đỏ, vàng ở góc dưới.
-  // Lấn ra 0,5rem mỗi bên và phía dưới (phần đệm của khung menu) để sát mép màn hình và sát khung nội dung trắng
-  const deco = (
-    <div aria-hidden className="pointer-events-none absolute -inset-x-2 top-0 -bottom-2 overflow-hidden select-none">
-      {/* Khung giữ trụ điện ở giữa (tỉ lệ ảnh gốc 360x553), xoay 4,4 độ cho trụ thẳng đứng.
-          Ảnh đã thêm 700 điểm ảnh bên trái, 700 phía trên và 400 bên phải để dây điện kéo dài ra tới mép thanh menu;
-          canh theo góc dưới trái: lùi sang trái 700/360 bề ngang khung, cao (553+700)/553 khung. */}
-      <div className="absolute -bottom-11 left-1/2 aspect-[360/553] h-[51%] -translate-x-1/2 -rotate-[4.4deg] opacity-[0.08]">
-        <img src={truDien} alt="" className="absolute bottom-0 left-[-194.44%] h-[226.58%] w-auto max-w-none" />
-      </div>
-    </div>
-  )
   const body = <main className="@container/main flex min-w-0 flex-1 flex-col gap-6 p-4 pb-[104px] lg:p-6 lg:pb-[104px]"><screen.component variant={variant} /></main>
 
   // Nút đổi phong cách nằm trên đầu trang để không che nội dung
@@ -111,7 +98,6 @@ export function AppShell({ config }: { config: AppConfig }) {
         <SidebarProvider style={{ "--sidebar-width": "264px" } as CSSProperties}>
           <Sidebar variant="inset">
             <SidebarHeader className="relative z-10 p-3 pb-0">{brand}<div className="mx-1 mt-1 border-t border-white/15" /></SidebarHeader>
-            {deco}
             <SidebarContent className="relative z-10 pb-3">
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
