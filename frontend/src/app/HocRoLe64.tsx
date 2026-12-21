@@ -285,38 +285,31 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
               <h3 className="text-[16px] font-semibold">Chọn điểm chạm đất</h3>
               <NutCheDo tatCa={tatCa} onDoi={(v) => { onTatCa(v); lamLai() }} ten="64S" />
             </div>
-            <div className="space-y-1">
-              {VI_TRI_MAU.map((x) => {
-                const kq = ketQua(s64, x, m.tatF)
-                return (
-                  <button key={x} type="button" disabled={m.dangChay} onClick={() => chamDat(x)}
-                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary disabled:opacity-60", m.sc && m.x === x && !m.diem && "border-primary bg-blue-50")}>
-                    <span className={cn("flex h-6 min-w-11 shrink-0 items-center justify-center rounded-full border-2 px-1 font-mono text-[12px] font-bold tabular-nums", kq.cat ? "border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>{x} %</span>
-                    <span className="min-w-0 flex-1 truncate">{x <= 3 ? "Sát trung tính" : x === 100 ? "Ở đầu cực máy phát" : x === 50 ? "Giữa cuộn dây" : `Cách trung tính ${x} %`}</span>
-                    <span className={cn("rounded px-1.5 py-0.5 text-[12px] font-semibold", kq.cat ? "bg-red-100 text-red-800" : kq.chu.startsWith("64N") ? "bg-amber-100 text-amber-900" : "bg-green-100 text-green-800")}>{kq.chu}</span>
-                  </button>
-                )
-              })}
-              {DIEM_NGOAI64.map((v) => {
-                const kq = ketQua(s64, 100, m.tatF)
-                return (
-                  <button key={v.id} type="button" disabled={m.dangChay} onClick={() => chamDat(100, v.id)}
-                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary disabled:opacity-60", m.sc && m.diem === v.id && "border-primary bg-blue-50")}>
-                    <span className="flex h-6 min-w-11 shrink-0 items-center justify-center rounded-full border-2 border-red-600 px-1 text-[12px] font-bold text-red-600">{v.ngan}</span>
-                    <span className="min-w-0 flex-1 truncate">{v.ten}</span>
-                    <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{kq.chu}</span>
-                  </button>
-                )
-              })}
-              <div className="flex items-center gap-2.5 rounded-lg border border-dashed px-2.5 py-1.5 text-[14px]">
-                <span className="min-w-0 flex-1 text-muted-foreground">{m.x != null ? <>Vị trí đang kéo: <b className="font-mono text-foreground">{m.x} %</b> · {ketQua(s64, m.x, m.tatF).chu}</> : "Kéo chấm đỏ trên cuộn dây hoặc trên đồ thị để chọn vị trí"}</span>
-                <Button size="sm" disabled={m.dangChay || m.x == null} onClick={() => chamDat(m.x!)}>Chạm đất</Button>
-              </div>
-              <label className="flex items-center gap-2 pt-1 text-[13px] text-muted-foreground">
-                <Checkbox checked={m.tatF} disabled={m.dangChay} onCheckedChange={(v) => { m.tatF = v === true; ve() }} />
-                Tắt 64N sóng cơ bản (để thấy 59N dự phòng cắt sau {fmt(s64.t59, 0)} s)
-              </label>
+            <div className="flex items-center gap-2.5 rounded-lg border border-dashed px-2.5 py-1.5 text-[14px]">
+              <span className="min-w-0 flex-1 truncate text-muted-foreground">{m.x != null ? <>Vị trí đang kéo: <b className="font-mono text-foreground">{m.x} %</b> · {ketQua(s64, m.x, m.tatF).chu}</> : "Kéo chấm đỏ trên cuộn dây hoặc trên đồ thị để chọn vị trí"}</span>
+              <Button size="sm" disabled={m.dangChay || m.x == null} onClick={() => chamDat(m.x!)}>Chạm đất</Button>
             </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {([
+                ...VI_TRI_MAU.map((x) => ({ key: String(x), chip: `${x} %`, ten: x <= 3 ? "Sát trung tính" : x === 100 ? "Đầu cực máy phát" : x === 50 ? "Giữa cuộn dây" : x < 20 ? "Gần trung tính" : "Phần dưới cuộn", day: `Chạm đất cách trung tính ${x} %`, x, diem: null as DiemNgoai64 | null })),
+                ...DIEM_NGOAI64.map((v) => ({ key: v.id, chip: v.ngan, ten: v.id === "3" ? "Thanh dẫn 15,75 kV" : "TD91 phía 15,75 kV", day: v.ten, x: 100, diem: v.id as DiemNgoai64 | null })),
+              ]).map((o) => {
+                const kq = ketQua(s64, o.x, m.tatF)
+                const chon = m.sc && m.x === o.x && m.diem === o.diem
+                return (
+                  <button key={o.key} type="button" disabled={m.dangChay} onClick={() => chamDat(o.x, o.diem)} title={`${o.day} · ${kq.chu}`}
+                    className={cn("flex h-9 min-w-0 items-center gap-2 rounded-lg border px-2 text-left text-[13px] hover:border-primary disabled:opacity-60", chon && "border-primary bg-blue-50")}>
+                    <span className={cn("flex h-5.5 min-w-10 shrink-0 items-center justify-center rounded-full border-2 px-1 font-mono text-[11px] font-bold tabular-nums", kq.cat ? "border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>{o.chip}</span>
+                    <span className="min-w-0 flex-1 truncate">{o.ten}</span>{!kq.cat && <span className="shrink-0 text-[11px] text-amber-800">báo</span>}
+                  </button>
+                )
+              })}
+            </div>
+            <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
+              <Checkbox checked={m.tatF} disabled={m.dangChay} onCheckedChange={(v) => { m.tatF = v === true; ve() }} />
+              Tắt 64N sóng cơ bản (để thấy 59N dự phòng cắt sau {fmt(s64.t59, 0)} s)
+            </label>
+            <p className="text-[11px] text-muted-foreground">Viền đỏ: cắt tổ máy · viền xám: chỉ báo động</p>
           </CardContent>
         </Card>
 
