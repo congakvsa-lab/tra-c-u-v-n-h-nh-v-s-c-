@@ -132,7 +132,6 @@ function ThuocAp({ s, vN, vTD, tatF }: { s: TriSo64; vN: number | null; vTD: num
         </div>
         <div className="whitespace-nowrap text-right leading-tight">
           <div className={cn("font-mono text-[13px] tabular-nums", vuot ? "font-semibold" : "text-muted-foreground")} style={vuot ? { color: mau } : undefined}>{v == null ? "—" : `${fmt(v, 2)} V`}</div>
-          <div className="text-[11px] text-muted-foreground tabular-nums">{pt == null ? "" : `${fmt(pt, 0)} %`}</div>
         </div>
       </>
     )
@@ -143,11 +142,6 @@ function ThuocAp({ s, vN, vTD, tatF }: { s: TriSo64; vN: number | null; vTD: num
       <div className="grid grid-cols-[auto_minmax(6rem,1fr)_auto] items-center gap-x-3 gap-y-2">
         {hang("64N sóng cơ bản", `TU trung tính · ${fmt(s.uf, 0)} % = ${fmt((s.uf / 100) * s.ubN, 3)} V · ${fmt(s.tf, 1)} s`, vN, s.ubN, s.uf, MAU64.f, tatF)}
         {hang("59N", `TU901 tam giác hở · ${fmt(s.u59, 0)} % = ${fmt((s.u59 / 100) * s.ubTD, 2)} V · ${fmt(s.t59, 0)} s`, vTD, s.ubTD, s.u59, MAU64.n59)}
-        <span />
-        <div className="relative h-3 text-[10px] text-muted-foreground">
-          {[0, 50, 100].map((g) => <span key={g} className={cn("absolute whitespace-nowrap", g === 0 ? "" : g === 100 ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${g}%` }}>{g} %</span>)}
-        </div>
-        <span />
       </div>
     </div>
   )
