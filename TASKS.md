@@ -92,3 +92,9 @@
 - [x] Biên soạn → Rơ le: phần trị số 78 lưu thật (F67)
 - [x] Trang Rơ le: nút BV 78 hiện trên bản thật; hình thoi, điểm ⑦, bơm thử G → C → H, Diễn biến, Tín hiệu, Trị số (F62–F66)
 - [ ] Build, khởi động lại, kiểm tra C89–C94
+
+## GĐ18. Bảo vệ chạm đất stato 64S (Đồng Nai 4) — chưa làm
+- [ ] Lưu trị số 64S cùng trị số rơ le (59N, UNFund>, Beta, UN3rdH<, UT3BlkLevel, t3rdH, điện áp cơ sở, E3, a, nguồn), kiểm tra hợp lệ, sửa cần PIN, test (F74)
+- [ ] Trang 64S lấy trị số thật từ máy chủ thay số mặc định (F70–F73)
+- [ ] Biên soạn → Rơ le: thêm phần 64S để sửa trị số (F74)
+- [ ] Build, chạy thử, đối chiếu C96–C102
