@@ -495,7 +495,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                       )
                     })}
                   </div>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-4 gap-3">
                     {([
                       ["Xn", "Độ cao X", "Ω", m.Xn, 1, [`B–C: ${fmt(xMin, 1)} … ${fmt(h.C, 1)}`, `C–A: ${fmt(h.C, 1)} … ${fmt(h.A, 1)}`]],
                       ["dmax", "Góc lệch lớn nhất δmax", "°", m.dmax, 0, ["dưới 180: dao động nhẹ", "360: trượt hết vòng"]],
@@ -511,12 +511,17 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                         {goiY.map((g) => <span key={g} className="block truncate text-[11px] leading-snug text-muted-foreground tabular-nums">{g}</span>)}
                       </label>
                     ))}
-                  </div>
-                  <div className="flex items-center gap-3 rounded-lg bg-muted/50 px-3 py-2">
-                    <span className="min-w-0 flex-1 text-[13px]"><span className="text-muted-foreground">Hợp bộ: </span>
-                      {m.dangChay && !m.sc ? <span className="font-mono tabular-nums">δ {Math.round(m.dd)}° · I 1,00 A · U {fmt(m.U, 1)} V ∠{m.goc}°</span> : <span>chưa bơm</span>}</span>
-                    {m.dangChay && <Button variant="outline" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
-                    <Button className="min-w-28" disabled={m.dangChay} onClick={bom}>Bơm</Button>
+                    <div className="min-w-0 space-y-1">
+                      <span className="block truncate text-[13px] text-muted-foreground">Hợp bộ: {m.dangChay && !m.sc ? "đang bơm" : "chưa bơm"}</span>
+                      <div className="flex gap-2">
+                        {m.dangChay && <Button variant="outline" className="h-9 flex-1" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
+                        <Button className="h-9 flex-1" disabled={m.dangChay} onClick={bom}>Bơm</Button>
+                      </div>
+                      {m.dangChay && !m.sc && <>
+                        <span className="block truncate font-mono text-[11px] leading-snug text-muted-foreground tabular-nums">δ {Math.round(m.dd)}° · I 1,00 A</span>
+                        <span className="block truncate font-mono text-[11px] leading-snug text-muted-foreground tabular-nums">U {fmt(m.U, 1)} V ∠{m.goc}°</span>
+                      </>}
+                    </div>
                   </div>
 
                   {ng.vao == null
