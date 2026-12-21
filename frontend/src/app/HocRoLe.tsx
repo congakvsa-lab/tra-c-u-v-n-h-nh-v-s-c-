@@ -25,6 +25,8 @@ import { layS40 } from "./roLe40"
 import { Trang40 } from "./HocRoLe40"
 import { layS78 } from "./roLe78"
 import { Trang78 } from "./HocRoLe78"
+import { layS64 } from "./roLe64"
+import { Trang64 } from "./HocRoLe64"
 
 /** Giao diện mẫu (mở bằng bấm đúp, không có máy chủ): dùng trị số nạp sẵn */
 const MAU_TS: TriSo = { g: { idmin: 0.2, e1: 0.5, e2: 3, s2: 0.3, s3: 0.8, unr: 10 }, t: { idmin: 0.5, e1: 1.25, e2: 3, s2: 0.5, s3: 0.8, unr: 6 }, ben15: { inPrim: 7331.4, ct: 10000 }, ben220: { inPrim: 502, ct: 1200 }, nguon: "mẫu" }
@@ -78,6 +80,7 @@ function HocRoLeTrang() {
     </Alert>
   )
   if (!ts) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
+  if (bv === "64S") return <Trang64 ts={ts} s64={layS64(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "78") return <Trang78 ts={ts} s21={layS21(ts)} s40={layS40(ts)} s78={layS78(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "40") return <Trang40 ts={ts} s21={layS21(ts)} s40={layS40(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "21") return <Trang21 ts={ts} s21={layS21(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
@@ -241,7 +244,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
               <b>{b.ngan ?? b.ten}</b>
             </Button>
           ))}
-          <span className="text-[12px] text-muted-foreground" title="Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>
+          {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground" title="Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
           <div className="flex-1" />
           <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
           <div className="inline-flex overflow-hidden rounded-lg border">

@@ -83,7 +83,67 @@ const X = 230, NH = 410, KT = 400, F1 = 150, F2 = 370
 const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct3: 300, mc901: 345, tu: 366, ct2: 390, teeKT: 420, mf: 465, tt: 525, ctTD: 285 }
 
 export const CAM21 = "#EA580C"
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7 }: {
+/** Cuộn dây stato một pha (phóng to) cho 64S: đáy = trung tính 0 %, đỉnh = đầu cực 100 %; ba dải vùng phủ; kéo điểm chạm đất */
+const C64 = { x: 92, top: 486, bot: 618 }
+export const MAU64 = { f: "#DC2626", n59: "#EA580C", h3: "#7C3AED" }
+function Cuon64({ x, f, n59, h3, onKeo, khoa, mfX, mfY }: {
+  x: number | null; f: readonly [number, number]; n59: readonly [number, number]; h3: readonly [number, number]; onKeo: (p: number) => void; khoa: boolean; mfX: number; mfY: number
+}) {
+  const yOf = (p: number) => C64.bot - (p / 100) * (C64.bot - C64.top)
+  const keo = useRef(false)
+  const doi = (e: React.PointerEvent<SVGRectElement>) => {
+    const svg = e.currentTarget.ownerSVGElement!, m = svg.getScreenCTM()!.inverse()
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m)
+    onKeo(Math.max(0, Math.min(100, Math.round(((C64.bot - pt.y) / (C64.bot - C64.top)) * 100))))
+  }
+  const n = 9, h = (C64.bot - C64.top) / n
+  let cuon = `M${C64.x} ${C64.top}`
+  for (let i = 0; i < n; i++) cuon += ` a7 ${h / 2} 0 0 1 0 ${h}`
+  const dai = (xb: number, [a, b]: readonly [number, number], mau: string, ten: string) => (
+    <g>
+      <rect x={xb - 3} y={yOf(b)} width={6} height={yOf(a) - yOf(b)} rx={3} fill={mau} fillOpacity={0.8} />
+      <title>{ten}</title>
+    </g>
+  )
+  return (
+    <g>
+      <line x1={mfX} y1={mfY} x2={C64.x + 10} y2={C64.top - 4} stroke={XAM} strokeDasharray="4 3" />
+      <text x={C64.x - 40} y={C64.bot + 20} fontSize={11} fill={XAM}>cuộn stato 1 pha (phóng to)</text>
+      {dai(C64.x - 34, h3, MAU64.h3, `64N hài bậc 3: ${h3[0]}–${h3[1]} % (chỉ báo)`)}
+      {dai(C64.x - 24, n59, MAU64.n59, `59N: ${n59[0]}–${n59[1]} %`)}
+      {dai(C64.x - 14, f, MAU64.f, `64N sóng cơ bản: ${f[0]}–${f[1]} %`)}
+      <path d={cuon} fill="none" stroke={LINE} strokeWidth={2} />
+      {[0, 50, 100].map((p) => (
+        <g key={p}>
+          <line x1={C64.x + 10} y1={yOf(p)} x2={C64.x + 15} y2={yOf(p)} stroke={XAM} />
+          <text x={C64.x + 18} y={yOf(p) + 4} fontSize={10} fill={XAM}>{p} %{p === 0 ? " trung tính" : p === 100 ? " đầu cực" : ""}</text>
+        </g>
+      ))}
+      {x != null && (
+        <g>
+          <line x1={C64.x - 40} y1={yOf(x)} x2={C64.x + 12} y2={yOf(x)} stroke={DO} strokeDasharray="3 2" />
+          <circle cx={C64.x} cy={yOf(x)} r={7} fill={DO} stroke="#fff" strokeWidth={1.5} />
+          <text x={C64.x - 42} y={yOf(x) + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">{x} %</text>
+        </g>
+      )}
+      <rect x={C64.x - 40} y={C64.top - 6} width={70} height={C64.bot - C64.top + 12} fill="transparent" className="cursor-ns-resize"
+        onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); doi(e) }}
+        onPointerMove={(e) => { if (keo.current) doi(e) }} onPointerUp={() => { keo.current = false }}>
+        <title>Kéo lên xuống để chọn vị trí chạm đất</title>
+      </rect>
+      <g fontSize={10.5} fill={INK}>
+        {([[MAU64.f, `64N sóng cơ bản · ${f[0]}–100 % · cắt`], [MAU64.n59, `59N · ${n59[0]}–100 % · cắt`], [MAU64.h3, `64N hài bậc 3 · 0–${h3[1]} % · ${khoa ? "đang khóa" : "chỉ báo"}`]] as const).map(([mau, t], i) => (
+          <g key={t}>
+            <rect x={300} y={597 + i * 15} width={9} height={9} rx={2} fill={mau} />
+            <text x={314} y={605 + i * 15}>{t}</text>
+          </g>
+        ))}
+      </g>
+    </g>
+  )
+}
+
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, cuon64 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
@@ -92,7 +152,10 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   diem6?: { on: boolean; bam: () => void }
   /** Điểm ⑦ ngắn mạch trên lưới 220 kV, cắt chậm (chỉ trang 78), đặt phía trên giữa hai ngăn lộ */
   diem7?: { on: boolean; bam: () => void }
+  /** Trang 64S: cuộn dây một pha đặt dọc bên trái H1, kéo điểm chạm đất (% tính từ trung tính) */
+  cuon64?: { x: number | null; f: readonly [number, number]; n59: readonly [number, number]; h3: readonly [number, number]; onKeo: (p: number) => void; khoa: boolean }
 }) {
+  const la64 = tenKC === "64"
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
   const mf = !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
@@ -175,7 +238,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {/* TU 3 cuộn như sơ đồ nhất thứ: cuộn sơ cấp sao, cuộn thứ cấp sao, cuộn tam giác hở */}
       <TU x={X - 44} y={Y.tu} mau={bv21 ? CAM21 : XANH} />
       {ln(X, Y.tu, X - 37, Y.tu, 2, bv21 ? CAM21 : LINE)}
-      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>{tenKC === "78" ? "TU9H1" : "TU901"}{bv21 ? ` · áp vào ${tenKC}` : ""}</text>
+      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>{la64 ? "TU đầu cực · áp vào 59N, 64N" : <>{tenKC === "78" ? "TU9H1" : "TU901"}{bv21 ? ` · áp vào ${tenKC}` : ""}</>}</text>
       <CT x={X} y={Y.ct2} lbl="TI 87T · 10000/1" />
       {ln(X, Y.ct2 + 12, X, Y.mf - 26)}
 
@@ -186,14 +249,16 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       <text x={X + 34} y={Y.mf - 4} fontSize={12} fill={XAM}>170 MW</text>
       <text x={X + 34} y={Y.mf + 10} fontSize={12} fill={XAM}>15,75 kV</text>
       {ln(X, Y.mf + 26, X, Y.tt - 12)}
-      <CT x={X} y={Y.tt} mau={bv21 ? CAM21 : XANH_CT} />
-      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={bv21 ? CAM21 : XAM} fontWeight={bv21 ? 700 : 400}>TI trung tính · 10000/1{bv21 ? ` · dòng vào ${tenKC}` : ""}</text>
+      <CT x={X} y={Y.tt} mau={bv21 && !la64 ? CAM21 : XANH_CT} />
+      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={bv21 && !la64 ? CAM21 : XAM} fontWeight={bv21 && !la64 ? 700 : 400}>TI trung tính · 10000/1{bv21 && !la64 ? ` · dòng vào ${tenKC}` : ""}</text>
 
       {/* Trung tính máy phát nối đất qua MBA nối đất trung tính (NGT) và điện trở */}
       {ln(X, Y.tt + 12, X, 561)}
-      <circle cx={X} cy={568} r={7} fill="#fff" stroke={LINE} strokeWidth={1.6} />
-      <circle cx={X} cy={579} r={7} fill="#fff" stroke={LINE} strokeWidth={1.6} />
-      <text x={X + 14} y={577} fontSize={12} fill={XAM}>NGT 15750/240 V</text>
+      <circle cx={X} cy={568} r={7} fill="#fff" stroke={la64 ? CAM21 : LINE} strokeWidth={1.6} />
+      <circle cx={X} cy={579} r={7} fill="#fff" stroke={la64 ? CAM21 : LINE} strokeWidth={1.6} />
+      {la64
+        ? <text x={X + 14} y={577} fontSize={12} fontWeight={700} fill={CAM21}>TU trung tính 15750/100 V · áp vào 64N</text>
+        : <text x={X + 14} y={577} fontSize={12} fill={XAM}>NGT 15750/240 V</text>}
       {ln(X, 586, X, 593)}
       <rect x={X - 5} y={593} width={10} height={18} fill="#fff" stroke={LINE} strokeWidth={1.6} />
       <text x={X + 14} y={606} fontSize={12} fill={XAM}>R</text>
@@ -220,7 +285,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {tag(X - 14, Y.tt, dong?.tt, "15")}
 
       {/* Điểm sự cố, đặt ngay trên đường dây hoặc thiết bị */}
-      {FAULTS.map((f) => {
+      {cuon64 && <Cuon64 {...cuon64} mfX={X - 26} mfY={Y.mf} />}
+      {!la64 && FAULTS.map((f) => {
         const on = suCo === f.id
         return (
           <g key={f.id} className="cursor-pointer" onClick={() => onSuCo(f)}>

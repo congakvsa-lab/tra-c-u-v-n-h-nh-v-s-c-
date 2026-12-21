@@ -273,7 +273,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
               <b>{b.ngan ?? b.ten}</b>
             </Button>
           ))}
-          <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>
+          {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
           <div className="flex-1" />
           <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
           <div className="inline-flex overflow-hidden rounded-lg border">
