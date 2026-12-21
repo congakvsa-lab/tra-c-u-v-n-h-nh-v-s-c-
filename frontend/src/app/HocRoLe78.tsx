@@ -18,6 +18,7 @@ import { trong40, type TriSo40 } from "./roLe40"
 import { D0_DD, DIEM_BB78, LAMPS78, doanCat, nguongDD, xMinDD, zDD, dongBo78, donVi78, hinh78, viTri78, zRX, type DV78, type DonVi78, type Mau78, type TriSo78, type Z } from "./roLe78"
 import { NutCheDo } from "./HocRoLe21"
 import { SoDo } from "./HocRoLeHinh"
+import { NhanSuKien, hangSuKien } from "./nhanSuKien"
 
 type Cls = "redsolid" | "red" | "amber" | "green" | "grey" | "blue"
 const MAU: Record<Cls, string> = {
@@ -662,9 +663,9 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                 const ds = m.events.filter((e) => m.locLog === "all" || nhomEv(e) === m.locLog)
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
-                  <TableRow key={i}>
+                  <TableRow key={i} className={hangSuKien(e.ev)}>
                     <TableCell className="pl-4 font-mono">{fmt(e.t, 0)}</TableCell><TableCell>{e.src}</TableCell>
-                    <TableCell><Badge className={MAU[e.cls]}>{e.ev}</Badge></TableCell>
+                    <TableCell><NhanSuKien ev={e.ev} /></TableCell>
                     <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>
                 ))

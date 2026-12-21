@@ -27,6 +27,7 @@ import { layS78 } from "./roLe78"
 import { Trang78 } from "./HocRoLe78"
 import { layS64 } from "./roLe64"
 import { Trang64 } from "./HocRoLe64"
+import { NhanSuKien, hangSuKien } from "./nhanSuKien"
 
 /** Giao diện mẫu (mở bằng bấm đúp, không có máy chủ): dùng trị số nạp sẵn */
 const MAU_TS: TriSo = { g: { idmin: 0.2, e1: 0.5, e2: 3, s2: 0.3, s3: 0.8, unr: 10 }, t: { idmin: 0.5, e1: 1.25, e2: 3, s2: 0.5, s3: 0.8, unr: 6 }, ben15: { inPrim: 7331.4, ct: 10000 }, ben220: { inPrim: 502, ct: 1200 }, nguon: "mẫu" }
@@ -518,9 +519,9 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
                 const ds = m.events.filter((e) => m.locLog === "all" || nhomEv(e) === m.locLog)
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm dòng thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
-                  <TableRow key={i}>
+                  <TableRow key={i} className={hangSuKien(e.ev)}>
                     <TableCell className="pl-4 font-mono">{fmt(e.t, 1)}</TableCell><TableCell>{e.src}</TableCell>
-                    <TableCell><Badge className={MAU[e.cls]}>{e.ev}</Badge></TableCell>
+                    <TableCell><NhanSuKien ev={e.ev} /></TableCell>
                     <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>
                 ))

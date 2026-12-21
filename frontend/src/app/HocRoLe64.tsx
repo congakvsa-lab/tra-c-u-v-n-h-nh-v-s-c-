@@ -14,6 +14,7 @@ import { BV, TENMC, donVi, fmt, type TriSo } from "./roLe87"
 import { DIEM_BB64, DIEM_NGOAI64, LAMPS64, VI_TRI_MAU, type DiemNgoai64, doLuong64, vungPhu64, xet64, type TriSo64 } from "./roLe64"
 import { NutCheDo } from "./HocRoLe21"
 import { MAU64, SoDo } from "./HocRoLeHinh"
+import { NhanSuKien, hangSuKien } from "./nhanSuKien"
 
 type Cls = "redsolid" | "red" | "amber" | "green" | "grey" | "blue"
 const MAU: Record<Cls, string> = {
@@ -459,9 +460,9 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 const ds = m.events.filter((e) => m.locLog === "all" || nhomEv(e) === m.locLog)
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Chọn một điểm chạm đất hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
-                  <TableRow key={i}>
+                  <TableRow key={i} className={hangSuKien(e.ev)}>
                     <TableCell className="pl-4 font-mono">{fmt(e.t, 0)}</TableCell><TableCell>{e.src}</TableCell>
-                    <TableCell><Badge className={MAU[e.cls]}>{e.ev}</Badge></TableCell>
+                    <TableCell><NhanSuKien ev={e.ev} /></TableCell>
                     <TableCell className="whitespace-normal">{e.det}</TableCell>
                   </TableRow>
                 ))
