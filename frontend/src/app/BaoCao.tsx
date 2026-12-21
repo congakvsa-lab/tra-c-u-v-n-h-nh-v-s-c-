@@ -143,16 +143,16 @@ export function BaoCao() {
   return (
     <div className="grid gap-6 lg:grid-cols-[470px_minmax(0,960px)]">
       <div className={cn("flex min-w-0 flex-col gap-3", cur && "hidden lg:flex")}>
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-[20px] leading-tight font-semibold">Báo cáo sự cố{ds && <span className="text-[15px] font-normal text-[#64748B]"> · {ds.length}</span>}</h2>
-          <Button onClick={() => setTaiLen(true)}><Upload /> Tải báo cáo lên</Button>
-        </div>
-        <InputGroup className="h-12">
+        {/* Tên trang đã có trên đầu trang: hàng đầu là ô tìm và nút tải lên */}
+        <div className="flex items-center gap-2">
+        <InputGroup className="h-12 flex-1">
           <InputGroupAddon><Search /></InputGroupAddon>
           <InputGroupInput className="text-base" placeholder="Tìm tên, thiết bị, nội dung…" value={q} onChange={(e) => setQ(e.target.value)} />
           {tk.busy && <InputGroupAddon align="inline-end"><Spinner /></InputGroupAddon>}
           {q && <InputGroupAddon align="inline-end"><InputGroupButton aria-label="Xóa" onClick={() => setQ("")}><X /></InputGroupButton></InputGroupAddon>}
         </InputGroup>
+          <Button className="h-12" onClick={() => setTaiLen(true)}><Upload /> Tải báo cáo lên</Button>
+        </div>
         <div className="grid grid-cols-2 gap-2">
           <NativeSelect className="w-full" aria-label="Năm" value={locThoiGian} onChange={(e) => setLocThoiGian(e.target.value)}>
             <NativeSelectOption value="">Mọi năm</NativeSelectOption>

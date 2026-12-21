@@ -304,8 +304,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-[24px] leading-tight font-bold text-[#0F172A]">{satHach ? "Sát hạch" : "Diễn tập sự cố"}</h2>
-        <p className="mt-1 text-[12.5px] font-medium text-[#64748B]">{satHach
+        <p className="text-[12.5px] font-medium text-[#64748B]">{satHach
           ? "Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 7"
           : "Xử lý theo trình tự Hiện tượng → Kiểm tra → Nguyên nhân → Hành động → Báo cáo trên sơ đồ Nhà máy Đồng Nai 4"}</p>
       </div>

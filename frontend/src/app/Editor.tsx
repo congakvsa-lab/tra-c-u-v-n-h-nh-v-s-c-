@@ -78,8 +78,7 @@ function EditorBody() {
   const thoat = () => { setPhien(null); set({ unlocked: false }) }
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-2">
-        <h1 className="flex-1 text-2xl font-semibold">Biên soạn</h1>
+      <div className="flex items-center justify-end gap-2">
         <Button variant="ghost" size="sm" onClick={thoat}><LogOut /> Thoát biên soạn</Button>
       </div>
       {s.error && (

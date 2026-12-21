@@ -43,8 +43,7 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
     <div className="mx-auto w-full max-w-[1600px] min-w-0 space-y-4 p-4">
       {/* Hàng trên: tên trang + nguồn. Hàng dưới: chọn bảng + ô tìm, dính ở trên khi cuộn */}
       <div>
-        <h2 className="text-[20px] leading-tight font-semibold">Liên động thiết bị</h2>
-        <p className="text-muted-foreground mt-1 text-[13px]">{BANG_LD[the].nguon}</p>
+        <p className="text-muted-foreground text-[13px]">{BANG_LD[the].nguon}</p>
       </div>
       <div className="bg-background sticky top-0 z-10 -mx-1 px-1 py-2">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
