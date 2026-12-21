@@ -159,7 +159,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
     ghi("40", "CẮT", "red", `Hết thời gian trễ ${fmt(s40.t, 1)} s, phát lệnh cắt MC 901`, bayGio())
     ;["A", "B", "GCB", "COI"].forEach((k) => m.lampsOn.add(k))
     henLuc(65, () => {
-      m.mo.add("901"); ghi(TENMC["901"], "MỞ", "green", "Máy cắt đã mở; tổ máy về không tải, MC kích từ (FCB) vẫn đóng, không dừng máy", bayGio())
+      m.mo.add("901"); ghi(TENMC["901"], "MỞ", "green", "Máy cắt đã mở; tổ máy về không tải, MC FCB vẫn đóng, không dừng máy", bayGio())
       if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null }
       if (!m.sc) henLuc(5, () => ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm dòng, áp", bayGio()))
       m.dangChay = false
@@ -445,15 +445,15 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
           <Button size="sm" variant="outline" onClick={lamLai}><RotateCcw className="size-4" />Làm lại từ đầu</Button>
         </CardHeader>
         <CardContent className="px-0">
-          <Table>
-            <TableHeader><TableRow><TableHead className="w-28 pl-4">Thời gian (ms)</TableHead><TableHead className="w-40">Nguồn</TableHead><TableHead className="w-32">Sự kiện</TableHead><TableHead>Chi tiết</TableHead></TableRow></TableHeader>
+          <Table className="table-fixed">
+            <TableHeader><TableRow><TableHead className="w-28 pr-6 pl-4 text-right">Thời gian (ms)</TableHead><TableHead className="w-32">Nguồn</TableHead><TableHead className="w-38">Sự kiện</TableHead><TableHead>Chi tiết</TableHead></TableRow></TableHeader>
             <TableBody>
               {(() => {
                 const ds = m.events.filter((e) => m.locLog === "all" || nhomEv(e) === m.locLog)
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
                   <TableRow key={i} className={hangSuKien(e.ev)}>
-                    <TableCell className="pl-4 font-mono">{fmt(e.t, 0)}</TableCell><TableCell>{e.src}</TableCell>
+                    <TableCell className="pr-6 text-right font-mono tabular-nums">{fmt(e.t, 0)}</TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
                     <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>

@@ -61,7 +61,7 @@ export const FAULTS: Fault[] = [
 /** Máy cắt bị cắt theo bảo vệ; thời gian mở sau lệnh cắt là minh họa (ms) */
 export const CAT: Record<RL, string[]> = { g: ["901", "FCB"], t: ["271", "273", "901", "QFB1", "FCB"] }
 export const TMO: Record<string, number> = { "901": 60, "271": 65, "273": 65, QFB1: 75, FCB: 80 }
-export const TENMC: Record<string, string> = { "901": "MC 901", "271": "MC 271", "273": "MC 273", QFB1: "QFB1 (400 V)", FCB: "MC kích từ (FCB)" }
+export const TENMC: Record<string, string> = { "901": "MC 901", "271": "MC 271", "273": "MC 273", QFB1: "QFB1 (400 V)", FCB: "MC FCB" }
 
 type V = { x: number; y: number }
 const rad = (d: number) => (d * Math.PI) / 180

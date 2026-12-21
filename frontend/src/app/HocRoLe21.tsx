@@ -430,7 +430,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                 <TableHeader><TableRow><TableHead>Vùng</TableHead><TableHead>Bán kính (sơ cấp / thứ cấp)</TableHead><TableHead>Góc</TableHead><TableHead>Dạng</TableHead><TableHead>Trễ</TableHead><TableHead>Cắt</TableHead></TableRow></TableHeader>
                 <TableBody className="text-[13px]">
                   <TableRow><TableCell>Vùng 1</TableCell><TableCell className="font-mono">{fmt(s21.z1, 3)} Ω / {fmt(s21.z1 * s21.k, 2)} Ω</TableCell><TableCell className="font-mono">{s21.g1}°</TableCell><TableCell>Vòng tròn tâm ở gốc</TableCell><TableCell className="font-mono">{fmt(s21.t1, 1)} s</TableCell><TableCell className="whitespace-normal">MC 271 + MC 273</TableCell></TableRow>
-                  <TableRow><TableCell>Vùng 2</TableCell><TableCell className="font-mono">{fmt(s21.z2, 3)} Ω / {fmt(s21.z2 * s21.k, 2)} Ω</TableCell><TableCell className="font-mono">{s21.g2}°</TableCell><TableCell>Vòng tròn tâm ở gốc</TableCell><TableCell className="font-mono">{fmt(s21.t2, 1)} s</TableCell><TableCell className="whitespace-normal">MC 901 + MC kích từ + Shut down</TableCell></TableRow>
+                  <TableRow><TableCell>Vùng 2</TableCell><TableCell className="font-mono">{fmt(s21.z2, 3)} Ω / {fmt(s21.z2 * s21.k, 2)} Ω</TableCell><TableCell className="font-mono">{s21.g2}°</TableCell><TableCell>Vòng tròn tâm ở gốc</TableCell><TableCell className="font-mono">{fmt(s21.t2, 1)} s</TableCell><TableCell className="whitespace-normal">MC 901 + MC FCB + Shut down</TableCell></TableRow>
                   <TableRow><TableCell>Phiếu chỉnh định (để so)</TableCell><TableCell colSpan={5} className="whitespace-normal">Pha – đất: thuận 0,2 Ω, ngược 0,2 Ω, 80°, 2 s, cắt phía 220 kV · Pha – pha: thuận 0,005 Ω, ngược 0,2 Ω, 85°, 2 s</TableCell></TableRow>
                 </TableBody>
               </Table>
@@ -459,15 +459,15 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
           <Button size="sm" variant="outline" onClick={lamLai}><RotateCcw className="size-4" />Làm lại từ đầu</Button>
         </CardHeader>
         <CardContent className="px-0">
-          <Table>
-            <TableHeader><TableRow><TableHead className="w-28 pl-4">Thời gian (ms)</TableHead><TableHead className="w-40">Nguồn</TableHead><TableHead className="w-32">Sự kiện</TableHead><TableHead>Chi tiết</TableHead></TableRow></TableHeader>
+          <Table className="table-fixed">
+            <TableHeader><TableRow><TableHead className="w-28 pr-6 pl-4 text-right">Thời gian (ms)</TableHead><TableHead className="w-32">Nguồn</TableHead><TableHead className="w-38">Sự kiện</TableHead><TableHead>Chi tiết</TableHead></TableRow></TableHeader>
             <TableBody>
               {(() => {
                 const ds = m.events.filter((e) => m.locLog === "all" || nhomEv(e) === m.locLog)
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
                   <TableRow key={i} className={hangSuKien(e.ev)}>
-                    <TableCell className="pl-4 font-mono">{fmt(e.t, 0)}</TableCell><TableCell>{e.src}</TableCell>
+                    <TableCell className="pr-6 text-right font-mono tabular-nums">{fmt(e.t, 0)}</TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
                     <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>
