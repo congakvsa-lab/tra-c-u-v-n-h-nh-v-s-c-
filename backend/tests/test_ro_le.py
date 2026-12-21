@@ -157,3 +157,38 @@ def test_sua_tri_so_78_bao_loi(client, bs):
         assert r.status_code == 400, x
         assert chu in r.json()["detail"], (x, r.json())
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+def test_tri_so_64_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    assert d["cd"] == {"u59": 10.0, "t59": 2.0, "uf": 5.0, "tf": 0.5, "beta": 1.0, "un3": 2.0, "ut3blk": 4.0, "t3": 3.0,
+                       "ubN": 57.918, "ubTD": 36.66, "ubT3": 110.35, "e3": 10.0, "a": 45.0}
+    assert "100 % stato" in d["nguon64"]
+
+
+def test_sua_tri_so_64(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["cd"]["beta"] = 2
+    d["nguon64"] = "  Phiếu mới  "
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["cd"]["beta"] == 2.0 and m["nguon64"] == "Phiếu mới"
+    # Trị số 87, 21, 40, 78 không đổi
+    assert m["g"]["idmin"] == 0.2 and m["kc"]["z2"] == 0.26 and m["kt"]["t"] == 0.5 and m["db"]["zc"] == 14.0
+    # Gửi bản không có phần 64S thì giữ số đã lưu
+    d2 = {k: v for k, v in m.items() if k not in ("cd", "nguon64")}
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    assert client.get("/api/hoc-ro-le/tri-so").json()["cd"]["beta"] == 2.0
+
+
+def test_sua_tri_so_64_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("tf", 0, "lớn hơn 0"), ("u59", 110, "% điện áp pha"), ("t3", 300, "giây"),
+                      ("beta", 20, "Beta"), ("ubN", 5790, "V thứ cấp")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["cd"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc

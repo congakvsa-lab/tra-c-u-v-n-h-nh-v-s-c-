@@ -1,4 +1,4 @@
-"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54), 40 (GĐ16, F61) và 78 (GĐ17, F67).
+"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54), 40 (GĐ16, F61), 78 (GĐ17, F67) và 64S (GĐ18, F74).
 
 Lưu trong bảng cai_dat (một khóa, dạng JSON). Mọi tính toán của trang học chạy trên trình duyệt;
 máy chủ chỉ cấp và lưu trị số."""
@@ -34,6 +34,11 @@ MAC_DINH = {
     "db": {"za": 22.3, "zb": 28.96, "zc": 14.0, "zbase": 86.903, "sa": 60.0, "ta": 80.0,
            "n1": 1.0, "v2": False, "n2": 2.0, "h": 3.0, "xdd": 0.06, "ke": 1.1},
     "nguon78": "Tài liệu 78 (REG670 – chức năng trượt cực), tổ máy H1",
+    # Bảo vệ chạm đất stato 64S = 59N + 64N: ngưỡng (% điện áp pha), trễ (s), Beta, UN3rdH< và UT3BlkLevel (%),
+    # điện áp pha cơ sở quy về thứ cấp (V); hài bậc 3 lúc bình thường E3 (% điện áp pha) và phần ở trung tính a (%) là ước lượng
+    "cd": {"u59": 10.0, "t59": 2.0, "uf": 5.0, "tf": 0.5, "beta": 1.0, "un3": 2.0, "ut3blk": 4.0, "t3": 3.0,
+           "ubN": 57.918, "ubTD": 36.66, "ubT3": 110.35, "e3": 10.0, "a": 45.0},
+    "nguon64": "Tài liệu tính toán bảo vệ chạm đất 100 % stato và biên bản thí nghiệm mục 2.14 (59N, 64N) tổ máy H1, REG670 STE1",
 }
 
 
@@ -42,12 +47,12 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc", "kt"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
         if isinstance(luu.get("db"), dict):
             gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
-        for k in ("nguon", "nguon21", "nguon40", "nguon78"):
+        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -104,6 +109,17 @@ def kiem_tra(gt: dict) -> str | None:
         return "78: tổng trở đường dây tới điểm ⑦ ghi theo đơn vị tương đối, ví dụ 0,06"
     if not 0.5 <= d["ke"] <= 2:
         return "78: tỉ số áp máy phát / áp lưới ghi từ 0,5 đến 2, ví dụ 1,1"
+    c = gt["cd"]
+    if any(c[x] <= 0 for x in c):
+        return "64S: mọi trị số phải lớn hơn 0"
+    if any(c[x] > 100 for x in ("u59", "uf", "un3", "ut3blk", "e3", "a")):
+        return "64S: các ngưỡng và hài bậc 3 ghi theo % điện áp pha, từ 0 đến 100"
+    if any(c[x] > 60 for x in ("t59", "tf", "t3")):
+        return "64S: thời gian ghi bằng giây, ví dụ 0,5"
+    if c["beta"] > 10:
+        return "64S: Beta thường từ 0,5 đến 3, ví dụ 1"
+    if any(c[x] > 200 for x in ("ubN", "ubTD", "ubT3")):
+        return "64S: điện áp cơ sở ghi bằng V thứ cấp, ví dụ 57,918"
     return None
 
 
