@@ -395,8 +395,8 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C98. (GĐ18) Bấm "2 %": chỉ 64N hài bậc 3 KHỞI ĐỘNG; ở 3.000 ms BÁO ALARM, đèn 64S ALARM; MC 901 vẫn đóng, máy phát vẫn đỏ.
 - [x] C99. (GĐ18) Đánh dấu "Tắt 64N sóng cơ bản", bấm "30 %": 59N KHỞI ĐỘNG, khoảng 2.000 ms 59N CẮT, MC 901 và FCB mở. Bấm "50 %" (bỏ đánh dấu): 64N cắt 0,5 s, hài bậc 3 không khởi động.
 - [x] C100. (GĐ18) Bơm thử 64N sóng cơ bản 2,900 V: cắt ở 500 ms, hợp bộ ngừng bơm; 2,800 V: KHÔNG TÁC ĐỘNG. 59N 3,67 V: cắt ở 2.000 ms. Hài bậc 3 U3N 1,159 V ∠0°, U3T 4,43 V ∠180°: KHỞI ĐỘNG, BÁO ALARM ở 3.000 ms; U3T 4,30 V: BỊ KHÓA.
-- [ ] C101. (GĐ18) Kéo chấm trên cuộn dây (hoặc trên đồ thị) tới 20 %: chấm trên biểu đồ sóng hài bậc 3 chạy theo, thước 64N sóng cơ bản ghi 11,58 V; Chế độ Tất cả bảo vệ, chạm đất 8 %: nhật ký ghi 87G, 87T, 87GT và 21, 40, 78 KHÔNG TÁC ĐỘNG.
-- [ ] C102. (GĐ18) Biên soạn → Rơ le (có PIN): sửa Beta thành 2, lưu; trang 64S: dải tím và vùng tô trên đồ thị còn 0–25 %, bấm "30 %" thì hài bậc 3 không khởi động.
+- [x] C101. (GĐ18) Kéo chấm trên cuộn dây (hoặc trên đồ thị) tới 20 %: chấm trên biểu đồ sóng hài bậc 3 chạy theo, thước 64N sóng cơ bản ghi 11,58 V; Chế độ Tất cả bảo vệ, chạm đất 8 %: nhật ký ghi 87G, 87T, 87GT và 21, 40, 78 KHÔNG TÁC ĐỘNG.
+- [x] C102. (GĐ18) Biên soạn → Rơ le (có PIN): sửa Beta thành 2, lưu; trang 64S: dải tím và vùng tô trên đồ thị còn 0–25 %, bấm "30 %" thì hài bậc 3 không khởi động.
 
 
 ## Giai đoạn
