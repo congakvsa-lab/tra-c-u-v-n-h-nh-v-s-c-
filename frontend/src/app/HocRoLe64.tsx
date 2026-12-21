@@ -274,7 +274,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
       </Card>
 
       <div className="grid items-start gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
-        <Card className="gap-0 py-0 xl:sticky xl:top-3">
+        <Card className="gap-0 py-0">
           <CardContent className="px-4 pt-2 pb-3">
             <SoDo mo={m.mo} vung={{ g: false, t: false, gt: false }} dong={null} dv={dvA} suCo={null} onSuCo={() => {}} bv21 tenKC="64"
               cuon64={{ x: m.x, f: vp.f, n59: vp.n59, h3: vp.h3, khoa: false, onKeo: (p) => { if (m.dangChay) return; if (m.sc || m.events.length) moi(); m.x = p; m.diem = null; ve() } }}
