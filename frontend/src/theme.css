@@ -56,7 +56,7 @@ body[data-style="a"] [data-sidebar="sidebar"][data-mobile="true"] { background: 
 /* Menu: 14px, Medium; mục đang chọn SemiBold, nền trắng mờ 14% */
 /* Lề trái đều với logo: nhóm cách mép 10px, chữ trong mục cách thêm 10px (khung tô không chạm mép) */
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="group"] { padding-left: 10px; padding-right: 10px; }
-body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"] { padding-left: 10px; padding-right: 10px; }
+body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"], body[data-style="a"] [data-sidebar="footer"] [data-sidebar="menu-button"] { padding-left: 10px; padding-right: 10px; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="group-label"] { padding-left: 10px; }
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2rem; font-size: 14px; font-weight: 500; line-height: 1.4; }
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {

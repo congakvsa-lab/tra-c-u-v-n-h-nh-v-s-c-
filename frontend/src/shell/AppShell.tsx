@@ -3,7 +3,7 @@ import { ChevronRight, type LucideIcon } from "lucide-react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Toaster } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig, type Screen } from "./types"
@@ -72,11 +72,11 @@ export function AppShell({ config }: { config: AppConfig }) {
   }, [variant.id, config.name])
 
   const brand = (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5">
       <img src={logo} alt="Logo đơn vị" className="mx-auto h-24 w-auto object-contain" />
       <div className="px-1 text-center">
         {/* dưới logo ghi tên đơn vị (subtitle) nếu có, không thì ghi tên ứng dụng; dòng phụ nhỏ màu xanh nhạt */}
-        <div className="text-[14px] leading-[1.3] font-bold">{config.subtitle ?? config.name}</div>
+        <div className="text-[13px] leading-[1.3] font-normal text-white/60">{config.subtitle ?? config.name}</div>
         {config.subnote && <div className="mt-0.5 text-[12px] leading-[1.3] text-[#93C5FD]">{config.subnote}</div>}
       </div>
     </div>
@@ -110,9 +110,9 @@ export function AppShell({ config }: { config: AppConfig }) {
       {variant.layout === "sidebar" ? (
         <SidebarProvider style={{ "--sidebar-width": "240px" } as CSSProperties}>
           <Sidebar variant="inset">
-            <SidebarHeader className="relative z-10 p-3">{brand}</SidebarHeader>
+            <SidebarHeader className="relative z-10 p-3 pb-0">{brand}<div className="mx-1 mt-1 border-t border-white/15" /></SidebarHeader>
             {deco}
-            <SidebarContent className="relative z-10 pb-28">
+            <SidebarContent className="relative z-10 pb-3">
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 {menu.filter((s) => !s.menuBottom).map((s) => s.menuItem ? <s.menuItem key={s.id} /> : (
@@ -133,15 +133,19 @@ export function AppShell({ config }: { config: AppConfig }) {
                   </SidebarMenu>
                 </NhomMenu>
               ))}
-              {/* Cuối cùng: các mục đặt dưới cùng menu (ví dụ Biên soạn quy trình) */}
-              {menu.some((s) => s.menuBottom) && (
-                <SidebarGroup className="mt-2"><SidebarGroupContent className="border-t border-white/15 pt-2"><SidebarMenu>
-                  {menu.filter((s) => s.menuBottom).map((s) => (
-                    <SidebarMenuItem key={s.id}><SidebarMenuButton className="cap1" isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
-                  ))}
-                </SidebarMenu></SidebarGroupContent></SidebarGroup>
-              )}
             </SidebarContent>
+            {/* Ghim ở đáy thanh menu, có đường kẻ ngăn phía trên: các mục đặt dưới cùng (ví dụ Biên soạn) */}
+            {menu.some((s) => s.menuBottom) && (
+              <SidebarFooter className="relative z-10 px-[10px] pt-0 pb-3">
+                <div className="border-t border-white/15 pt-2">
+                  <SidebarMenu>
+                    {menu.filter((s) => s.menuBottom).map((s) => (
+                      <SidebarMenuItem key={s.id}><SidebarMenuButton className="cap1" isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </div>
+              </SidebarFooter>
+            )}
           </Sidebar>
           <SidebarInset className="min-w-0">
             <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><h1 className="text-[16px] leading-[1.4] font-semibold text-[#0F172A]">{config.name}</h1>{switcher}{screen.headerExtra && <div className="ml-auto"><screen.headerExtra /></div>}</header>
