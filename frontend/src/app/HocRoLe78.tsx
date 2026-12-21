@@ -1,4 +1,5 @@
 // Mô phỏng nguyên lý → Rơ le → 78 · Mất đồng bộ (GĐ17, F62–F67). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+import * as DH from "./dongHoAo"
 import { useEffect, useId, useMemo, useReducer, useRef } from "react"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -186,7 +187,9 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
   const m = ref.current
   const hen = useRef<number[]>([])
   const dongHo = useRef<number | null>(null)
-  const dungPhat = () => { hen.current.forEach(clearTimeout); hen.current = []; if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null } }
+  const dungPhat = () => { hen.current.forEach(DH.huy); hen.current = []; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
+  // rời trang (đổi bảo vệ) thì hủy các hẹn giờ còn lại
+  useEffect(() => () => dungPhat(), [])
   useEffect(() => dungPhat, [])
   const dv = donVi78(m.dv, s78)
   const dvA = donVi("so", ts)
@@ -198,7 +201,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
 
   const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = false; m.dangChay = false; m.kd = false; m.dem = 0; m.tMo = 0; m.vet = [] }
   const ghi = (src: string, ev: string, cls: Cls, det: Ev["det"], t?: number) => { m.events.push({ t: t ?? (m.events.length ? m.events[m.events.length - 1].t + 1 : 0), src, ev, cls, det }); ve() }
-  const henLuc = (ms: number, f: () => void) => { const id = window.setTimeout(() => { f(); ve() }, ms); hen.current.push(id); return id }
+  const henLuc = (ms: number, f: () => void) => { const id = DH.hen(() => { f(); ve() }, ms); hen.current.push(id); return id }
 
   /* 78 cắt: chỉ MC 901; FCB vẫn đóng, tổ máy về không tải có kích từ (người dùng xác nhận 20/12/2026) */
   const cat78 = (tMs: number, ly: string, hopBo: boolean) => {
@@ -213,7 +216,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
 
   /* Sự cố ⑦: ngắn mạch 3 pha trên lưới 220 kV, cắt chậm. Phát chậm 10 lần (hoặc thời gian thật), nhật ký ghi thời gian thật */
   const chonSuCo7 = () => {
-    moi(); m.sc = "7"; m.z = kq.mau[0].z; m.t0 = Date.now(); m.dangChay = true
+    moi(); m.sc = "7"; m.z = kq.mau[0].z; m.t0 = DH.bayGio(); m.dangChay = true
     ghi("Mô phỏng", "SỰ CỐ", "redsolid", `Ngắn mạch 3 pha trên lưới 220 kV (đường dây khác), tổ máy đang phát ${m.mw} MW` + (tatCa ? "" : " (chỉ xét 78)"), 0)
     const ds: Ev[] = []
     ds.push({ t: m.tcl * 1000, src: "Lưới 220 kV", ev: "CẮT SỰ CỐ", cls: "blue", det: `Máy cắt ở trạm khác cắt đường dây sự cố sau ${fmt(m.tcl, 2)} s` })
@@ -237,8 +240,8 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
     const nhan = m.cham ? CHAM : 1
     ds.forEach((e) => henLuc(e.t * nhan, () => { m.events.push(e); if (e.src === "78" && e.ev === "KHỞI ĐỘNG") m.kd = true; if (e.src === "78" && e.ev === "TRỞ VỀ") m.kd = false; if (e.ev === "ĐẾM") m.dem++ }))
     if (kq.cat != null) henLuc(kq.cat * 1000 * nhan, () => { m.z = kq.mau[kq.mau.length - 1].z; m.tMo = kq.cat! }); if (kq.cat != null) henLuc(kq.cat * 1000 * nhan, () => cat78(kq.cat! * 1000, "Đã đếm đủ lần trượt vùng 1 và điểm tổng trở ra khỏi hình thoi ở cạnh bên trái (cạnh vẽ theo góc cắt " + s78.ta + "°)", false))
-    dongHo.current = window.setInterval(() => {
-      const t = (Date.now() - m.t0) / 1000 / nhan
+    dongHo.current = DH.lap(() => {
+      const t = (DH.bayGio() - m.t0) / 1000 / nhan
       const p = kq.mau.find((q) => q.t >= t) ?? kq.mau[kq.mau.length - 1]
       if (!m.cat) { m.z = p.z; m.tMo = p.t }
       if (t > kq.mau[kq.mau.length - 1].t) {
@@ -304,7 +307,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
     }
   }
   const bom = () => {
-    moi(); m.sc = null; m.dangChay = true; m.t0 = Date.now()
+    moi(); m.sc = null; m.dangChay = true; m.t0 = DH.bayGio()
     const X0 = m.Xn, dmax = m.dmax, truot = dmax >= 360, T = m.tdd * 1000, n = Math.max(20, Math.round(T / BUOC_MS))
     const dCua = (i: number) => truot ? D0_DD + (360 - 2 * D0_DD) * (1 - Math.cos((Math.PI * i) / n)) / 2 : D0_DD + (dmax - D0_DD) * Math.sin((Math.PI * i) / n)
     ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (dd) => `Bơm dao động I = 1 A: đường đi qua trục X ở ${dd.so(X0 / s78.k)}, ${truot ? "trượt hết một vòng (δ tới 330°)" : `δ lên ${dmax}° rồi quay về`}, trong ${fmt(m.tdd, 1)} s`, 0)
@@ -325,7 +328,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
   const thoi = () => {
     const daKd = m.kd && !m.cat
     dungPhat(); m.dangChay = false
-    const t = Math.round(Date.now() - m.t0)
+    const t = Math.round(DH.bayGio() - m.t0)
     if (m.sc) ghi("Người học", "DỪNG", "grey", "Dừng xem diễn biến", t)
     else ghi("Hợp bộ thí nghiệm", "THÔI BƠM", "blue", "Ngừng bơm dòng, áp", t)
     if (daKd && !m.sc) ghi("78", "TRỞ VỀ", "green", "Mất dòng, áp bơm", t)

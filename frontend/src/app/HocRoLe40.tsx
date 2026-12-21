@@ -1,4 +1,5 @@
 // Mô phỏng nguyên lý → Rơ le → 40 · Mất kích từ (GĐ16, F56–F62). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+import * as DH from "./dongHoAo"
 import { useEffect, useMemo, useReducer, useRef } from "react"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -130,7 +131,9 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
   const m = ref.current
   const hen = useRef<number[]>([])
   const dongHo = useRef<number | null>(null)
-  const dungPhat = () => { hen.current.forEach(clearTimeout); hen.current = []; if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null } }
+  const dungPhat = () => { hen.current.forEach(DH.huy); hen.current = []; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
+  // rời trang (đổi bảo vệ) thì hủy các hẹn giờ còn lại
+  useEffect(() => () => dungPhat(), [])
   useEffect(() => dungPhat, [])
   const dv = donVi40(m.dv, s40)
   const dvA = donVi("so", ts)
@@ -144,8 +147,8 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
 
   const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = false; m.dangChay = false; m.vao = null }
   const ghi = (src: string, ev: string, cls: Cls, det: Ev["det"], t?: number) => { m.events.push({ t: t ?? (m.events.length ? m.events[m.events.length - 1].t + 1 : 0), src, ev, cls, det }); ve() }
-  const henLuc = (ms: number, f: () => void) => { const id = window.setTimeout(() => { f(); ve() }, ms); hen.current.push(id); return id }
-  const bayGio = () => Date.now() - m.t0
+  const henLuc = (ms: number, f: () => void) => { const id = DH.hen(() => { f(); ve() }, ms); hen.current.push(id); return id }
+  const bayGio = () => DH.bayGio() - m.t0
 
   /* 40 cắt: chỉ MC 901; FCB vẫn đóng, không dừng máy, tổ máy về không tải (người dùng xác nhận 20/12/2026) */
   const cat40 = () => {
@@ -154,7 +157,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
     ;["A", "B", "GCB", "COI"].forEach((k) => m.lampsOn.add(k))
     henLuc(65, () => {
       m.mo.add("901"); ghi(TENMC["901"], "MỞ", "green", "Máy cắt đã mở; tổ máy về không tải, MC kích từ (FCB) vẫn đóng, không dừng máy", bayGio())
-      if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null }
+      if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null }
       if (!m.sc) henLuc(5, () => ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm dòng, áp", bayGio()))
       m.dangChay = false
     })
@@ -162,14 +165,14 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
 
   /* Sự cố ⑥ mất kích từ: chấm vàng đi theo quỹ đạo tính được, thời gian chạy thật */
   const chonMatKichTu = () => {
-    moi(); m.sc = "6"; m.z = qd[0].z; m.t0 = Date.now(); m.dangChay = true
+    moi(); m.sc = "6"; m.z = qd[0].z; m.t0 = DH.bayGio(); m.dangChay = true
     ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_6}, tổ máy đang phát ${m.mw} MW` + (tatCa ? "" : " (chỉ xét 40)"), 0)
     if (tatCa) {
       const vao21 = qd.some((p) => vung21(s21, p.z.m).v2)
       ghi("87G, 87T, 87GT", "KHÔNG TÁC ĐỘNG", "grey", "Không có dòng so lệch: mất kích từ không phải ngắn mạch", 1)
       ghi("21", vao21 ? "KHỞI ĐỘNG" : "KHÔNG TÁC ĐỘNG", vao21 ? "amber" : "grey", vao21 ? "Điểm tổng trở đi qua vùng 21" : "Điểm tổng trở luôn ở ngoài vùng 21 (vòng xám nhỏ)", 2)
     }
-    dongHo.current = window.setInterval(() => {
+    dongHo.current = DH.lap(() => {
       const t = bayGio() / 1000
       const p = qd.find((q) => q.t >= t) ?? qd[qd.length - 1]
       if (!m.cat) m.z = p.z
@@ -179,7 +182,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
         ghi("40", "KHỞI ĐỘNG", "amber", (d) => `|Z| = ${d.D(p.z.m)} ∠${fmt(p.z.a, 0)}° đi vào vòng tròn, bắt đầu đếm ${fmt(s40.t, 1)} s`, m.vao)
         henLuc(s40.t * 1000, () => { if (m.vao != null) cat40() })
       } else if (!trong && m.vao != null && !m.cat) {
-        hen.current.forEach(clearTimeout); hen.current = []
+        hen.current.forEach(DH.huy); hen.current = []
         ghi("40", "TRỞ VỀ", "green", "Điểm tổng trở ra khỏi vòng tròn trước khi hết thời gian trễ", bayGio()); m.vao = null
       }
       if (t > qd[qd.length - 1].t && m.vao == null && !m.cat) {
@@ -225,12 +228,12 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
   const zBom = (): Z | null => (m.I > 0 ? { m: m.U / m.I / s40.k, a: m.goc } : null)
   const bom = () => {
     const z = zBom(); if (!z) return
-    moi(); m.sc = null; m.z = z; m.t0 = Date.now()
+    moi(); m.sc = null; m.z = z; m.t0 = DH.bayGio()
     ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (d) => `Bơm 3 pha I = ${fmt(m.I, 2)} A, U = ${fmt(m.U, 2)} V, góc ${m.goc}° → |Z| = ${d.D(z.m)}`, 0)
     if (!trong40(s40, z)) { ghi("40", "KHÔNG TÁC ĐỘNG", "grey", "Điểm tổng trở nằm ngoài vòng tròn", 5); return }
     m.dangChay = true; m.vao = 5
     ghi("40", "KHỞI ĐỘNG", "amber", "Trong vòng tròn, bắt đầu đếm thời gian", 5)
-    dongHo.current = window.setInterval(ve, 100)
+    dongHo.current = DH.lap(ve, 100)
     henLuc(s40.t * 1000, cat40)
   }
   const thoi = () => {

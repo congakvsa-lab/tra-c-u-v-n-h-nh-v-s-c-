@@ -1,4 +1,5 @@
 // ĐÀO TẠO → Học rơ le 87G (GĐ14, F39–F46). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+import * as DH from "./dongHoAo"
 import { useCallback, useEffect, useReducer, useRef, useState } from "react"
 import { ChevronRight, RotateCcw } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -54,7 +55,12 @@ function NhanVung({ j }: { j: { trip: boolean; kind: string } }) {
 const Z_MAU = { g: "#2563EB", t: "#0D9488", gt: "#9333EA" }
 const NHAN_SO_GON: [keyof SoBV, string][] = [["idmin", "IdMin"], ["e1", "Hết đoạn 1"], ["e2", "Hết đoạn 2"], ["s2", "Độ dốc 2"], ["s3", "Độ dốc 3"], ["unr", "Cắt không hãm"]]
 
+/** Trang Rơ le: nội dung theo bảo vệ đang chọn, kèm nút Tạm dừng / Chạy tiếp dùng chung */
 export function HocRoLe() {
+  return <><HocRoLeTrang /><DH.NutTamDung /></>
+}
+
+function HocRoLeTrang() {
   const [ts, setTs] = useState<TriSo | null>(null)
   const [loi, setLoi] = useState<string | null>(null)
   const [bv, setBv] = useState("g")
@@ -86,7 +92,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
   })
   const m = ref.current
   const hen = useRef<number[]>([])
-  useEffect(() => () => hen.current.forEach(clearTimeout), [])
+  useEffect(() => () => hen.current.forEach(DH.huy), [])
 
   const dv = donVi(m.dv, ts)
   const thuCap = donVi("th", ts)
@@ -98,7 +104,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
   const ghi = (src: string, ev: string, cls: Cls, det: string) => { m.events.push({ t: lastT(), src, ev, cls, det }); ve() }
 
   /* ---------- Diễn biến ---------- */
-  const dungPhat = () => { hen.current.forEach(clearTimeout); hen.current = [] }
+  const dungPhat = () => { hen.current.forEach(DH.huy); hen.current = [] }
   const moi = () => { dungPhat(); m.lock86 = false; m.mo = new Set(); m.ack = false; m.events = []; m.lampsOn = new Set(); m.kq = null }
   const lenhCat = (ds: Ev[], k: KQ3, t0: number, khongCat = "Không bảo vệ so lệch nào tác động, các máy cắt vẫn đóng") => {
     const cat: string[] = []; let dau: number | null = null
@@ -115,7 +121,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
   /** Phát lần lượt theo thời gian, chậm lại 14 lần để nhìn thấy máy cắt mở */
   const phat = (ds: Ev[]) => {
     ds.sort((a, b) => a.t - b.t); const t0 = ds[0].t; ve()
-    ds.forEach((e, i) => hen.current.push(window.setTimeout(() => {
+    ds.forEach((e, i) => hen.current.push(DH.hen(() => {
       m.events.push(e); e.act?.(); if (i === ds.length - 1) hen.current = []; ve()
     }, (e.t - t0) * 14)))
   }

@@ -1,4 +1,5 @@
 // Mô phỏng nguyên lý → Rơ le → 21 · Khoảng cách (GĐ15, F48–F53). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+import * as DH from "./dongHoAo"
 import { useEffect, useReducer, useRef } from "react"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -131,7 +132,9 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
   const m = ref.current
   const hen = useRef<number[]>([])
   const dongHo = useRef<number | null>(null)
-  const dungPhat = () => { hen.current.forEach(clearTimeout); hen.current = []; if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null } }
+  const dungPhat = () => { hen.current.forEach(DH.huy); hen.current = []; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
+  // rời trang (đổi bảo vệ) thì hủy các hẹn giờ còn lại
+  useEffect(() => () => dungPhat(), [])
   useEffect(() => dungPhat, [])
   const dv = donVi21(m.dv, s21)
   const dvA = donVi(m.dangBom ? "th" : "so", ts)
@@ -139,7 +142,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
 
   const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = new Set(); m.dangBom = false }
   const ghi = (src: string, ev: string, cls: Cls, det: Ev["det"], t?: number) => { m.events.push({ t: t ?? (m.events.length ? m.events[m.events.length - 1].t + 1 : 0), src, ev, cls, det }); ve() }
-  const henLuc = (ms: number, f: () => void) => { const id = window.setTimeout(() => { f(); ve() }, ms); hen.current.push(id); return id }
+  const henLuc = (ms: number, f: () => void) => { const id = DH.hen(() => { f(); ve() }, ms); hen.current.push(id); return id }
   const hen2 = useRef<number | null>(null)
 
   /* Sự cố trên sơ đồ: 21 khởi động, bảo vệ chính cắt trước nên 21 trở về (phát chậm 14 lần để thấy) */
@@ -177,7 +180,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
 
   /* Chỉ 21 làm việc (bảo vệ chính coi như không có): 21 đếm hết thời gian trễ rồi cắt, thời gian chạy thật */
   const chonSuCoRieng = (f: Fault) => {
-    moi(); m.fault = f; const z = Z_SC[f.id]; m.z = z; m.t0 = Date.now()
+    moi(); m.fault = f; const z = Z_SC[f.id]; m.z = z; m.t0 = DH.bayGio()
     const v = vung21(s21, z.m)
     ghi("Mô phỏng", "SỰ CỐ", "redsolid", f.ten + " (chỉ xét 21)", 0)
     if (!v.v2) {
@@ -186,7 +189,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
     }
     m.dangBom = true
     ghi("21", "KHỞI ĐỘNG", "amber", (d) => `|Z| = ${d.D(z.m)} ∠${z.a}° nằm trong ${v.v1 ? "vùng 1 và vùng 2" : "vùng 2"}, bắt đầu đếm thời gian`, 5)
-    dongHo.current = window.setInterval(ve, 100)
+    dongHo.current = DH.lap(ve, 100)
     if (v.v1) henLuc(s21.t1 * 1000, () => catVung(1))
     hen2.current = henLuc(s21.t2 * 1000, () => catVung(2))
   }
@@ -195,45 +198,45 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
   const zBom = (): Z | null => (m.I > 0 ? { m: m.U / m.I / s21.k, a: m.goc } : null)
   const catVung = (n: 1 | 2) => {
     m.cat.add(n)
-    ghi("21", "CẮT", "red", `Vùng ${n} hết thời gian trễ ${fmt(n === 1 ? s21.t1 : s21.t2, 1)} s, phát lệnh cắt ` + CAT21[n].map((b) => TENMC[b]).join(" + "), Date.now() - m.t0)
+    ghi("21", "CẮT", "red", `Vùng ${n} hết thời gian trễ ${fmt(n === 1 ? s21.t1 : s21.t2, 1)} s, phát lệnh cắt ` + CAT21[n].map((b) => TENMC[b]).join(" + "), DH.bayGio() - m.t0)
     m.lampsOn.add(n === 1 ? "V1" : "V2"); m.lampsOn.add("ET")
     if (n === 1) m.lampsOn.add("220"); else ["GCB", "FCB", "SD"].forEach((x) => m.lampsOn.add(x))
-    CAT21[n].forEach((b) => henLuc(65, () => { m.mo.add(b); ghi(TENMC[b], "MỞ", "green", "Máy cắt đã mở (thời gian minh họa)", Date.now() - m.t0) }))
-    if (n === 2) henLuc(100, () => ghi("LCU", "SHUT DOWN", "amber", "Lệnh dừng tổ máy", Date.now() - m.t0))
-    const xong = () => { m.dangBom = false; if (dongHo.current) { clearInterval(dongHo.current); dongHo.current = null } }
+    CAT21[n].forEach((b) => henLuc(65, () => { m.mo.add(b); ghi(TENMC[b], "MỞ", "green", "Máy cắt đã mở (thời gian minh họa)", DH.bayGio() - m.t0) }))
+    if (n === 2) henLuc(100, () => ghi("LCU", "SHUT DOWN", "amber", "Lệnh dừng tổ máy", DH.bayGio() - m.t0))
+    const xong = () => { m.dangBom = false; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
     if (!m.fault) {
       // Bơm thử: hợp bộ thí nghiệm tự ngừng bơm khi nhận tín hiệu cắt đầu tiên, nên vùng còn lại trở về
-      if (n === 1 && hen2.current) clearTimeout(hen2.current)
+      if (n === 1 && hen2.current) DH.huy(hen2.current)
       henLuc(70, () => {
-        ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm dòng, áp", Date.now() - m.t0)
-        if (n === 1) ghi("21", "TRỞ VỀ", "green", "Mất dòng, áp trước khi vùng 2 hết thời gian trễ, vùng 2 trở về", Date.now() - m.t0)
+        ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm dòng, áp", DH.bayGio() - m.t0)
+        if (n === 1) ghi("21", "TRỞ VỀ", "green", "Mất dòng, áp trước khi vùng 2 hết thời gian trễ, vùng 2 trở về", DH.bayGio() - m.t0)
         xong()
       })
       return
     }
     if (n === 1 && m.fault?.id === "5") {
       // Sự cố trên đường dây: MC 271, 273 mở thì máy phát không còn cấp vào chỗ sự cố, dòng mất, vùng 2 trở về
-      if (hen2.current) clearTimeout(hen2.current)
-      henLuc(90, () => { ghi("21", "TRỞ VỀ", "green", "MC 271, MC 273 đã mở: máy phát không còn cấp vào sự cố trên đường dây, dòng mất nên vùng 2 trở về", Date.now() - m.t0); xong() })
+      if (hen2.current) DH.huy(hen2.current)
+      henLuc(90, () => { ghi("21", "TRỞ VỀ", "green", "MC 271, MC 273 đã mở: máy phát không còn cấp vào sự cố trên đường dây, dòng mất nên vùng 2 trở về", DH.bayGio() - m.t0); xong() })
     } else if (!vung21(s21, m.z!.m).v1 || m.cat.size === 2) henLuc(150, xong)
   }
   const bom = () => {
     const z = zBom(); if (!z) return
-    moi(); m.fault = null; m.z = z; m.dangBom = true; m.t0 = Date.now()
+    moi(); m.fault = null; m.z = z; m.dangBom = true; m.t0 = DH.bayGio()
     const v = vung21(s21, z.m)
     ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (d) => `I = ${fmt(m.I, 2)} A, U = ${fmt(m.U, 2)} V, góc ${m.goc}° → |Z| = ${d.D(z.m)}`, 0)
     if (!v.v2) { ghi("21", "KHÔNG TÁC ĐỘNG", "grey", (d) => `|Z| lớn hơn bán kính vùng 2 (${d.D(s21.z2)})`, 5); return }
     ghi("21", "KHỞI ĐỘNG", "amber", v.v1 ? "Trong vùng 1 và vùng 2, bắt đầu đếm thời gian" : "Trong vùng 2, bắt đầu đếm thời gian", 5)
-    dongHo.current = window.setInterval(ve, 100)
+    dongHo.current = DH.lap(ve, 100)
     if (v.v1) henLuc(s21.t1 * 1000, () => catVung(1))
     hen2.current = henLuc(s21.t2 * 1000, () => catVung(2))
   }
   const thoi = () => {
     const chuaCat = m.dangBom && m.cat.size < 2 && m.events.some((e) => e.ev === "KHỞI ĐỘNG")
     dungPhat(); m.dangBom = false
-    if (m.fault) ghi("Người học", "XÓA SỰ CỐ", "grey", "Giả định sự cố đã được loại trừ", Date.now() - m.t0)
-    else ghi("Hợp bộ thí nghiệm", "THÔI BƠM", "blue", "Ngừng bơm dòng, áp", Date.now() - m.t0)
-    if (chuaCat) ghi("21", "TRỞ VỀ", "green", "Mất dòng, áp trước khi hết thời gian trễ, rơ le trở về", Date.now() - m.t0)
+    if (m.fault) ghi("Người học", "XÓA SỰ CỐ", "grey", "Giả định sự cố đã được loại trừ", DH.bayGio() - m.t0)
+    else ghi("Hợp bộ thí nghiệm", "THÔI BƠM", "blue", "Ngừng bơm dòng, áp", DH.bayGio() - m.t0)
+    if (chuaCat) ghi("21", "TRỞ VỀ", "green", "Mất dòng, áp trước khi hết thời gian trễ, rơ le trở về", DH.bayGio() - m.t0)
   }
   const nhap = (k: "I" | "U" | "goc", t: string) => {
     const x = parseFloat(t.replace(",", "."))
@@ -246,7 +249,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
   const xemTruoc = !m.dangBom && !m.fault && !m.z
   const z = m.z ?? (m.fault ? null : zBom())
   const v = z ? vung21(s21, z.m) : null
-  const dem = m.dangBom ? (Date.now() - m.t0) / 1000 : null
+  const dem = m.dangBom ? (DH.bayGio() - m.t0) / 1000 : null
   const coDen = m.lampsOn.size > 0
   const dong = m.fault ? { tt: { v: m.fault.n[0], len: true }, bom: false } : m.dangBom ? { tt: { v: m.I * 10000 / ts.ben15.inPrim, len: true }, bom: true } : null
 
