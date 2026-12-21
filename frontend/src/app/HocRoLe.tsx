@@ -232,16 +232,10 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
 
   return (
     <div className="mx-auto max-w-[1500px] space-y-3">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h2 className="text-[20px] leading-tight font-semibold">Bảo vệ so lệch</h2>
-        </div>
-      </div>
-
       {/* Thanh chọn bảo vệ, đơn vị và dải diễn biến thời gian */}
       <Card className="gap-0 py-0">
         <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-          <span className="text-[13px] text-muted-foreground">Bảo vệ:</span>
+          <h2 className="mr-2 border-r pr-4 text-[18px] leading-tight font-semibold">Bảo vệ so lệch</h2>
           {BV.filter((b) => b.co).map((b) => (
             <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
               <b>{b.ngan ?? b.ten}</b>
