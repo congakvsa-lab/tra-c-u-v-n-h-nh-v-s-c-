@@ -122,15 +122,15 @@ function ThuocAp({ s, vN, vTD, tatF }: { s: TriSo64; vN: number | null; vTD: num
     const vuot = pt != null && pt >= nguongPt && !tat
     return (
       <>
-        <div className="min-w-0">
+        <div className="min-w-0 whitespace-nowrap">
           <div className="flex items-center gap-1.5 text-[13px] font-semibold"><span className="size-2.5 shrink-0 rounded-full" style={{ background: mau }} />{ten}{tat && <span className="font-normal text-muted-foreground">· đang tắt</span>}</div>
-          <div className="truncate pl-4 text-[11px] text-muted-foreground">{phu}</div>
+          <div className="pl-4 text-[11px] text-muted-foreground">{phu}</div>
         </div>
         <div className="relative h-2 self-center rounded-full bg-muted">
           {pt != null && <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.min(pt, 100)}%`, background: vuot ? mau : "#CBD5E1" }} />}
           <div className="absolute -inset-y-1.5 w-0.5 rounded bg-slate-800" style={{ left: `${nguongPt}%` }} title={`Ngưỡng ${fmt(nguongPt, 0)} %`} />
         </div>
-        <div className="text-right leading-tight">
+        <div className="whitespace-nowrap text-right leading-tight">
           <div className={cn("font-mono text-[13px] tabular-nums", vuot ? "font-semibold" : "text-muted-foreground")} style={vuot ? { color: mau } : undefined}>{v == null ? "—" : `${fmt(v, 2)} V`}</div>
           <div className="text-[11px] text-muted-foreground tabular-nums">{pt == null ? "" : `${fmt(pt, 0)} %`}</div>
         </div>
@@ -139,13 +139,13 @@ function ThuocAp({ s, vN, vTD, tatF }: { s: TriSo64; vN: number | null; vTD: num
   }
   return (
     <div className="rounded-lg border p-3">
-      <h4 className="mb-2 text-[13px] font-semibold">Sóng cơ bản · điện áp thứ tự không <span className="font-normal text-muted-foreground">(thước theo % điện áp pha, vạch đen là ngưỡng)</span></h4>
-      <div className="grid grid-cols-[auto_1fr_4.5rem] items-center gap-x-4 gap-y-2">
+      <h4 className="mb-2 truncate text-[13px] font-semibold" title="Thước theo % điện áp pha; vạch đen là ngưỡng">Sóng cơ bản · điện áp thứ tự không <span className="font-normal text-muted-foreground">(% điện áp pha)</span></h4>
+      <div className="grid grid-cols-[auto_minmax(6rem,1fr)_auto] items-center gap-x-3 gap-y-2">
         {hang("64N sóng cơ bản", `TU trung tính · ${fmt(s.uf, 0)} % = ${fmt((s.uf / 100) * s.ubN, 3)} V · ${fmt(s.tf, 1)} s`, vN, s.ubN, s.uf, MAU64.f, tatF)}
         {hang("59N", `TU901 tam giác hở · ${fmt(s.u59, 0)} % = ${fmt((s.u59 / 100) * s.ubTD, 2)} V · ${fmt(s.t59, 0)} s`, vTD, s.ubTD, s.u59, MAU64.n59)}
         <span />
         <div className="relative h-3 text-[10px] text-muted-foreground">
-          {[0, 25, 50, 75, 100].map((g) => <span key={g} className={cn("absolute whitespace-nowrap", g === 0 ? "" : g === 100 ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${g}%` }}>{g} %</span>)}
+          {[0, 50, 100].map((g) => <span key={g} className={cn("absolute whitespace-nowrap", g === 0 ? "" : g === 100 ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${g}%` }}>{g} %</span>)}
         </div>
         <span />
       </div>
@@ -339,11 +339,9 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
             <TabsContent value="ch" className="space-y-3 p-4">
               {d && k && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] tabular-nums">
-                  <Badge className={cn("text-[13px]", MAU.blue)}>{m.diem ? `Chạm đất ${m.diem === "3" ? "③" : "TD91"}` : `Chạm đất ${m.x} %`}</Badge>
-                  <span>Áp trung tính <b className="font-mono">{fmt(d.vN, 2)} V</b></span>
-                  <span>Tam giác hở <b className="font-mono">{fmt(d.vTD, 2)} V</b></span>
-                  <span>U3N <b className="font-mono">{fmt(d.v3n, 2)} V</b> · U3T <b className="font-mono">{fmt(d.v3t, 2)} V</b></span>
-                  <span className="flex gap-1">
+                  <Badge className={cn("text-[13px]", MAU.blue)}>{m.diem ? `Chạm đất ${m.diem === "3" ? "điểm 3" : "TD91"}` : `Chạm đất ${m.x} %`}</Badge>
+                  <span className="whitespace-nowrap text-muted-foreground">Hài bậc 3: U3N <b className="font-mono text-foreground">{fmt(d.v3n, 2)} V</b> · U3T <b className="font-mono text-foreground">{fmt(d.v3t, 2)} V</b></span>
+                  <span className="ml-auto flex gap-1">
                     {([["64N", k.f && !m.tatF, "border-red-300 bg-red-100 text-red-700"], ["59N", k.n59, "border-orange-300 bg-orange-100 text-orange-700"], ["Hài 3", k.h3, "border-violet-300 bg-violet-100 text-violet-700"]] as const).map(([t, on, mau]) => <Badge key={t} className={on ? mau : MAU.grey}>{t}</Badge>)}
                   </span>
                 </div>
