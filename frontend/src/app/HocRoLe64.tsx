@@ -116,30 +116,39 @@ function MatPhangU3({ s, x, bomPt, onKeo }: { s: TriSo64; x: number | null; bomP
 
 /* ---------- 64N sóng cơ bản và 59N: hai thước điện áp ---------- */
 function ThuocAp({ s, vN, vTD, tatF }: { s: TriSo64; vN: number | null; vTD: number | null; tatF: boolean }) {
-  const hang = (ten: string, v: number | null, nguong: number, chu: string, mau: string, tat = false) => {
-    const max = 10, vt = v == null ? null : Math.min(v, max)
-    const vuot = v != null && v >= nguong && !tat
+  // Thước chung theo % điện áp pha (0–100 %) để hai chức năng so được với nhau; số V thứ cấp ghi bên phải
+  const hang = (ten: string, phu: string, v: number | null, coSo: number, nguongPt: number, mau: string, tat = false) => {
+    const pt = v == null ? null : (v / coSo) * 100
+    const vuot = pt != null && pt >= nguongPt && !tat
     return (
-      <div className="space-y-1">
-        <div className="flex items-baseline justify-between gap-2 text-[13px]">
-          <span><b>{ten}</b> <span className="text-muted-foreground">· ngưỡng {fmt(nguong, nguong < 3 ? 3 : 2)} V · {chu}{tat ? " · đang tắt" : ""}</span></span>
-          <span className={cn("font-mono tabular-nums", vuot ? "font-semibold text-red-700" : "text-muted-foreground")}>{v == null ? "—" : `${fmt(v, 2)} V${v > max ? " →" : ""}`}</span>
+      <>
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-[13px] font-semibold"><span className="size-2.5 shrink-0 rounded-full" style={{ background: mau }} />{ten}{tat && <span className="font-normal text-muted-foreground">· đang tắt</span>}</div>
+          <div className="truncate pl-4 text-[11px] text-muted-foreground">{phu}</div>
         </div>
-        <div className="relative h-3 rounded-full bg-muted">
-          {vt != null && <div className={cn("absolute inset-y-0 left-0 rounded-full", vuot ? "bg-red-500" : "bg-amber-300")} style={{ width: `${(vt / max) * 100}%` }} />}
-          <div className="absolute -inset-y-1 w-0.5" style={{ left: `${(nguong / max) * 100}%`, background: mau }} />
+        <div className="relative h-2 self-center rounded-full bg-muted">
+          {pt != null && <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.min(pt, 100)}%`, background: vuot ? mau : "#CBD5E1" }} />}
+          <div className="absolute -inset-y-1.5 w-0.5 rounded bg-slate-800" style={{ left: `${nguongPt}%` }} title={`Ngưỡng ${fmt(nguongPt, 0)} %`} />
         </div>
-        <div className="relative h-3 text-[10px] text-muted-foreground">
-          {[0, 2, 4, 6, 8, 10].map((g) => <span key={g} className="absolute -translate-x-1/2" style={{ left: `${g * 10}%` }}>{g}</span>)}
+        <div className="text-right leading-tight">
+          <div className={cn("font-mono text-[13px] tabular-nums", vuot ? "font-semibold" : "text-muted-foreground")} style={vuot ? { color: mau } : undefined}>{v == null ? "—" : `${fmt(v, 2)} V`}</div>
+          <div className="text-[11px] text-muted-foreground tabular-nums">{pt == null ? "" : `${fmt(pt, 0)} %`}</div>
         </div>
-      </div>
+      </>
     )
   }
   return (
-    <div className="space-y-2 rounded-lg border p-3">
-      <h4 className="text-[13px] font-semibold">Sóng cơ bản (quá điện áp thứ tự không) · V thứ cấp</h4>
-      {hang("64N sóng cơ bản – áp TU trung tính", vN, (s.uf / 100) * s.ubN, `${fmt(s.tf, 1)} s · cắt`, MAU64.f, tatF)}
-      {hang("59N – áp cuộn tam giác hở TU901", vTD, (s.u59 / 100) * s.ubTD, `${fmt(s.t59, 0)} s · cắt`, MAU64.n59)}
+    <div className="rounded-lg border p-3">
+      <h4 className="mb-2 text-[13px] font-semibold">Sóng cơ bản · điện áp thứ tự không <span className="font-normal text-muted-foreground">(thước theo % điện áp pha, vạch đen là ngưỡng)</span></h4>
+      <div className="grid grid-cols-[auto_1fr_4.5rem] items-center gap-x-4 gap-y-2">
+        {hang("64N sóng cơ bản", `TU trung tính · ${fmt(s.uf, 0)} % = ${fmt((s.uf / 100) * s.ubN, 3)} V · ${fmt(s.tf, 1)} s`, vN, s.ubN, s.uf, MAU64.f, tatF)}
+        {hang("59N", `TU901 tam giác hở · ${fmt(s.u59, 0)} % = ${fmt((s.u59 / 100) * s.ubTD, 2)} V · ${fmt(s.t59, 0)} s`, vTD, s.ubTD, s.u59, MAU64.n59)}
+        <span />
+        <div className="relative h-3 text-[10px] text-muted-foreground">
+          {[0, 25, 50, 75, 100].map((g) => <span key={g} className={cn("absolute whitespace-nowrap", g === 0 ? "" : g === 100 ? "-translate-x-full" : "-translate-x-1/2")} style={{ left: `${g}%` }}>{g} %</span>)}
+        </div>
+        <span />
+      </div>
     </div>
   )
 }
@@ -416,7 +425,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 <Button size="sm" variant="outline" disabled={!coDen || !m.ack || m.dangChay} onClick={() => { m.lampsOn.clear(); ghi("Người học", "GIẢI TRỪ ĐÈN", "grey", "Tắt đèn tín hiệu", DH.bayGio() - m.t0) }}>Giải trừ đèn</Button>
                 <Button size="sm" disabled={!m.mo.size || coDen || m.dangChay} onClick={() => { m.mo = new Set(); m.cat = false; ghi("Người học", "ĐÓNG LẠI", "green", "Đóng lại MC 901, FCB (minh họa)", DH.bayGio() - m.t0) }}>Đóng lại các máy cắt</Button>
               </div>
-              <p className="text-[12px] text-muted-foreground">Đèn báo tại máy tính phòng CCR và tại LCU1(2). Tên đèn 59N là tên tạm, chờ xác nhận.</p>
+              <p className="text-[12px] text-muted-foreground">Đèn báo tại máy tính phòng CCR và tại LCU1(2).</p>
             </TabsContent>
 
             <TabsContent value="set" className="space-y-2 p-4">

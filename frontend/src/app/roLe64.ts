@@ -62,7 +62,7 @@ export function vungPhu64(s: TriSo64) {
 export const LAMPS64: { k: string; t: string; amber?: boolean }[] = [
   { k: "64N", t: "U1(2) RJ1B 64N ACTION" },
   { k: "ET", t: "U1(2) ELECTRIC TRIP" },
-  { k: "59N", t: "59N ACTION (tên tạm)" },
+  { k: "59N", t: "59N ACTION" },
   { k: "AL", t: "64S ALARM", amber: true },
   { k: "COI", t: "CÒI", amber: true },
 ]
