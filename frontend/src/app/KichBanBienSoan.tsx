@@ -184,7 +184,7 @@ export function KichBanBienSoan() {
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
           <div>
             <CardTitle className="text-base">Kho kịch bản mô phỏng ({kho.length})</CardTitle>
-            <CardDescription>Dùng ở ĐÀO TẠO → Mô phỏng sự cố. Kịch bản đang ẩn không hiện khi tập, vẫn xem thử được. Nhập file nhận file .json xuất từ ứng dụng, hoặc file PDF biên bản diễn tập (AI đọc và điền sẵn biểu mẫu, bạn kiểm tra rồi mới Lưu).</CardDescription>
+            <CardDescription>Dùng ở Đào tạo và diễn tập → Diễn tập sự cố. Kịch bản đang ẩn không hiện khi tập, vẫn xem thử được. Nhập file nhận file .json xuất từ ứng dụng, hoặc file PDF biên bản diễn tập (AI đọc và điền sẵn biểu mẫu, bạn kiểm tra rồi mới Lưu).</CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => { setLoiSoan([]); setSoan({ ma: null, tieuDe: "Thêm kịch bản", dau: kichBanTrong() }) }}><Plus className="size-4" />Thêm kịch bản</Button>

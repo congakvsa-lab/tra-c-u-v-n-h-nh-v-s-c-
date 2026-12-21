@@ -116,7 +116,7 @@ export function RoLeBienSoan() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Trị số chỉnh định rơ le so lệch – Đồng Nai 4, tổ máy H1</CardTitle>
-          <CardDescription>Dùng ở ĐÀO TẠO → Mô phỏng Rơ le: đồ thị đặc tính, kết quả các điểm sự cố, bơm dòng thử và nút "Về số chỉnh định thật" đều lấy số ở đây. Người học sửa thử trên trang học không ảnh hưởng số này.</CardDescription>
+          <CardDescription>Dùng ở Đào tạo và diễn tập → Mô phỏng nguyên lý → Rơ le: đồ thị đặc tính, kết quả các điểm sự cố, bơm dòng thử và nút "Về số chỉnh định thật" đều lấy số ở đây. Người học sửa thử trên trang học không ảnh hưởng số này.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="overflow-x-auto">

@@ -148,7 +148,7 @@ export function TinHieuBienSoan() {
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <CardTitle className="text-base">Bảng tín hiệu tổ máy</CardTitle>
-          <CardDescription>Sửa ở đây thì trang TÀI LIỆU → Tín hiệu tổ máy đổi theo ngay.</CardDescription>
+          <CardDescription>Sửa ở đây thì trang Tài liệu thiết bị → Tín hiệu tổ máy đổi theo ngay.</CardDescription>
         </div>
         <div className="flex flex-wrap gap-2">
           <NativeSelect aria-label="Nhà máy" value={nm} onChange={(e) => setNm(e.target.value)}>

@@ -169,7 +169,7 @@ export function TongHopSatHach() {
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div>
           <CardTitle>Tổng hợp diễn tập và sát hạch</CardTitle>
-          <CardDescription>Mỗi dòng là một lượt Học, Luyện hoặc Sát hạch ở ĐÀO TẠO. Xuất Excel lấy đúng các lượt đang hiện.</CardDescription>
+          <CardDescription>Mỗi dòng là một lượt Học, Luyện hoặc Sát hạch ở Đào tạo và diễn tập. Xuất Excel lấy đúng các lượt đang hiện.</CardDescription>
         </div>
         <Button variant="outline" disabled={!luot?.length || dangXuat} onClick={() => void xuat()}>{dangXuat ? <Spinner className="size-4" /> : <Download className="size-4" />}Xuất Excel</Button>
       </CardHeader>
