@@ -112,3 +112,6 @@ body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1):hover { color: #fff; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1)[data-cha="true"] { font-weight: 700; color: #fff; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1)[data-active="true"] { font-weight: 600; color: #fff; }
+/* Biểu tượng cấp 1: bình thường trắng mờ; nhóm chứa trang đang xem và mục đang chọn tô vàng nhấn để nhìn là biết (kể cả khi nhóm thu gọn) */
+body[data-style="a"] .cap1 > svg:first-child { color: rgb(255 255 255 / .7); }
+body[data-style="a"] .cap1[data-cha="true"] > svg:first-child, body[data-style="a"] .cap1[data-active="true"] > svg:first-child { color: #FFC20E; }
