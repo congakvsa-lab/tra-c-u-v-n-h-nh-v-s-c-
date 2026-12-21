@@ -1,6 +1,7 @@
 // Mô phỏng nguyên lý → Rơ le → 21 · Khoảng cách (GĐ15, F48–F53). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+import { DiemTai, type CheDoTai } from "./diemTai"
 import * as DH from "./dongHoAo"
-import { useEffect, useReducer, useRef } from "react"
+import { useEffect, useReducer, useRef, useState } from "react"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -23,6 +24,7 @@ type Z = { m: number; a: number } // Ω sơ cấp, độ
 type M = {
   dv: DV21; fault: Fault | null; z: Z | null; I: number; U: number; goc: number
   dangBom: boolean; t0: number; cat: Set<1 | 2>; events: Ev[]; lampsOn: Set<string>; ack: boolean; mo: Set<string>; locLog: string
+  toan: boolean // khung R–X toàn cảnh (thấy điểm làm việc bình thường) hay phóng to quanh hai vùng
 }
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : e.ev === "MỞ" || e.ev === "SHUT DOWN" ? "mc" : "bv"
@@ -36,10 +38,29 @@ function NhanVung21({ v }: { v: { v1: boolean; v2: boolean } }) {
 }
 
 /* ---------- Mặt phẳng tổng trở R–X ---------- */
-function MatPhangRX({ s, z, mo, dv, onKeo }: { s: TriSo21; z: Z | null; mo: boolean; dv: DonVi21; onKeo: (z: Z) => void }) {
-  const W = 640, H = 400, cx = 320, cy = 200, rMax = s.z2 * 1.55, sc = 185 / rMax
+/** toan: khung toàn cảnh (thấy cả điểm làm việc bình thường ở xa) hay phóng to quanh hai vùng; đổi khung có chuyển động mượt */
+function MatPhangRX({ s, z, mo, dv, onKeo, tai, toan }: { s: TriSo21; z: Z | null; mo: boolean; dv: DonVi21; onKeo: (z: Z) => void; tai: CheDoTai; toan: boolean }) {
+  const rDich = toan ? Z_TAI.m * 0.65 : s.z2 * 1.55
+  const [rMax, datR] = useState(rDich)
+  const rHien = useRef(rDich)
+  useEffect(() => {
+    const a = rHien.current, b = rDich
+    if (Math.abs(a - b) < 1e-9) return
+    const t0 = performance.now(); let id = 0
+    const buocVe = (t: number) => {
+      const k = Math.min(1, (t - t0) / 700), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2
+      rHien.current = a + (b - a) * e; datR(rHien.current)
+      if (k < 1) id = requestAnimationFrame(buocVe)
+    }
+    id = requestAnimationFrame(buocVe)
+    return () => cancelAnimationFrame(id)
+  }, [rDich])
+  const W = 640, H = 400, cx = 320, cy = 200, sc = 185 / rMax
+  const xa = rMax > s.z2 * 2.4 // đang xem toàn cảnh: ẩn bớt chữ nhỏ cho đỡ rối
   const P = (m: number, a: number) => ({ x: cx + m * Math.cos(rad(a)) * sc, y: cy - m * Math.sin(rad(a)) * sc })
-  const thu = dv.ten === "Ω thứ cấp", buoc = thu ? 5 / s.k : 0.1
+  const thu = dv.ten === "Ω thứ cấp"
+  // bước lưới tự đổi theo độ phóng để chữ số không chồng nhau
+  const buoc = (thu ? [5, 10, 20, 25, 50].map((v) => v / s.k) : [0.1, 0.2, 0.25, 0.5]).find((c) => c * sc >= 34) ?? (thu ? 50 / s.k : 0.5)
   const vach: number[] = []; for (let v = buoc; v < rMax * 1.7; v += buoc) vach.push(v)
   const keo = useRef(false)
   const toZ = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -78,12 +99,12 @@ function MatPhangRX({ s, z, mo, dv, onKeo }: { s: TriSo21; z: Z | null; mo: bool
       {/* Hai vùng: vòng tròn tâm ở gốc (không hướng) */}
       <circle cx={cx} cy={cy} r={s.z2 * sc} fill="#FFF7ED" stroke="#1D4ED8" strokeWidth={2} />
       <circle cx={cx} cy={cy} r={s.z1 * sc} fill="#FEF2F2" stroke="#1D4ED8" strokeWidth={3} />
-      <text x={cx + s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} fontSize={12} fontWeight={600} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</text>
-      <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>
+      <text x={cx + s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} fontSize={12} fontWeight={600} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke">{xa ? "Vùng 2" : <>Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</>}</text>
+      {!xa && <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>}
 
       {/* Góc đặc tính: đường kính của vòng tròn nghiêng theo góc cài đặt. Vòng tròn tâm ở gốc (tầm với thuận = ngược)
           nên góc không làm đổi hình vùng; góc chỉ có tác dụng khi tầm với thuận khác tầm với ngược. */}
-      {([[s.z1, s.g1, "#7C3AED", 34], [s.z2, s.g2, "#0891B2", 52]] as const).map(([zr, g, mau, rc]) => {
+      {!xa && ([[s.z1, s.g1, "#7C3AED", 34], [s.z2, s.g2, "#0891B2", 52]] as const).map(([zr, g, mau, rc]) => {
         const a = P(zr, g), b = P(zr, g + 180), c = P(rc / sc, g)
         return (
           <g key={g + "" + zr}>
@@ -96,11 +117,14 @@ function MatPhangRX({ s, z, mo, dv, onKeo }: { s: TriSo21; z: Z | null; mo: bool
 
       {/* Tổng trở MBA T1 và máy phát */}
       <line x1={cx} y1={cy} x2={T1.x} y2={T1.y} stroke="#0D9488" strokeWidth={3} />
-      <text x={T1.x + 6} y={T1.y + 2} fontSize={12} fill="#0F766E">MBA T1 · {dv.D(s.zT1)}</text>
+      {!xa && <text x={T1.x + 6} y={T1.y + 2} fontSize={12} fill="#0F766E">MBA T1 · {dv.D(s.zT1)}</text>}
       <line x1={cx} y1={cy} x2={MF.x} y2={MF.y} stroke="#EA580C" strokeWidth={3} strokeDasharray="5 3" />
-      <text x={MF.x + 6} y={MF.y + 4} fontSize={12} fill="#9A3412">Máy phát (Xd") · {dv.D(s.zMF)}</text>
-      <text x={W - 8} y={H - 10} textAnchor="end" fontSize={12} fill="#94A3B8">Tải bình thường {dv.D(Z_TAI.m)} ∠{Z_TAI.a}° (ngoài đồ thị)</text>
+      {!xa && <text x={MF.x + 6} y={MF.y + 4} fontSize={12} fill="#9A3412">Máy phát (Xd") · {dv.D(s.zMF)}</text>}
 
+      {(() => {
+        const q = P(Z_TAI.m, Z_TAI.a), ngoai = q.x < 12 || q.x > W - 12 || q.y < 12 || q.y > H - 12
+        return <DiemTai p={{ x: Math.min(W - 12, Math.max(12, q.x)), y: Math.min(H - 12, Math.max(12, q.y)) }} ngoai={ngoai} toi={dot} cheDo={tai} nhan={`170 MW · ${dv.D(Z_TAI.m)} ∠${fmt(Z_TAI.a, 0)}°`} />
+      })()}
       {dot && (
         <g>
           <circle cx={dot.x} cy={dot.y} r={8} fill="#F59E0B" fillOpacity={mo ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
@@ -127,7 +151,7 @@ export function NutCheDo({ tatCa, onDoi, ten }: { tatCa: boolean; onDoi: (v: boo
 export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: TriSo21; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const ref = useRef<M>({
-    dv: "th", fault: null, z: null, I: 1, U: 18.16, goc: 0, dangBom: false, t0: 0, cat: new Set(), events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all",
+    dv: "th", fault: null, z: null, I: 1, U: 18.16, goc: 0, dangBom: false, t0: 0, cat: new Set(), events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", toan: true,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -146,7 +170,11 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
   const hen2 = useRef<number | null>(null)
 
   /* Sự cố trên sơ đồ: 21 khởi động, bảo vệ chính cắt trước nên 21 trở về (phát chậm 14 lần để thấy) */
-  const chonSuCo = (f: Fault) => (tatCa ? chonSuCoTatCa(f) : chonSuCoRieng(f))
+  // chọn sự cố: khung toàn cảnh cho thấy điểm nhảy từ chỗ làm việc bình thường tới điểm sự cố, 1,2 s sau tự phóng to vào hai vùng
+  const chonSuCo = (f: Fault) => {
+    if (tatCa) chonSuCoTatCa(f); else chonSuCoRieng(f)
+    m.toan = true; henLuc(1200, () => { m.toan = false })
+  }
   const chonSuCoTatCa = (f: Fault) => {
     moi(); m.fault = f; const z = Z_SC[f.id]; m.z = z
     const v = vung21(s21, z.m), k = tinhSuCo(S87, f, 1)
@@ -222,7 +250,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
   }
   const bom = () => {
     const z = zBom(); if (!z) return
-    moi(); m.fault = null; m.z = z; m.dangBom = true; m.t0 = DH.bayGio()
+    moi(); m.fault = null; m.z = z; m.dangBom = true; m.toan = false; m.t0 = DH.bayGio()
     const v = vung21(s21, z.m)
     ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (d) => `I = ${fmt(m.I, 2)} A, U = ${fmt(m.U, 2)} V, góc ${m.goc}° → |Z| = ${d.D(z.m)}`, 0)
     if (!v.v2) { ghi("21", "KHÔNG TÁC ĐỘNG", "grey", (d) => `|Z| lớn hơn bán kính vùng 2 (${d.D(s21.z2)})`, 5); return }
@@ -244,7 +272,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
     ve()
   }
   const diemBB = (vung: 1 | 2, goc: number) => { if (m.dangBom) return; m.I = 1; m.U = Math.round((vung === 1 ? s21.z1 : s21.z2) * s21.k * 100) / 100; m.goc = goc; m.fault = null; m.z = null; ve() }
-  const lamLai = () => { moi(); m.fault = null; m.z = null; ve() }
+  const lamLai = () => { moi(); m.fault = null; m.z = null; m.toan = true; ve() }
 
   const xemTruoc = !m.dangBom && !m.fault && !m.z
   const z = m.z ?? (m.fault ? null : zBom())
@@ -317,10 +345,17 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
 
             <TabsContent value="ch" className="space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
-                {z && v ? <NhanVung21 v={v} /> : <span className="text-[13px] text-muted-foreground">Chưa có điểm làm việc</span>}
+                {z && v ? <NhanVung21 v={v} /> : <span className="text-[13px] text-muted-foreground">Tổ máy đang phát bình thường · chọn một điểm sự cố hoặc bơm thử</span>}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
+                <div className="ml-auto inline-flex overflow-hidden rounded-md border text-[12px]">
+                  {([[true, "Toàn cảnh"], [false, "Phóng to"]] as const).map(([v, t]) => (
+                    <button key={t} type="button" onClick={() => { m.toan = v; ve() }} title={v ? "Thấy cả điểm làm việc bình thường ở xa" : "Phóng to quanh hai vùng của 21"}
+                      className={cn("whitespace-nowrap px-2.5 py-0.5 not-first:border-l", m.toan === v ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+                  ))}
+                </div>
               </div>
-              <MatPhangRX s={s21} z={z} mo={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangBom) return; m.fault = null; m.z = p; ve() }} />
+              <MatPhangRX s={s21} z={z} mo={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangBom) return; m.fault = null; m.z = p; ve() }}
+                toan={m.toan} tai={m.fault ? "nhay" : !m.z && !m.dangBom ? "dung" : null} />
 
               <section className="space-y-3 rounded-lg border p-3">
                 <h3 className="text-[16px] font-semibold">Bơm thử (hợp bộ thí nghiệm, phía thứ cấp)</h3>

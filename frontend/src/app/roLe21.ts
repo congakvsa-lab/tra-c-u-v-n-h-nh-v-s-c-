@@ -25,7 +25,8 @@ export function layS21(ts: TriSo): TriSo21 {
 export const Z_SC: Record<string, { m: number; a: number }> = {
   "1": { m: 0.085, a: -90 }, "2": { m: 1.07, a: 32 }, "3": { m: 0.004, a: 80 }, "4": { m: 0.08, a: 85 }, "5": { m: 0.161, a: 85 },
 }
-export const Z_TAI = { m: 1.24, a: 32 } // tải định mức 200 MVA, cos φ 0,85
+/** Điểm làm việc bình thường: phát 170 MW, cos φ 0,95 ở 15,75 kV → |Z| = 15,75² / 178,9 MVA ≈ 1,39 Ω ∠18° (sơ cấp) */
+export const Z_TAI = { m: 1.386, a: 18.2 }
 export const T_XOA_DZ = 100 // ms, bảo vệ đường dây cắt sự cố 5 (minh họa)
 
 const r2 = (x: number) => Math.round(x * 100) / 100

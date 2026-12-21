@@ -11,7 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
-import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
+import { T_XOA_DZ, Z_SC, Z_TAI, vung21, type TriSo21 } from "./roLe21"
+import { DiemTai, type CheDoTai } from "./diemTai"
 import { trong40, type TriSo40 } from "./roLe40"
 import { D0_DD, DIEM_BB78, LAMPS78, doanCat, nguongDD, xMinDD, zDD, dongBo78, donVi78, hinh78, viTri78, zRX, type DV78, type DonVi78, type Mau78, type TriSo78, type Z } from "./roLe78"
 import { NutCheDo } from "./HocRoLe21"
@@ -44,8 +45,8 @@ const MAU_DD = [
 ] as const
 
 /* ---------- Mặt phẳng tổng trở R–X cho 78 (đơn vị vẽ: Ω thứ cấp) ---------- */
-function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
-  s: TriSo78; z: Z | null; duong: Z[]; daDi: number; vet: Z[]; xem: boolean; dv: DonVi78; onKeo: (z: Z) => void
+function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo, tai }: {
+  s: TriSo78; z: Z | null; duong: Z[]; daDi: number; vet: Z[]; xem: boolean; dv: DonVi78; onKeo: (z: Z) => void; tai: CheDoTai
 }) {
   const xmin = -60, xmax = 100, ymin = -45, ymax = 45, W = 640, sc = W / (xmax - xmin), H = (ymax - ymin) * sc
   const px = (R: number) => (R - xmin) * sc, py = (X: number) => (ymax - X) * sc
@@ -127,6 +128,7 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo }: {
       {path && <path clipPath={`url(#${idCat})`} d={path} fill="none" stroke="#A16207" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
       {pathDi && <path clipPath={`url(#${idCat})`} d={pathDi} fill="none" stroke="#A16207" strokeWidth={2.5} />}
       {pathVet && <path clipPath={`url(#${idCat})`} d={pathVet} fill="none" stroke="#A16207" strokeWidth={2} strokeDasharray="6 3" />}
+      <DiemTai p={kep(P(Z_TAI))} ngoai={(() => { const q = P(Z_TAI); return q.x < 10 || q.x > W - 10 || q.y < 10 || q.y > H - 10 })()} toi={dot} cheDo={tai} nhan={`170 MW · ${dv.D(Z_TAI.m)} ∠${fmt(Z_TAI.a, 0)}°`} />
       {dot && (
         <g>
           <circle cx={dot.x} cy={dot.y} r={8} fill="#F59E0B" fillOpacity={xem ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
@@ -458,12 +460,13 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 {z
                   ? <Badge className={cn("text-[13px]", vt === "phai" ? MAU.amber : vt === "trai" ? MAU.red : MAU.green)}>{vt === "phai" ? "Nửa phải hình thoi (khởi động)" : vt === "trai" ? "Nửa trái hình thoi" : "Ngoài hình thoi"}</Badge>
-                  : <span className="text-[13px] text-muted-foreground">Chưa có điểm làm việc</span>}
+                  : <span className="text-[13px] text-muted-foreground">Tổ máy đang phát bình thường · chọn một điểm sự cố hoặc bơm thử</span>}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
                 {(m.kd || m.dem > 0) && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[12px] font-semibold text-amber-900">Đếm trượt: {m.dem}/{s78.n1}</span>}
                 {m.sc === "7" && <span className="ml-auto font-mono text-[13px] tabular-nums text-muted-foreground">t = {fmt(m.tMo, 2)} s</span>}
               </div>
-              <MatPhang78 s={s78} z={z} duong={duong} daDi={daDi} vet={m.vet} xem={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangChay) return; m.sc = null; m.z = p; m.vet = []; ve() }} />
+              <MatPhang78 s={s78} z={z} duong={duong} daDi={daDi} vet={m.vet} xem={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangChay) return; m.sc = null; m.z = p; m.vet = []; ve() }}
+                tai={m.sc && m.sc !== "7" ? "nhay" : !m.z && !m.dangChay ? "dung" : null} />
 
               <section className="space-y-4 border-t pt-4">
                 <div>

@@ -11,7 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
-import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
+import { T_XOA_DZ, Z_SC, Z_TAI, vung21, type TriSo21 } from "./roLe21"
+import { DiemTai, type CheDoTai } from "./diemTai"
 import { DIEM_BB40, LAMPS40, PQ, donVi40, quyDao40, trong40, vong40, type DV40, type DonVi40, type TriSo40, type Z } from "./roLe40"
 import { NutCheDo } from "./HocRoLe21"
 import { SoDo } from "./HocRoLeHinh"
@@ -33,8 +34,8 @@ const rad = (d: number) => (d * Math.PI) / 180
 const SU_CO_6 = "Mất kích từ (bộ kích từ hỏng, dòng kích từ tụt về 0)"
 
 /* ---------- Mặt phẳng tổng trở R–X cho 40 (đơn vị vẽ: Ω thứ cấp) ---------- */
-function MatPhang40({ s, s21, z, duong, daDi, xem, dv, onKeo }: {
-  s: TriSo40; s21: TriSo21; z: Z | null; duong: Z[]; daDi: number; xem: boolean; dv: DonVi40; onKeo: (z: Z) => void
+function MatPhang40({ s, s21, z, duong, daDi, xem, dv, onKeo, tai }: {
+  s: TriSo40; s21: TriSo21; z: Z | null; duong: Z[]; daDi: number; xem: boolean; dv: DonVi40; onKeo: (z: Z) => void; tai: CheDoTai
 }) {
   const xmin = -70, xmax = 130, ymin = -110, ymax = 50, W = 640, sc = W / (xmax - xmin), H = (ymax - ymin) * sc
   const px = (R: number) => (R - xmin) * sc, py = (X: number) => (ymax - X) * sc
@@ -108,6 +109,7 @@ function MatPhang40({ s, s21, z, duong, daDi, xem, dv, onKeo }: {
       {/* Quỹ đạo mất kích từ: cả đường tính được (nét đứt mờ) và phần đã đi (nét liền) */}
       {path && <path d={path} fill="none" stroke="#A16207" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
       {pathDi && <path d={pathDi} fill="none" stroke="#A16207" strokeWidth={2.5} />}
+      <DiemTai p={kep(P(Z_TAI))} ngoai={(() => { const q = P(Z_TAI); return q.x < 10 || q.x > W - 10 || q.y < 10 || q.y > H - 10 })()} toi={dot} cheDo={tai} nhan={`170 MW · ${dv.D(Z_TAI.m)} ∠${fmt(Z_TAI.a, 0)}°`} />
       {dot && (
         <g>
           <circle cx={dot.x} cy={dot.y} r={8} fill="#F59E0B" fillOpacity={xem ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
@@ -336,11 +338,12 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 {z && trong != null
                   ? <Badge className={cn("text-[13px]", trong ? MAU.redsolid : MAU.green)}>{trong ? "Trong vòng tròn" : "Ngoài vòng tròn"}</Badge>
-                  : <span className="text-[13px] text-muted-foreground">Chưa có điểm làm việc</span>}
+                  : <span className="text-[13px] text-muted-foreground">Tổ máy đang phát bình thường · chọn một điểm sự cố hoặc bơm thử</span>}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
                 {m.sc === "6" && <span className="ml-auto font-mono text-[13px] tabular-nums text-muted-foreground">t = {fmt(m.dangChay ? bayGio() / 1000 : (m.events.at(-1)?.t ?? 0) / 1000, 1)} s</span>}
               </div>
-              <MatPhang40 s={s40} s21={s21} z={z} duong={duong} daDi={daDi} xem={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangChay) return; m.sc = null; m.z = p; ve() }} />
+              <MatPhang40 s={s40} s21={s21} z={z} duong={duong} daDi={daDi} xem={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangChay) return; m.sc = null; m.z = p; ve() }}
+                tai={m.sc && m.sc !== "6" ? "nhay" : !m.z && !m.dangChay ? "dung" : null} />
 
               <section className="space-y-3 rounded-lg border p-3">
                 <h3 className="text-[16px] font-semibold">Bơm thử (hợp bộ thí nghiệm, 3 pha, phía thứ cấp)</h3>
