@@ -79,7 +79,7 @@ export const VI_TRI_MAU = [2, 8, 30, 50, 100]
 
 /** Điểm chạm đất ngoài cuộn stato nhưng nối liền đầu cực (MC 901 đóng): tương đương 100 % */
 export const DIEM_NGOAI64 = [
-  { id: "3", ten: "Thanh dẫn 15,75 kV (điểm ③)", ngan: "3" },
+  { id: "3", ten: "Thanh dẫn 15,75 kV (điểm 3)", ngan: "3" },
   { id: "td", ten: "Nhánh TD91 phía 15,75 kV", ngan: "TD" },
 ] as const
 export type DiemNgoai64 = (typeof DIEM_NGOAI64)[number]["id"]
