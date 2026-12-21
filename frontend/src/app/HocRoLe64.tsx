@@ -69,7 +69,7 @@ function MatPhangU3({ s, x, bomPt, onKeo }: { s: TriSo64; x: number | null; bomP
     <text x={xx} y={y} textAnchor={anchor} fontSize={11.5} fontWeight={dam ? 600 : 400} fill={mau} stroke="#fff" strokeWidth={3} paintOrder="stroke">{t}</text>
   const tick = (p: number) => ({ x: px((p / 100) * A), y: py((1 - p / 100) * Bm) })
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-white" role="img" aria-label="Đặc tuyến 64N hài bậc 3 trên mặt phẳng U3N – U3T"
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none bg-white" role="img" aria-label="Đặc tuyến 64N hài bậc 3 trên mặt phẳng U3N – U3T"
       onPointerDown={(e) => { if (bomPt) return; keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); doi(e) }}
       onPointerMove={(e) => { if (keo.current) doi(e) }} onPointerUp={() => { keo.current = false }}>
       {Array.from({ length: xMax + 1 }, (_, i) => i).map((v) => <g key={"x" + v}>
@@ -339,8 +339,11 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 </div>
               )}
               <ThuocAp s={s64} tatF={m.tatF} vN={m.bom && m.loai === "f" ? m.uN : m.bom ? null : d?.vN ?? null} vTD={m.bom && m.loai === "n59" ? m.uTD : m.bom ? null : d?.vTD ?? null} />
-              <MatPhangU3 s={s64} x={m.bom ? null : m.x} bomPt={m.bom && m.loai === "h3" ? { n: m.u3n, t: m.u3t } : null}
-                onKeo={(p) => { if (m.dangChay) return; if (m.sc || m.events.length) moi(); m.x = p; ve() }} />
+              <div className="rounded-lg border p-3 pb-1">
+                <h4 className="truncate text-[13px] font-semibold">Biểu đồ sóng hài bậc 3 <span className="font-normal text-muted-foreground">(64N hài bậc 3 · V thứ cấp)</span></h4>
+                <MatPhangU3 s={s64} x={m.bom ? null : m.x} bomPt={m.bom && m.loai === "h3" ? { n: m.u3n, t: m.u3t } : null}
+                  onKeo={(p) => { if (m.dangChay) return; if (m.sc || m.events.length) moi(); m.x = p; ve() }} />
+              </div>
 
               <section className="space-y-3 border-t pt-4">
                 <div className="flex flex-wrap items-baseline gap-x-3">
