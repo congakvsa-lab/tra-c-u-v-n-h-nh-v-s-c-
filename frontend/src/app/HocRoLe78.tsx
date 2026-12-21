@@ -468,8 +468,10 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
 
               <section className="space-y-4 border-t pt-4">
                 <div>
-                  <h3 className="text-[16px] font-semibold">Bơm thử</h3>
-                  <p className="text-[12px] text-muted-foreground">Hợp bộ thí nghiệm · 3 pha · phía thứ cấp · dòng thử 1 A</p>
+                  <div className="flex flex-wrap items-baseline gap-x-3">
+                    <h3 className="text-[16px] font-semibold">Bơm thử</h3>
+                    <span className="text-[12px] text-muted-foreground">Hợp bộ thí nghiệm · 3 pha · phía thứ cấp · dòng thử 1 A</span>
+                  </div>
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px]">
                   <span className="text-[12px] text-muted-foreground">Điểm theo tài liệu:</span>
                   {DIEM_BB78.map((d) => (
