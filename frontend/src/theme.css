@@ -60,7 +60,11 @@ body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"], body
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="group-label"] { padding-left: 10px; }
 body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2rem; font-size: 14px; font-weight: 500; line-height: 1.4; }
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
-  font-weight: 600; background: rgb(255 255 255 / .12); border-radius: 8px; box-shadow: inset 3px 0 0 var(--nhan-do);
+  font-weight: 600; background: rgb(255 255 255 / .12); border-radius: 8px; position: relative;
+}
+/* Vạch đỏ thẳng 3 px bên trái mục đang chọn (không uốn theo góc bo) */
+body[data-style="a"] [data-sidebar="menu-button"][data-active="true"]::before {
+  content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 0 2px 2px 0; background: var(--nhan-do);
 }
 /* Mục cha của mục đang chọn: chữ trắng đậm, không tô nền */
 body[data-style="a"] [data-sidebar="menu-button"][data-cha="true"], body[data-style="a"] [data-sidebar="group-label"][data-cha="true"] { font-weight: 700; }
