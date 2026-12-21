@@ -224,11 +224,11 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
     })
     if (tatCa) {
       ds.push({ t: 1, src: "87G, 87T, 87GT", ev: "KHÔNG TÁC ĐỘNG", cls: "grey", det: "Sự cố ở ngoài vùng 87 (trên lưới)" })
-      const trong40Co = kq.mau.some((p) => !p.suCo && trong40(s40, p.z))
+      const trong40Co = kq.mau.some((p) => !p.suCo && trong40(s40, p.zr))
       ds.push({ t: 2, src: "40", ev: trong40Co ? "KHỞI ĐỘNG" : "KHÔNG TÁC ĐỘNG", cls: trong40Co ? "amber" : "grey", det: trong40Co ? "Điểm tổng trở đi qua vòng tròn 40" : "Điểm tổng trở không vào vòng tròn 40 (nằm dưới trục R)" })
       let v21 = false
       kq.mau.forEach((p) => {
-        const v = vung21(s21, p.z.m).v2
+        const v = vung21(s21, p.zr.m).v2
         if (v !== v21) { ds.push({ t: p.t * 1000 + 3, src: "21", ev: v ? "KHỞI ĐỘNG" : "TRỞ VỀ", cls: v ? "amber" : "green", det: v ? (p.suCo ? "Tổng trở tới điểm sự cố nằm trong vùng 2 của 21" : "Điểm tổng trở đi qua vùng 21 khi trượt") : "Ra khỏi vùng 21 trước khi hết thời gian trễ" }); v21 = v }
       })
       if (v21 && kq.cat != null) ds.push({ t: kq.cat * 1000 + 68, src: "21", ev: "TRỞ VỀ", cls: "green", det: "MC 901 đã mở, mất dòng" })
@@ -236,13 +236,13 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
     ds.sort((a, b) => a.t - b.t)
     const nhan = m.cham ? CHAM : 1
     ds.forEach((e) => henLuc(e.t * nhan, () => { m.events.push(e); if (e.src === "78" && e.ev === "KHỞI ĐỘNG") m.kd = true; if (e.src === "78" && e.ev === "TRỞ VỀ") m.kd = false; if (e.ev === "ĐẾM") m.dem++ }))
-    if (kq.cat != null) henLuc(kq.cat * 1000 * nhan, () => cat78(kq.cat! * 1000, "Đã đếm đủ lần trượt vùng 1 và điểm tổng trở ra khỏi hình thoi bên trái (góc δ qua " + s78.ta + "°)", false))
+    if (kq.cat != null) henLuc(kq.cat * 1000 * nhan, () => { m.z = kq.mau[kq.mau.length - 1].z; m.tMo = kq.cat! }); if (kq.cat != null) henLuc(kq.cat * 1000 * nhan, () => cat78(kq.cat! * 1000, "Đã đếm đủ lần trượt vùng 1 và điểm tổng trở ra khỏi hình thoi ở cạnh bên trái (cạnh vẽ theo góc cắt " + s78.ta + "°)", false))
     dongHo.current = window.setInterval(() => {
       const t = (Date.now() - m.t0) / 1000 / nhan
       const p = kq.mau.find((q) => q.t >= t) ?? kq.mau[kq.mau.length - 1]
       if (!m.cat) { m.z = p.z; m.tMo = p.t }
       if (t > kq.mau[kq.mau.length - 1].t) {
-        if (kq.cat == null) ghi("Mô phỏng", "KẾT THÚC", "grey", "Tổ máy dao động và giữ được đồng bộ (dao động không tắt vì bỏ qua lực cản)", Math.round(kq.mau[kq.mau.length - 1].t * 1000))
+        if (kq.cat == null) ghi("Mô phỏng", "KẾT THÚC", "grey", "Dao động tắt dần, tổ máy giữ được đồng bộ", Math.round(kq.mau[kq.mau.length - 1].t * 1000))
         dungPhat(); m.dangChay = false
       }
       ve()
@@ -357,8 +357,8 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
   const ng = nguongDD(s78, s40.xdp, m.Xn)
   // Trường hợp đang nhập: 0 dao động nhẹ / ngoài hình thoi, 1 đếm rồi quay đầu, 2 qua C–A ra trái, 3 qua B–C ra trái
   const hang = ng.vao == null || m.dmax < 180 ? 0 : ng.ra != null && m.dmax >= ng.ra ? (ng.qua === 1 ? 3 : 2) : ng.qua === 1 ? 1 : 0
-  const duong = m.sc === "7" ? kq.mau.filter((q) => !q.suCo).map((q) => q.z) : xemTruoc ? duongBom : []
-  const daDi = m.sc === "7" ? Math.max(0, kq.mau.filter((q) => !q.suCo).findIndex((q) => q.t >= m.tMo)) : 0
+  const duong = m.sc === "7" ? kq.mau.map((q) => q.z) : xemTruoc ? duongBom : []
+  const daDi = m.sc === "7" ? Math.max(0, kq.mau.findIndex((q) => q.t >= m.tMo)) : 0
   const ketQua7 = kq.cat != null ? `78 cắt ~${fmt(kq.cat, 2)} s` : "78 không cắt"
   const moc = m.sc === "7" ? [
     { t: m.tcl, ten: "cắt sự cố", mau: "#2563EB" },

@@ -71,13 +71,17 @@ export const LAMPS78: { k: string; t: string; amber?: boolean }[] = [
   { k: "COI", t: "CÒI", amber: true },
 ]
 
-export type Mau78 = { t: number; z: Z; d: number; p: number; i: number; suCo: boolean }
+/** z: điểm vẽ trên mặt phẳng R–X và để 78 xét (luôn theo đường dao động, kể cả lúc sự cố, cho người học thấy điểm đi liền từ ngoài vào);
+ *  zr: tổng trở rơ le thấy thật (lúc sự cố là tổng trở tới điểm sự cố), dùng cho 21 và 40 */
+export type Mau78 = { t: number; z: Z; zr: Z; d: number; p: number; i: number; suCo: boolean }
 export type Ev78 = { t: number; ev: "KHỞI ĐỘNG" | "ĐẾM" | "CẮT" | "TRỞ VỀ"; vung?: number; d: number; z: Z; dem?: number }
 /** Dao động sau sự cố ⑦ (tính gần đúng): máy phát sau X'd nối lưới vô cùng lớn qua T1 và lưới tương đương
  *  (lấy từ ZA: lưới = ZA − T1). Trong lúc sự cố công suất điện bằng 0, rơ le thấy tổng trở tới điểm sự cố
- *  (T1 + đường dây). Sức điện động sau X'd không đổi, bỏ qua lực cản và bộ điều tốc.
+ *  (T1 + đường dây). Sức điện động sau X'd không đổi, bỏ qua bộ điều tốc; có lực cản để dao động tắt dần.
+ *  Mặt phẳng R–X vẽ điểm theo đường dao động suốt cả lúc sự cố (cho thấy điểm đi liền từ ngoài vào); 78 xét trên điểm này.
  *  Trả về các mẫu (mỗi 5 ms) và sự kiện rơ le 78 theo hình thoi; dừng khi 78 cắt hoặc hết tMax. */
-export function dongBo78(s: TriSo78, xdp: number, xt: number, mw: number, tcl: number, tMax = 3) {
+export const CAN_DB = 6 // hệ số lực cản (tương đối): dao động tắt dần, vào vùng khởi động 2–3 lần rồi thôi
+export function dongBo78(s: TriSo78, xdp: number, xt: number, mw: number, tcl: number, tMax = 10) {
   const h = hinh78(s), zbSo = s.zbase / s.k
   const xs = s.za / 100 - xt, X = xdp + xt + xs
   const P = mw / 200, Q = P * Math.tan(Math.acos(0.95))
@@ -87,24 +91,28 @@ export function dongBo78(s: TriSo78, xdp: number, xt: number, mw: number, tcl: n
   let d = Math.atan2(eI, eR) - Math.atan2(vI, vR), w = 0
   const w0 = 2 * Math.PI * 50, dt = 0.0005
   const mau: Mau78[] = [], ev: Ev78[] = []
+  let tVe = 0 // lúc trở về gần nhất
   let kd = false, dem = 0, truoc: { R: number; X: number } | null = null
+  const d0 = d // góc lúc phát bình thường
+  // tổng trở theo góc δ: I = (E'∠δ − V)/(jX); U = V + jI(XT + Xs); Z = U / I
+  const zTheo = (dd: number) => {
+    const iR = (Em * Math.sin(dd)) / X, iI = -(Em * Math.cos(dd) - Vm) / X
+    const uR = Vm - iI * (xt + xs), uI = iR * (xt + xs)
+    const den = iR * iR + iI * iI
+    const zr = (uR * iR + uI * iI) / den, zi = (uI * iR - uR * iI) / den
+    return { z: { m: Math.hypot(zr, zi) * zbSo, a: (Math.atan2(zi, zr) * 180) / Math.PI } as Z, den }
+  }
   for (let n = 0; n * dt <= tMax + 1e-9; n++) {
     const t = n * dt
     const suCo = t < tcl
-    let zr: number, zi: number, Ip: number, Pe: number
-    if (suCo) {
-      zr = 0; zi = xt + s.xdd; Ip = Em / (xdp + xt + s.xdd); Pe = 0
-    } else {
-      // I = (E'∠δ − V)/(jX); U = V + jI(XT + Xs); Z = U / I
-      const iR = (Em * Math.sin(d)) / X, iI = -(Em * Math.cos(d) - Vm) / X
-      const uR = Vm - iI * (xt + xs), uI = iR * (xt + xs)
-      const den = iR * iR + iI * iI
-      zr = (uR * iR + uI * iI) / den; zi = (uI * iR - uR * iI) / den
-      Ip = Math.sqrt(den); Pe = ((Em * Vm) / X) * Math.sin(d)
-    }
-    const z: Z = { m: Math.hypot(zr, zi) * zbSo, a: (Math.atan2(zi, zr) * 180) / Math.PI }
-    if (n % 10 === 0) mau.push({ t, z, d: (d * 180) / Math.PI, p: Pe * 200, i: Ip, suCo })
-    if (!suCo) {
+    const that = zTheo(d)
+    // điểm vẽ: lúc rotor giật ngược về dưới góc ban đầu thì giữ ở điểm làm việc bình thường (xa bên phải, ngoài hình thoi),
+    // để đường vẽ không vòng qua vô cùng sang mép trái làm người học hiểu nhầm; 78 vẫn không tác động như thật
+    const z = d >= d0 ? that.z : zTheo(d0).z
+    const Ip = suCo ? Em / (xdp + xt + s.xdd) : Math.sqrt(that.den), Pe = suCo ? 0 : ((Em * Vm) / X) * Math.sin(d)
+    const zThat: Z = suCo ? { m: (xt + s.xdd) * zbSo, a: 90 } : that.z
+    if (n % 10 === 0) mau.push({ t, z, zr: zThat, d: (d * 180) / Math.PI, p: Pe * 200, i: Ip, suCo })
+    {
       const { R, X: Xx } = zRX(z, s.k), vt = viTri78(h, R, Xx)
       const dd = (d * 180) / Math.PI
       if (vt === "phai" && !kd) { kd = true; ev.push({ t, ev: "KHỞI ĐỘNG", d: dd, z }) }
@@ -115,13 +123,16 @@ export function dongBo78(s: TriSo78, xdp: number, xt: number, mw: number, tcl: n
         else if (vg === 2) ev.push({ t, ev: "ĐẾM", vung: 2, d: dd, z, dem: 0 })
       }
       if (kd && vt === null) {
-        if (R < 0 && dem >= (s.n1 || 1)) { ev.push({ t, ev: "CẮT", d: dd, z }); mau.push({ t, z, d: dd, p: Pe * 200, i: Ip, suCo }); break }
-        if (R > 0 && dem === 0) { kd = false; ev.push({ t, ev: "TRỞ VỀ", d: dd, z }) }
+        if (R < 0 && dem >= (s.n1 || 1)) { ev.push({ t, ev: "CẮT", d: dd, z }); mau.push({ t, z, zr: zThat, d: dd, p: Pe * 200, i: Ip, suCo }); break }
+        if (R > 0 && dem === 0) { kd = false; ev.push({ t, ev: "TRỞ VỀ", d: dd, z }); tVe = t }
       }
       truoc = { R, X: Xx }
     }
-    w += ((P - Pe) * w0 / (2 * s.h)) * dt
+    w += ((P - Pe - (suCo ? 0 : CAN_DB * w / w0)) * w0 / (2 * s.h)) * dt
     d += w * dt
+    // dao động đã tắt (lệch tốc độ và công suất gần 0): dừng
+    // dừng khi dao động đã tắt, hoặc đã trở về hơn 1,2 s mà không vào lại vùng khởi động
+    if (!suCo && t > tcl + 1 && ((Math.abs(w) < 0.05 && Math.abs(P - Pe) < 0.01) || (!kd && t - tVe > 1.2))) { mau.push({ t, z, zr: zThat, d: (d * 180) / Math.PI, p: Pe * 200, i: Ip, suCo }); break }
   }
   return { mau, ev, cat: ev.find((e) => e.ev === "CẮT")?.t ?? null }
 }
