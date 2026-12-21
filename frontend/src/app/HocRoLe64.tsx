@@ -327,6 +327,14 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
               <ThuocAp s={s64} tatF={m.tatF} vN={m.bom && m.loai === "f" ? m.uN : m.bom ? null : d?.vN ?? null} vTD={m.bom && m.loai === "n59" ? m.uTD : m.bom ? null : d?.vTD ?? null} />
               <MatPhangU3 s={s64} x={m.bom ? null : m.x} bomPt={m.bom && m.loai === "h3" ? { n: m.u3n, t: m.u3t } : null}
                 onKeo={(p) => { if (m.dangChay) return; if (m.sc || m.events.length) moi(); m.x = p; ve() }} />
+              <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
+                <b>Cách đọc</b>
+                <ol className="mt-1 list-decimal space-y-1 pl-5">
+                  <li>Máy phát đang chạy luôn sinh ra một ít điện áp hài bậc 3, chia ra hai đầu cuộn dây: <b>U3N</b> ở trung tính (trục ngang) và <b>U3T</b> ở đầu cực (trục đứng). Bình thường hai phần xấp xỉ nhau: chấm xanh lá.</li>
+                  <li>Chạm đất sát trung tính thì trung tính bị ghim xuống đất: U3N tụt gần về 0, hài bậc 3 dồn sang đầu cực nên U3T tăng. Rơ le so hai đầu với nhau: U3T lớn hơn {fmt((1 + s64.beta) * s64.ubT3 / s64.ubN, 2)} lần U3N (cạnh xiên) và U3T từ {fmt((s64.ut3blk / 100) * s64.ubT3, 3)} V trở lên (cạnh ngang) thì chấm vào <b>vùng tím</b>: báo sau {fmt(s64.t3, 0)} s, không cắt.</li>
+                  <li>Đường chấm nâu cho biết chạm đất ở mỗi vị trí thì chấm rơi vào đâu: từ 0 đến khoảng {vp.h3[1]} % (gần trung tính) nằm trong vùng tím; xa hơn thì điện áp trung tính đủ lớn để 64N sóng cơ bản (thước phía trên) cắt. Hai chức năng gối lên nhau nên phủ cả 100 % cuộn dây.</li>
+                </ol>
+              </div>
 
               <section className="space-y-3 rounded-lg border p-3">
                 <div className="flex flex-wrap items-baseline gap-x-3">
