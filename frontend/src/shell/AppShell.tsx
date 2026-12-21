@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react"
 import { ChevronRight, type LucideIcon } from "lucide-react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Toaster } from "sonner"
@@ -23,11 +23,14 @@ function NhomSubmenu({ s, dangO, icon }: { s: Screen; dangO: boolean; icon?: Luc
 }
 const luonMo = () => true
 
+/** Kiểu accordion: mỗi lúc chỉ một nhóm cấp 1 mở; nhóm chứa trang đang xem tự mở khi chuyển trang */
+const NhomMoCtx = createContext<{ mo: string | null; datMo: (k: string | null) => void }>({ mo: null, datMo: () => {} })
+
 function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: LucideIcon; dangMo: boolean; children: ReactNode }) {
-  void ten
-  const [mo, setMo] = useState(dangMo)
-  useEffect(() => { setMo(dangMo) }, [dangMo])
-  const doi = (v: boolean) => setMo(v)
+  const { mo: nhomMo, datMo } = useContext(NhomMoCtx)
+  useEffect(() => { if (dangMo) datMo(ten) }, [dangMo, ten, datMo])
+  const mo = nhomMo === ten
+  const doi = (v: boolean) => datMo(v ? ten : null)
   return (
     <Collapsible open={mo} onOpenChange={doi} asChild>
       <SidebarGroup>
@@ -58,6 +61,7 @@ export function AppShell({ config }: { config: AppConfig }) {
   // các nhóm menu riêng (ví dụ TÀI LIỆU → Báo cáo sự cố), theo thứ tự khai báo
   const groups = [...new Set(config.screens.filter((s) => !s.hidden && !s.parent && s.menuGroup).map((s) => s.menuGroup as string))]
   const activeId = screen.parent ?? screen.id
+  const [nhomMo, datNhomMo] = useState<string | null>(null)
 
   useEffect(() => {
     const onHash = () => setHash(location.hash.slice(1))
@@ -95,6 +99,7 @@ export function AppShell({ config }: { config: AppConfig }) {
   return (
     <TooltipProvider>
       {variant.layout === "sidebar" ? (
+        <NhomMoCtx.Provider value={{ mo: nhomMo, datMo: datNhomMo }}>
         <SidebarProvider style={{ "--sidebar-width": "264px" } as CSSProperties}>
           <Sidebar variant="inset">
             <SidebarHeader className="relative z-10 p-3 pb-0">{brand}<div className="mx-1 mt-1 border-t border-white/15" /></SidebarHeader>
@@ -138,6 +143,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             {body}
           </SidebarInset>
         </SidebarProvider>
+        </NhomMoCtx.Provider>
       ) : (
         <div className="bg-background min-h-svh">
           <header className="bg-card flex flex-wrap items-center gap-x-8 gap-y-3 border-b px-4 py-3 lg:px-8">
