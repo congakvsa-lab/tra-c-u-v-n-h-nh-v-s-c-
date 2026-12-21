@@ -98,34 +98,34 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa }: {
   }
   const n = 15, h = (C64.bot - C64.top) / n
   let cuon = `M${C64.x} ${C64.top}`
-  for (let i = 0; i < n; i++) cuon += ` a7 ${h / 2} 0 0 1 0 ${h}`
+  for (let i = 0; i < n; i++) cuon += ` a13 ${h / 2} 0 0 1 0 ${h}`
   const dai = (xb: number, [a, b]: readonly [number, number], mau: string, ten: string) => (
     <g>
-      <rect x={xb - 3} y={yOf(b)} width={6} height={yOf(a) - yOf(b)} rx={3} fill={mau} fillOpacity={0.8} />
+      <rect x={xb - 2} y={yOf(b)} width={4} height={yOf(a) - yOf(b)} rx={2} fill={mau} fillOpacity={0.85} />
       <title>{ten}</title>
     </g>
   )
   return (
     <g>
       <text x={C64.x - 40} y={C64.bot + 20} fontSize={11} fill={XAM}>cuộn stato 1 pha (phóng to)</text>
-      {dai(C64.x - 34, h3, MAU64.h3, `64N hài bậc 3: ${h3[0]}–${h3[1]} % (chỉ báo)`)}
-      {dai(C64.x - 24, n59, MAU64.n59, `59N: ${n59[0]}–${n59[1]} %`)}
-      {dai(C64.x - 14, f, MAU64.f, `64N sóng cơ bản: ${f[0]}–${f[1]} %`)}
+      {dai(C64.x - 38, h3, MAU64.h3, `64N hài bậc 3: ${h3[0]}–${h3[1]} % (chỉ báo)`)}
+      {dai(C64.x - 29, n59, MAU64.n59, `59N: ${n59[0]}–${n59[1]} %`)}
+      {dai(C64.x - 20, f, MAU64.f, `64N sóng cơ bản: ${f[0]}–${f[1]} %`)}
       <path d={cuon} fill="none" stroke={LINE} strokeWidth={2} />
       {[0, 50, 100].map((p) => (
         <g key={p}>
-          <line x1={C64.x + 10} y1={yOf(p)} x2={C64.x + 15} y2={yOf(p)} stroke={XAM} />
-          <text x={C64.x + 18} y={yOf(p) + 4} fontSize={10} fill={XAM}>{p} %{p === 0 ? " trung tính" : p === 100 ? " đầu cực" : ""}</text>
+          <line x1={C64.x + 16} y1={yOf(p)} x2={C64.x + 21} y2={yOf(p)} stroke={XAM} />
+          <text x={C64.x + 24} y={yOf(p) + 4} fontSize={10} fill={XAM}>{p} %{p === 0 ? " trung tính" : p === 100 ? " đầu cực" : ""}</text>
         </g>
       ))}
       {x != null && (
         <g>
-          <line x1={C64.x - 40} y1={yOf(x)} x2={C64.x + 12} y2={yOf(x)} stroke={DO} strokeDasharray="3 2" />
-          <circle cx={C64.x} cy={yOf(x)} r={8} fill={DO} stroke="#fff" strokeWidth={1.5} />
-          <text x={C64.x - 42} y={yOf(x) + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">{x} %</text>
+          <line x1={C64.x - 44} y1={yOf(x)} x2={C64.x + 18} y2={yOf(x)} stroke={DO} strokeDasharray="3 2" />
+          <circle cx={C64.x + 6} cy={yOf(x)} r={8} fill={DO} stroke="#fff" strokeWidth={1.5} />
+          <text x={C64.x - 46} y={yOf(x) + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">{x} %</text>
         </g>
       )}
-      <rect x={C64.x - 44} y={C64.top - 8} width={80} height={C64.bot - C64.top + 16} fill="transparent" className="cursor-ns-resize"
+      <rect x={C64.x - 48} y={C64.top - 8} width={92} height={C64.bot - C64.top + 16} fill="transparent" className="cursor-ns-resize"
         onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); doi(e) }}
         onPointerMove={(e) => { if (keo.current) doi(e) }} onPointerUp={() => { keo.current = false }}>
         <title>Kéo lên xuống để chọn vị trí chạm đất</title>
