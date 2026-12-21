@@ -310,6 +310,11 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
               Tắt 64N sóng cơ bản (để thấy 59N dự phòng cắt sau {fmt(s64.t59, 0)} s)
             </label>
             <p className="text-[11px] text-muted-foreground">Viền đỏ: cắt tổ máy · viền xám: chỉ báo động</p>
+            {d && m.x != null && <p className="border-t pt-2 text-[13px] leading-normal text-slate-600">
+                {m.diem && <><b className="text-slate-800">Chạm đất ở {DIEM_NGOAI64.find((v) => v.id === m.diem)!.ten.replace(/^./, (c) => c.toLowerCase())}.</b> Chỗ này nối liền với đầu cực máy phát qua MC 901 đang đóng, nên rơ le thấy giống hệt chạm đất ở đầu cực (100 %). </>}<b className="text-slate-800">Chạm đất {m.x} %.</b> Trung tính H1 nối đất qua điện trở nên khi một pha chạm đất, dòng chạm đất rất nhỏ (87G không thấy) nhưng điện áp ở trung tính tăng lên đúng bằng {m.x} % điện áp pha.
+                {k?.f ? ` Mức này vượt ngưỡng 64N sóng cơ bản ${fmt(s64.uf, 0)} %` : ` Mức này dưới ngưỡng ${fmt(s64.uf, 0)} %, sóng cơ bản không phát hiện được`}{k?.n59 ? ` và ngưỡng 59N ${fmt(s64.u59, 0)} %.` : "."}
+                {k?.h3 ? " Hài bậc 3 ở trung tính tụt xuống, ở đầu cực tăng lên, nên 64N hài bậc 3 khởi động; phần này chỉ báo động." : " Hài bậc 3 hai đầu chưa lệch đủ để 64N hài bậc 3 tác động."}
+              </p>}
           </CardContent>
         </Card>
 
@@ -381,19 +386,14 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 </div>
                 {m.loai === "h3" && <p className="text-[12px] text-muted-foreground">Biên bản: {DIEM_BB64.h3.doU}.</p>}
               </section>
-              <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
-                <b>Cách đọc</b>
+              <details className="group rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
+                <summary className="cursor-pointer list-none font-semibold select-none"><span className="inline-block transition-transform group-open:rotate-90">▸</span> Cách đọc đặc tuyến</summary>
                 <ol className="mt-1 list-decimal space-y-1 pl-5">
                   <li>Máy phát đang chạy luôn sinh ra một ít điện áp hài bậc 3, chia ra hai đầu cuộn dây: <b>U3N</b> ở trung tính (trục ngang) và <b>U3T</b> ở đầu cực (trục đứng). Bình thường hai phần xấp xỉ nhau: chấm xanh lá.</li>
                   <li>Chạm đất sát trung tính thì trung tính bị ghim xuống đất: U3N tụt gần về 0, hài bậc 3 dồn sang đầu cực nên U3T tăng. Rơ le so hai đầu với nhau: U3T lớn hơn {fmt((1 + s64.beta) * s64.ubT3 / s64.ubN, 2)} lần U3N (cạnh xiên) và U3T từ {fmt((s64.ut3blk / 100) * s64.ubT3, 3)} V trở lên (cạnh ngang) thì chấm vào <b>vùng tím</b>: báo sau {fmt(s64.t3, 0)} s, không cắt.</li>
                   <li>Đường chấm nâu cho biết chạm đất ở mỗi vị trí thì chấm rơi vào đâu: từ 0 đến khoảng {vp.h3[1]} % (gần trung tính) nằm trong vùng tím; xa hơn thì điện áp trung tính đủ lớn để 64N sóng cơ bản (thước phía trên) cắt. Hai chức năng gối lên nhau nên phủ cả 100 % cuộn dây.</li>
                 </ol>
-              </div>
-              {d && m.x != null && <p className="text-[13px] leading-normal text-slate-600">
-                {m.diem && <><b className="text-slate-800">Chạm đất ở {DIEM_NGOAI64.find((v) => v.id === m.diem)!.ten.replace(/^./, (c) => c.toLowerCase())}.</b> Chỗ này nối liền với đầu cực máy phát qua MC 901 đang đóng, nên rơ le thấy giống hệt chạm đất ở đầu cực (100 %). </>}<b className="text-slate-800">Chạm đất {m.x} %.</b> Trung tính H1 nối đất qua điện trở nên khi một pha chạm đất, dòng chạm đất rất nhỏ (87G không thấy) nhưng điện áp ở trung tính tăng lên đúng bằng {m.x} % điện áp pha.
-                {k?.f ? ` Mức này vượt ngưỡng 64N sóng cơ bản ${fmt(s64.uf, 0)} %` : ` Mức này dưới ngưỡng ${fmt(s64.uf, 0)} %, sóng cơ bản không phát hiện được`}{k?.n59 ? ` và ngưỡng 59N ${fmt(s64.u59, 0)} %.` : "."}
-                {k?.h3 ? " Hài bậc 3 ở trung tính tụt xuống, ở đầu cực tăng lên, nên 64N hài bậc 3 khởi động; phần này chỉ báo động." : " Hài bậc 3 hai đầu chưa lệch đủ để 64N hài bậc 3 tác động."}
-              </p>}
+              </details>
             </TabsContent>
 
             <TabsContent value="ann" className="space-y-3 p-4">
