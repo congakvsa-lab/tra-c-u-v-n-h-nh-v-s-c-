@@ -390,12 +390,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C93. (GĐ17) Chế độ "Chỉ 78", bấm ①–⑤: 78 KHÔNG TÁC ĐỘNG. "Tất cả bảo vệ", ⑦ 0,30 s: 21 khởi động rồi trở về, 87 và 40 không tác động, 78 cắt. Thẻ Diễn biến: δ qua 180° khoảng 0,36 s, P đổi dấu sau 180°, dòng lớn nhất lúc δ gần 180°.
 - [x] C94. (GĐ17) Biên soạn → Rơ le (có PIN): sửa ZC thành 10 %, lưu; trang 78: chữ C trên đồ thị đổi từ 12,2 Ω xuống 8,7 Ω, đoạn đỏ B–C ngắn lại; bơm Độ cao X = 11 Ω, Góc lệch 360°: trước khi sửa 78 cắt, sau khi sửa không cắt (đi qua đoạn C–A, vùng 2 đang tắt); trị số 87, 21, 40 không đổi. Thử xong sửa ZC về 14 %.
 - [x] C95. (GĐ17) Bơm dao động: tình huống mẫu 1 (X −5 Ω, δmax 240°) → KHỞI ĐỘNG (δ ≈ 50°), ĐẾM 1/1 (δ 180°), QUAY LẠI bỏ số đếm, TRỞ VỀ, MC 901 đóng; mẫu 2 (X 15 Ω, 360°) → KHỞI ĐỘNG, KHÔNG ĐẾM (vùng 2 tắt), KHÔNG CẮT; mẫu 3 (X −5 Ω, 360°) → KHỞI ĐỘNG, ĐẾM 1/1, CẮT khi δ ≈ 298°, MC 901 mở, NGỪNG BƠM. Dòng ghi chú với X −5 Ω: khởi động δ ≈ 49°, ra bên trái δ ≈ 298°.
-- [ ] C96. (GĐ18) Thanh chọn bảo vệ có "64S", không còn chữ "Sắp có". Bấm 64S: tiêu đề "Bảo vệ chạm đất stato"; sơ đồ có cuộn stato dọc bên trái H1 với ba dải màu, ghi "TU trung tính 15750/100 V · áp vào 64N"; không còn các điểm ①–⑤.
-- [ ] C97. (GĐ18) Bấm "8 %": nhật ký ghi 64N KHỞI ĐỘNG (áp trung tính 4,63 V ≥ 2,896 V), hài bậc 3 KHỞI ĐỘNG, khoảng 500 ms 64N CẮT, MC 901 và FCB mở, máy phát chuyển trắng; đèn U1(2) RJ1B 64N ACTION, U1(2) ELECTRIC TRIP, CÒI nhấp nháy. 59N không khởi động.
-- [ ] C98. (GĐ18) Bấm "2 %": chỉ 64N hài bậc 3 KHỞI ĐỘNG; ở 3.000 ms BÁO ALARM, đèn 64N ALARM; MC 901 vẫn đóng, máy phát vẫn đỏ.
-- [ ] C99. (GĐ18) Đánh dấu "Tắt 64N sóng cơ bản", bấm "30 %": 59N KHỞI ĐỘNG, khoảng 2.000 ms 59N CẮT, MC 901 và FCB mở. Bấm "50 %" (bỏ đánh dấu): 64N cắt 0,5 s, hài bậc 3 không khởi động.
-- [ ] C100. (GĐ18) Bơm thử 64N sóng cơ bản 2,900 V: cắt ở 500 ms, hợp bộ ngừng bơm; 2,800 V: KHÔNG TÁC ĐỘNG. 59N 3,67 V: cắt ở 2.000 ms. Hài bậc 3 U3N 1,159 V ∠0°, U3T 4,43 V ∠180°: KHỞI ĐỘNG, BÁO ALARM ở 3.000 ms; U3T 4,30 V: BỊ KHÓA.
-- [ ] C101. (GĐ18) Kéo chấm trên cuộn dây (hoặc trên đồ thị) tới 20 %: vạch đỏ trên đồ thị chạy theo, hàng số liệu ghi áp trung tính 11,58 V; Chế độ Tất cả bảo vệ, chạm đất 8 %: nhật ký ghi 87G, 87T, 87GT và 21, 40, 78 KHÔNG TÁC ĐỘNG.
+- [x] C96. (GĐ18) Thanh chọn bảo vệ có "64S", không còn chữ "Sắp có". Bấm 64S: tiêu đề "Bảo vệ chạm đất stato"; sơ đồ có cuộn stato dọc bên trái H1 với ba dải màu, ghi "TU trung tính 15750/100 V · áp vào 64N"; không còn các điểm ①–⑤.
+- [x] C97. (GĐ18) Bấm "8 %": nhật ký ghi 64N KHỞI ĐỘNG (áp trung tính 4,63 V ≥ 2,896 V), hài bậc 3 KHỞI ĐỘNG, khoảng 500 ms 64N CẮT, MC 901 và FCB mở, máy phát chuyển trắng; đèn U1(2) RJ1B 64N ACTION, U1(2) ELECTRIC TRIP, CÒI nhấp nháy. 59N không khởi động.
+- [x] C98. (GĐ18) Bấm "2 %": chỉ 64N hài bậc 3 KHỞI ĐỘNG; ở 3.000 ms BÁO ALARM, đèn 64S ALARM; MC 901 vẫn đóng, máy phát vẫn đỏ.
+- [x] C99. (GĐ18) Đánh dấu "Tắt 64N sóng cơ bản", bấm "30 %": 59N KHỞI ĐỘNG, khoảng 2.000 ms 59N CẮT, MC 901 và FCB mở. Bấm "50 %" (bỏ đánh dấu): 64N cắt 0,5 s, hài bậc 3 không khởi động.
+- [x] C100. (GĐ18) Bơm thử 64N sóng cơ bản 2,900 V: cắt ở 500 ms, hợp bộ ngừng bơm; 2,800 V: KHÔNG TÁC ĐỘNG. 59N 3,67 V: cắt ở 2.000 ms. Hài bậc 3 U3N 1,159 V ∠0°, U3T 4,43 V ∠180°: KHỞI ĐỘNG, BÁO ALARM ở 3.000 ms; U3T 4,30 V: BỊ KHÓA.
+- [ ] C101. (GĐ18) Kéo chấm trên cuộn dây (hoặc trên đồ thị) tới 20 %: chấm trên biểu đồ sóng hài bậc 3 chạy theo, thước 64N sóng cơ bản ghi 11,58 V; Chế độ Tất cả bảo vệ, chạm đất 8 %: nhật ký ghi 87G, 87T, 87GT và 21, 40, 78 KHÔNG TÁC ĐỘNG.
 - [ ] C102. (GĐ18) Biên soạn → Rơ le (có PIN): sửa Beta thành 2, lưu; trang 64S: dải tím và vùng tô trên đồ thị còn 0–25 %, bấm "30 %" thì hài bậc 3 không khởi động.
 
 

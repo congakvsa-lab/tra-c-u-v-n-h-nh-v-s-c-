@@ -97,4 +97,4 @@
 - [x] Lưu trị số 64S cùng trị số rơ le (59N, UNFund>, Beta, UN3rdH<, UT3BlkLevel, t3rdH, điện áp cơ sở, E3, a, nguồn), kiểm tra hợp lệ, sửa cần PIN, test (F74)
 - [x] Trang 64S lấy trị số thật từ máy chủ thay số mặc định (F70–F73)
 - [x] Biên soạn → Rơ le: thêm phần 64S để sửa trị số (F74)
-- [ ] Build, chạy thử, đối chiếu C96–C102
+- [x] Build, chạy thử, đối chiếu C96–C102 (C101 phần kéo và C102 phần lưu trong Biên soạn: chờ người dùng thử)
