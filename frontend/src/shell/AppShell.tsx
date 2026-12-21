@@ -102,7 +102,7 @@ export function AppShell({ config }: { config: AppConfig }) {
         <NhomMoCtx.Provider value={{ mo: nhomMo, datMo: datNhomMo }}>
         <SidebarProvider style={{ "--sidebar-width": "264px" } as CSSProperties}>
           <Sidebar variant="inset">
-            <SidebarHeader className="relative z-10 p-3 pb-0">{brand}<div className="mx-1 mt-1 border-t border-white/15" /></SidebarHeader>
+            <SidebarHeader className="relative z-10 p-3 pb-0">{brand}<div className="-mx-0.5 mt-1 border-t border-white/15" /></SidebarHeader>
             <SidebarContent className="relative z-10 pb-3">
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>

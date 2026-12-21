@@ -68,7 +68,8 @@ body[data-style="a"] [data-sidebar="menu-button"][data-active="true"]::before {
 }
 /* Mục cha của mục đang chọn: chữ trắng đậm, không tô nền */
 body[data-style="a"] [data-sidebar="menu-button"][data-cha="true"], body[data-style="a"] [data-sidebar="group-label"][data-cha="true"] { font-weight: 700; }
-body[data-style="a"] [data-sidebar="group-label"] { font-weight: 500; padding-right: 10px; }
+body[data-style="a"] [data-sidebar="group-label"] { font-weight: 600; padding-right: 10px; }
+body[data-style="a"] [data-sidebar="menu-button"].cap1 { font-weight: 600; }
 /* Mục cấp 1: biểu tượng 20 px cùng một bộ, chữ thẳng một cột */
 body[data-style="a"] .cap1 > svg:first-child { width: 20px; height: 20px; }
 body[data-style="a"] [data-sidebar="menu-button"].cap1 { min-height: 2.25rem; }
@@ -105,7 +106,8 @@ body[data-style="a"] [data-sidebar="content"].no-scrollbar { scrollbar-width: th
 body[data-style="a"] [data-sidebar="content"].no-scrollbar::-webkit-scrollbar { display: block; width: 6px; }
 body[data-style="a"] [data-sidebar="content"].no-scrollbar::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .35); border-radius: 3px; }
 /* Mục con: 14 px, độ đậm 500, trắng 75 %; chữ thụt vào hơn chữ mục cha 16 px, có đường dọc mảnh bên trái */
-body[data-style="a"] [data-sidebar="content"] .nhanh { border-left: 1px solid rgb(255 255 255 / .15); }
+/* Đường dọc 1 px vẽ bằng nền (lệch 1 px vào trong) để vạch đỏ 3 px của mục đang chọn đè đúng lên nó, nhìn liền mạch */
+body[data-style="a"] [data-sidebar="content"] .nhanh { background: linear-gradient(rgb(255 255 255 / .15), rgb(255 255 255 / .15)) 1px 0 / 1px 100% no-repeat; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1) { font-size: 14px; font-weight: 500; color: rgb(255 255 255 / .75); }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1):hover { color: #fff; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1)[data-cha="true"] { font-weight: 700; color: #fff; }
