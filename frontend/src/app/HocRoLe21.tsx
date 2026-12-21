@@ -99,7 +99,7 @@ function MatPhangRX({ s, z, mo, dv, onKeo, tai, toan }: { s: TriSo21; z: Z | nul
       {/* Hai vùng: vòng tròn tâm ở gốc (không hướng) */}
       <circle cx={cx} cy={cy} r={s.z2 * sc} fill="#FFF7ED" stroke="#1D4ED8" strokeWidth={2} />
       <circle cx={cx} cy={cy} r={s.z1 * sc} fill="#FEF2F2" stroke="#1D4ED8" strokeWidth={3} />
-      <text x={cx + s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} fontSize={12} fontWeight={600} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke">{xa ? "Vùng 2" : <>Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</>}</text>
+      <text x={cx - s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} textAnchor="end" fontSize={12} fontWeight={600} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke">{xa ? "Vùng 2" : <>Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</>}</text>
       {!xa && <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>}
 
       {/* Góc đặc tính: đường kính của vòng tròn nghiêng theo góc cài đặt. Vòng tròn tâm ở gốc (tầm với thuận = ngược)
