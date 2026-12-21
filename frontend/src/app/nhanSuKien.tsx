@@ -2,11 +2,11 @@
 // Mỗi loại sự kiện một màu và một biểu tượng; độ đậm theo mức quan trọng: Cắt đậm nhất, Sự cố viền đỏ.
 // Tên sự kiện trong mã vẫn viết hoa (dùng để lọc nhóm); chỉ đổi cách hiển thị sang chữ thường viết hoa đầu.
 import {
-  Activity, Bell, CircleCheck, CircleOff, Flag, Hand, Lock, Minus, Play, Power, TriangleAlert, Undo2, Zap, type LucideIcon,
+  Activity, Bell, CircleCheck, CircleOff, Flag, Hand, Lock, Play, Power, TriangleAlert, Undo2, Zap, type LucideIcon,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-type Kieu = { mau: string; icon: LucideIcon }
+type Kieu = { mau: string; icon: LucideIcon | null }
 const CAT: Kieu = { mau: "border-red-700 bg-red-600 text-white", icon: Zap }
 const KIEU: Record<string, Kieu> = {
   "CẮT": CAT, "KHÓA": { mau: "border-red-700 bg-red-600 text-white", icon: Lock },
@@ -17,10 +17,10 @@ const KIEU: Record<string, Kieu> = {
   "BÁO ALARM": { mau: "border-amber-500 bg-amber-400 text-amber-950", icon: Bell },
   "MỞ": { mau: "border-violet-200 bg-violet-50 text-violet-800", icon: CircleOff },
   "TRỞ VỀ": { mau: "border-emerald-200 bg-emerald-50 text-emerald-800", icon: Undo2 },
-  "KHÔNG TÁC ĐỘNG": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: Minus },
-  "KHÔNG CẮT": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: Minus },
-  "KHÔNG ĐẾM": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: Minus },
-  "ĐANG TẮT": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: Minus },
+  "KHÔNG TÁC ĐỘNG": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: null },
+  "KHÔNG CẮT": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: null },
+  "KHÔNG ĐẾM": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: null },
+  "ĐANG TẮT": { mau: "border-slate-200 bg-slate-50 text-slate-600", icon: null },
   "BỊ KHÓA": { mau: "border-slate-300 bg-slate-100 text-slate-700", icon: Lock },
   "KẾT THÚC": { mau: "border-slate-300 bg-white text-slate-600", icon: Flag },
   "BƠM": { mau: "border-sky-200 bg-sky-50 text-sky-800", icon: Activity },
@@ -40,7 +40,7 @@ export function NhanSuKien({ ev }: { ev: string }) {
   const I = k.icon
   return (
     <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[12px] font-semibold", k.mau)}>
-      <I className="size-3.5 shrink-0" aria-hidden />{chuSuKien(ev)}
+      {I && <I className="size-3.5 shrink-0" aria-hidden />}{chuSuKien(ev)}
     </span>
   )
 }
