@@ -63,7 +63,7 @@ export const LAMPS64: { k: string; t: string; amber?: boolean }[] = [
   { k: "64N", t: "U1(2) RJ1B 64N ACTION" },
   { k: "ET", t: "U1(2) ELECTRIC TRIP" },
   { k: "59N", t: "59N ACTION (tên tạm)" },
-  { k: "AL", t: "64N ALARM · hài bậc 3 (tên tạm)", amber: true },
+  { k: "AL", t: "64S ALARM", amber: true },
   { k: "COI", t: "CÒI", amber: true },
 ]
 
@@ -76,3 +76,10 @@ export const DIEM_BB64 = {
 
 /** Các vị trí chạm đất mẫu (% từ trung tính) */
 export const VI_TRI_MAU = [2, 8, 30, 50, 100]
+
+/** Điểm chạm đất ngoài cuộn stato nhưng nối liền đầu cực (MC 901 đóng): tương đương 100 % */
+export const DIEM_NGOAI64 = [
+  { id: "3", ten: "Thanh dẫn 15,75 kV (điểm ③)", ngan: "3" },
+  { id: "td", ten: "Nhánh TD91 phía 15,75 kV", ngan: "TD" },
+] as const
+export type DiemNgoai64 = (typeof DIEM_NGOAI64)[number]["id"]

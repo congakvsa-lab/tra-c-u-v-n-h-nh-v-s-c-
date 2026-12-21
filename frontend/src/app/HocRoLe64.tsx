@@ -11,7 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { BV, TENMC, donVi, fmt, type TriSo } from "./roLe87"
-import { DIEM_BB64, LAMPS64, VI_TRI_MAU, doLuong64, vungPhu64, xet64, type TriSo64 } from "./roLe64"
+import { DIEM_BB64, DIEM_NGOAI64, LAMPS64, VI_TRI_MAU, type DiemNgoai64, doLuong64, vungPhu64, xet64, type TriSo64 } from "./roLe64"
 import { NutCheDo } from "./HocRoLe21"
 import { MAU64, SoDo } from "./HocRoLeHinh"
 
@@ -24,6 +24,7 @@ type Ev = { t: number; src: string; ev: string; cls: Cls; det: string }
 type Loai = "n59" | "f" | "h3"
 type M = {
   x: number | null // vị trí điểm đang xem / kéo (% từ trung tính)
+  diem: DiemNgoai64 | null // chạm đất ngoài cuộn stato (③, TD91)
   sc: boolean // đang có sự cố chạm đất tại x
   dangChay: boolean; t0: number; cat: boolean; events: Ev[]; lampsOn: Set<string>; ack: boolean; mo: Set<string>; locLog: string
   tatF: boolean // tắt 64N sóng cơ bản để thấy 59N dự phòng
@@ -138,7 +139,7 @@ function ThuocAp({ s, vN, vTD, tatF }: { s: TriSo64; vN: number | null; vTD: num
     <div className="space-y-2 rounded-lg border p-3">
       <h4 className="text-[13px] font-semibold">Sóng cơ bản (quá điện áp thứ tự không) · V thứ cấp</h4>
       {hang("64N sóng cơ bản – áp TU trung tính", vN, (s.uf / 100) * s.ubN, `${fmt(s.tf, 1)} s · cắt`, MAU64.f, tatF)}
-      {hang("59N – áp cuộn tam giác hở TU đầu cực", vTD, (s.u59 / 100) * s.ubTD, `${fmt(s.t59, 0)} s · cắt`, MAU64.n59)}
+      {hang("59N – áp cuộn tam giác hở TU901", vTD, (s.u59 / 100) * s.ubTD, `${fmt(s.t59, 0)} s · cắt`, MAU64.n59)}
     </div>
   )
 }
@@ -149,7 +150,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
 }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const ref = useRef<M>({
-    x: null, sc: false, dangChay: false, t0: 0, cat: false, events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", tatF: false,
+    x: null, diem: null, sc: false, dangChay: false, t0: 0, cat: false, events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", tatF: false,
     loai: "f", uTD: DIEM_BB64.n59.u, uN: DIEM_BB64.f.u, u3n: DIEM_BB64.h3.u3n, u3t: DIEM_BB64.h3.u3t, gocT: 180, bom: null,
   })
   const m = ref.current
@@ -179,10 +180,12 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
   }
 
   /** Chạm đất pha A tại x % (tính từ trung tính) */
-  const chamDat = (x: number) => {
-    moi(); m.x = x; m.sc = true; m.dangChay = true; m.t0 = DH.bayGio()
+  const chamDat = (x: number, diem: DiemNgoai64 | null = null) => {
+    moi(); m.x = x; m.diem = diem; m.sc = true; m.dangChay = true; m.t0 = DH.bayGio()
     const d = doLuong64(s64, x / 100), k = xet64(s64, d)
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `Chạm đất pha A tại ${x} % cuộn stato (tính từ trung tính)` + (tatCa ? "" : " (chỉ xét 64S)"), 0)
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", (diem
+      ? `Chạm đất pha A ở ${DIEM_NGOAI64.find((v) => v.id === diem)!.ten.replace(/^./, (c) => c.toLowerCase())}: nối liền đầu cực máy phát qua MC 901 đang đóng, nên giống chạm đất 100 %`
+      : `Chạm đất pha A tại ${x} % cuộn stato (tính từ trung tính)`) + (tatCa ? "" : " (chỉ xét 64S)"), 0)
     if (tatCa) {
       ghi("87G, 87T, 87GT", "KHÔNG TÁC ĐỘNG", "grey", "Trung tính nối đất qua điện trở nên dòng chạm đất chỉ vài ampe, không đủ tạo dòng so lệch", 1)
       ghi("21, 40, 78", "KHÔNG TÁC ĐỘNG", "grey", "Dòng và điện áp các pha gần như không đổi", 2)
@@ -236,7 +239,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
     if (Number.isFinite(x)) m[k] = k === "gocT" ? Math.max(-180, Math.min(180, Math.round(x))) : Math.max(0, Math.round(x * 1000) / 1000)
     ve()
   }
-  const lamLai = () => { moi(); m.x = null; ve() }
+  const lamLai = () => { moi(); m.x = null; m.diem = null; ve() }
 
   const d = m.x != null ? doLuong64(s64, m.x / 100) : null
   const k = d ? xet64(s64, d) : null
@@ -271,7 +274,8 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
         <Card className="gap-0 py-0 xl:sticky xl:top-3">
           <CardContent className="px-4 pt-2 pb-3">
             <SoDo mo={m.mo} vung={{ g: false, t: false, gt: false }} dong={null} dv={dvA} suCo={null} onSuCo={() => {}} bv21 tenKC="64"
-              cuon64={{ x: m.x, f: vp.f, n59: vp.n59, h3: vp.h3, khoa: false, onKeo: (p) => { if (m.dangChay) return; if (m.sc || m.events.length) moi(); m.x = p; ve() } }} />
+              cuon64={{ x: m.x, f: vp.f, n59: vp.n59, h3: vp.h3, khoa: false, onKeo: (p) => { if (m.dangChay) return; if (m.sc || m.events.length) moi(); m.x = p; m.diem = null; ve() } }}
+              diem64={{ chon: m.sc ? m.diem : null, onChon: (id) => { if (!m.dangChay) chamDat(100, id) } }} />
           </CardContent>
           <CardContent className="space-y-2 border-t px-4 py-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -283,10 +287,21 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 const kq = ketQua(s64, x, m.tatF)
                 return (
                   <button key={x} type="button" disabled={m.dangChay} onClick={() => chamDat(x)}
-                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary disabled:opacity-60", m.sc && m.x === x && "border-primary bg-blue-50")}>
+                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary disabled:opacity-60", m.sc && m.x === x && !m.diem && "border-primary bg-blue-50")}>
                     <span className={cn("flex h-6 min-w-11 shrink-0 items-center justify-center rounded-full border-2 px-1 font-mono text-[12px] font-bold tabular-nums", kq.cat ? "border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>{x} %</span>
                     <span className="min-w-0 flex-1 truncate">{x <= 3 ? "Sát trung tính" : x === 100 ? "Ở đầu cực máy phát" : x === 50 ? "Giữa cuộn dây" : `Cách trung tính ${x} %`}</span>
                     <span className={cn("rounded px-1.5 py-0.5 text-[12px] font-semibold", kq.cat ? "bg-red-100 text-red-800" : kq.chu.startsWith("64N") ? "bg-amber-100 text-amber-900" : "bg-green-100 text-green-800")}>{kq.chu}</span>
+                  </button>
+                )
+              })}
+              {DIEM_NGOAI64.map((v) => {
+                const kq = ketQua(s64, 100, m.tatF)
+                return (
+                  <button key={v.id} type="button" disabled={m.dangChay} onClick={() => chamDat(100, v.id)}
+                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary disabled:opacity-60", m.sc && m.diem === v.id && "border-primary bg-blue-50")}>
+                    <span className="flex h-6 min-w-11 shrink-0 items-center justify-center rounded-full border-2 border-red-600 px-1 text-[12px] font-bold text-red-600">{v.ngan}</span>
+                    <span className="min-w-0 flex-1 truncate">{v.ten}</span>
+                    <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{kq.chu}</span>
                   </button>
                 )
               })}
@@ -315,7 +330,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
             <TabsContent value="ch" className="space-y-3 p-4">
               {d && k && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] tabular-nums">
-                  <Badge className={cn("text-[13px]", MAU.blue)}>Chạm đất {m.x} %</Badge>
+                  <Badge className={cn("text-[13px]", MAU.blue)}>{m.diem ? `Chạm đất ${m.diem === "3" ? "③" : "TD91"}` : `Chạm đất ${m.x} %`}</Badge>
                   <span>Áp trung tính <b className="font-mono">{fmt(d.vN, 2)} V</b></span>
                   <span>Tam giác hở <b className="font-mono">{fmt(d.vTD, 2)} V</b></span>
                   <span>U3N <b className="font-mono">{fmt(d.v3n, 2)} V</b> · U3T <b className="font-mono">{fmt(d.v3t, 2)} V</b></span>
@@ -381,7 +396,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 </ol>
               </div>
               {d && m.x != null && <p className="text-[13px] leading-normal text-slate-600">
-                <b className="text-slate-800">Chạm đất {m.x} %.</b> Trung tính H1 nối đất qua điện trở nên khi một pha chạm đất, dòng chạm đất rất nhỏ (87G không thấy) nhưng điện áp ở trung tính tăng lên đúng bằng {m.x} % điện áp pha.
+                {m.diem && <><b className="text-slate-800">Chạm đất ở {DIEM_NGOAI64.find((v) => v.id === m.diem)!.ten.replace(/^./, (c) => c.toLowerCase())}.</b> Chỗ này nối liền với đầu cực máy phát qua MC 901 đang đóng, nên rơ le thấy giống hệt chạm đất ở đầu cực (100 %). </>}<b className="text-slate-800">Chạm đất {m.x} %.</b> Trung tính H1 nối đất qua điện trở nên khi một pha chạm đất, dòng chạm đất rất nhỏ (87G không thấy) nhưng điện áp ở trung tính tăng lên đúng bằng {m.x} % điện áp pha.
                 {k?.f ? ` Mức này vượt ngưỡng 64N sóng cơ bản ${fmt(s64.uf, 0)} %` : ` Mức này dưới ngưỡng ${fmt(s64.uf, 0)} %, sóng cơ bản không phát hiện được`}{k?.n59 ? ` và ngưỡng 59N ${fmt(s64.u59, 0)} %.` : "."}
                 {k?.h3 ? " Hài bậc 3 ở trung tính tụt xuống, ở đầu cực tăng lên, nên 64N hài bậc 3 khởi động; phần này chỉ báo động." : " Hài bậc 3 hai đầu chưa lệch đủ để 64N hài bậc 3 tác động."}
               </p>}
@@ -401,7 +416,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 <Button size="sm" variant="outline" disabled={!coDen || !m.ack || m.dangChay} onClick={() => { m.lampsOn.clear(); ghi("Người học", "GIẢI TRỪ ĐÈN", "grey", "Tắt đèn tín hiệu", DH.bayGio() - m.t0) }}>Giải trừ đèn</Button>
                 <Button size="sm" disabled={!m.mo.size || coDen || m.dangChay} onClick={() => { m.mo = new Set(); m.cat = false; ghi("Người học", "ĐÓNG LẠI", "green", "Đóng lại MC 901, FCB (minh họa)", DH.bayGio() - m.t0) }}>Đóng lại các máy cắt</Button>
               </div>
-              <p className="text-[12px] text-muted-foreground">Đèn báo tại máy tính phòng CCR và tại LCU1(2). Tên đèn 59N và đèn báo hài bậc 3 là tên tạm, chờ xác nhận.</p>
+              <p className="text-[12px] text-muted-foreground">Đèn báo tại máy tính phòng CCR và tại LCU1(2). Tên đèn 59N là tên tạm, chờ xác nhận.</p>
             </TabsContent>
 
             <TabsContent value="set" className="space-y-2 p-4">
@@ -416,7 +431,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
-                TU trung tính đặt trong rơ le 15750/100 V, UB 15800 V → điện áp pha cơ sở {fmt(s64.ubN, 3)} V. TU đầu cực cuộn tam giác hở 15750/63,5 V (59N); với hài bậc 3, ba cuộn nối tiếp nên tỷ số thực 15750/190,5 V → {fmt(s64.ubT3, 2)} V.
+                TU trung tính đặt trong rơ le 15750/100 V, UB 15800 V → điện áp pha cơ sở {fmt(s64.ubN, 3)} V. TU901 cuộn tam giác hở 15750/63,5 V (59N); với hài bậc 3, ba cuộn nối tiếp nên tỷ số thực 15750/190,5 V → {fmt(s64.ubT3, 2)} V.
                 Vùng phủ: 64N sóng cơ bản {vp.f[0]}–100 %, 59N {vp.n59[0]}–100 %, 64N hài bậc 3 0–{vp.h3[1]} % (với Beta = {fmt(s64.beta, 2)}, chạm đất trực tiếp).
                 Hài bậc 3 lúc bình thường là ước lượng: tổng {fmt(s64.e3, 0)} % điện áp pha, trung tính chiếm {fmt(s64.a, 0)} %.
                 Nguồn: {s64.nguon}.

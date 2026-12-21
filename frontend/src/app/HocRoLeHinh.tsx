@@ -143,7 +143,7 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa, mfX, mfY }: {
   )
 }
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, cuon64 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, cuon64, diem64 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
@@ -154,6 +154,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   diem7?: { on: boolean; bam: () => void }
   /** Trang 64S: cuộn dây một pha đặt dọc bên trái H1, kéo điểm chạm đất (% tính từ trung tính) */
   cuon64?: { x: number | null; f: readonly [number, number]; n59: readonly [number, number]; h3: readonly [number, number]; onKeo: (p: number) => void; khoa: boolean }
+  diem64?: { chon: string | null; onChon: (id: "3" | "td") => void }
 }) {
   const la64 = tenKC === "64"
   const dungMF = mo.has("901")
@@ -238,7 +239,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {/* TU 3 cuộn như sơ đồ nhất thứ: cuộn sơ cấp sao, cuộn thứ cấp sao, cuộn tam giác hở */}
       <TU x={X - 44} y={Y.tu} mau={bv21 ? CAM21 : XANH} />
       {ln(X, Y.tu, X - 37, Y.tu, 2, bv21 ? CAM21 : LINE)}
-      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>{la64 ? "TU đầu cực · áp vào 59N, 64N" : <>{tenKC === "78" ? "TU9H1" : "TU901"}{bv21 ? ` · áp vào ${tenKC}` : ""}</>}</text>
+      <text x={X - 70} y={Y.tu + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={bv21 ? CAM21 : XAM}>{la64 ? "TU901 · áp vào 59N, 64N" : <>{tenKC === "78" ? "TU9H1" : "TU901"}{bv21 ? ` · áp vào ${tenKC}` : ""}</>}</text>
       <CT x={X} y={Y.ct2} lbl="TI 87T · 10000/1" />
       {ln(X, Y.ct2 + 12, X, Y.mf - 26)}
 
@@ -286,6 +287,16 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
 
       {/* Điểm sự cố, đặt ngay trên đường dây hoặc thiết bị */}
       {cuon64 && <Cuon64 {...cuon64} mfX={X - 26} mfY={Y.mf} />}
+      {la64 && diem64 && ([["3", X, 276, "3", "Chạm đất thanh dẫn 15,75 kV"], ["td", NH - 40, Y.tee, "TD", "Chạm đất nhánh TD91 phía 15,75 kV"]] as const).map(([id, cx, cy, t, ten]) => {
+        const on = diem64.chon === id
+        return (
+          <g key={id} className="cursor-pointer" onClick={() => diem64.onChon(id)}>
+            <title>{ten}</title>
+            <circle cx={cx} cy={cy} r={on ? 10 : 9} fill={on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+            <text x={cx} y={cy + 4} textAnchor="middle" fontSize={id === "td" ? 9 : 12} fill={on ? "#fff" : DO} fontWeight={700}>{t}</text>
+          </g>
+        )
+      })}
       {!la64 && FAULTS.map((f) => {
         const on = suCo === f.id
         return (

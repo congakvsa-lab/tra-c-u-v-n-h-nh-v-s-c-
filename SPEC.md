@@ -233,11 +233,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ17) Hằng số quán tính H = 3 s là giả định (người dùng không có số). H quyết định tổ máy chịu được sự cố bao lâu: ở 170 MW, cắt sự cố ≤ 0,22 s thì giữ đồng bộ, ≥ 0,25 s thì trượt cực. Sửa được trong Biên soạn.
 - (GĐ17) Bơm dao động: áp máy phát (sau X'd) = 1,1 × áp lưới là giả định để đường dao động cong nhẹ như thực tế (người dùng chọn cố định một đường cong). Sửa được trong Biên soạn → Rơ le.
 - (GĐ17) Sự cố ⑦: trong lúc sự cố coi công suất điện bằng 0 và tổng trở rơ le thấy = T1 + 0,06 (đường dây, giả định); có lực cản giả định (hệ số 6) cho dao động tắt dần sau 2–3 lần vào vùng khởi động; mô phỏng dừng khi điểm đã trở về hơn 1,2 s.
-- (GĐ18) Hài bậc 3 lúc bình thường là ước lượng (người dùng không có số đo): tổng 10 % điện áp pha, trung tính chiếm 45 %. Hai số này chỉ quyết định điểm làm việc bình thường trên đồ thị; vùng 64N hài bậc 3 (0–33 %) chỉ phụ thuộc Beta. Sửa được trong Biên soạn.
-- (GĐ18) Tên đèn của 59N và đèn báo hài bậc 3 chưa có: tạm ghi "59N ACTION" và "64N ALARM". Người dùng chỉ cho "U1(2) RJ1B 64N ACTION", "U1(2) ELECTRIC TRIP".
-- (GĐ18) TU đầu cực cấp áp tam giác hở cho 59N và hài bậc 3 cho 64N: chưa rõ là TU901 hay TU9H1, sơ đồ tạm ghi "TU đầu cực".
-- (GĐ18) UN3rdH< (2 %) tài liệu ghi là "điều kiện để bảo vệ không khóa"; mô phỏng chỉ hiện trong bảng Trị số, không dùng để khóa.
-- (GĐ18) Chạm đất ở ③ (thanh dẫn 15,75 kV) và nhánh TD91 cũng làm 59N, 64N tác động như chạm đất 100 %; chưa đưa vào danh sách.
+- (GĐ18) Tên đèn của 59N chưa có: tạm ghi "59N ACTION". Đèn báo hài bậc 3 là "64S ALARM" (người dùng xác nhận).
 
 ## Dùng AI
 - Đầu vào: file PDF quy trình (có lớp chữ), chỉ phần Chương VII và VIII (trang 83–162 của QT-VH-09 lần 4).
@@ -289,7 +285,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ17, 20/12/2026) Bảo vệ 78: lấy trị số theo "tài liệu 78" (bản sau, thực tế); bộ 17,83/23,40/11,21 % là bản cũ, bỏ. Đường bao vẽ thẳng (hình thoi) như tài liệu vì thử thật điểm H = 24 V ∠180° thì cắt. Không có thời gian trễ. Chỉ cắt MC 901, FCB vẫn đóng; đèn U1(2) RJ1B 78 ACTION, GCB TRIP.
 - (GĐ17, 20/12/2026) Biên bản thử "78R1 25 Ω ∠0° 2,05 s / 78R2 25 Ω ∠180° 4,5 s" là bản cũ (người dùng xác nhận), không dùng; 78 không có thời gian chờ, H vẫn giả định 3 s.
 - (GĐ17, 20/12/2026) Người dùng chọn: thêm điểm ⑦ có thanh trượt thời gian loại trừ sự cố và công suất; bơm thử có ba nút điểm và nút chạy trình tự G → C → H, vẫn nhập tay; thêm thẻ Diễn biến (δ, P, I theo thời gian).
-- (GĐ18, 21/12/2026) Người dùng chọn: cuộn stato một pha đặt dọc ở khoảng trống bên trái dưới H1 trên sơ đồ một sợi. 64S gồm 59N (0–95 %) và 64N (100 %, so sánh hài bậc 3, không bơm tần số thấp). t3rdH = 3 s: người dùng đã đối chiếu biên bản thử cũ hơn cũng ghi 3 s (số 0,5 s ở biên bản mới là ghi nhầm). t3rdH lấy 3 s theo phiếu (biên bản ghi 0,5 s là chép nhầm); 59N lấy 10 % (bảng chỉnh định ghi 9 %); tỷ số TU trung tính ghi theo rơ le 15750/100 V; tín hiệu U1(2) RJ1B 64N ACTION, U1(2) ELECTRIC TRIP; hài bậc 3 lúc bình thường ước lượng.
+- (GĐ18, 21/12/2026) Người dùng chọn: cuộn stato một pha đặt dọc ở khoảng trống bên trái dưới H1 trên sơ đồ một sợi. 64S gồm 59N (0–95 %) và 64N (100 %, so sánh hài bậc 3, không bơm tần số thấp). t3rdH = 3 s: người dùng đã đối chiếu biên bản thử cũ hơn cũng ghi 3 s (số 0,5 s ở biên bản mới là ghi nhầm). Người dùng xác nhận 21/12/2026: hài bậc 3 lúc bình thường dùng số ước lượng (tổng 10 % điện áp pha, trung tính 45 %); đèn báo hài bậc 3 là "64S ALARM"; TU đầu cực cấp áp cho 59N và 64N là TU901; UN3rdH< chỉ ghi trong bảng Trị số, không dùng để khóa; thêm hai điểm chạm đất ngoài cuộn stato: thanh dẫn 15,75 kV (điểm 3) và nhánh TD91 phía 15,75 kV, nối liền đầu cực qua MC 901 đang đóng nên tác động như chạm đất 100 %. t3rdH lấy 3 s theo phiếu (biên bản ghi 0,5 s là chép nhầm); 59N lấy 10 % (bảng chỉnh định ghi 9 %); tỷ số TU trung tính ghi theo rơ le 15750/100 V; tín hiệu U1(2) RJ1B 64N ACTION, U1(2) ELECTRIC TRIP; hài bậc 3 lúc bình thường ước lượng.
 
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
