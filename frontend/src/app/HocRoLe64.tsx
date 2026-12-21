@@ -320,7 +320,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                   <span>Tam giác hở <b className="font-mono">{fmt(d.vTD, 2)} V</b></span>
                   <span>U3N <b className="font-mono">{fmt(d.v3n, 2)} V</b> · U3T <b className="font-mono">{fmt(d.v3t, 2)} V</b></span>
                   <span className="flex gap-1">
-                    {([["64N", k.f && !m.tatF], ["59N", k.n59], ["Hài 3", k.h3]] as const).map(([t, on]) => <Badge key={t} className={on ? (t === "Hài 3" ? MAU.amber : MAU.red) : MAU.grey}>{t}</Badge>)}
+                    {([["64N", k.f && !m.tatF, "border-red-300 bg-red-100 text-red-700"], ["59N", k.n59, "border-orange-300 bg-orange-100 text-orange-700"], ["Hài 3", k.h3, "border-violet-300 bg-violet-100 text-violet-700"]] as const).map(([t, on, mau]) => <Badge key={t} className={on ? mau : MAU.grey}>{t}</Badge>)}
                   </span>
                 </div>
               )}
