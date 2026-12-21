@@ -503,7 +503,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                       ["tdd", "Thời gian", "s", m.tdd, 1, ["0,5 … 10 s", "chỉ đổi tốc độ chạy"]],
                     ] as const).map(([k, t, dvi, v, so, goiY]) => (
                       <label key={k} className="min-w-0 space-y-1">
-                        <span className="flex items-center gap-1 text-[13px] text-muted-foreground"><span className="truncate">{t}</span>
+                        <span className="flex items-center justify-center gap-1 text-[13px] text-muted-foreground"><span className="truncate">{t}</span>
                           <Tooltip>
                             <TooltipTrigger asChild><Info className="size-3.5 shrink-0 cursor-help" aria-label="Gợi ý" /></TooltipTrigger>
                             <TooltipContent className="tabular-nums">{goiY.map((g) => <div key={g}>{g}</div>)}</TooltipContent>
@@ -516,14 +516,14 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                       </label>
                     ))}
                     <div className="min-w-0 space-y-1">
-                      <span className="block truncate text-[13px] text-muted-foreground">{m.dangChay && !m.sc ? "Đang bơm" : "Chưa bơm"}</span>
+                      <span className="block truncate text-center text-[13px] text-muted-foreground">{m.dangChay && !m.sc ? "Đang bơm" : "Chưa bơm"}</span>
                       <div className="flex gap-2">
                         {m.dangChay && <Button variant="outline" className="h-9 flex-1" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
                         <Button className="h-9 flex-1" disabled={m.dangChay} onClick={bom}>Bơm</Button>
                       </div>
                       {m.dangChay && !m.sc && <>
-                        <span className="block truncate font-mono text-[11px] leading-snug text-muted-foreground tabular-nums">δ {Math.round(m.dd)}° · I 1,00 A</span>
-                        <span className="block truncate font-mono text-[11px] leading-snug text-muted-foreground tabular-nums">U {fmt(m.U, 1)} V ∠{m.goc}°</span>
+                        <span className="block truncate text-center font-mono text-[11px] leading-snug text-muted-foreground tabular-nums">δ {Math.round(m.dd)}° · I 1,00 A</span>
+                        <span className="block truncate text-center font-mono text-[11px] leading-snug text-muted-foreground tabular-nums">U {fmt(m.U, 1)} V ∠{m.goc}°</span>
                       </>}
                     </div>
                   </div>
