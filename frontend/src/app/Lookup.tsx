@@ -65,6 +65,12 @@ export function LookupSubmenu() {
 /** Mục "Tra cứu" trên menu: sáng khi trang Tra cứu đang ở dạng tổng quan; bấm thì về tổng quan */
 /** Nhóm "PHÂN HỆ THIẾT BỊ" trên menu chỉ tự mở khi đang ở một phân hệ, không mở ở trang tổng quan */
 export const useSubmenuMoTraCuu = () => !useStore().tongQuan
+/** Tiêu đề đầu trang khi đang ở một phân hệ: Phân hệ thiết bị › Tổ máy */
+export const useTieuDeTraCuu = () => {
+  const s = useStore()
+  const ten = TO_MAY.find((t) => t.id === s.toMay)?.label
+  return !s.tongQuan && ten ? ["Phân hệ thiết bị", ten] : null
+}
 
 export function TraCuuMenuItem() {
   const s = useStore()
@@ -283,8 +289,9 @@ export function Lookup({ variant }: ScreenProps) {
       <div className="grid gap-6 lg:grid-cols-[470px_minmax(0,960px)]">
         <div className="flex flex-col gap-3">
           {s.data && !s.tongQuan && (
-            <h2 className="flex items-center gap-1.5 text-[20px] font-bold text-foreground">
-              {tenNhom} <span className="text-[15px] font-normal text-[#64748B]">· {dsNhom.length} sự cố</span>
+            <h2 className="flex items-center gap-1.5 text-[14px] font-normal text-[#64748B]">
+              {/* tên phân hệ đã có trên đầu trang: ở đây chỉ ghi số sự cố */}
+              {dsNhom.length} sự cố
               {tongCacHe > dsNhom.length && (
                 <Tooltip>
                   <TooltipTrigger asChild>

@@ -16,6 +16,8 @@ export type Screen = {
   submenuTitle?: string
   /** Khi đang ở màn hình này, nhóm mục con có tự mở không (mặc định có); là hook React, gọi mỗi lần vẽ menu */
   useSubmenuMo?: () => boolean
+  /** Tiêu đề đầu trang riêng (hook React), ví dụ Tra cứu đang ở một phân hệ: ["Phân hệ thiết bị", "Tổ máy"]; null thì dùng mặc định */
+  useTieuDe?: () => string[] | null
   /** Thông tin nhỏ hiện ở bên phải thanh tiêu đề khi đang mở màn hình này */
   headerExtra?: ComponentType
   /** Hiện trên menu trong một nhóm riêng có tiêu đề này (ví dụ "TÀI LIỆU"), không nằm ở nhóm chức năng */

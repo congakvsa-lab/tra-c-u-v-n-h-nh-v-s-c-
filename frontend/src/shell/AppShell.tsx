@@ -49,6 +49,23 @@ function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: L
   )
 }
 
+/** Tiêu đề đầu trang: Nhóm › Mục › Mục con; màn hình có thể tự cho tiêu đề riêng (useTieuDe) */
+function TieuDe({ s }: { s: Screen }) {
+  const rieng = (s.useTieuDe ?? khongRieng)()
+  const td = rieng ?? [...(s.menuGroup ? [s.menuGroup.charAt(0) + s.menuGroup.slice(1).toLowerCase()] : []), ...s.label.split(" – ")]
+  return (
+    <h1 className="flex flex-wrap items-center gap-x-1.5 text-[18px] leading-[1.4] text-[#0F172A]">
+      {td.map((t, i) => (
+        <span key={i} className="flex items-center gap-1.5">
+          {i > 0 && <ChevronRight className="size-4 text-[#94A3B8]" aria-hidden />}
+          <span className={i === td.length - 1 ? "font-semibold" : "text-[#64748B]"}>{t}</span>
+        </span>
+      ))}
+    </h1>
+  )
+}
+const khongRieng = () => null
+
 // Khung trang dùng chung: không chứa nghiệp vụ. Nội dung khai báo trong src/app/config.tsx
 export function AppShell({ config }: { config: AppConfig }) {
   const asked = new URLSearchParams(location.search).get("v")
@@ -62,9 +79,8 @@ export function AppShell({ config }: { config: AppConfig }) {
   const groups = [...new Set(config.screens.filter((s) => !s.hidden && !s.parent && s.menuGroup).map((s) => s.menuGroup as string))]
   const activeId = screen.parent ?? screen.id
   const [nhomMo, datNhomMo] = useState<string | null>(null)
-  // Tiêu đề đầu trang chạy theo menu: Nhóm › Mục › Mục con (tên màn hình viết "A – B" thì tách thành hai cấp)
+  // Tiêu đề đầu trang chạy theo menu (tên màn hình viết "A – B" thì tách thành hai cấp)
   const goc = config.screens.find((s) => s.id === activeId) ?? screen
-  const tieuDe = [...(goc.menuGroup ? [goc.menuGroup.charAt(0) + goc.menuGroup.slice(1).toLowerCase()] : []), ...goc.label.split(" – ")]
 
   useEffect(() => {
     const onHash = () => setHash(location.hash.slice(1))
@@ -142,14 +158,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             )}
           </Sidebar>
           <SidebarInset className="min-w-0">
-            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><h1 className="flex flex-wrap items-center gap-x-1.5 text-[18px] leading-[1.4] text-[#0F172A]">
-              {tieuDe.map((t, i) => (
-                <span key={i} className="flex items-center gap-1.5">
-                  {i > 0 && <ChevronRight className="size-4 text-[#94A3B8]" aria-hidden />}
-                  <span className={i === tieuDe.length - 1 ? "font-semibold" : "text-[#64748B]"}>{t}</span>
-                </span>
-              ))}
-            </h1>{switcher}{screen.headerExtra && <div className="ml-auto"><screen.headerExtra /></div>}</header>
+            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><TieuDe key={goc.id} s={goc} />{switcher}{screen.headerExtra && <div className="ml-auto"><screen.headerExtra /></div>}</header>
             {body}
           </SidebarInset>
         </SidebarProvider>

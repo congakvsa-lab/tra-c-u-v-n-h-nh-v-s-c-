@@ -1,6 +1,6 @@
 import { Activity, Factory, FilePenLine, FolderOpen, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine, Radio, Zap } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
-import { IncidentPage, Lookup, LookupSubmenu, TraCuuMenuItem, useSubmenuMoTraCuu } from "./Lookup"
+import { IncidentPage, Lookup, LookupSubmenu, TraCuuMenuItem, useSubmenuMoTraCuu, useTieuDeTraCuu } from "./Lookup"
 import { SyncStatus } from "./common"
 import { Editor } from "./Editor"
 import { Review } from "./Review"
@@ -24,7 +24,7 @@ export const config: AppConfig = {
   subtitle: "Phân xưởng vận hành",
   icon: Siren,
   screens: [
-    { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup, menuItem: TraCuuMenuItem, submenu: LookupSubmenu, useSubmenuMo: useSubmenuMoTraCuu, submenuTitle: "PHÂN HỆ THIẾT BỊ", headerExtra: SyncStatus },
+    { id: "tra-cuu", label: "Tra cứu", icon: Search, component: Lookup, menuItem: TraCuuMenuItem, submenu: LookupSubmenu, useSubmenuMo: useSubmenuMoTraCuu, useTieuDe: useTieuDeTraCuu, submenuTitle: "PHÂN HỆ THIẾT BỊ", headerExtra: SyncStatus },
     { id: "su-co", label: "Xử lý sự cố", icon: TriangleAlert, component: IncidentPage, parent: "tra-cuu", headerExtra: SyncStatus },
     { id: "bien-soan", label: "Biên soạn", icon: FilePenLine, component: Editor, menuBottom: true },
     { id: "soat", label: "Soát và duyệt", icon: PenLine, component: Review, parent: "bien-soan" },
