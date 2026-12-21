@@ -24,7 +24,7 @@ export function DiemTai({ p, toi, cheDo, ngoai, nhan }: {
   }
   const trai = p.x > 420 // nhãn đặt về phía trong khung
   const duoi = p.y < 40 // sát mép trên: ghi chữ xuống dưới chấm
-  const y1 = duoi ? p.y + 22 : p.y - 26, y2 = duoi ? p.y + 37 : p.y - 11
+  const y1 = duoi ? p.y + 22 : p.y - 12
   return (
     <g>
       <defs>
@@ -38,11 +38,10 @@ export function DiemTai({ p, toi, cheDo, ngoai, nhan }: {
           <text x={mui.mx} y={mui.my + mui.co + 3} transform={`rotate(${mui.goc.toFixed(1)} ${mui.mx.toFixed(1)} ${mui.my.toFixed(1)})`} textAnchor="middle" fontSize={mui.co} fill="#475569" stroke="#fff" strokeWidth={3} paintOrder="stroke">nhảy tức thời khi ngắn mạch</text>
         </g>
       )}
-      <circle cx={p.x} cy={p.y} r={7} fill={nhay ? "#fff" : "#16A34A"} stroke="#15803D" strokeWidth={2} />
+      <circle cx={p.x} cy={p.y} r={7} fill={nhay ? "#fff" : "#16A34A"} stroke="#15803D" strokeWidth={2}><title>{nhan}</title></circle>
       <text x={p.x + (trai ? -12 : 12)} y={y1} textAnchor={trai ? "end" : "start"} fontSize={12} fontWeight={600} fill="#15803D" stroke="#fff" strokeWidth={3} paintOrder="stroke">
         Làm việc bình thường{ngoai ? " (ngoài khung)" : ""}
       </text>
-      <text x={p.x + (trai ? -12 : 12)} y={y2} textAnchor={trai ? "end" : "start"} fontSize={11} fill="#15803D" stroke="#fff" strokeWidth={3} paintOrder="stroke">{nhan}</text>
     </g>
   )
 }
