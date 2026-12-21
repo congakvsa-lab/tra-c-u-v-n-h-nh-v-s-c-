@@ -32,7 +32,7 @@ function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: L
   return (
     <Collapsible open={mo} onOpenChange={doi} asChild>
       <SidebarGroup>
-        <SidebarGroupLabel asChild data-cha={dangMo || undefined} className="cap1 h-10 text-[14px] text-white hover:bg-white/10 hover:text-white">
+        <SidebarGroupLabel asChild data-cha={dangMo || undefined} className="cap1 h-9 text-[14px] text-white hover:bg-white/10 hover:text-white">
           <CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-2">
             {Icon && <Icon />}
             <span className="flex-1 text-left">{ten.charAt(0) + ten.slice(1).toLowerCase()}</span>
@@ -135,7 +135,7 @@ export function AppShell({ config }: { config: AppConfig }) {
               ))}
               {/* Cuối cùng: các mục đặt dưới cùng menu (ví dụ Biên soạn quy trình) */}
               {menu.some((s) => s.menuBottom) && (
-                <SidebarGroup className="mt-4"><SidebarGroupContent><SidebarMenu>
+                <SidebarGroup className="mt-2"><SidebarGroupContent className="border-t border-white/15 pt-2"><SidebarMenu>
                   {menu.filter((s) => s.menuBottom).map((s) => (
                     <SidebarMenuItem key={s.id}><SidebarMenuButton className="cap1" isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                   ))}

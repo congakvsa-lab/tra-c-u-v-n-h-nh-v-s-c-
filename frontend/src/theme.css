@@ -58,7 +58,7 @@ body[data-style="a"] [data-sidebar="sidebar"][data-mobile="true"] { background: 
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="group"] { padding-left: 10px; padding-right: 10px; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"] { padding-left: 10px; padding-right: 10px; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="group-label"] { padding-left: 10px; }
-body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2.5rem; font-size: 14px; font-weight: 500; line-height: 1.4; }
+body[data-style="a"] [data-sidebar="menu-button"] { min-height: 2rem; font-size: 14px; font-weight: 500; line-height: 1.4; }
 body[data-style="a"] [data-sidebar="menu-button"][data-active="true"] {
   font-weight: 600; background: rgb(255 255 255 / .12); border-radius: 8px; box-shadow: inset 3px 0 0 var(--nhan-do);
 }
@@ -67,13 +67,14 @@ body[data-style="a"] [data-sidebar="menu-button"][data-cha="true"], body[data-st
 body[data-style="a"] [data-sidebar="group-label"] { font-weight: 500; padding-right: 10px; }
 /* Mục cấp 1: biểu tượng 20 px cùng một bộ, chữ thẳng một cột */
 body[data-style="a"] .cap1 > svg:first-child { width: 20px; height: 20px; }
+body[data-style="a"] [data-sidebar="menu-button"].cap1 { min-height: 2.25rem; }
 /* Mũi tên đóng mở: cùng cỡ, cùng lề phải 16 px */
 body[data-style="a"] [data-sidebar="content"] svg.chev { width: 16px; height: 16px; margin-right: 6px; }
 /* Khoảng cách: giữa các mục 2 px, nhóm đang mở cách nhóm sau 20 px */
 body[data-style="a"] [data-sidebar="content"] { gap: 2px; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu"] { gap: 2px; }
 body[data-style="a"] [data-sidebar="content"] [data-sidebar="group"] { padding-top: 0; padding-bottom: 0; }
-body[data-style="a"] [data-sidebar="content"] [data-sidebar="group"][data-state="open"] { padding-bottom: 18px; }
+body[data-style="a"] [data-sidebar="content"] [data-sidebar="group"][data-state="open"] { padding-bottom: 10px; }
 body[data-style="a"] [data-sidebar="menu-button"]:not([data-active="true"]):hover { background: rgb(255 255 255 / .1); }
 /* Đầu trang nền trắng, viền dưới mảnh; màu xanh thương hiệu chỉ ở thanh menu trái */
 body[data-style="a"] [data-slot="sidebar-inset"] > header {
