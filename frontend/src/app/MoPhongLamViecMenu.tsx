@@ -21,10 +21,10 @@ export function MoPhongLamViecMenu() {
         <ChevronRight className={cn("chev transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
-        <SidebarMenu className="pl-4 mt-0.5">
+        <SidebarMenu className="nhanh mt-0.5 ml-[18px] w-auto">
           {MUC_CON.map((m) => (
             <SidebarMenuItem key={m.id}>
-              <SidebarMenuButton size="sm" className="cursor-pointer text-[13px]" isActive={location.hash.slice(1) === m.id} onClick={() => go(m.id)}>
+              <SidebarMenuButton className="cursor-pointer" isActive={location.hash.slice(1) === m.id} onClick={() => go(m.id)}>
                 <span>{m.ten}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>

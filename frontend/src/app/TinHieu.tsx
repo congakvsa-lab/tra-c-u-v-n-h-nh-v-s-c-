@@ -49,10 +49,10 @@ function NhanhNhaMay({ nm, dangXem, c }: { nm: (typeof NHA_MAY)[number]; dangXem
         <ChevronRight className={cn("chev transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
-        <SidebarMenu className="pl-4 mt-0.5">
+        <SidebarMenu className="nhanh mt-0.5 ml-[18px] w-auto">
           {LOAI_TH.map((l) => (
             <SidebarMenuItem key={l.id}>
-              <SidebarMenuButton size="sm" className="cursor-pointer text-[13px]" isActive={dangXem && c.nhaMay === nm.id && c.loai === l.id} onClick={() => chon(nm.id, l.id)}>
+              <SidebarMenuButton className="cursor-pointer" isActive={dangXem && c.nhaMay === nm.id && c.loai === l.id} onClick={() => chon(nm.id, l.id)}>
                 <span>{l.ten}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -75,7 +75,7 @@ export function TinHieuMenu() {
         <ChevronRight className={cn("chev transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
-        <SidebarMenu className="pl-4 mt-0.5">
+        <SidebarMenu className="nhanh mt-0.5 ml-[18px] w-auto">
           {NHA_MAY.map((nm) => <NhanhNhaMay key={nm.id} nm={nm} dangXem={dangXem} c={c} />)}
         </SidebarMenu>
       )}

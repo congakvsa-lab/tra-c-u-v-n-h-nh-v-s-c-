@@ -100,3 +100,9 @@ body[data-style="a"] [data-slot="button"][data-variant="default"]:hover { backgr
 body[data-style="a"] [data-sidebar="content"].no-scrollbar { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .35) transparent; }
 body[data-style="a"] [data-sidebar="content"].no-scrollbar::-webkit-scrollbar { display: block; width: 6px; }
 body[data-style="a"] [data-sidebar="content"].no-scrollbar::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .35); border-radius: 3px; }
+/* Mục con: 14 px, độ đậm 500, trắng 75 %; chữ thụt vào hơn chữ mục cha 16 px, có đường dọc mảnh bên trái */
+body[data-style="a"] [data-sidebar="content"] .nhanh { border-left: 1px solid rgb(255 255 255 / .15); }
+body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1) { font-size: 14px; font-weight: 500; color: rgb(255 255 255 / .75); }
+body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1):hover { color: #fff; }
+body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1)[data-cha="true"] { font-weight: 700; color: #fff; }
+body[data-style="a"] [data-sidebar="content"] [data-sidebar="menu-button"]:not(.cap1)[data-active="true"] { font-weight: 600; color: #fff; }

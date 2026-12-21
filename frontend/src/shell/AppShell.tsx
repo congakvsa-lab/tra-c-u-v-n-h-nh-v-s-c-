@@ -40,7 +40,7 @@ function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: L
           </CollapsibleTrigger>
         </SidebarGroupLabel>
         <CollapsibleContent>
-          <SidebarGroupContent className="pl-4 mt-0.5">{children}</SidebarGroupContent>
+          <SidebarGroupContent className="nhanh mt-0.5 ml-[44px] w-auto">{children}</SidebarGroupContent>
         </CollapsibleContent>
       </SidebarGroup>
     </Collapsible>
@@ -108,7 +108,7 @@ export function AppShell({ config }: { config: AppConfig }) {
   return (
     <TooltipProvider>
       {variant.layout === "sidebar" ? (
-        <SidebarProvider style={{ "--sidebar-width": "240px" } as CSSProperties}>
+        <SidebarProvider style={{ "--sidebar-width": "264px" } as CSSProperties}>
           <Sidebar variant="inset">
             <SidebarHeader className="relative z-10 p-3 pb-0">{brand}<div className="mx-1 mt-1 border-t border-white/15" /></SidebarHeader>
             {deco}
