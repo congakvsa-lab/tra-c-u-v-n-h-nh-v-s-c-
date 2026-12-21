@@ -84,7 +84,7 @@ const Y = { bus: 60, ti: 30, mc: -15, ti231: 105, hv: 165, lv: 203, tee: 262, ct
 
 export const CAM21 = "#EA580C"
 /** Cuộn dây stato một pha (phóng to) cho 64S: đáy = trung tính 0 %, đỉnh = đầu cực 100 %; ba dải vùng phủ; kéo điểm chạm đất */
-const C64 = { x: 92, top: 486, bot: 618 }
+const C64 = { x: 92, top: 398, bot: 616 }
 export const MAU64 = { f: "#DC2626", n59: "#EA580C", h3: "#7C3AED" }
 function Cuon64({ x, f, n59, h3, onKeo, khoa, mfX, mfY }: {
   x: number | null; f: readonly [number, number]; n59: readonly [number, number]; h3: readonly [number, number]; onKeo: (p: number) => void; khoa: boolean; mfX: number; mfY: number
@@ -96,7 +96,7 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa, mfX, mfY }: {
     const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m)
     onKeo(Math.max(0, Math.min(100, Math.round(((C64.bot - pt.y) / (C64.bot - C64.top)) * 100))))
   }
-  const n = 9, h = (C64.bot - C64.top) / n
+  const n = 15, h = (C64.bot - C64.top) / n
   let cuon = `M${C64.x} ${C64.top}`
   for (let i = 0; i < n; i++) cuon += ` a7 ${h / 2} 0 0 1 0 ${h}`
   const dai = (xb: number, [a, b]: readonly [number, number], mau: string, ten: string) => (
@@ -122,11 +122,11 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa, mfX, mfY }: {
       {x != null && (
         <g>
           <line x1={C64.x - 40} y1={yOf(x)} x2={C64.x + 12} y2={yOf(x)} stroke={DO} strokeDasharray="3 2" />
-          <circle cx={C64.x} cy={yOf(x)} r={7} fill={DO} stroke="#fff" strokeWidth={1.5} />
+          <circle cx={C64.x} cy={yOf(x)} r={8} fill={DO} stroke="#fff" strokeWidth={1.5} />
           <text x={C64.x - 42} y={yOf(x) + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">{x} %</text>
         </g>
       )}
-      <rect x={C64.x - 40} y={C64.top - 6} width={70} height={C64.bot - C64.top + 12} fill="transparent" className="cursor-ns-resize"
+      <rect x={C64.x - 44} y={C64.top - 8} width={80} height={C64.bot - C64.top + 16} fill="transparent" className="cursor-ns-resize"
         onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); doi(e) }}
         onPointerMove={(e) => { if (keo.current) doi(e) }} onPointerUp={() => { keo.current = false }}>
         <title>Kéo lên xuống để chọn vị trí chạm đất</title>
