@@ -1,7 +1,8 @@
 // Mô phỏng nguyên lý → Rơ le → 78 · Mất đồng bộ (GĐ17, F62–F67). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
 import * as DH from "./dongHoAo"
 import { useEffect, useId, useMemo, useReducer, useRef } from "react"
-import { RotateCcw } from "lucide-react"
+import { Info, RotateCcw } from "lucide-react"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -502,13 +503,16 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                       ["tdd", "Thời gian dao động", "s", m.tdd, 1, ["0,5 … 10 s", "chỉ đổi tốc độ chạy"]],
                     ] as const).map(([k, t, dvi, v, so, goiY]) => (
                       <label key={k} className="min-w-0 space-y-1">
-                        <span className="block truncate text-[13px] text-muted-foreground">{t}</span>
+                        <span className="flex items-center gap-1 text-[13px] text-muted-foreground"><span className="truncate">{t}</span>
+                          <Tooltip>
+                            <TooltipTrigger asChild><Info className="size-3.5 shrink-0 cursor-help" aria-label="Gợi ý" /></TooltipTrigger>
+                            <TooltipContent className="tabular-nums">{goiY.map((g) => <div key={g}>{g}</div>)}</TooltipContent>
+                          </Tooltip></span>
                         <InputGroup className="h-9">
                           <InputGroupInput key={k + v} inputMode="decimal" disabled={m.dangChay} defaultValue={fmt(v, so)} className="text-right font-mono tabular-nums"
                             onBlur={(e) => nhapDD(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapDD(k, (e.target as HTMLInputElement).value) }} />
                           <InputGroupAddon align="inline-end" className="w-6 justify-start text-[13px] text-slate-600">{dvi}</InputGroupAddon>
                         </InputGroup>
-                        {goiY.map((g) => <span key={g} className="block truncate text-[11px] leading-snug text-muted-foreground tabular-nums">{g}</span>)}
                       </label>
                     ))}
                     <div className="min-w-0 space-y-1">
