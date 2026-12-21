@@ -287,13 +287,11 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
 
       {/* Điểm sự cố, đặt ngay trên đường dây hoặc thiết bị */}
       {cuon64 && <Cuon64 {...cuon64} mfX={X - 26} mfY={Y.mf} />}
-      {la64 && diem64 && ([["3", X - 24, 278, X, 278, "3", "Chạm đất thanh dẫn 15,75 kV"], ["td", NH - 40, Y.tee - 20, NH - 40, Y.tee, "TD", "Chạm đất nhánh TD91 phía 15,75 kV"]] as const).map(([id, cx, cy, lx, ly, t, ten]) => {
+      {la64 && diem64 && ([["3", X - 20, 278, "3", "Chạm đất thanh dẫn 15,75 kV"], ["td", NH - 40, Y.tee - 16, "TD", "Chạm đất nhánh TD91 phía 15,75 kV"]] as const).map(([id, cx, cy, t, ten]) => {
         const on = diem64.chon === id
         return (
           <g key={id} className="cursor-pointer" onClick={() => diem64.onChon(id)}>
             <title>{ten}</title>
-            <line x1={cx} y1={cy} x2={lx} y2={ly} stroke={DO} strokeWidth={1.2} strokeDasharray="2 2" />
-            <circle cx={lx} cy={ly} r={2.5} fill={DO} />
             <circle cx={cx} cy={cy} r={on ? 10 : 9} fill={on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
             <text x={cx} y={cy + 4} textAnchor="middle" fontSize={id === "td" ? 9 : 12} fill={on ? "#fff" : DO} fontWeight={700}>{t}</text>
           </g>
