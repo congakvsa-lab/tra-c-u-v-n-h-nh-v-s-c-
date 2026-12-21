@@ -460,14 +460,14 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
         </CardHeader>
         <CardContent className="px-0">
           <Table className="table-fixed">
-            <TableHeader><TableRow><TableHead className="w-28 pr-6 pl-4 text-right">Thời gian (ms)</TableHead><TableHead className="w-32">Nguồn</TableHead><TableHead className="w-38">Sự kiện</TableHead><TableHead>Chi tiết</TableHead></TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead className="w-28 text-center">Thời gian (ms)</TableHead><TableHead className="w-32">Nguồn</TableHead><TableHead className="w-38">Sự kiện</TableHead><TableHead>Chi tiết</TableHead></TableRow></TableHeader>
             <TableBody>
               {(() => {
                 const ds = m.events.filter((e) => m.locLog === "all" || nhomEv(e) === m.locLog)
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
                   <TableRow key={i} className={hangSuKien(e.ev)}>
-                    <TableCell className="pr-6 text-right font-mono tabular-nums">{fmt(e.t, 0)}</TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
+                    <TableCell className="text-center font-mono tabular-nums"><span className="inline-block w-14 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
                     <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>
