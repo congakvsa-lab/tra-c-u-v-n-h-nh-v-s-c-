@@ -75,8 +75,8 @@ export function AppShell({ config }: { config: AppConfig }) {
   }, [variant.id, config.name])
 
   const brand = (
-    <div className="flex flex-col gap-2.5">
-      <img src={logo} alt="Logo đơn vị" className="mx-auto h-24 w-auto object-contain" />
+    <div className="flex flex-col gap-1.5">
+      <img src={logo} alt="Logo đơn vị" className="mx-auto h-[72px] w-auto object-contain" />
       <div className="px-1 text-center">
         {/* dưới logo ghi tên đơn vị (subtitle) nếu có, không thì ghi tên ứng dụng; dòng phụ nhỏ màu xanh nhạt */}
         <div className="text-[13px] leading-[1.3] font-normal text-white/60">{config.subtitle ?? config.name}</div>
