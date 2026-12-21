@@ -328,22 +328,41 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
               <MatPhangU3 s={s64} x={m.bom ? null : m.x} bomPt={m.bom && m.loai === "h3" ? { n: m.u3n, t: m.u3t } : null}
                 onKeo={(p) => { if (m.dangChay) return; if (m.sc || m.events.length) moi(); m.x = p; ve() }} />
 
-              <section className="space-y-3 rounded-lg border p-3">
+              <section className="space-y-3 border-t pt-4">
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <h3 className="text-[16px] font-semibold">Bơm thử</h3>
-                  <span className="text-[12px] text-muted-foreground">Hợp bộ thí nghiệm · phía thứ cấp · thử từng chức năng như biên bản</span>
+                  <span className="text-[12px] text-muted-foreground">Hợp bộ thí nghiệm · phía thứ cấp · thử từng chức năng</span>
                 </div>
-                <div className="inline-flex overflow-hidden rounded-lg border">
-                  {([["f", "64N sóng cơ bản"], ["n59", "59N"], ["h3", "64N hài bậc 3"]] as const).map(([v, t]) => (
-                    <button key={v} type="button" disabled={m.dangChay} onClick={() => { m.loai = v; ve() }}
-                      className={cn("px-3 py-1 text-[13px] not-first:border-l", m.loai === v ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+                <div className="grid grid-cols-3 overflow-hidden rounded-lg border" role="radiogroup" aria-label="Chức năng thử">
+                  {([
+                    ["f", "64N sóng cơ bản", `${fmt((s64.uf / 100) * s64.ubN, 3)} V · ${fmt(s64.tf, 1)} s`],
+                    ["n59", "59N", `${fmt((s64.u59 / 100) * s64.ubTD, 2)} V · ${fmt(s64.t59, 0)} s`],
+                    ["h3", "64N hài bậc 3", `khóa dưới ${fmt((s64.ut3blk / 100) * s64.ubT3, 3)} V · ${fmt(s64.t3, 0)} s`],
+                  ] as const).map(([v, t, mo]) => (
+                    <button key={v} type="button" role="radio" aria-checked={m.loai === v} disabled={m.dangChay} onClick={() => { m.loai = v; ve() }}
+                      className={cn("px-2 py-1.5 text-center not-first:border-l disabled:opacity-60", m.loai === v ? "bg-primary text-primary-foreground" : "bg-background hover:bg-muted")}>
+                      <span className="block text-[13px] font-semibold">{t}</span>
+                      <span className={cn("block text-[11px] tabular-nums", m.loai === v ? "text-primary-foreground/80" : "text-muted-foreground")}>{mo}</span>
+                    </button>
                   ))}
                 </div>
                 <div className="grid grid-cols-4 items-end gap-3">
                   {m.loai === "f" && oNhap("uN", "Áp TU trung tính", "V", 3)}
                   {m.loai === "n59" && oNhap("uTD", "Áp tam giác hở", "V", 2)}
+                  {m.loai !== "h3" && (() => {
+                    const bb = m.loai === "f" ? DIEM_BB64.f : DIEM_BB64.n59
+                    return (
+                      <div className="col-span-2 min-w-0 space-y-1">
+                        <span className="block truncate text-center text-[13px] text-muted-foreground">Theo biên bản</span>
+                        <button type="button" disabled={m.dangChay} title="Lấy trị số biên bản vào ô nhập"
+                          onClick={() => { if (m.loai === "f") m.uN = DIEM_BB64.f.u; else m.uTD = DIEM_BB64.n59.u; ve() }}
+                          className="flex h-9 w-full items-center justify-center rounded-md border border-dashed text-[13px] tabular-nums text-slate-700 hover:bg-muted disabled:opacity-60">
+                          tác động {bb.doU} · {bb.doT}</button>
+                      </div>
+                    )
+                  })()}
                   {m.loai === "h3" && <>{oNhap("u3n", "U3N ∠0°", "V", 3)}{oNhap("u3t", "U3T", "V", 2)}{oNhap("gocT", "Góc U3T", "°", 0)}</>}
-                  <div className={cn("min-w-0 space-y-1", m.loai !== "h3" && "col-start-4")}>
+                  <div className="min-w-0 space-y-1">
                     <span className="block truncate text-center text-[13px] text-muted-foreground">{m.dangChay && m.bom ? "Đang bơm" : "Chưa bơm"}</span>
                     <div className="flex gap-2">
                       {m.dangChay && m.bom && <Button variant="outline" className="h-9 flex-1" onClick={thoi}>Thôi</Button>}
@@ -351,11 +370,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                     </div>
                   </div>
                 </div>
-                <p className="text-[12px] text-muted-foreground">
-                  {m.loai === "f" && <>Ngưỡng {fmt((s64.uf / 100) * s64.ubN, 3)} V ({fmt(s64.uf, 0)} % × {fmt(s64.ubN, 3)} V), {fmt(s64.tf, 1)} s. Biên bản: tác động {DIEM_BB64.f.doU}, {DIEM_BB64.f.doT}.</>}
-                  {m.loai === "n59" && <>Ngưỡng {fmt((s64.u59 / 100) * s64.ubTD, 2)} V ({fmt(s64.u59, 0)} % × 63,5/√3 V), {fmt(s64.t59, 0)} s. Biên bản: tác động {DIEM_BB64.n59.doU}, {DIEM_BB64.n59.doT}.</>}
-                  {m.loai === "h3" && <>U3T phải ≥ {fmt((s64.ut3blk / 100) * s64.ubT3, 3)} V mới không khóa; báo sau {fmt(s64.t3, 0)} s. Biên bản: {DIEM_BB64.h3.doU}.</>}
-                </p>
+                {m.loai === "h3" && <p className="text-[12px] text-muted-foreground">Biên bản: {DIEM_BB64.h3.doU}.</p>}
               </section>
               <div className="rounded-lg border bg-muted/40 px-3 py-2 text-[13px] leading-relaxed">
                 <b>Cách đọc</b>
