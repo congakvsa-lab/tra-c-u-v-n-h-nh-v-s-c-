@@ -142,7 +142,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             )}
           </Sidebar>
           <SidebarInset className="min-w-0">
-            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><h1 className="flex flex-wrap items-center gap-x-1.5 text-[16px] leading-[1.4] text-[#0F172A]">
+            <header className="flex min-h-14 flex-wrap items-center gap-3 border-b px-4 py-1.5 lg:px-6"><SidebarTrigger /><h1 className="flex flex-wrap items-center gap-x-1.5 text-[18px] leading-[1.4] text-[#0F172A]">
               {tieuDe.map((t, i) => (
                 <span key={i} className="flex items-center gap-1.5">
                   {i > 0 && <ChevronRight className="size-4 text-[#94A3B8]" aria-hidden />}

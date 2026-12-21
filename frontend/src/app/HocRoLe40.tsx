@@ -268,7 +268,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
     <div className="mx-auto max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
         <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-          <h2 className="mr-2 border-r pr-4 text-[18px] leading-tight font-semibold">Bảo vệ mất kích từ</h2>
+          <h2 className="mr-2 border-r pr-4 text-[16px] leading-tight font-semibold">Bảo vệ mất kích từ</h2>
           {BV.filter((b) => b.co).map((b) => (
             <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "40" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
               <b>{b.ngan ?? b.ten}</b>
