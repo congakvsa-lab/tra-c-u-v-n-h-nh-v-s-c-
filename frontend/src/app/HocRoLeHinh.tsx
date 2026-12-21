@@ -107,7 +107,6 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa, mfX, mfY }: {
   )
   return (
     <g>
-      <line x1={mfX} y1={mfY} x2={C64.x + 10} y2={C64.top - 4} stroke={XAM} strokeDasharray="4 3" />
       <text x={C64.x - 40} y={C64.bot + 20} fontSize={11} fill={XAM}>cuộn stato 1 pha (phóng to)</text>
       {dai(C64.x - 34, h3, MAU64.h3, `64N hài bậc 3: ${h3[0]}–${h3[1]} % (chỉ báo)`)}
       {dai(C64.x - 24, n59, MAU64.n59, `59N: ${n59[0]}–${n59[1]} %`)}
