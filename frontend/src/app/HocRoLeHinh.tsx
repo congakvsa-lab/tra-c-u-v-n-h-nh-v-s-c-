@@ -86,8 +86,8 @@ export const CAM21 = "#EA580C"
 /** Cuộn dây stato một pha (phóng to) cho 64S: đáy = trung tính 0 %, đỉnh = đầu cực 100 %; ba dải vùng phủ; kéo điểm chạm đất */
 const C64 = { x: 92, top: 398, bot: 616 }
 export const MAU64 = { f: "#DC2626", n59: "#EA580C", h3: "#7C3AED" }
-function Cuon64({ x, f, n59, h3, onKeo, khoa, mfX, mfY }: {
-  x: number | null; f: readonly [number, number]; n59: readonly [number, number]; h3: readonly [number, number]; onKeo: (p: number) => void; khoa: boolean; mfX: number; mfY: number
+function Cuon64({ x, f, n59, h3, onKeo, khoa }: {
+  x: number | null; f: readonly [number, number]; n59: readonly [number, number]; h3: readonly [number, number]; onKeo: (p: number) => void; khoa: boolean
 }) {
   const yOf = (p: number) => C64.bot - (p / 100) * (C64.bot - C64.top)
   const keo = useRef(false)
@@ -285,7 +285,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {tag(X - 14, Y.tt, dong?.tt, "15")}
 
       {/* Điểm sự cố, đặt ngay trên đường dây hoặc thiết bị */}
-      {cuon64 && <Cuon64 {...cuon64} mfX={X - 26} mfY={Y.mf} />}
+      {cuon64 && <Cuon64 {...cuon64} />}
       {la64 && diem64 && ([["3", X - 20, 278, "3", "Chạm đất thanh dẫn 15,75 kV"], ["td", NH - 40, Y.tee - 16, "TD", "Chạm đất nhánh TD91 phía 15,75 kV"]] as const).map(([id, cx, cy, t, ten]) => {
         const on = diem64.chon === id
         return (
