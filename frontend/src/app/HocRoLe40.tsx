@@ -333,10 +333,10 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
             </div>
 
             <TabsContent value="ch" className="space-y-3 p-4">
-              <div className="flex flex-wrap items-center gap-2 text-[14px]">
+              <div className={"flex flex-wrap items-center gap-2 text-[14px]" + (z ? "" : " hidden")}>
                 {z && trong != null
                   ? <Badge className={cn("text-[13px]", trong ? MAU.redsolid : MAU.green)}>{trong ? "Trong vòng tròn" : "Ngoài vòng tròn"}</Badge>
-                  : <span className="text-[13px] text-muted-foreground">Tổ máy đang phát bình thường · chọn một điểm sự cố hoặc bơm thử</span>}
+                  : null}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
                 {m.sc === "6" && <span className="ml-auto font-mono text-[13px] tabular-nums text-muted-foreground">t = {fmt(m.dangChay ? bayGio() / 1000 : (m.events.at(-1)?.t ?? 0) / 1000, 1)} s</span>}
               </div>

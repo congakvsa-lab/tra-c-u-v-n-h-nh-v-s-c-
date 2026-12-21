@@ -343,7 +343,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
 
             <TabsContent value="ch" className="space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
-                {z && v ? <NhanVung21 v={v} /> : <span className="text-[13px] text-muted-foreground">Tổ máy đang phát bình thường · chọn một điểm sự cố hoặc bơm thử</span>}
+                {z && v ? <NhanVung21 v={v} /> : null}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
                 <div className="ml-auto inline-flex overflow-hidden rounded-md border text-[12px]">
                   {([[true, "Toàn cảnh"], [false, "Phóng to"]] as const).map(([v, t]) => (

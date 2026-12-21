@@ -455,10 +455,10 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
             </div>
 
             <TabsContent value="ch" className="space-y-3 p-4">
-              <div className="flex flex-wrap items-center gap-2 text-[14px]">
+              <div className={"flex flex-wrap items-center gap-2 text-[14px]" + (z ? "" : " hidden")}>
                 {z
                   ? <Badge className={cn("text-[13px]", vt === "phai" ? MAU.amber : vt === "trai" ? MAU.red : MAU.green)}>{vt === "phai" ? "Nửa phải hình thoi (khởi động)" : vt === "trai" ? "Nửa trái hình thoi" : "Ngoài hình thoi"}</Badge>
-                  : <span className="text-[13px] text-muted-foreground">Tổ máy đang phát bình thường · chọn một điểm sự cố hoặc bơm thử</span>}
+                  : null}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
                 {(m.kd || m.dem > 0) && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[12px] font-semibold text-amber-900">Đếm trượt: {m.dem}/{s78.n1}</span>}
                 {m.sc === "7" && <span className="ml-auto font-mono text-[13px] tabular-nums text-muted-foreground">t = {fmt(m.tMo, 2)} s</span>}
