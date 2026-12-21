@@ -137,7 +137,7 @@ export function AppShell({ config }: { config: AppConfig }) {
             {/* Ghim ở đáy thanh menu, có đường kẻ ngăn phía trên: các mục đặt dưới cùng (ví dụ Biên soạn) */}
             {menu.some((s) => s.menuBottom) && (
               <SidebarFooter className="relative z-10 px-[10px] pt-0 pb-3">
-                <div className="border-t border-white/15 pt-2">
+                <div className="border-t border-white/25 pt-2">
                   <SidebarMenu>
                     {menu.filter((s) => s.menuBottom).map((s) => (
                       <SidebarMenuItem key={s.id}><SidebarMenuButton className="cap1" isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>

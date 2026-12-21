@@ -96,3 +96,7 @@ body[data-style="a"] [data-slot="button"][data-variant="default"]:hover { backgr
     padding-left: 1.5rem;
   }
 }
+/* Phần menu giữa tự cuộn khi dài hơn khung: hiện thanh cuộn mảnh để người dùng biết còn mục phía dưới (Biên soạn ghim ở đáy, không che mục nào) */
+body[data-style="a"] [data-sidebar="content"].no-scrollbar { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .35) transparent; }
+body[data-style="a"] [data-sidebar="content"].no-scrollbar::-webkit-scrollbar { display: block; width: 6px; }
+body[data-style="a"] [data-sidebar="content"].no-scrollbar::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .35); border-radius: 3px; }
