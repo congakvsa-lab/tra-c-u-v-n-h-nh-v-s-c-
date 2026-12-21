@@ -16,12 +16,12 @@ export function MoPhongLamViecMenu() {
   useEffect(() => { setMo(dangXem) }, [dangXem])
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton className="cursor-pointer" onClick={() => setMo((v) => !v)} aria-expanded={mo}>
+      <SidebarMenuButton className="cursor-pointer" data-cha={dangXem || undefined} onClick={() => setMo((v) => !v)} aria-expanded={mo}>
         <span className="flex-1">Mô phỏng nguyên lý</span>
-        <ChevronRight className={cn("size-4 transition-transform", mo && "rotate-90")} />
+        <ChevronRight className={cn("chev transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
-        <SidebarMenu className="ml-3 mt-0.5 pl-2">
+        <SidebarMenu className="pl-4 mt-0.5">
           {MUC_CON.map((m) => (
             <SidebarMenuItem key={m.id}>
               <SidebarMenuButton size="sm" className="cursor-pointer text-[13px]" isActive={location.hash.slice(1) === m.id} onClick={() => go(m.id)}>

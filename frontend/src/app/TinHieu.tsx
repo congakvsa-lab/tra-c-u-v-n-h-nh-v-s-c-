@@ -44,12 +44,12 @@ function NhanhNhaMay({ nm, dangXem, c }: { nm: (typeof NHA_MAY)[number]; dangXem
   const [mo, doi] = useMo(`menu-mo:tin-hieu:${nm.id}`, dangXem && c.nhaMay === nm.id)
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton className="cursor-pointer" onClick={doi} aria-expanded={mo}>
+      <SidebarMenuButton className="cursor-pointer" data-cha={(dangXem && c.nhaMay === nm.id) || undefined} onClick={doi} aria-expanded={mo}>
         <span className="flex-1">{nm.ten.replace(/^Nhà máy /, "")}</span>
-        <ChevronRight className={cn("size-4 transition-transform", mo && "rotate-90")} />
+        <ChevronRight className={cn("chev transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
-        <SidebarMenu className="ml-3 mt-0.5 pl-2">
+        <SidebarMenu className="pl-4 mt-0.5">
           {LOAI_TH.map((l) => (
             <SidebarMenuItem key={l.id}>
               <SidebarMenuButton size="sm" className="cursor-pointer text-[13px]" isActive={dangXem && c.nhaMay === nm.id && c.loai === l.id} onClick={() => chon(nm.id, l.id)}>
@@ -70,12 +70,12 @@ export function TinHieuMenu() {
   const [mo, doi] = useMo("menu-mo:tin-hieu", dangXem)
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton className="cursor-pointer" onClick={doi} aria-expanded={mo}>
+      <SidebarMenuButton className="cursor-pointer" data-cha={dangXem || undefined} onClick={doi} aria-expanded={mo}>
         <span className="flex-1">Tín hiệu tổ máy</span>
-        <ChevronRight className={cn("size-4 transition-transform", mo && "rotate-90")} />
+        <ChevronRight className={cn("chev transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
-        <SidebarMenu className="ml-3 mt-0.5 pl-2">
+        <SidebarMenu className="pl-4 mt-0.5">
           {NHA_MAY.map((nm) => <NhanhNhaMay key={nm.id} nm={nm} dangXem={dangXem} c={c} />)}
         </SidebarMenu>
       )}

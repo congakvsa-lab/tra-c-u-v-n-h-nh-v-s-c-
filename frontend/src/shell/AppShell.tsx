@@ -31,16 +31,16 @@ function NhomMenu({ ten, icon: Icon, dangMo, children }: { ten: string; icon?: L
   const doi = (v: boolean) => setMo(v)
   return (
     <Collapsible open={mo} onOpenChange={doi} asChild>
-      <SidebarGroup className="py-1">
-        <SidebarGroupLabel asChild className="h-8 text-[14px] font-semibold text-white hover:bg-white/10 hover:text-white">
+      <SidebarGroup>
+        <SidebarGroupLabel asChild data-cha={dangMo || undefined} className="cap1 h-10 text-[14px] text-white hover:bg-white/10 hover:text-white">
           <CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-2">
-            {Icon && <Icon className="size-4" />}
+            {Icon && <Icon />}
             <span className="flex-1 text-left">{ten.charAt(0) + ten.slice(1).toLowerCase()}</span>
-            <ChevronRight className={"size-4 transition-transform duration-200" + (mo ? " rotate-90" : "")} />
+            <ChevronRight className={"chev transition-transform duration-200" + (mo ? " rotate-90" : "")} />
           </CollapsibleTrigger>
         </SidebarGroupLabel>
         <CollapsibleContent>
-          <SidebarGroupContent className="ml-3 mt-0.5 pl-2">{children}</SidebarGroupContent>
+          <SidebarGroupContent className="pl-4 mt-0.5">{children}</SidebarGroupContent>
         </CollapsibleContent>
       </SidebarGroup>
     </Collapsible>
@@ -116,7 +116,7 @@ export function AppShell({ config }: { config: AppConfig }) {
               {/* Nhóm 1: chức năng */}
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 {menu.filter((s) => !s.menuBottom).map((s) => s.menuItem ? <s.menuItem key={s.id} /> : (
-                  <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId && !s.submenu} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
+                  <SidebarMenuItem key={s.id}><SidebarMenuButton className="cap1" isActive={s.id === activeId && !s.submenu} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                 ))}
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
               {/* Nhóm 2: mục con của màn hình (ví dụ các phân hệ thiết bị), có tiêu đề nhóm nhỏ */}
@@ -135,9 +135,9 @@ export function AppShell({ config }: { config: AppConfig }) {
               ))}
               {/* Cuối cùng: các mục đặt dưới cùng menu (ví dụ Biên soạn quy trình) */}
               {menu.some((s) => s.menuBottom) && (
-                <SidebarGroup><SidebarGroupContent><SidebarMenu>
+                <SidebarGroup className="mt-4"><SidebarGroupContent><SidebarMenu>
                   {menu.filter((s) => s.menuBottom).map((s) => (
-                    <SidebarMenuItem key={s.id}><SidebarMenuButton isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
+                    <SidebarMenuItem key={s.id}><SidebarMenuButton className="cap1" isActive={s.id === activeId} onClick={() => go(s.id)}><s.icon /><span>{s.label}</span></SidebarMenuButton></SidebarMenuItem>
                   ))}
                 </SidebarMenu></SidebarGroupContent></SidebarGroup>
               )}

@@ -71,7 +71,7 @@ export function TraCuuMenuItem() {
   const dangTraCuu = ["", "tra-cuu", "su-co"].includes(location.hash.slice(1))
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton isActive={dangTraCuu && s.tongQuan} onClick={veTongQuan}><Search /><span>Tra cứu</span></SidebarMenuButton>
+      <SidebarMenuButton className="cap1" isActive={dangTraCuu && s.tongQuan} onClick={veTongQuan}><Search /><span>Tra cứu</span></SidebarMenuButton>
     </SidebarMenuItem>
   )
 }
