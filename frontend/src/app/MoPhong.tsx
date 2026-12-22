@@ -388,7 +388,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-4">
             <Card className="py-2"><CardContent className="px-2"><SoDo tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => void bamTB(t)} /></CardContent></Card>
-            {goiY && <Alert className="border-[#0284C7] bg-[#EFF6FF] text-[#1E3A8A]"><Lightbulb className="size-4" /><AlertDescription className="text-[#1E3A8A]">{goiY}</AlertDescription></Alert>}
+            {goiY && <Alert className="border-[#1D5FBF] bg-[#EFF6FF] text-[#1E3A8A]"><Lightbulb className="size-4" /><AlertDescription className="text-[#1E3A8A]">{goiY}</AlertDescription></Alert>}
             <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="space-y-4">
                 {(p.buoc === 1 || p.buoc === 2) && <BuocBanDau p={p} onHD={bamHD} onBao={baoSoBo} onTiep={() => setP({ ...p, buoc: 3 })} goiY={p.cap === "hoc" ? xinGoiY : undefined} />}
@@ -703,14 +703,14 @@ function TinhHuong({ kb, satHach, cap, buoc1, coNguoi, onBatDau }: { kb: KichBan
             </li>
           ))}</ul> : <p className="text-[14px] text-[#475569]">Xem trạng thái các thiết bị trên sơ đồ bên dưới.</p>}
         </div>
-        <div className="rounded-r-lg border-l-4 border-l-[#0284C7] bg-[#EFF6FF] px-4 py-3 text-[14px] leading-[1.5] text-[#1E3A8A]">
-          <p className="t-the mb-2 flex items-center gap-1.5"><Lightbulb className="size-4 text-[#0284C7]" />Cách làm – đọc kỹ trước khi bắt đầu</p>
+        <div className="rounded-r-lg border-l-4 border-l-[#1D5FBF] bg-[#EFF6FF] px-4 py-3 text-[14px] leading-[1.5] text-[#1E3A8A]">
+          <p className="t-the mb-2 flex items-center gap-1.5"><Lightbulb className="size-4 text-[#1D5FBF]" />Cách làm – đọc kỹ trước khi bắt đầu</p>
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {cachLam.map((t, i) => (
               <li key={i} className="flex flex-col gap-1.5">
                 <span className="flex items-center gap-2">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#0284C7] text-[12px] font-semibold text-white">{i + 1}</span>
-                  {i < cachLam.length - 1 && <span className="hidden h-0.5 flex-1 bg-[#0284C7]/30 lg:block" aria-hidden />}
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#1D5FBF] text-[12px] font-semibold text-white">{i + 1}</span>
+                  {i < cachLam.length - 1 && <span className="hidden h-0.5 flex-1 bg-[#1D5FBF]/30 lg:block" aria-hidden />}
                 </span>
                 <span>{t}</span>
               </li>
@@ -877,7 +877,7 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             {" "}· Thời gian {fmtGiay(kq.tongGiay)} / chuẩn {kq.chuanPhut} phút (đã cộng thời gian kiểm tra; chỉ để tham khảo, không tính điểm)
           </p>
           {p.bc.lyDo && <p className="text-[14px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
-          {p.th.baiHoc && <div className="rounded-r-lg border-l-4 border-l-[#0284C7] bg-[#EFF6FF] px-4 py-2 text-[14px] text-[#1E3A8A]"><b>Bài học chính:</b> {p.th.baiHoc}</div>}
+          {p.th.baiHoc && <div className="rounded-r-lg border-l-4 border-l-[#1D5FBF] bg-[#EFF6FF] px-4 py-2 text-[14px] text-[#1E3A8A]"><b>Bài học chính:</b> {p.th.baiHoc}</div>}
         </CardContent>
       </Card>
 

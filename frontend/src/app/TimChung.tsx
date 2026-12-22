@@ -113,7 +113,7 @@ export function KetQuaKhacView({ q }: { q: string }) {
           <div className="bg-card divide-y rounded-xl border">
             {kq.th.map((d) => (
               <button key={d.id} type="button" onClick={() => moTinHieu(d)}
-                className={cn(dong, dangXem === d.id && "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]")}>
+                className={cn(dong, dangXem === d.id && "bg-[#EFF6FF] shadow-[inset_3px_0_0_#1D5FBF]")}>
                 <span className="flex items-center gap-2">
                   {d.ma && <span className="rounded bg-[#F1F5F9] px-1 font-mono text-[12px] text-[#334155] ring-1 ring-[#E2E8F0]"><Hl t={d.ma} k={k} /></span>}
                   <span className="min-w-0 flex-1 font-medium"><Hl t={d.tinHieu} k={k} /></span>

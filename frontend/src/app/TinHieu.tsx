@@ -108,7 +108,7 @@ export function ViTri({ s, k }: { s: string; k: string }) {
   if (!s) return null
   const [dau, ...con] = s.split("\n")
   const m = dau.match(/^(TỦ\s+\S+)\s+te?rminal\s+(\S+)\s*$/)
-  const tu = m ? <span className="whitespace-nowrap"><span className="text-[#94A3B8]"><Hl t={`${m[1]} terminal `} k={k} /></span><span className="font-medium text-[#0369A1]"><Hl t={m[2]} k={k} /></span></span> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]"><Hl t={dau} k={k} /></span> : <span className="text-[#0F172A]"><Hl t={dau} k={k} /></span>
+  const tu = m ? <span className="whitespace-nowrap"><span className="text-[#94A3B8]"><Hl t={`${m[1]} terminal `} k={k} /></span><span className="font-medium text-[#174C99]"><Hl t={m[2]} k={k} /></span></span> : dau.startsWith("TỦ") ? <span className="text-[#94A3B8]"><Hl t={dau} k={k} /></span> : <span className="text-[#0F172A]"><Hl t={dau} k={k} /></span>
   // "Alarm thì tách chân số 4-5 ở đồng hồ" + "Trip thì tách chân số 6-7 ở đồng hồ" → gọn một dòng
   const dh = con.map((x) => x.match(/^(Alarm|Trip) thì tách chân số (\S+) ở đồng hồ/))
   const chiTiet = con.length && dh.every(Boolean)
@@ -129,12 +129,12 @@ export async function chep(x: string) {
 /** Trạng thái dạng nhãn; ô trống ghi "—" để biết là cố ý để trống */
 export function TrangThai({ t, k }: { t: string; k: string }) {
   if (!t) return <span className="text-[#94A3B8]" title="Tài liệu gốc để trống">—</span>
-  return <span title={t === "Not" ? "Not: tín hiệu tác động ngược (báo khi mất tiếp điểm)" : undefined} className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[12px] font-medium text-[#0369A1]"><Hl t={t} k={k} /></span>
+  return <span title={t === "Not" ? "Not: tín hiệu tác động ngược (báo khi mất tiếp điểm)" : undefined} className="rounded-full bg-[#DBE7F7] px-2 py-0.5 text-[12px] font-medium text-[#174C99]"><Hl t={t} k={k} /></span>
 }
 
 /** Mã dạng ô nền nhạt, bấm để chép */
 export function MaChip({ ma, k, className }: { ma: string; k: string; className?: string }) {
-  return <button type="button" title="Bấm để chép mã" onClick={() => void chep(ma)} className={`cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC] ${className ?? "text-[12px]"}`}><Hl t={ma} k={k} /></button>
+  return <button type="button" title="Bấm để chép mã" onClick={() => void chep(ma)} className={`cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#DBE7F7] hover:text-[#174C99] hover:ring-[#93B4E6] ${className ?? "text-[12px]"}`}><Hl t={ma} k={k} /></button>
 }
 
 /** Nhóm lớn của một dòng: phần trước " – " (ví dụ "Điều tốc – MODBUS" thuộc "Điều tốc") */
@@ -146,7 +146,7 @@ export function HangNhom({ ten, so, cot, k }: { ten: string; so: number; cot: nu
   return (
     <tr className="border-b bg-[#F8FAFC]">
       <td colSpan={cot} className="px-3 pt-3 pb-1.5 text-[14px] font-semibold text-[#0F172A]">
-        <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#0284C7] align-[-1px]" />
+        <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#1D5FBF] align-[-1px]" />
         <Hl t={lon} k={k} />{con.length > 0 && <span className="font-medium text-[#475569]"> – <Hl t={con.join(" – ")} k={k} /></span>}
         <span className="t-phu ml-2 font-normal">{so} tín hiệu</span>
       </td>
@@ -207,7 +207,7 @@ export function TinHieu() {
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <h2 className="t-the">{bang.loai} – {bang.nhaMay}</h2>
           <p className="t-phu mt-0.5">
-            {bang.nguon ? <>Theo tài liệu {bang.nguon} · {k || nhomChon ? <span className="font-semibold text-[#0369A1]">{khop.length} / {bang.dong.length} tín hiệu</span> : <>{bang.dong.length} tín hiệu</>}</> : "Chưa có tài liệu"}
+            {bang.nguon ? <>Theo tài liệu {bang.nguon} · {k || nhomChon ? <span className="font-semibold text-[#174C99]">{khop.length} / {bang.dong.length} tín hiệu</span> : <>{bang.dong.length} tín hiệu</>}</> : "Chưa có tài liệu"}
           </p>
         </div>
         {bang.dong.length > 0 && (
@@ -222,7 +222,7 @@ export function TinHieu() {
             {[["", bang.dong.length] as [string, number], ...cacNhom].map(([n, so]) => (
               <button key={n || "tat-ca"} type="button" onClick={() => setNhomChon(n)}
                 className={cn("cursor-pointer rounded-full border px-3 py-1 text-[13px] transition-colors",
-                  nhomChon === n ? "border-[#0284C7] bg-[#0284C7] font-medium text-white" : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#7DD3FC] hover:bg-[#F0F9FF]")}>
+                  nhomChon === n ? "border-[#1D5FBF] bg-[#1D5FBF] font-medium text-white" : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#93B4E6] hover:bg-[#EFF6FF]")}>
                 {n || "Tất cả"} <span className={nhomChon === n ? "text-white/80" : "text-[#64748B]"}>{so}</span>
               </button>
             ))}
@@ -242,7 +242,7 @@ export function TinHieu() {
             <Fragment key={d.id}>
               {d.nhom && d.nhom !== khop[i - 1]?.nhom && (
                 <p className="px-1 pt-2 text-[14px] font-semibold text-[#0F172A]">
-                  <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#0284C7] align-[-1px]" /><Hl t={d.nhom} k={k} />
+                  <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#1D5FBF] align-[-1px]" /><Hl t={d.nhom} k={k} />
                   <span className="t-phu ml-2 font-normal">{khop.filter((x) => x.nhom === d.nhom).length} tín hiệu</span>
                 </p>
               )}
@@ -276,7 +276,7 @@ export function TinHieu() {
               {khop.map((d, i) => (
                 <Fragment key={d.id}>
                 {(d.nhom ?? "") !== (khop[i - 1]?.nhom ?? "") && d.nhom && <HangNhom ten={d.nhom} so={khop.filter((x) => x.nhom === d.nhom).length} cot={coMa ? 6 : 5} k={k} />}
-                <tr className="border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]">
+                <tr className="border-b align-top transition-colors last:border-0 hover:bg-[#EFF6FF]">
                   <td className="py-1.5 pr-2 pl-2 text-right text-[#64748B] tabular-nums">{d.tt == null ? <span className="text-[#CBD5E1]">—</span> : <Hl t={String(d.tt)} k={k} />}</td>
                   <td className="px-3 py-1.5 font-semibold text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
                   <td className="px-2 py-1.5 text-center"><TrangThai t={d.trangThai} k={k} /></td>

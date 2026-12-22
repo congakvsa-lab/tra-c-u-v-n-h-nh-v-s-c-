@@ -36,14 +36,14 @@ export function Khoi({ icon, tieuDe, phu, xemHet, children }: { icon: React.Reac
       <div className="flex items-baseline gap-2 px-1">
         <h3 className="t-muc flex shrink-0 items-center gap-1.5 self-center whitespace-nowrap">{icon}{tieuDe}</h3>
         {phu && <span className="t-phu min-w-0 truncate">{phu}</span>}
-        {xemHet && <button type="button" onClick={xemHet} className="ml-auto shrink-0 cursor-pointer text-[13px] font-medium whitespace-nowrap text-[#0284C7] hover:underline">Xem tất cả →</button>}
+        {xemHet && <button type="button" onClick={xemHet} className="ml-auto shrink-0 cursor-pointer text-[13px] font-medium whitespace-nowrap text-[#1D5FBF] hover:underline">Xem tất cả →</button>}
       </div>
       {children}
     </div>
   )
 }
 
-export const dongNho = "hover:bg-[#F0F9FF] flex w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left text-[14px] first:rounded-t-xl last:rounded-b-xl"
+export const dongNho = "hover:bg-[#EFF6FF] flex w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left text-[14px] first:rounded-t-xl last:rounded-b-xl"
 
 /** Một dòng sự cố trong hai danh sách: chấm màu mức, tên, thông tin phụ bên phải */
 function Dong({ i, phai, onPick }: { i: Incident; phai: string; onPick: (i: Incident) => void }) {
@@ -119,7 +119,7 @@ export function TrangDau({ ds, onPick, dayDu, phanHe, ten }: { ds: Incident[]; o
       </div>}
       {phanHe}
       <div className={cn("grid gap-6", dayDu ? "md:grid-cols-2" : !ten && "2xl:grid-cols-2")}>
-        <Khoi icon={<Clock className="size-4 text-[#0284C7]" />} tieuDe={`Xem gần đây${xem.length ? ` (${xem.length})` : ""}`}
+        <Khoi icon={<Clock className="size-4 text-[#1D5FBF]" />} tieuDe={`Xem gần đây${xem.length ? ` (${xem.length})` : ""}`}
           xemHet={xemHet.length > xem.length ? () => setCheDo("gan-day") : undefined}>
           {xem.length ? (
             <div className="bg-card flex-1 divide-y rounded-xl border">{xem.map(({ i, luc: t }) => <Dong key={i.id} i={i} phai={luc(t)} onPick={onPick} />)}</div>
@@ -145,8 +145,8 @@ function TrangPhanHe({ ten, ds, onPick }: { ten: string; ds: Incident[]; onPick:
   const khanCap = ds.filter((i) => i.muc === "khan-cap").sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
-        <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
+      <div className="flex items-start gap-3 rounded-xl border border-[#C7D7F0] bg-[#EFF6FF] px-4 py-3">
+        <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#1D5FBF]" />
         <div className="flex flex-col gap-0.5">
           <p className="t-the">Chọn một sự cố ở danh sách bên trái</p>
           <p className="t-phu">Chi tiết hiện ở đây: Hiện tượng, nguyên nhân và xử lý sự cố</p>

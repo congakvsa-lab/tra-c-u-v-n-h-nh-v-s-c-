@@ -97,7 +97,7 @@ function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }
         {tong !== pub.length && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <button type="button" aria-label="Vì sao tổng các ô lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#0284C7]"><Info className="size-4" /></button>
+              <button type="button" aria-label="Vì sao tổng các ô lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#1D5FBF]"><Info className="size-4" /></button>
             </TooltipTrigger>
             <TooltipContent className="max-w-xs">Một số sự cố thuộc hai phân hệ nên tổng các ô ({tong}) lớn hơn số sự cố đã duyệt ({pub.length}).</TooltipContent>
           </Tooltip>
@@ -106,11 +106,11 @@ function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }
       <div className={cn("grid gap-2", motHang ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2")}>
         {TO_MAY.map((t, k) => (
           <button key={t.id} type="button" onClick={() => { doiNguCanh(t.id, "tat-ca"); go("tra-cuu") }}
-            className="bg-card group flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0284C7] hover:shadow-md">
+            className="bg-card group flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#1D5FBF] hover:shadow-md">
             <span className="t-muc">{t.label}</span>
             <span className="flex items-center gap-1.5 text-[13px] text-[#64748B]">
-              <span><b className="text-[16px] font-semibold text-[#0284C7] tabular-nums">{so[k]}</b> sự cố</span>
-              <ChevronRight className="size-4 text-[#94A3B8] group-hover:text-[#0284C7]" />
+              <span><b className="text-[16px] font-semibold text-[#1D5FBF] tabular-nums">{so[k]}</b> sự cố</span>
+              <ChevronRight className="size-4 text-[#94A3B8] group-hover:text-[#1D5FBF]" />
             </span>
           </button>
         ))}
@@ -148,7 +148,7 @@ function SearchBox() {
   const goi = tongQuan ? "Gõ cảnh báo, mã tín hiệu… (vd: GCB trip, X065)" : `Tìm trong ${(TO_MAY.find((t) => t.id === toMay)?.label ?? "").toLowerCase()}…`
   return (
     <div className="flex flex-col gap-2">
-      <InputGroup className="h-12 bg-white focus-within:border-[#0284C7]! focus-within:ring-0! focus-within:shadow-[0_0_0_1px_#0284C7]">
+      <InputGroup className="h-12 bg-white focus-within:border-[#1D5FBF]! focus-within:ring-0! focus-within:shadow-[0_0_0_1px_#1D5FBF]">
         <InputGroupAddon><Search /></InputGroupAddon>
         <InputGroupInput id="o-tim-tra-cuu" autoFocus={tongQuan && !!query}
           onFocus={(e) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n) }} className="text-base" placeholder={goi} value={query} onChange={(e) => set({ query: e.target.value })} />
@@ -232,7 +232,7 @@ export function Lookup({ variant }: ScreenProps) {
       <div className="flex flex-col gap-5">
         {!s.tongQuan && (
           <p className="text-[13px] text-[#64748B]">Đang tìm trong {tenNhom.toLowerCase()}.{" "}
-            <button type="button" className="cursor-pointer font-medium text-[#0284C7] hover:underline" onClick={() => set({ tongQuan: true, id: null, th: null })}>Tìm cả nhà máy →</button></p>
+            <button type="button" className="cursor-pointer font-medium text-[#1D5FBF] hover:underline" onClick={() => set({ tongQuan: true, id: null, th: null })}>Tìm cả nhà máy →</button></p>
         )}
         {err ? <p className="text-sm text-red-800">{err}</p> : !results || busy ? <div className="flex justify-center py-6"><Spinner /></div>
           : <Results list={s.tongQuan ? results : results.filter((i) => idNhom.has(i.id))} onPick={onPick} activeId={s.id} />}
@@ -295,7 +295,7 @@ export function Lookup({ variant }: ScreenProps) {
               {tongCacHe > dsNhom.length && (
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <button type="button" aria-label="Vì sao tổng các hệ thống lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#0284C7]"><Info className="size-4" /></button>
+                    <button type="button" aria-label="Vì sao tổng các hệ thống lớn hơn" className="cursor-help text-[#94A3B8] hover:text-[#1D5FBF]"><Info className="size-4" /></button>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">Một số sự cố thuộc hai hệ thống (ví dụ vừa Máy phát vừa Kích từ) nên được đếm ở cả hai: tổng các hệ thống ({tongCacHe}) lớn hơn số sự cố của {tenNhom.toLowerCase()} ({dsNhom.length}).</TooltipContent>
                 </Tooltip>

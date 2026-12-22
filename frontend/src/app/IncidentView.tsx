@@ -15,7 +15,7 @@ const KHUNG: Record<string, { box: string; title: string; so: string }> = {
   do: { box: "border-l-[#B91C1C] bg-[#FEF2F2]", title: "text-[#B91C1C]", so: "bg-[#B91C1C]" },
   vang: { box: "border-l-[#D97706] bg-[#FFFBEB]", title: "text-[#B45309]", so: "bg-[#D97706]" },
   lam: { box: "border-l-[#3B82F6] bg-[#EFF6FF]", title: "text-[#1D4ED8]", so: "bg-[#3B82F6]" },
-  xanh: { box: "border-l-[#0284C7] bg-[#EFF6FF]", title: "text-[#1E3A8A]", so: "" },
+  xanh: { box: "border-l-[#1D5FBF] bg-[#EFF6FF]", title: "text-[#1E3A8A]", so: "" },
 }
 const toneKhung = (muc: Incident["muc"]) =>
   KHUNG[muc === "dung-may" || muc === "khan-cap" ? "do" : muc === "khong-tai" ? "vang" : muc === "bao-dong" ? "lam" : "xanh"]
@@ -136,11 +136,11 @@ function themLienQuan(secs: ReturnType<typeof sections>, lq: TinHieuKQ[]) {
   if (!lq.length) return secs
   const khoi = (
     <div className="flex flex-col gap-1.5">
-      <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#1E293B]"><Radio className="size-4 text-[#0284C7]" />Tín hiệu liên quan trong bảng tín hiệu</p>
+      <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#1E293B]"><Radio className="size-4 text-[#1D5FBF]" />Tín hiệu liên quan trong bảng tín hiệu</p>
       <div className="divide-y rounded-lg border">
         {lq.map((d) => (
           <button key={d.id} type="button" onClick={() => moBangTinHieu(d)} title="Mở bảng tín hiệu"
-            className="flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left hover:bg-[#F0F9FF]">
+            className="flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left hover:bg-[#EFF6FF]">
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-[14px] font-semibold text-[#0F172A]">{d.tinHieu}</span>
               <span className="t-phu">{d.tenBang}{d.viTri ? ` · ${d.viTri.replace(/\n/g, " · ")}` : ""}</span>

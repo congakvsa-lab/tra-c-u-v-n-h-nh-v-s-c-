@@ -197,7 +197,7 @@ export function TinHieuBienSoan() {
             )}
 
             <div ref={thanh} className="bg-card sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
-              <p className="text-[14px] font-semibold">{tenBang} <span className={cn("font-normal", k ? "text-[#0369A1]" : "text-muted-foreground")}>· {k ? `${khop.length} / ${bang.dong.length}` : bang.dong.length} tín hiệu</span></p>
+              <p className="text-[14px] font-semibold">{tenBang} <span className={cn("font-normal", k ? "text-[#174C99]" : "text-muted-foreground")}>· {k ? `${khop.length} / ${bang.dong.length}` : bang.dong.length} tín hiệu</span></p>
               <InputGroup className="ml-auto h-9 max-w-sm min-w-[240px] flex-1 bg-white">
                 <InputGroupAddon><Search /></InputGroupAddon>
                 <InputGroupInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm dòng cần sửa: TT, tên, mã, TB-C9…" />
@@ -215,7 +215,7 @@ export function TinHieuBienSoan() {
                     {khop.map((d, i) => (
                       <Fragment key={d.id}>
                       {d.nhom && d.nhom !== khop[i - 1]?.nhom && <HangNhom ten={d.nhom} so={khop.filter((x) => x.nhom === d.nhom).length} cot={7} k={k} />}
-                      <tr className={cn("border-b align-top transition-colors last:border-0 hover:bg-[#F0F9FF]", sua?.id === d.id && "bg-[#E0F2FE]")}>
+                      <tr className={cn("border-b align-top transition-colors last:border-0 hover:bg-[#EFF6FF]", sua?.id === d.id && "bg-[#DBE7F7]")}>
                         <td className="py-1.5 pr-2 text-right text-[#64748B] tabular-nums">{d.tt == null ? <span className="text-[#CBD5E1]">—</span> : <Hl t={String(d.tt)} k={k} />}</td>
                         <td className="px-3 py-1.5 font-semibold break-words text-[#0F172A]"><Hl t={d.tinHieu} k={k} /></td>
                         <td className="px-2 py-1.5 text-center"><TrangThai t={d.trangThai} k={k} /></td>

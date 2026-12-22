@@ -192,7 +192,7 @@ export function BaoCao() {
             )}
             {list.map((b) => (
               <button key={b.id} type="button" onClick={() => setId(b.id)} aria-current={b.id === id ? "true" : undefined}
-                className={cn("flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left last:border-b-0", b.id === id ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]" : "hover:bg-muted/60")}>
+                className={cn("flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left last:border-b-0", b.id === id ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#1D5FBF]" : "hover:bg-muted/60")}>
                 <IconFile loai={b.loai} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[14px] leading-5 font-medium text-chu">{b.ten}</span>
@@ -224,15 +224,15 @@ function TrangDauBaoCao({ ds, onPick }: { ds: BaoCaoSuCo[]; onPick: (id: number)
   const moi = [...ds].sort((a, b) => b.id - a.id).slice(0, 6)
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
-        <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
+      <div className="flex items-start gap-3 rounded-xl border border-[#C7D7F0] bg-[#EFF6FF] px-4 py-3">
+        <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#1D5FBF]" />
         <div className="flex flex-col gap-0.5">
           <p className="t-the">Chọn một báo cáo ở danh sách bên trái</p>
           <p className="t-phu">Nội dung báo cáo hiện ở đây: đọc ngay trên web, tải bản gốc</p>
         </div>
       </div>
       {moi.length > 0 && (
-        <Khoi icon={<CloudUpload className="size-4 text-[#0284C7]" />} tieuDe="Mới tải lên">
+        <Khoi icon={<CloudUpload className="size-4 text-[#1D5FBF]" />} tieuDe="Mới tải lên">
           <div className="bg-card divide-y rounded-xl border">
             {moi.map((b) => (
               <button key={b.id} type="button" className={cn(dongNho, "items-center")} onClick={() => onPick(b.id)}>

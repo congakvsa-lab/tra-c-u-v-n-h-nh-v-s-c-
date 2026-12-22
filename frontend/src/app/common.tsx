@@ -53,7 +53,7 @@ export function SyncStatus() {
       {data && <span>Dữ liệu cập nhật lúc {fmtLuc(data.capNhat)} · {data.suCo.length} sự cố đã duyệt</span>}
       <button type="button" onClick={() => { if (!loading) void loadTraCuu() }} disabled={loading}
         title={loading ? "Đang tải dữ liệu…" : "Tải lại dữ liệu"} aria-label="Tải lại dữ liệu"
-        className="hover:bg-muted inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-[#64748B] hover:text-[#0284C7] disabled:cursor-default">
+        className="hover:bg-muted inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-[#64748B] hover:text-[#1D5FBF] disabled:cursor-default">
         <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
       </button>
     </div>
@@ -183,7 +183,7 @@ export function IncidentRow({ i, onClick, active, phu }: { i: Incident; onClick:
   useEffect(() => { if (active) ref.current?.scrollIntoView({ block: "nearest" }) }, [active])
   return (
     <button ref={ref} type="button" onClick={onClick} aria-current={active ? "true" : undefined}
-      className={cn("flex w-full items-center gap-2 px-3 py-2 text-left", active ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]" : "hover:bg-muted/60")}>
+      className={cn("flex w-full items-center gap-2 px-3 py-2 text-left", active ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#1D5FBF]" : "hover:bg-muted/60")}>
       {/* số điều chữ nhỏ màu xám nằm trên tên, để tên dùng hết chiều ngang */}
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">

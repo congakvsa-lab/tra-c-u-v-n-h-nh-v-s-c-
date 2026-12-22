@@ -43,3 +43,5 @@ Kiểu chữ định nghĩa một chỗ trong `frontend/src/index.css`; trang g�
 - Bo góc: thẻ 12 px; ô nhập và nút 8 px; chip, nhãn tròn hẳn.
 - Điện thoại: tiêu đề 18 → 16 px, hai cột thành một cột, lề 12 px.
 - Ngoại lệ có chủ ý: chữ trên sơ đồ và đồ thị rơ le (nhỏ để không đè hình).
+
+- Màu chính (nút chính, thẻ đang chọn, liên kết, viền ô khi bấm): xanh cùng họ logo **#1D5FBF**, khi rê chuột #174C99, nền nhạt #EFF6FF. Nền trang #F1F5F9, nền thẻ trắng, viền thẻ #E2E8F0, viền ô nhập #CBD5E1 (người dùng chọn 22/12/2026).

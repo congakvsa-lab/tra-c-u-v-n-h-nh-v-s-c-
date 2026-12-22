@@ -562,7 +562,7 @@ function BangHanhDong({ n, set, setTH, chuY }: { n: Nhap; set: SetNhap; setTH: (
                         <button type="button" disabled={!!h.bay || !h.ten.trim()} onClick={() => bam(h, j)}
                           aria-label={so >= 0 ? `Bỏ khỏi ${nhanTH(j)}` : `Thêm vào ${nhanTH(j)}`}
                           className={cn("mt-0.5 h-8 w-10 rounded-md border text-[13px] tabular-nums disabled:opacity-40",
-                            so >= 0 ? "border-[#0284C7] bg-[#EFF6FF] font-semibold text-[#1E3A8A]" : "text-muted-foreground border-dashed hover:bg-muted")}>
+                            so >= 0 ? "border-[#1D5FBF] bg-[#EFF6FF] font-semibold text-[#1E3A8A]" : "text-muted-foreground border-dashed hover:bg-muted")}>
                           {so >= 0 ? so + 1 : "+"}
                         </button>
                       </td>
