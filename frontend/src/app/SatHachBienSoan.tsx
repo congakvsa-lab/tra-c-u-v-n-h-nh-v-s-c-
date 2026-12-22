@@ -203,17 +203,17 @@ export function TongHopSatHach() {
           <p className="text-[14px]"><b>{luot.length}</b> lượt · <b>{soDat}</b> đạt · <b>{luot.length - soDat}</b> không đạt · điểm trung bình <b>{tb}</b></p>
           <Table>
             <TableHeader><TableRow>
-              <TableHead className="w-36">Ngày giờ</TableHead><TableHead>Người tập</TableHead><TableHead className="w-24">Cấp</TableHead><TableHead>Kịch bản</TableHead>
-              <TableHead className="w-20 text-right">Tổng</TableHead><TableHead className="w-28">Kết quả</TableHead><TableHead className="w-24">Thời gian</TableHead>
-              <TableHead className="w-24">Nguyên nhân</TableHead><TableHead className="w-24 text-right">Số lần phán đoán</TableHead><TableHead className="w-28">Lỗi nghiêm trọng</TableHead><TableHead className="w-28">Bước sai</TableHead>
+              <TableHead className="w-36">Ngày giờ</TableHead><TableHead className="w-36">Người tập</TableHead><TableHead className="w-20">Cấp</TableHead><TableHead className="min-w-[260px]">Kịch bản</TableHead>
+              <TableHead className="w-14 text-right">Tổng</TableHead><TableHead className="w-24">Kết quả</TableHead><TableHead className="w-20">Thời gian</TableHead>
+              <TableHead className="w-24 whitespace-normal">Nguyên nhân</TableHead><TableHead className="w-20 whitespace-normal text-right leading-tight">Số lần phán đoán</TableHead><TableHead className="w-20 whitespace-normal leading-tight">Lỗi nghiêm trọng</TableHead><TableHead className="w-16">Bước sai</TableHead>
             </TableRow></TableHeader>
             <TableBody>
               {luot.map((x) => (
                 <TableRow key={x.id} className="cursor-pointer" onClick={() => setXem(x)}>
                   <TableCell className="font-mono text-[13px]">{ngayGio(x.luc)}</TableCell>
-                  <TableCell className="font-medium">{x.hoTen}</TableCell>
+                  <TableCell className="font-medium whitespace-normal">{x.hoTen}</TableCell>
                   <TableCell>{TEN_CAP[x.cap]}{x.cachCham === "cu" && <Badge variant="secondary" className="mt-0.5 block w-fit">Chấm theo cách cũ</Badge>}</TableCell>
-                  <TableCell className="whitespace-normal">{x.kichBanTen}<span className="text-muted-foreground block text-[12px]">{x.truongHop}</span></TableCell>
+                  <TableCell className="min-w-[260px] whitespace-normal">{x.kichBanTen}<span className="text-muted-foreground block text-[12px]">{x.truongHop}</span></TableCell>
                   <TableCell className="text-right font-semibold tabular-nums">{x.tong}</TableCell>
                   <TableCell>{x.dat ? <Badge className="bg-green-100 text-green-700">Đạt</Badge> : <Badge className="bg-red-100 text-red-700">Không đạt</Badge>}</TableCell>
                   <TableCell className="font-mono text-[13px]">{fmtGiay(x.tongGiay)}</TableCell>
