@@ -34,8 +34,8 @@ export function Khoi({ icon, tieuDe, phu, xemHet, children }: { icon: React.Reac
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <div className="flex items-baseline gap-2 px-1">
-        <h3 className="flex shrink-0 items-center gap-1.5 self-center text-[15px] font-semibold whitespace-nowrap text-[#1E293B]">{icon}{tieuDe}</h3>
-        {phu && <span className="min-w-0 truncate text-[12.5px] text-[#64748B]">{phu}</span>}
+        <h3 className="t-muc flex shrink-0 items-center gap-1.5 self-center whitespace-nowrap">{icon}{tieuDe}</h3>
+        {phu && <span className="t-phu min-w-0 truncate">{phu}</span>}
         {xemHet && <button type="button" onClick={xemHet} className="ml-auto shrink-0 cursor-pointer text-[13px] font-medium whitespace-nowrap text-[#0284C7] hover:underline">Xem tất cả →</button>}
       </div>
       {children}
@@ -51,7 +51,7 @@ function Dong({ i, phai, onPick }: { i: Incident; phai: string; onPick: (i: Inci
     <button type="button" className={dongNho} onClick={() => onPick(i)} title={i.muc ? MUC_LABEL[i.muc] : undefined}>
       <span className={cn("size-2 shrink-0 translate-y-[-1px] rounded-full", i.muc ? CHAM[i.muc] : "bg-[#CBD5E1]")} />
       <span className="min-w-0 flex-1 font-medium">{i.ten}</span>
-      <span className="shrink-0 text-[12.5px] text-[#64748B] tabular-nums">{phai}</span>
+      <span className="t-phu shrink-0 tabular-nums">{phai}</span>
     </button>
   )
 }
@@ -76,20 +76,20 @@ export function TrangDau({ ds, onPick, dayDu, phanHe, ten }: { ds: Incident[]; o
       return (
         <div className={cn("flex flex-col gap-3")}>
           {veDau}
-          <h2 className="text-[20px] font-bold text-[#0F172A]">{cheDo === "gan-day" ? `Xem gần đây · ${xemHet.length} sự cố` : `Mới duyệt · ${moiHet.length} sự cố gần nhất`}</h2>
+          <h2 className="t-the">{cheDo === "gan-day" ? `Xem gần đây · ${xemHet.length} sự cố` : `Mới duyệt · ${moiHet.length} sự cố gần nhất`}</h2>
           <div className="bg-card flex-1 divide-y rounded-xl border">
             {cheDo === "gan-day"
               ? xemHet.map(({ i, luc: t }) => <Dong key={i.id} i={i} phai={luc(t)} onPick={onPick} />)
               : moiHet.map((i) => <Dong key={i.id} i={i} phai={`${gio(i)} · ${ngay(i.ngayDuyet)}`} onPick={onPick} />)}
           </div>
-          {cheDo === "gan-day" && <p className="px-1 text-[12.5px] text-[#64748B]">Ứng dụng nhớ 8 sự cố mở gần nhất trên máy này.</p>}
+          {cheDo === "gan-day" && <p className="t-phu px-1">Ứng dụng nhớ 8 sự cố mở gần nhất trên máy này.</p>}
         </div>
       )
     const list = ds.filter((d) => d.muc === cheDo).sort((a, b) => a.taiLieuId - b.taiLieuId || a.dieu - b.dieu)
     return (
       <div className={cn("flex flex-col gap-3")}>
         {veDau}
-        <h2 className="text-[20px] font-bold text-[#0F172A]">{MUC_LABEL[cheDo]} <span className="text-[15px] font-normal text-[#64748B]">· {list.length} sự cố, mọi phân hệ</span></h2>
+        <h2 className="t-the">{MUC_LABEL[cheDo]} <span className="text-[14px] font-normal text-chu-nhat">· {list.length} sự cố, mọi phân hệ</span></h2>
         <div className="bg-card flex-1 divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} onClick={() => onPick(i)} />)}</div>
       </div>
     )
@@ -100,17 +100,17 @@ export function TrangDau({ ds, onPick, dayDu, phanHe, ten }: { ds: Incident[]; o
     <div className={cn("flex flex-col gap-6")}>
       {ten ? (
         <div className="flex flex-col gap-0.5">
-          <h2 className="text-[20px] font-bold text-[#0F172A]">{ten} <span className="text-[15px] font-normal text-[#64748B]">· {ds.length} sự cố</span></h2>
-          <p className="text-[13.5px] text-[#64748B]">Chọn một sự cố ở danh sách bên trái để xem cách xử lý.</p>
+          <h2 className="t-the">{ten} <span className="text-[14px] font-normal text-chu-nhat">· {ds.length} sự cố</span></h2>
+          <p className="t-phu">Chọn một sự cố ở danh sách bên trái để xem cách xử lý.</p>
         </div>
-      ) : !dayDu && <h2 className="text-[20px] font-bold text-[#0F172A]">Tra cứu nhanh</h2>}
+      ) : !dayDu && <h2 className="t-the">Tra cứu nhanh</h2>}
       {!ten && <div className="grid gap-3 sm:grid-cols-3">
         {THE.map(({ muc: m, icon: Icon, mau }) => (
           <button key={m} type="button" onClick={() => setCheDo(m)}
             className={cn("group flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:shadow-md", mau)}>
             <Icon className="size-7 shrink-0" />
             <span className="flex flex-1 flex-col">
-              <span className="leading-none"><b className="text-[26px] font-bold tabular-nums">{ds.filter((d) => d.muc === m).length}</b> <span className="text-[14px] font-medium">sự cố</span></span>
+              <span className="leading-none"><b className="t-so">{ds.filter((d) => d.muc === m).length}</b> <span className="text-[14px] font-medium">sự cố</span></span>
               <span className="mt-1 text-[14px] font-semibold whitespace-nowrap">{MUC_LABEL[m]}</span>
             </span>
             <ChevronRight className="size-5 shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -123,7 +123,7 @@ export function TrangDau({ ds, onPick, dayDu, phanHe, ten }: { ds: Incident[]; o
           xemHet={xemHet.length > xem.length ? () => setCheDo("gan-day") : undefined}>
           {xem.length ? (
             <div className="bg-card flex-1 divide-y rounded-xl border">{xem.map(({ i, luc: t }) => <Dong key={i.id} i={i} phai={luc(t)} onPick={onPick} />)}</div>
-          ) : <p className={cn("bg-card rounded-xl border px-3 py-2.5 text-[13.5px] text-[#64748B]", dayDu && "flex-1")}>{ten ? `Chưa xem sự cố nào của ${ten.toLowerCase()} trên máy này.` : "Chưa xem sự cố nào trên máy này."}</p>}
+          ) : <p className={cn("bg-card rounded-xl border px-3 py-2.5 t-phu", dayDu && "flex-1")}>{ten ? `Chưa xem sự cố nào của ${ten.toLowerCase()} trên máy này.` : "Chưa xem sự cố nào trên máy này."}</p>}
         </Khoi>
         <Khoi icon={<ShieldCheck className="size-4 text-[#15803D]" />} tieuDe={`Mới duyệt (${moi.length})`}
           phu={cungNgay ? `ngày ${ngay(moi[0].ngayDuyet)}` : undefined} xemHet={() => setCheDo("moi")}>
@@ -148,8 +148,8 @@ function TrangPhanHe({ ten, ds, onPick }: { ten: string; ds: Incident[]; onPick:
       <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
         <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
         <div className="flex flex-col gap-0.5">
-          <p className="text-[15px] font-semibold text-[#0F172A]">Chọn một sự cố ở danh sách bên trái</p>
-          <p className="text-[13.5px] text-[#334155]">Chi tiết hiện ở đây: Hiện tượng, nguyên nhân và xử lý sự cố</p>
+          <p className="t-the">Chọn một sự cố ở danh sách bên trái</p>
+          <p className="t-phu">Chi tiết hiện ở đây: Hiện tượng, nguyên nhân và xử lý sự cố</p>
         </div>
       </div>
       {!dem ? null : hay.length ? (

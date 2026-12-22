@@ -61,7 +61,7 @@ export function useTimKhac(q: string) {
 function Nhom({ icon, tieuDe, so, children }: { icon: ReactNode; tieuDe: string; so: number; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <h3 className="text-muted-foreground flex items-center gap-1.5 px-1 text-[13px] font-semibold uppercase tracking-wide">{icon}{tieuDe} ({so})</h3>
+      <h3 className="t-muc flex items-center gap-1.5 px-1">{icon}{tieuDe} ({so})</h3>
       {children}
     </div>
   )
@@ -81,13 +81,13 @@ export function moBangTinHieu(d: TinHieuKQ) {
 export function ChiTietTinHieu({ d }: { d: TinHieuKQ }) {
   return (
     <div className="bg-card flex flex-col gap-3 rounded-xl border p-5">
-      <p className="text-[12.5px] font-medium text-[#64748B]">Tín hiệu · {d.tenBang}{d.nhom && ` · ${d.nhom}`}{d.tt != null && ` · TT ${d.tt}`}</p>
+      <p className="t-phu font-medium">Tín hiệu · {d.tenBang}{d.nhom && ` · ${d.nhom}`}{d.tt != null && ` · TT ${d.tt}`}</p>
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-[20px] leading-snug font-bold text-[#0F172A]">{d.tinHieu}</h2>
+        <h2 className="t-lon">{d.tinHieu}</h2>
         {d.trangThai && <TrangThai t={d.trangThai} k="" />}
         {d.ma && <MaChip ma={d.ma} k="" className="text-[14px]" />}
       </div>
-      <dl className="grid gap-x-6 gap-y-3 text-[15px] sm:grid-cols-[120px_1fr]">
+      <dl className="t-than grid gap-x-6 gap-y-3 sm:grid-cols-[120px_1fr]">
         <dt className="text-[13px] font-semibold text-[#1E293B]">Chú thích</dt><dd className="text-[#334155]">{d.chuThich || <span className="text-[#94A3B8]">—</span>}</dd>
         <dt className="text-[13px] font-semibold text-[#1E293B]">Vị trí làm</dt><dd className="text-[#334155]">{d.viTri ? <ViTri s={d.viTri} k="" /> : <span className="text-[#94A3B8]">—</span>}</dd>
       </dl>
@@ -115,10 +115,10 @@ export function KetQuaKhacView({ q }: { q: string }) {
               <button key={d.id} type="button" onClick={() => moTinHieu(d)}
                 className={cn(dong, dangXem === d.id && "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]")}>
                 <span className="flex items-center gap-2">
-                  {d.ma && <span className="rounded bg-[#F1F5F9] px-1 font-mono text-[12.5px] text-[#334155] ring-1 ring-[#E2E8F0]"><Hl t={d.ma} k={k} /></span>}
+                  {d.ma && <span className="rounded bg-[#F1F5F9] px-1 font-mono text-[12px] text-[#334155] ring-1 ring-[#E2E8F0]"><Hl t={d.ma} k={k} /></span>}
                   <span className="min-w-0 flex-1 font-medium"><Hl t={d.tinHieu} k={k} /></span>
                 </span>
-                <span className="text-muted-foreground block text-[12.5px]">{d.tenBang}{d.nhom && ` · ${d.nhom}`}{d.viTri && <> · {d.viTri.split("\n").join(" · ")}</>}</span>
+                <span className="t-phu block">{d.tenBang}{d.nhom && ` · ${d.nhom}`}{d.viTri && <> · {d.viTri.split("\n").join(" · ")}</>}</span>
               </button>
             ))}
           </div>

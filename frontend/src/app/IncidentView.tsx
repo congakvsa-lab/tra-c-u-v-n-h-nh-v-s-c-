@@ -30,7 +30,7 @@ function Header({ i }: { i: Incident }) {
         <span>·</span>
         <span>{heThongTen(data?.heThong ?? [], i.heThong)}</span>
       </div>
-      <h1 className="text-left text-[22px] leading-[1.35] font-bold text-foreground">{i.ten}</h1>
+      <h1 className="t-lon text-left">{i.ten}</h1>
       <div className="flex flex-wrap items-center gap-2">
         <MucBadge muc={i.muc} />
         <span className="text-muted-foreground text-[13px]">{trichDan(i, t, false)}</span>
@@ -143,9 +143,9 @@ function themLienQuan(secs: ReturnType<typeof sections>, lq: TinHieuKQ[]) {
             className="flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left hover:bg-[#F0F9FF]">
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-[14px] font-semibold text-[#0F172A]">{d.tinHieu}</span>
-              <span className="text-[12.5px] text-[#64748B]">{d.tenBang}{d.viTri ? ` · ${d.viTri.replace(/\n/g, " · ")}` : ""}</span>
+              <span className="t-phu">{d.tenBang}{d.viTri ? ` · ${d.viTri.replace(/\n/g, " · ")}` : ""}</span>
             </span>
-            {d.ma && <code className="rounded-[6px] border border-[#CBD5E1] bg-[#F1F5F9] px-1.5 py-0.5 font-[family-name:var(--app-font-mono)] text-[12.5px] font-medium">{d.ma}</code>}
+            {d.ma && <code className="rounded-[6px] border border-[#CBD5E1] bg-[#F1F5F9] px-1.5 py-0.5 font-[family-name:var(--app-font-mono)] text-[12px] font-medium">{d.ma}</code>}
             <ChevronRight className="size-4 shrink-0 text-[#94A3B8]" />
           </button>
         ))}

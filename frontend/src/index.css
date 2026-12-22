@@ -127,3 +127,24 @@
     @apply font-sans;
     }
 }
+/* ===== Quy tắc chữ dùng chung (xem DESIGN.md mục "Chữ, màu chữ, khoảng cách") =====
+   Ba màu chữ: chu (tiêu đề, nội dung), chu-phu (chữ phụ, nhãn), chu-nhat (ghi chú). Cả ba đủ tương phản trên nền trắng. */
+@theme {
+  --color-chu: #0F172A;
+  --color-chu-phu: #475569;
+  --color-chu-nhat: #64748B;
+}
+/* Tiêu đề nội dung lớn: tên sự cố, tên báo cáo, tên tín hiệu đang xem */
+@utility t-lon { font-size: 22px; line-height: 30px; font-weight: 600; color: var(--color-chu); }
+/* Tiêu đề thẻ, tiêu đề khối */
+@utility t-the { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-chu); }
+/* Tiêu đề mục nhỏ trong trang (chữ thường, không in hoa) */
+@utility t-muc { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-chu); }
+/* Chữ nội dung */
+@utility t-than { font-size: 14px; line-height: 20px; font-weight: 400; }
+/* Chữ phụ, nhãn */
+@utility t-phu { font-size: 13px; line-height: 18px; color: var(--color-chu-phu); }
+/* Ghi chú nhỏ */
+@utility t-ghichu { font-size: 12px; line-height: 16px; color: var(--color-chu-nhat); }
+/* Số lớn trên ô thống kê: chữ số đều nhau */
+@utility t-so { font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -92,7 +92,7 @@ function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }
   const tong = so.reduce((a, b) => a + b, 0)
   return (
     <div className="flex flex-col gap-1.5">
-      <h3 className="flex items-center gap-1.5 px-1 text-[15px] font-semibold text-[#1E293B]">
+      <h3 className="t-muc flex items-center gap-1.5 px-1">
         Phân hệ thiết bị
         {tong !== pub.length && (
           <Tooltip>
@@ -107,9 +107,9 @@ function TongQuanPhanHe({ pub, motHang }: { pub: Incident[]; motHang?: boolean }
         {TO_MAY.map((t, k) => (
           <button key={t.id} type="button" onClick={() => { doiNguCanh(t.id, "tat-ca"); go("tra-cuu") }}
             className="bg-card group flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#0284C7] hover:shadow-md">
-            <span className="text-[14.5px] font-semibold text-[#0F172A]">{t.label}</span>
+            <span className="t-muc">{t.label}</span>
             <span className="flex items-center gap-1.5 text-[13px] text-[#64748B]">
-              <span><b className="text-[17px] font-bold text-[#0284C7] tabular-nums">{so[k]}</b> sự cố</span>
+              <span><b className="text-[16px] font-semibold text-[#0284C7] tabular-nums">{so[k]}</b> sự cố</span>
               <ChevronRight className="size-4 text-[#94A3B8] group-hover:text-[#0284C7]" />
             </span>
           </button>
@@ -168,7 +168,7 @@ function Grouped({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Inc
         if (!items.length) return null
         return (
           <div key={m}>
-            <h3 className="text-muted-foreground mb-1 px-1 text-[13px] font-semibold uppercase tracking-wide">{MUC_LABEL[m]} ({items.length})</h3>
+            <h3 className="t-muc mb-1 px-1">{MUC_LABEL[m]} ({items.length})</h3>
             <div className="bg-card divide-y rounded-xl border">{items.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} />)}</div>
           </div>
         )
@@ -181,7 +181,7 @@ function Results({ list, onPick, activeId }: { list: Incident[]; onPick: (i: Inc
   if (!list.length) return <p className="text-muted-foreground px-1 text-[13px]">Không có sự cố nào khớp. Xem tín hiệu, báo cáo, liên động, kịch bản bên dưới.</p>
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-muted-foreground flex items-center gap-1.5 px-1 text-[13px] font-semibold uppercase tracking-wide"><TriangleAlert className="size-3.5" />Sự cố ({list.length})</h3>
+      <h3 className="t-muc flex items-center gap-1.5 px-1"><TriangleAlert className="size-3.5" />Sự cố ({list.length})</h3>
       <div className="bg-card divide-y rounded-xl border">{list.map((i) => <IncidentRow key={i.id} i={i} active={i.id === activeId} onClick={() => onPick(i)} phu={i.xuLyNgay[0] && `Bước đầu: ${i.xuLyNgay[0].text}`} />)}</div>
     </div>
   )
@@ -259,7 +259,7 @@ export function Lookup({ variant }: ScreenProps) {
           <Accordion type="single" collapsible value={s.heThong ? String(s.heThong) : ""} onValueChange={(v) => set({ heThong: v ? Number(v) : null })} className="bg-card rounded-xl border">
             {systems.map((h) => (
               <AccordionItem key={h.id} value={String(h.id)} className="px-3">
-                <AccordionTrigger className="text-[15px] text-foreground [&_svg]:text-foreground"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-foreground min-w-9 justify-center tabular-nums">{h.list.length}</Badge></span></AccordionTrigger>
+                <AccordionTrigger className="text-[14px] font-medium text-chu [&_svg]:text-chu"><span className="flex flex-1 items-center justify-between pr-2">{h.ten}<Badge variant="secondary" className="text-foreground min-w-9 justify-center tabular-nums">{h.list.length}</Badge></span></AccordionTrigger>
                 <AccordionContent><Grouped list={h.list} onPick={onPick} activeId={s.id} /></AccordionContent>
               </AccordionItem>
             ))}
@@ -276,7 +276,7 @@ export function Lookup({ variant }: ScreenProps) {
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-5">
         <SyncBar />
         <div className="flex flex-col gap-3">
-          <h2 className="text-[22px] font-bold text-[#0F172A]">Tra cứu nhanh</h2>
+          <h2 className="t-the">Tra cứu nhanh</h2>
           <SearchBox />
         </div>
         <TrangDau ds={pub} onPick={onPick} dayDu phanHe={<TongQuanPhanHe pub={pub} motHang />} />
