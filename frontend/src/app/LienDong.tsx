@@ -124,6 +124,14 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
         // Thao tác "Mở" không có điều kiện ở mọi thiết bị của nhóm: bỏ khỏi bảng, ghi một dòng dưới bảng
         const moTrong = rowsL.some((d) => d.thaoTac === "Mở") && rowsL.filter((d) => d.thaoTac === "Mở").every((d) => d.dieuKien.length === 0)
         const coKhac = rowsL.some((d) => phuongAn(d.dieuKien).some((p) => p.khac.length))
+        // Gọn một hàng mỗi thiết bị: mọi thiết bị có cùng các thao tác, mỗi thao tác một phương án, không có điều kiện khác.
+        // Khi đó mỗi thao tác là một cột, trong ô có mã cần MỞ (xanh) và cần ĐÓNG (đỏ)
+        const rowsTT = rowsL.filter((d) => !(moTrong && d.thaoTac === "Mở"))
+        const ops = [...new Set(rowsTT.map((d) => d.thaoTac))]
+        const gon = ops.length >= 2 && ds.every((tb) => {
+          const r = rowsTT.filter((d) => d.thietBi === tb)
+          return r.length === ops.length && ops.every((o) => r.some((d) => d.thaoTac === o)) && r.every((d) => { const p = phuongAn(d.dieuKien); return p.length === 1 && !p[0].nhan && !p[0].khac.length })
+        })
         return (
           <Card key={l} className="w-full max-w-full min-w-0 gap-0 overflow-hidden py-0">
             <button className="hover:bg-muted/60 flex w-full items-center gap-2 px-4 py-3 text-left" onClick={() => setDong((x) => ({ ...x, [l]: !x[l] }))} aria-expanded={!thu}>
@@ -131,7 +139,48 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
               <span className="text-[16px] font-semibold">{LOAI[l].nhom}</span>
               <span className="text-muted-foreground text-[13px]">({ds.length})</span>
             </button>
-            {!thu && (
+            {!thu && gon && (
+              <div className="overflow-x-auto border-t">
+                <table className="w-full table-auto text-[14px]">
+                  <thead className="bg-muted/60 text-left text-[13px]">
+                    <tr>
+                      <th className="w-[120px] py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
+                      {ops.map((o) => <th key={o} className="w-[360px] py-2 pr-4 font-semibold whitespace-nowrap">{o}</th>)}
+                      <th className="py-2 pr-4 text-right text-[12.5px] font-normal whitespace-nowrap text-[#64748B]">
+                        <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span>
+                        <span className="ml-3 inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ds.map((tb) => {
+                      const rows = rowsTT.filter((d) => d.thietBi === tb)
+                      const ghi = [...new Set(rows.map((d) => d.ghiChu).filter(Boolean))]
+                      return (
+                        <tr key={tb} className={cn("border-t align-top", k && chuan(tb) === k && "bg-primary/5")}>
+                          <td className="py-2 pr-6 pl-4 whitespace-nowrap">
+                            {hienLoai && <span className="text-muted-foreground text-[12px]">{LOAI[l].ngan} </span>}<span className="font-semibold">{tb}</span>
+                            {ghi.map((g) => <span key={g} className="font-semibold"> ({g})</span>)}
+                          </td>
+                          {ops.map((o) => {
+                            const pa = phuongAn(rows.find((d) => d.thaoTac === o)!.dieuKien)[0]
+                            return (
+                              <td key={o} className="py-2 pr-4">
+                                {pa.mo.length || pa.dong.length
+                                  ? <div className="flex flex-wrap items-center gap-1">{pa.mo.length > 0 && <CacMa ds={pa.mo} tt="mở" co={co} onMo={onMo} />}{pa.dong.length > 0 && <CacMa ds={pa.dong} tt="đóng" co={co} onMo={onMo} />}</div>
+                                  : <span className="text-muted-foreground text-[13px]">Không có điều kiện</span>}
+                              </td>
+                            )
+                          })}
+                          <td aria-hidden />
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {!thu && !gon && (
               <div className="overflow-x-auto border-t">
                 <table className="w-full table-auto text-[14px]">
                   <thead className="bg-muted/60 text-left text-[13px]">
