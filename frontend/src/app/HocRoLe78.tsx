@@ -447,7 +447,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
 
         <Card className="gap-0 py-0">
           <Tabs defaultValue="ch" className="gap-0">
-            <div className="overflow-x-auto border-b px-2 pt-2">
+            <div className="overflow-x-auto overflow-y-hidden border-b px-2 pt-2">
               <TabsList variant="line">
                 <TabsTrigger value="ch">Đặc tính</TabsTrigger>
                 <TabsTrigger value="db">Diễn biến</TabsTrigger>

@@ -310,7 +310,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
         {/* Cột phải */}
         <Card className="gap-0 py-0">
           <Tabs defaultValue="ch" className="gap-0">
-            <div className="overflow-x-auto border-b px-2 pt-2">
+            <div className="overflow-x-auto overflow-y-hidden border-b px-2 pt-2">
               <TabsList variant="line">
                 <TabsTrigger value="ch">Đặc tính</TabsTrigger>
                 <TabsTrigger value="vec">Véc tơ</TabsTrigger>
