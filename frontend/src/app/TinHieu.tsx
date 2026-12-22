@@ -134,7 +134,7 @@ export function TrangThai({ t, k }: { t: string; k: string }) {
 
 /** Mã dạng ô nền nhạt, bấm để chép */
 export function MaChip({ ma, k, className }: { ma: string; k: string; className?: string }) {
-  return <button type="button" title="Bấm để chép mã" onClick={() => void chep(ma)} className={`cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC] ${className ?? "text-[12.5px]"}`}><Hl t={ma} k={k} /></button>
+  return <button type="button" title="Bấm để chép mã" onClick={() => void chep(ma)} className={`cursor-pointer rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[#334155] ring-1 ring-[#E2E8F0] hover:bg-[#E0F2FE] hover:text-[#0369A1] hover:ring-[#7DD3FC] ${className ?? "text-[12px]"}`}><Hl t={ma} k={k} /></button>
 }
 
 /** Nhóm lớn của một dòng: phần trước " – " (ví dụ "Điều tốc – MODBUS" thuộc "Điều tốc") */
@@ -148,7 +148,7 @@ export function HangNhom({ ten, so, cot, k }: { ten: string; so: number; cot: nu
       <td colSpan={cot} className="px-3 pt-3 pb-1.5 text-[14px] font-semibold text-[#0F172A]">
         <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#0284C7] align-[-1px]" />
         <Hl t={lon} k={k} />{con.length > 0 && <span className="font-medium text-[#475569]"> – <Hl t={con.join(" – ")} k={k} /></span>}
-        <span className="ml-2 text-[12.5px] font-normal text-[#64748B]">{so} tín hiệu</span>
+        <span className="t-phu ml-2 font-normal">{so} tín hiệu</span>
       </td>
     </tr>
   )
@@ -202,11 +202,11 @@ export function TinHieu() {
   if (!bang) return <div className="text-muted-foreground flex items-center gap-2 p-6"><Spinner /> Đang tải bảng tín hiệu…</div>
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] space-y-4">
+    <div className="w-full space-y-4">
       <div ref={thanh} className="bg-background top-0 z-20 md:sticky -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
-          <h2 className="text-[18px] leading-tight font-semibold sm:text-[20px]">{bang.loai} – {bang.nhaMay}</h2>
-          <p className="text-muted-foreground mt-0.5 text-[12.5px]">
+          <h2 className="t-the">{bang.loai} – {bang.nhaMay}</h2>
+          <p className="t-phu mt-0.5">
             {bang.nguon ? <>Theo tài liệu {bang.nguon} · {k || nhomChon ? <span className="font-semibold text-[#0369A1]">{khop.length} / {bang.dong.length} tín hiệu</span> : <>{bang.dong.length} tín hiệu</>}</> : "Chưa có tài liệu"}
           </p>
         </div>
@@ -231,7 +231,7 @@ export function TinHieu() {
       </div>
 
       {bang.dong.length === 0 ? (
-        <Card className="text-muted-foreground items-center px-6 py-12 text-center text-[14.5px]">
+        <Card className="text-muted-foreground items-center px-6 py-12 text-center text-[14px]">
           Chưa có dữ liệu. Mục này sẽ có khi tài liệu "{bang.loai}" của {bang.nhaMay} được chép vào ứng dụng.
         </Card>
       ) : (
@@ -243,7 +243,7 @@ export function TinHieu() {
               {d.nhom && d.nhom !== khop[i - 1]?.nhom && (
                 <p className="px-1 pt-2 text-[14px] font-semibold text-[#0F172A]">
                   <span className="mr-2 inline-block h-3.5 w-1 rounded-full bg-[#0284C7] align-[-1px]" /><Hl t={d.nhom} k={k} />
-                  <span className="ml-2 text-[12.5px] font-normal text-[#64748B]">{khop.filter((x) => x.nhom === d.nhom).length} tín hiệu</span>
+                  <span className="t-phu ml-2 font-normal">{khop.filter((x) => x.nhom === d.nhom).length} tín hiệu</span>
                 </p>
               )}
               <Card className="gap-1.5 px-3 py-2.5 text-[14px] leading-[1.45]">
@@ -261,8 +261,8 @@ export function TinHieu() {
           {khop.length === 0 && <p className="text-muted-foreground py-8 text-center">Không có tín hiệu nào khớp{q ? ` "${q}"` : ""}.</p>}
         </div>
         <Card className="hidden gap-0 overflow-visible py-0 md:flex">
-          <table className="w-full text-left text-[13.5px] leading-[1.45]">
-            <thead className="sticky z-10 text-[12.5px] [&_th]:bg-[#EFF6FF] [&_th]:shadow-[inset_0_-1px_0_#BFDBFE] text-[#1E3A8A]" style={{ top: cao }}>
+          <table className="w-full text-left text-[14px] leading-5">
+            <thead className="sticky z-10 text-[13px] [&_th]:bg-[#EFF6FF] [&_th]:shadow-[inset_0_-1px_0_#BFDBFE] text-[#1E3A8A]" style={{ top: cao }}>
               <tr>
                 <th className="w-9 rounded-tl-xl py-1.5 pr-2 pl-2 text-right font-semibold">TT</th>
                 <th className="w-[24%] px-3 py-1.5 font-semibold">Tín hiệu đáp ứng</th>

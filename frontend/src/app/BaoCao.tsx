@@ -186,7 +186,7 @@ export function BaoCao() {
         ) : (
           <Card className="gap-0 overflow-hidden py-0">
             {list.length === 0 && (
-              <p className="text-muted-foreground p-4 text-[15px]">
+              <p className="text-muted-foreground p-4 text-[14px]">
                 {ds.length === 0 ? "Chưa có báo cáo nào. Bấm \"Tải báo cáo lên\" để thêm." : "Không có báo cáo nào khớp."}
               </p>
             )}
@@ -195,13 +195,13 @@ export function BaoCao() {
                 className={cn("flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left last:border-b-0", b.id === id ? "bg-[#EFF6FF] shadow-[inset_3px_0_0_#0284C7]" : "hover:bg-muted/60")}>
                 <IconFile loai={b.loai} />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] leading-snug font-medium">{b.ten}</span>
-                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12.5px] text-[#475569]">
+                  <span className="block text-[14px] leading-5 font-medium text-chu">{b.ten}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 t-phu">
                     {[nhanPhanHe(b.phanHe), nhanToMay(b.toMay), b.soVanBan].filter(Boolean).join(" · ")}
-                    {chiCanBoSung && b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[11px] leading-4 text-[#B45309]">{thieuGi(b)}</Badge>}
+                    {chiCanBoSung && b.canBoSung && <Badge className="border-[#FCD34D] bg-[#FEF3C7] px-1.5 py-0 text-[12px] leading-4 text-[#B45309]">{thieuGi(b)}</Badge>}
                   </span>
                 </span>
-                <span className={cn("shrink-0 pt-0.5 text-[12.5px] tabular-nums", b.ngayXayRa ? "text-[#475569]" : "text-[#94A3B8] italic")}>{b.ngayXayRa ?? "Chưa có ngày"}</span>
+                <span className={cn("shrink-0 pt-0.5 text-[13px] tabular-nums", b.ngayXayRa ? "text-chu-phu" : "text-chu-nhat italic")}>{b.ngayXayRa ?? "Chưa có ngày"}</span>
                 <ChevronRight className="text-muted-foreground mt-0.5 size-4 shrink-0" />
               </button>
             ))}
@@ -227,8 +227,8 @@ function TrangDauBaoCao({ ds, onPick }: { ds: BaoCaoSuCo[]; onPick: (id: number)
       <div className="flex items-start gap-3 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3">
         <MousePointerClick className="mt-0.5 size-5 shrink-0 text-[#0284C7]" />
         <div className="flex flex-col gap-0.5">
-          <p className="text-[15px] font-semibold text-[#0F172A]">Chọn một báo cáo ở danh sách bên trái</p>
-          <p className="text-[13.5px] text-[#334155]">Nội dung báo cáo hiện ở đây: đọc ngay trên web, tải bản gốc</p>
+          <p className="t-the">Chọn một báo cáo ở danh sách bên trái</p>
+          <p className="t-phu">Nội dung báo cáo hiện ở đây: đọc ngay trên web, tải bản gốc</p>
         </div>
       </div>
       {moi.length > 0 && (
@@ -238,7 +238,7 @@ function TrangDauBaoCao({ ds, onPick }: { ds: BaoCaoSuCo[]; onPick: (id: number)
               <button key={b.id} type="button" className={cn(dongNho, "items-center")} onClick={() => onPick(b.id)}>
                 <IconFile loai={b.loai} nho />
                 <span className="min-w-0 flex-1 font-medium">{b.ten}</span>
-                <span className="shrink-0 text-[12.5px] text-[#64748B] tabular-nums">{b.ngayTai}</span>
+                <span className="t-phu shrink-0 tabular-nums">{b.ngayTai}</span>
               </button>
             ))}
           </div>
@@ -304,7 +304,7 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
         <span>{b.loai === "pdf" ? `PDF${b.soTrang ? ` · ${b.soTrang} trang` : ""}` : "Word (.docx)"}</span>
         <span>· tải lên {b.ngayTai}{b.nguoiTai ? ` bởi ${b.nguoiTai}` : ""}</span>
       </div>
-      <h1 className="text-[22px] leading-[1.35] font-bold">{b.ten}</h1>
+      <h1 className="t-lon">{b.ten}</h1>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" asChild><a href={fileUrl(b.id, true)} download={b.tenFile}><Download /> Tải bản gốc</a></Button>
         {/* Xóa chỉ dành cho người đã nhập mã PIN biên soạn, để trong menu ⋯ cho khỏi bấm nhầm */}
@@ -331,7 +331,7 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
       )}
 
       <Card>
-        <CardHeader><CardTitle className="flex items-center gap-2 text-[16px] font-bold text-[#1E3A8A]">{b.loai === "pdf" ? <FileText className="size-4" /> : <FileType2 className="size-4" />} Nội dung báo cáo</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="t-the flex items-center gap-2">{b.loai === "pdf" ? <FileText className="size-4" /> : <FileType2 className="size-4" />} Nội dung báo cáo</CardTitle></CardHeader>
         <CardContent className="flex flex-col gap-3">
           {b.loai === "pdf" ? (
             <PdfViewer url={fileUrl(b.id)} page={1} className="h-[80vh]" />
@@ -340,7 +340,7 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
               <p className="text-[13px] text-[#475569]">File Word: hiện phần chữ và bảng; ảnh trong file không hiện. Muốn xem đúng bản in thì bấm "Tải bản gốc".</p>
               {loi ? <Alert variant="destructive"><AlertDescription>{loi}</AlertDescription></Alert>
                 : !ct ? <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
-                : ct.html ? <div className="noi-dung-word text-[15px] leading-[1.6] [&_h1]:text-[18px] [&_h1]:font-bold [&_h2]:font-bold [&_h3]:font-semibold [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-2 [&_table]:my-2 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[14px] [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_td]:align-top [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_ul]:list-disc" dangerouslySetInnerHTML={{ __html: ct.html }} />
+                : ct.html ? <div className="noi-dung-word text-[14px] leading-[1.6] [&_h1]:text-[18px] [&_h1]:font-bold [&_h2]:font-bold [&_h3]:font-semibold [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-2 [&_table]:my-2 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[14px] [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_td]:align-top [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_ul]:list-disc" dangerouslySetInnerHTML={{ __html: ct.html }} />
                 : <p className="text-muted-foreground">Không có chữ để hiện.</p>}
             </>
           )}
@@ -348,7 +348,7 @@ function ChiTiet({ b, onBack, onSua, onXoa }: { b: BaoCaoSuCo; onBack: () => voi
       </Card>
 
       <Card>
-        <CardHeader><CardTitle className="text-[16px] font-bold text-[#1E3A8A]">Thông tin</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="t-the">Thông tin</CardTitle></CardHeader>
         <CardContent>
           <FieldGroup className="gap-3">
             <Field><FieldLabel htmlFor="bc-ten">Tên báo cáo</FieldLabel><Input id="bc-ten" value={f.ten} onChange={(e) => setF({ ...f, ten: e.target.value })} /></Field>
@@ -450,7 +450,7 @@ function TaiLen({ open, onOpenChange, onXong, onMo }: { open: boolean; onOpenCha
           onDragOver={(e) => { e.preventDefault(); setKeo(true) }}
           onDragLeave={() => setKeo(false)}
           onDrop={(e) => { e.preventDefault(); setKeo(false); void gui(e.dataTransfer.files) }}
-          className={cn("rounded-md border border-dashed p-6 text-center text-[15px] text-[#475569]", keo && "border-primary bg-[#EFF6FF]")}>
+          className={cn("rounded-md border border-dashed p-6 text-center text-[14px] text-chu-phu", keo && "border-primary bg-[#EFF6FF]")}>
           {busy ? <><Spinner className="mx-auto mb-2 size-6" />Đang tải lên và đọc file…</> : <><Upload className="mx-auto mb-2 size-6" />Kéo file vào đây hoặc bấm để chọn</>}
         </button>
         {loi && <Alert variant="destructive"><AlertDescription>{loi}</AlertDescription></Alert>}

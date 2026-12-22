@@ -40,7 +40,7 @@ function TraLienDong({ data }: { data: DuLieuLD }) {
   const sang = (b: BangLD) => (k ? soKhop(b) > 0 : the === b)
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] min-w-0 space-y-4 p-4">
+    <div className="w-full min-w-0 space-y-4">
       {/* Hàng trên: tên trang + nguồn. Hàng dưới: chọn bảng + ô tìm, dính ở trên khi cuộn */}
       <div>
         <p className="text-muted-foreground text-[13px]">{BANG_LD[the].nguon}</p>
@@ -146,7 +146,7 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                     <tr>
                       <th className="w-[120px] py-2 pr-6 pl-4 font-semibold whitespace-nowrap">Thiết bị</th>
                       {ops.map((o) => <th key={o} className="w-[360px] py-2 pr-4 font-semibold whitespace-nowrap">{o}</th>)}
-                      <th className="py-2 pr-4 text-right text-[12.5px] font-normal whitespace-nowrap text-[#64748B]">
+                      <th className="t-phu py-2 pr-4 text-right font-normal whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-green-600" />Cần MỞ</span>
                         <span className="ml-3 inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-600" />Cần ĐÓNG</span>
                       </th>
@@ -210,11 +210,11 @@ function BangThietBi({ b, ten, bang, k, co, onMo, coTieuDe }: { b: BangLD; ten: 
                             )}
                             <td className="py-1.5 pr-4 text-[#334155]">
                               {dau && <span className="block whitespace-nowrap">{d.thaoTac}</span>}
-                              {pa.nhan && <span className={cn("block text-[12.5px] font-semibold whitespace-nowrap", pa.nhan.startsWith("Cách") ? "text-[#B45309]" : "text-[#1E3A8A]")}>{pa.nhan.startsWith("Cách") && pa.nhan !== "Cách 1" ? "hoặc " : ""}{pa.nhan}</span>}
+                              {pa.nhan && <span className={cn("block text-[13px] font-semibold whitespace-nowrap", pa.nhan.startsWith("Cách") ? "text-[#B45309]" : "text-[#1E3A8A]")}>{pa.nhan.startsWith("Cách") && pa.nhan !== "Cách 1" ? "hoặc " : ""}{pa.nhan}</span>}
                             </td>
                             <td className="py-1.5 pr-4"><CacMa ds={pa.mo} tt="mở" co={co} onMo={onMo} /></td>
                             <td className="py-1.5 pr-4"><CacMa ds={pa.dong} tt="đóng" co={co} onMo={onMo} /></td>
-                            {coKhac && <td className="py-1.5 pr-4 text-[13.5px]">{pa.khac.length ? pa.khac.join("; ") : <span className="text-muted-foreground">—</span>}</td>}
+                            {coKhac && <td className="py-1.5 pr-4 text-[13px]">{pa.khac.length ? pa.khac.join("; ") : <span className="text-muted-foreground">—</span>}</td>}
                             <td aria-hidden />
                           </tr>
                         ))}
@@ -247,7 +247,7 @@ function CacMa({ ds, tt, co, onMo }: { ds: string[][]; tt: "đóng" | "mở"; co
   return (
     <div className="flex flex-wrap items-center gap-1">
       {ds.map((g, i) => g.length === 1 ? <Fragment key={i}>{ma(g[0])}</Fragment>
-        : <span key={i} className="inline-flex flex-wrap items-center gap-1">{g.map((x, j) => <Fragment key={x}>{j > 0 && <span className="text-[12.5px] font-semibold">hoặc</span>}{ma(x)}</Fragment>)}</span>)}
+        : <span key={i} className="inline-flex flex-wrap items-center gap-1">{g.map((x, j) => <Fragment key={x}>{j > 0 && <span className="text-[13px] font-semibold">hoặc</span>}{ma(x)}</Fragment>)}</span>)}
     </div>
   )
 }
