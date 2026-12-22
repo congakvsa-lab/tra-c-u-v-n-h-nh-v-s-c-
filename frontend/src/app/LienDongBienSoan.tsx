@@ -60,7 +60,7 @@ export function LienDongBienSoan() {
     <Card>
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <CardTitle className="text-base">Bảng liên động thiết bị</CardTitle>
+          <CardTitle className="t-the">Bảng liên động thiết bị</CardTitle>
           <CardDescription>Sửa ở đây thì trang Liên động thiết bị đổi theo ngay.</CardDescription>
         </div>
         <div className="flex gap-2">

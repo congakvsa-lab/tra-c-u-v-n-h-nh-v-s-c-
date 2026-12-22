@@ -147,7 +147,7 @@ export function TinHieuBienSoan() {
     <Card className="overflow-visible">
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <CardTitle className="text-base">Bảng tín hiệu tổ máy</CardTitle>
+          <CardTitle className="t-the">Bảng tín hiệu tổ máy</CardTitle>
           <CardDescription>Sửa ở đây thì trang Tài liệu thiết bị → Tín hiệu tổ máy đổi theo ngay.</CardDescription>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -197,7 +197,7 @@ export function TinHieuBienSoan() {
             )}
 
             <div ref={thanh} className="bg-card sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
-              <p className="text-[15px] font-semibold">{tenBang} <span className={cn("font-normal", k ? "text-[#0369A1]" : "text-muted-foreground")}>· {k ? `${khop.length} / ${bang.dong.length}` : bang.dong.length} tín hiệu</span></p>
+              <p className="text-[14px] font-semibold">{tenBang} <span className={cn("font-normal", k ? "text-[#0369A1]" : "text-muted-foreground")}>· {k ? `${khop.length} / ${bang.dong.length}` : bang.dong.length} tín hiệu</span></p>
               <InputGroup className="ml-auto h-9 max-w-sm min-w-[240px] flex-1 bg-white">
                 <InputGroupAddon><Search /></InputGroupAddon>
                 <InputGroupInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm dòng cần sửa: TT, tên, mã, TB-C9…" />
@@ -207,7 +207,7 @@ export function TinHieuBienSoan() {
             {bang.dong.length === 0
               ? <p className="text-muted-foreground py-6 text-center">Bảng này chưa có tín hiệu. Bấm "Thêm dòng" hoặc "Nạp từ file PDF".</p>
               : (
-                <table className="w-full table-fixed text-left text-[15px] leading-[1.45]">
+                <table className="w-full table-fixed text-left text-[14px] leading-[1.45]">
                   <thead className="sticky z-10 text-[13px] text-[#1E3A8A] [&_th]:bg-[#EFF6FF] [&_th]:py-2 [&_th]:font-semibold [&_th]:shadow-[inset_0_-1px_0_#BFDBFE]" style={{ top: cao }}>
                     <tr><th className="w-11 pr-2 text-right">TT</th><th className="w-[22%] px-3">Tín hiệu đáp ứng</th><th className="w-[84px] px-2 text-center">Trạng thái</th><th className="w-[22%] px-3">Chú thích</th><th className="px-3">Vị trí làm</th><th className="w-[84px] px-2 text-center">Mã</th><th className="w-[84px]" /></tr>
                   </thead>

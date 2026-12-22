@@ -473,7 +473,7 @@ function SettingsTab() {
         <CardContent className="flex flex-col gap-4 text-sm">
           {(["to-may", "chung", "tram", "dap-tran"] as const).map((t) => (
             <div key={t}>
-              <h3 className="text-muted-foreground mb-1 text-xs font-semibold uppercase tracking-wide">{THUOC_TEN[t]}</h3>
+              <h3 className="t-muc mb-1">{THUOC_TEN[t]}</h3>
               <div className="divide-y rounded-lg border">
                 {nhom(t).map((h) => (
                   <div key={h.id} className="flex items-center justify-between gap-2 px-3 py-2">
@@ -488,7 +488,7 @@ function SettingsTab() {
         </CardContent>
       </Card>
       <Card className="gap-3 self-start">
-        <CardHeader><CardTitle className="text-base">Cài đặt</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="t-the">Cài đặt</CardTitle></CardHeader>
         <CardContent className="flex flex-col gap-4 text-sm">
           <Field>
             <FieldLabel htmlFor="ngay">Nhắc cập nhật dữ liệu trên điện thoại sau (ngày)</FieldLabel>

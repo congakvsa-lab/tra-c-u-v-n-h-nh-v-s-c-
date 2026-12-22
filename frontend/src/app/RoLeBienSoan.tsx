@@ -131,7 +131,7 @@ export function RoLeBienSoan() {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Trị số chỉnh định rơ le so lệch – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardTitle className="t-the">Trị số chỉnh định rơ le so lệch – Đồng Nai 4, tổ máy H1</CardTitle>
           <CardDescription>Dùng ở Đào tạo và diễn tập → Mô phỏng nguyên lý → Rơ le: đồ thị đặc tính, kết quả các điểm sự cố, bơm dòng thử và nút "Về số chỉnh định thật" đều lấy số ở đây. Người học sửa thử trên trang học không ảnh hưởng số này.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -168,7 +168,7 @@ export function RoLeBienSoan() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Trị số bảo vệ khoảng cách 21 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardTitle className="t-the">Trị số bảo vệ khoảng cách 21 – Đồng Nai 4, tổ máy H1</CardTitle>
           <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "21 · Khoảng cách": hai vòng tròn trên mặt phẳng R–X, thời gian cắt, kết quả các điểm sự cố và bơm thử. Dòng lấy từ CT trung tính, áp lấy từ TU901.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -191,7 +191,7 @@ export function RoLeBienSoan() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Trị số bảo vệ mất kích từ 40 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardTitle className="t-the">Trị số bảo vệ mất kích từ 40 – Đồng Nai 4, tổ máy H1</CardTitle>
           <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "40 · Mất kích từ": vòng tròn trên mặt phẳng R–X, thời gian cắt, bơm thử và đường đi của tổng trở khi mất kích từ (tính từ Xd, X'd, Xq, T'd0, T1, lưới). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -215,7 +215,7 @@ export function RoLeBienSoan() {
       {CO78 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Trị số bảo vệ mất đồng bộ 78 – Đồng Nai 4, tổ máy H1</CardTitle>
+            <CardTitle className="t-the">Trị số bảo vệ mất đồng bộ 78 – Đồng Nai 4, tổ máy H1</CardTitle>
             <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "78": hình thoi trên mặt phẳng R–X, đếm số lần trượt cực, bơm dao động và tình huống ⑦ (ngắn mạch lưới cắt chậm). Hệ số quy đổi Ω dùng chung với 21.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -246,7 +246,7 @@ export function RoLeBienSoan() {
       )}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Trị số bảo vệ chạm đất stato 64S (59N + 64N) – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardTitle className="t-the">Trị số bảo vệ chạm đất stato 64S (59N + 64N) – Đồng Nai 4, tổ máy H1</CardTitle>
           <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "64S": cuộn stato, hai thước điện áp sóng cơ bản và biểu đồ sóng hài bậc 3. Ngưỡng ghi theo % điện áp pha; số V thứ cấp tự tính bên dưới.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

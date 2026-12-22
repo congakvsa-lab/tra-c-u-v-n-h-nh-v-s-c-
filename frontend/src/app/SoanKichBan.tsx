@@ -215,7 +215,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">{tieuDe}</h2>
+        <h2 className="t-lon">{tieuDe}</h2>
         <div className="flex gap-2">
           {onXemThu && <Button variant="outline" onClick={onXemThu}>Xem thử</Button>}
           <Button variant="outline" onClick={onHuy}>Hủy</Button>
@@ -241,7 +241,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
       )}
 
       <Card>
-        <CardHeader><CardTitle className="text-base">Thông tin chung</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="t-the">Thông tin chung</CardTitle></CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2">
           <O t="Tên kịch bản"><Input value={n.ten} onChange={(e) => set({ ten: e.target.value })} placeholder="Ví dụ: Trip MC 272 không thành công (50BF)" /></O>
           <O t="Nhóm">
@@ -257,7 +257,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Trạng thái ban đầu</CardTitle>
+          <CardTitle className="t-the">Trạng thái ban đầu</CardTitle>
           <CardDescription>Bấm thiết bị trên sơ đồ để đổi đóng (đỏ) hoặc mở (xanh). Không kiểm tra liên động ở đây.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -293,7 +293,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Diễn biến chung (mọi trường hợp)</CardTitle>
+          <CardTitle className="t-the">Diễn biến chung (mọi trường hợp)</CardTitle>
           <CardDescription>Mỗi mốc là những gì xảy ra sau bấy nhiêu giây kể từ lúc bắt đầu.</CardDescription>
         </CardHeader>
         <CardContent><DsMoc ds={n.dienBien} chuY={chuY} onDoi={(dienBien) => set({ dienBien })} /></CardContent>
@@ -305,7 +305,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Đáp án tham khảo phần Báo cáo</CardTitle>
+          <CardTitle className="t-the">Đáp án tham khảo phần Báo cáo</CardTitle>
           <CardDescription>Các hình thức báo cáo cần làm. Hiện cạnh lựa chọn của người tập ở bước 7, không tính điểm. Trường hợp nào khác thì đánh dấu riêng ở thẻ trường hợp đó.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-2 sm:grid-cols-2">
@@ -321,7 +321,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
         <Card key={th.id}>
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
             <div>
-              <CardTitle className="text-base">Trường hợp {i + 1}{th.ten && `: ${th.ten}`}</CardTitle>
+              <CardTitle className="t-the">Trường hợp {i + 1}{th.ten && `: ${th.ten}`}</CardTitle>
               <CardDescription>Mỗi lượt tập, ứng dụng bốc ngẫu nhiên một trường hợp. Các trường hợp cùng nhóm tín hiệu thì chọn nguyên nhân nào trong nhóm cũng tính đúng.</CardDescription>
             </div>
             <div className="flex gap-1">
@@ -473,7 +473,7 @@ function BangKiemTra({ n, set, pb, onPhanBiet }: { n: Nhap; set: SetNhap; pb: { 
     <Card>
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
         <div>
-          <CardTitle className="text-base">Bảng kiểm tra</CardTitle>
+          <CardTitle className="t-the">Bảng kiểm tra</CardTitle>
           <CardDescription>Bước 4: người tập chọn mục để kiểm tra, xem kết quả của trường hợp đang tập. Ô để trống tính là «Bình thường.». Đánh dấu «Cần kiểm tra» ở mục giúp nhận ra trường hợp đó.</CardDescription>
         </div>
         {onPhanBiet && <Button size="sm" variant="outline" disabled={pb.dang} onClick={onPhanBiet}>{pb.dang ? <Spinner className="size-4" /> : <ListChecks className="size-4" />}Kiểm tra phân biệt</Button>}
@@ -499,7 +499,7 @@ function BangKiemTra({ n, set, pb, onPhanBiet }: { n: Nhap; set: SetNhap; pb: { 
             <div className="grid gap-2 sm:grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]">
               {n.truongHop.map((th, j) => (
                 <div key={th.id} className={cn("space-y-1 rounded-md p-1.5", m.can.includes(th.id) ? "bg-[#EFF6FF] ring-1 ring-[#93C5FD]" : "bg-muted/40")}>
-                  <div className="flex items-center justify-between gap-2 text-[12.5px]">
+                  <div className="flex items-center justify-between gap-2 text-[13px]">
                     <span className="truncate font-medium" title={th.ten}>{nhanTH(j)}{th.ten && ` · ${th.ten}`}</span>
                     <label className="flex shrink-0 items-center gap-1"><Checkbox checked={m.can.includes(th.id)} onCheckedChange={(v) => doi(i, { can: bat(m.can, th.id, !!v) })} />Cần kiểm tra</label>
                   </div>
@@ -530,7 +530,7 @@ function BangHanhDong({ n, set, setTH, chuY }: { n: Nhap; set: SetNhap; setTH: (
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Bảng hành động</CardTitle>
+        <CardTitle className="t-the">Bảng hành động</CardTitle>
         <CardDescription>Ô ở cột trường hợp ghi số thứ tự của hành động trong các bước đúng; bấm ô trống để thêm vào cuối, bấm ô có số để bỏ. Sắp lại thứ tự ở thẻ từng trường hợp. Đánh dấu «Xử lý ban đầu» cho hành động làm ngay ở bước 3. Kết quả (nếu có) hiện ra khi người tập bấm nút.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">

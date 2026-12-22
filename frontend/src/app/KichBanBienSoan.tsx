@@ -183,7 +183,7 @@ export function KichBanBienSoan() {
       <Card>
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
           <div>
-            <CardTitle className="text-base">Kho kịch bản mô phỏng ({kho.length})</CardTitle>
+            <CardTitle className="t-the">Kho kịch bản mô phỏng ({kho.length})</CardTitle>
             <CardDescription>Dùng ở Đào tạo và diễn tập → Diễn tập sự cố. Kịch bản đang ẩn không hiện khi tập, vẫn xem thử được. Nhập file nhận file .json xuất từ ứng dụng, hoặc file PDF biên bản diễn tập (AI đọc và điền sẵn biểu mẫu, bạn kiểm tra rồi mới Lưu).</CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -240,7 +240,7 @@ export function KichBanBienSoan() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Cài đặt chấm điểm</CardTitle>
+          <CardTitle className="t-the">Cài đặt chấm điểm</CardTitle>
           <CardDescription>Áp dụng cho mọi kịch bản. Xử lý ban đầu + Nguyên nhân + Hành động phải bằng 100; bước Kiểm tra và thời gian làm không tính điểm. Đạt khi tổng điểm từ Mức đạt trở lên và không có lỗi nghiêm trọng (vi phạm liên động, thao tác nguy hiểm).</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-4">
