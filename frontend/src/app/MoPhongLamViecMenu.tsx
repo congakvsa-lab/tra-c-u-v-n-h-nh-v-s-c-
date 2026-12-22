@@ -7,7 +7,7 @@ import { go } from "@/shell/types"
 
 /** Mục con: thêm mô phỏng mới thì thêm một dòng (id màn hình, tên trên menu) */
 const MUC_CON: { id: string; ten: string }[] = [
-  { id: "hoc-ro-le", ten: "Rơ le" },
+  { id: "hoc-ro-le", ten: "Rơ le bảo vệ" },
 ]
 
 export function MoPhongLamViecMenu() {
