@@ -93,28 +93,28 @@ export function ThongTinVaOn({ kb, tt, kho, onChon, coNguoi, dat }: {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">
       <Card className="gap-3">
-        <CardHeader><CardTitle className="text-[15px] font-semibold text-[#1E293B]">Thông tin bài</CardTitle></CardHeader>
-        <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
+        <CardHeader><CardTitle className="t-the">Thông tin bài</CardTitle></CardHeader>
+        <CardContent className="space-y-1 text-[14px] leading-[1.6] text-[#334155]">
           {dong("Số trường hợp nguyên nhân", kb.truongHop.length)}
           {dong("Số mục kiểm tra", kb.mucKiemTra?.length ? kb.mucKiemTra.length : "Chưa có")}
           {dong("Thời gian chuẩn", `${kb.thoiGianChuan} phút`)}
           {dong("Điểm đạt", `≥ ${dat} điểm, không lỗi nghiêm trọng`)}
           {coNguoi && <>
             {dong("Tiến độ (cấp Luyện)", `Đã đạt ${daDat.length}/${kb.truongHop.length} trường hợp`)}
-            {!!chuaDat.length && !!daDat.length && <p className="text-[12.5px] font-medium text-[#64748B]">Chưa đạt: {chuaDat.map((t) => t.ten).join("; ")}</p>}
+            {!!chuaDat.length && !!daDat.length && <p className="t-phu font-medium">Chưa đạt: {chuaDat.map((t) => t.ten).join("; ")}</p>}
             {dong("Lần làm trước", x ? <>{x.tong} điểm · <span className={cn("rounded-full px-2 py-0.5 text-[13px]", x.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")}>{x.dat ? "Đạt" : "Không đạt"}</span> · {TEN_CAP[x.cap]} · {ngay(x.luc)}</> : "Chưa làm")}
-            {x?.ghiChu && <p className="rounded-md bg-[#F8FAFC] px-2 py-1 text-[13.5px]"><span className="font-semibold">Ghi chú lần trước:</span> {x.ghiChu}</p>}
+            {x?.ghiChu && <p className="rounded-md bg-[#F8FAFC] px-2 py-1 text-[13px]"><span className="font-semibold">Ghi chú lần trước:</span> {x.ghiChu}</p>}
           </>}
         </CardContent>
       </Card>
       {coNguoi && (
         <Card className="gap-3">
-          <CardHeader><CardTitle className="flex items-center gap-2 text-[15px] font-semibold text-[#1E293B]"><RotateCcw className="size-4" />Cần ôn lại ({tt.lichOn.length})</CardTitle></CardHeader>
-          <CardContent className="space-y-1 text-[14.5px] leading-[1.6] text-[#334155]">
-            {!tt.lichOn.length ? <p className="text-[12.5px] font-medium text-[#64748B]">Chưa có bài nào. Bài Luyện không đạt sẽ vào đây, hỏi lại sau 1, 3, 7 ngày; đạt 3 lần liên tiếp thì tự gỡ.</p>
+          <CardHeader><CardTitle className="t-the flex items-center gap-2"><RotateCcw className="size-4" />Cần ôn lại ({tt.lichOn.length})</CardTitle></CardHeader>
+          <CardContent className="space-y-1 text-[14px] leading-[1.6] text-[#334155]">
+            {!tt.lichOn.length ? <p className="t-phu font-medium">Chưa có bài nào. Bài Luyện không đạt sẽ vào đây, hỏi lại sau 1, 3, 7 ngày; đạt 3 lần liên tiếp thì tự gỡ.</p>
               : nhomTheoNgay(tt.lichOn, kho).map(([tieuDe, ds, gap]) => (
                 <div key={tieuDe} className="space-y-0.5">
-                  <p className={cn("pt-1 text-[12.5px] font-semibold", gap ? "text-amber-700" : "text-[#64748B]")}>{tieuDe}</p>
+                  <p className={cn("pt-1 text-[13px] font-semibold", gap ? "text-amber-700" : "text-[#64748B]")}>{tieuDe}</p>
                   {ds.map((k) => (
                     <button key={k.id} type="button" onClick={() => onChon(k.id)} className="hover:bg-muted w-full rounded-md px-2 py-1.5 text-left">{k.ten}</button>
                   ))}

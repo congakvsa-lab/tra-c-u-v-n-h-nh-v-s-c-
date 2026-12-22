@@ -125,7 +125,7 @@ function ThuocAp({ s, vN, vTD, tatF }: { s: TriSo64; vN: number | null; vTD: num
       <>
         <div className="min-w-0 whitespace-nowrap">
           <div className="flex items-center gap-1.5 text-[13px] font-semibold"><span className="size-2.5 shrink-0 rounded-full" style={{ background: mau }} />{ten}{tat && <span className="font-normal text-muted-foreground">· đang tắt</span>}</div>
-          <div className="pl-4 text-[11px] text-muted-foreground">{phu}</div>
+          <div className="t-ghichu pl-4">{phu}</div>
         </div>
         <div className="relative h-2 self-center rounded-full bg-muted">
           {pt != null && <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.min(pt, 100)}%`, background: vuot ? mau : "#CBD5E1" }} />}
@@ -310,7 +310,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
               <Checkbox checked={m.tatF} disabled={m.dangChay} onCheckedChange={(v) => { m.tatF = v === true; ve() }} />
               Tắt 64N sóng cơ bản (để thấy 59N dự phòng cắt sau {fmt(s64.t59, 0)} s)
             </label>
-            <p className="text-[11px] text-muted-foreground">Viền đỏ: cắt tổ máy · viền xám: chỉ báo động</p>
+            <p className="t-ghichu">Viền đỏ: cắt tổ máy · viền xám: chỉ báo động</p>
             {d && m.x != null && <p className="border-t pt-2 text-[13px] leading-normal text-slate-600">
                 {m.diem && <><b className="text-slate-800">Chạm đất ở {DIEM_NGOAI64.find((v) => v.id === m.diem)!.ten.replace(/^./, (c) => c.toLowerCase())}.</b> Chỗ này nối liền với đầu cực máy phát qua MC 901 đang đóng, nên rơ le thấy giống hệt chạm đất ở đầu cực (100 %). </>}<b className="text-slate-800">Chạm đất {m.x} %.</b> Trung tính H1 nối đất qua điện trở nên khi một pha chạm đất, dòng chạm đất rất nhỏ (87G không thấy) nhưng điện áp ở trung tính tăng lên đúng bằng {m.x} % điện áp pha.
                 {k?.f ? ` Mức này vượt ngưỡng 64N sóng cơ bản ${fmt(s64.uf, 0)} %` : ` Mức này dưới ngưỡng ${fmt(s64.uf, 0)} %, sóng cơ bản không phát hiện được`}{k?.n59 ? ` và ngưỡng 59N ${fmt(s64.u59, 0)} %.` : "."}
@@ -441,12 +441,12 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
 
       <Card className="gap-0 py-0">
         <CardHeader className="flex flex-row flex-wrap items-center gap-2 border-b py-3">
-          <CardTitle className="text-[15px]">Nhật ký sự kiện</CardTitle>
+          <CardTitle className="t-the">Nhật ký sự kiện</CardTitle>
           <div className="ml-2 flex flex-wrap gap-1.5">
             {NHOM_LOG.map(([kk, t]) => {
               const n = kk === "all" ? m.events.length : m.events.filter((e) => nhomEv(e) === kk).length
               return <Button key={kk} size="sm" variant={m.locLog === kk ? "default" : "outline"} className="h-7 rounded-full" onClick={() => { m.locLog = kk; ve() }}>
-                {t}<span className="ml-1 rounded-full bg-black/10 px-1.5 text-[11px]">{n}</span></Button>
+                {t}<span className="ml-1 rounded-full bg-black/10 px-1.5 text-[12px]">{n}</span></Button>
             })}
           </div>
           <div className="flex-1" />

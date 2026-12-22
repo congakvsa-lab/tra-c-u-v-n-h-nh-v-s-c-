@@ -447,12 +447,12 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
 
       <Card className="gap-0 py-0">
         <CardHeader className="flex flex-row flex-wrap items-center gap-2 border-b py-3">
-          <CardTitle className="text-[15px]">Nhật ký sự kiện</CardTitle>
+          <CardTitle className="t-the">Nhật ký sự kiện</CardTitle>
           <div className="ml-2 flex flex-wrap gap-1.5">
             {NHOM_LOG.map(([k, t]) => {
               const n = k === "all" ? m.events.length : m.events.filter((e) => nhomEv(e) === k).length
               return <Button key={k} size="sm" variant={m.locLog === k ? "default" : "outline"} className="h-7 rounded-full" onClick={() => { m.locLog = k; ve() }}>
-                {t}<span className="ml-1 rounded-full bg-black/10 px-1.5 text-[11px]">{n}</span></Button>
+                {t}<span className="ml-1 rounded-full bg-black/10 px-1.5 text-[12px]">{n}</span></Button>
             })}
           </div>
           <div className="flex-1" />
