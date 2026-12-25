@@ -476,10 +476,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C120. (GĐ22) Chỉ 27: bấm ⑤: 27 KHỞI ĐỘNG khoảng 20 ms (18,16 V, 28,6 %), CẮT khoảng 5 020 ms. Bấm ③: 27 BỊ KHÓA "0,83 V (1,3 %) dưới mức khóa 12,70 V"; khoảng 5 220 ms BỊ KHÓA "khóa chức năng 27". Tất cả bảo vệ, bấm ①: 27 KHỞI ĐỘNG khoảng 20 ms, 87G CẮT, MC 901 MỞ, 27 TRỞ VỀ "MC 901 đã mở".
 - [x] C121. (GĐ22) Bơm Tác động · 3 pha 44,40 V và Trên mức khóa 13,10 V: KHỞI ĐỘNG khoảng 20 ms, CẮT khoảng 5 020 ms, NGỪNG BƠM, TRỞ VỀ. Trên ngưỡng 44,70 V: 27 KHÔNG TÁC ĐỘNG. Dưới mức khóa 12,50 V: 27 BỊ KHÓA, không khởi động.
 - [x] C122. (GĐ22) Biên soạn → Rơ le (có PIN): sửa mức khóa 27 thành 25 %, lưu; trang 27: ① và ④ thành "27 bị khóa"; sửa lại 20 %.
-- [ ] C123. (GĐ23) Thanh chọn bảo vệ có "81" sau "27"; bấm 81: tiêu đề "Bảo vệ tần số", nút 81H / 81L, sơ đồ ghi "TU901 · áp vào 81" màu cam, có ký hiệu ⑫ (trạm 500 kV Đắk Nông) và ⑬ (lưới 220 kV).
-- [ ] C124. (GĐ23) Bấm ⑫: trang chuyển sang 81H; MC 271, 273 không mở; 81H KHỞI ĐỘNG khoảng 380 ms, CẮT khoảng 880 ms; MC 901 MỞ khoảng 940 ms; FCB MỞ và SHUT DOWN khoảng 960 ms; đường tần số lên tới khoảng 75,35 Hz; khoảng 7 s 81H BỊ KHÓA, START và TRIP trở về; đèn RJ1A, RJ1B 81H ACTION, ELECTRIC TRIP sáng.
-- [ ] C125. (GĐ23) 81H, ⑬ 51,5 Hz: KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 3 980 ms, CẮT khoảng 4 480 ms. 81L, ⑬ 47 Hz: cấp 1 KHỞI ĐỘNG khoảng 870 ms, cấp 2 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, cấp 2 CẮT khoảng 34 030 ms. 81L 49 Hz: 81L KHÔNG TÁC ĐỘNG.
-- [ ] C126. (GĐ23) Bơm 81H 51,20 Hz: KHỞI ĐỘNG, CẮT 500 ms, NGỪNG BƠM. 81H 51,18 Hz: KHÔNG TÁC ĐỘNG. 81L cấp 3 45,99 Hz: cấp 1, 2, 3 cùng khởi động, cấp 3 CẮT 500 ms. Khóa áp 45,99 Hz · 31,50 V: 81L BỊ KHÓA. Bấm ①–⑤: 81 KHÔNG TÁC ĐỘNG (①, ③, ④, ⑤ bị khóa).
+- [x] C123. (GĐ23) Thanh chọn bảo vệ có "81" sau "27"; bấm 81: tiêu đề "Bảo vệ tần số", nút 81H / 81L, sơ đồ ghi "TU901 · áp vào 81" màu cam, có ký hiệu ⑫ (trạm 500 kV Đắk Nông) và ⑬ (lưới 220 kV).
+- [x] C124. (GĐ23) Bấm ⑫: trang chuyển sang 81H; MC 271, 273 không mở; 81H KHỞI ĐỘNG khoảng 380 ms, CẮT khoảng 880 ms; MC 901 MỞ khoảng 940 ms; FCB MỞ và SHUT DOWN khoảng 960 ms; đường tần số lên tới khoảng 75,35 Hz; khoảng 7 s 81H BỊ KHÓA, START và TRIP trở về; đèn RJ1A, RJ1B 81H ACTION, ELECTRIC TRIP sáng.
+- [x] C125. (GĐ23) 81H, ⑬ 51,5 Hz: KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 3 980 ms, CẮT khoảng 4 480 ms. 81L, ⑬ 47 Hz: cấp 1 KHỞI ĐỘNG khoảng 870 ms, cấp 2 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, cấp 2 CẮT khoảng 34 030 ms. 81L 49 Hz: 81L KHÔNG TÁC ĐỘNG.
+- [x] C126. (GĐ23) Bơm 81H 51,20 Hz: KHỞI ĐỘNG, CẮT 500 ms, NGỪNG BƠM. 81H 51,18 Hz: KHÔNG TÁC ĐỘNG. 81L cấp 3 45,99 Hz: cấp 1, 2, 3 cùng khởi động, cấp 3 CẮT 500 ms. Khóa áp 45,99 Hz · 31,50 V: 81L BỊ KHÓA. Bấm ①–⑤: 81 KHÔNG TÁC ĐỘNG (①, ③, ④, ⑤ bị khóa).
 - [ ] C127. (GĐ23) Biên soạn → Rơ le (có PIN): sửa 81L cấp 1 thành 49 Hz, lưu; trang 81: ⑬ 81L 49 Hz thành "81L cắt"; sửa lại 48,5 Hz.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
