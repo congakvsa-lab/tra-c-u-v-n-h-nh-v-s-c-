@@ -260,3 +260,37 @@ def test_sua_tri_so_46_bao_loi(client, bs):
         assert r.status_code == 400, x
         assert chu in r.json()["detail"], (x, r.json())
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+def test_tri_so_59_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    assert d["qa"] == {"pct": 130.0, "ub": 15750.0, "t": 0.5}
+    assert "59" in d["nguon59"]
+
+
+def test_sua_tri_so_59(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["qa"]["pct"] = 105
+    d["nguon59"] = "  Phiếu 59 mới  "
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["qa"]["pct"] == 105.0 and m["nguon59"] == "Phiếu 59 mới"
+    # Trị số các bảo vệ khác không đổi
+    assert m["g"]["idmin"] == 0.2 and m["ns"]["tPct"] == 10.0 and m["cs"]["pct"] == 2.2
+    # Gửi bản không có phần 59 thì giữ số đã lưu
+    d2 = {k: v for k, v in m.items() if k not in ("qa", "nguon59")}
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    assert client.get("/api/hoc-ro-le/tri-so").json()["qa"]["pct"] == 105.0
+
+
+def test_sua_tri_so_59_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("t", 0, "lớn hơn 0"), ("pct", 90, "% UB"), ("pct", 250, "% UB"),
+                      ("t", 100, "giây"), ("ub", 15.75, "bằng V")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["qa"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc

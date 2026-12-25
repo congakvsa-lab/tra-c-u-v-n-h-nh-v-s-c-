@@ -1,4 +1,4 @@
-"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54), 40 (GĐ16, F61), 78 (GĐ17, F67), 64S (GĐ18, F74) và 32 (GĐ19, F79).
+"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54), 40 (GĐ16, F61), 78 (GĐ17, F67), 64S (GĐ18, F74), 32 (GĐ19, F79), 46 (GĐ20) và 59 (GĐ21, F89).
 
 Lưu trong bảng cai_dat (một khóa, dạng JSON). Mọi tính toán của trang học chạy trên trình duyệt;
 máy chủ chỉ cấp và lưu trị số."""
@@ -45,6 +45,9 @@ MAC_DINH = {
     # Bảo vệ dòng thứ tự nghịch 46: IB (A); cấp 1 báo động (% IB, s); cấp 2 cắt (% IB) theo t = (A/((I2/I2đặt)^P − C) + B)·K
     "ns": {"ib": 7331.0, "aPct": 13.0, "aT": 3.0, "tPct": 10.0, "A": 40.0, "P": 2.0, "B": 0.0, "C": 1.0, "K": 1.0},
     "nguon46": "Phiếu chỉnh định bảo vệ 46 tổ máy H1; biên bản thí nghiệm bảo vệ dòng thứ tự nghịch (TI trung tính 10000/1)",
+    # Bảo vệ quá điện áp 59: ngưỡng (% UB), điện áp định mức UB (V), thời gian trễ (s)
+    "qa": {"pct": 130.0, "ub": 15750.0, "t": 0.5},
+    "nguon59": "Phiếu chỉnh định bảo vệ 59 tổ máy H1 (cấp 1: 130 % UB, độc lập, 0,5 s); biên bản thử: tác động 82,53–82,56 V, 0,536–0,54 s",
 }
 
 
@@ -53,12 +56,12 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns", "qa"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
         if isinstance(luu.get("db"), dict):
             gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
-        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46"):
+        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46", "nguon59"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -148,6 +151,15 @@ def kiem_tra(gt: dict) -> str | None:
         return "46: số mũ P thường là 2"
     if n["ib"] < 100:
         return "46: dòng định mức ghi bằng A sơ cấp, ví dụ 7331"
+    q = gt["qa"]
+    if any(q[x] <= 0 for x in q):
+        return "59: mọi trị số phải lớn hơn 0"
+    if not 100 < q["pct"] <= 200:
+        return "59: ngưỡng ghi theo % UB, lớn hơn 100, ví dụ 130"
+    if q["t"] > 60:
+        return "59: thời gian ghi bằng giây, ví dụ 0,5"
+    if q["ub"] < 1000:
+        return "59: điện áp định mức ghi bằng V, ví dụ 15750"
     return None
 
 

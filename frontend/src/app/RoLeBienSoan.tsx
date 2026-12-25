@@ -16,6 +16,7 @@ import { layS78, type TriSo78 } from "./roLe78"
 import { layS64, type TriSo64 } from "./roLe64"
 import { layS32, tinh32, type TriSo32 } from "./roLe32"
 import { giay, layS46, tCat46, tinh46, type TriSo46 } from "./roLe46"
+import { layS59, tinh59, type TriSo59 } from "./roLe59"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -68,6 +69,10 @@ const NS: [Exclude<keyof TriSo46, "nguon" | "ti">, string, string][] = [
   ["tPct", "Cấp 2 cắt – ngưỡng", "% IB"], ["A", "Hệ số A", ""], ["P", "Số mũ P", ""], ["B", "Hệ số B", ""], ["C", "Hệ số C", ""], ["K", "Hệ số K", ""],
 ]
 
+const QA: [Exclude<keyof TriSo59, "nguon">, string, string][] = [
+  ["pct", "Ngưỡng tác động", "% UB"], ["ub", "Điện áp định mức UB", "V"], ["t", "Thời gian trễ", "s"],
+]
+
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
   for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
@@ -91,6 +96,9 @@ function sangChu(ts: TriSo): Chu {
   const s46 = layS46(ts)
   for (const [k] of NS) c[`ns.${k}`] = vn(s46[k])
   c.nguon46 = s46.nguon
+  const s59 = layS59(ts)
+  for (const [k] of QA) c[`qa.${k}`] = vn(s59[k])
+  c.nguon59 = s59.nguon
   return c
 }
 
@@ -132,9 +140,11 @@ export function RoLeBienSoan() {
       nguon32: (c.nguon32 ?? "").trim(),
       ns: Object.fromEntries(NS.map(([k]) => [k, so(`ns.${k}`)])),
       nguon46: (c.nguon46 ?? "").trim(),
+      qa: Object.fromEntries(QA.map(([k]) => [k, so(`qa.${k}`)])),
+      nguon59: (c.nguon59 ?? "").trim(),
       ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...Object.values(body.qa), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -340,6 +350,32 @@ export function RoLeBienSoan() {
           <label className="block max-w-2xl space-y-1 text-[13px]">
             <span>Nguồn số liệu 46</span>
             <Textarea rows={2} value={c.nguon46 ?? ""} onChange={(e) => setC({ ...c, nguon46: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="t-the">Trị số bảo vệ quá điện áp 59 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "59": đồ thị điện áp theo thời gian, tình huống ⑪ và bơm thử. Một cấp, thời gian độc lập; áp lấy TU901 (TU9H1) 15750/100 V.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {QA.map(([k, t, hau]) => (
+              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                <span>{t}</span>
+                {o(`qa.${k}`, hau)}
+              </label>
+            ))}
+          </div>
+          {(() => {
+            if (QA.some(([k]) => Number.isNaN(so(`qa.${k}`)))) return null
+            const v = { ...layS59(goc), ...Object.fromEntries(QA.map(([k]) => [k, so(`qa.${k}`)])) } as TriSo59
+            const r = tinh59(v)
+            return <p className="text-[12px] text-muted-foreground">Ngưỡng cắt {vn(r.vTrip)} V thứ cấp (pha) · {vn(Math.round(r.kvTrip * 100) / 100)} kV sơ cấp (dây) · cắt sau {vn(v.t)} s</p>
+          })()}
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 59</span>
+            <Textarea rows={2} value={c.nguon59 ?? ""} onChange={(e) => setC({ ...c, nguon59: e.target.value })} />
           </label>
         </CardContent>
       </Card>
