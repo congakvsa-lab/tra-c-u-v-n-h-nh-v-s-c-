@@ -148,6 +148,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F102. **Ngắn mạch ①–⑤**: 81 KHÔNG TÁC ĐỘNG (tần số giữ 50 Hz trong lúc sự cố); ①, ③, ④, ⑤ áp đầu cực dưới 50 % UB (23,3 / 1,3 / 22,6 / 28,6 %) nên 81 còn bị khóa; ② không tác động. Chế độ Chỉ 81 / Tất cả bảo vệ như F94 (87, bảo vệ đường dây, 21 như các trang trước).
 - F103. **Bơm thử** kiểu hợp bộ: bơm 3 pha áp pha (V, mặc định 63,50 V) và tần số (Hz), kèm dòng giả lập tải (TI trung tính, pha A 0,1 A như biên bản). Điểm mẫu: **81H 51,20 Hz** (cắt 0,5 s), **81H 51,18 Hz** (không tác động), **81L cấp 1 48,49 Hz** (cắt 60 s), **81L cấp 2 47,49 Hz** (cắt 30 s), **81L cấp 3 45,99 Hz** (cắt 0,5 s), **Khóa áp 45,99 Hz · 31,50 V** (bị khóa); 81L tác động khi f nhỏ hơn ngưỡng nên điểm bơm thấp hơn ngưỡng 0,01 Hz (biên bản đo 48,498 Hz). Thanh tiến độ từng cấp. Không tác động thì hợp bộ vẫn bơm đến khi bấm dừng; cắt thì tự ngừng bơm. Thẻ **Tín hiệu** như 59 (đèn 81H và 81L riêng). Thẻ **Trị số**: bảng 81H, 81L (ngưỡng, thời gian từng cấp), mức khóa, phiếu cũ 81H (51,5 Hz / 180 s, 52 Hz / 30 s, 54 Hz / 0,5 s) để tham khảo, biên bản thử (81H 54 Hz đo 0,68 s; 81L 48,498 / 47,498 / 45,998 Hz, 60,16 / 30,18 / 0,676 s; khóa đo 32,1–33,3 V).
 - F104. Biên soạn → Rơ le có thêm phần 81: UB (V), mức khóa (% UB), 81H và 81L mỗi cấp ngưỡng (Hz) và thời gian (s), nguồn. Trang mô phỏng lấy số từ đây.
+- (GĐ23, người dùng xác nhận 25/12/2026) Ngắn mạch ①, ③, ④, ⑤: áp đầu cực dưới 50 % UB nên 81 bị khóa (đúng). ⑫: sau khi FCB mở, áp giảm theo hằng số 6 s nhân tốc độ, khoảng 7 s 81H bị khóa và trở về (chấp nhận được); thời gian cắt 0,1 s của 87B trạm Đắk Nông là minh họa. 81 trở về ngay khi tần số về lại (đúng; phiếu không ghi mức trở về). Dạng dao động tần số ở ⑬ là minh họa.
 
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
@@ -269,7 +270,6 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
-- (GĐ23) Tình huống ⑫: 87B trạm Đắk Nông cắt sau 0,1 s là minh họa. Sau khi FCB mở, áp giảm theo hằng số T'd0 = 6 s (giả định như trang 40) nhân tốc độ. Tình huống ⑬: dạng dao động tần số là minh họa. 81 trở về ngay khi tần số về lại (phiếu không ghi mức trở về).
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
