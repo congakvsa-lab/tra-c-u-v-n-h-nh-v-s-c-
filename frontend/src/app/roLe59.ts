@@ -76,8 +76,20 @@ export function ap59(t: number, avr: boolean, tCatFcb: number | null = null) {
   if (tCatFcb != null && t > tCatFcb) { const u0 = ap59(tCatFcb, avr); u = u0 * Math.exp(-(t - tCatFcb) / 0.8) }
   return u
 }
-/** Thời điểm áp vượt ngưỡng lần đầu (s), null nếu không vượt trong 20 s */
+/* ---------- Tình huống ⑪ sự cố ngoài đường dây 220 kV (t = 0 lúc ngắn mạch) ----------
+ * BV đường dây cắt sau 100 ms, MC 271, 273 mở sau 165 ms: tổ máy đang phát 170 MW bị tách khỏi lưới (sa thải phụ tải).
+ * Trong lúc ngắn mạch áp đầu cực sụt (giả định 75 %); từ lúc tách lưới dùng diễn biến sa thải ở trên. */
+export const T_TACH = 0.165
+export const AP_NGAN_MACH = 75
+export function tocDo11(t: number) { return tocDo59(t - T_TACH) }
+export function ap11(t: number, avr: boolean, tCatFcb: number | null = null): number {
+  if (tCatFcb != null && t > tCatFcb) return ap11(tCatFcb, avr) * Math.exp(-(t - tCatFcb) / 0.8)
+  if (t <= 0) return 100
+  if (t < T_TACH) return AP_NGAN_MACH
+  return ap59(t - T_TACH, avr)
+}
+/** Thời điểm áp vượt ngưỡng lần đầu trong ⑪ (s, tính từ lúc ngắn mạch), null nếu không vượt trong 20 s */
 export function tVuot59(s: TriSo59, avr: boolean) {
-  for (let t = 0; t <= SA_THAI.tKetThuc; t += 0.005) if (ap59(t, avr) >= s.pct) return Math.round(t * 1000) / 1000
+  for (let t = 0; t <= SA_THAI.tKetThuc; t += 0.005) if (ap11(t, avr) >= s.pct) return Math.round(t * 1000) / 1000
   return null
 }
