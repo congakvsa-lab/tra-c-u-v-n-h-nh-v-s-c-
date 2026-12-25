@@ -10,6 +10,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { CAT21, DIEM_BB, LAMPS21, T_XOA_DZ, Z_SC, Z_TAI, donVi21, vung21, type DV21, type DonVi21, type TriSo21 } from "./roLe21"
 import { SoDo } from "./HocRoLeHinh"
@@ -377,8 +378,8 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                     </label>
                   ))}
                   <div className="ml-auto flex gap-2">
-                    {m.dangBom && <Button size="sm" variant="outline" onClick={thoi}>{m.fault ? "Xóa sự cố" : "Thôi"}</Button>}
-                    <Button size="sm" disabled={m.dangBom || m.I <= 0} onClick={bom}>Bơm</Button>
+                    {m.dangBom && m.fault && <Button size="sm" variant="outline" onClick={thoi}>Xóa sự cố</Button>}
+                    <NutBom size="sm" dang={m.dangBom && !m.fault} disabled={m.dangBom || m.I <= 0} onBom={bom} onDung={thoi} />
                   </div>
                 </div>
                 {(() => {

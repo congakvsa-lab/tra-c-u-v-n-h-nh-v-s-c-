@@ -13,6 +13,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import { NutBom } from "./nutBom"
 import { api } from "./api"
 import {
   BV, CAT, FAULTS, LAMPS, NHAN_SO, TENMC, TMO, T_RELAY, T_UNR, donVi, fmt, judge, tinhSuCo, dongSuCo,
@@ -375,8 +376,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
                         ))}
                       </div>
                       <div className="ml-auto flex shrink-0 gap-2">
-                        {m.dangBom && <Button size="sm" variant="outline" onClick={() => { m.dangBom = false; m.diem = null; ve() }}>Thôi</Button>}
-                        <Button size="sm" onClick={() => { m.dangBom = true; chayBom(true); bom() }}>Bơm dòng</Button>
+                        <NutBom size="sm" nhan="Bơm dòng" dang={m.dangBom} onBom={() => { m.dangBom = true; chayBom(true); bom() }} onDung={() => { m.dangBom = false; m.diem = null; ve() }} />
                       </div>
                     </div>
                   </>

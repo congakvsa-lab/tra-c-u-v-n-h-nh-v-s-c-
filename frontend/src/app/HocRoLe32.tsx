@@ -10,6 +10,7 @@ import { Slider } from "@/components/ui/slider"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
 import { LAMPS32, NGUOC9, T_GIAM, TAI32, dat32, donVi32, pq8, tQua8, tinh32, type DV32, type DonVi32, type TriSo32 } from "./roLe32"
@@ -220,8 +221,9 @@ export function Trang32({ ts, s21, s32, onDoiBV, tatCa, onTatCa }: {
     const pq = pqBom()
     moi(); m.sc = null; m.pq = pq; m.t0 = DH.bayGio()
     ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (d) => `Bơm 3 pha I = ${fmt(m.I, 3)} A ∠0°, U = ${fmt(m.U, 3)} V ∠${m.goc}° → P = 3·U·I·cos φ = ${fmt(vaBom().p, 3)} VA (${d.P(pq.p)})`, 0)
-    if (biKhoa()) { ghi("32", "KHÔNG TÁC ĐỘNG", "grey", `Bị khóa: ${m.I < c.iKhoa ? `dòng ${fmt(m.I, 3)} A < ${fmt(c.iKhoa, 4)} A` : `áp ${fmt(m.U, 2)} V < ${fmt(c.uKhoa, 2)} V`} (${s32.khoa} % định mức)`, 5); return }
-    if (!dat32(s32, -pq.p)) { ghi("32", "KHÔNG TÁC ĐỘNG", "grey", `Công suất ngược ${fmt(Math.max(0, -vaBom().p), 3)} VA nhỏ hơn ngưỡng ${fmt(c.vaTrip, 2)} VA`, 5); return }
+    // không tác động thì hợp bộ vẫn bơm cho đến khi người học bấm dừng
+    if (biKhoa()) { m.dangChay = true; ghi("32", "KHÔNG TÁC ĐỘNG", "grey", `Bị khóa: ${m.I < c.iKhoa ? `dòng ${fmt(m.I, 3)} A < ${fmt(c.iKhoa, 4)} A` : `áp ${fmt(m.U, 2)} V < ${fmt(c.uKhoa, 2)} V`} (${s32.khoa} % định mức)`, 5); return }
+    if (!dat32(s32, -pq.p)) { m.dangChay = true; ghi("32", "KHÔNG TÁC ĐỘNG", "grey", `Công suất ngược ${fmt(Math.max(0, -vaBom().p), 3)} VA nhỏ hơn ngưỡng ${fmt(c.vaTrip, 2)} VA`, 5); return }
     m.dangChay = true; m.vao = 5
     ghi("32", "KHỞI ĐỘNG", "amber", "Đạt ngưỡng công suất ngược, bắt đầu đếm thời gian", 5)
     dongHo.current = DH.lap(ve, 100)
@@ -371,8 +373,8 @@ export function Trang32({ ts, s21, s32, onDoiBV, tatCa, onTatCa }: {
                     </label>
                   ))}
                   <div className="ml-auto flex gap-2">
-                    {m.dangChay && <Button size="sm" variant="outline" onClick={thoi}>{m.sc ? "Mở lại cánh hướng" : "Thôi"}</Button>}
-                    <Button size="sm" disabled={m.dangChay || m.I <= 0} onClick={bom}>Bơm</Button>
+                    {m.dangChay && m.sc && <Button size="sm" variant="outline" onClick={thoi}>Mở lại cánh hướng</Button>}
+                    <NutBom size="sm" dang={m.dangChay && !m.sc} disabled={m.dangChay || m.I <= 0} onBom={bom} onDung={thoi} />
                   </div>
                 </div>
                 <p className="t-ghichu">P = 3 × U × I × cos(góc) = <span className="font-mono">{fmt(vaBom().p, 3)} VA</span>

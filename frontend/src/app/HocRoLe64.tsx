@@ -10,6 +10,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import { NutBom } from "./nutBom"
 import { BV, TENMC, donVi, fmt, type TriSo } from "./roLe87"
 import { DIEM_BB64, DIEM_NGOAI64, LAMPS64, VI_TRI_MAU, type DiemNgoai64, doLuong64, vungPhu64, xet64, type TriSo64 } from "./roLe64"
 import { NutCheDo } from "./HocRoLe21"
@@ -219,19 +220,19 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
       const u0 = (m.uTD / s64.ubTD) * 100; m.bom = { u0, u3n: 0, u3t: 0, gocT: 180 }
       ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Bơm ${fmt(m.uTD, 2)} V vào cuộn tam giác hở (59N) = ${fmt(u0, 1)} % điện áp pha`, 0)
       if (u0 >= s64.u59) { ghi("59N", "KHỞI ĐỘNG", "amber", `≥ ${fmt((s64.u59 / 100) * s64.ubTD, 2)} V`, 5); cat("59N", s64.t59 * 1000, [], true) }
-      else { ghi("59N", "KHÔNG TÁC ĐỘNG", "grey", `Dưới ngưỡng ${fmt((s64.u59 / 100) * s64.ubTD, 2)} V`, 5); m.dangChay = false }
+      else { ghi("59N", "KHÔNG TÁC ĐỘNG", "grey", `Dưới ngưỡng ${fmt((s64.u59 / 100) * s64.ubTD, 2)} V`, 5) }
     } else if (m.loai === "f") {
       const u0 = (m.uN / s64.ubN) * 100; m.bom = { u0, u3n: 0, u3t: 0, gocT: 180 }
       ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Bơm ${fmt(m.uN, 2)} V vào TU trung tính (sóng cơ bản) = ${fmt(u0, 1)} % điện áp pha`, 0)
       if (u0 >= s64.uf) { ghi("64N", "KHỞI ĐỘNG", "amber", `≥ ${fmt((s64.uf / 100) * s64.ubN, 3)} V`, 5); cat("64N", s64.tf * 1000, [], true) }
-      else { ghi("64N", "KHÔNG TÁC ĐỘNG", "grey", `Dưới ngưỡng ${fmt((s64.uf / 100) * s64.ubN, 3)} V`, 5); m.dangChay = false }
+      else { ghi("64N", "KHÔNG TÁC ĐỘNG", "grey", `Dưới ngưỡng ${fmt((s64.uf / 100) * s64.ubN, 3)} V`, 5) }
     } else {
       const u3n = (m.u3n / s64.ubN) * 100, u3t = (m.u3t / s64.ubT3) * 100
       m.bom = { u0: 0, u3n, u3t, gocT: m.gocT }
       const k = xet64(s64, { u0: 0, u3n, u3t, gocT: m.gocT })
       ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Bơm hài bậc 3: U3N ${fmt(m.u3n, 3)} V ∠0° (${fmt(u3n, 2)} %), U3T ${fmt(m.u3t, 2)} V ∠${m.gocT}° (${fmt(u3t, 2)} %)`, 0)
-      if (k.khoa) { ghi("64N hài bậc 3", "BỊ KHÓA", "grey", `U3T ${fmt(m.u3t, 2)} V < ${fmt((s64.ut3blk / 100) * s64.ubT3, 3)} V (${fmt(s64.ut3blk, 0)} %)`, 5); m.dangChay = false; return }
-      if (!k.h3) { ghi("64N hài bậc 3", "KHÔNG TÁC ĐỘNG", "grey", `|U3N + U3T| = ${fmt(k.tong, 2)} % < Beta × |U3N| = ${fmt(s64.beta * u3n, 2)} %`, 5); m.dangChay = false; return }
+      if (k.khoa) { ghi("64N hài bậc 3", "BỊ KHÓA", "grey", `U3T ${fmt(m.u3t, 2)} V < ${fmt((s64.ut3blk / 100) * s64.ubT3, 3)} V (${fmt(s64.ut3blk, 0)} %)`, 5); return }
+      if (!k.h3) { ghi("64N hài bậc 3", "KHÔNG TÁC ĐỘNG", "grey", `|U3N + U3T| = ${fmt(k.tong, 2)} % < Beta × |U3N| = ${fmt(s64.beta * u3n, 2)} %`, 5); return }
       ghi("64N hài bậc 3", "KHỞI ĐỘNG", "amber", `|U3N + U3T| = ${fmt(k.tong, 2)} % ≥ Beta × |U3N| = ${fmt(s64.beta * u3n, 2)} %`, 5)
       henLuc(s64.t3 * 1000, () => { ghi("64N hài bậc 3", "BÁO ALARM", "amber", "Chỉ báo, không cắt", s64.t3 * 1000); m.lampsOn.add("AL"); m.lampsOn.add("COI") })
       ketThuc(s64.t3 * 1000 + 20, "Thử xong phần hài bậc 3")
@@ -383,8 +384,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                   <div className="min-w-0 space-y-1">
                     <span className="block truncate text-center text-[13px] text-muted-foreground">{m.dangChay && m.bom ? "Đang bơm" : "Chưa bơm"}</span>
                     <div className="flex gap-2">
-                      {m.dangChay && m.bom && <Button variant="outline" className="h-9 flex-1" onClick={thoi}>Thôi</Button>}
-                      <Button className="h-9 flex-1" disabled={m.dangChay} onClick={bom}>Bơm</Button>
+                      <NutBom className="h-9 flex-1" dang={m.dangChay && !!m.bom} disabled={m.dangChay} onBom={bom} onDung={thoi} />
                     </div>
                   </div>
                 </div>

@@ -10,6 +10,7 @@ import { Slider } from "@/components/ui/slider"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, Z_TAI, vung21, type TriSo21 } from "./roLe21"
 import { DiemTai, type CheDoTai } from "./diemTai"
@@ -233,7 +234,8 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
     const z = zBom(); if (!z) return
     moi(); m.sc = null; m.z = z; m.t0 = DH.bayGio()
     ghi("Hợp bộ thí nghiệm", "BƠM", "blue", (d) => `Bơm 3 pha I = ${fmt(m.I, 2)} A, U = ${fmt(m.U, 2)} V, góc ${m.goc}° → |Z| = ${d.D(z.m)}`, 0)
-    if (!trong40(s40, z)) { ghi("40", "KHÔNG TÁC ĐỘNG", "grey", "Điểm tổng trở nằm ngoài vòng tròn", 5); return }
+    // không tác động thì hợp bộ vẫn bơm cho đến khi người học bấm dừng
+    if (!trong40(s40, z)) { m.dangChay = true; ghi("40", "KHÔNG TÁC ĐỘNG", "grey", "Điểm tổng trở nằm ngoài vòng tròn", 5); return }
     m.dangChay = true; m.vao = 5
     ghi("40", "KHỞI ĐỘNG", "amber", "Trong vòng tròn, bắt đầu đếm thời gian", 5)
     dongHo.current = DH.lap(ve, 100)
@@ -365,8 +367,8 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
                     </label>
                   ))}
                   <div className="ml-auto flex gap-2">
-                    {m.dangChay && <Button size="sm" variant="outline" onClick={thoi}>{m.sc ? "Khôi phục kích từ" : "Thôi"}</Button>}
-                    <Button size="sm" disabled={m.dangChay || m.I <= 0} onClick={bom}>Bơm</Button>
+                    {m.dangChay && m.sc && <Button size="sm" variant="outline" onClick={thoi}>Khôi phục kích từ</Button>}
+                    <NutBom size="sm" dang={m.dangChay && !m.sc} disabled={m.dangChay || m.I <= 0} onBom={bom} onDung={thoi} />
                   </div>
                 </div>
                 {(() => {

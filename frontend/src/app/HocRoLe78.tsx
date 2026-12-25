@@ -11,6 +11,7 @@ import { Slider } from "@/components/ui/slider"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, Z_TAI, vung21, type TriSo21 } from "./roLe21"
 import { DiemTai, type CheDoTai } from "./diemTai"
@@ -519,8 +520,8 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                     <div className="min-w-0 space-y-1">
                       <span className="block truncate text-center text-[13px] text-muted-foreground">{m.dangChay && !m.sc ? "Đang bơm" : "Chưa bơm"}</span>
                       <div className="flex gap-2">
-                        {m.dangChay && <Button variant="outline" className="h-9 flex-1" onClick={thoi}>{m.sc ? "Dừng" : "Thôi"}</Button>}
-                        <Button className="h-9 flex-1" disabled={m.dangChay} onClick={bom}>Bơm</Button>
+                        {m.dangChay && m.sc && <Button variant="outline" className="h-9 flex-1" onClick={thoi}>Dừng</Button>}
+                        <NutBom className="h-9 flex-1" dang={m.dangChay && !m.sc} disabled={m.dangChay} onBom={bom} onDung={thoi} />
                       </div>
                       {m.dangChay && !m.sc && <>
                         <span className="block truncate text-center font-mono text-[11px] leading-snug text-muted-foreground tabular-nums">δ {Math.round(m.dd)}° · I 1,00 A</span>
