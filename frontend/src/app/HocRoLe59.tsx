@@ -103,7 +103,6 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
   const henCat = useRef<number | null>(null)
   const dungPhat = () => { hen.current.forEach(DH.huy); hen.current = []; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
   useEffect(() => () => { dungPhat(); DH.datTocDo(1) }, [])
-  const doiToc = (x: number) => { m.toc = x; DH.datTocDo(x); ve() }
   const dv = donVi59(m.dv, s59)
   const dvA = donVi("so", ts)
   const S87 = { g: ts.g, t: ts.t }
@@ -329,15 +328,6 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                   {m.cat ? "Đã cắt" : uNay >= s59.pct ? "Vượt ngưỡng" : "Dưới ngưỡng"}</Badge>}
                 {uNay != null && <span className="tabular-nums">U <span className="font-mono">{dv.U(uNay)}</span> · <span className="font-mono">{fmt(uNay, 1)} %</span>
                   {la11 && <> · tốc độ <span className="font-mono">{fmt(tocDo11(m.troi), 1)} %</span> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>}
-                <div className="ml-auto flex items-center gap-2">
-                  <span className="text-[13px] text-muted-foreground">Tốc độ xem</span>
-                  <div className="inline-flex overflow-hidden rounded-lg border">
-                    {([[1, "Thời gian thật"], [10, "Tua nhanh ×10"]] as const).map(([k, t]) => (
-                      <button key={k} type="button" onClick={() => doiToc(k)}
-                        className={cn("whitespace-nowrap px-3 py-1 text-[13px] not-first:border-l", m.toc === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
-                    ))}
-                  </div>
-                </div>
               </div>
               <DoThi59 s={s59} dv={dv} tMax={tMax} ap={apVe} toc={la11 ? tocDo11 : null} troi={troi} xem={xemTruoc}
                 onKeo={(pct) => { if (m.dangChay || la11) return; m.sc = null; m.V = Math.round(((pct * c.uDm) / 100) * 100) / 100; lamLai() }} />
