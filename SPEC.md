@@ -480,7 +480,7 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C124. (GĐ23) Bấm ⑫: trang chuyển sang 81H; MC 271, 273 không mở; 81H KHỞI ĐỘNG khoảng 380 ms, CẮT khoảng 880 ms; MC 901 MỞ khoảng 940 ms; FCB MỞ và SHUT DOWN khoảng 960 ms; đường tần số lên tới khoảng 75,35 Hz; khoảng 7 s 81H BỊ KHÓA, START và TRIP trở về; đèn RJ1A, RJ1B 81H ACTION, ELECTRIC TRIP sáng.
 - [x] C125. (GĐ23) 81H, ⑬ 51,5 Hz: KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 3 980 ms, CẮT khoảng 4 480 ms. 81L, ⑬ 47 Hz: cấp 1 KHỞI ĐỘNG khoảng 870 ms, cấp 2 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, cấp 2 CẮT khoảng 34 030 ms. 81L 49 Hz: 81L KHÔNG TÁC ĐỘNG.
 - [x] C126. (GĐ23) Bơm 81H 51,20 Hz: KHỞI ĐỘNG, CẮT 500 ms, NGỪNG BƠM. 81H 51,18 Hz: KHÔNG TÁC ĐỘNG. 81L cấp 3 45,99 Hz: cấp 1, 2, 3 cùng khởi động, cấp 3 CẮT 500 ms. Khóa áp 45,99 Hz · 31,50 V: 81L BỊ KHÓA. Bấm ①–⑤: 81 KHÔNG TÁC ĐỘNG (①, ③, ④, ⑤ bị khóa).
-- [ ] C127. (GĐ23) Biên soạn → Rơ le (có PIN): sửa 81L cấp 1 thành 49 Hz, lưu; trang 81: ⑬ 81L kéo tần số thấp nhất 48,80 Hz thành "81L cấp 1 cắt ~64 s" (với 48,5 Hz thì "81L không cắt"); sửa lại 48,5 Hz. (Sửa 25/12/2026: bản trước ghi kéo 49 Hz là sai, vì dao động chỉ chạm sát 49,02 Hz và cấp 1 cần dưới ngưỡng liền 60 s.)
+- [x] C127. (GĐ23) Biên soạn → Rơ le (có PIN): sửa 81L cấp 1 thành 49 Hz, lưu; trang 81: ⑬ 81L kéo tần số thấp nhất 48,80 Hz thành "81L cấp 1 cắt ~64 s" (với 48,5 Hz thì "81L không cắt"); sửa lại 48,5 Hz. (Sửa 25/12/2026: bản trước ghi kéo 49 Hz là sai, vì dao động chỉ chạm sát 49,02 Hz và cấp 1 cần dưới ngưỡng liền 60 s.)
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
