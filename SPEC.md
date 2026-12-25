@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -150,6 +150,17 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F104. Biên soạn → Rơ le có thêm phần 81: UB (V), mức khóa (% UB), 81H và 81L mỗi cấp ngưỡng (Hz) và thời gian (s), nguồn. Trang mô phỏng lấy số từ đây.
 - (GĐ23, người dùng xác nhận 25/12/2026) Ngắn mạch ①, ③, ④, ⑤: áp đầu cực dưới 50 % UB nên 81 bị khóa (đúng). ⑫: sau khi FCB mở, áp giảm theo hằng số 6 s nhân tốc độ, khoảng 7 s 81H bị khóa và trở về (chấp nhận được); thời gian cắt 0,1 s của 87B trạm Đắk Nông là minh họa. 81 trở về ngay khi tần số về lại (đúng; phiếu không ghi mức trở về). Dạng dao động tần số ở ⑬ là minh họa.
 
+### Bảo vệ quá kích từ 24G (GĐ24 – Đồng Nai 4, số liệu người dùng cung cấp 25/12/2026)
+
+- F105. Thanh chọn bảo vệ có nút **24G** ("24G · Quá kích từ (V/Hz)") sau 81. Chọn 24G: tiêu đề "Bảo vệ quá kích từ"; sơ đồ ghi "TU901 · áp vào 24G" (tô cam), TI trung tính không tô; ký hiệu **14** cạnh máy phát H1 và **⑮** trên lưới 220 kV, bấm được. Trang có nút tốc độ riêng **Thời gian thật / ×10 / ×60** (người dùng chọn 25/12/2026) và nút Tạm dừng.
+- F106. Thẻ **Đặc tính** có hai đồ thị. (1) **V/Hz (%) theo thời gian**: V/Hz = (U/UB) : (f/50) × 100 %; đường ngưỡng **110 %** (cấp 1) và **140 %** (cấp 2 tức thời); dải **CẤP 1** (lớp vàng "24G ALARM"), **CẤP 2**, **TRIP**; ở ⑮ có thêm nét đứt xám là áp U (%). Bơm thử thì kéo được trên đồ thị để đổi áp. (2) **Đặc tuyến cấp 2** (thời gian theo thang log): các điểm 110 % 7200 s, 116 % 3600 s, 122 % 1800 s, 128 % 900 s, 134 % 450 s, 140 % 225 s nối thẳng, **cắt ngang ở tMax 1000 s** (phẳng từ 110 % tới khoảng 127,3 %), từ **140 %** trở lên **tMin 0,5 s**; chấm vàng ở V/Hz hiện tại kèm "đã đếm … %".
+- F107. Logic 24G: **cấp 1** V/Hz ≥ 110 % giữ **5 s** (độc lập) thì báo **"24G ALARM"** và giảm kích từ (không cắt). **Cấp 2** khởi động khi V/Hz ≥ 110 %, cộng dồn thời gian theo đặc tuyến F106 (mỗi khoảng thời gian cộng phần trăm = khoảng đó : thời gian cắt ở V/Hz lúc đó), đủ 100 % thì **CẮT**: MC 901 mở +60 ms, FCB mở +80 ms, **không dừng máy**; đèn U1(2) RJ1A 24G ACTION, U1(2) RJ1B 24G ACTION, GCB TRIP, FIELD CB TRIP, CÒI. V/Hz về dưới 110 % thì trở về ngay và xóa phần đã đếm. Sau khi FCB mở, áp giảm theo hằng số 6 s.
+- F108. Tình huống **14 AVR hỏng, kích từ tăng lúc không tải** (MC 901 mở, 50 Hz): áp tăng dần (hằng số 3 s) tới mức chọn bằng thanh kéo **"Áp lên tới" 105–150 %** (mặc định **130 %**); công tắc **AVR không đáp ứng / AVR đáp ứng**. 130 %, AVR không đáp ứng: KHỞI ĐỘNG khoảng **1,22 s**, **24G ALARM khoảng 6,22 s**, áp giữ 130 %, **CẮT khoảng 753,5 s (12,6 phút)**, MC 901 đã mở, FCB mở, rồi trở về. 130 %, AVR đáp ứng: sau báo động áp giảm về 105 %, **trở về khoảng 9,33 s**, không cắt. 145 %: cắt khoảng 7,1 s. Danh sách ghi trước kết quả theo mức đang chọn.
+- F109. Tình huống **⑮ Dao động lưới: áp lên, tần số xuống** (MC 271, 273, 901 đều đóng, tổ máy đang phát, không ngắn mạch): dao động không đều trong **60 s** (dạng như ⑪ của 59), áp tăng và tần số giảm cùng lúc nên V/Hz tăng mạnh hơn áp; AVR đáp ứng (giảm áp 6 % sau báo động). Thanh kéo **"V/Hz lớn nhất" 105–150 %** (mặc định **145 %**). 145 %: KHỞI ĐỘNG rồi TRỞ VỀ 3 lần (khoảng 0,45 s, 2,35 s, 4,23 s), lần thứ tư khởi động khoảng 6,12 s, **CẮT khoảng 9,30 s** (V/Hz vượt 140 %). 130 %: 24G ALARM khoảng 11,3 s, không cắt. Ở chế độ Tất cả bảo vệ: 145 % thì **59 cắt trước khoảng 9,21 s**, 24G trở về.
+- F110. **Ngắn mạch ①–⑤**: 24G KHÔNG TÁC ĐỘNG (áp sụt, V/Hz dưới 110 %). Chế độ Chỉ 24G / Tất cả bảo vệ như F94.
+- F111. **Bơm thử** kiểu hợp bộ: bơm 3 pha áp pha (V) và tần số (Hz). Điểm mẫu: **Cấp 1 110 % · 69,86 V** (24G ALARM 5 s, cấp 2 đếm theo tMax 1000 s), **109 % · 69,22 V** (không tác động), **128 % · 81,29 V** (cắt 900 s), **137 % · 87,00 V** (cắt khoảng 338 s), **141 % · 89,50 V** (cắt 0,5 s), **45 Hz · 63,50 V** (V/Hz 111,1 %, cấp 1 báo động). Không tác động thì hợp bộ vẫn bơm đến khi bấm dừng; cắt thì tự ngừng bơm. Thẻ **Tín hiệu** (đèn 24G ALARM, RJ1A, RJ1B, GCB TRIP, FIELD CB TRIP, CÒI). Thẻ **Trị số**: bảng cấp 1, cấp 2, bảng điểm đặc tuyến; phiếu cũ (108 %, tMax 1800 s, 7 s ở 140 %) và biên bản thử (cấp 1 69,2 V 5,031 s; 87 V 340 s; 89,5 V 7,022 s) để tham khảo.
+- F112. Biên soạn → Rơ le có thêm phần 24G: UB (V), cấp 1 ngưỡng (%) và thời gian (s), cấp 2 ngưỡng đầu và ngưỡng tức thời (%), sáu điểm đặc tuyến (s), tMin, tMax (s), nguồn. Trang mô phỏng lấy số từ đây.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -217,6 +228,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Trị số rơ le 46 (GĐ20) | IB 7331 A; cấp 1 báo động 13 % IB, 3 s; cấp 2 cắt 10 % IB, A 40, P 2, B 0, C 1, K 1; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 59 (GĐ21) | UB 15750 V; ngưỡng 130 % UB; thời gian 0,5 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 | Trị số rơ le 81 (GĐ23) | UB 15750 V; mức khóa 50 % UB; 81H cấp 1–3: 51,2 Hz / 0,5 s (phiếu A0); 81L cấp 1–3: 48,5 Hz / 60 s, 47,5 Hz / 30 s, 46 Hz / 0,5 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
+| Trị số rơ le 24G (GĐ24) | UB 15750 V; cấp 1 110 % / 5 s (báo động); cấp 2 110 → 140 %, điểm 7200 / 3600 / 1800 / 900 / 450 / 225 s, tMin 0,5 s, tMax 1000 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
 | Trị số rơ le 27 (GĐ22) | UB 15750 V; ngưỡng 70 % UB; thời gian 5 s; mức khóa 20 % UB; IntBlkStVal1 10 % UB; tBlkUV1 5,2 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
@@ -270,6 +282,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ24) Tình huống 14: áp tăng theo hằng số 3 s và AVR đáp ứng đưa áp về 105 % (hằng số 2 s) là giả định. Tình huống ⑮: dạng dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm; AVR giảm áp 6 % là giả định. Đặc tuyến cấp 2 dùng sáu điểm của phiếu cũ nối thẳng, cắt ở tMax 1000 s (phiếu mới không ghi điểm).
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
@@ -481,6 +494,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C125. (GĐ23) 81H, ⑬ 51,5 Hz: KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 3 980 ms, CẮT khoảng 4 480 ms. 81L, ⑬ 47 Hz: cấp 1 KHỞI ĐỘNG khoảng 870 ms, cấp 2 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, cấp 2 CẮT khoảng 34 030 ms. 81L 49 Hz: 81L KHÔNG TÁC ĐỘNG.
 - [x] C126. (GĐ23) Bơm 81H 51,20 Hz: KHỞI ĐỘNG, CẮT 500 ms, NGỪNG BƠM. 81H 51,18 Hz: KHÔNG TÁC ĐỘNG. 81L cấp 3 45,99 Hz: cấp 1, 2, 3 cùng khởi động, cấp 3 CẮT 500 ms. Khóa áp 45,99 Hz · 31,50 V: 81L BỊ KHÓA. Bấm ①–⑤: 81 KHÔNG TÁC ĐỘNG (①, ③, ④, ⑤ bị khóa).
 - [x] C127. (GĐ23) Biên soạn → Rơ le (có PIN): sửa 81L cấp 1 thành 49 Hz, lưu; trang 81: ⑬ 81L kéo tần số thấp nhất 48,80 Hz thành "81L cấp 1 cắt ~64 s" (với 48,5 Hz thì "81L không cắt"); sửa lại 48,5 Hz. (Sửa 25/12/2026: bản trước ghi kéo 49 Hz là sai, vì dao động chỉ chạm sát 49,02 Hz và cấp 1 cần dưới ngưỡng liền 60 s.)
+- [ ] C128. (GĐ24) Thanh chọn bảo vệ có "24G" sau "81"; bấm 24G: tiêu đề "Bảo vệ quá kích từ", sơ đồ ghi "TU901 · áp vào 24G", có ký hiệu 14 và ⑮, có nút Thời gian thật / ×10 / ×60. Đặc tuyến cấp 2 phẳng ở 1000 s tới khoảng 127 %, qua 900 s ở 128 %, 450 s ở 134 %, 0,5 s từ 140 %.
+- [ ] C129. (GĐ24) Bấm 14 (130 %, AVR không đáp ứng), chọn ×60: KHỞI ĐỘNG khoảng 1 220 ms, 24G ALARM khoảng 6 220 ms, CẮT khoảng 753 460 ms, FCB MỞ, không SHUT DOWN. Đổi sang AVR đáp ứng: 24G ALARM rồi TRỞ VỀ khoảng 9 330 ms, KHÔNG CẮT.
+- [ ] C130. (GĐ24) Bấm ⑮ (145 %): KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 6 120 ms, CẮT khoảng 9 300 ms, MC 901 và FCB MỞ. Kéo 130 %: 24G ALARM khoảng 11 300 ms, không cắt. Chế độ Tất cả bảo vệ 145 %: 59 cắt khoảng 9 210 ms.
+- [ ] C131. (GĐ24) Bơm 141 % · 89,50 V: CẮT 500 ms, NGỪNG BƠM. 137 % · 87,00 V: cắt khoảng 338 s (×60). 109 % · 69,22 V: KHÔNG TÁC ĐỘNG. Bấm ③: 24G KHÔNG TÁC ĐỘNG.
+- [ ] C132. (GĐ24) Biên soạn → Rơ le (có PIN): sửa tMax 24G thành 600 s, lưu; trang 24G: đặc tuyến phẳng ở 600 s; bơm 128 % · 81,29 V cắt 600 s. Trả lại 1000 s.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -573,6 +591,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ23. Bảo vệ tần số 81H / 81L (Đồng Nai 4)
 - Chức năng: F97, F98, F99, F100, F101, F102, F103, F104
 - Hoàn thành khi: C123, C124, C125, C126, C127
+
+### GĐ24. Bảo vệ quá kích từ 24G (Đồng Nai 4)
+- Chức năng: F105, F106, F107, F108, F109, F110, F111, F112
+- Hoàn thành khi: C128, C129, C130, C131, C132
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.

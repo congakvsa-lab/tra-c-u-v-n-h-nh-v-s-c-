@@ -142,7 +142,7 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa }: {
   )
 }
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64, diem11, diem12 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64, diem11, diem12, diem14 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
@@ -151,6 +151,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   diem6?: { on: boolean; bam: () => void }
   diem8?: { on: boolean; bam: () => void } // 32: cánh hướng đóng (máy phát chạy động cơ)
   diem11?: { on: boolean; bam: () => void; ten?: string; so?: string } // 59, 27: dao động điện áp lưới 220 kV; 81 dùng làm ⑬ (so = "13")
+  diem14?: { on: boolean; bam: () => void } // 24G: kích từ tăng cao khi chạy không tải, đặt cạnh máy phát
   diem12?: { on: boolean; bam: () => void } // 81: sự cố thanh cái trạm 500 kV Đắk Nông, đặt phía trên bên phải hai đường dây
   diem10?: { on: boolean; bam: () => void } // 46: hở một pha phía 220 kV, đặt cạnh đoạn TI231 – T1
   /** Điểm ⑦ ngắn mạch trên lưới 220 kV, cắt chậm (chỉ trang 78), đặt phía trên giữa hai ngăn lộ */
@@ -161,7 +162,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
 }) {
   const la64 = tenKC === "64"
   const dungAp = bv21 && tenKC !== "46" // 46 chỉ dùng dòng, không lấy áp
-  const dungDong = bv21 && !la64 && tenKC !== "59" && tenKC !== "27" && tenKC !== "81" // 59, 27, 81 chỉ dùng áp, không lấy dòng
+  const dungDong = bv21 && !la64 && tenKC !== "59" && tenKC !== "27" && tenKC !== "81" && tenKC !== "24G" // 59, 27, 81 chỉ dùng áp, không lấy dòng
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
   const mf = !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
@@ -346,6 +347,13 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
           <text x={500} y={-47} textAnchor="middle" fontSize={11} fill={DO}>Đắk Nông</text>
           <circle cx={500} cy={-26} r={diem12.on ? 11 : 9} fill={diem12.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
           <text x={500} y={-22} textAnchor="middle" fontSize={11} fill={diem12.on ? "#fff" : DO} fontWeight={700}>12</text>
+        </g>
+      )}
+      {diem14 && (
+        <g className="cursor-pointer" onClick={diem14.bam}>
+          <title>Kích từ tăng cao khi chạy không tải (MC 901 mở)</title>
+          <circle cx={X + 46} cy={Y.mf + 30} r={diem14.on ? 11 : 9} fill={diem14.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+          <text x={X + 46} y={Y.mf + 34} textAnchor="middle" fontSize={11} fill={diem14.on ? "#fff" : DO} fontWeight={700}>14</text>
         </g>
       )}
       {diem10 && (
