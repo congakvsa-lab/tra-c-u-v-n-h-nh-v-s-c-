@@ -79,7 +79,7 @@ function noiSuy(K: [number, number][]) {
  * ⑭ Kích từ tăng cao khi chạy không tải (MC 901 mở, f = 50 Hz): áp lên theo hằng số 3 s tới mức chọn rồi giữ.
  * ⑮ Dao động lưới (MC 271, 273, 901 đóng, tổ máy đang phát): điện áp lên và tần số xuống cùng lúc, ba đợt trong 55 s:
  *    đợt 1, 2 lên khoảng 118–120 % (báo động rồi trở về), đợt 3 lên tới mức chọn. Độ vượt e; U = 100 + 0,8·e (%), V/Hz = 100 + e, f = 50 × U / (V/Hz).
- * Cấp 1 báo động thì giảm dòng kích từ: AVR tốt → ⑭ áp về 105 % (hằng số 2 s), ⑮ áp giảm 6 % khi đang báo động (hằng số 2 s); AVR không tốt → không giảm.
+ * Cấp 1 báo động thì giảm dòng kích từ: AVR tốt → ⑭ áp về 105 % (hằng số 2 s), ⑮ dao động nhanh nên AVR không kịp giảm áp (người dùng chọn 25/12/2026); AVR không tốt → không giảm.
  * Sau khi FCB mở: áp giảm theo T'd0 = 6 s (giả định như trang 40); ⑮ tổ máy tách lưới, tính f = 50 Hz. Dạng dao động là minh họa. */
 export const SC14 = { tau: 3, tEnd: 1100, ve: 105 }
 export const SC15 = { tg: 55, kU: 0.8, giam: 6, t3: 34 }
@@ -109,7 +109,6 @@ export function moPhong24(s: TriSo24, kieu: "14" | "15" | "bom", o: { xCuc?: num
   let st1: number | null = null, tAl: number | null = null, st2: number | null = null, acc = 0, kd = 0
   let tCat: number | null = null, boiAi: string | null = null, tF: number | null = null, uF = 100, xMax = 0, tHet = tEnd
   let st59: number | null = null, al = false, daVe2 = false
-  let r15 = 0 // ⑮: phần áp AVR giảm (%): lên dần khi đang báo động, về dần khi đã trở về (hằng số 2 s)
   const xc = o.xCuc ?? 120
   /* Áp (%) và tần số (Hz) trước khi tính tới FCB mở */
   const goc = (t: number): [number, number] => {
@@ -122,13 +121,11 @@ export function moPhong24(s: TriSo24, kieu: "14" | "15" | "bom", o: { xCuc?: num
     const e = vuot15(t, xc)
     let u = 100 + SC15.kU * e
     const f = (F_DM * u) / (100 + e)
-    if (o.avrTot) u -= r15
     return [u, f]
   }
   const t2s = (t: number) => Math.round(t * 1000)
   for (let i = 0; i * dt <= tEnd + 1e-9; i++) {
     const t = i * dt
-    if (kieu === "15") r15 += ((al ? SC15.giam : 0) - r15) * (dt / 2)
     let [u, f] = goc(t)
     if (tF != null && t > tF) { u = uF * Math.exp(-(t - tF) / TD0); f = F_DM }
     const xv = u / (f / F_DM) // V/Hz (%) = U (%) / (f / 50)
@@ -155,7 +152,7 @@ export function moPhong24(s: TriSo24, kieu: "14" | "15" | "bom", o: { xCuc?: num
       }
       if (st1 != null && !al && t - st1 >= s.t1 - 1e-9) {
         al = true; if (tAl == null) tAl = t
-        ev.push({ t: t2s(t), src: "24G cấp 1", ev: "BÁO ALARM", cls: "amber", det: `Giữ đủ ${fmt(s.t1, 0)} s: phát "24G ALARM" và lệnh giảm dòng kích từ` + (kieu === "bom" ? "" : o.avrTot ? " (AVR đáp ứng tốt: áp giảm)" : " (AVR không đáp ứng: áp không giảm)"), den: ["AL", "COI"] })
+        ev.push({ t: t2s(t), src: "24G cấp 1", ev: "BÁO ALARM", cls: "amber", det: `Giữ đủ ${fmt(s.t1, 0)} s: phát "24G ALARM" và lệnh giảm dòng kích từ` + (kieu === "bom" ? "" : kieu === "15" ? " (dao động nhanh, AVR không kịp giảm áp)" : o.avrTot ? " (AVR đáp ứng tốt: áp giảm)" : " (AVR không đáp ứng: áp không giảm)"), den: ["AL", "COI"] })
       }
     } else if (st1 != null || al) {
       ev.push({ t: t2s(t), src: "24G cấp 1", ev: "TRỞ VỀ", cls: "green", det: al ? `V/Hz = ${fmt(xv, 1)} % về dưới ${fmt(s.a1, 0)} %: báo động trở về` : `V/Hz = ${fmt(xv, 1)} % về dưới ${fmt(s.a1, 0)} %, chưa hết ${fmt(s.t1, 0)} s: START trở về` })

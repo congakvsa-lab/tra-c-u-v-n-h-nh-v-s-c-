@@ -160,7 +160,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const uDm = uDm24(s24)
   const ref = useRef<M>({
-    dv: "th", sc: null, xCuc: { "14": 130, "15": 150 }, avrTot: false, V: 69.86, F: 50, toc: 1,
+    dv: "th", sc: null, xCuc: { "14": 130, "15": 145 }, avrTot: false, V: 69.86, F: 50, toc: 1,
     dangChay: false, t0: 0, troi: 0, kq: null, events: [], lampsOn: new Set(), ack: false, mo: new Set(),
     locLog: "all", khongTD: false, uSc: 100, tXoa: null, phucHoi: false,
   })
@@ -536,7 +536,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                 Từ {fmt(s24.a1, 0)} %: cấp 1 đếm {fmt(s24.t1, 0)} s rồi báo động "24G ALARM" và ra lệnh giảm dòng kích từ; cùng lúc cấp 2 bắt đầu đếm theo đặc tuyến (mức càng cao cắt càng nhanh).
                 AVR đáp ứng tốt thì áp về khoảng {fmt(SC14.ve, 0)} %, cấp 2 trở về; AVR không đáp ứng thì áp giữ nguyên, cấp 2 cắt MC FCB (MC 901 đã mở), tổ máy về không tải, không kích từ, không dừng máy.</p>}
               {la15 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">15. {SU_CO_15}.</b> Không có ngắn mạch, MC 271, 273 và 901 đều đóng, tổ máy đang phát. Điện áp lưới lên và tần số lưới xuống cùng lúc nên tỉ số V/Hz tăng nhanh hơn áp (nét đứt xám là áp U %).
-                Đợt 1 và đợt 2: V/Hz lên khoảng 120 % và giữ quá {fmt(s24.t1, 0)} s nên cấp 1 báo "24G ALARM", AVR giảm kích từ (áp giảm khoảng {fmt(SC15.giam, 0)} %), đợt dao động tắt nên V/Hz về dưới {fmt(s24.vLo, 0)} %: bảo vệ trở về, cấp 2 xóa bộ đếm (ở 120 % phải chờ {fmt(s24.tMax, 0)} s mới cắt).
+                Đợt 1 và đợt 2: V/Hz lên khoảng 120 % và giữ quá {fmt(s24.t1, 0)} s nên cấp 1 báo "24G ALARM"; dao động nhanh nên AVR không kịp giảm áp, đợt dao động tự tắt nên V/Hz về dưới {fmt(s24.vLo, 0)} %: bảo vệ trở về, cấp 2 xóa bộ đếm (ở 120 % phải chờ {fmt(s24.tMax, 0)} s mới cắt).
                 Đợt 3: V/Hz vượt {fmt(s24.vHi, 0)} % thì cấp 2 cắt sau {fmt(s24.tMin, 0)} s: MC 901 và FCB mở, tổ máy về không tải, không kích từ. Dạng dao động là minh họa.</p>}
               {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> Trong lúc ngắn mạch, tần số gần như không đổi còn áp đầu cực sụt (còn khoảng {fmt(apSuCo27(fault.id), 1)} %), nên V/Hz giảm và 24G không khởi động. Sự cố do 87, 21 hoặc bảo vệ đường dây xử lý.</p>}
             </TabsContent>
