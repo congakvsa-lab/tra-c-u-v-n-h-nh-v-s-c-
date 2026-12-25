@@ -409,10 +409,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C102. (GĐ18) Biên soạn → Rơ le (có PIN): sửa Beta thành 2, lưu; trang 64S: dải tím và vùng tô trên đồ thị còn 0–25 %, bấm "30 %" thì hài bậc 3 không khởi động.
 
 
-- [ ] C103. (GĐ19) Thanh chọn bảo vệ có "32"; bấm 32: tiêu đề "Bảo vệ công suất ngược", đơn vị MW sơ cấp / VA thứ cấp; đồ thị P–Q có đường thẳng đứng ở −4,40 MW (đổi VA thứ cấp thì ghi −3,07 VA); sơ đồ ghi TU901 · áp vào 32, TI trung tính · dòng vào 32 và có ⑧.
-- [ ] C104. (GĐ19) Kéo công suất ngược 5,0 MW, bấm ⑧: chấm vàng chạy từ 170 MW sang trái; khoảng 4,0 s 32 KHỞI ĐỘNG, khoảng 4,5 s 32 CẮT, MC 901 mở, FCB đóng, máy phát màu vàng; đèn RJ1A, RJ1B 32 ACTION, GCB TRIP, CÒI. Kéo 4,0 MW, bấm ⑧: 32 KHÔNG TÁC ĐỘNG, MC 901 vẫn đóng.
-- [ ] C105. (GĐ19) Bấm ⑨: 32 KHỞI ĐỘNG khoảng 100 ms, TRỞ VỀ khoảng 400 ms, KẾT THÚC, không cắt. Bấm ①–⑤ (Chỉ 32): 32 KHÔNG TÁC ĐỘNG.
-- [ ] C106. (GĐ19) Bơm thử điểm Biên bản (0,1 A, 10,233 V, 180°): KHỞI ĐỘNG, 500 ms CẮT, NGỪNG BƠM. 10,15 V: KHÔNG TÁC ĐỘNG (3,05 VA). 1 A, 3,0 V: KHÔNG TÁC ĐỘNG, bị khóa vì áp < 3,18 V.
+- [x] C103. (GĐ19) Thanh chọn bảo vệ có "32"; bấm 32: tiêu đề "Bảo vệ công suất ngược", đơn vị MW sơ cấp / VA thứ cấp; đồ thị P–Q có đường thẳng đứng ở −4,40 MW (đổi VA thứ cấp thì ghi −3,07 VA); sơ đồ ghi TU901 · áp vào 32, TI trung tính · dòng vào 32 và có ⑧.
+- [x] C104. (GĐ19) Kéo công suất ngược 5,0 MW, bấm ⑧: chấm vàng chạy từ 170 MW sang trái; khoảng 4,0 s 32 KHỞI ĐỘNG, khoảng 4,5 s 32 CẮT, MC 901 mở, FCB đóng, máy phát màu vàng; đèn RJ1A, RJ1B 32 ACTION, GCB TRIP, CÒI. Kéo 4,0 MW, bấm ⑧: 32 KHÔNG TÁC ĐỘNG, MC 901 vẫn đóng.
+- [x] C105. (GĐ19) Bấm ⑨: 32 KHỞI ĐỘNG khoảng 100 ms, TRỞ VỀ khoảng 400 ms, KẾT THÚC, không cắt. Bấm ①–⑤ (Chỉ 32): 32 KHÔNG TÁC ĐỘNG.
+- [x] C106. (GĐ19) Bơm thử điểm Biên bản (0,1 A, 10,233 V, 180°): KHỞI ĐỘNG, 500 ms CẮT, NGỪNG BƠM. 10,15 V: KHÔNG TÁC ĐỘNG (3,05 VA). 1 A, 3,0 V: KHÔNG TÁC ĐỘNG, bị khóa vì áp < 3,18 V.
 - [ ] C107. (GĐ19) Biên soạn → Rơ le (có PIN): sửa ngưỡng thành 3 %, lưu; trang 32: đường thẳng đứng dời tới −6,00 MW (4,19 VA), ⑧ với 5 MW thành "32 không cắt". Thử xong sửa về 2,2 %.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
