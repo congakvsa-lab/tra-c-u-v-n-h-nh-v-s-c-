@@ -192,3 +192,37 @@ def test_sua_tri_so_64_bao_loi(client, bs):
         assert r.status_code == 400, x
         assert chu in r.json()["detail"], (x, r.json())
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+def test_tri_so_32_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    assert d["cs"] == {"pct": 2.2, "ib": 7331.0, "ub": 15750.0, "t": 0.5, "khoa": 5.0}
+    assert "2.5" in d["nguon32"]
+
+
+def test_sua_tri_so_32(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["cs"]["pct"] = 3
+    d["nguon32"] = "  Phiếu mới  "
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["cs"]["pct"] == 3.0 and m["nguon32"] == "Phiếu mới"
+    # Trị số các bảo vệ khác không đổi
+    assert m["g"]["idmin"] == 0.2 and m["kc"]["z2"] == 0.26 and m["kt"]["t"] == 0.5 and m["db"]["zc"] == 14.0 and m["cd"]["beta"] == 1.0
+    # Gửi bản không có phần 32 thì giữ số đã lưu
+    d2 = {k: v for k, v in m.items() if k not in ("cs", "nguon32")}
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    assert client.get("/api/hoc-ro-le/tri-so").json()["cs"]["pct"] == 3.0
+
+
+def test_sua_tri_so_32_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("t", 0, "lớn hơn 0"), ("pct", 22, "% SB"), ("khoa", 80, "% định mức"),
+                      ("t", 500, "giây"), ("ib", 7.3, "A sơ cấp")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["cs"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc

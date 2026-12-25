@@ -1,4 +1,4 @@
-"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54), 40 (GĐ16, F61), 78 (GĐ17, F67) và 64S (GĐ18, F74).
+"""Trị số chỉnh định rơ le cho trang Mô phỏng Rơ le: 87G/87T (GĐ14, F47), 21 (GĐ15, F54), 40 (GĐ16, F61), 78 (GĐ17, F67), 64S (GĐ18, F74) và 32 (GĐ19, F79).
 
 Lưu trong bảng cai_dat (một khóa, dạng JSON). Mọi tính toán của trang học chạy trên trình duyệt;
 máy chủ chỉ cấp và lưu trị số."""
@@ -39,6 +39,9 @@ MAC_DINH = {
     "cd": {"u59": 10.0, "t59": 2.0, "uf": 5.0, "tf": 0.5, "beta": 1.0, "un3": 2.0, "ut3blk": 4.0, "t3": 3.0,
            "ubN": 57.918, "ubTD": 36.66, "ubT3": 110.35, "e3": 10.0, "a": 45.0},
     "nguon64": "Tài liệu tính toán bảo vệ chạm đất 100 % stato và biên bản thí nghiệm mục 2.14 (59N, 64N) tổ máy H1, REG670 STE1",
+    # Bảo vệ công suất ngược 32: ngưỡng (% SB), dòng và áp định mức tính SB (A, V), trễ (s), mức khóa dòng/áp (%)
+    "cs": {"pct": 2.2, "ib": 7331.0, "ub": 15750.0, "t": 0.5, "khoa": 5.0},
+    "nguon32": "Phiếu chỉnh định bảo vệ 32 tổ máy H1; biên bản thí nghiệm mục 2.5 (bơm 0,1 A, tác động 10,2 V, 0,533 s)",
 }
 
 
@@ -47,12 +50,12 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
         if isinstance(luu.get("db"), dict):
             gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
-        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64"):
+        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -120,6 +123,17 @@ def kiem_tra(gt: dict) -> str | None:
         return "64S: Beta thường từ 0,5 đến 3, ví dụ 1"
     if any(c[x] > 200 for x in ("ubN", "ubTD", "ubT3")):
         return "64S: điện áp cơ sở ghi bằng V thứ cấp, ví dụ 57,918"
+    p = gt["cs"]
+    if any(p[x] <= 0 for x in p):
+        return "32: mọi trị số phải lớn hơn 0"
+    if p["pct"] > 20:
+        return "32: ngưỡng ghi theo % SB, ví dụ 2,2"
+    if p["khoa"] > 50:
+        return "32: mức khóa ghi theo % định mức, ví dụ 5"
+    if p["t"] > 60:
+        return "32: thời gian ghi bằng giây, ví dụ 0,5"
+    if p["ib"] < 100 or p["ub"] < 1000:
+        return "32: dòng định mức ghi bằng A sơ cấp (ví dụ 7331), áp định mức bằng V (ví dụ 15750)"
     return None
 
 

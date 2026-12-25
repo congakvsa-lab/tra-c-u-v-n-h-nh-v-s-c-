@@ -99,8 +99,8 @@
 - [x] Biên soạn → Rơ le: thêm phần 64S để sửa trị số (F74)
 - [x] Build, chạy thử, đối chiếu C96–C102 (người dùng thử C101, C102 đạt)
 
-## GĐ19. Bảo vệ công suất ngược 32 (Đồng Nai 4) — chưa làm
-- [ ] Lưu trị số 32 cùng trị số rơ le (ngưỡng % SB, IB, UB, thời gian, mức khóa, nguồn), kiểm tra hợp lệ, sửa cần PIN, test (F79)
+## GĐ19. Bảo vệ công suất ngược 32 (Đồng Nai 4) — đang làm
+- [x] Lưu trị số 32 cùng trị số rơ le (ngưỡng % SB, IB, UB, thời gian, mức khóa, nguồn), kiểm tra hợp lệ, sửa cần PIN, test (F79)
 - [ ] Trang 32 lấy trị số thật từ máy chủ thay số mặc định (F75–F78)
 - [ ] Biên soạn → Rơ le: thêm phần 32 để sửa trị số (F79)
 - [ ] Build, chạy thử, đối chiếu C103–C107
