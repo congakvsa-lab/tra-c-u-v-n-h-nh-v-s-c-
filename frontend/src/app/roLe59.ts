@@ -51,7 +51,7 @@ export const LAMPS59: { k: string; t: string; amber?: boolean }[] = [
 /* Số thử sa thải phụ tải (chỉ để tham khảo ở thẻ Trị số) và thử ngắn mạch máy phát */
 export const SA_THAI = { nMax: 150.7, uMax: 107.7, ifTai: 995.7, ifSc: 687, ifScMba: 779, xd: 0.8606 }
 
-/* Mức trở về (hysteresis) và thời gian trở về tReset1: theo mặc định của REG670 (giả định, chưa có trong phiếu chỉnh định) */
+/* Mức trở về và thời gian trở về theo phiếu chỉnh định 59: HystAbs1 = 0,5 % UB, tReset1 = 0,025 s */
 export const HYST59 = 0.5 // % UB
 export const T_RESET59 = 0.025 // s
 
