@@ -15,6 +15,7 @@ import { MAC_DINH_40 } from "./roLe40"
 import { layS78, type TriSo78 } from "./roLe78"
 import { layS64, type TriSo64 } from "./roLe64"
 import { layS32, tinh32, type TriSo32 } from "./roLe32"
+import { giay, layS46, tCat46, tinh46, type TriSo46 } from "./roLe46"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -62,6 +63,11 @@ const CS: [Exclude<keyof TriSo32, "nguon" | "tu" | "ti">, string, string][] = [
   ["khoa", "Khóa khi dòng hoặc áp nhỏ hơn", "% định mức"],
 ]
 
+const NS: [Exclude<keyof TriSo46, "nguon" | "ti">, string, string][] = [
+  ["ib", "Dòng định mức IB", "A sơ cấp"], ["aPct", "Cấp 1 báo động – ngưỡng", "% IB"], ["aT", "Cấp 1 báo động – thời gian", "s"],
+  ["tPct", "Cấp 2 cắt – ngưỡng", "% IB"], ["A", "Hệ số A", ""], ["P", "Số mũ P", ""], ["B", "Hệ số B", ""], ["C", "Hệ số C", ""], ["K", "Hệ số K", ""],
+]
+
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
   for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
@@ -82,6 +88,9 @@ function sangChu(ts: TriSo): Chu {
   const s32 = layS32(ts)
   for (const [k] of CS) c[`cs.${k}`] = vn(s32[k])
   c.nguon32 = s32.nguon
+  const s46 = layS46(ts)
+  for (const [k] of NS) c[`ns.${k}`] = vn(s46[k])
+  c.nguon46 = s46.nguon
   return c
 }
 
@@ -121,9 +130,11 @@ export function RoLeBienSoan() {
       nguon64: (c.nguon64 ?? "").trim(),
       cs: Object.fromEntries(CS.map(([k]) => [k, so(`cs.${k}`)])),
       nguon32: (c.nguon32 ?? "").trim(),
+      ns: Object.fromEntries(NS.map(([k]) => [k, so(`ns.${k}`)])),
+      nguon46: (c.nguon46 ?? "").trim(),
       ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -303,6 +314,32 @@ export function RoLeBienSoan() {
           <label className="block max-w-2xl space-y-1 text-[13px]">
             <span>Nguồn số liệu 32</span>
             <Textarea rows={2} value={c.nguon32 ?? ""} onChange={(e) => setC({ ...c, nguon32: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="t-the">Trị số bảo vệ dòng thứ tự nghịch 46 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "46": đồ thị thời gian theo dòng nghịch, tình huống ⑩ và bơm thử. TI trung tính 10000/1 cố định. Cấp 2: t = (A / ((I2 / I2đặt)^P − C) + B) · K, không giới hạn thời gian lớn nhất.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {NS.map(([k, t, hau]) => (
+              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                <span>{t}</span>
+                {o(`ns.${k}`, hau || undefined)}
+              </label>
+            ))}
+          </div>
+          {(() => {
+            if (NS.some(([k]) => Number.isNaN(so(`ns.${k}`)))) return null
+            const v = { ...layS46(goc), ...Object.fromEntries(NS.map(([k]) => [k, so(`ns.${k}`)])) } as TriSo46
+            const r = tinh46(v), t = tCat46(v, 0.095)
+            return <p className="text-[12px] text-muted-foreground">Báo động từ {vn(r.aA)} A thứ cấp ({vn(Math.round(r.aA * v.ti))} A sơ cấp) · cắt từ {vn(r.tA)} A thứ cấp ({vn(Math.round(r.tA * v.ti))} A sơ cấp) · ví dụ bơm 0,095 A: {t != null ? `cắt sau ${giay(t)}` : "không cắt"}</p>
+          })()}
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 46</span>
+            <Textarea rows={2} value={c.nguon46 ?? ""} onChange={(e) => setC({ ...c, nguon46: e.target.value })} />
           </label>
         </CardContent>
       </Card>

@@ -108,5 +108,5 @@
 ## GĐ20. Bảo vệ dòng thứ tự nghịch 46 (Đồng Nai 4) — đang làm
 - [x] Trang 46 (bản xem thử đã duyệt): đồ thị thời gian theo dòng nghịch, tình huống ⑩, ①–⑤, bơm thử, tín hiệu, trị số, tua nhanh ×10 (F80–F83)
 - [x] Lưu trị số 46 cùng trị số rơ le, kiểm tra hợp lệ, sửa cần PIN, test (F84)
-- [ ] Trang 46 lấy trị số thật từ máy chủ; Biên soạn → Rơ le thêm phần 46 (F84)
+- [x] Trang 46 lấy trị số thật từ máy chủ; Biên soạn → Rơ le thêm phần 46 (F84)
 - [ ] Build, chạy thử, đối chiếu C108–C112
