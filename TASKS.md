@@ -105,11 +105,11 @@
 - [x] Biên soạn → Rơ le: thêm phần 32 để sửa trị số (F79)
 - [x] Build, chạy thử, đối chiếu C103–C107 (người dùng thử C107 đạt)
 
-## GĐ20. Bảo vệ dòng thứ tự nghịch 46 (Đồng Nai 4) — đang làm
+## GĐ20. Bảo vệ dòng thứ tự nghịch 46 (Đồng Nai 4) — xong
 - [x] Trang 46 (bản xem thử đã duyệt): đồ thị thời gian theo dòng nghịch, tình huống ⑩, ①–⑤, bơm thử, tín hiệu, trị số, tua nhanh ×10 (F80–F83)
 - [x] Lưu trị số 46 cùng trị số rơ le, kiểm tra hợp lệ, sửa cần PIN, test (F84)
 - [x] Trang 46 lấy trị số thật từ máy chủ; Biên soạn → Rơ le thêm phần 46 (F84)
-- [ ] Build, chạy thử, đối chiếu C108–C112
+- [x] Build, chạy thử, đối chiếu C108–C112
 
 ## GĐ21. Bảo vệ quá điện áp 59 (Đồng Nai 4) — xong
 - [x] Lưu trị số 59 cùng trị số rơ le, kiểm tra hợp lệ, sửa cần PIN, test (F89)
