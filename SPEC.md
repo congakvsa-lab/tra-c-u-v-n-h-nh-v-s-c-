@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -128,6 +128,16 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F88. **Bơm thử** kiểu hợp bộ: chọn **3 pha** hoặc **Chỉ pha A** (hai pha kia giữ 63,51 V), nhập áp pha (V). Bốn điểm mẫu: **Ngưỡng · 3 pha 82,56 V** (cắt 0,5 s), **Ngưỡng · pha A 82,56 V** (cắt 0,5 s), **Dưới ngưỡng 82,40 V** (không tác động), **Sa thải thật 68,39 V** (không tác động). Thanh tiến độ "… / 0,5 s". Không tác động thì hợp bộ vẫn bơm đến khi bấm dừng; cắt thì tự ngừng bơm. Thẻ Tín hiệu (Xác nhận thì tắt còi) và thẻ Trị số (UB, ngưỡng, thời gian, biên bản thử, số thử sa thải, cách tính AVR đáp ứng không tốt).
 - F89. Biên soạn → Rơ le có thêm phần 59: UB (V), ngưỡng (% UB), thời gian (s), nguồn. Trang mô phỏng lấy số từ đây.
 
+### Bảo vệ kém điện áp 27 (GĐ22 – Đồng Nai 4, số liệu người dùng cung cấp 25/12/2026)
+
+- F90. Thanh chọn bảo vệ có nút **27** ("27 · Kém điện áp"), trang riêng làm giống 59. Chọn 27: tiêu đề "Bảo vệ kém điện áp"; đơn vị **kV sơ cấp / V thứ cấp**; sơ đồ ghi "TU901 · áp vào 27" (tô cam), TI trung tính không tô; ký hiệu ⑪ trên lưới 220 kV.
+- F91. Thẻ **Đặc tính**: đồ thị điện áp theo thời gian như F86 (trục đứng 0–110 % UB; ⑪ phóng to 40–105 %; trục ngang 0–20 s cho ⑪, 0–8 s cho ngắn mạch, 0–7 s khi bơm thử). Đường ngưỡng U1< 70 % màu xanh, nét đứt **mức trở về 70,5 %** ngay trên, **vùng tác động** (giữa ngưỡng và mức khóa) tô đỏ nhạt, **mức khóa 20 %** nét đứt xám, **vùng khóa** dưới mức khóa tô xám, nét chấm IntBlkStVal1 10 %. Hai dải **START**, **TRIP**, nét đứt dọc ở mỗi mốc, mũi tên **t1 = 5 s**. Hàng số liệu: nhãn "Trên ngưỡng / Dưới ngưỡng / Dưới mức khóa / Đã cắt", U, áp lưới (⑪), thời gian.
+- F92. Logic 27: **khởi động** khi áp pha thấp nhất < 70 % UB mà ≥ 20 % UB **và máy phát đang mang tải (MC 901 đóng)**; **trở về** khi áp lên trên 70,5 % (HystAbs1 0,5 %) hoặc xuống dưới 20 % liền tReset1 0,025 s, hoặc khi MC 901 mở; đủ **t1 = 5 s** thì **CẮT**: MC 901 mở +60 ms, FCB mở và SHUT DOWN +80 ms; đèn U1(2) RJ1A 27 ACTION, U1(2) RJ1B 27 ACTION, U1(2) ELECTRIC TRIP, GCB TRIP, FIELD CB TRIP, CÒI. Áp dưới mức khóa: ghi "27 BỊ KHÓA, không khởi động"; áp dưới **IntBlkStVal1 10 %** liền **tBlkUV1 5,2 s**: ghi "khóa chức năng 27 (Block step 1)".
+- F93. Tình huống **⑪ Sụt và dao động điện áp lưới 220 kV** (không ngắn mạch, MC 271, 273, 901 đều đóng, tổ máy phát 170 MW): áp lưới sụt không đều trong 17 s, thấp nhất bằng **áp lưới thấp nhất** (thanh kéo 50–100 %, mặc định **60 %**), rồi về 100 %. Áp đầu cực ≈ 11,8 % theo kích từ + 88,2 % theo áp lưới (như F87). **AVR đáp ứng không tốt** (kích từ giữ 995,7 A), 60 %: START rồi TRỞ VỀ **3 lần** (START khoảng 1,76 s, 3,60 s, 5,54 s), lần thứ tư START khoảng **7,54 s**, áp nhích lên nhưng vẫn dưới mức trở về, **CẮT** khoảng **12,54 s**, MC 901 mở 12,60 s, START và TRIP trở về, FCB mở và SHUT DOWN 12,62 s. **AVR tốt** (tăng kích từ cưỡng bức tới 2 lần, hằng số thời gian 0,4 s): áp đầu cực thấp nhất 76,5 %, 27 KHÔNG TÁC ĐỘNG. Danh sách ghi trước kết quả theo mức đang chọn. Ở chế độ Tất cả bảo vệ: 87, 21, 40, 46, 32, 78, 59 KHÔNG TÁC ĐỘNG.
+- F94. **Ngắn mạch ①–⑤**: áp đầu cực tại TU901 = tổng trở đo được × dòng máy phát (cùng số liệu trang 21): ① 23,3 %, ② 100,1 %, ③ 1,3 %, ④ 22,6 %, ⑤ 28,6 %. Danh sách ghi áp và kết quả. **Chỉ 27** (sự cố không được cắt): ①, ④, ⑤ 27 khởi động, cắt sau 5 s; ② không khởi động; ③ bị khóa, sau 5,2 s khóa chức năng. **Tất cả bảo vệ**: 87 cắt (①, ③, ④) hoặc bảo vệ đường dây cắt (⑤, áp về định mức) trước, 27 khởi động rồi trở về; 21 như trang 21.
+- F95. **Bơm thử** kiểu hợp bộ như F88, kèm dòng giả lập tải 170 MW (dòng định mức), điểm mẫu: Tác động · 3 pha 44,40 V, Tác động · pha A 44,40 V, Trên ngưỡng 44,70 V, Trên mức khóa 13,10 V, Dưới mức khóa (pha A) 12,50 V. Cắt thì hợp bộ tự ngừng bơm, START và TRIP trở về. Thẻ **Tín hiệu** như 59. Thẻ **Trị số**: bảng trị số (UB, ngưỡng 44,46 V, t1 5 s, mức khóa 12,702 V, khóa chức năng 10 % / 5,2 s, trở về 0,5 % / 0,025 s, biên bản thử) và bảng áp đầu cực ở từng điểm ngắn mạch.
+- F96. Biên soạn → Rơ le có thêm phần 27: UB (V), ngưỡng (% UB), thời gian (s), mức khóa (% UB), IntBlkStVal1 (% UB), tBlkUV1 (s), nguồn. Trang mô phỏng lấy số từ đây.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -194,6 +204,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Trị số rơ le 32 (GĐ19) | Ngưỡng 2,2 % SB; IB 7331 A, UB 15750 V (SB ≈ 200 MVA); trễ 0,5 s; khóa 5 %; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 46 (GĐ20) | IB 7331 A; cấp 1 báo động 13 % IB, 3 s; cấp 2 cắt 10 % IB, A 40, P 2, B 0, C 1, K 1; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 59 (GĐ21) | UB 15750 V; ngưỡng 130 % UB; thời gian 0,5 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
+| Trị số rơ le 27 (GĐ22) | UB 15750 V; ngưỡng 70 % UB; thời gian 5 s; mức khóa 20 % UB; IntBlkStVal1 10 % UB; tBlkUV1 5,2 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -246,6 +257,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
 - (GĐ8) Biên bản chỉ ghi "cô lập MC X" (không ghi tên dao): AI diễn ra thành mở hai dao cách ly hai phía MC X, rồi đóng hai dao tiếp địa hai phía MC X (như kịch bản 50BF đã xác nhận), tô vàng để người soạn kiểm tra. Áp dụng cho mọi máy cắt 271–274.
@@ -446,6 +458,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C115. (GĐ21) Áp lưới 140 %, AVR đáp ứng Tốt, bấm ⑪: đường xám dao động không đều, đường cam luôn dưới ngưỡng, dải START, TRIP không có xung; ở 13 s: 59 KHÔNG TÁC ĐỘNG "Áp đầu cực lớn nhất 81,43 V (128,2 %)"; MC 901 vẫn đóng.
 - [ ] C116. (GĐ21) Bơm Ngưỡng · 3 pha 82,56 V và Ngưỡng · pha A 82,56 V: KHỞI ĐỘNG 5 ms, CẮT 500 ms, NGỪNG BƠM. Bơm 82,40 V: KHÔNG TÁC ĐỘNG, hợp bộ vẫn bơm đến khi bấm dừng. Bấm ①–⑤: 59 KHÔNG TÁC ĐỘNG.
 - [ ] C117. (GĐ21) Biên soạn → Rơ le (có PIN): sửa ngưỡng 59 thành 105 %, lưu; trang 59: ngưỡng thành 66,68 V, ⑪ AVR tốt thì 59 cắt; sửa lại 130 %.
+- [ ] C118. (GĐ22) Thanh chọn bảo vệ có "27" sau "59"; bấm 27: tiêu đề "Bảo vệ kém điện áp", sơ đồ ghi "TU901 · áp vào 27" màu cam; danh sách ①–⑤ ghi 23,3 % · 27 cắt 5 s; 100,1 % · 27 không khởi động; 1,3 % · 27 bị khóa; 22,6 % · 27 cắt 5 s; 28,6 % · 27 cắt 5 s.
+- [ ] C119. (GĐ22) Áp lưới 60 %, AVR Không tốt, bấm ⑪: 27 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 7 540 ms, CẮT khoảng 12 540 ms; MC 901 MỞ khoảng 12 600 ms; 27 TRỞ VỀ "START và TRIP trở về"; FCB MỞ và SHUT DOWN khoảng 12 620 ms; đèn RJ1A, RJ1B 27 ACTION, ELECTRIC TRIP, GCB TRIP, FIELD CB TRIP, CÒI. AVR Tốt: ở 20 s 27 KHÔNG TÁC ĐỘNG "Áp đầu cực thấp nhất 48,60 V (76,5 %)".
+- [ ] C120. (GĐ22) Chỉ 27: bấm ⑤: 27 KHỞI ĐỘNG khoảng 20 ms (18,16 V, 28,6 %), CẮT khoảng 5 020 ms. Bấm ③: 27 BỊ KHÓA "0,83 V (1,3 %) dưới mức khóa 12,70 V"; khoảng 5 220 ms BỊ KHÓA "khóa chức năng 27". Tất cả bảo vệ, bấm ①: 27 KHỞI ĐỘNG khoảng 20 ms, 87G CẮT, MC 901 MỞ, 27 TRỞ VỀ "MC 901 đã mở".
+- [ ] C121. (GĐ22) Bơm Tác động · 3 pha 44,40 V và Trên mức khóa 13,10 V: KHỞI ĐỘNG khoảng 20 ms, CẮT khoảng 5 020 ms, NGỪNG BƠM, TRỞ VỀ. Trên ngưỡng 44,70 V: 27 KHÔNG TÁC ĐỘNG. Dưới mức khóa 12,50 V: 27 BỊ KHÓA, không khởi động.
+- [ ] C122. (GĐ22) Biên soạn → Rơ le (có PIN): sửa mức khóa 27 thành 25 %, lưu; trang 27: ① và ④ thành "27 bị khóa"; sửa lại 20 %.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -530,6 +547,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ21. Bảo vệ quá điện áp 59 (Đồng Nai 4)
 - Chức năng: F85, F86, F87, F88, F89
 - Hoàn thành khi: C113, C114, C115, C116, C117
+
+### GĐ22. Bảo vệ kém điện áp 27 (Đồng Nai 4)
+- Chức năng: F90, F91, F92, F93, F94, F95, F96
+- Hoàn thành khi: C118, C119, C120, C121, C122
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.

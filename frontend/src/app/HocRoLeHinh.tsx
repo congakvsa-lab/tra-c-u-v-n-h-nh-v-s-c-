@@ -150,7 +150,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   /** Điểm ⑥ mất kích từ (chỉ trang 40), đặt trên nhánh kích từ */
   diem6?: { on: boolean; bam: () => void }
   diem8?: { on: boolean; bam: () => void } // 32: cánh hướng đóng (máy phát chạy động cơ)
-  diem11?: { on: boolean; bam: () => void } // 59: dao động điện áp lưới 220 kV, đặt trên lưới như điểm 7
+  diem11?: { on: boolean; bam: () => void; ten?: string } // 59: dao động điện áp lưới 220 kV, đặt trên lưới như điểm 7
   diem10?: { on: boolean; bam: () => void } // 46: hở một pha phía 220 kV, đặt cạnh đoạn TI231 – T1
   /** Điểm ⑦ ngắn mạch trên lưới 220 kV, cắt chậm (chỉ trang 78), đặt phía trên giữa hai ngăn lộ */
   diem7?: { on: boolean; bam: () => void }
@@ -160,7 +160,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
 }) {
   const la64 = tenKC === "64"
   const dungAp = bv21 && tenKC !== "46" // 46 chỉ dùng dòng, không lấy áp
-  const dungDong = bv21 && !la64 && tenKC !== "59" // 59 chỉ dùng áp, không lấy dòng
+  const dungDong = bv21 && !la64 && tenKC !== "59" && tenKC !== "27" // 59, 27 chỉ dùng áp, không lấy dòng
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
   const mf = !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
@@ -332,7 +332,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       )}
       {diem11 && (
         <g className="cursor-pointer" onClick={diem11.bam}>
-          <title>Dao động điện áp lưới 220 kV (không ngắn mạch, các máy cắt đều đóng)</title>
+          <title>{diem11.ten ?? "Dao động điện áp lưới 220 kV (không ngắn mạch, các máy cắt đều đóng)"}</title>
           <text x={260} y={-58} textAnchor="middle" fontSize={11} fill={DO}>lưới 220 kV</text>
           <circle cx={260} cy={-38} r={diem11.on ? 11 : 9} fill={diem11.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
           <text x={260} y={-34} textAnchor="middle" fontSize={11} fill={diem11.on ? "#fff" : DO} fontWeight={700}>11</text>
