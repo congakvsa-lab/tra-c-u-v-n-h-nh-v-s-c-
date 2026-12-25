@@ -142,7 +142,7 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa }: {
   )
 }
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64, diem11 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64, diem11, diem12 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
@@ -150,7 +150,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   /** Điểm ⑥ mất kích từ (chỉ trang 40), đặt trên nhánh kích từ */
   diem6?: { on: boolean; bam: () => void }
   diem8?: { on: boolean; bam: () => void } // 32: cánh hướng đóng (máy phát chạy động cơ)
-  diem11?: { on: boolean; bam: () => void; ten?: string } // 59: dao động điện áp lưới 220 kV, đặt trên lưới như điểm 7
+  diem11?: { on: boolean; bam: () => void; ten?: string; so?: string } // 59, 27: dao động điện áp lưới 220 kV; 81 dùng làm ⑬ (so = "13")
+  diem12?: { on: boolean; bam: () => void } // 81: sự cố thanh cái trạm 500 kV Đắk Nông, đặt phía trên bên phải hai đường dây
   diem10?: { on: boolean; bam: () => void } // 46: hở một pha phía 220 kV, đặt cạnh đoạn TI231 – T1
   /** Điểm ⑦ ngắn mạch trên lưới 220 kV, cắt chậm (chỉ trang 78), đặt phía trên giữa hai ngăn lộ */
   diem7?: { on: boolean; bam: () => void }
@@ -160,7 +161,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
 }) {
   const la64 = tenKC === "64"
   const dungAp = bv21 && tenKC !== "46" // 46 chỉ dùng dòng, không lấy áp
-  const dungDong = bv21 && !la64 && tenKC !== "59" && tenKC !== "27" // 59, 27 chỉ dùng áp, không lấy dòng
+  const dungDong = bv21 && !la64 && tenKC !== "59" && tenKC !== "27" && tenKC !== "81" // 59, 27, 81 chỉ dùng áp, không lấy dòng
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
   const mf = !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
@@ -335,7 +336,16 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
           <title>{diem11.ten ?? "Dao động điện áp lưới 220 kV (không ngắn mạch, các máy cắt đều đóng)"}</title>
           <text x={260} y={-58} textAnchor="middle" fontSize={11} fill={DO}>lưới 220 kV</text>
           <circle cx={260} cy={-38} r={diem11.on ? 11 : 9} fill={diem11.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
-          <text x={260} y={-34} textAnchor="middle" fontSize={11} fill={diem11.on ? "#fff" : DO} fontWeight={700}>11</text>
+          <text x={260} y={-34} textAnchor="middle" fontSize={11} fill={diem11.on ? "#fff" : DO} fontWeight={700}>{diem11.so ?? "11"}</text>
+        </g>
+      )}
+      {diem12 && (
+        <g className="cursor-pointer" onClick={diem12.bam}>
+          <title>Sự cố thanh cái trạm 500 kV Đắk Nông: hai đường dây Đắk Nông 1, 2 mất điện, tổ máy mất tải</title>
+          <text x={500} y={-60} textAnchor="middle" fontSize={11} fill={DO}>TC 500 kV</text>
+          <text x={500} y={-47} textAnchor="middle" fontSize={11} fill={DO}>Đắk Nông</text>
+          <circle cx={500} cy={-26} r={diem12.on ? 11 : 9} fill={diem12.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+          <text x={500} y={-22} textAnchor="middle" fontSize={11} fill={diem12.on ? "#fff" : DO} fontWeight={700}>12</text>
         </g>
       )}
       {diem10 && (

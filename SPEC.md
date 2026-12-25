@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -138,6 +138,17 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F95. **Bơm thử** kiểu hợp bộ như F88, kèm dòng giả lập tải 170 MW (dòng định mức), điểm mẫu: Tác động · 3 pha 44,40 V, Tác động · pha A 44,40 V, Trên ngưỡng 44,70 V, Trên mức khóa 13,10 V, Dưới mức khóa (pha A) 12,50 V. Cắt thì hợp bộ tự ngừng bơm, START và TRIP trở về. Thẻ **Tín hiệu** như 59. Thẻ **Trị số**: bảng trị số (UB, ngưỡng 44,46 V, t1 5 s, mức khóa 12,702 V, khóa chức năng 10 % / 5,2 s, trở về 0,5 % / 0,025 s, biên bản thử) và bảng áp đầu cực ở từng điểm ngắn mạch.
 - F96. Biên soạn → Rơ le có thêm phần 27: UB (V), ngưỡng (% UB), thời gian (s), mức khóa (% UB), IntBlkStVal1 (% UB), tBlkUV1 (s), nguồn. Trang mô phỏng lấy số từ đây.
 
+### Bảo vệ tần số 81H / 81L (GĐ23 – Đồng Nai 4, số liệu người dùng cung cấp 25/12/2026)
+
+- F97. Thanh chọn bảo vệ có nút **81** ("81 · Tần số") sau 27. Chọn 81: tiêu đề "Bảo vệ tần số"; trong trang có nút chuyển **81H (quá tần số) / 81L (kém tần số)**, hai chức năng tách riêng (đồ thị, ngưỡng, nhật ký ghi rõ 81H hay 81L). Sơ đồ ghi "TU901 · áp vào 81" (tô cam), TI trung tính không tô; ký hiệu **⑫** ở đầu hai đường dây phía trạm 500 kV Đắk Nông và **⑬** trên lưới 220 kV, bấm được.
+- F98. Thẻ **Đặc tính**: đồ thị **tần số theo thời gian** (Hz), một đường tần số màu cam (khi MC 901 đóng, tần số máy phát bằng tần số lưới), chấm vàng ở thời điểm hiện tại. **81H**: đường ngưỡng **51,2 Hz** (ba cấp cùng 51,2 Hz / 0,5 s theo phiếu Điều độ A0), vùng phía trên tô đỏ nhạt "Vùng tác động", một dải **START** và một dải **TRIP**. **81L**: ba đường ngưỡng **48,5 / 47,5 / 46 Hz**, vùng dưới mỗi ngưỡng tô đỏ nhạt đậm dần, ba dải **START 1, START 2, START 3** và một dải **TRIP**. Nét đứt dọc ở mỗi mốc, mũi tên thời gian trễ của cấp cắt. Hàng số liệu: nhãn "Bình thường / Vượt ngưỡng / Dưới ngưỡng / Bị khóa / Đã cắt", f (Hz), áp U1 (%), thời gian. Nút **Tốc độ: Thời gian thật / Tua nhanh ×10** và nút Tạm dừng như F68.
+- F99. Logic 81: dùng **điện áp thứ tự thuận U1**; U1 < **50 % UB** (7,875 kV, 31,75 V thứ cấp) thì **bị khóa** (không khởi động, đang khởi động thì trở về). **81H** khởi động khi f ≥ 51,2 Hz, **81L cấp n** khởi động khi f < ngưỡng cấp n; tần số về lại thì trở về ngay; cấp nào giữ đủ thời gian trễ của cấp đó thì **CẮT**: MC 901 mở +60 ms, FCB mở và SHUT DOWN +80 ms; đèn U1(2) RJ1A 81H ACTION, U1(2) RJ1B 81H ACTION (hoặc 81L), U1(2) ELECTRIC TRIP, GCB TRIP, FIELD CB TRIP, CÒI. Mô phỏng cắt đúng thời gian cài đặt (0,5 s), không cộng thời gian đo của rơ le.
+- F100. Tình huống **⑫ Mất tải do sự cố thanh cái trạm 500 kV Đắk Nông** (hai đường dây Đắk Nông 1, 2 chung thanh cái; tổ máy đang phát 170 MW): 87B trạm Đắk Nông cắt sau 0,1 s, hai đường dây mất điện, **MC 271, 273 vẫn đóng**, tổ máy mất tải. Đường tần số = 50 Hz × tốc độ, dựng theo **bản ghi thử sa thải phụ tải thật** (tốc độ lên đỉnh **150,7 %** sau khoảng 9 s, rồi giảm chậm). Kết quả: **81H KHỞI ĐỘNG khoảng 0,38 s** (f vượt 51,2 Hz), **CẮT khoảng 0,88 s**, MC 901 mở 0,94 s, FCB mở và SHUT DOWN 0,96 s; tần số vẫn lên tới **75,35 Hz** (khoảng 9,2 s) rồi giảm; mất kích từ nên U1 giảm, khoảng **7 s** U1 < 50 % UB: **81H BỊ KHÓA**, START và TRIP trở về. Chọn ⑫ thì trang tự chuyển sang 81H. Đồ thị 45–80 Hz, 0–25 s. Ở chế độ Tất cả bảo vệ: 59 không tác động (áp lớn nhất lúc sa thải thật 107,7 %), các bảo vệ khác không tác động.
+- F101. Tình huống **⑬ Tần số lưới dao động** (MC 271, 273, 901 đều đóng, tổ máy đang phát, không ngắn mạch): tần số dao động **không đều** (dạng như ⑪ của 59) trong **80 s** rồi về 50 Hz. Thanh kéo đổi theo nút 81H / 81L: **81H "Tần số lớn nhất" 50,5–52 Hz** (mặc định **51,5 Hz**): 81H KHỞI ĐỘNG rồi TRỞ VỀ 3 lần (khoảng 1,04 s, 1,95 s, 3,05 s), lần thứ tư khởi động khoảng **3,98 s**, **CẮT khoảng 4,48 s**. **81L "Tần số thấp nhất" 49–45 Hz** (mặc định **47 Hz**): cấp 1 khởi động khoảng 0,87 s; cấp 2 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần (khoảng 1,07 s, 1,98 s, 3,07 s), lần thứ tư khởi động khoảng 4,03 s, **cấp 2 CẮT khoảng 34,03 s**. 48 Hz: cấp 1 cắt khoảng 63,9 s; 45,5 Hz: cấp 3 cắt khoảng 4,63 s; 49 Hz hoặc 51,2 Hz trở xuống: không tác động. Danh sách ghi trước kết quả theo mức đang chọn. Đồ thị 81H 49,5–52,5 Hz, 81L 44–51 Hz; mặc định tua nhanh ×10 khi chọn 81L. Ở chế độ Tất cả bảo vệ: các bảo vệ khác không tác động (chỉ tần số thay đổi).
+- F102. **Ngắn mạch ①–⑤**: 81 KHÔNG TÁC ĐỘNG (tần số giữ 50 Hz trong lúc sự cố); ①, ③, ④, ⑤ áp đầu cực dưới 50 % UB (23,3 / 1,3 / 22,6 / 28,6 %) nên 81 còn bị khóa; ② không tác động. Chế độ Chỉ 81 / Tất cả bảo vệ như F94 (87, bảo vệ đường dây, 21 như các trang trước).
+- F103. **Bơm thử** kiểu hợp bộ: bơm 3 pha áp pha (V, mặc định 63,50 V) và tần số (Hz), kèm dòng giả lập tải (TI trung tính, pha A 0,1 A như biên bản). Điểm mẫu: **81H 51,20 Hz** (cắt 0,5 s), **81H 51,18 Hz** (không tác động), **81L cấp 1 48,49 Hz** (cắt 60 s), **81L cấp 2 47,49 Hz** (cắt 30 s), **81L cấp 3 45,99 Hz** (cắt 0,5 s), **Khóa áp 45,99 Hz · 31,50 V** (bị khóa); 81L tác động khi f nhỏ hơn ngưỡng nên điểm bơm thấp hơn ngưỡng 0,01 Hz (biên bản đo 48,498 Hz). Thanh tiến độ từng cấp. Không tác động thì hợp bộ vẫn bơm đến khi bấm dừng; cắt thì tự ngừng bơm. Thẻ **Tín hiệu** như 59 (đèn 81H và 81L riêng). Thẻ **Trị số**: bảng 81H, 81L (ngưỡng, thời gian từng cấp), mức khóa, phiếu cũ 81H (51,5 Hz / 180 s, 52 Hz / 30 s, 54 Hz / 0,5 s) để tham khảo, biên bản thử (81H 54 Hz đo 0,68 s; 81L 48,498 / 47,498 / 45,998 Hz, 60,16 / 30,18 / 0,676 s; khóa đo 32,1–33,3 V).
+- F104. Biên soạn → Rơ le có thêm phần 81: UB (V), mức khóa (% UB), 81H và 81L mỗi cấp ngưỡng (Hz) và thời gian (s), nguồn. Trang mô phỏng lấy số từ đây.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -204,6 +215,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Trị số rơ le 32 (GĐ19) | Ngưỡng 2,2 % SB; IB 7331 A, UB 15750 V (SB ≈ 200 MVA); trễ 0,5 s; khóa 5 %; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 46 (GĐ20) | IB 7331 A; cấp 1 báo động 13 % IB, 3 s; cấp 2 cắt 10 % IB, A 40, P 2, B 0, C 1, K 1; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 59 (GĐ21) | UB 15750 V; ngưỡng 130 % UB; thời gian 0,5 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
+| Trị số rơ le 81 (GĐ23) | UB 15750 V; mức khóa 50 % UB; 81H cấp 1–3: 51,2 Hz / 0,5 s (phiếu A0); 81L cấp 1–3: 48,5 Hz / 60 s, 47,5 Hz / 30 s, 46 Hz / 0,5 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
 | Trị số rơ le 27 (GĐ22) | UB 15750 V; ngưỡng 70 % UB; thời gian 5 s; mức khóa 20 % UB; IntBlkStVal1 10 % UB; tBlkUV1 5,2 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
@@ -257,6 +269,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ23) Tình huống ⑫ dùng đường tốc độ của lần thử sa thải phụ tải (cắt máy cắt) cho sự cố thật ở trạm 500 kV Đắk Nông; 87B trạm Đắk Nông cắt sau 0,1 s là minh họa. Sau khi FCB mở, áp giảm theo hằng số T'd0 = 6 s (giả định như trang 40) nhân tốc độ. Tình huống ⑬: dạng dao động tần số là minh họa. 81 trở về ngay khi tần số về lại (phiếu không ghi mức trở về).
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
@@ -463,6 +476,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C120. (GĐ22) Chỉ 27: bấm ⑤: 27 KHỞI ĐỘNG khoảng 20 ms (18,16 V, 28,6 %), CẮT khoảng 5 020 ms. Bấm ③: 27 BỊ KHÓA "0,83 V (1,3 %) dưới mức khóa 12,70 V"; khoảng 5 220 ms BỊ KHÓA "khóa chức năng 27". Tất cả bảo vệ, bấm ①: 27 KHỞI ĐỘNG khoảng 20 ms, 87G CẮT, MC 901 MỞ, 27 TRỞ VỀ "MC 901 đã mở".
 - [x] C121. (GĐ22) Bơm Tác động · 3 pha 44,40 V và Trên mức khóa 13,10 V: KHỞI ĐỘNG khoảng 20 ms, CẮT khoảng 5 020 ms, NGỪNG BƠM, TRỞ VỀ. Trên ngưỡng 44,70 V: 27 KHÔNG TÁC ĐỘNG. Dưới mức khóa 12,50 V: 27 BỊ KHÓA, không khởi động.
 - [x] C122. (GĐ22) Biên soạn → Rơ le (có PIN): sửa mức khóa 27 thành 25 %, lưu; trang 27: ① và ④ thành "27 bị khóa"; sửa lại 20 %.
+- [ ] C123. (GĐ23) Thanh chọn bảo vệ có "81" sau "27"; bấm 81: tiêu đề "Bảo vệ tần số", nút 81H / 81L, sơ đồ ghi "TU901 · áp vào 81" màu cam, có ký hiệu ⑫ (trạm 500 kV Đắk Nông) và ⑬ (lưới 220 kV).
+- [ ] C124. (GĐ23) Bấm ⑫: trang chuyển sang 81H; MC 271, 273 không mở; 81H KHỞI ĐỘNG khoảng 380 ms, CẮT khoảng 880 ms; MC 901 MỞ khoảng 940 ms; FCB MỞ và SHUT DOWN khoảng 960 ms; đường tần số lên tới khoảng 75,35 Hz; khoảng 7 s 81H BỊ KHÓA, START và TRIP trở về; đèn RJ1A, RJ1B 81H ACTION, ELECTRIC TRIP sáng.
+- [ ] C125. (GĐ23) 81H, ⑬ 51,5 Hz: KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 3 980 ms, CẮT khoảng 4 480 ms. 81L, ⑬ 47 Hz: cấp 1 KHỞI ĐỘNG khoảng 870 ms, cấp 2 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, cấp 2 CẮT khoảng 34 030 ms. 81L 49 Hz: 81L KHÔNG TÁC ĐỘNG.
+- [ ] C126. (GĐ23) Bơm 81H 51,20 Hz: KHỞI ĐỘNG, CẮT 500 ms, NGỪNG BƠM. 81H 51,18 Hz: KHÔNG TÁC ĐỘNG. 81L cấp 3 45,99 Hz: cấp 1, 2, 3 cùng khởi động, cấp 3 CẮT 500 ms. Khóa áp 45,99 Hz · 31,50 V: 81L BỊ KHÓA. Bấm ①–⑤: 81 KHÔNG TÁC ĐỘNG (①, ③, ④, ⑤ bị khóa).
+- [ ] C127. (GĐ23) Biên soạn → Rơ le (có PIN): sửa 81L cấp 1 thành 49 Hz, lưu; trang 81: ⑬ 81L 49 Hz thành "81L cắt"; sửa lại 48,5 Hz.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -551,6 +569,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ22. Bảo vệ kém điện áp 27 (Đồng Nai 4)
 - Chức năng: F90, F91, F92, F93, F94, F95, F96
 - Hoàn thành khi: C118, C119, C120, C121, C122
+
+### GĐ23. Bảo vệ tần số 81H / 81L (Đồng Nai 4)
+- Chức năng: F97, F98, F99, F100, F101, F102, F103, F104
+- Hoàn thành khi: C123, C124, C125, C126, C127
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.
