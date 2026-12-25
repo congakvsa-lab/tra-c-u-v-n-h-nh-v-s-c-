@@ -172,7 +172,7 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
 
   const ghiTatCa = () => {
     if (!tatCa) return
-    ghi("87G, 87T, 87GT", "KHÔNG TÁC ĐỘNG", "grey", "Dòng chạy xuyên qua khối, không có dòng so lệch", 1)
+    ghi("87G, 87T, 87GT", "KHÔNG TÁC ĐỘNG", "grey", "Hở mạch, không phải ngắn mạch: dòng vào bằng dòng ra ở mọi pha, không có dòng so lệch", 1)
     ghi("21, 40, 78, 32", "KHÔNG TÁC ĐỘNG", "grey", "Tổng trở vẫn lớn, kích từ bình thường, không trượt cực, vẫn phát công suất", 2)
   }
   /* Tình huống ⑩: hở một pha phía 220 kV, dòng nghịch giữ không đổi theo thanh kéo (giả định) */
