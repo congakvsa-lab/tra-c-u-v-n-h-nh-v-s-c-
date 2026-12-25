@@ -471,15 +471,6 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
                       className={cn("px-3 py-1 text-[13px] not-first:border-l disabled:opacity-60", m.loai === l ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{TEN_LOAI[l]}</button>
                   ))}
                 </div>
-                <div className="ml-auto flex items-center gap-2">
-                  <span className="text-[13px] text-muted-foreground">Tốc độ</span>
-                  <div className="inline-flex overflow-hidden rounded-lg border">
-                    {([[1, "Thời gian thật"], [10, "Tua nhanh ×10"]] as const).map(([k, t]) => (
-                      <button key={k} type="button" onClick={() => doiToc(k)}
-                        className={cn("whitespace-nowrap px-3 py-1 text-[13px] not-first:border-l", m.toc === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
-                    ))}
-                  </div>
-                </div>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 {(() => {
