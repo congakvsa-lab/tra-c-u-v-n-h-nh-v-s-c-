@@ -191,36 +191,44 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
     const i2 = i2NganMach(s46, f.n[0]); m.i2 = i2
     const tcMs = Math.round((tCat46(s46, i2) ?? 99) * 1000)
     const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: f.ten + " – giả định ngắn mạch hai pha" + (tatCa ? "" : " (chỉ xét 46)") }]
-    ds.push({ t: 5, src: "46", ev: "KHỞI ĐỘNG", cls: "amber", det: (d) => `I2 = ${d.A(i2)} (${d.pct(i2)}): cấp 2 cắt sau ${giay(tcMs / 1000)}` })
-    let xoa: number | null = null
+    ds.push({ t: 5, src: "46", ev: "KHỞI ĐỘNG", cls: "amber", det: (d) => `I2 = ${d.A(i2)} (${d.pct(i2)}): cấp 2 cắt sau ${giay(tCat46(s46, i2) ?? 0)}` })
+    // tXoa: lúc sự cố được tách (MC 901, hoặc MC 271 và 273 ở ⑤, đã mở) – tính như trang 21
+    let tXoa: number | null = null, tKet = 0, xong = false
     const mc = new Set<string>()
     if (tatCa) {
       const z = Z_SC[f.id], k = tinhSuCo(S87, f, 1), v = vung21(s21, z.m)
       const cat87 = ([["87G", k.g], ["87T", k.tr], ["87GT", k.gt]] as const).filter(([, j]) => j.trip)
+      let t87 = 0
       if (v.v2) ds.push({ t: 6, src: "21", ev: "KHỞI ĐỘNG", cls: "amber", det: "Trong vùng 21 (xem trang 21)" })
       if (cat87.length) {
         cat87.forEach(([n, j]) => ds.push({ t: j.t, src: n, ev: "CẮT", cls: "red", det: "Bảo vệ chính cắt sự cố (xem trang 87)" }))
-        xoa = Math.min(...cat87.map(([, j]) => j.t))
+        t87 = Math.min(...cat87.map(([, j]) => j.t))
         ;["901", "FCB", ...(k.tr.trip || k.gt.trip ? ["271", "273", "QFB1"] : [])].forEach((b) => mc.add(b))
-        mc.forEach((b) => ds.push({ t: xoa! + (b === "FCB" ? 80 : b === "901" ? 60 : b === "QFB1" ? 75 : 65), src: TENMC[b], ev: "MỞ", cls: "green", det: "Máy cắt đã mở (do 87 cắt)" }))
-        xoa += 80
+        mc.forEach((b) => ds.push({ t: t87 + (b === "FCB" ? 80 : b === "901" ? 60 : b === "QFB1" ? 75 : 65), src: TENMC[b], ev: "MỞ", cls: "green", det: "Máy cắt đã mở (do 87 cắt)" }))
+        tXoa = t87 + 60; tKet = t87 + 80
       } else if (f.id === "5") {
         ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Cắt sự cố trên đường dây ngăn 271: lệnh cắt MC 271 và MC 273 (thời gian minh họa)" })
         ds.push({ t: T_XOA_DZ + 65, src: TENMC["271"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở" })
         ds.push({ t: T_XOA_DZ + 65, src: TENMC["273"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở; tổ máy tách khỏi lưới 220 kV" })
-        xoa = T_XOA_DZ + 65
+        tXoa = T_XOA_DZ + 65; tKet = tXoa
       }
-      if (xoa != null && xoa < tcMs) {
-        ds.push({ t: xoa + 5, src: "46", ev: "TRỞ VỀ", cls: "green", det: "Sự cố đã được bảo vệ khác cắt trước khi hết thời gian của 46" })
-        if (v.v2) ds.push({ t: xoa + 5, src: "21", ev: "TRỞ VỀ", cls: "green", det: "Sự cố đã được cắt trước khi hết thời gian trễ của 21" })
-        ds.push({ t: xoa + 6, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: "46 là bảo vệ dự phòng, chỉ cắt khi dòng nghịch kéo dài" })
-      } else xoa = null
-      if (xoa == null && v.v2) ds.push({ t: tcMs + 85, src: "21", ev: "TRỞ VỀ", cls: "green", det: "46 đã cắt trước khi hết thời gian trễ của 21" })
+      if (tXoa != null) {
+        xong = true
+        if (tXoa <= tcMs) {
+          ds.push({ t: tXoa + 5, src: "46", ev: "TRỞ VỀ", cls: "green", det: `Sự cố đã được tách lúc ${tXoa} ms, trước khi hết thời gian của 46 (${tcMs} ms)` })
+          ds.push({ t: Math.max(tKet, tXoa) + 6, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: "46 là bảo vệ dự phòng, chỉ cắt khi dòng nghịch kéo dài" })
+        } else {
+          // đường cong không có thời gian nhỏ nhất: dòng nghịch rất lớn thì 46 hết giờ trước khi máy cắt kịp mở
+          ds.push({ t: tcMs, src: "46", ev: "CẮT", cls: "red", det: `Cũng hết thời gian (${tcMs} ms) trước khi máy cắt kịp mở lúc ${tXoa} ms: 46 cùng phát lệnh cắt MC 901 và MC FCB; máy cắt đang mở do 87 cắt từ ${t87} ms` })
+          ds.push({ t: tKet + 6, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: "87 cắt sự cố; 46 cũng kịp phát lệnh cắt vì dòng nghịch rất lớn và đường cong không có thời gian nhỏ nhất" })
+        }
+        if (v.v2) ds.push({ t: tXoa + 5, src: "21", ev: "TRỞ VỀ", cls: "green", det: "Sự cố đã được cắt trước khi hết thời gian trễ của 21" })
+      } else if (v.v2) ds.push({ t: tcMs + 65, src: "21", ev: "TRỞ VỀ", cls: "green", det: "46 đã cắt trước khi hết thời gian trễ của 21" })
     }
-    if (xoa == null) {
+    if (!xong) {
       ds.push({ t: tcMs, src: "46", ev: "CẮT", cls: "red", det: "Cấp 2 hết thời gian: phát lệnh cắt MC 901 và MC FCB" })
-      if (!mc.has("901")) ds.push({ t: tcMs + 60, src: TENMC["901"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở" })
-      if (!mc.has("FCB")) ds.push({ t: tcMs + 80, src: TENMC.FCB, ev: "MỞ", cls: "green", det: "Máy cắt kích từ đã mở; tổ máy về không tải, không kích từ" })
+      ds.push({ t: tcMs + 60, src: TENMC["901"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở" })
+      ds.push({ t: tcMs + 80, src: TENMC.FCB, ev: "MỞ", cls: "green", det: "Máy cắt kích từ đã mở; tổ máy về không tải, không kích từ" })
       ds.push({ t: tcMs + 90, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: tatCa ? "Không có bảo vệ nào cắt nhanh hơn, 46 cắt" : "46 cắt sự cố (chỉ xét 46)" })
     }
     ds.sort((a, b) => a.t - b.t)
