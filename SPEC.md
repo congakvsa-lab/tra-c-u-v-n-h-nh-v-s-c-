@@ -462,7 +462,7 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C119. (GĐ22) Áp lưới 60 %, AVR Không tốt, bấm ⑪: 27 KHỞI ĐỘNG rồi TRỞ VỀ 3 lần, KHỞI ĐỘNG khoảng 7 540 ms, CẮT khoảng 12 540 ms; MC 901 MỞ khoảng 12 600 ms; 27 TRỞ VỀ "START và TRIP trở về"; FCB MỞ và SHUT DOWN khoảng 12 620 ms; đèn RJ1A, RJ1B 27 ACTION, ELECTRIC TRIP, GCB TRIP, FIELD CB TRIP, CÒI. AVR Tốt: ở 20 s 27 KHÔNG TÁC ĐỘNG "Áp đầu cực thấp nhất 48,60 V (76,5 %)".
 - [x] C120. (GĐ22) Chỉ 27: bấm ⑤: 27 KHỞI ĐỘNG khoảng 20 ms (18,16 V, 28,6 %), CẮT khoảng 5 020 ms. Bấm ③: 27 BỊ KHÓA "0,83 V (1,3 %) dưới mức khóa 12,70 V"; khoảng 5 220 ms BỊ KHÓA "khóa chức năng 27". Tất cả bảo vệ, bấm ①: 27 KHỞI ĐỘNG khoảng 20 ms, 87G CẮT, MC 901 MỞ, 27 TRỞ VỀ "MC 901 đã mở".
 - [x] C121. (GĐ22) Bơm Tác động · 3 pha 44,40 V và Trên mức khóa 13,10 V: KHỞI ĐỘNG khoảng 20 ms, CẮT khoảng 5 020 ms, NGỪNG BƠM, TRỞ VỀ. Trên ngưỡng 44,70 V: 27 KHÔNG TÁC ĐỘNG. Dưới mức khóa 12,50 V: 27 BỊ KHÓA, không khởi động.
-- [ ] C122. (GĐ22) Biên soạn → Rơ le (có PIN): sửa mức khóa 27 thành 25 %, lưu; trang 27: ① và ④ thành "27 bị khóa"; sửa lại 20 %.
+- [x] C122. (GĐ22) Biên soạn → Rơ le (có PIN): sửa mức khóa 27 thành 25 %, lưu; trang 27: ① và ④ thành "27 bị khóa"; sửa lại 20 %.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
