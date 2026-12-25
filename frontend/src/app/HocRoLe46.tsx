@@ -24,6 +24,8 @@ type M = {
   dv: DV46; sc: string | null; i2: number | null; I: number; kieu: "3p" | "1p"; pct10: number
   dangChay: boolean; t0: number; cat: number | null; bao: boolean; events: Ev[]; lampsOn: Set<string>; ack: boolean; mo: Set<string>; locLog: string
   vao: number | null; toc: number
+  cham: number // ①–⑤ phát chậm 14 lần để kịp nhìn; bơm thử và ⑩ là 1
+  dungTai: number | null // ms: 46 trở về (bảo vệ khác cắt trước), chấm thời gian dừng ở đây
 }
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : e.ev === "MỞ" ? "mc" : "bv"
@@ -35,7 +37,7 @@ function DoThi46({ s, i2, troi, xem, dv, onKeo }: {
 }) {
   const c = tinh46(s)
   const W = 640, H = 380, L = 58, R = 14, T = 14, B = 34
-  const [x0, x1, y0, y1] = [4, 400, 0.05, 10000] // % IB và giây
+  const [x0, x1, y0, y1] = [4, 400, 0.01, 10000] // % IB và giây
   const px = (pct: number) => L + ((Math.log10(pct) - Math.log10(x0)) / (Math.log10(x1) - Math.log10(x0))) * (W - L - R)
   const py = (t: number) => T + ((Math.log10(y1) - Math.log10(Math.min(y1, Math.max(y0, t)))) / (Math.log10(y1) - Math.log10(y0))) * (H - T - B)
   const pct = (a: number) => (a / c.ibtc) * 100
@@ -57,7 +59,7 @@ function DoThi46({ s, i2, troi, xem, dv, onKeo }: {
   }
   const cong = pts.join(" ")
   const vung = cong + ` L${px(x1)} ${T} L${px(pA)} ${T} Z`
-  const xT = [5, 10, 20, 50, 100, 200, 400], yT = [0.1, 1, 10, 100, 1000, 10000]
+  const xT = [5, 10, 20, 50, 100, 200, 400], yT = [0.01, 0.1, 1, 10, 100, 1000, 10000]
   const tc = i2 != null ? tCat46(s, i2) : null, bd = i2 != null && baoDong46(s, i2)
   const xi = i2 != null ? px(Math.min(x1, Math.max(x0, pct(i2)))) : null
   return (
@@ -72,7 +74,7 @@ function DoThi46({ s, i2, troi, xem, dv, onKeo }: {
       </g>)}
       {yT.map((t) => <g key={"y" + t}>
         <line x1={L} y1={py(t)} x2={W - R} y2={py(t)} stroke="#F1F5F9" />
-        <text x={L - 6} y={py(t) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fmt(t, t < 1 ? 1 : 0)} s</text>
+        <text x={L - 6} y={py(t) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fmt(t, t < 0.1 ? 2 : t < 1 ? 1 : 0)} s</text>
       </g>)}
       <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke="#94A3B8" />
       <line x1={L} y1={T} x2={L} y2={H - B} stroke="#94A3B8" />
@@ -116,7 +118,7 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
   const c = tinh46(s46)
   const ref = useRef<M>({
     dv: "th", sc: null, i2: null, I: 0.095, kieu: "3p", pct10: 15, dangChay: false, t0: 0, cat: null, bao: false,
-    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", vao: null, toc: 1,
+    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", vao: null, toc: 1, cham: 1, dungTai: null,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -128,7 +130,7 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
   const S87 = { g: ts.g, t: ts.t }
   const fault = FAULTS.find((f) => f.id === m.sc) ?? null
 
-  const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = null; m.bao = false; m.dangChay = false; m.vao = null }
+  const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = null; m.bao = false; m.dangChay = false; m.vao = null; m.cham = 1; m.dungTai = null }
   const ghi = (src: string, ev: string, cls: Cls, det: Ev["det"], t?: number) => { m.events.push({ t: t ?? (m.events.length ? m.events[m.events.length - 1].t + 1 : 0), src, ev, cls, det }); ve() }
   const henLuc = (ms: number, f: () => void) => { const id = DH.hen(() => { f(); ve() }, ms); hen.current.push(id); return id }
   const bayGio = () => DH.bayGio() - m.t0
@@ -221,11 +223,16 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
       if (!mc.has("FCB")) ds.push({ t: tcMs + 80, src: TENMC.FCB, ev: "MỞ", cls: "green", det: "Máy cắt kích từ đã mở; tổ máy về không tải, không kích từ" })
       ds.push({ t: tcMs + 90, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: tatCa ? "Không có bảo vệ nào cắt nhanh hơn, 46 cắt" : "46 cắt sự cố (chỉ xét 46)" })
     }
-    ds.sort((a, b) => a.t - b.t); ve()
+    ds.sort((a, b) => a.t - b.t)
+    // chấm thời gian trên đồ thị đi lên theo thời gian mô phỏng (phát chậm 14 lần), dừng khi 46 cắt hoặc trở về
+    m.t0 = DH.bayGio(); m.cham = 14; m.vao = 0; m.dangChay = true
+    dongHo.current = DH.lap(ve, 50); ve()
     ds.forEach((e) => henLuc(e.t * 14, () => {
       m.events.push(e)
       if (e.ev === "MỞ") m.mo.add(e.src === TENMC.FCB ? "FCB" : e.src.replace("MC ", ""))
-      if (e.src === "46" && e.ev === "CẮT") ["A", "B", "GCB", "FCB", "COI"].forEach((k) => m.lampsOn.add(k))
+      if (e.src === "46" && e.ev === "CẮT") { m.cat = e.t; ["A", "B", "GCB", "FCB", "COI"].forEach((k) => m.lampsOn.add(k)) }
+      if (e.src === "46" && e.ev === "TRỞ VỀ") m.dungTai = e.t
+      if (e.ev === "KẾT THÚC") { m.dangChay = false; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
     }))
   }
 
@@ -263,7 +270,7 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
   const i2 = m.i2 ?? (m.sc ? null : i2Bom())
   const tc = i2 != null ? tCat46(s46, i2) : null
   const bd = i2 != null && baoDong46(s46, i2)
-  const daChay = m.vao != null && !m.sc?.match(/^[1-5]$/) ? (m.cat ?? bayGio()) / 1000 : null
+  const daChay = m.vao != null ? (m.cat ?? m.dungTai ?? bayGio() / m.cham) / 1000 : null
   const coDen = m.lampsOn.size > 0
   const dong = fault ? { tt: { v: fault.n[0], len: true }, bom: false } : null
   const i10 = (m.pct10 / 100) * c.ibtc, t10 = tCat46(s46, i10), b10 = baoDong46(s46, i10)
@@ -403,14 +410,14 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
                       <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                         <div className={cn("h-full rounded-full", m.bao ? "bg-amber-500" : "bg-amber-300")} style={{ width: `${Math.min(100, (daChay / s46.aT) * 100)}%` }} />
                       </div>
-                      <span className="w-32 shrink-0 text-right font-mono tabular-nums">{m.bao ? "ĐÃ BÁO ĐỘNG" : m.cat != null && daChay < s46.aT ? "chưa kịp" : `${fmt(Math.min(daChay, s46.aT), 1)} / ${fmt(s46.aT, 0)} s`}</span>
+                      <span className="w-32 shrink-0 text-right font-mono tabular-nums">{m.bao ? "ĐÃ BÁO ĐỘNG" : (m.cat != null || m.dungTai != null) && daChay < s46.aT ? "chưa kịp" : `${fmt(Math.min(daChay, s46.aT), 1)} / ${fmt(s46.aT, 0)} s`}</span>
                     </div>}
                     {tc != null && <div className="flex items-center gap-3">
                       <span className="w-32 shrink-0">Cấp 2 cắt</span>
                       <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                         <div className={cn("h-full rounded-full", m.cat != null ? "bg-red-600" : "bg-amber-400")} style={{ width: `${Math.min(100, (daChay / tc) * 100)}%` }} />
                       </div>
-                      <span className="w-32 shrink-0 text-right font-mono tabular-nums">{m.cat != null ? "ĐÃ CẮT" : `${fmt(Math.min(daChay, tc), 1)} / ${giay(tc)}`}</span>
+                      <span className="w-32 shrink-0 text-right font-mono tabular-nums">{m.cat != null ? "ĐÃ CẮT" : m.dungTai != null ? "TRỞ VỀ" : `${fmt(Math.min(daChay, tc), tc < 1 ? 2 : 1)} / ${giay(tc)}`}</span>
                     </div>}
                   </div>
                 )}
