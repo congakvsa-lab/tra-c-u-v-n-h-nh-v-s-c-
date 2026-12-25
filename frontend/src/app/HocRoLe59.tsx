@@ -267,7 +267,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
     ve()
   }
   const DIEM = [
-    { ten: "Ngưỡng · 3 pha", V: c.vTrip, kieu: "3p" as const, g: `${fmt(c.vTrip, 2)} V = 130 % × 63,51 V: cắt sau ${fmt(s59.t, 1)} s (biên bản 3 pha đo 82,54 V, 0,537 s)` },
+    { ten: "Ngưỡng · 3 pha", V: c.vTrip, kieu: "3p" as const, g: `${fmt(c.vTrip, 2)} V = ${fmt(s59.pct, 0)} % × ${fmt(c.uDm, 2)} V: cắt sau ${fmt(s59.t, 1)} s (biên bản 3 pha đo 82,54 V, 0,537 s)` },
     { ten: "Ngưỡng · pha A", V: c.vTrip, kieu: "1p" as const, g: "Chỉ một pha vượt ngưỡng cũng tác động (biên bản thử từng pha A, B, C)" },
     { ten: "Dưới ngưỡng", V: 82.4, kieu: "3p" as const, g: "82,40 V < 82,56 V: không tác động" },
     { ten: "Sa thải thật", V: 68.39, kieu: "3p" as const, g: "16,96 kV đo khi thử sa thải (107,7 %): không tác động" },
