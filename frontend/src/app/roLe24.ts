@@ -73,17 +73,21 @@ function noiSuy(K: [number, number][]) {
 
 /* ---------- Tình huống ----------
  * ⑭ Kích từ tăng cao khi chạy không tải (MC 901 mở, f = 50 Hz): áp lên theo hằng số 3 s tới mức chọn rồi giữ.
- * ⑮ Dao động lưới (MC 271, 273, 901 đóng, tổ máy đang phát): điện áp lên và tần số xuống cùng lúc, không đều, trong 60 s.
- *    Độ vượt e = (mức chọn − 100) × dạng(t); U = 100 + 0,8·e (%), V/Hz = 100 + e, f = 50 × U / (V/Hz).
- * Cấp 1 báo động thì giảm dòng kích từ: AVR tốt → ⑭ áp về 105 % (hằng số 2 s), ⑮ áp giảm 6 % (hằng số 2 s); AVR không tốt → không giảm.
+ * ⑮ Dao động lưới (MC 271, 273, 901 đóng, tổ máy đang phát): điện áp lên và tần số xuống cùng lúc, ba đợt trong 50 s:
+ *    đợt 1, 2 lên khoảng 118–120 % (báo động rồi trở về), đợt 3 lên tới mức chọn. Độ vượt e; U = 100 + 0,8·e (%), V/Hz = 100 + e, f = 50 × U / (V/Hz).
+ * Cấp 1 báo động thì giảm dòng kích từ: AVR tốt → ⑭ áp về 105 % (hằng số 2 s), ⑮ áp giảm 6 % khi đang báo động (hằng số 2 s); AVR không tốt → không giảm.
  * Sau khi FCB mở: áp giảm theo T'd0 = 6 s (giả định như trang 40); ⑮ tổ máy tách lưới, tính f = 50 Hz. Dạng dao động là minh họa. */
 export const SC14 = { tau: 3, tEnd: 1100, ve: 105 }
-export const SC15 = { tg: 60, kU: 0.8, giam: 6 }
-const DANG15 = noiSuy([[0, 0], [1, 0.4], [2, 0.1], [3, 0.55], [4, 0.15], [5, 0.7], [6, 0.2], [7, 0.85], [8, 0.4], [9, 0.95], [10, 0.75], [11, 1],
-  [12.5, 0.9], [14, 1], [16, 0.92], [18, 0.98], [22, 0.9], [26, 0.95], [30, 0.88], [40, 0.9], [50, 0.85], [56, 0.4], [60, 0]])
-/** Tần số (Hz) của ⑮ trước khi tính tới giảm kích từ (để tính trước 81 ở chế độ Tất cả bảo vệ) */
-export const tanSo15 = (t: number, xCuc: number) => { const e = (xCuc - 100) * dang15(t); return (F_DM * (100 + SC15.kU * e)) / (100 + e) }
-export const dang15 = (t: number) => (t <= 0 || t >= SC15.tg ? 0 : DANG15(t))
+export const SC15 = { tg: 50, kU: 0.8, giam: 6, t3: 34 }
+/* Hai đợt đầu (V/Hz − 100, %): mỗi đợt lên khoảng 118–120 % và giữ quá 5 s nên báo động, AVR giảm kích từ rồi đợt tắt dần → trở về */
+const DOT12 = noiSuy([[0, 0], [1, 8], [2, 4], [3, 14], [4, 12], [5, 18], [7, 17], [9, 19], [11, 17], [13, 18], [14, 11], [15, 4], [16, 1], [17, 3],
+  [18, 6], [19, 11], [20, 14], [21, 16], [22, 19], [24, 18], [26, 20], [28, 17], [30, 18], [31, 11], [32, 4], [33, 1], [34, 0]])
+/* Đợt 3: lên tới mức chọn (V/Hz lớn nhất lần 3) rồi tắt dần */
+const DOT3 = noiSuy([[34, 0], [35, 0.15], [36, 0.3], [37, 0.6], [38, 0.9], [38.6, 1], [40, 0.92], [41, 1], [43, 0.9], [45, 0.95], [47, 0.6], [48.5, 0.2], [50, 0]])
+/** Độ vượt V/Hz (%) của ⑮ trước khi tính tới giảm kích từ; x3 = V/Hz lớn nhất của đợt 3 */
+export const vuot15 = (t: number, x3: number) => (t <= 0 || t >= SC15.tg ? 0 : t < SC15.t3 ? DOT12(t) : (x3 - 100) * DOT3(t))
+/** Tần số (Hz) của ⑮ (để tính trước 81 ở chế độ Tất cả bảo vệ) */
+export const tanSo15 = (t: number, x3: number) => { const e = vuot15(t, x3); return (F_DM * (100 + SC15.kU * e)) / (100 + e) }
 const TD0 = 6
 
 export type Ev24 = { t: number; src: string; ev: string; cls: "redsolid" | "red" | "amber" | "green" | "grey" | "blue"; det: string; den?: string[]; mo?: string[] }
@@ -101,6 +105,7 @@ export function moPhong24(s: TriSo24, kieu: "14" | "15" | "bom", o: { xCuc?: num
   let st1: number | null = null, tAl: number | null = null, st2: number | null = null, acc = 0, kd = 0
   let tCat: number | null = null, boiAi: string | null = null, tF: number | null = null, uF = 100, xMax = 0, tHet = tEnd
   let st59: number | null = null, al = false, daVe2 = false
+  let r15 = 0 // ⑮: phần áp AVR giảm (%): lên dần khi đang báo động, về dần khi đã trở về (hằng số 2 s)
   const xc = o.xCuc ?? 120
   /* Áp (%) và tần số (Hz) trước khi tính tới FCB mở */
   const goc = (t: number): [number, number] => {
@@ -110,15 +115,16 @@ export function moPhong24(s: TriSo24, kieu: "14" | "15" | "bom", o: { xCuc?: num
       if (o.avrTot && tAl != null && t > tAl) u = u - (u - SC14.ve) * (1 - Math.exp(-(t - tAl) / 2))
       return [u, F_DM]
     }
-    const e = (xc - 100) * dang15(t)
+    const e = vuot15(t, xc)
     let u = 100 + SC15.kU * e
     const f = (F_DM * u) / (100 + e)
-    if (o.avrTot && tAl != null && t > tAl) u -= SC15.giam * (1 - Math.exp(-(t - tAl) / 2))
+    if (o.avrTot) u -= r15
     return [u, f]
   }
   const t2s = (t: number) => Math.round(t * 1000)
   for (let i = 0; i * dt <= tEnd + 1e-9; i++) {
     const t = i * dt
+    if (kieu === "15") r15 += ((al ? SC15.giam : 0) - r15) * (dt / 2)
     let [u, f] = goc(t)
     if (tF != null && t > tF) { u = uF * Math.exp(-(t - tF) / TD0); f = F_DM }
     const xv = u / (f / F_DM) // V/Hz (%) = U (%) / (f / 50)

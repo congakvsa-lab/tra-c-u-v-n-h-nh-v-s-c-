@@ -226,7 +226,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
   /* ⑮: MC 271, 273, 901 đóng, tổ máy đang phát; áp lưới lên và tần số xuống cùng lúc */
   const chon15 = () => {
     moi(); m.sc = "15"; m.t0 = DH.bayGio(); m.dangChay = true
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_15}: điện áp lên và tần số xuống cùng lúc, không đều, V/Hz lớn nhất ${fmt(m.xCuc["15"], 0)} %, trong ${fmt(SC15.tg, 0)} s; tổ máy đang phát, MC 271, 273, 901 đều đóng` + (tatCa ? "" : " (chỉ xét 24G)"), 0)
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_15}: điện áp lên và tần số xuống cùng lúc, ba đợt trong ${fmt(SC15.tg, 0)} s (đợt 1, 2 khoảng 120 %, đợt 3 ${fmt(m.xCuc["15"], 0)} %); tổ máy đang phát, MC 271, 273, 901 đều đóng` + (tatCa ? "" : " (chỉ xét 24G)"), 0)
     khongTD("87, 21, 40, 46, 32, 78, 64S, 27", "Không có ngắn mạch, không mất kích từ, không mất đồng bộ", 5)
     phat(kq15, () => {
       if (kq15.tCat == null) ghi("24G", "KHÔNG TÁC ĐỘNG", "grey", (kq15.tAl != null ? "Có báo động nhưng" : m.events.some((e) => e.ev === "KHỞI ĐỘNG") ? "Có khởi động nhưng" : "V/Hz chưa tới ngưỡng nên") +
@@ -432,14 +432,14 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                   <span className={cn("rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq15))}>{tomTat(kq15)}</span>
                 </button>
                 <label className="flex items-center gap-3 text-[13px]">
-                  <span className="w-32 shrink-0 text-muted-foreground">V/Hz lớn nhất</span>
-                  <input type="range" min={105} max={150} step={1} value={m.xCuc["15"]} disabled={m.dangChay} className="min-w-0 flex-1 accent-primary"
+                  <span className="w-32 shrink-0 text-muted-foreground">V/Hz đợt 3</span>
+                  <input type="range" min={120} max={150} step={1} value={m.xCuc["15"]} disabled={m.dangChay} className="min-w-0 flex-1 accent-primary"
                     onChange={(e) => { m.xCuc["15"] = Number(e.target.value); if (la15) lamLai(); ve() }} />
                   <span className="w-20 shrink-0 text-right font-mono tabular-nums">{fmt(m.xCuc["15"], 0)} %</span>
                 </label>
                 <p className="text-[12px] text-muted-foreground">
-                  Với mức đang chọn: áp lớn nhất ~{fmt(100 + SC15.kU * (m.xCuc["15"] - 100), 0)} %, tần số thấp nhất ~{fmt(tanSo15(11, m.xCuc["15"]), 1)} Hz. {kq15.kd > 1 ? `24G khởi động rồi trở về ${kq15.tCat != null && kq15.boiAi === "24G" ? kq15.kd - 1 : kq15.kd} lần` : ""}
-                  {kq15.tCat != null ? (kq15.boiAi === "24G" ? `${kq15.kd > 1 ? ", lần thứ " + kq15.kd + " " : ""}cắt ~${ghiTG(kq15.tCat)}.` : `${kq15.kd > 1 ? "; " : ""}${kq15.boiAi} cắt trước ~${ghiTG(kq15.tCat)}.`) : kq15.tAl != null ? `${kq15.kd > 1 ? "; " : ""}báo động ~${ghiTG(kq15.tAl)}, cấp 2 chưa đủ thời gian nên không cắt.` : `${kq15.kd > 1 ? "; " : ""}không cắt.`}</p>
+                  Đợt 1 và 2 lên khoảng 120 %: báo động rồi trở về. Đợt 3 lên {fmt(m.xCuc["15"], 0)} % (áp ~{fmt(100 + SC15.kU * (m.xCuc["15"] - 100), 0)} %, tần số ~{fmt(tanSo15(38.6, m.xCuc["15"]), 1)} Hz):{" "}
+                  {kq15.tCat != null ? (kq15.boiAi === "24G" ? `vượt ${fmt(s24.vHi, 0)} %, cấp 2 cắt ~${ghiTG(kq15.tCat)}.` : `${kq15.boiAi} cắt trước ~${ghiTG(kq15.tCat)}.`) : `dưới ${fmt(s24.vHi, 0)} %, chỉ báo động, không cắt.`}</p>
               </div>
             </div>
           </CardContent>
@@ -535,8 +535,8 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                 Từ {fmt(s24.a1, 0)} %: cấp 1 đếm {fmt(s24.t1, 0)} s rồi báo động "24G ALARM" và ra lệnh giảm dòng kích từ; cùng lúc cấp 2 bắt đầu đếm theo đặc tuyến (mức càng cao cắt càng nhanh).
                 AVR đáp ứng tốt thì áp về khoảng {fmt(SC14.ve, 0)} %, cấp 2 trở về; AVR không đáp ứng thì áp giữ nguyên, cấp 2 cắt MC FCB (MC 901 đã mở), tổ máy về không tải, không kích từ, không dừng máy.</p>}
               {la15 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">15. {SU_CO_15}.</b> Không có ngắn mạch, MC 271, 273 và 901 đều đóng, tổ máy đang phát. Điện áp lưới lên và tần số lưới xuống cùng lúc nên tỉ số V/Hz tăng nhanh hơn áp (nét đứt xám là áp U %).
-                Mỗi lần V/Hz vượt {fmt(s24.vLo, 0)} % thì cấp 1 và cấp 2 khởi động, tụt xuống thì trở về và cấp 2 xóa bộ đếm. Vượt {fmt(s24.vHi, 0)} % thì cấp 2 cắt sau {fmt(s24.tMin, 1)} s: MC 901 và FCB mở, tổ máy về không tải, không kích từ.
-                Sau báo động, AVR giảm kích từ làm áp giảm khoảng {fmt(SC15.giam, 0)} %. Dạng dao động là minh họa.</p>}
+                Đợt 1 và đợt 2: V/Hz lên khoảng 120 % và giữ quá {fmt(s24.t1, 0)} s nên cấp 1 báo "24G ALARM", AVR giảm kích từ (áp giảm khoảng {fmt(SC15.giam, 0)} %), đợt dao động tắt nên V/Hz về dưới {fmt(s24.vLo, 0)} %: bảo vệ trở về, cấp 2 xóa bộ đếm (ở 120 % phải chờ {fmt(s24.tMax, 0)} s mới cắt).
+                Đợt 3: V/Hz vượt {fmt(s24.vHi, 0)} % thì cấp 2 cắt sau {fmt(s24.tMin, 1)} s: MC 901 và FCB mở, tổ máy về không tải, không kích từ. Dạng dao động là minh họa.</p>}
               {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> Trong lúc ngắn mạch, tần số gần như không đổi còn áp đầu cực sụt (còn khoảng {fmt(apSuCo27(fault.id), 1)} %), nên V/Hz giảm và 24G không khởi động. Sự cố do 87, 21 hoặc bảo vệ đường dây xử lý.</p>}
             </TabsContent>
 
