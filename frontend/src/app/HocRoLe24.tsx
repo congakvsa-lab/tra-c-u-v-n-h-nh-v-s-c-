@@ -111,7 +111,7 @@ function DoThi24({ s, yLo, yHi, tMax, fn, fu, troi, xem, lan, onKeo }: {
   )
 }
 
-/* ---------- Đặc tuyến cấp 2: thời gian (thang log) theo V/Hz ---------- */
+/* ---------- Đặc tuyến cấp 2: thời gian (thang log) theo V/Hz; nét đứt dóng điểm, đường đen gốc, đường đỏ đang dùng như hình của hãng ---------- */
 function DacTuyen24({ s, xNay, acc }: { s: TriSo24; xNay: number | null; acc: number | null }) {
   const W = 640, L = 64, R = 14, T = 12, B = 190, H = B + 34, xLo = 100, xHi = 150, yLo = 0.1, yHi = 10000
   const px = (x: number) => L + ((Math.min(xHi, Math.max(xLo, x)) - xLo) / (xHi - xLo)) * (W - L - R)
@@ -120,6 +120,12 @@ function DacTuyen24({ s, xNay, acc }: { s: TriSo24; xNay: number | null; acc: nu
   const pts: string[] = []
   for (let x = s.vLo; x < s.vHi - 1e-6; x += 0.1) pts.push(`${pts.length ? "L" : "M"}${px(x).toFixed(1)} ${py(tCap2(s, x)!).toFixed(1)}`)
   pts.push(`L${px(s.vHi)} ${py(tCap2(s, s.vHi - 1e-6)!)} L${px(s.vHi)} ${py(s.tMin)} L${px(xHi)} ${py(s.tMin)}`)
+  /* Đường đặc tuyến gốc qua 6 điểm (chưa cắt ở tMax), nét đen mảnh như hình của hãng */
+  const goc: string[] = []
+  for (let i = 0; i < 5; i++) for (let k = 0; k <= 20; k++) {
+    const x = d[i][0] + ((d[i + 1][0] - d[i][0]) * k) / 20, t = d[i][1] + ((d[i + 1][1] - d[i][1]) * k) / 20
+    goc.push(`${goc.length ? "L" : "M"}${px(x).toFixed(1)} ${py(t).toFixed(1)}`)
+  }
   const tNay = xNay != null ? tCap2(s, xNay) : null
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-white" role="img" aria-label="Đặc tuyến thời gian cấp 2 của 24G">
@@ -139,10 +145,21 @@ function DacTuyen24({ s, xNay, acc }: { s: TriSo24; xNay: number | null; acc: nu
       <text x={W - R - 4} y={py(s.tMax) - 5} textAnchor="end" fontSize={11} fill="#64748B">tMax {fmt(s.tMax, 0)} s</text>
       <text x={W - R - 4} y={py(s.tMin) - 5} textAnchor="end" fontSize={11} fill="#64748B">từ {fmt(s.vHi, 0)} %: {fmt(s.tMin, 0)} s</text>
       {d.map(([x, t], i) => <g key={i}>
-        <circle cx={px(x)} cy={py(t)} r={3.5} fill="#fff" stroke="#94A3B8" strokeWidth={1.5} />
-        <text x={px(x) + 5} y={py(t) - 5} fontSize={10} fill="#94A3B8">{fmt(t, 0)}</text>
+        <line x1={L} y1={py(t)} x2={px(x)} y2={py(t)} stroke="#64748B" strokeWidth={0.8} strokeDasharray="5 4" />
+        <line x1={px(x)} y1={py(t)} x2={px(x)} y2={B} stroke="#64748B" strokeWidth={0.8} strokeDasharray="5 4" />
       </g>)}
-      <path d={pts.join(" ")} fill="none" stroke="#1D4ED8" strokeWidth={2.4} />
+      <path d={goc.join(" ")} fill="none" stroke="#0F172A" strokeWidth={1.2} />
+      <g fontSize={11} fill="#475569">
+        <line x1={W - R - 150} y1={B - 34} x2={W - R - 128} y2={B - 34} stroke="#0F172A" strokeWidth={1.2} />
+        <text x={W - R - 122} y={B - 30}>đặc tuyến theo điểm</text>
+        <line x1={W - R - 150} y1={B - 18} x2={W - R - 128} y2={B - 18} stroke="#DC2626" strokeWidth={2.4} />
+        <text x={W - R - 122} y={B - 14}>đường rơ le dùng</text>
+      </g>
+      <path d={pts.join(" ")} fill="none" stroke="#DC2626" strokeWidth={2.4} />
+      {d.map(([x, t], i) => <g key={i}>
+        <circle cx={px(x)} cy={py(t)} r={3} fill="#fff" stroke="#0F172A" strokeWidth={1.3} />
+        <text x={px(x) + 5} y={py(t) - 5} fontSize={10} fill="#334155" stroke="#fff" strokeWidth={3} paintOrder="stroke">{fmt(t, 0)}</text>
+      </g>)}
       {xNay != null && <line x1={px(xNay)} y1={T} x2={px(xNay)} y2={B} stroke="#C2410C" strokeDasharray="3 3" />}
       {xNay != null && tNay != null && <>
         <circle cx={px(xNay)} cy={py(tNay)} r={6} fill="#F59E0B" stroke="#A16207" strokeWidth={2} />
