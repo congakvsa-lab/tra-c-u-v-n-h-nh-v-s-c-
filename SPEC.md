@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -104,6 +104,14 @@ Cùng trang Mô phỏng nguyên lý → Rơ le, nút **64S** (bỏ chữ "Sắp 
 - F73. Thẻ **Đặc tính** (vẽ lại 21/12/2026 theo yêu cầu người dùng, bỏ đồ thị theo vị trí): (a) hai **thước điện áp** chung thang 0–100 % điện áp pha cho 64N sóng cơ bản (TU trung tính, vạch 5 % = 2,896 V · 0,5 s) và 59N (TU901 tam giác hở, vạch 10 % = 3,67 V · 2 s); thanh xám, vượt vạch thì tô màu của chức năng (đỏ 64N, cam 59N); bên phải ghi V thứ cấp. (b) khung tiêu đề **"Biểu đồ sóng hài bậc 3"**: đặc tuyến 64N hài bậc 3 trên mặt phẳng U3N – U3T (V thứ cấp): ranh giới xiên U3T = (1 + Beta) × 110,35/57,918 × U3N = 3,81 × U3N và đường ngang U3T = 4,414 V (dưới thì khóa); vùng phía trên cả hai tô tím "Vùng 64N báo (sau 3 s, không cắt)"; điểm thử biên bản 1,159 V; 4,43 V nằm trên ranh giới; điểm bình thường (ước lượng) 2,61 V; 6,07 V; nét chấm là đường đi khi điểm chạm đất dịch từ trung tính (0 %, trên trái) ra đầu cực (100 %, dưới phải), có ghi 0, 10, 20, 33, 70, 100 %. Bấm hoặc kéo trên mặt phẳng thì chọn vị trí gần nhất trên đường đi. Hàng số liệu: điểm chạm đất, U3N, U3T (V thứ cấp) và ba nhãn 64N / 59N / Hài 3 sáng khi khởi động, cùng màu ba dải trên cuộn dây (đỏ, cam, tím). **Bơm thử** kiểu hợp bộ, thử từng chức năng như biên bản: 64N sóng cơ bản (áp TU trung tính, mặc định 2,900 V), 59N (áp tam giác hở, mặc định 3,67 V), 64N hài bậc 3 (U3N ∠0°, U3T và góc; mặc định 1,159 V và 4,43 V ∠180°); ba nút chọn chức năng ghi sẵn ngưỡng; ô "Theo biên bản" (2,9 V · 0,54 s; 3,66 V · 2,04 s) bấm thì điền trị số biên bản; cắt thì hợp bộ tự ngừng bơm. Dưới là "▸ Cách đọc đặc tuyến" thu gọn, bấm mới mở. Thẻ Tín hiệu (Xác nhận thì tắt còi) và thẻ Trị số (bảng 59N, 64N, cách quy đổi 57,918 V, 36,66 V, 110,35 V).
 - F74. Biên soạn → Rơ le có thêm phần 64S: 59N (%, s), UNFund> (%), tUNFund (s), Beta, UN3rdH< (%), UT3BlkLevel (%), t3rdH (s), các điện áp cơ sở thứ cấp (57,918 / 36,66 / 110,35 V), hài bậc 3 lúc bình thường (E3 %, a %) và nguồn. Trang mô phỏng lấy số từ đây.
 
+### Bảo vệ công suất ngược 32 (GĐ19 – Đồng Nai 4, số liệu người dùng cung cấp 25/12/2026)
+Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **32**. Chỉ học trực quan như GĐ14–18. Trị số theo phiếu chỉnh định và biên bản thí nghiệm mục 2.5: công suất tính theo thứ tự thuận S = 3·U1·I1*, góc tác động 180°; SB = 15750 V × 7331 A × √3 ≈ 200 MVA; ngưỡng **2,2 % SB = 4,40 MW sơ cấp = 3,07 VA thứ cấp** (TU 15750/110, TI 10000/1); trễ **0,5 s** (biên bản đo 0,533 s, dùng số cài đặt); khóa khi dòng < 5 % (0,0367 A thứ cấp) hoặc áp < 5 % (3,18 V thứ cấp); chỉ cắt **MC 901**, FCB vẫn đóng, tổ máy về không tải có kích từ (màu vàng); đèn U1(2) RJ1A 32 ACTION, U1(2) RJ1B 32 ACTION, GCB TRIP, CÒI. Dòng lấy ở TI trung tính, áp lấy ở TU901 (TU9H1), dùng chung với 21, 40, 78.
+- F75. Thanh chọn bảo vệ có nút **32** (rê chuột: "32 · Công suất ngược"). Chọn 32: tiêu đề "Bảo vệ công suất ngược"; đơn vị **MW sơ cấp / VA thứ cấp**. Sơ đồ ghi "TU901 · áp vào 32", "TI trung tính · dòng vào 32" (tô cam) và có ký hiệu ⑧ cạnh H1 bấm được.
+- F76. Thẻ **Đặc tính** là mặt phẳng công suất P–Q: đặc tính là **đường thẳng đứng** P = −4,40 MW, bên trái tô đỏ nhạt "Vùng cắt 32 · sau 0,5 s"; điểm làm việc bình thường 170 MW, cos φ 0,95 (chấm xanh lá). Hai khung "Toàn cảnh" (−30…190 MW) và "Phóng to" (−8…8 MW); khung tự chọn theo vị trí chấm (gần ngưỡng thì phóng to), bấm nút thì giữ theo ý người học. Hàng số liệu ghi P, Q và "Trong / Ngoài vùng cắt".
+- F77. Tình huống **⑧ Cánh hướng đóng khi MC 901 còn đóng** (máy phát chạy động cơ): thanh kéo **Công suất ngược 0–6 MW** (mặc định 5 MW). Công suất giảm đều từ 170 MW xuống −Pngược trong 4 s, vô công giảm đều về 0 (giả định), rồi giữ. Kéo từ **4,40 MW trở lên**: khi công suất ngược vượt 4,40 MW thì 32 KHỞI ĐỘNG, giữ đủ 0,5 s thì CẮT MC 901 (5 MW: khởi động khoảng 4,0 s, cắt khoảng 4,5 s); **dưới 4,40 MW** thì 32 KHÔNG TÁC ĐỘNG, tổ máy vẫn chạy động cơ. Danh sách ghi trước kết quả ("32 cắt ~4,5 s" / "32 không cắt"). Tình huống **⑨ Công suất ngược thoáng qua khi hòa lưới**: −5 MW trong 0,3 s rồi nhận tải 10 MW → 32 KHỞI ĐỘNG rồi TRỞ VỀ, không cắt (lý do cần thời gian trễ). Ngắn mạch ①–⑤: 32 KHÔNG TÁC ĐỘNG. Chế độ Chỉ 32 / Tất cả bảo vệ như F55: ở ⑧, ⑨ thì 87, 21, 40, 78 KHÔNG TÁC ĐỘNG; ở ①–⑤ thì 87, bảo vệ đường dây và 21 làm việc như các trang trước. Có nút Tạm dừng như F68.
+- F78. **Bơm thử** kiểu hợp bộ (3 pha cân bằng, dòng ∠0°): nhập dòng (A), áp pha (V), góc U so với I (mặc định 180°); dòng ghi chú P = 3·U·I·cos(góc), ngưỡng −3,07 VA, mức khóa. So trên VA thứ cấp làm tròn 2 chữ số như hợp bộ. Bốn điểm mẫu: **Biên bản 0,1 A · 10,233 V** (cắt sau 0,5 s), **Dưới ngưỡng 0,1 A · 10,15 V** (3,05 VA, không tác động), **1 A · 1,023 V** (theo phiếu, cắt), **Áp < 5 % · 1 A · 3,0 V** (bị khóa dù 9 VA). Kéo trên đồ thị thì đổi áp, góc tương ứng (dòng 0,1 A). Cắt thì hợp bộ tự ngừng bơm. Thẻ Tín hiệu (Xác nhận thì tắt còi) và thẻ Trị số (SB, ngưỡng, thời gian, khóa, các ví dụ trong phiếu, cách quy đổi, biên bản).
+- F79. Biên soạn → Rơ le có thêm phần 32: ngưỡng (% SB), dòng và áp định mức tính SB, thời gian trễ (s), mức khóa (%), nguồn. Trang mô phỏng lấy số từ đây.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -167,6 +175,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le, nút **64S** (bỏ chữ "Sắp 
 | Trị số rơ le 40 (GĐ16) | ZB 86,9 Ω thứ cấp, offset 10 % ZB, đường kính 100 % ZB, trễ 0,5 s; Xd 0,8606, X'd 0,2548, Xq 0,6147, T'd0 6 s; T1 0,13, lưới 0,05 (đơn vị tương đối); nguồn | Có | Lưu cùng trị số rơ le; Biên soạn sửa được (cần PIN) |
 | Trị số rơ le 78 (GĐ17) | ZA 22,30 %, ZB 28,96 %, ZC 14 % ZBase; ZBase 86,903 Ω thứ cấp; góc khởi động 60°, góc cắt 80°; số lần trượt vùng 1 = 1; vùng 2 tắt; H 3 s; đường dây tới điểm ⑦ 0,06 (giả định); nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 64S (GĐ18) | 59N 10 %, 2 s; UNFund> 5 %, 0,5 s; Beta 1; UN3rdH< 2 %; UT3BlkLevel 4 %; t3rdH 3 s; điện áp cơ sở 57,918 / 36,66 / 110,35 V; E3 10 %, a 45 % (giả định); nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
+| Trị số rơ le 32 (GĐ19) | Ngưỡng 2,2 % SB; IB 7331 A, UB 15750 V (SB ≈ 200 MVA); trễ 0,5 s; khóa 5 %; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -285,6 +294,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ17, 20/12/2026) Biên bản thử "78R1 25 Ω ∠0° 2,05 s / 78R2 25 Ω ∠180° 4,5 s" là bản cũ (người dùng xác nhận), không dùng; 78 không có thời gian chờ, H vẫn giả định 3 s.
 - (GĐ17, 20/12/2026) Người dùng chọn: thêm điểm ⑦ có thanh trượt thời gian loại trừ sự cố và công suất; bơm thử có ba nút điểm và nút chạy trình tự G → C → H, vẫn nhập tay; thêm thẻ Diễn biến (δ, P, I theo thời gian).
 - (GĐ18, 21/12/2026) Người dùng chọn: cuộn stato một pha đặt dọc ở khoảng trống bên trái dưới H1 trên sơ đồ một sợi. 64S gồm 59N (0–95 %) và 64N (100 %, so sánh hài bậc 3, không bơm tần số thấp). t3rdH = 3 s: người dùng đã đối chiếu biên bản thử cũ hơn cũng ghi 3 s (số 0,5 s ở biên bản mới là ghi nhầm). Người dùng xác nhận 21/12/2026: hài bậc 3 lúc bình thường dùng số ước lượng (tổng 10 % điện áp pha, trung tính 45 %); đèn 59N là "59N ACTION", đèn báo hài bậc 3 là "64S ALARM"; TU đầu cực cấp áp cho 59N và 64N là TU901; UN3rdH< chỉ ghi trong bảng Trị số, không dùng để khóa; thêm hai điểm chạm đất ngoài cuộn stato: thanh dẫn 15,75 kV (điểm 3) và nhánh TD91 phía 15,75 kV, nối liền đầu cực qua MC 901 đang đóng nên tác động như chạm đất 100 %. t3rdH lấy 3 s theo phiếu (biên bản ghi 0,5 s là chép nhầm); 59N lấy 10 % (bảng chỉnh định ghi 9 %); tỷ số TU trung tính ghi theo rơ le 15750/100 V; tín hiệu U1(2) RJ1B 64N ACTION, U1(2) ELECTRIC TRIP; hài bậc 3 lúc bình thường ước lượng.
+- (GĐ19, 25/12/2026) Người dùng chốt: ngưỡng 32 là 4,40 MW theo phiếu và biên bản (không phải 2,33 MW); thanh kéo công suất ngược 0–6 MW, từ 4,40 MW trở lên giữ đủ 0,5 s thì cắt MC 901, dưới 4,40 MW không cắt; sau khi cắt FCB vẫn đóng (màu vàng) như 40, 78; thời gian theo cài đặt 0,5 s. Giả định để minh họa: công suất giảm đều trong 4 s, vô công về 0 khi chạy động cơ; ⑨ −5 MW trong 0,3 s.
 
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
@@ -399,6 +409,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C102. (GĐ18) Biên soạn → Rơ le (có PIN): sửa Beta thành 2, lưu; trang 64S: dải tím và vùng tô trên đồ thị còn 0–25 %, bấm "30 %" thì hài bậc 3 không khởi động.
 
 
+- [ ] C103. (GĐ19) Thanh chọn bảo vệ có "32"; bấm 32: tiêu đề "Bảo vệ công suất ngược", đơn vị MW sơ cấp / VA thứ cấp; đồ thị P–Q có đường thẳng đứng ở −4,40 MW (đổi VA thứ cấp thì ghi −3,07 VA); sơ đồ ghi TU901 · áp vào 32, TI trung tính · dòng vào 32 và có ⑧.
+- [ ] C104. (GĐ19) Kéo công suất ngược 5,0 MW, bấm ⑧: chấm vàng chạy từ 170 MW sang trái; khoảng 4,0 s 32 KHỞI ĐỘNG, khoảng 4,5 s 32 CẮT, MC 901 mở, FCB đóng, máy phát màu vàng; đèn RJ1A, RJ1B 32 ACTION, GCB TRIP, CÒI. Kéo 4,0 MW, bấm ⑧: 32 KHÔNG TÁC ĐỘNG, MC 901 vẫn đóng.
+- [ ] C105. (GĐ19) Bấm ⑨: 32 KHỞI ĐỘNG khoảng 100 ms, TRỞ VỀ khoảng 400 ms, KẾT THÚC, không cắt. Bấm ①–⑤ (Chỉ 32): 32 KHÔNG TÁC ĐỘNG.
+- [ ] C106. (GĐ19) Bơm thử điểm Biên bản (0,1 A, 10,233 V, 180°): KHỞI ĐỘNG, 500 ms CẮT, NGỪNG BƠM. 10,15 V: KHÔNG TÁC ĐỘNG (3,05 VA). 1 A, 3,0 V: KHÔNG TÁC ĐỘNG, bị khóa vì áp < 3,18 V.
+- [ ] C107. (GĐ19) Biên soạn → Rơ le (có PIN): sửa ngưỡng thành 3 %, lưu; trang 32: đường thẳng đứng dời tới −6,00 MW (4,19 VA), ⑧ với 5 MW thành "32 không cắt". Thử xong sửa về 2,2 %.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -471,6 +486,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ18. Bảo vệ chạm đất stato 64S (Đồng Nai 4)
 - Chức năng: F70, F71, F72, F73, F74
 - Hoàn thành khi: C96, C97, C98, C99, C100, C101, C102
+
+### GĐ19. Bảo vệ công suất ngược 32 (Đồng Nai 4)
+- Chức năng: F75, F76, F77, F78, F79
+- Hoàn thành khi: C103, C104, C105, C106, C107
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.

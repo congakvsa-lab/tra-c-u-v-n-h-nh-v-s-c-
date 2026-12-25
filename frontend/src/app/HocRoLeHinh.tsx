@@ -142,13 +142,14 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa }: {
   )
 }
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, cuon64, diem64 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, cuon64, diem64 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
   tenKC?: string
   /** Điểm ⑥ mất kích từ (chỉ trang 40), đặt trên nhánh kích từ */
   diem6?: { on: boolean; bam: () => void }
+  diem8?: { on: boolean; bam: () => void } // 32: cánh hướng đóng (máy phát chạy động cơ)
   /** Điểm ⑦ ngắn mạch trên lưới 220 kV, cắt chậm (chỉ trang 78), đặt phía trên giữa hai ngăn lộ */
   diem7?: { on: boolean; bam: () => void }
   /** Trang 64S: cuộn dây một pha đặt dọc bên trái H1, kéo điểm chạm đất (% tính từ trung tính) */
@@ -316,6 +317,13 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
           {diem7.on
             ? <path d="M261.5 -45 L256 -37 L260 -37 L258.5 -31 L264 -39 L260 -39 Z" fill="#fff" />
             : <text x={260} y={-34} textAnchor="middle" fontSize={12} fill={DO} fontWeight={700}>7</text>}
+        </g>
+      )}
+      {diem8 && (
+        <g className="cursor-pointer" onClick={diem8.bam}>
+          <title>Cánh hướng đóng khi MC 901 còn đóng (máy phát chạy động cơ)</title>
+          <circle cx={X + 46} cy={Y.mf + 30} r={diem8.on ? 10 : 8} fill={diem8.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+          <text x={X + 46} y={Y.mf + 34} textAnchor="middle" fontSize={12} fill={diem8.on ? "#fff" : DO} fontWeight={700}>8</text>
         </g>
       )}
       {diem6 && (
