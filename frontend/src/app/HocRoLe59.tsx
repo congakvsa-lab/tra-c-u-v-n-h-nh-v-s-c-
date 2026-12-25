@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
-import { AP_NGAN_MACH, E59, I_NGAN_MACH, LAMPS59, SA_THAI, TU59, T_TACH, XT59, ap11, dat59, donVi59, tinh59, tocDo11, tVuot59, type DV59, type DonVi59, type TriSo59 } from "./roLe59"
+import { DD59, LAMPS59, SA_THAI, TU59, dat59, donVi59, ketQua59, mau59, tinh59, type DV59, type DonVi59, type Mau59, type TriSo59 } from "./roLe59"
 import { NutCheDo } from "./HocRoLe21"
 import { SoDo } from "./HocRoLeHinh"
 import { NhanSuKien, hangSuKien } from "./nhanSuKien"
@@ -22,15 +22,15 @@ type Ev = { t: number; src: string; ev: string; cls: Cls; det: string | ((d: Don
 type M = {
   dv: DV59; sc: string | null; avr: boolean; V: number; kieu: "3p" | "1p"
   dangChay: boolean; t0: number; troi: number; cat: boolean; tFcb: number | null; events: Ev[]; lampsOn: Set<string>; ack: boolean; mo: Set<string>
-  locLog: string; vao: number | null; toc: number; uMax: number
+  locLog: string; vao: number | null; uMax: number; dinh: number; tg: number
 }
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : e.ev === "MỞ" ? "mc" : "bv"
-const SU_CO_11 = "Sự cố ngoài đường dây 220 kV"
+const SU_CO_11 = "Dao động điện áp lưới 220 kV"
 
 /* ---------- Đồ thị điện áp theo thời gian (trục đứng % UB, nhãn theo đơn vị đang chọn) ---------- */
-function DoThi59({ s, dv, tMax, ap, toc, troi, xem, onKeo }: {
-  s: TriSo59; dv: DonVi59; tMax: number; ap: ((t: number) => number) | null; toc: ((t: number) => number) | null
+function DoThi59({ s, dv, tMax, ap, luoi, troi, xem, onKeo }: {
+  s: TriSo59; dv: DonVi59; tMax: number; ap: ((t: number) => number) | null; luoi: { f: (t: number) => number; dinh: number } | null
   troi: number | null; xem: boolean; onKeo: (pct: number) => void
 }) {
   const W = 640, H = 340, L = 64, R = 14, T = 14, B = 34
@@ -76,10 +76,10 @@ function DoThi59({ s, dv, tMax, ap, toc, troi, xem, onKeo }: {
       <line x1={L} y1={py(100)} x2={W - R} y2={py(100)} stroke="#CBD5E1" strokeDasharray="4 4" />
       <text x={L + 8} y={py(100) + 14} fontSize={11} fill="#64748B">Định mức 100 %</text>
 
-      {/* Tốc độ (chỉ tình huống ⑪): cùng thang %, nét đứt xám */}
-      {toc && <>
-        <path d={duong(toc, tCuoi)} fill="none" stroke="#94A3B8" strokeWidth={2} strokeDasharray="6 4" />
-        <text x={px(SA_THAI.tN)} y={py(SA_THAI.nMax) - 8} textAnchor="middle" fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">Tốc độ {fmt(SA_THAI.nMax, 1)} %</text>
+      {/* Áp lưới 220 kV (chỉ tình huống ⑪): cùng thang % định mức, nét đứt xám */}
+      {luoi && <>
+        <path d={duong(luoi.f, tCuoi)} fill="none" stroke="#94A3B8" strokeWidth={2} strokeDasharray="6 4" />
+        <text x={px(DD59.chuKy / 2)} y={py(luoi.dinh) - 8} textAnchor="middle" fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">Áp lưới {fmt(luoi.dinh, 0)} %</text>
       </>}
       {ap && <path d={duong(ap, tCuoi)} fill="none" stroke="#C2410C" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />}
       {ap && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(ap(t))} r={7} fill="#F59E0B" stroke="#A16207" strokeWidth={2} /> })()}
@@ -95,7 +95,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
   const c = tinh59(s59)
   const ref = useRef<M>({
     dv: "th", sc: null, avr: false, V: 82.56, kieu: "3p", dangChay: false, t0: 0, troi: 0, cat: false, tFcb: null,
-    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", vao: null, toc: 1, uMax: 0,
+    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", vao: null, uMax: 0, dinh: 140, tg: 10,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -141,28 +141,22 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
     }
   }
 
-  /* Tình huống ⑪: sa thải phụ tải, t = 0 lúc MC 901 mở */
-  const chon11 = (avr?: boolean) => {
-    if (avr != null) m.avr = avr
+  /* Tình huống ⑪: dao động điện áp lưới, MC 271, 273, 901 đều đóng, không ngắn mạch; t = 0 lúc bắt đầu dao động */
+  const mm: Mau59 = mau59(m.dinh, m.tg, m.avr)
+  const chon11 = () => {
     moi(); m.sc = "11"; m.t0 = DH.bayGio(); m.dangChay = true
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_11} khi tổ máy đang phát 170 MW · ${m.avr ? "AVR đáp ứng tốt" : `AVR đáp ứng không tốt (kích từ giữ ${fmt(SA_THAI.ifTai, 1)} A)`}` + (tatCa ? "" : " (chỉ xét 59)"), 0)
-    ghi("59", "KHÔNG TÁC ĐỘNG", "grey", `Trong lúc ngắn mạch điện áp đầu cực sụt còn khoảng ${fmt(AP_NGAN_MACH, 0)} %, 59 không khởi động`, 5)
-    if (tatCa) ghi("87, 21, 40, 46, 32, 78", "KHÔNG TÁC ĐỘNG", "grey", "Sự cố ngoài vùng bảo vệ tổ máy và được bảo vệ đường dây cắt nhanh", 6)
-    henLuc(100, () => ghi("BV đường dây", "CẮT", "red", "Cắt sự cố đường dây: lệnh cắt MC 271 và MC 273 (thời gian minh họa)", 100))
-    henLuc(T_TACH * 1000, () => {
-      m.mo.add("271"); m.mo.add("273")
-      ghi(TENMC["271"], "MỞ", "green", "Máy cắt đã mở", T_TACH * 1000)
-      ghi(TENMC["273"], "MỞ", "green", "Máy cắt đã mở: tổ máy đang phát 170 MW bị tách khỏi lưới (sa thải phụ tải), tốc độ và điện áp bắt đầu tăng", T_TACH * 1000)
-    })
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_11}: áp lưới dao động 100–${fmt(m.dinh, 0)} % trong ${fmt(m.tg, 1)} s, tổ máy đang phát 170 MW, MC 271, 273, 901 đều đóng · ${m.avr ? "AVR đáp ứng tốt" : `AVR đáp ứng không tốt (kích từ giữ ${fmt(SA_THAI.ifTai, 1)} A)`}` + (tatCa ? "" : " (chỉ xét 59)"), 0)
+    if (tatCa) ghi("87, 21, 40, 46, 32, 78", "KHÔNG TÁC ĐỘNG", "grey", "Không có ngắn mạch, không mất kích từ, không mất đồng bộ: chỉ điện áp thay đổi", 5)
+    const ham = mau59(m.dinh, m.tg, m.avr)
     dongHo.current = DH.lap(() => {
       const t = bayGio() / 1000
       m.troi = t
-      const u = ap11(t, m.avr, m.tFcb)
+      const u = m.tFcb != null && t > m.tFcb ? ham.dau(m.tFcb) * Math.exp(-(t - m.tFcb) / 0.8) : ham.dau(t)
       m.uMax = Math.max(m.uMax, u)
       xet(u)
-      const het = m.cat ? m.tFcb != null && t > m.tFcb + 3 : t >= SA_THAI.tKetThuc
+      const het = m.cat ? m.tFcb != null && t > m.tFcb + 3 : t >= ham.tEnd
       if (het) {
-        if (!m.cat) ghi("59", "KHÔNG TÁC ĐỘNG", "grey", (d) => `Điện áp lớn nhất ${d.U(m.uMax)} (${fmt(m.uMax, 1)} %) nhỏ hơn ngưỡng ${d.U(s59.pct)}: AVR giảm kích từ kịp; tổ máy chạy không tải, MC 901 vẫn đóng`, bayGio())
+        if (!m.cat) ghi("59", "KHÔNG TÁC ĐỘNG", "grey", (d) => `Áp đầu cực lớn nhất ${d.U(m.uMax)} (${fmt(m.uMax, 1)} %)` + (m.uMax >= s59.pct ? `: có vượt ngưỡng nhưng không liền đủ ${fmt(s59.t, 1)} s` : ` nhỏ hơn ngưỡng ${d.U(s59.pct)}`) + "; tổ máy vẫn phát, MC 901 vẫn đóng", bayGio())
         ghi("Mô phỏng", "KẾT THÚC", "grey", "Kết thúc mô phỏng", bayGio())
         dungPhat(); m.dangChay = false
       }
@@ -233,12 +227,12 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
   const lamLai = () => { moi(); m.sc = null; ve() }
 
   const la11 = m.sc === "11"
-  const tv = tVuot59(s59, m.avr)
-  const tv0 = tVuot59(s59, false), tv1 = tVuot59(s59, true)
+  const kq = ketQua59(s59, mm)
+  const kq0 = ketQua59(s59, mau59(m.dinh, m.tg, false)), kq1 = ketQua59(s59, mau59(m.dinh, m.tg, true))
   const xemTruoc = !m.dangChay && !m.sc && !m.events.length
-  const tMax = la11 ? SA_THAI.tKetThuc : 2
+  const tMax = la11 ? mm.tEnd : 2
   const vBom = m.cat && m.tFcb != null ? null : m.V
-  const apVe = fault ? null : la11 ? (t: number) => ap11(t, m.avr, m.tFcb)
+  const apVe = fault ? null : la11 ? (t: number) => (m.tFcb != null && t > m.tFcb ? mm.dau(m.tFcb) * Math.exp(-(t - m.tFcb) / 0.8) : mm.dau(t))
     : (t: number) => (m.cat && m.tFcb != null && t > m.tFcb ? 0 : (vBom ?? m.V) / c.uDm * 100)
   const troi = la11 || (m.events.length && !fault) ? m.troi : null
   const uNay = apVe && troi != null ? apVe(Math.min(troi, tMax)) : !fault && !la11 ? pctBom() : null
@@ -289,14 +283,22 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la11 && "border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon11()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", tv != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>11</span>
-                  <span className="min-w-0 flex-1">{SU_CO_11} (tách lưới khi phát 170 MW)</span>
-                  {tv != null
-                    ? <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">59 cắt ~{fmt(tv + s59.t, 1)} s</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>11</span>
+                  <span className="min-w-0 flex-1">{SU_CO_11} (không ngắn mạch, máy cắt đều đóng)</span>
+                  {kq.tCat != null
+                    ? <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">59 cắt ~{fmt(kq.tCat, 1)} s</span>
                     : <span className="rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">59 không cắt</span>}
                 </button>
+                {([["dinh", "Áp lưới lớn nhất", 100, 140, 1, "%"], ["tg", "Thời gian dao động", DD59.chuKy, 10, DD59.chuKy, "s"]] as const).map(([k, t, lo, hi, st, dvi]) => (
+                  <label key={k} className="flex items-center gap-3 text-[13px]">
+                    <span className="w-32 shrink-0 text-muted-foreground">{t}</span>
+                    <input type="range" min={lo} max={hi} step={st} value={m[k]} disabled={m.dangChay} className="min-w-0 flex-1 accent-primary"
+                      onChange={(e) => { m[k] = Number(e.target.value); if (la11) lamLai(); ve() }} />
+                    <span className="w-14 shrink-0 text-right font-mono tabular-nums">{fmt(m[k], k === "tg" ? 1 : 0)} {dvi}</span>
+                  </label>
+                ))}
                 <div className="flex items-center gap-3 text-[13px]">
-                  <span className="w-24 shrink-0 text-muted-foreground">AVR đáp ứng</span>
+                  <span className="w-32 shrink-0 text-muted-foreground">AVR đáp ứng</span>
                   <div className="inline-flex overflow-hidden rounded-lg border">
                     {([[true, "Tốt"], [false, "Không tốt"]] as const).map(([k, t]) => (
                       <button key={t} type="button" disabled={m.dangChay} onClick={() => { m.avr = k; if (la11) lamLai(); ve() }}
@@ -305,8 +307,8 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                   </div>
                 </div>
                 <p className="text-[12px] text-muted-foreground">
-                  BV đường dây cắt MC 271, 273 sau {fmt(T_TACH, 3)} s, tổ máy tách lưới. AVR đáp ứng tốt: áp lên đỉnh {fmt(SA_THAI.uMax, 1)} % (số thử sa thải thật){tv1 == null ? ", 59 không cắt" : `, 59 cắt ~${fmt(tv1 + s59.t, 1)} s`}.
-                  Không tốt: áp vượt {fmt(s59.pct, 0)} % sau ~{tv0 != null ? fmt(tv0, 1) : "–"} s, 59 cắt ~{tv0 != null ? fmt(tv0 + s59.t, 1) : "–"} s.</p>
+                  Với mức đang chọn: AVR tốt áp đầu cực lên {fmt(kq1.uMax, 1)} %{kq1.tCat != null ? `, 59 cắt ~${fmt(kq1.tCat, 1)} s` : ", 59 không cắt"};
+                  AVR không tốt lên {fmt(kq0.uMax, 1)} %{kq0.tCat != null ? `, 59 cắt ~${fmt(kq0.tCat, 1)} s` : kq0.kd ? `, khởi động ${kq0.kd} lần rồi trở về, không cắt` : ", 59 không cắt"}.</p>
               </div>
             </div>
           </CardContent>
@@ -327,9 +329,9 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                 {uNay != null && <Badge className={cn("text-[13px]", m.cat ? "bg-red-600 text-white" : uNay >= s59.pct ? "bg-amber-400 text-amber-950" : "bg-green-100 text-green-800")}>
                   {m.cat ? "Đã cắt" : uNay >= s59.pct ? "Vượt ngưỡng" : "Dưới ngưỡng"}</Badge>}
                 {uNay != null && <span className="tabular-nums">U <span className="font-mono">{dv.U(uNay)}</span> · <span className="font-mono">{fmt(uNay, 1)} %</span>
-                  {la11 && <> · tốc độ <span className="font-mono">{fmt(tocDo11(m.troi), 1)} %</span> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>}
+                  {la11 && <> · áp lưới <span className="font-mono">{fmt(mm.luoi(m.troi), 1)} %</span> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>}
               </div>
-              <DoThi59 s={s59} dv={dv} tMax={tMax} ap={apVe} toc={la11 ? tocDo11 : null} troi={troi} xem={xemTruoc}
+              <DoThi59 s={s59} dv={dv} tMax={tMax} ap={apVe} luoi={la11 ? { f: mm.luoi, dinh: m.dinh } : null} troi={troi} xem={xemTruoc}
                 onKeo={(pct) => { if (m.dangChay || la11) return; m.sc = null; m.V = Math.round(((pct * c.uDm) / 100) * 100) / 100; lamLai() }} />
 
               <section className="space-y-3 rounded-lg border p-3">
@@ -375,11 +377,12 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                   </div>
                 )}
               </section>
-              {la11 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">11. Sự cố ngoài đường dây 220 kV.</b> Ngắn mạch trên đường dây gần trạm: trong {fmt(T_TACH, 3)} s đầu áp đầu cực sụt còn khoảng {fmt(AP_NGAN_MACH, 0)} % (tính từ thử ngắn mạch); bảo vệ đường dây cắt MC 271 và 273, tổ máy đang phát 170 MW bị tách khỏi lưới (giống thử sa thải phụ tải). Tua bin còn nước nên tổ máy tăng tốc (đường nét đứt xám, đỉnh {fmt(SA_THAI.nMax, 1)} % sau khoảng {SA_THAI.tN} s theo biên bản), điện áp tăng theo tốc độ và kích từ.{" "}
+              {la11 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">11. {SU_CO_11}.</b> Không có ngắn mạch, MC 271, 273 và 901 đều đóng, tổ máy đang phát 170 MW. Áp lưới 220 kV (nét đứt xám) dao động giữa 100 % và {fmt(m.dinh, 0)} % trong {fmt(m.tg, 1)} s.
+                Máy phát nối thẳng với lưới qua T1 nên áp đầu cực (màu cam) bám theo áp lưới: theo hai biên bản thử ngắn mạch, áp lưới tăng 10 % thì áp đầu cực tăng khoảng {fmt(DD59.k * 10, 1)} % nếu kích từ không đổi.{" "}
                 {m.avr
-                  ? `AVR đáp ứng tốt giảm kích từ ngay, áp chỉ lên ${fmt(SA_THAI.uMax, 1)} % (16,96 kV, số đo khi thử sa thải) rồi về định mức, dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt; tổ máy chạy không tải, MC 901 vẫn đóng.`
-                  : `AVR đáp ứng không tốt, kích từ giữ nguyên ${fmt(SA_THAI.ifTai, 1)} A: theo thử ngắn mạch, kích từ không tải khoảng ${fmt(SA_THAI.ifSc / SA_THAI.xd, 0)} A, nên sức điện động khoảng ${fmt(E59.dong * 100, 0)} % và nhân thêm với tốc độ; áp vượt ${fmt(s59.pct, 0)} % sau khoảng ${tv0 != null ? fmt(tv0, 1) : "–"} s, 59 giữ đủ ${fmt(s59.t, 1)} s thì cắt MC 901, FCB và dừng máy.`}
-                {" "}Hình dạng đường tốc độ, áp theo dao động ký là giả định gần đúng; cách tính bỏ qua bão hòa từ.</p>}
+                  ? `AVR đáp ứng tốt giảm kích từ (máy phát nhận công suất phản kháng từ lưới), áp đầu cực chỉ lên ${fmt(kq1.uMax, 1)} %${kq1.tCat != null ? `, vẫn vượt ngưỡng đủ ${fmt(s59.t, 1)} s nên 59 cắt` : `, dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt`}.`
+                  : `AVR đáp ứng không tốt, kích từ giữ nguyên ${fmt(SA_THAI.ifTai, 1)} A: áp đầu cực lên ${fmt(kq0.uMax, 1)} %. ` + (kq0.tCat != null ? `Áp nằm trên ${fmt(s59.pct, 0)} % liền ${fmt(s59.t, 1)} s nên 59 cắt MC 901, FCB và dừng tổ máy.` : kq0.kd ? `Mỗi lần áp lên quá ${fmt(s59.pct, 0)} % thì 59 khởi động, nhưng chưa đủ ${fmt(s59.t, 1)} s áp đã xuống nên trở về; 59 không cắt.` : `Vẫn dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt.`)}
+                {" "}Chu kỳ dao động {fmt(DD59.chuKy, 1)} s và tốc độ đáp ứng của AVR là giả định để minh họa.</p>}
               {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 59 lấy áp ở TU901 (TU9H1). Khi ngắn mạch điện áp sụt xuống nên 59 không tác động; ngắn mạch do 87, 21 và bảo vệ đường dây xử lý.</p>}
             </TabsContent>
 
@@ -417,10 +420,9 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
               <p className="text-[12px] text-muted-foreground">
                 Áp lấy ở TU901 (TU9H1) 15750/√3 / 110/√3; 59 không dùng dòng điện. Chỉ cần một pha vượt ngưỡng là tác động.
                 Mô phỏng lấy thời gian theo cài đặt {fmt(s59.t, 1)} s; biên bản đo 0,536–0,54 s.
-                Tình huống ⑪ AVR đáp ứng không tốt: thử ngắn mạch máy phát cần {SA_THAI.ifSc} A kích từ cho dòng định mức 7331 A, Xd = {fmt(SA_THAI.xd, 4)} → kích từ không tải khoảng {fmt(SA_THAI.ifSc / SA_THAI.xd, 0)} A;
-                giữ {fmt(SA_THAI.ifTai, 1)} A thì sức điện động khoảng {fmt(E59.dong * 100, 0)} %; áp = sức điện động × tốc độ (bỏ qua bão hòa, T'd0 giả định {SA_THAI.td0} s).
-                Áp lúc ngắn mạch đường dây gần trạm: hai biên bản thử ngắn mạch (26/03/2012) cần 687 A kích từ cho dòng định mức khi ngắn mạch đầu cực máy phát và 779 A khi ngắn mạch phía 220 kV của T1
-                → điện kháng T1 khoảng {fmt(XT59, 3)} (đơn vị tương đối, ứng với áp đầu cực {fmt(XT59 * 100, 1)} % ở dòng định mức); khi ngắn mạch, dòng máy phát khoảng {fmt(I_NGAN_MACH, 1)} lần định mức nên áp đầu cực khoảng {fmt(AP_NGAN_MACH, 0)} %.
+                Tình huống ⑪: hai biên bản thử ngắn mạch (26/03/2012) cần {SA_THAI.ifSc} A kích từ cho dòng định mức khi ngắn mạch đầu cực máy phát và {SA_THAI.ifScMba} A khi ngắn mạch phía 220 kV của T1
+                → điện kháng T1 khoảng {fmt(SA_THAI.xd * (SA_THAI.ifScMba - SA_THAI.ifSc) / SA_THAI.ifSc, 3)} so với Xd {fmt(SA_THAI.xd, 4)}; áp đầu cực ≈ {fmt((1 - DD59.k) * 100, 1)} % theo kích từ + {fmt(DD59.k * 100, 1)} % theo áp lưới.
+                AVR tốt giảm kích từ tới 40 % (giả định), hằng số thời gian {fmt(DD59.tau, 1)} s (giả định); AVR không tốt giữ kích từ {fmt(SA_THAI.ifTai, 1)} A.
                 Nguồn: {s59.nguon}. Sửa trị số thật trong Biên soạn → Rơ le.
               </p>
             </TabsContent>

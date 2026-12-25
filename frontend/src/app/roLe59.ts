@@ -1,6 +1,5 @@
 // Bảo vệ quá điện áp 59 (GĐ21, Đồng Nai 4, H1): số liệu và cách tính, chạy trên trình duyệt.
-// Trị số theo phiếu chỉnh định và biên bản thử người dùng gửi 25/12/2026; diễn biến sa thải phụ tải theo
-// biên bản thử sa thải (tốc độ max 150,7 %, áp max 16,96 kV, kích từ 995,7 A) và hình dao động ký.
+// Trị số theo phiếu chỉnh định và biên bản thử người dùng gửi 25/12/2026.
 import { fmt, type TriSo } from "./roLe87"
 
 export type TriSo59 = {
@@ -49,52 +48,41 @@ export const LAMPS59: { k: string; t: string; amber?: boolean }[] = [
   { k: "COI", t: "CÒI", amber: true },
 ]
 
-/* ---------- Tình huống ⑪ sa thải phụ tải 170 MW (t = 0 lúc MC 901 mở) ----------
- * Số thử thật: tốc độ max 150,7 % (đỉnh khoảng 9 s theo dao động ký), áp max 16,96 kV = 107,7 % (đỉnh khoảng 4,5 s).
- * AVR hỏng (giả định): kích từ giữ 995,7 A. Thử ngắn mạch: 687 A cho dòng định mức → kích từ không tải ≈ 687/0,8606 ≈ 798 A
- * → sức điện động E ≈ 995,7/798 ≈ 1,25 lần định mức; lúc vừa mở máy cắt áp nhảy lên E' ≈ 1,155 (x'd 0,2548),
- * rồi tăng dần về E với T'd0 giả định 6 s; áp = tốc độ × sức điện động (bỏ qua bão hòa). */
-export const SA_THAI = { nMax: 150.7, tN: 9, uMax: 107.7, tU: 4.5, ifTai: 995.7, ifSc: 687, ifScMba: 779, xd: 0.8606, xd1: 0.2548, td0: 6, tKetThuc: 20 }
-const E_DONG = SA_THAI.ifTai / (SA_THAI.ifSc / SA_THAI.xd) // ≈ 1,25
-const E_QUA = Math.hypot(1 + SA_THAI.xd1 * 0.527, SA_THAI.xd1 * 0.85) // ≈ 1,155 (cos φ 0,85)
-export const E59 = { dong: E_DONG, qua: E_QUA }
+/* Số thử sa thải phụ tải (chỉ để tham khảo ở thẻ Trị số) và thử ngắn mạch máy phát */
+export const SA_THAI = { nMax: 150.7, uMax: 107.7, ifTai: 995.7, ifSc: 687, ifScMba: 779, xd: 0.8606 }
 
-/** Tốc độ (% định mức) theo thời gian sau sa thải */
-export function tocDo59(t: number) {
-  const { nMax, tN } = SA_THAI
-  if (t <= 0) return 100
-  if (t <= tN) { const x = 1 - t / tN; return 100 + (nMax - 100) * (1 - x * x) }
-  return 100 + (nMax - 100) * Math.exp(-(t - tN) / 30)
+/* ---------- Tình huống ⑪ dao động điện áp lưới 220 kV (MC 271, 273, 901 đều đóng, không ngắn mạch) ----------
+ * Áp lưới dao động giữa 100 % và mức lớn nhất, chu kỳ 2,5 s, trong thời gian chọn, rồi về 100 %.
+ * Áp đầu cực ≈ 11,8 % × kích từ + 88,2 % × áp lưới: tỉ lệ lấy từ hai biên bản thử ngắn mạch
+ * (điện kháng T1 ≈ 0,8606 × (779 − 687)/687 ≈ 0,115 so với Xd 0,8606 → 0,115/(0,8606 + 0,115) ≈ 11,8 %).
+ * AVR đáp ứng không tốt: kích từ giữ nguyên (995,7 A). AVR đáp ứng tốt: giảm kích từ để giữ áp đầu cực,
+ * tới giới hạn thiếu kích từ 40 %, hằng số thời gian 0,4 s (giả định). */
+export const DD59 = { chuKy: 2.5, k: 0.882, eMin: 0.4, tau: 0.4, buoc: 0.005, sau: 3 }
+export function apLuoi59(t: number, dinh: number, tg: number) {
+  if (t <= 0 || t >= tg) return 100
+  return 100 + (dinh - 100) * (1 - Math.cos((2 * Math.PI * t) / DD59.chuKy)) / 2
 }
-/** Điện áp máy phát (% UB) theo thời gian. avr = true: AVR làm việc tốt (số thử thật); false: kích từ giữ nguyên.
- *  tCatFcb: lúc FCB mở (s) thì áp giảm dần (dập từ, hằng số giả định 0,8 s) */
-export function ap59(t: number, avr: boolean, tCatFcb: number | null = null) {
-  let u: number
-  if (t <= 0) u = 100
-  else if (avr) { const x = t / SA_THAI.tU; u = 100 + (SA_THAI.uMax - 100) * x * Math.exp(1 - x) }
-  else u = tocDo59(t) * (E_DONG - (E_DONG - E_QUA) * Math.exp(-t / SA_THAI.td0))
-  if (tCatFcb != null && t > tCatFcb) { const u0 = ap59(tCatFcb, avr); u = u0 * Math.exp(-(t - tCatFcb) / 0.8) }
-  return u
+/** Bảng áp lưới, áp đầu cực (% UB) mỗi 5 ms, từ 0 tới hết dao động + 3 s */
+export function mau59(dinh: number, tg: number, avr: boolean) {
+  const { k, eMin, tau, buoc, sau } = DD59
+  const n = Math.ceil((tg + sau) / buoc), ug: number[] = [], ut: number[] = []
+  let e = 1
+  for (let i = 0; i <= n; i++) {
+    const u = apLuoi59(i * buoc, dinh, tg)
+    if (avr) { const eT = Math.max(eMin, Math.min(1.2, (100 - k * u) / (100 * (1 - k)))); e += ((eT - e) * buoc) / tau }
+    ug.push(u); ut.push(100 * (1 - k) * e + k * u)
+  }
+  const lay = (a: number[], t: number) => a[Math.max(0, Math.min(a.length - 1, Math.round(t / buoc)))]
+  return { tEnd: tg + sau, luoi: (t: number) => lay(ug, t), dau: (t: number) => lay(ut, t) }
 }
-/* ---------- Tình huống ⑪ sự cố ngoài đường dây 220 kV (t = 0 lúc ngắn mạch) ----------
- * BV đường dây cắt sau 100 ms, MC 271, 273 mở sau 165 ms: tổ máy đang phát 170 MW bị tách khỏi lưới (sa thải phụ tải).
- * Áp đầu cực lúc ngắn mạch 3 pha gần trạm (phía 220 kV) tính từ hai biên bản thử ngắn mạch 26/03/2012:
- * dòng định mức cần 687 A kích từ (riêng máy phát) và 779 A (có MBA) → XT ≈ 0,8606 × (779 − 687)/687 ≈ 0,115;
- * dòng máy phát lúc ngắn mạch ≈ E' / (x'd + XT) ≈ 3,1 lần định mức → áp đầu cực = dòng × XT ≈ 36 %.
- * Từ lúc tách lưới dùng diễn biến sa thải ở trên. */
-export const T_TACH = 0.165
-export const XT59 = SA_THAI.xd * (SA_THAI.ifScMba - SA_THAI.ifSc) / SA_THAI.ifSc
-export const I_NGAN_MACH = E_QUA / (SA_THAI.xd1 + XT59)
-export const AP_NGAN_MACH = Math.round(I_NGAN_MACH * XT59 * 1000) / 10
-export function tocDo11(t: number) { return tocDo59(t - T_TACH) }
-export function ap11(t: number, avr: boolean, tCatFcb: number | null = null): number {
-  if (tCatFcb != null && t > tCatFcb) return ap11(tCatFcb, avr) * Math.exp(-(t - tCatFcb) / 0.8)
-  if (t <= 0) return 100
-  if (t < T_TACH) return AP_NGAN_MACH
-  return ap59(t - T_TACH, avr)
-}
-/** Thời điểm áp vượt ngưỡng lần đầu trong ⑪ (s, tính từ lúc ngắn mạch), null nếu không vượt trong 20 s */
-export function tVuot59(s: TriSo59, avr: boolean) {
-  for (let t = 0; t <= SA_THAI.tKetThuc; t += 0.005) if (ap11(t, avr) >= s.pct) return Math.round(t * 1000) / 1000
-  return null
+export type Mau59 = ReturnType<typeof mau59>
+/** Kết quả ⑪ tính trước: số lần khởi động, lúc cắt (s) hoặc null, áp đầu cực lớn nhất */
+export function ketQua59(s: TriSo59, mm: Mau59) {
+  let vao: number | null = null, kd = 0, uMax = 0
+  for (let t = 0; t <= mm.tEnd; t += DD59.buoc) {
+    const u = mm.dau(t); uMax = Math.max(uMax, u)
+    if (u >= s.pct) { if (vao == null) { vao = t; kd++ } else if (t - vao >= s.t - 1e-9) return { kd, tCat: Math.round(t * 100) / 100, uMax } }
+    else vao = null
+  }
+  return { kd, tCat: null as number | null, uMax }
 }
