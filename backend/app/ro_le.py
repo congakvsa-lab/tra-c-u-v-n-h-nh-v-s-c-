@@ -51,6 +51,9 @@ MAC_DINH = {
     # Bảo vệ kém điện áp 27: ngưỡng, mức khóa, mức khóa chức năng (% UB), UB (V), thời gian (s)
     "ka": {"pct": 70.0, "ub": 15750.0, "t": 5.0, "khoa": 20.0, "blk": 10.0, "tBlk": 5.2},
     "nguon27": "Phiếu chỉnh định bảo vệ 27 tổ máy H1 (70 % UB, độc lập, 5 s; khóa khi một pha < 20 % UB; IntBlkStVal1 10 % UB, tBlkUV1 5,2 s); biên bản thử: tác động 44,40–44,66 V, 5,024–5,08 s; khóa đo 13,1 V",
+    "ts81": {"ub": 15750.0, "khoa": 50.0, "hF1": 51.2, "hT1": 0.5, "hF2": 51.2, "hT2": 0.5, "hF3": 51.2, "hT3": 0.5,
+             "lF1": 48.5, "lT1": 60.0, "lF2": 47.5, "lT2": 30.0, "lF3": 46.0, "lT3": 0.5},
+    "nguon81": "Phiếu chỉnh định bảo vệ 81 tổ máy H1: 81H theo phiếu mới Điều độ A0 (cấp 1–3: 51,2 Hz / 0,5 s; phiếu cũ 51,5 Hz / 180 s, 52 Hz / 30 s, 54 Hz / 0,5 s); 81L 48,5 Hz / 60 s, 47,5 Hz / 30 s, 46 Hz / 0,5 s; khóa U1 < 50 % UB. Biên bản thử: 81H 54 Hz đo 0,68 s; 81L 48,498 / 47,498 / 45,998 Hz, 60,16 / 30,18 / 0,676 s; khóa đo 32,1–33,3 V",
 }
 
 
@@ -59,12 +62,12 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns", "qa", "ka"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns", "qa", "ka", "ts81"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
         if isinstance(luu.get("db"), dict):
             gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
-        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46", "nguon59", "nguon27"):
+        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46", "nguon59", "nguon27", "nguon81"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -174,6 +177,19 @@ def kiem_tra(gt: dict) -> str | None:
         return "27: thời gian ghi bằng giây, ví dụ 5"
     if a["ub"] < 1000:
         return "27: điện áp định mức ghi bằng V, ví dụ 15750"
+    f = gt["ts81"]
+    if any(f[x] <= 0 for x in f):
+        return "81: mọi trị số phải lớn hơn 0"
+    if any(not 50 < f[x] <= 60 for x in ("hF1", "hF2", "hF3")):
+        return "81H: ngưỡng ghi bằng Hz, lớn hơn 50, ví dụ 51,2"
+    if any(not 40 <= f[x] < 50 for x in ("lF1", "lF2", "lF3")):
+        return "81L: ngưỡng ghi bằng Hz, nhỏ hơn 50, ví dụ 48,5"
+    if any(f[x] > 600 for x in ("hT1", "hT2", "hT3", "lT1", "lT2", "lT3")):
+        return "81: thời gian ghi bằng giây, ví dụ 0,5 hoặc 60"
+    if f["khoa"] >= 100:
+        return "81: mức khóa ghi theo % UB, nhỏ hơn 100, ví dụ 50"
+    if f["ub"] < 1000:
+        return "81: điện áp định mức ghi bằng V, ví dụ 15750"
     return None
 
 
