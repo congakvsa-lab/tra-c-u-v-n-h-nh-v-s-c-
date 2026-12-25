@@ -1,4 +1,4 @@
-// Mô phỏng nguyên lý → Rơ le bảo vệ → 32 · Công suất ngược (GĐ19, bản xem thử). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+// Mô phỏng nguyên lý → Rơ le bảo vệ → 32 · Công suất ngược (GĐ19, F75–F78). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
 import * as DH from "./dongHoAo"
 import { useEffect, useReducer, useRef } from "react"
 import { RotateCcw } from "lucide-react"
@@ -429,7 +429,7 @@ export function Trang32({ ts, s21, s32, onDoiBV, tatCa, onTatCa }: {
                 Quy đổi: VA thứ cấp = W sơ cấp × 110 / 15750 / 10000; 1 VA thứ cấp ứng với {fmt(c.k, 3)} MW sơ cấp.
                 Dòng lấy ở TI trung tính 10000/1, áp lấy ở TU901 (TU9H1) 15750/110, dùng chung với 21, 40, 78.
                 Biên bản thử H1 (mục 2.5): bơm 0,1 A ∠0°, ∠120°, ∠−120°, góc 180°: tác động 10,2 V (tính 10,233 V, sai số −0,32 %), thời gian 0,533 s; thử khóa với U &lt; 5 %: tốt.
-                Nguồn: {s32.nguon}.
+                Nguồn: {s32.nguon}. Sửa trị số thật trong Biên soạn → Rơ le.
               </p>
             </TabsContent>
           </Tabs>

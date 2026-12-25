@@ -1,6 +1,6 @@
 // Bảo vệ công suất ngược 32 (GĐ19, Đồng Nai 4, H1): số liệu và cách tính, chạy trên trình duyệt.
 // Trị số theo phiếu chỉnh định và biên bản thí nghiệm mục 2.5 người dùng gửi 25/12/2026.
-import { fmt } from "./roLe87"
+import { fmt, type TriSo } from "./roLe87"
 
 export type TriSo32 = {
   pct: number // ngưỡng công suất ngược, % SB (2,2 %)
@@ -13,6 +13,13 @@ export type TriSo32 = {
 export const MAC_DINH_32: TriSo32 = {
   pct: 2.2, ib: 7331, ub: 15750, t: 0.5, khoa: 5, tu: 15750 / 110, ti: 10000,
   nguon: "Phiếu chỉnh định bảo vệ 32 tổ máy H1; biên bản thí nghiệm mục 2.5 (bơm 0,1 A, tác động 10,2 V, 0,533 s)",
+}
+
+type TS32 = TriSo & { cs?: Partial<Omit<TriSo32, "tu" | "ti" | "nguon">>; nguon32?: string }
+/** Trị số 32 lấy từ máy chủ (Biên soạn → Rơ le); tỉ số TU, TI cố định. Chưa có thì dùng số mặc định */
+export function layS32(ts: TriSo): TriSo32 {
+  const t = ts as TS32
+  return { ...MAC_DINH_32, ...(t.cs ?? {}), nguon: t.nguon32 || MAC_DINH_32.nguon }
 }
 
 /** Các đại lượng tính từ trị số: SB (MVA), ngưỡng (MW sơ cấp và VA thứ cấp), hệ số quy đổi, mức khóa thứ cấp */

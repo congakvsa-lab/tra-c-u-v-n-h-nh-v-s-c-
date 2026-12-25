@@ -1,4 +1,4 @@
-// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54, GĐ16 F61, GĐ17 F67, GĐ18 F74): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87, 21, 40, 78, 64S).
+// Biên soạn → Rơ le (GĐ14 F47, GĐ15 F54, GĐ16 F61, GĐ17 F67, GĐ18 F74, GĐ19 F79): sửa trị số chỉnh định thật dùng cho trang Mô phỏng Rơ le (87, 21, 40, 78, 64S, 32).
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { RefreshCw } from "lucide-react"
@@ -14,6 +14,7 @@ import { MAC_DINH_21 } from "./roLe21"
 import { MAC_DINH_40 } from "./roLe40"
 import { layS78, type TriSo78 } from "./roLe78"
 import { layS64, type TriSo64 } from "./roLe64"
+import { layS32, tinh32, type TriSo32 } from "./roLe32"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -55,6 +56,12 @@ const CD: [Exclude<keyof TriSo64, "nguon">, string, string][] = [
   ["e3", "Hài bậc 3 lúc bình thường (ước lượng)", "% áp pha"], ["a", "Phần hài bậc 3 ở trung tính (ước lượng)", "%"],
 ]
 
+const CS: [Exclude<keyof TriSo32, "nguon" | "tu" | "ti">, string, string][] = [
+  ["pct", "Ngưỡng công suất ngược", "% SB"], ["t", "Thời gian trễ", "s"],
+  ["ib", "Dòng định mức tính SB", "A sơ cấp"], ["ub", "Áp định mức tính SB", "V"],
+  ["khoa", "Khóa khi dòng hoặc áp nhỏ hơn", "% định mức"],
+]
+
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
   for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
@@ -72,6 +79,9 @@ function sangChu(ts: TriSo): Chu {
   const s64 = layS64(ts)
   for (const [k] of CD) c[`cd.${k}`] = vn(s64[k])
   c.nguon64 = s64.nguon
+  const s32 = layS32(ts)
+  for (const [k] of CS) c[`cs.${k}`] = vn(s32[k])
+  c.nguon32 = s32.nguon
   return c
 }
 
@@ -109,9 +119,11 @@ export function RoLeBienSoan() {
       nguon40: (c.nguon40 ?? "").trim(),
       cd: Object.fromEntries(CD.map(([k]) => [k, so(`cd.${k}`)])),
       nguon64: (c.nguon64 ?? "").trim(),
+      cs: Object.fromEntries(CS.map(([k]) => [k, so(`cs.${k}`)])),
+      nguon32: (c.nguon32 ?? "").trim(),
       ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -265,6 +277,32 @@ export function RoLeBienSoan() {
           <label className="block max-w-2xl space-y-1 text-[13px]">
             <span>Nguồn số liệu 64S</span>
             <Textarea rows={2} value={c.nguon64 ?? ""} onChange={(e) => setC({ ...c, nguon64: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="t-the">Trị số bảo vệ công suất ngược 32 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "32": mặt phẳng P–Q, tình huống ⑧, ⑨ và bơm thử. TU 15750/110, TI 10000/1 cố định; số MW sơ cấp, VA thứ cấp tự tính bên dưới.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {CS.map(([k, t, hau]) => (
+              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                <span>{t}</span>
+                {o(`cs.${k}`, hau)}
+              </label>
+            ))}
+          </div>
+          {(() => {
+            const v = { ...layS32(goc), ...Object.fromEntries(CS.map(([k]) => [k, so(`cs.${k}`)])) } as TriSo32
+            const r = tinh32(v)
+            return CS.some(([k]) => Number.isNaN(so(`cs.${k}`))) ? null
+              : <p className="text-[12px] text-muted-foreground">SB = {vn(Math.round(r.sb * 100) / 100)} MVA · ngưỡng = {vn(Math.round(r.pTrip * 100) / 100)} MW sơ cấp = {vn(Math.round(r.vaTrip * 100) / 100)} VA thứ cấp · khóa khi dòng &lt; {vn(Math.round(r.iKhoa * 10000) / 10000)} A hoặc áp &lt; {vn(Math.round(r.uKhoa * 100) / 100)} V thứ cấp</p>
+          })()}
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 32</span>
+            <Textarea rows={2} value={c.nguon32 ?? ""} onChange={(e) => setC({ ...c, nguon32: e.target.value })} />
           </label>
         </CardContent>
       </Card>
