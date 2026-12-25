@@ -17,6 +17,7 @@ import { layS64, type TriSo64 } from "./roLe64"
 import { layS32, tinh32, type TriSo32 } from "./roLe32"
 import { giay, layS46, tCat46, tinh46, type TriSo46 } from "./roLe46"
 import { layS59, tinh59, type TriSo59 } from "./roLe59"
+import { layS27, tinh27, type TriSo27 } from "./roLe27"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -73,6 +74,11 @@ const QA: [Exclude<keyof TriSo59, "nguon">, string, string][] = [
   ["pct", "Ngưỡng tác động", "% UB"], ["ub", "Điện áp định mức UB", "V"], ["t", "Thời gian trễ", "s"],
 ]
 
+const KA: [Exclude<keyof TriSo27, "nguon">, string, string][] = [
+  ["pct", "Ngưỡng tác động", "% UB"], ["t", "Thời gian trễ", "s"], ["khoa", "Mức khóa (bất kỳ pha nào dưới)", "% UB"],
+  ["ub", "Điện áp định mức UB", "V"], ["blk", "Khóa chức năng – mức", "% UB"], ["tBlk", "Khóa chức năng – thời gian", "s"],
+]
+
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
   for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
@@ -99,6 +105,9 @@ function sangChu(ts: TriSo): Chu {
   const s59 = layS59(ts)
   for (const [k] of QA) c[`qa.${k}`] = vn(s59[k])
   c.nguon59 = s59.nguon
+  const s27 = layS27(ts)
+  for (const [k] of KA) c[`ka.${k}`] = vn(s27[k])
+  c.nguon27 = s27.nguon
   return c
 }
 
@@ -142,9 +151,11 @@ export function RoLeBienSoan() {
       nguon46: (c.nguon46 ?? "").trim(),
       qa: Object.fromEntries(QA.map(([k]) => [k, so(`qa.${k}`)])),
       nguon59: (c.nguon59 ?? "").trim(),
+      ka: Object.fromEntries(KA.map(([k]) => [k, so(`ka.${k}`)])),
+      nguon27: (c.nguon27 ?? "").trim(),
       ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...Object.values(body.qa), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...Object.values(body.qa), ...Object.values(body.ka), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -376,6 +387,32 @@ export function RoLeBienSoan() {
           <label className="block max-w-2xl space-y-1 text-[13px]">
             <span>Nguồn số liệu 59</span>
             <Textarea rows={2} value={c.nguon59 ?? ""} onChange={(e) => setC({ ...c, nguon59: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="t-the">Trị số bảo vệ kém điện áp 27 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "27": đồ thị điện áp theo thời gian, tình huống ⑪, các điểm ngắn mạch và bơm thử. Một cấp, thời gian độc lập, chỉ làm việc khi MC 901 đóng có tải; áp lấy TU901 (TU9H1) 15750/100 V.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {KA.map(([k, t, hau]) => (
+              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                <span>{t}</span>
+                {o(`ka.${k}`, hau)}
+              </label>
+            ))}
+          </div>
+          {(() => {
+            if (KA.some(([k]) => Number.isNaN(so(`ka.${k}`)))) return null
+            const v = { ...layS27(goc), ...Object.fromEntries(KA.map(([k]) => [k, so(`ka.${k}`)])) } as TriSo27
+            const r = tinh27(v)
+            return <p className="text-[12px] text-muted-foreground">Ngưỡng cắt {vn(r.vTrip)} V thứ cấp (pha) · {vn(Math.round(r.kvTrip * 100) / 100)} kV sơ cấp (dây) · cắt sau {vn(v.t)} s · khóa dưới {vn(r.vKhoa)} V · khóa chức năng dưới {vn(r.vBlk)} V quá {vn(v.tBlk)} s</p>
+          })()}
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 27</span>
+            <Textarea rows={2} value={c.nguon27 ?? ""} onChange={(e) => setC({ ...c, nguon27: e.target.value })} />
           </label>
         </CardContent>
       </Card>
