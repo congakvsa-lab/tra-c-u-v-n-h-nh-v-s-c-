@@ -19,6 +19,7 @@ import { giay, layS46, tCat46, tinh46, type TriSo46 } from "./roLe46"
 import { layS59, tinh59, type TriSo59 } from "./roLe59"
 import { layS27, tinh27, type TriSo27 } from "./roLe27"
 import { layS81, tinh81, type TriSo81 } from "./roLe81"
+import { layS24, tCap2, uDm24, type TriSo24 } from "./roLe24"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -90,6 +91,18 @@ const TS81: [Exclude<keyof TriSo81, "nguon">, string, string][] = [
   ["khoa", "Mức khóa (áp thứ tự thuận dưới)", "% UB"], ["ub", "Điện áp định mức UB", "V"],
 ]
 
+const TS24: [Exclude<keyof TriSo24, "nguon">, string, string][] = [
+  ["a1", "Cấp 1 – ngưỡng (báo động)", "% UB/f"], ["t1", "Cấp 1 – thời gian", "s"],
+  ["vLo", "Cấp 2 – điểm 1: mức", "% UB/f"], ["p1", "Cấp 2 – điểm 1: thời gian", "s"],
+  ["x2", "Cấp 2 – điểm 2: mức", "% UB/f"], ["p2", "Cấp 2 – điểm 2: thời gian", "s"],
+  ["x3", "Cấp 2 – điểm 3: mức", "% UB/f"], ["p3", "Cấp 2 – điểm 3: thời gian", "s"],
+  ["x4", "Cấp 2 – điểm 4: mức", "% UB/f"], ["p4", "Cấp 2 – điểm 4: thời gian", "s"],
+  ["x5", "Cấp 2 – điểm 5: mức", "% UB/f"], ["p5", "Cấp 2 – điểm 5: thời gian", "s"],
+  ["vHi", "Cấp 2 – điểm 6: mức (V/Hz >>)", "% UB/f"], ["p6", "Cấp 2 – điểm 6: thời gian", "s"],
+  ["tMin", "Từ điểm 6 trở lên: thời gian cắt", "s"], ["tMax", "tMax (thời gian dài nhất)", "s"],
+  ["ub", "Điện áp định mức UB", "V"],
+]
+
 function sangChu(ts: TriSo): Chu {
   const c: Chu = { nguon: ts.nguon }
   for (const r of ["g", "t"] as const) for (const [k] of NHAN_SO) c[`${r}.${k}`] = vn(laDoc(k) ? ts[r][k] * 100 : ts[r][k])
@@ -122,6 +135,9 @@ function sangChu(ts: TriSo): Chu {
   const s81 = layS81(ts)
   for (const [k] of TS81) c[`ts81.${k}`] = vn(s81[k])
   c.nguon81 = s81.nguon
+  const s24 = layS24(ts)
+  for (const [k] of TS24) c[`ts24.${k}`] = vn(s24[k])
+  c.nguon24 = s24.nguon
   return c
 }
 
@@ -169,9 +185,11 @@ export function RoLeBienSoan() {
       nguon27: (c.nguon27 ?? "").trim(),
       ts81: Object.fromEntries(TS81.map(([k]) => [k, so(`ts81.${k}`)])),
       nguon81: (c.nguon81 ?? "").trim(),
+      ts24: Object.fromEntries(TS24.map(([k]) => [k, so(`ts24.${k}`)])),
+      nguon24: (c.nguon24 ?? "").trim(),
       ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...Object.values(body.qa), ...Object.values(body.ka), ...Object.values(body.ts81), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...Object.values(body.qa), ...Object.values(body.ka), ...Object.values(body.ts81), ...Object.values(body.ts24), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -455,6 +473,33 @@ export function RoLeBienSoan() {
           <label className="block max-w-2xl space-y-1 text-[13px]">
             <span>Nguồn số liệu 81</span>
             <Textarea rows={2} value={c.nguon81 ?? ""} onChange={(e) => setC({ ...c, nguon81: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="t-the">Trị số bảo vệ quá kích từ 24G (V/Hz) – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "24G": đồ thị V/Hz, đặc tuyến cấp 2, tình huống 14 ⑮, các điểm ngắn mạch và bơm thử. V/Hz = (U/UB) : (f/50). Cấp 2 đếm cộng dồn theo sáu điểm đặc tuyến (nối thẳng, không lâu hơn tMax); từ điểm 6 trở lên cắt sau thời gian riêng. Áp lấy TU901 (TU9H1) 15750/110 V.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {TS24.map(([k, t, hau]) => (
+              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                <span>{t}</span>
+                {o(`ts24.${k}`, hau)}
+              </label>
+            ))}
+          </div>
+          {(() => {
+            if (TS24.some(([k]) => Number.isNaN(so(`ts24.${k}`)))) return null
+            const v = { ...layS24(goc), ...Object.fromEntries(TS24.map(([k]) => [k, so(`ts24.${k}`)])) } as TriSo24
+            const V = (x: number) => vn(Math.round(uDm24(v) * x) / 100)
+            const t128 = tCap2(v, 128)
+            return <p className="text-[12px] text-muted-foreground">Ở 50 Hz: cấp 1 {V(v.a1)} V; điểm 6 {V(v.vHi)} V (pha thứ cấp){t128 != null ? ` · ví dụ 128 % cắt sau ${vn(Math.round(t128))} s` : ""}</p>
+          })()}
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 24G</span>
+            <Textarea rows={2} value={c.nguon24 ?? ""} onChange={(e) => setC({ ...c, nguon24: e.target.value })} />
           </label>
         </CardContent>
       </Card>
