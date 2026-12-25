@@ -1,0 +1,467 @@
+// Mô phỏng nguyên lý → Rơ le bảo vệ → 59 · Quá điện áp (GĐ21). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
+import * as DH from "./dongHoAo"
+import { useEffect, useReducer, useRef } from "react"
+import { RotateCcw } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { cn } from "@/lib/utils"
+import { NutBom } from "./nutBom"
+import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
+import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
+import { E59, LAMPS59, SA_THAI, TU59, ap59, dat59, donVi59, tinh59, tocDo59, tVuot59, type DV59, type DonVi59, type TriSo59 } from "./roLe59"
+import { NutCheDo } from "./HocRoLe21"
+import { SoDo } from "./HocRoLeHinh"
+import { NhanSuKien, hangSuKien } from "./nhanSuKien"
+
+type Cls = "redsolid" | "red" | "amber" | "green" | "grey" | "blue"
+type Ev = { t: number; src: string; ev: string; cls: Cls; det: string | ((d: DonVi59) => string) }
+type M = {
+  dv: DV59; sc: string | null; avr: boolean; V: number; kieu: "3p" | "1p"
+  dangChay: boolean; t0: number; troi: number; cat: boolean; tFcb: number | null; events: Ev[]; lampsOn: Set<string>; ack: boolean; mo: Set<string>
+  locLog: string; vao: number | null; toc: number; uMax: number
+}
+const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
+const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : e.ev === "MỞ" ? "mc" : "bv"
+const SU_CO_11 = "Sa thải phụ tải 170 MW"
+
+/* ---------- Đồ thị điện áp theo thời gian (trục đứng % UB, nhãn theo đơn vị đang chọn) ---------- */
+function DoThi59({ s, dv, tMax, ap, toc, troi, xem, onKeo }: {
+  s: TriSo59; dv: DonVi59; tMax: number; ap: ((t: number) => number) | null; toc: ((t: number) => number) | null
+  troi: number | null; xem: boolean; onKeo: (pct: number) => void
+}) {
+  const W = 640, H = 340, L = 64, R = 14, T = 14, B = 34
+  const ymin = 0, ymax = 160
+  const px = (t: number) => L + (t / tMax) * (W - L - R), py = (u: number) => T + ((ymax - Math.min(ymax, Math.max(ymin, u))) / (ymax - ymin)) * (H - T - B)
+  const keo = useRef(false)
+  const toU = (e: React.PointerEvent<SVGSVGElement>) => {
+    const b = e.currentTarget.getBoundingClientRect(); const y = ((e.clientY - b.top) / b.height) * H
+    onKeo(ymax - ((y - T) / (H - T - B)) * (ymax - ymin))
+  }
+  const buocT = tMax > 5 ? 2 : 0.25
+  const vT: number[] = []; for (let t = 0; t <= tMax + 1e-9; t += buocT) vT.push(Math.round(t * 100) / 100)
+  const tCuoi = troi == null ? tMax : Math.min(troi, tMax)
+  const duong = (f: (t: number) => number, den: number) => {
+    const n = 200, ds: string[] = []
+    for (let i = 0; i <= n; i++) { const t = (den * i) / n; ds.push(`${i ? "L" : "M"}${px(t).toFixed(1)} ${py(f(t)).toFixed(1)}`) }
+    return ds.join(" ")
+  }
+  const yT = py(s.pct)
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-white" role="img" aria-label="Điện áp máy phát theo thời gian và ngưỡng bảo vệ 59"
+      onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toU(e) }}
+      onPointerMove={(e) => { if (keo.current) toU(e) }} onPointerUp={() => { keo.current = false }}>
+      <rect x={L} y={T} width={W - L - R} height={Math.max(0, yT - T)} fill="#FEF2F2" />
+      {[0, 20, 40, 60, 80, 100, 120, 140, 160].map((u) => <g key={u}>
+        <line x1={L} y1={py(u)} x2={W - R} y2={py(u)} stroke="#F1F5F9" />
+        <text x={L - 6} y={py(u) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fmt(dv.tu(u), 1)}</text>
+      </g>)}
+      {vT.map((t) => <g key={t}>
+        <line x1={px(t)} y1={T} x2={px(t)} y2={H - B} stroke="#F1F5F9" />
+        <text x={px(t)} y={H - B + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 2 : 0)}</text>
+      </g>)}
+      <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke="#94A3B8" />
+      <line x1={L} y1={T} x2={L} y2={H - B} stroke="#94A3B8" />
+      <text x={W - R} y={H - 4} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
+      <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Điện áp ({dv.ten})</text>
+
+      {/* Ngưỡng 59 */}
+      <line x1={L} y1={yT} x2={W - R} y2={yT} stroke="#1D4ED8" strokeWidth={3} />
+      <text x={W - R - 6} y={yT - 8} textAnchor="end" fontSize={12} fontWeight={600} fill="#1D4ED8" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+        Ngưỡng 59: {fmt(s.pct, 0)} % UB = {dv.U(s.pct)} · cắt sau {fmt(s.t, 1)} s</text>
+      <text x={L + 8} y={T + 16} fontSize={12} fontWeight={600} fill="#B91C1C">Vùng tác động</text>
+      <line x1={L} y1={py(100)} x2={W - R} y2={py(100)} stroke="#CBD5E1" strokeDasharray="4 4" />
+      <text x={L + 8} y={py(100) + 14} fontSize={11} fill="#64748B">Định mức 100 %</text>
+
+      {/* Tốc độ (chỉ tình huống ⑪): cùng thang %, nét đứt xám */}
+      {toc && <>
+        <path d={duong(toc, tCuoi)} fill="none" stroke="#94A3B8" strokeWidth={2} strokeDasharray="6 4" />
+        <text x={px(SA_THAI.tN)} y={py(SA_THAI.nMax) - 8} textAnchor="middle" fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">Tốc độ {fmt(SA_THAI.nMax, 1)} %</text>
+      </>}
+      {ap && <path d={duong(ap, tCuoi)} fill="none" stroke="#C2410C" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />}
+      {ap && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(ap(t))} r={7} fill="#F59E0B" stroke="#A16207" strokeWidth={2} /> })()}
+    </svg>
+  )
+}
+
+/* ---------- Trang 59 ---------- */
+export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
+  ts: TriSo; s21: TriSo21; s59: TriSo59; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void
+}) {
+  const [, ve] = useReducer((x: number) => x + 1, 0)
+  const c = tinh59(s59)
+  const ref = useRef<M>({
+    dv: "th", sc: null, avr: false, V: 82.56, kieu: "3p", dangChay: false, t0: 0, troi: 0, cat: false, tFcb: null,
+    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", vao: null, toc: 1, uMax: 0,
+  })
+  const m = ref.current
+  const hen = useRef<number[]>([])
+  const dongHo = useRef<number | null>(null)
+  const henCat = useRef<number | null>(null)
+  const dungPhat = () => { hen.current.forEach(DH.huy); hen.current = []; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
+  useEffect(() => () => { dungPhat(); DH.datTocDo(1) }, [])
+  const doiToc = (x: number) => { m.toc = x; DH.datTocDo(x); ve() }
+  const dv = donVi59(m.dv, s59)
+  const dvA = donVi("so", ts)
+  const S87 = { g: ts.g, t: ts.t }
+  const fault = FAULTS.find((f) => f.id === m.sc) ?? null
+
+  const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = false; m.dangChay = false; m.vao = null; m.tFcb = null; m.troi = 0; m.uMax = 0 }
+  const ghi = (src: string, ev: string, cls: Cls, det: Ev["det"], t?: number) => { m.events.push({ t: t ?? (m.events.length ? m.events[m.events.length - 1].t + 1 : 0), src, ev, cls, det }); ve() }
+  const henLuc = (ms: number, f: () => void) => { const id = DH.hen(() => { f(); ve() }, ms); hen.current.push(id); return id }
+  const bayGio = () => DH.bayGio() - m.t0
+
+  /* 59 cắt: MC 901, FCB và dừng tổ máy (người dùng xác nhận 25/12/2026) */
+  const cat59 = () => {
+    m.cat = true
+    const daMo901 = m.mo.has("901")
+    ghi("59", "CẮT", "red", `Hết thời gian trễ ${fmt(s59.t, 1)} s, phát lệnh cắt MC 901, FCB và dừng tổ máy`, bayGio())
+    ;["A", "B", "ET", "GCB", "FCB", "COI"].forEach((k) => m.lampsOn.add(k))
+    if (!daMo901) henLuc(60, () => { m.mo.add("901"); ghi(TENMC["901"], "MỞ", "green", "Máy cắt đã mở", bayGio()) })
+    henLuc(80, () => {
+      m.mo.add("FCB"); m.tFcb = bayGio() / 1000
+      ghi(TENMC.FCB, "MỞ", "green", "MC FCB đã mở: mất kích từ, điện áp máy phát giảm dần", bayGio())
+      ghi("Tổ máy", "SHUT DOWN", "red", "Lệnh dừng tổ máy (ELECTRIC TRIP): đóng cánh hướng, tổ máy dừng", bayGio())
+      if (!m.sc) { henLuc(5, () => ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm áp", bayGio())); m.dangChay = false; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
+    })
+  }
+  /* Theo dõi điện áp: vượt ngưỡng thì khởi động và hẹn cắt, xuống dưới trước khi hết giờ thì trở về */
+  const xet = (u: number) => {
+    if (m.cat) return
+    const trong = u >= s59.pct
+    if (trong && m.vao == null) {
+      m.vao = bayGio()
+      ghi("59", "KHỞI ĐỘNG", "amber", (d) => `Điện áp ${d.U(u)} (${fmt(u, 1)} %) vượt ngưỡng ${d.U(s59.pct)}, bắt đầu đếm ${fmt(s59.t, 1)} s`, m.vao)
+      henCat.current = henLuc(s59.t * 1000, () => { if (m.vao != null) cat59() })
+    } else if (!trong && m.vao != null) {
+      DH.huy(henCat.current); henCat.current = null
+      ghi("59", "TRỞ VỀ", "green", `Điện áp xuống dưới ngưỡng trước ${fmt(s59.t, 1)} s`, bayGio()); m.vao = null
+    }
+  }
+
+  /* Tình huống ⑪: sa thải phụ tải, t = 0 lúc MC 901 mở */
+  const chon11 = (avr?: boolean) => {
+    if (avr != null) m.avr = avr
+    moi(); m.sc = "11"; m.t0 = DH.bayGio(); m.dangChay = true; m.mo.add("901")
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_11}: MC 901 mở khi tổ máy đang phát đầy tải · ${m.avr ? "AVR làm việc tốt" : `AVR hỏng, kích từ giữ nguyên ${fmt(SA_THAI.ifTai, 1)} A`}` + (tatCa ? "" : " (chỉ xét 59)"), 0)
+    ghi(TENMC["901"], "MỞ", "green", "Máy cắt mở, tổ máy mất tải; tốc độ và điện áp bắt đầu tăng", 1)
+    if (tatCa) ghi("87, 21, 40, 46, 32, 78", "KHÔNG TÁC ĐỘNG", "grey", "MC 901 đã mở, máy phát không còn dòng điện", 2)
+    dongHo.current = DH.lap(() => {
+      const t = bayGio() / 1000
+      m.troi = t
+      const u = ap59(t, m.avr, m.tFcb)
+      m.uMax = Math.max(m.uMax, u)
+      xet(u)
+      const het = m.cat ? m.tFcb != null && t > m.tFcb + 3 : t >= SA_THAI.tKetThuc
+      if (het) {
+        if (!m.cat) ghi("59", "KHÔNG TÁC ĐỘNG", "grey", (d) => `Điện áp lớn nhất ${d.U(m.uMax)} (${fmt(m.uMax, 1)} %) nhỏ hơn ngưỡng ${d.U(s59.pct)}: AVR giảm kích từ kịp, tổ máy về không tải`, bayGio())
+        ghi("Mô phỏng", "KẾT THÚC", "grey", "Kết thúc mô phỏng", bayGio())
+        dungPhat(); m.dangChay = false
+      }
+      ve()
+    }, 20)
+  }
+
+  /* Ngắn mạch ①–⑤: 59 không tác động (áp sụt); chế độ Tất cả bảo vệ thì 87, bảo vệ đường dây và 21 làm việc như các trang trước */
+  const chonNganMach = (f: Fault) => {
+    moi(); m.sc = f.id
+    const ds: Ev[] = [{ t: 0, src: "Mô phỏng", ev: "SỰ CỐ", cls: "redsolid", det: f.ten + (tatCa ? "" : " (chỉ xét 59)") }]
+    ds.push({ t: 5, src: "59", ev: "KHÔNG TÁC ĐỘNG", cls: "grey", det: "Ngắn mạch làm điện áp sụt xuống, không tăng: 59 không khởi động" })
+    if (tatCa) {
+      const z = Z_SC[f.id], k = tinhSuCo(S87, f, 1), v = vung21(s21, z.m)
+      const cat87 = ([["87G", k.g], ["87T", k.tr], ["87GT", k.gt]] as const).filter(([, j]) => j.trip)
+      let xoa: number | null = null
+      if (v.v2) ds.push({ t: 6, src: "21", ev: "KHỞI ĐỘNG", cls: "amber", det: "Trong vùng 21 (xem trang 21)" })
+      if (cat87.length) {
+        cat87.forEach(([n, j]) => ds.push({ t: j.t, src: n, ev: "CẮT", cls: "red", det: "Bảo vệ chính cắt sự cố (xem trang 87)" }))
+        xoa = Math.min(...cat87.map(([, j]) => j.t))
+        const mc = new Set<string>(["901", "FCB", ...(k.tr.trip || k.gt.trip ? ["271", "273", "QFB1"] : [])])
+        mc.forEach((b) => ds.push({ t: xoa! + (b === "FCB" ? 80 : b === "901" ? 60 : b === "QFB1" ? 75 : 65), src: TENMC[b], ev: "MỞ", cls: "green", det: "Máy cắt đã mở (do 87 cắt)" }))
+        xoa += 80
+      } else if (f.id === "5") {
+        ds.push({ t: T_XOA_DZ, src: "BV đường dây", ev: "CẮT", cls: "red", det: "Cắt sự cố trên đường dây ngăn 271: lệnh cắt MC 271 và MC 273 (thời gian minh họa)" })
+        ds.push({ t: T_XOA_DZ + 65, src: TENMC["271"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở" })
+        ds.push({ t: T_XOA_DZ + 65, src: TENMC["273"], ev: "MỞ", cls: "green", det: "Máy cắt đã mở; tổ máy tách khỏi lưới 220 kV" })
+        xoa = T_XOA_DZ + 65
+      }
+      if (v.v2 && xoa != null) ds.push({ t: xoa + 5, src: "21", ev: "TRỞ VỀ", cls: "green", det: "Sự cố đã được cắt trước khi hết thời gian trễ của 21" })
+      ds.push({ t: (xoa ?? 40) + 6, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: "59 không tác động với ngắn mạch" })
+    } else ds.push({ t: 6, src: "Mô phỏng", ev: "KẾT THÚC", cls: "grey", det: "59 chỉ phát hiện điện áp tăng cao, không phát hiện ngắn mạch" })
+    ds.sort((a, b) => a.t - b.t); ve()
+    ds.forEach((e) => henLuc(e.t * 14, () => { m.events.push(e); if (e.ev === "MỞ") m.mo.add(e.src === TENMC.FCB ? "FCB" : e.src.replace("MC ", "")) }))
+  }
+
+  /* Bơm thử kiểu hợp bộ: áp pha thứ cấp, 3 pha hoặc chỉ pha A (hai pha kia giữ định mức) */
+  const pctBom = () => (m.V / c.uDm) * 100
+  const bom = () => {
+    moi(); m.sc = null; m.t0 = DH.bayGio(); m.dangChay = true
+    ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Bơm ${m.kieu === "3p" ? "3 pha" : "pha A"} U = ${fmt(m.V, 2)} V (${fmt(pctBom(), 1)} % định mức)${m.kieu === "1p" ? `, pha B, C giữ ${fmt(c.uDm, 2)} V` : ""}`, 0)
+    dongHo.current = DH.lap(() => { m.troi = bayGio() / 1000; ve() }, 20)
+    if (!dat59(s59, m.V)) { ghi("59", "KHÔNG TÁC ĐỘNG", "grey", `${fmt(m.V, 2)} V nhỏ hơn ngưỡng ${fmt(c.vTrip, 2)} V`, 5); return }
+    m.vao = 5
+    ghi("59", "KHỞI ĐỘNG", "amber", `${m.kieu === "3p" ? "Cả ba pha" : "Pha A"} vượt ngưỡng ${fmt(c.vTrip, 2)} V (chỉ cần một pha), bắt đầu đếm thời gian`, 5)
+    henLuc(s59.t * 1000, cat59)
+  }
+  const thoi = () => {
+    const chuaCat = m.dangChay && !m.cat && m.vao != null
+    dungPhat(); m.dangChay = false
+    if (m.sc) ghi("Người học", "DỪNG", "grey", "Dừng mô phỏng", bayGio())
+    else ghi("Hợp bộ thí nghiệm", "THÔI BƠM", "blue", "Ngừng bơm áp", bayGio())
+    if (chuaCat) ghi("59", "TRỞ VỀ", "green", "Trở về trước khi hết thời gian trễ", bayGio())
+    m.vao = null
+  }
+  const nhapV = (t: string) => {
+    const x = parseFloat(t.replace(",", "."))
+    if (Number.isFinite(x)) { m.V = Math.max(0, Math.min(150, Math.round(x * 100) / 100)); m.sc = null }
+    ve()
+  }
+  const DIEM = [
+    { ten: "Ngưỡng · 3 pha", V: c.vTrip, kieu: "3p" as const, g: `${fmt(c.vTrip, 2)} V = 130 % × 63,51 V: cắt sau ${fmt(s59.t, 1)} s (biên bản 3 pha đo 82,54 V, 0,537 s)` },
+    { ten: "Ngưỡng · pha A", V: c.vTrip, kieu: "1p" as const, g: "Chỉ một pha vượt ngưỡng cũng tác động (biên bản thử từng pha A, B, C)" },
+    { ten: "Dưới ngưỡng", V: 82.4, kieu: "3p" as const, g: "82,40 V < 82,56 V: không tác động" },
+    { ten: "Sa thải thật", V: 68.39, kieu: "3p" as const, g: "16,96 kV đo khi thử sa thải (107,7 %): không tác động" },
+  ]
+  const chonDiem = (d: typeof DIEM[number]) => { if (m.dangChay) return; m.V = Math.round(d.V * 100) / 100; m.kieu = d.kieu; m.sc = null; lamLai() }
+  const lamLai = () => { moi(); m.sc = null; ve() }
+
+  const la11 = m.sc === "11"
+  const tv = tVuot59(s59, m.avr)
+  const tv0 = tVuot59(s59, false), tv1 = tVuot59(s59, true)
+  const xemTruoc = !m.dangChay && !m.sc && !m.events.length
+  const tMax = la11 ? SA_THAI.tKetThuc : 2
+  const vBom = m.cat && m.tFcb != null ? null : m.V
+  const apVe = fault ? null : la11 ? (t: number) => ap59(t, m.avr, m.tFcb)
+    : (t: number) => (m.cat && m.tFcb != null && t > m.tFcb ? 0 : (vBom ?? m.V) / c.uDm * 100)
+  const troi = la11 || (m.events.length && !fault) ? m.troi : null
+  const uNay = apVe && troi != null ? apVe(Math.min(troi, tMax)) : !fault && !la11 ? pctBom() : null
+  const demVao = m.vao != null && m.dangChay ? (bayGio() - m.vao) / 1000 : m.cat && m.vao != null ? s59.t : null
+  const coDen = m.lampsOn.size > 0
+  const dong = fault ? { tt: { v: fault.n[0], len: true }, bom: false } : null
+
+  return (
+    <div className="mx-auto max-w-[1500px] space-y-3">
+      <Card className="gap-0 py-0">
+        <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
+          <h2 className="mr-2 border-r pr-4 text-[16px] leading-tight font-semibold">Bảo vệ quá điện áp</h2>
+          {BV.filter((b) => b.co).map((b) => (
+            <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "59" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
+              <b>{b.ngan ?? b.ten}</b>
+            </Button>
+          ))}
+          <div className="flex-1" />
+          <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
+          <div className="inline-flex overflow-hidden rounded-lg border">
+            {([["so", "kV sơ cấp"], ["th", "V thứ cấp"]] as const).map(([k, t]) => (
+              <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
+                className={cn("px-3 py-1 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid items-start gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
+        <Card className="gap-0 py-0 xl:sticky xl:top-3">
+          <CardContent className="px-4 pt-2 pb-3">
+            <SoDo mo={m.mo} vung={{ g: false, t: false, gt: false }} dong={dong} dv={dvA} suCo={la11 ? null : m.sc} onSuCo={chonNganMach} bv21 tenKC="59"
+              diem11={{ on: la11, bam: () => chon11() }} />
+          </CardContent>
+          <CardContent className="space-y-2 border-t px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[16px] font-semibold">Chọn điểm sự cố</h3>
+              <NutCheDo tatCa={tatCa} onDoi={(v) => { onTatCa(v); lamLai() }} ten="59" />
+            </div>
+            <div className="space-y-1">
+              {FAULTS.map((f) => (
+                <button key={f.id} type="button" onClick={() => chonNganMach(f)}
+                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-slate-400 text-[12px] font-bold text-slate-500">{f.id}</span>
+                  <span className="min-w-0 flex-1 truncate">{f.ten}</span>
+                  <span className="text-[12px] text-muted-foreground">59 không cắt</span>
+                </button>
+              ))}
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la11 && "border-red-600 bg-red-50")}>
+                <button type="button" onClick={() => chon11()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", tv != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>11</span>
+                  <span className="min-w-0 flex-1">{SU_CO_11} (MC 901 mở khi phát đầy tải)</span>
+                  {tv != null
+                    ? <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">59 cắt ~{fmt(tv + s59.t, 1)} s</span>
+                    : <span className="rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">59 không cắt</span>}
+                </button>
+                <div className="flex items-center gap-3 text-[13px]">
+                  <span className="w-36 shrink-0 text-muted-foreground">Tự động điều chỉnh áp</span>
+                  <div className="inline-flex overflow-hidden rounded-lg border">
+                    {([[true, "AVR tốt"], [false, "AVR hỏng"]] as const).map(([k, t]) => (
+                      <button key={t} type="button" disabled={m.dangChay} onClick={() => { m.avr = k; if (la11) lamLai(); ve() }}
+                        className={cn("px-3 py-1 text-[13px] not-first:border-l disabled:opacity-60", m.avr === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-[12px] text-muted-foreground">
+                  AVR tốt: áp lên đỉnh {fmt(SA_THAI.uMax, 1)} % (số thử thật){tv1 == null ? ", 59 không cắt" : `, 59 cắt ~${fmt(tv1 + s59.t, 1)} s`}.
+                  AVR hỏng: áp vượt {fmt(s59.pct, 0)} % sau ~{tv0 != null ? fmt(tv0, 1) : "–"} s, 59 cắt ~{tv0 != null ? fmt(tv0 + s59.t, 1) : "–"} s.</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="gap-0 py-0">
+          <Tabs defaultValue="ch" className="gap-0">
+            <div className="overflow-x-auto overflow-y-hidden border-b px-2 pt-2">
+              <TabsList variant="line">
+                <TabsTrigger value="ch">Đặc tính</TabsTrigger>
+                <TabsTrigger value="ann">Tín hiệu</TabsTrigger>
+                <TabsTrigger value="set">Trị số</TabsTrigger>
+              </TabsList>
+            </div>
+
+            <TabsContent value="ch" className="space-y-3 p-4">
+              <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                {uNay != null && <Badge className={cn("text-[13px]", m.cat ? "bg-red-600 text-white" : uNay >= s59.pct ? "bg-amber-400 text-amber-950" : "bg-green-100 text-green-800")}>
+                  {m.cat ? "Đã cắt" : uNay >= s59.pct ? "Vượt ngưỡng" : "Dưới ngưỡng"}</Badge>}
+                {uNay != null && <span className="tabular-nums">U <span className="font-mono">{dv.U(uNay)}</span> · <span className="font-mono">{fmt(uNay, 1)} %</span>
+                  {la11 && <> · tốc độ <span className="font-mono">{fmt(m.tFcb != null ? tocDo59(m.troi) : tocDo59(m.troi), 1)} %</span> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>}
+                <div className="ml-auto flex items-center gap-2">
+                  <span className="text-[13px] text-muted-foreground">Tốc độ xem</span>
+                  <div className="inline-flex overflow-hidden rounded-lg border">
+                    {([[1, "Thời gian thật"], [10, "Tua nhanh ×10"]] as const).map(([k, t]) => (
+                      <button key={k} type="button" onClick={() => doiToc(k)}
+                        className={cn("whitespace-nowrap px-3 py-1 text-[13px] not-first:border-l", m.toc === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <DoThi59 s={s59} dv={dv} tMax={tMax} ap={apVe} toc={la11 ? tocDo59 : null} troi={troi} xem={xemTruoc}
+                onKeo={(pct) => { if (m.dangChay || la11) return; m.sc = null; m.V = Math.round(((pct * c.uDm) / 100) * 100) / 100; lamLai() }} />
+
+              <section className="space-y-3 rounded-lg border p-3">
+                <h3 className="t-the">Bơm thử <span className="t-phu font-normal">(hợp bộ thí nghiệm, áp pha phía thứ cấp)</span></h3>
+                <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
+                  <span className="text-muted-foreground">Điểm mẫu:</span>
+                  {DIEM.map((d) => (
+                    <button key={d.ten} type="button" disabled={m.dangChay} onClick={() => chonDiem(d)} title={d.g}
+                      className="rounded-full border px-2 py-0.5 hover:bg-muted disabled:opacity-50">{d.ten} · {fmt(d.V, 2)} V</button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2 text-[14px]">
+                  <div className="min-w-0 space-y-1">
+                    <span className="block text-[13px] text-muted-foreground">Kiểu bơm</span>
+                    <div className="inline-flex h-9 w-full overflow-hidden rounded-lg border">
+                      {([["3p", "3 pha"], ["1p", "Chỉ pha A"]] as const).map(([k, t]) => (
+                        <button key={k} type="button" disabled={m.dangChay} onClick={() => { m.kieu = k; ve() }}
+                          className={cn("flex-1 px-2 text-[13px] not-first:border-l disabled:opacity-60", m.kieu === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <label className="min-w-0 space-y-1">
+                    <span className="block text-[13px] text-muted-foreground">Áp pha bơm</span>
+                    <InputGroup className="h-9 w-full">
+                      <InputGroupInput key={"V" + m.V} inputMode="decimal" disabled={m.dangChay} defaultValue={fmt(m.V, 2)} className="text-right font-mono tabular-nums"
+                        onBlur={(e) => nhapV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhapV((e.target as HTMLInputElement).value) }} />
+                      <InputGroupAddon align="inline-end" className="text-[12px]">V</InputGroupAddon>
+                    </InputGroup>
+                  </label>
+                  <div className="flex gap-2">
+                    {m.dangChay && m.sc && <Button size="sm" variant="outline" className="h-9" onClick={thoi}>Dừng</Button>}
+                    <NutBom className="h-9" dang={m.dangChay && !m.sc} disabled={m.dangChay || m.V <= 0} onBom={bom} onDung={thoi} />
+                  </div>
+                </div>
+                <p className="t-ghichu">{fmt(m.V, 2)} V = {fmt(pctBom(), 1)} % định mức ({fmt((m.V * TU59 * Math.sqrt(3)) / 1000, 2)} kV sơ cấp) · ngưỡng <span className="font-mono">{fmt(c.vTrip, 2)} V</span> · chỉ cần một pha vượt là tác động</p>
+                {demVao != null && (
+                  <div className="flex items-center gap-3 text-[13px]">
+                    <span className="w-16 shrink-0">59</span>
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                      <div className={cn("h-full rounded-full", m.cat ? "bg-red-600" : "bg-amber-400")} style={{ width: `${Math.min(100, (demVao / s59.t) * 100)}%` }} />
+                    </div>
+                    <span className="w-28 shrink-0 text-right font-mono tabular-nums">{m.cat ? "ĐÃ CẮT" : `${fmt(Math.min(demVao, s59.t), 2)} / ${fmt(s59.t, 1)} s`}</span>
+                  </div>
+                )}
+              </section>
+              {la11 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">11. Sa thải phụ tải 170 MW.</b> MC 901 mở khi tổ máy đang phát đầy tải: tua bin còn nước nên tổ máy tăng tốc (đường nét đứt xám, đỉnh {fmt(SA_THAI.nMax, 1)} % sau khoảng {SA_THAI.tN} s theo biên bản), điện áp tăng theo tốc độ và kích từ.{" "}
+                {m.avr
+                  ? `AVR làm việc tốt giảm kích từ ngay, áp chỉ lên ${fmt(SA_THAI.uMax, 1)} % (16,96 kV, số đo thật) rồi về định mức, dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt.`
+                  : `AVR hỏng, kích từ giữ nguyên ${fmt(SA_THAI.ifTai, 1)} A: theo thử ngắn mạch, kích từ không tải khoảng ${fmt(SA_THAI.ifSc / SA_THAI.xd, 0)} A, nên sức điện động khoảng ${fmt(E59.dong * 100, 0)} % và nhân thêm với tốc độ; áp vượt ${fmt(s59.pct, 0)} % sau khoảng ${tv0 != null ? fmt(tv0, 1) : "–"} s, 59 giữ đủ ${fmt(s59.t, 1)} s thì cắt FCB và dừng máy.`}
+                {" "}Hình dạng đường tốc độ, áp theo dao động ký là giả định gần đúng; cách tính bỏ qua bão hòa từ.</p>}
+              {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 59 lấy áp ở TU901 (TU9H1). Khi ngắn mạch điện áp sụt xuống nên 59 không tác động; ngắn mạch do 87, 21 và bảo vệ đường dây xử lý.</p>}
+            </TabsContent>
+
+            <TabsContent value="ann" className="space-y-3 p-4">
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {LAMPS59.map((L) => {
+                  const on = m.lampsOn.has(L.k)
+                  return <div key={L.k} className={cn("flex min-h-12 items-center justify-center rounded-md border px-1.5 py-2 text-center font-mono text-[11px] font-semibold",
+                    on ? (L.amber ? "border-amber-400 bg-amber-400 text-amber-950" : "border-red-600 bg-red-600 text-white") : "bg-muted/40 text-muted-foreground",
+                    on && !m.ack && "animate-pulse")}>{L.t}</div>
+                })}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" variant="outline" disabled={!coDen || m.ack} onClick={() => { m.ack = true; m.lampsOn.delete("COI"); ghi("Người học", "XÁC NHẬN", "grey", "Tắt còi, đèn chuyển sáng cố định") }}>Xác nhận</Button>
+                <Button size="sm" variant="outline" disabled={!coDen || !m.ack || m.dangChay} onClick={() => { m.lampsOn.clear(); ghi("Người học", "GIẢI TRỪ ĐÈN", "grey", "Tắt đèn tín hiệu") }}>Giải trừ đèn</Button>
+                <Button size="sm" disabled={!m.mo.size || coDen || m.dangChay} onClick={() => {
+                  const ds = [...m.mo].map((b) => TENMC[b]).join(", "); m.mo = new Set(); m.cat = false; m.tFcb = null
+                  ghi("Người học", "ĐÓNG LẠI", "green", "Đóng lại " + ds + " (minh họa)")
+                }}>Đóng lại các máy cắt</Button>
+              </div>
+              <p className="text-[12px] text-muted-foreground">Đèn báo tại máy tính phòng CCR và tại LCU1(2). Trình tự này để minh họa nguyên lý; thao tác thật theo quy trình vận hành của nhà máy.</p>
+            </TabsContent>
+
+            <TabsContent value="set" className="space-y-2 p-4">
+              <Table>
+                <TableHeader><TableRow><TableHead>Trị số</TableHead><TableHead>Phiếu chỉnh định</TableHead><TableHead>Sơ cấp</TableHead><TableHead>Thứ cấp</TableHead></TableRow></TableHeader>
+                <TableBody className="text-[13px]">
+                  <TableRow><TableCell>Điện áp định mức UB</TableCell><TableCell>{fmt(s59.ub / 1000, 2)} kV</TableCell><TableCell className="font-mono">{fmt(s59.ub / 1000, 2)} kV (dây)</TableCell><TableCell className="font-mono">{fmt(c.uDm, 2)} V (pha)</TableCell></TableRow>
+                  <TableRow><TableCell>Cấp 1 – ngưỡng</TableCell><TableCell>U1&gt; = {fmt(s59.pct, 0)} % UB · đặc tính độc lập</TableCell><TableCell className="font-mono">{fmt(c.kvTrip, 3)} kV</TableCell><TableCell className="font-mono">{fmt(c.vTrip, 2)} V</TableCell></TableRow>
+                  <TableRow><TableCell>Thời gian trễ</TableCell><TableCell colSpan={3} className="font-mono">{fmt(s59.t, 1)} s · cắt MC 901, FCB, dừng tổ máy · không có cấp báo động</TableCell></TableRow>
+                  <TableRow><TableCell>Biên bản thử</TableCell><TableCell colSpan={3} className="whitespace-normal font-mono">Pha A 82,53 V · B 82,55 V · C 82,56 V · 3 pha 82,54 V; thời gian 0,536–0,54 s · thử trip GCB, FCB, Shutdown, tín hiệu: tốt</TableCell></TableRow>
+                  <TableRow><TableCell>Thử sa thải phụ tải</TableCell><TableCell colSpan={3} className="whitespace-normal font-mono">Tốc độ max 150,7 % · áp max 16,96 kV (107,7 %) · kích từ 995,7 A · áp buồng xoắn max 1,475 MPa</TableCell></TableRow>
+                </TableBody>
+              </Table>
+              <p className="text-[12px] text-muted-foreground">
+                Áp lấy ở TU901 (TU9H1) 15750/√3 / 110/√3; 59 không dùng dòng điện. Chỉ cần một pha vượt ngưỡng là tác động.
+                Mô phỏng lấy thời gian theo cài đặt {fmt(s59.t, 1)} s; biên bản đo 0,536–0,54 s.
+                Tình huống AVR hỏng: thử ngắn mạch máy phát cần {SA_THAI.ifSc} A kích từ cho dòng định mức 7331 A, Xd = {fmt(SA_THAI.xd, 4)} → kích từ không tải khoảng {fmt(SA_THAI.ifSc / SA_THAI.xd, 0)} A;
+                giữ {fmt(SA_THAI.ifTai, 1)} A thì sức điện động khoảng {fmt(E59.dong * 100, 0)} %; áp = sức điện động × tốc độ (bỏ qua bão hòa, T'd0 giả định {SA_THAI.td0} s).
+                Nguồn: {s59.nguon}. Sửa trị số thật trong Biên soạn → Rơ le.
+              </p>
+            </TabsContent>
+          </Tabs>
+        </Card>
+      </div>
+
+      <Card className="gap-0 py-0">
+        <CardHeader className="flex flex-row flex-wrap items-center gap-2 border-b py-3">
+          <CardTitle className="t-the">Nhật ký sự kiện</CardTitle>
+          <div className="ml-2 flex flex-wrap gap-1.5">
+            {NHOM_LOG.map(([k, t]) => {
+              const n = k === "all" ? m.events.length : m.events.filter((e) => nhomEv(e) === k).length
+              return <Button key={k} size="sm" variant={m.locLog === k ? "default" : "outline"} className="h-7 rounded-full" onClick={() => { m.locLog = k; ve() }}>
+                {t}<span className="ml-1 rounded-full bg-black/10 px-1.5 text-[12px]">{n}</span></Button>
+            })}
+          </div>
+          <div className="flex-1" />
+          <Button size="sm" variant="outline" onClick={lamLai}><RotateCcw className="size-4" />Làm lại từ đầu</Button>
+        </CardHeader>
+        <CardContent className="px-0">
+          <Table className="table-fixed">
+            <TableHeader><TableRow><TableHead className="w-28 text-center">Thời gian (ms)</TableHead><TableHead className="w-32">Nguồn</TableHead><TableHead className="w-38">Sự kiện</TableHead><TableHead>Chi tiết</TableHead></TableRow></TableHeader>
+            <TableBody>
+              {(() => {
+                const ds = m.events.filter((e) => m.locLog === "all" || nhomEv(e) === m.locLog)
+                if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm thử."}</TableCell></TableRow>
+                return ds.map((e, i) => (
+                  <TableRow key={i} className={hangSuKien(e.ev)}>
+                    <TableCell className="text-center font-mono tabular-nums"><span className="inline-block w-14 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
+                    <TableCell><NhanSuKien ev={e.ev} /></TableCell>
+                    <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
+                  </TableRow>
+                ))
+              })()}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}

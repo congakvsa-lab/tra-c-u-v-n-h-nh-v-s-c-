@@ -142,7 +142,7 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa }: {
   )
 }
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64, diem11 }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
@@ -150,6 +150,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   /** Điểm ⑥ mất kích từ (chỉ trang 40), đặt trên nhánh kích từ */
   diem6?: { on: boolean; bam: () => void }
   diem8?: { on: boolean; bam: () => void } // 32: cánh hướng đóng (máy phát chạy động cơ)
+  diem11?: { on: boolean; bam: () => void } // 59: sa thải phụ tải, đặt cạnh MC 901
   diem10?: { on: boolean; bam: () => void } // 46: hở một pha phía 220 kV, đặt cạnh đoạn TI231 – T1
   /** Điểm ⑦ ngắn mạch trên lưới 220 kV, cắt chậm (chỉ trang 78), đặt phía trên giữa hai ngăn lộ */
   diem7?: { on: boolean; bam: () => void }
@@ -159,6 +160,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
 }) {
   const la64 = tenKC === "64"
   const dungAp = bv21 && tenKC !== "46" // 46 chỉ dùng dòng, không lấy áp
+  const dungDong = bv21 && !la64 && tenKC !== "59" // 59 chỉ dùng áp, không lấy dòng
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
   const mf = !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
@@ -252,8 +254,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       <text x={X + 34} y={Y.mf - 4} fontSize={12} fill={XAM}>170 MW</text>
       <text x={X + 34} y={Y.mf + 10} fontSize={12} fill={XAM}>15,75 kV</text>
       {ln(X, Y.mf + 26, X, Y.tt - 12)}
-      <CT x={X} y={Y.tt} mau={bv21 && !la64 ? CAM21 : XANH_CT} />
-      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={bv21 && !la64 ? CAM21 : XAM} fontWeight={bv21 && !la64 ? 700 : 400}>TI trung tính · 10000/1{bv21 && !la64 ? ` · dòng vào ${tenKC}` : ""}</text>
+      <CT x={X} y={Y.tt} mau={dungDong ? CAM21 : XANH_CT} />
+      <text x={X + 13} y={Y.tt + 28} fontSize={12} fill={dungDong ? CAM21 : XAM} fontWeight={dungDong ? 700 : 400}>TI trung tính · 10000/1{dungDong ? ` · dòng vào ${tenKC}` : ""}</text>
 
       {/* Trung tính máy phát nối đất qua MBA nối đất trung tính (NGT) và điện trở */}
       {ln(X, Y.tt + 12, X, 561)}
@@ -326,6 +328,13 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
           <title>Cánh hướng đóng khi MC 901 còn đóng (máy phát chạy động cơ)</title>
           <circle cx={X + 46} cy={Y.mf + 30} r={diem8.on ? 10 : 8} fill={diem8.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
           <text x={X + 46} y={Y.mf + 34} textAnchor="middle" fontSize={12} fill={diem8.on ? "#fff" : DO} fontWeight={700}>8</text>
+        </g>
+      )}
+      {diem11 && (
+        <g className="cursor-pointer" onClick={diem11.bam}>
+          <title>Sa thải phụ tải: MC 901 mở khi tổ máy đang phát đầy tải</title>
+          <circle cx={X + 40} cy={Y.mc901} r={diem11.on ? 11 : 9} fill={diem11.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+          <text x={X + 40} y={Y.mc901 + 4} textAnchor="middle" fontSize={11} fill={diem11.on ? "#fff" : DO} fontWeight={700}>11</text>
         </g>
       )}
       {diem10 && (
