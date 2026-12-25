@@ -120,3 +120,8 @@
 - [x] Lưu trị số 27 (UB, ngưỡng, thời gian, mức khóa, IntBlkStVal1, tBlkUV1, nguồn) cùng trị số rơ le, kiểm tra hợp lệ, test (F96)
 - [x] Trang 27 lấy trị số thật; Biên soạn → Rơ le thêm phần 27 (F90–F96)
 - [x] Build, chạy thử, đối chiếu C118–C122
+
+## GĐ23. Bảo vệ tần số 81H / 81L (Đồng Nai 4) — chưa làm
+- [ ] Lưu trị số 81 (81H ba cấp, 81L ba cấp, mức khóa áp, ghi chú nguồn) + kiểm tra hợp lệ + test (F104)
+- [ ] Trang 81 dùng trị số thật; thêm mục 81 trong Biên soạn (F97–F104)
+- [ ] Build, thử, đối chiếu C123–C127
