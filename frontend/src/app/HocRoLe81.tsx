@@ -485,7 +485,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
                 onKeo={(f) => { if (m.dangChay || la12 || la13 || fault) return; m.sc = null; m.F = Math.round(f * 100) / 100; lamLai() }} />
 
               <section className="space-y-3 rounded-lg border p-3">
-                <h3 className="t-the">Bơm thử <span className="t-phu font-normal">(hợp bộ thí nghiệm, áp 3 pha phía thứ cấp và tần số, kèm dòng giả lập tải)</span></h3>
+                <h3 className="t-the">Bơm thử <span className="t-phu font-normal">(hợp bộ thí nghiệm, áp 3 pha phía thứ cấp và tần số)</span></h3>
                 <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
                   <span className="text-muted-foreground">Điểm mẫu:</span>
                   {DIEM.map((d) => (
