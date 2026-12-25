@@ -35,9 +35,9 @@ const TEN_LOAI: Record<Loai81, string> = { H: "81H · Quá tần số", L: "81L 
 
 /* ---------- Đồ thị tần số theo thời gian + dải START từng nhóm cấp và dải TRIP ---------- */
 type Lan = { st: [number, number][][]; tr: [number, number][]; tOn: number[]; capCat: number | null }
-function DoThi81({ l, ns, fLo, fHi, tMax, fn, troi, xem, lan, onKeo }: {
+function DoThi81({ l, ns, fLo, fHi, tMax, fn, troi, xem, lan, tachLuoi, onKeo }: {
   l: Loai81; ns: Nhom81[]; fLo: number; fHi: number; tMax: number; fn: ((t: number) => number) | null
-  troi: number | null; xem: boolean; lan: Lan | null; onKeo: (f: number) => void
+  troi: number | null; xem: boolean; lan: Lan | null; tachLuoi?: boolean; onKeo: (f: number) => void
 }) {
   const W = 640, L = 64, R = 14, T = 14, PB = 270
   const LS = PB + 34, HL = 30, LT = LS + ns.length * HL + 6, H = LT + 34
@@ -90,6 +90,11 @@ function DoThi81({ l, ns, fLo, fHi, tMax, fn, troi, xem, lan, onKeo }: {
         <line x1={L} y1={py(F_DM)} x2={W - R} y2={py(F_DM)} stroke="#CBD5E1" strokeDasharray="4 4" />
         <text x={L + 8} y={py(F_DM) - 5} fontSize={11} fill="#64748B">Định mức 50 Hz</text></>}
 
+      {tachLuoi && <>
+        <line x1={L} y1={py(F_DM)} x2={W - R} y2={py(F_DM)} stroke="#94A3B8" strokeWidth={1.8} strokeDasharray="6 4" />
+        <text x={W - R - 6} y={py(F_DM) + 15} textAnchor="end" fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">Tần số lưới 500 kV vẫn 50 Hz</text>
+        <text x={W - R - 6} y={py(58)} textAnchor="end" fontSize={12} fontWeight={600} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Tần số máy phát H1 (tổ máy mất tải, tách khỏi lưới)</text>
+      </>}
       {/* Ngưỡng từng nhóm cấp */}
       {ns.map((g, i) => {
         const y = py(g.f), duoi = l === "L"
@@ -487,7 +492,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
                   {la12 && <> · tốc độ <span className="font-mono">{fmt(tocDo12(Math.min(m.troi, tMax)), 1)} %</span></>}
                   {troi != null && <> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>
               </div>
-              <DoThi81 l={m.loai} ns={ns} fLo={fLo} fHi={fHi} tMax={tMax} fn={fVe} troi={troi} xem={xemTruoc} lan={troi != null ? lan : null}
+              <DoThi81 l={m.loai} ns={ns} fLo={fLo} fHi={fHi} tMax={tMax} fn={fVe} troi={troi} xem={xemTruoc} lan={troi != null ? lan : null} tachLuoi={la12}
                 onKeo={(f) => { if (m.dangChay || la12 || la13 || fault) return; m.sc = null; m.F = Math.round(f * 100) / 100; lamLai() }} />
 
               <section className="space-y-3 rounded-lg border p-3">
