@@ -256,7 +256,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
   const f13 = (t: number) => tanSo13(t, fCuc)
   const kq13 = ketQua81(s81, m.loai, f13, DD81.tg)
   const chon13 = () => {
-    moi(); m.sc = "13"; doiToc(m.loai === "L" ? 10 : 1); m.t0 = DH.bayGio(); m.dangChay = true
+    moi(); m.sc = "13"; doiToc(1); m.t0 = DH.bayGio(); m.dangChay = true
     ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_13}: tần số ${m.loai === "H" ? "lên" : "xuống"} không đều, ${m.loai === "H" ? "cao" : "thấp"} nhất ${hz(fCuc, 1)}, trong ${fmt(DD81.tg, 0)} s; tổ máy đang phát, MC 271, 273, 901 đều đóng` + (tatCa ? "" : ` (chỉ xét ${tenL})`), 0)
     khac("87, 21, 40, 46, 32, 78, 59, 27", "Không có ngắn mạch, điện áp bình thường: chỉ tần số thay đổi", 5)
     chay(f13, () => 100, (t) => (m.cat != null ? m.tFcb != null && t > m.tFcb + 5 : t >= DD81.tg + 1), () => {
@@ -306,8 +306,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
   const pctBom = () => (m.V / c.uDm) * 100
   const bom = () => {
     moi(); m.sc = null; m.t0 = DH.bayGio(); m.dangChay = true
-    const dai = ns.some((g) => vao81(m.loai, m.F, g.f) && g.t >= 10)
-    doiToc(dai ? 10 : 1)
+    doiToc(1)
     ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Bơm 3 pha U = ${fmt(m.V, 2)} V (${fmt(pctBom(), 1)} % định mức), f = ${hz(m.F, 2)}; bơm kèm dòng giả lập tải (pha A 0,1 A)`, 0)
     const u = pctBom()
     chay(() => m.F, () => u, (t) => {
