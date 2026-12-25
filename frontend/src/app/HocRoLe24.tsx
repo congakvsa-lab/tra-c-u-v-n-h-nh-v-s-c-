@@ -127,7 +127,7 @@ function DacTuyen24({ s, xNay, acc }: { s: TriSo24; xNay: number | null; acc: nu
         <line x1={L} y1={py(t)} x2={W - R} y2={py(t)} stroke="#F1F5F9" />
         <text x={L - 6} y={py(t) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fmt(t, t < 1 ? 1 : 0)}</text>
       </g>)}
-      {[100, 110, 116, 122, 128, 134, 140, 150].map((x) => <g key={x}>
+      {[100, ...diem24(s).map(([x]) => x), 150].map((x) => <g key={x}>
         <line x1={px(x)} y1={T} x2={px(x)} y2={B} stroke="#F1F5F9" />
         <text x={px(x)} y={B + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{x}</text>
       </g>)}
@@ -304,7 +304,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
     { ten: `Cấp 1 · ${fmt(s24.a1, 0)} % · ${fmt(vPct(s24.a1), 2)} V`, F: 50, V: vPct(s24.a1), g: `Báo động sau ${fmt(s24.t1, 0)} s; cấp 2 cắt sau ${ghiTG(tCap2(s24, s24.a1)!)}` },
     { ten: `${fmt(s24.a1 - 1, 0)} % · ${fmt(vPct(s24.a1 - 1), 2)} V`, F: 50, V: vPct(s24.a1 - 1), g: "Dưới ngưỡng: không tác động" },
     { ten: `128 % · ${fmt(vPct(128), 2)} V`, F: 50, V: vPct(128), g: `Cấp 2 cắt sau ${ghiTG(tCap2(s24, 128)!)}` },
-    { ten: "137 % · 87,00 V", F: 50, V: 87, g: `Cấp 2 cắt sau ${ghiTG(tCap2(s24, vhz(s24, 87, 50))!)} (biên bản theo phiếu cũ đo 340 s)` },
+    { ten: "137 % · 87,00 V", F: 50, V: 87, g: `Cấp 2 cắt sau ${ghiTG(tCap2(s24, vhz(s24, 87, 50))!)} (biên bản cũ đo 340 s)` },
     { ten: `${fmt(s24.vHi, 0)} % · ${fmt(vPct(s24.vHi), 2)} V`, F: 50, V: vPct(s24.vHi), g: `Từ ${fmt(s24.vHi, 0)} %: cấp 2 cắt sau ${fmt(s24.tMin, 0)} s` },
     { ten: "141 % · 89,50 V", F: 50, V: 89.5, g: `Từ ${fmt(s24.vHi, 0)} %: cấp 2 cắt sau ${fmt(s24.tMin, 0)} s (biên bản đo 7,022 s)` },
     { ten: "Tần số thấp · 63,50 V · 45 Hz", F: 45, V: 63.5, g: "Áp định mức nhưng tần số 45 Hz: V/Hz 111,1 %, báo động và cấp 2 đếm" },

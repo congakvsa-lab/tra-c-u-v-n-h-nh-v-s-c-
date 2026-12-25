@@ -1,6 +1,6 @@
 // Bảo vệ quá kích từ 24G (V/Hz) (GĐ24, Đồng Nai 4, H1): số liệu và cách tính, chạy trên trình duyệt.
 // Trị số theo bộ cài đặt mới người dùng gửi 25/12/2026: cấp 1 110 % / 5 s; cấp 2 đặc tuyến tự lập 110 → 140 %,
-// 6 điểm thời gian lấy theo phiếu cũ (7200, 3600, 1800, 900, 450, 225 s), giới hạn tMax 1000 s; từ 140 % trở lên cắt sau 7 s
+// 6 điểm theo hình đặc tuyến người dùng gửi: 110 % 7200 s, 116 % 3600, 122 % 1800, 128 % 900, 136 % 450, 140 % 225 s, giới hạn tMax 1000 s; từ 140 % trở lên cắt sau 7 s
 // (người dùng xác nhận 25/12/2026: V/Hz ≥ 1,4 UB/f, 88,91 V ở 50 Hz thì t = 7 s, khớp biên bản 89,5 V 7,022 s; phiếu ghi tMin 0,5 s).
 import { fmt, type TriSo } from "./roLe87"
 
@@ -8,14 +8,15 @@ export type TriSo24 = {
   ub: number // điện áp định mức (15750 V)
   a1: number; t1: number // cấp 1: ngưỡng (% UB/f), thời gian (s)
   vLo: number; vHi: number // cấp 2: mức đầu và mức trên của đặc tuyến (% UB/f)
-  p1: number; p2: number; p3: number; p4: number; p5: number; p6: number // 6 điểm thời gian (s), chia đều từ vLo đến vHi
+  x2: number; x3: number; x4: number; x5: number // 4 mức giữa của đặc tuyến (% UB/f); điểm 1 = vLo, điểm 6 = vHi
+  p1: number; p2: number; p3: number; p4: number; p5: number; p6: number // 6 điểm thời gian (s) tại vLo, x2…x5, vHi
   tMin: number; tMax: number // từ vHi trở lên cắt sau tMin; thời gian không lâu hơn tMax
   nguon: string
 }
 export const MAC_DINH_24: TriSo24 = {
-  ub: 15750, a1: 110, t1: 5, vLo: 110, vHi: 140,
+  ub: 15750, a1: 110, t1: 5, vLo: 110, vHi: 140, x2: 116, x3: 122, x4: 128, x5: 136,
   p1: 7200, p2: 3600, p3: 1800, p4: 900, p5: 450, p6: 225, tMin: 7, tMax: 1000,
-  nguon: "Bộ cài đặt 24G tổ máy H1 (người dùng gửi 25/12/2026): cấp 1 V/Hz > 110 % UB/f, 5 s, độc lập; cấp 2 đặc tuyến tự lập, V/Hz > 110 %, V/Hz >> 140 %, tMin 0,5 s, tMax 1000 s; từ 140 % (88,91 V ở 50 Hz) cắt sau 7 s theo người dùng xác nhận; 6 điểm thời gian theo phiếu cũ 7200 / 3600 / 1800 / 900 / 450 / 225 s. Phiếu cũ: báo động 108 % / 5 s, tMax 1800 s, từ 140 % cắt 7 s. Biên bản thử (theo phiếu cũ): cấp 1 69,2 V 5,031 s; cấp 2 87 V 340 s, 89,5 V 7,022 s",
+  nguon: "Bộ cài đặt 24G tổ máy H1 (người dùng gửi 25/12/2026): cấp 1 V/Hz > 110 % UB/f, 5 s, độc lập; cấp 2 đặc tuyến tự lập, V/Hz > 110 %, V/Hz >> 140 %, tMin 0,5 s, tMax 1000 s; từ 140 % (88,91 V ở 50 Hz) cắt sau 7 s theo người dùng xác nhận; 6 điểm theo hình đặc tuyến: 110 % 7200 s, 116 % 3600 s, 122 % 1800 s, 128 % 900 s, 136 % 450 s, 140 % 225 s. Phiếu cũ: báo động 108 % / 5 s, tMax 1800 s, từ 140 % cắt 7 s. Biên bản thử (theo phiếu cũ): cấp 1 69,2 V 5,031 s; cấp 2 87 V 340 s, 89,5 V 7,022 s",
 }
 export const TU24 = 15750 / 110 // TU901 (TU9H1) 15750/√3 / 110/√3
 export const F_DM = 50
@@ -32,15 +33,17 @@ export const vhz = (s: TriSo24, v: number, f: number) => ((v / uDm24(s)) * 100) 
 
 /** Các điểm của đặc tuyến cấp 2: mức (%) và thời gian (s) */
 export const diem24 = (s: TriSo24): [number, number][] => {
-  const ps = [s.p1, s.p2, s.p3, s.p4, s.p5, s.p6], b = (s.vHi - s.vLo) / 5
-  return ps.map((p, i) => [s.vLo + i * b, p])
+  const xs = [s.vLo, s.x2, s.x3, s.x4, s.x5, s.vHi], ps = [s.p1, s.p2, s.p3, s.p4, s.p5, s.p6]
+  return ps.map((p, i) => [xs[i], p])
 }
 /** Thời gian cắt cấp 2 (s) ở mức x không đổi; null là không cắt */
 export function tCap2(s: TriSo24, x: number): number | null {
   if (x < s.vLo - 1e-9) return null
   if (x >= s.vHi - 0.01) return s.tMin // sai số 0,01 %: 88,91 V ở 50 Hz là 140 %
-  const d = diem24(s), b = (s.vHi - s.vLo) / 5
-  const i = Math.min(4, Math.floor((x - s.vLo) / b)), k = (x - d[i][0]) / b
+  const d = diem24(s)
+  let i = 0
+  while (i < 4 && x >= d[i + 1][0]) i++
+  const k = (x - d[i][0]) / (d[i + 1][0] - d[i][0])
   return Math.min(s.tMax, d[i][1] + (d[i + 1][1] - d[i][1]) * k)
 }
 
