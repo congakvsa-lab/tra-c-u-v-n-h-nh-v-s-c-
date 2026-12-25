@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -112,6 +112,14 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **32**. Chỉ h�
 - F78. **Bơm thử** kiểu hợp bộ (3 pha cân bằng, dòng ∠0°): nhập dòng (A), áp pha (V), góc U so với I (mặc định 180°); dòng ghi chú P = 3·U·I·cos(góc), ngưỡng −3,07 VA, mức khóa. So trên VA thứ cấp làm tròn 2 chữ số như hợp bộ. Bốn điểm mẫu: **Biên bản 0,1 A · 10,233 V** (cắt sau 0,5 s), **Dưới ngưỡng 0,1 A · 10,15 V** (3,05 VA, không tác động), **1 A · 1,023 V** (theo phiếu, cắt), **Áp < 5 % · 1 A · 3,0 V** (bị khóa dù 9 VA). Kéo trên đồ thị thì đổi áp, góc tương ứng (dòng 0,1 A). Cắt thì hợp bộ tự ngừng bơm. Thẻ Tín hiệu (Xác nhận thì tắt còi) và thẻ Trị số (SB, ngưỡng, thời gian, khóa, các ví dụ trong phiếu, cách quy đổi, biên bản).
 - F79. Biên soạn → Rơ le có thêm phần 32: ngưỡng (% SB), dòng và áp định mức tính SB, thời gian trễ (s), mức khóa (%), nguồn. Trang mô phỏng lấy số từ đây.
 
+### Bảo vệ dòng thứ tự nghịch 46 (GĐ20 – Đồng Nai 4, số liệu người dùng cung cấp 25/12/2026)
+Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **46**. Chỉ học trực quan như GĐ14–19. Trị số theo phiếu chỉnh định và biên bản thí nghiệm: IB = 7331 A, TI trung tính 10000/1 (0,7331 A thứ cấp). **Cấp 1 chỉ báo động**: 13 % IB = **0,095 A**, **3 s**, đèn "46 ALARM" và còi. **Cấp 2 cắt**: ngưỡng 10 % IB = **0,073 A**, thời gian **t = 40 / ((I2 / 0,073)² − 1)** (A = 40, P = 2, B = 0, C = 1, K = 1), **không giới hạn thời gian lớn nhất**; cắt **MC 901 và MC FCB**, đèn U1(2) RJ1A 46 ACTION, U1(2) RJ1B 46 ACTION, GCB TRIP, FIELD CB TRIP, CÒI; **không dừng máy**, tổ máy về không tải, không kích từ (máy phát màu trắng). Ngưỡng làm tròn 3 chữ số như phiếu (0,095 A; 0,073 A). Chỉ dùng dòng, lấy ở TI trung tính như 21; không dùng áp.
+- F80. Thanh chọn bảo vệ có nút **46** (rê chuột: "46 · Dòng thứ tự nghịch"). Chọn 46: tiêu đề "Bảo vệ dòng thứ tự nghịch"; đơn vị **A sơ cấp / A thứ cấp**. Sơ đồ ghi "TI trung tính · dòng vào 46" (tô cam), TU901 không tô; có ký hiệu ⑩ cạnh đoạn TI231 – T1 bấm được.
+- F81. Thẻ **Đặc tính** là đồ thị thời gian theo dòng nghịch, hai trục chia theo bậc 10 (dòng 4–400 % IB, thời gian 0,05–10 000 s): đường cong cấp 2 màu xanh, đường đứt nét ở ngưỡng 0,073 A, vùng cắt tô đỏ nhạt; đường ngang cấp 1 màu cam ở 3 s, bắt đầu từ 0,095 A. Đường đứng tại dòng nghịch đang xét, vòng đỏ ghi "cắt sau … s", chấm vàng đi lên theo thời gian đã trôi. Hàng số liệu ghi I2 (A và % IB) và "Cắt sau … s / Chỉ báo động / Dưới ngưỡng". Nút tốc độ **Thời gian thật / Tua nhanh ×10**; rời trang thì về thời gian thật.
+- F82. Tình huống **⑩ Hở một pha phía 220 kV** (một cực máy cắt không đóng hoặc đứt dây): thanh kéo **dòng nghịch 5–40 % IB** (mặc định 15 %), giữ không đổi (giả định). Từ 13 % IB: BÁO ALARM sau 3 s; từ 10 % IB: CẮT theo đường cong, MC 901 và FCB mở, tổ máy về không tải không kích từ; dưới 10 % IB: KHÔNG TÁC ĐỘNG. Danh sách ghi trước kết quả ("báo động 3 s, cắt sau 31,5 s"). Có nút "Xóa sự cố (đóng lại đủ ba pha)": chưa cắt thì 46 TRỞ VỀ. Ngắn mạch ①–⑤: **giả định ngắn mạch hai pha**, I2 = I sự cố / √3 (lấy dòng qua TI trung tính của trang 87): ① 0,10 s, ② 0,90 s, ③ 0,07 s, ④ 0,10 s, ⑤ 0,25 s. Chế độ Chỉ 46 / Tất cả bảo vệ như F55: ở Tất cả bảo vệ, 87 hoặc bảo vệ đường dây cắt trước thì 46 TRỞ VỀ (①, ③, ④, ⑤); ② không có bảo vệ nào cắt nhanh hơn nên 46 cắt sau 0,90 s; ở ⑩ thì 87, 21, 40, 78, 32 KHÔNG TÁC ĐỘNG. Có nút Tạm dừng như F68.
+- F83. **Bơm thử** kiểu hợp bộ: chọn **3 pha thứ tự nghịch** (rơ le thấy I2 = I) hoặc **1 pha** (I2 = I / 3), nhập dòng (A); ô "Rơ le thấy I2". Năm điểm theo biên bản: **Cấp 1 · 3 pha 0,095 A** (báo động 3 s, cắt 57,67 s), **Cấp 1 · 1 pha 0,285 A** (như trên), **Cấp 2 0,294 A** (cắt 2,63 s, chưa kịp báo động), **Dưới báo động 0,080 A** (không báo động, cắt khoảng 210 s), **Dưới ngưỡng 0,070 A** (không tác động). Hai thanh tiến độ "Cấp 1 báo động … / 3 s" và "Cấp 2 cắt … / … s". Không tác động thì hợp bộ vẫn bơm đến khi bấm dừng; cắt thì tự ngừng bơm. Kéo trên đồ thị thì đổi dòng bơm (3 pha). Thẻ Tín hiệu (Xác nhận thì tắt còi) và thẻ Trị số (IB, hai cấp, đường cong, ví dụ thời gian, biên bản).
+- F84. Biên soạn → Rơ le có thêm phần 46: IB (A), cấp 1 (% IB, s), cấp 2 (% IB), A, P, B, C, K, nguồn. Trang mô phỏng lấy số từ đây.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -176,6 +184,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **32**. Chỉ h�
 | Trị số rơ le 78 (GĐ17) | ZA 22,30 %, ZB 28,96 %, ZC 14 % ZBase; ZBase 86,903 Ω thứ cấp; góc khởi động 60°, góc cắt 80°; số lần trượt vùng 1 = 1; vùng 2 tắt; H 3 s; đường dây tới điểm ⑦ 0,06 (giả định); nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 64S (GĐ18) | 59N 10 %, 2 s; UNFund> 5 %, 0,5 s; Beta 1; UN3rdH< 2 %; UT3BlkLevel 4 %; t3rdH 3 s; điện áp cơ sở 57,918 / 36,66 / 110,35 V; E3 10 %, a 45 % (giả định); nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 | Trị số rơ le 32 (GĐ19) | Ngưỡng 2,2 % SB; IB 7331 A, UB 15750 V (SB ≈ 200 MVA); trễ 0,5 s; khóa 5 %; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
+| Trị số rơ le 46 (GĐ20) | IB 7331 A; cấp 1 báo động 13 % IB, 3 s; cấp 2 cắt 10 % IB, A 40, P 2, B 0, C 1, K 1; nguồn | Có | Lưu cùng trị số rơ le; sửa cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -228,6 +237,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
 - (GĐ8) Biên bản chỉ ghi "cô lập MC X" (không ghi tên dao): AI diễn ra thành mở hai dao cách ly hai phía MC X, rồi đóng hai dao tiếp địa hai phía MC X (như kịch bản 50BF đã xác nhận), tô vàng để người soạn kiểm tra. Áp dụng cho mọi máy cắt 271–274.
 - Muốn dùng không mạng trên điện thoại thì địa chỉ ứng dụng phải là địa chỉ bảo mật (https). Trong mạng nội bộ, việc này cần bộ phận IT cấp chứng chỉ, hoặc cài một chứng chỉ tự tạo lên từng điện thoại một lần. Xem Ghi chú kỹ thuật.
@@ -294,6 +304,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ17, 20/12/2026) Biên bản thử "78R1 25 Ω ∠0° 2,05 s / 78R2 25 Ω ∠180° 4,5 s" là bản cũ (người dùng xác nhận), không dùng; 78 không có thời gian chờ, H vẫn giả định 3 s.
 - (GĐ17, 20/12/2026) Người dùng chọn: thêm điểm ⑦ có thanh trượt thời gian loại trừ sự cố và công suất; bơm thử có ba nút điểm và nút chạy trình tự G → C → H, vẫn nhập tay; thêm thẻ Diễn biến (δ, P, I theo thời gian).
 - (GĐ18, 21/12/2026) Người dùng chọn: cuộn stato một pha đặt dọc ở khoảng trống bên trái dưới H1 trên sơ đồ một sợi. 64S gồm 59N (0–95 %) và 64N (100 %, so sánh hài bậc 3, không bơm tần số thấp). t3rdH = 3 s: người dùng đã đối chiếu biên bản thử cũ hơn cũng ghi 3 s (số 0,5 s ở biên bản mới là ghi nhầm). Người dùng xác nhận 21/12/2026: hài bậc 3 lúc bình thường dùng số ước lượng (tổng 10 % điện áp pha, trung tính 45 %); đèn 59N là "59N ACTION", đèn báo hài bậc 3 là "64S ALARM"; TU đầu cực cấp áp cho 59N và 64N là TU901; UN3rdH< chỉ ghi trong bảng Trị số, không dùng để khóa; thêm hai điểm chạm đất ngoài cuộn stato: thanh dẫn 15,75 kV (điểm 3) và nhánh TD91 phía 15,75 kV, nối liền đầu cực qua MC 901 đang đóng nên tác động như chạm đất 100 %. t3rdH lấy 3 s theo phiếu (biên bản ghi 0,5 s là chép nhầm); 59N lấy 10 % (bảng chỉnh định ghi 9 %); tỷ số TU trung tính ghi theo rơ le 15750/100 V; tín hiệu U1(2) RJ1B 64N ACTION, U1(2) ELECTRIC TRIP; hài bậc 3 lúc bình thường ước lượng.
+- (GĐ20, 25/12/2026) Người dùng xác nhận bảo vệ 46: cấp 1 (13 %, 3 s) chỉ báo động "46 ALARM", cấp 2 (từ 10 %, theo đường cong) cắt MC 901 và FCB; ngưỡng báo động cao hơn ngưỡng cắt là đúng theo phiếu; bỏ qua ba dòng "20 % Ibtc = 0,147 A", "50 % Ubtcpha = 31,754 V", "Không hạn chế sóng hài"; không giới hạn thời gian cắt lớn nhất; không dừng máy, tổ máy về không tải không kích từ; dòng lấy ở TI trung tính như 21.
 - (GĐ19, 25/12/2026) Người dùng chốt: ngưỡng 32 là 4,40 MW theo phiếu và biên bản (không phải 2,33 MW); thanh kéo công suất ngược 0–6 MW, từ 4,40 MW trở lên giữ đủ 0,5 s thì cắt MC 901, dưới 4,40 MW không cắt; sau khi cắt FCB vẫn đóng (màu vàng) như 40, 78; thời gian theo cài đặt 0,5 s. Giả định để minh họa: công suất giảm đều trong 4 s, vô công về 0 khi chạy động cơ; ⑨ −5 MW trong 0,3 s.
 
 ## Tiêu chí chấp nhận
@@ -414,6 +425,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C105. (GĐ19) Bấm ⑨: 32 KHỞI ĐỘNG khoảng 100 ms, TRỞ VỀ khoảng 400 ms, KẾT THÚC, không cắt. Bấm ①–⑤ (Chỉ 32): 32 KHÔNG TÁC ĐỘNG.
 - [x] C106. (GĐ19) Bơm thử điểm Biên bản (0,1 A, 10,233 V, 180°): KHỞI ĐỘNG, 500 ms CẮT, NGỪNG BƠM. 10,15 V: KHÔNG TÁC ĐỘNG (3,05 VA). 1 A, 3,0 V: KHÔNG TÁC ĐỘNG, bị khóa vì áp < 3,18 V.
 - [ ] C107. (GĐ19) Biên soạn → Rơ le (có PIN): sửa ngưỡng thành 3 %, lưu; trang 32: đường thẳng đứng dời tới −6,00 MW (4,19 VA), ⑧ với 5 MW thành "32 không cắt". Thử xong sửa về 2,2 %.
+- [ ] C108. (GĐ20) Thanh chọn bảo vệ có "46"; bấm 46: tiêu đề "Bảo vệ dòng thứ tự nghịch", đơn vị A sơ cấp / A thứ cấp; đồ thị có đường cong cấp 2 bắt đầu ở 0,073 A (733 A sơ cấp) và đường ngang cấp 1 ở 3 s bắt đầu ở 0,095 A; sơ đồ ghi "TI trung tính · dòng vào 46", TU901 không tô, có ⑩.
+- [ ] C109. (GĐ20) Kéo ⑩ tới 15 % IB, bấm ⑩ (tua nhanh ×10): 46 KHỞI ĐỘNG, 3 s BÁO ALARM (đèn 46 ALARM, CÒI), khoảng 31,5 s CẮT, MC 901 và FCB mở, máy phát màu trắng. Kéo 12 %: không báo động, cắt khoảng 88 s. Kéo 8 %: 46 KHÔNG TÁC ĐỘNG.
+- [ ] C110. (GĐ20) Bơm thử Cấp 1 · 3 pha 0,095 A: BÁO ALARM 3 s, CẮT 57,67 s, NGỪNG BƠM. Cấp 1 · 1 pha 0,285 A: ô "Rơ le thấy I2" ghi 0,095 A, kết quả như trên. Cấp 2 0,294 A: CẮT 2,63 s, không báo động. 0,070 A: KHÔNG TÁC ĐỘNG, nút vẫn xanh lá "Đang bơm · Dừng".
+- [ ] C111. (GĐ20) Chỉ 46: bấm ① cắt sau 0,10 s, ⑤ cắt sau 0,25 s. Tất cả bảo vệ: ⑤ bảo vệ đường dây cắt 100 ms, MC 271, 273 mở, 46 TRỞ VỀ; ② 46 CẮT sau 0,90 s, MC 901 và FCB mở.
+- [ ] C112. (GĐ20) Biên soạn → Rơ le (có PIN): sửa cấp 2 thành 12 % IB, lưu; trang 46: ngưỡng cắt thành 0,088 A, ⑩ ở 12 % thành "46 không tác động" (dưới báo động, dưới ngưỡng). Thử xong sửa về 10 %.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -490,6 +506,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ19. Bảo vệ công suất ngược 32 (Đồng Nai 4)
 - Chức năng: F75, F76, F77, F78, F79
 - Hoàn thành khi: C103, C104, C105, C106, C107
+
+### GĐ20. Bảo vệ dòng thứ tự nghịch 46 (Đồng Nai 4)
+- Chức năng: F80, F81, F82, F83, F84
+- Hoàn thành khi: C108, C109, C110, C111, C112
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.

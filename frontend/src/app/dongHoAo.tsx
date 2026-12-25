@@ -9,6 +9,7 @@ type Viec = { id: number; den: number; f: () => void; lap?: number }
 let tichLuy = 0 // ms mô phỏng đã chạy trước lần chạy tiếp gần nhất
 let tuLuc = Date.now() // lúc chạy tiếp gần nhất (giờ thật)
 let dung = false
+let heSo = 1 // tốc độ chạy: 1 = thời gian thật, 10 = tua nhanh (trang 46)
 let soId = 0
 const viec = new Map<number, Viec>()
 const nghe = new Set<() => void>()
@@ -16,7 +17,8 @@ let banRonCu = false
 const bao = () => nghe.forEach((f) => f())
 
 /** Thời gian mô phỏng hiện tại (ms), dùng thay cho Date.now() */
-export const bayGio = () => tichLuy + (dung ? 0 : Date.now() - tuLuc)
+let dangLam: number | null = null // lúc đang chạy một việc đã hẹn: thời gian lấy đúng mốc hẹn (không lệch theo nhịp 15 ms, kể cả khi tua nhanh)
+export const bayGio = () => dangLam ?? tichLuy + (dung ? 0 : (Date.now() - tuLuc) * heSo)
 
 function quay() {
   if (!dung) {
@@ -28,7 +30,8 @@ function quay() {
       if (!sm) break
       if (sm.lap) sm.den += sm.lap
       else viec.delete(sm.id)
-      sm.f()
+      dangLam = sm.den - (sm.lap ?? 0)
+      try { sm.f() } finally { dangLam = null }
     }
   }
   // hết việc mà vẫn đang dừng (ví dụ bấm Làm lại lúc đang dừng): tự bỏ dừng để lần chạy sau không bị đứng
@@ -47,6 +50,9 @@ export function huy(id: number | null | undefined) { if (id != null) viec.delete
 
 export function tamDung() { if (!dung) { tichLuy = bayGio(); dung = true; bao() } }
 export function chayTiep() { if (dung) { tuLuc = Date.now(); dung = false; bao() } }
+/** Đổi tốc độ chạy (1 = thời gian thật, 10 = tua nhanh ×10); các mốc đã hẹn vẫn đúng theo thời gian mô phỏng */
+export function datTocDo(x: number) { tichLuy = bayGio(); tuLuc = Date.now(); heSo = x; bao() }
+export const tocDo = () => heSo
 const doi = () => (dung ? chayTiep() : tamDung())
 
 const dangKy = (f: () => void) => { nghe.add(f); return () => { nghe.delete(f) } }

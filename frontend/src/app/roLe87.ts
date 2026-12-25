@@ -88,6 +88,8 @@ export const BV: { id: string; ten: string; ngan?: string; moTa: string; co: boo
   { id: "78", ten: "78", moTa: "Mất đồng bộ", co: true },
   // 32 (GĐ19): đã làm thật
   { id: "32", ten: "32", moTa: "Công suất ngược", co: true },
+  // 46 (GĐ20): bản xem thử
+  { id: "46", ten: "46", moTa: "Dòng thứ tự nghịch", co: true },
 ]
 
 export const LAMPS: { k: string; t: string; on: (k: KQ3) => boolean; amber?: boolean }[] = [
