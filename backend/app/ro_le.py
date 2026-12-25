@@ -42,6 +42,9 @@ MAC_DINH = {
     # Bảo vệ công suất ngược 32: ngưỡng (% SB), dòng và áp định mức tính SB (A, V), trễ (s), mức khóa dòng/áp (%)
     "cs": {"pct": 2.2, "ib": 7331.0, "ub": 15750.0, "t": 0.5, "khoa": 5.0},
     "nguon32": "Phiếu chỉnh định bảo vệ 32 tổ máy H1; biên bản thí nghiệm mục 2.5 (bơm 0,1 A, tác động 10,2 V, 0,533 s)",
+    # Bảo vệ dòng thứ tự nghịch 46: IB (A); cấp 1 báo động (% IB, s); cấp 2 cắt (% IB) theo t = (A/((I2/I2đặt)^P − C) + B)·K
+    "ns": {"ib": 7331.0, "aPct": 13.0, "aT": 3.0, "tPct": 10.0, "A": 40.0, "P": 2.0, "B": 0.0, "C": 1.0, "K": 1.0},
+    "nguon46": "Phiếu chỉnh định bảo vệ 46 tổ máy H1; biên bản thí nghiệm bảo vệ dòng thứ tự nghịch (TI trung tính 10000/1)",
 }
 
 
@@ -50,12 +53,12 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
         if isinstance(luu.get("db"), dict):
             gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
-        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32"):
+        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -134,6 +137,17 @@ def kiem_tra(gt: dict) -> str | None:
         return "32: thời gian ghi bằng giây, ví dụ 0,5"
     if p["ib"] < 100 or p["ub"] < 1000:
         return "32: dòng định mức ghi bằng A sơ cấp (ví dụ 7331), áp định mức bằng V (ví dụ 15750)"
+    n = gt["ns"]
+    if any(n[x] <= 0 for x in ("ib", "aPct", "aT", "tPct", "A", "P", "K")) or n["B"] < 0 or n["C"] < 0:
+        return "46: các trị số phải lớn hơn 0 (riêng B, C được bằng 0)"
+    if n["aPct"] > 100 or n["tPct"] > 100:
+        return "46: ngưỡng ghi theo % IB, ví dụ 13 và 10"
+    if n["aT"] > 600:
+        return "46: thời gian báo động ghi bằng giây, ví dụ 3"
+    if n["P"] > 10:
+        return "46: số mũ P thường là 2"
+    if n["ib"] < 100:
+        return "46: dòng định mức ghi bằng A sơ cấp, ví dụ 7331"
     return None
 
 
