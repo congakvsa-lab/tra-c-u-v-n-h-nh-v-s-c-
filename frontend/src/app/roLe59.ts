@@ -61,10 +61,10 @@ export const T_RESET59 = 0.025 // s
  * (điện kháng T1 ≈ 0,8606 × (779 − 687)/687 ≈ 0,115 so với Xd 0,8606 → 0,115/(0,8606 + 0,115) ≈ 11,8 %).
  * AVR đáp ứng không tốt: kích từ giữ nguyên (995,7 A). AVR đáp ứng tốt: giảm kích từ để giữ áp đầu cực,
  * tới giới hạn thiếu kích từ 40 %, hằng số thời gian 0,4 s (giả định). */
-export const DD59 = { tg: 10, k: 0.882, eMin: 0.4, tau: 0.4, buoc: 0.005, sau: 3, tDinh: 1.3 }
+export const DD59 = { tg: 10, k: 0.882, eMin: 0.4, tau: 0.4, buoc: 0.005, sau: 3, tDinh: 3.2 }
 // Các điểm mốc của dao động: [giây, phần của (mức lớn nhất − 100 %)]
-const MOC: [number, number][] = [[0, 0], [0.6, 0.05], [1.3, 1], [1.75, 0.55], [2.3, 0.97], [2.65, 0.88], [3.0, 0.95], [3.6, 0.4], [4.4, 0.75],
-  [5.2, 0.3], [6.0, 0.6], [6.8, 0.2], [7.6, 0.45], [8.5, 0.1], [9.3, 0.2], [10, 0]]
+const MOC: [number, number][] = [[0, 0], [0.6, 0.05], [1.2, 0.95], [1.6, 0.5], [2.2, 0.97], [2.6, 0.55], [3.2, 1], [3.6, 0.6], [4.3, 0.98], [4.65, 0.9],
+  [5.0, 0.97], [5.4, 0.91], [5.8, 0.96], [6.5, 0.4], [7.3, 0.55], [8.0, 0.25], [8.8, 0.3], [9.4, 0.1], [10, 0]]
 export function apLuoi59(t: number, dinh: number) {
   if (t <= 0 || t >= DD59.tg) return 100
   let i = 0; while (MOC[i + 1][0] < t) i++
