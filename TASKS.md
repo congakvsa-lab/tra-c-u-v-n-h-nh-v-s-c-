@@ -125,3 +125,8 @@
 - [x] Lưu trị số 81 (81H ba cấp, 81L ba cấp, mức khóa áp, ghi chú nguồn) + kiểm tra hợp lệ + test (F104)
 - [x] Trang 81 dùng trị số thật; thêm mục 81 trong Biên soạn (F97–F104)
 - [x] Build, thử, đối chiếu C123–C127
+
+## GĐ24. Bảo vệ quá kích từ 24G (Đồng Nai 4) — chưa làm
+- [ ] Máy chủ lưu trị số 24G (ts24, nguon24), kiểm tra giá trị hợp lệ, test (F112)
+- [ ] Biên soạn → Rơ le thêm phần 24G; trang 24G lấy số đã lưu (F105–F112)
+- [ ] Dựng, chạy thử và đối chiếu C128–C132
