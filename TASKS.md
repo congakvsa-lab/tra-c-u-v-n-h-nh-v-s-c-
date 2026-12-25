@@ -110,3 +110,8 @@
 - [x] Lưu trị số 46 cùng trị số rơ le, kiểm tra hợp lệ, sửa cần PIN, test (F84)
 - [x] Trang 46 lấy trị số thật từ máy chủ; Biên soạn → Rơ le thêm phần 46 (F84)
 - [ ] Build, chạy thử, đối chiếu C108–C112
+
+## GĐ21. Bảo vệ quá điện áp 59 (Đồng Nai 4) — chưa làm
+- [ ] Lưu trị số 59 cùng trị số rơ le, kiểm tra hợp lệ, sửa cần PIN, test (F89)
+- [ ] Trang 59 lấy trị số thật từ máy chủ; Biên soạn → Rơ le thêm phần 59 (F85–F89)
+- [ ] Build, chạy thử, đối chiếu C113–C117
