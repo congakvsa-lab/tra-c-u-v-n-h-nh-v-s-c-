@@ -1,6 +1,7 @@
 // Bảo vệ quá kích từ 24G (V/Hz) (GĐ24, Đồng Nai 4, H1): số liệu và cách tính, chạy trên trình duyệt.
 // Trị số theo bộ cài đặt mới người dùng gửi 25/12/2026: cấp 1 110 % / 5 s; cấp 2 đặc tuyến tự lập 110 → 140 %,
-// 6 điểm thời gian lấy theo phiếu cũ (7200, 3600, 1800, 900, 450, 225 s), giới hạn tMax 1000 s, từ 140 % trở lên tMin 0,5 s.
+// 6 điểm thời gian lấy theo phiếu cũ (7200, 3600, 1800, 900, 450, 225 s), giới hạn tMax 1000 s; từ 140 % trở lên cắt sau 7 s
+// (người dùng xác nhận 25/12/2026: V/Hz ≥ 1,4 UB/f, 88,91 V ở 50 Hz thì t = 7 s, khớp biên bản 89,5 V 7,022 s; phiếu ghi tMin 0,5 s).
 import { fmt, type TriSo } from "./roLe87"
 
 export type TriSo24 = {
@@ -13,8 +14,8 @@ export type TriSo24 = {
 }
 export const MAC_DINH_24: TriSo24 = {
   ub: 15750, a1: 110, t1: 5, vLo: 110, vHi: 140,
-  p1: 7200, p2: 3600, p3: 1800, p4: 900, p5: 450, p6: 225, tMin: 0.5, tMax: 1000,
-  nguon: "Bộ cài đặt 24G tổ máy H1 (người dùng gửi 25/12/2026): cấp 1 V/Hz > 110 % UB/f, 5 s, độc lập; cấp 2 đặc tuyến tự lập, V/Hz > 110 %, V/Hz >> 140 %, tMin 0,5 s, tMax 1000 s; 6 điểm thời gian theo phiếu cũ 7200 / 3600 / 1800 / 900 / 450 / 225 s. Phiếu cũ: báo động 108 % / 5 s, tMax 1800 s, từ 140 % cắt 7 s. Biên bản thử (theo phiếu cũ): cấp 1 69,2 V 5,031 s; cấp 2 87 V 340 s, 89,5 V 7,022 s",
+  p1: 7200, p2: 3600, p3: 1800, p4: 900, p5: 450, p6: 225, tMin: 7, tMax: 1000,
+  nguon: "Bộ cài đặt 24G tổ máy H1 (người dùng gửi 25/12/2026): cấp 1 V/Hz > 110 % UB/f, 5 s, độc lập; cấp 2 đặc tuyến tự lập, V/Hz > 110 %, V/Hz >> 140 %, tMin 0,5 s, tMax 1000 s; từ 140 % (88,91 V ở 50 Hz) cắt sau 7 s theo người dùng xác nhận; 6 điểm thời gian theo phiếu cũ 7200 / 3600 / 1800 / 900 / 450 / 225 s. Phiếu cũ: báo động 108 % / 5 s, tMax 1800 s, từ 140 % cắt 7 s. Biên bản thử (theo phiếu cũ): cấp 1 69,2 V 5,031 s; cấp 2 87 V 340 s, 89,5 V 7,022 s",
 }
 export const TU24 = 15750 / 110 // TU901 (TU9H1) 15750/√3 / 110/√3
 export const F_DM = 50
@@ -37,7 +38,7 @@ export const diem24 = (s: TriSo24): [number, number][] => {
 /** Thời gian cắt cấp 2 (s) ở mức x không đổi; null là không cắt */
 export function tCap2(s: TriSo24, x: number): number | null {
   if (x < s.vLo - 1e-9) return null
-  if (x >= s.vHi - 1e-9) return s.tMin
+  if (x >= s.vHi - 0.01) return s.tMin // sai số 0,01 %: 88,91 V ở 50 Hz là 140 %
   const d = diem24(s), b = (s.vHi - s.vLo) / 5
   const i = Math.min(4, Math.floor((x - s.vLo) / b)), k = (x - d[i][0]) / b
   return Math.min(s.tMax, d[i][1] + (d[i + 1][1] - d[i][1]) * k)
@@ -73,17 +74,17 @@ function noiSuy(K: [number, number][]) {
 
 /* ---------- Tình huống ----------
  * ⑭ Kích từ tăng cao khi chạy không tải (MC 901 mở, f = 50 Hz): áp lên theo hằng số 3 s tới mức chọn rồi giữ.
- * ⑮ Dao động lưới (MC 271, 273, 901 đóng, tổ máy đang phát): điện áp lên và tần số xuống cùng lúc, ba đợt trong 50 s:
+ * ⑮ Dao động lưới (MC 271, 273, 901 đóng, tổ máy đang phát): điện áp lên và tần số xuống cùng lúc, ba đợt trong 55 s:
  *    đợt 1, 2 lên khoảng 118–120 % (báo động rồi trở về), đợt 3 lên tới mức chọn. Độ vượt e; U = 100 + 0,8·e (%), V/Hz = 100 + e, f = 50 × U / (V/Hz).
  * Cấp 1 báo động thì giảm dòng kích từ: AVR tốt → ⑭ áp về 105 % (hằng số 2 s), ⑮ áp giảm 6 % khi đang báo động (hằng số 2 s); AVR không tốt → không giảm.
  * Sau khi FCB mở: áp giảm theo T'd0 = 6 s (giả định như trang 40); ⑮ tổ máy tách lưới, tính f = 50 Hz. Dạng dao động là minh họa. */
 export const SC14 = { tau: 3, tEnd: 1100, ve: 105 }
-export const SC15 = { tg: 50, kU: 0.8, giam: 6, t3: 34 }
+export const SC15 = { tg: 55, kU: 0.8, giam: 6, t3: 34 }
 /* Hai đợt đầu (V/Hz − 100, %): mỗi đợt lên khoảng 118–120 % và giữ quá 5 s nên báo động, AVR giảm kích từ rồi đợt tắt dần → trở về */
 const DOT12 = noiSuy([[0, 0], [1, 8], [2, 4], [3, 14], [4, 12], [5, 18], [7, 17], [9, 19], [11, 17], [13, 18], [14, 11], [15, 4], [16, 1], [17, 3],
   [18, 6], [19, 11], [20, 14], [21, 16], [22, 19], [24, 18], [26, 20], [28, 17], [30, 18], [31, 11], [32, 4], [33, 1], [34, 0]])
 /* Đợt 3: lên tới mức chọn (V/Hz lớn nhất lần 3) rồi tắt dần */
-const DOT3 = noiSuy([[34, 0], [35, 0.15], [36, 0.3], [37, 0.6], [38, 0.9], [38.6, 1], [40, 0.92], [41, 1], [43, 0.9], [45, 0.95], [47, 0.6], [48.5, 0.2], [50, 0]])
+const DOT3 = noiSuy([[34, 0], [35, 0.15], [36, 0.3], [37, 0.6], [38, 0.9], [39, 1], [41, 0.96], [43, 1], [45, 0.97], [47, 1], [49, 0.95], [51, 0.6], [53, 0.2], [55, 0]])
 /** Độ vượt V/Hz (%) của ⑮ trước khi tính tới giảm kích từ; x3 = V/Hz lớn nhất của đợt 3 */
 export const vuot15 = (t: number, x3: number) => (t <= 0 || t >= SC15.tg ? 0 : t < SC15.t3 ? DOT12(t) : (x3 - 100) * DOT3(t))
 /** Tần số (Hz) của ⑮ (để tính trước 81 ở chế độ Tất cả bảo vệ) */

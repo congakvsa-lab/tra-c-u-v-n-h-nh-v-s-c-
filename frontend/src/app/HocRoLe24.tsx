@@ -90,7 +90,7 @@ function DoThi24({ s, yLo, yHi, tMax, fn, fu, troi, xem, lan, onKeo }: {
         {fmt(s.vLo, 0)} %: cấp 1 báo động sau {fmt(s.t1, 0)} s · cấp 2 bắt đầu đếm</text>
       <line x1={L} y1={py(s.vHi)} x2={W - R} y2={py(s.vHi)} stroke="#1D4ED8" strokeWidth={2.2} />
       <text x={W - R - 6} y={py(s.vHi) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="#1D4ED8" stroke="#fff" strokeWidth={3} paintOrder="stroke">
-        Từ {fmt(s.vHi, 0)} %: cấp 2 cắt sau {fmt(s.tMin, 1)} s</text>
+        Từ {fmt(s.vHi, 0)} %: cấp 2 cắt sau {fmt(s.tMin, 0)} s</text>
       <text x={L + 8} y={T + 16} fontSize={12} fontWeight={600} fill="#B91C1C">Vùng tác động</text>
 
       {lan && lan.moc.filter((t) => t <= tCuoi).map((t, i) => <line key={i} x1={px(t)} y1={T} x2={px(t)} y2={LS + 2 * HL + 20} stroke="#94A3B8" strokeDasharray="3 3" />)}
@@ -137,7 +137,7 @@ function DacTuyen24({ s, xNay, acc }: { s: TriSo24; xNay: number | null; acc: nu
       <text transform={`translate(14 ${(T + B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Thời gian cắt (s)</text>
       <line x1={L} y1={py(s.tMax)} x2={W - R} y2={py(s.tMax)} stroke="#94A3B8" strokeDasharray="4 4" />
       <text x={W - R - 4} y={py(s.tMax) - 5} textAnchor="end" fontSize={11} fill="#64748B">tMax {fmt(s.tMax, 0)} s</text>
-      <text x={W - R - 4} y={py(s.tMin) - 5} textAnchor="end" fontSize={11} fill="#64748B">tMin {fmt(s.tMin, 1)} s</text>
+      <text x={W - R - 4} y={py(s.tMin) - 5} textAnchor="end" fontSize={11} fill="#64748B">từ {fmt(s.vHi, 0)} %: {fmt(s.tMin, 0)} s</text>
       {d.map(([x, t], i) => <g key={i}>
         <circle cx={px(x)} cy={py(t)} r={3.5} fill="#fff" stroke="#94A3B8" strokeWidth={1.5} />
         <text x={px(x) + 5} y={py(t) - 5} fontSize={10} fill="#94A3B8">{fmt(t, 0)}</text>
@@ -160,7 +160,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const uDm = uDm24(s24)
   const ref = useRef<M>({
-    dv: "th", sc: null, xCuc: { "14": 130, "15": 145 }, avrTot: false, V: 69.86, F: 50, toc: 1,
+    dv: "th", sc: null, xCuc: { "14": 130, "15": 150 }, avrTot: false, V: 69.86, F: 50, toc: 1,
     dangChay: false, t0: 0, troi: 0, kq: null, events: [], lampsOn: new Set(), ack: false, mo: new Set(),
     locLog: "all", khongTD: false, uSc: 100, tXoa: null, phucHoi: false,
   })
@@ -305,7 +305,8 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
     { ten: `${fmt(s24.a1 - 1, 0)} % · ${fmt(vPct(s24.a1 - 1), 2)} V`, F: 50, V: vPct(s24.a1 - 1), g: "Dưới ngưỡng: không tác động" },
     { ten: `128 % · ${fmt(vPct(128), 2)} V`, F: 50, V: vPct(128), g: `Cấp 2 cắt sau ${ghiTG(tCap2(s24, 128)!)}` },
     { ten: "137 % · 87,00 V", F: 50, V: 87, g: `Cấp 2 cắt sau ${ghiTG(tCap2(s24, vhz(s24, 87, 50))!)} (biên bản theo phiếu cũ đo 340 s)` },
-    { ten: "141 % · 89,50 V", F: 50, V: 89.5, g: `Từ ${fmt(s24.vHi, 0)} %: cấp 2 cắt sau ${fmt(s24.tMin, 1)} s (phiếu cũ 7 s, biên bản đo 7,022 s)` },
+    { ten: `${fmt(s24.vHi, 0)} % · ${fmt(vPct(s24.vHi), 2)} V`, F: 50, V: vPct(s24.vHi), g: `Từ ${fmt(s24.vHi, 0)} %: cấp 2 cắt sau ${fmt(s24.tMin, 0)} s` },
+    { ten: "141 % · 89,50 V", F: 50, V: 89.5, g: `Từ ${fmt(s24.vHi, 0)} %: cấp 2 cắt sau ${fmt(s24.tMin, 0)} s (biên bản đo 7,022 s)` },
     { ten: "Tần số thấp · 63,50 V · 45 Hz", F: 45, V: 63.5, g: "Áp định mức nhưng tần số 45 Hz: V/Hz 111,1 %, báo động và cấp 2 đếm" },
   ]
   const chonDiem = (d: typeof DIEM[number]) => { if (m.dangChay) return; m.F = d.F; m.V = d.V; m.sc = null; lamLai() }
@@ -433,12 +434,12 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                 </button>
                 <label className="flex items-center gap-3 text-[13px]">
                   <span className="w-32 shrink-0 text-muted-foreground">V/Hz đợt 3</span>
-                  <input type="range" min={120} max={150} step={1} value={m.xCuc["15"]} disabled={m.dangChay} className="min-w-0 flex-1 accent-primary"
+                  <input type="range" min={120} max={155} step={1} value={m.xCuc["15"]} disabled={m.dangChay} className="min-w-0 flex-1 accent-primary"
                     onChange={(e) => { m.xCuc["15"] = Number(e.target.value); if (la15) lamLai(); ve() }} />
                   <span className="w-20 shrink-0 text-right font-mono tabular-nums">{fmt(m.xCuc["15"], 0)} %</span>
                 </label>
                 <p className="text-[12px] text-muted-foreground">
-                  Đợt 1 và 2 lên khoảng 120 %: báo động rồi trở về. Đợt 3 lên {fmt(m.xCuc["15"], 0)} % (áp ~{fmt(100 + SC15.kU * (m.xCuc["15"] - 100), 0)} %, tần số ~{fmt(tanSo15(38.6, m.xCuc["15"]), 1)} Hz):{" "}
+                  Đợt 1 và 2 lên khoảng 120 %: báo động rồi trở về. Đợt 3 lên {fmt(m.xCuc["15"], 0)} % (áp ~{fmt(100 + SC15.kU * (m.xCuc["15"] - 100), 0)} %, tần số ~{fmt(tanSo15(39, m.xCuc["15"]), 1)} Hz):{" "}
                   {kq15.tCat != null ? (kq15.boiAi === "24G" ? `vượt ${fmt(s24.vHi, 0)} %, cấp 2 cắt ~${ghiTG(kq15.tCat)}.` : `${kq15.boiAi} cắt trước ~${ghiTG(kq15.tCat)}.`) : `dưới ${fmt(s24.vHi, 0)} %, chỉ báo động, không cắt.`}</p>
               </div>
             </div>
@@ -536,7 +537,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                 AVR đáp ứng tốt thì áp về khoảng {fmt(SC14.ve, 0)} %, cấp 2 trở về; AVR không đáp ứng thì áp giữ nguyên, cấp 2 cắt MC FCB (MC 901 đã mở), tổ máy về không tải, không kích từ, không dừng máy.</p>}
               {la15 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">15. {SU_CO_15}.</b> Không có ngắn mạch, MC 271, 273 và 901 đều đóng, tổ máy đang phát. Điện áp lưới lên và tần số lưới xuống cùng lúc nên tỉ số V/Hz tăng nhanh hơn áp (nét đứt xám là áp U %).
                 Đợt 1 và đợt 2: V/Hz lên khoảng 120 % và giữ quá {fmt(s24.t1, 0)} s nên cấp 1 báo "24G ALARM", AVR giảm kích từ (áp giảm khoảng {fmt(SC15.giam, 0)} %), đợt dao động tắt nên V/Hz về dưới {fmt(s24.vLo, 0)} %: bảo vệ trở về, cấp 2 xóa bộ đếm (ở 120 % phải chờ {fmt(s24.tMax, 0)} s mới cắt).
-                Đợt 3: V/Hz vượt {fmt(s24.vHi, 0)} % thì cấp 2 cắt sau {fmt(s24.tMin, 1)} s: MC 901 và FCB mở, tổ máy về không tải, không kích từ. Dạng dao động là minh họa.</p>}
+                Đợt 3: V/Hz vượt {fmt(s24.vHi, 0)} % thì cấp 2 cắt sau {fmt(s24.tMin, 0)} s: MC 901 và FCB mở, tổ máy về không tải, không kích từ. Dạng dao động là minh họa.</p>}
               {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> Trong lúc ngắn mạch, tần số gần như không đổi còn áp đầu cực sụt (còn khoảng {fmt(apSuCo27(fault.id), 1)} %), nên V/Hz giảm và 24G không khởi động. Sự cố do 87, 21 hoặc bảo vệ đường dây xử lý.</p>}
             </TabsContent>
 
@@ -566,7 +567,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                 <TableBody className="text-[13px]">
                   <TableRow><TableCell>Cấp 1 (độc lập)</TableCell><TableCell className="font-mono">{fmt(s24.a1, 0)} % · {fmt(vPct(s24.a1), 2)} V</TableCell><TableCell className="font-mono">{fmt(s24.t1, 0)} s</TableCell><TableCell>24G ALARM, giảm dòng kích từ</TableCell></TableRow>
                   <TableRow><TableCell>Cấp 2 (đặc tuyến tự lập)</TableCell><TableCell className="font-mono">từ {fmt(s24.vLo, 0)} %</TableCell><TableCell className="font-mono">theo bảng dưới · tối đa {fmt(s24.tMax, 0)} s</TableCell><TableCell>Cắt MC 901, FCB (không dừng máy)</TableCell></TableRow>
-                  <TableRow><TableCell>Cấp 2 cắt nhanh</TableCell><TableCell className="font-mono">từ {fmt(s24.vHi, 0)} % · {fmt(vPct(s24.vHi), 2)} V</TableCell><TableCell className="font-mono">{fmt(s24.tMin, 1)} s</TableCell><TableCell>Cắt MC 901, FCB</TableCell></TableRow>
+                  <TableRow><TableCell>Cấp 2 từ {fmt(s24.vHi, 0)} %</TableCell><TableCell className="font-mono">từ {fmt(s24.vHi, 0)} % · {fmt(vPct(s24.vHi), 2)} V</TableCell><TableCell className="font-mono">{fmt(s24.tMin, 0)} s (phiếu ghi tMin 0,5 s)</TableCell><TableCell>Cắt MC 901, FCB</TableCell></TableRow>
                 </TableBody>
               </Table>
               <Table>
