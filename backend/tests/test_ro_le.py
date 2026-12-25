@@ -361,3 +361,39 @@ def test_sua_tri_so_81_bao_loi(client, bs):
         assert r.status_code == 400, x
         assert chu in r.json()["detail"], (x, r.json())
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+def test_tri_so_24_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    v = d["ts24"]
+    assert (v["a1"], v["t1"], v["vLo"], v["vHi"]) == (110.0, 5.0, 110.0, 140.0)
+    assert (v["x2"], v["x3"], v["x4"], v["x5"]) == (116.0, 122.0, 128.0, 136.0)
+    assert [v[f"p{i}"] for i in range(1, 7)] == [7200.0, 3600.0, 1800.0, 900.0, 450.0, 225.0]
+    assert (v["tMin"], v["tMax"], v["ub"]) == (7.0, 1000.0, 15750.0)
+    assert "24G" in d["nguon24"]
+
+
+def test_sua_tri_so_24(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["ts24"]["tMax"] = 600
+    d["nguon24"] = "  Phiếu 24G mới  "
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["ts24"]["tMax"] == 600.0 and m["nguon24"] == "Phiếu 24G mới"
+    assert m["ts81"]["lF1"] == 48.5 and m["ka"]["pct"] == 70.0
+    d2 = {k: v for k, v in m.items() if k not in ("ts24", "nguon24")}
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    assert client.get("/api/hoc-ro-le/tri-so").json()["ts24"]["tMax"] == 600.0
+
+
+def test_sua_tri_so_24_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("t1", 0, "lớn hơn 0"), ("a1", 95, "cấp 1"), ("x5", 145, "tăng dần"), ("vLo", 100, "tăng dần"),
+                      ("p3", 5000, "giảm dần"), ("tMax", 200000, "giây"), ("ub", 15.75, "bằng V")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["ts24"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc
