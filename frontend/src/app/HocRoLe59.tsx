@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
-import { DD59, LAMPS59, SA_THAI, TU59, dat59, donVi59, ketQua59, mau59, tinh59, type DV59, type DonVi59, type Mau59, type TriSo59 } from "./roLe59"
+import { DD59, HYST59, LAMPS59, T_RESET59, SA_THAI, TU59, dat59, donVi59, ketQua59, mau59, tinh59, type DV59, type DonVi59, type Mau59, type TriSo59 } from "./roLe59"
 import { NutCheDo } from "./HocRoLe21"
 import { SoDo } from "./HocRoLeHinh"
 import { NhanSuKien, hangSuKien } from "./nhanSuKien"
@@ -22,67 +22,110 @@ type Ev = { t: number; src: string; ev: string; cls: Cls; det: string | ((d: Don
 type M = {
   dv: DV59; sc: string | null; avr: boolean; V: number; kieu: "3p" | "1p"
   dangChay: boolean; t0: number; troi: number; cat: boolean; tFcb: number | null; events: Ev[]; lampsOn: Set<string>; ack: boolean; mo: Set<string>
-  locLog: string; vao: number | null; uMax: number; dinh: number; tg: number
+  locLog: string; vao: number | null; duoi: number | null; uMax: number; dinh: number
 }
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC"].includes(e.ev) ? "sc" : e.ev === "MỞ" ? "mc" : "bv"
 const SU_CO_11 = "Dao động điện áp lưới 220 kV"
 
-/* ---------- Đồ thị điện áp theo thời gian (trục đứng % UB, nhãn theo đơn vị đang chọn) ---------- */
-function DoThi59({ s, dv, tMax, ap, luoi, troi, xem, onKeo }: {
+/* ---------- Đồ thị điện áp theo thời gian + hai dải tín hiệu START, TRIP (theo hình nguyên lý của hãng) ---------- */
+type Lan = { st: [number, number][]; tr: [number, number][]; tOn: number[] }
+function DoThi59({ s, dv, tMax, ap, luoi, troi, xem, lan, zoom, onKeo }: {
   s: TriSo59; dv: DonVi59; tMax: number; ap: ((t: number) => number) | null; luoi: { f: (t: number) => number; dinh: number } | null
-  troi: number | null; xem: boolean; onKeo: (pct: number) => void
+  troi: number | null; xem: boolean; lan: Lan | null; zoom: boolean; onKeo: (pct: number) => void
 }) {
-  const W = 640, H = 340, L = 64, R = 14, T = 14, B = 34
-  const ymin = 0, ymax = 160
-  const px = (t: number) => L + (t / tMax) * (W - L - R), py = (u: number) => T + ((ymax - Math.min(ymax, Math.max(ymin, u))) / (ymax - ymin)) * (H - T - B)
+  const W = 640, L = 64, R = 14, T = 14, PB = 290
+  const LS = PB + 34, LT = LS + 50, H = LT + 34 // hai dải tín hiệu: START (cao 22), TRIP (cao 22)
+  const ymin = zoom ? 90 : 0, ymax = zoom ? 145 : 160
+  const vU = zoom ? [90, 100, 110, 120, 130, 140] : [0, 20, 40, 60, 80, 100, 120, 140, 160]
+  const px = (t: number) => L + (t / tMax) * (W - L - R)
+  const py = (u: number) => T + ((ymax - Math.min(ymax, Math.max(ymin, u))) / (ymax - ymin)) * (PB - T)
   const keo = useRef(false)
   const toU = (e: React.PointerEvent<SVGSVGElement>) => {
     const b = e.currentTarget.getBoundingClientRect(); const y = ((e.clientY - b.top) / b.height) * H
-    onKeo(ymax - ((y - T) / (H - T - B)) * (ymax - ymin))
+    if (y <= PB) onKeo(ymax - ((y - T) / (PB - T)) * (ymax - ymin))
   }
-  const buocT = tMax > 5 ? 2 : 0.25
+  const buocT = tMax > 5 ? 1 : 0.25
   const vT: number[] = []; for (let t = 0; t <= tMax + 1e-9; t += buocT) vT.push(Math.round(t * 100) / 100)
   const tCuoi = troi == null ? tMax : Math.min(troi, tMax)
   const duong = (f: (t: number) => number, den: number) => {
-    const n = 200, ds: string[] = []
+    const n = 400, ds: string[] = []
     for (let i = 0; i <= n; i++) { const t = (den * i) / n; ds.push(`${i ? "L" : "M"}${px(t).toFixed(1)} ${py(f(t)).toFixed(1)}`) }
     return ds.join(" ")
   }
-  const yT = py(s.pct)
+  /* bậc tín hiệu: thấp ở đáy dải, cao khi có tín hiệu */
+  const bac = (ds: [number, number][], y: number) => {
+    const lo = y + 22, hi = y, pts = [`M${px(0)} ${lo}`]
+    ds.forEach(([a, b]) => { const xa = px(Math.min(a, tMax)), xb = px(Math.min(b, tMax)); pts.push(`L${xa} ${lo} L${xa} ${hi} L${xb} ${hi} L${xb} ${lo}`) })
+    pts.push(`L${px(tCuoi)} ${lo}`)
+    return pts.join(" ")
+  }
+  const yT = py(s.pct), yH = py(s.pct - HYST59)
+  const moc = lan ? [...lan.tOn, ...lan.tr.map(([a]) => a)] : []
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-white" role="img" aria-label="Điện áp máy phát theo thời gian và ngưỡng bảo vệ 59"
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-white" role="img" aria-label="Điện áp máy phát theo thời gian, ngưỡng bảo vệ 59 và tín hiệu START, TRIP"
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toU(e) }}
       onPointerMove={(e) => { if (keo.current) toU(e) }} onPointerUp={() => { keo.current = false }}>
       <rect x={L} y={T} width={W - L - R} height={Math.max(0, yT - T)} fill="#FEF2F2" />
-      {[0, 20, 40, 60, 80, 100, 120, 140, 160].map((u) => <g key={u}>
+      {vU.map((u) => <g key={u}>
         <line x1={L} y1={py(u)} x2={W - R} y2={py(u)} stroke="#F1F5F9" />
         <text x={L - 6} y={py(u) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fmt(dv.tu(u), 1)}</text>
       </g>)}
       {vT.map((t) => <g key={t}>
-        <line x1={px(t)} y1={T} x2={px(t)} y2={H - B} stroke="#F1F5F9" />
-        <text x={px(t)} y={H - B + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 2 : 0)}</text>
+        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="#F1F5F9" />
+        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 2 : 0)}</text>
       </g>)}
-      <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke="#94A3B8" />
-      <line x1={L} y1={T} x2={L} y2={H - B} stroke="#94A3B8" />
-      <text x={W - R} y={H - 4} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
-      <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Điện áp ({dv.ten})</text>
+      <line x1={L} y1={PB} x2={W - R} y2={PB} stroke="#94A3B8" />
+      <line x1={L} y1={T} x2={L} y2={PB} stroke="#94A3B8" />
+      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
+      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Điện áp ({dv.ten})</text>
 
-      {/* Ngưỡng 59 */}
-      <line x1={L} y1={yT} x2={W - R} y2={yT} stroke="#1D4ED8" strokeWidth={3} />
+      {/* Ngưỡng 59 và mức trở về (hysteresis) */}
+      <line x1={L} y1={yT} x2={W - R} y2={yT} stroke="#1D4ED8" strokeWidth={2.5} />
+      <line x1={L} y1={yH} x2={W - R} y2={yH} stroke="#1D4ED8" strokeWidth={1} strokeDasharray="3 3" />
       <text x={W - R - 6} y={yT - 8} textAnchor="end" fontSize={12} fontWeight={600} fill="#1D4ED8" stroke="#fff" strokeWidth={3} paintOrder="stroke">
-        Ngưỡng 59: {fmt(s.pct, 0)} % UB = {dv.U(s.pct)} · cắt sau {fmt(s.t, 1)} s</text>
-      <text x={L + 8} y={T + 16} fontSize={12} fontWeight={600} fill="#B91C1C">Vùng tác động</text>
-      <line x1={L} y1={py(100)} x2={W - R} y2={py(100)} stroke="#CBD5E1" strokeDasharray="4 4" />
-      <text x={L + 8} y={py(100) + 14} fontSize={11} fill="#64748B">Định mức 100 %</text>
+        U1&gt; {fmt(s.pct, 0)} % UB = {dv.U(s.pct)} · t1 = {fmt(s.t, 1)} s</text>
+      {zoom && <text x={W - R - 6} y={yH + 14} textAnchor="end" fontSize={11} fill="#1D4ED8" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+        mức trở về {fmt(s.pct - HYST59, 1)} % (hysteresis {fmt(HYST59, 1)} %)</text>}
+      <text x={W - R - 6} y={T + 16} textAnchor="end" fontSize={12} fontWeight={600} fill="#B91C1C">Vùng tác động</text>
+      {py(100) < PB - 4 && <>
+        <line x1={L} y1={py(100)} x2={W - R} y2={py(100)} stroke="#CBD5E1" strokeDasharray="4 4" />
+        <text x={L + 8} y={py(100) + 14} fontSize={11} fill="#64748B">Định mức 100 %</text></>}
+
+      {/* Mốc START, TRIP: nét đứt dọc xuyên qua đồ thị và hai dải tín hiệu */}
+      {moc.filter((t) => t <= tCuoi).map((t, i) => <line key={i} x1={px(t)} y1={T} x2={px(t)} y2={LT + 22} stroke="#94A3B8" strokeDasharray="3 3" />)}
 
       {/* Áp lưới 220 kV (chỉ tình huống ⑪): cùng thang % định mức, nét đứt xám */}
       {luoi && <>
-        <path d={duong(luoi.f, tCuoi)} fill="none" stroke="#94A3B8" strokeWidth={2} strokeDasharray="6 4" />
-        <text x={px(DD59.chuKy / 2)} y={py(luoi.dinh) - 8} textAnchor="middle" fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">Áp lưới {fmt(luoi.dinh, 0)} %</text>
+        <path d={duong(luoi.f, tCuoi)} fill="none" stroke="#94A3B8" strokeWidth={1.8} strokeDasharray="6 4" />
+        {tCuoi > DD59.tDinh && <text x={px(DD59.tDinh)} y={py(luoi.dinh) - 6} textAnchor="middle" fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">Áp lưới {fmt(luoi.dinh, 0)} %</text>}
       </>}
       {ap && <path d={duong(ap, tCuoi)} fill="none" stroke="#C2410C" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />}
-      {ap && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(ap(t))} r={7} fill="#F59E0B" stroke="#A16207" strokeWidth={2} /> })()}
+      {ap && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(ap(t))} r={6} fill="#F59E0B" stroke="#A16207" strokeWidth={2} /> })()}
+
+      {/* Hai dải tín hiệu */}
+      <text x={L - 6} y={LS + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="#A16207">START</text>
+      <text x={L - 6} y={LT + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="#B91C1C">TRIP</text>
+      <line x1={L} y1={LS + 22} x2={W - R} y2={LS + 22} stroke="#E2E8F0" />
+      <line x1={L} y1={LT + 22} x2={W - R} y2={LT + 22} stroke="#E2E8F0" />
+      {lan && troi != null && <>
+        <path d={bac(lan.st, LS)} fill="none" stroke="#D97706" strokeWidth={2} />
+        <path d={bac(lan.tr, LT)} fill="none" stroke="#DC2626" strokeWidth={2} />
+        {/* t1: từ lúc START (lần dẫn tới cắt) tới TRIP */}
+        {lan.tr.map(([a], i) => {
+          const b0 = [...lan.st].reverse().find(([x]) => x <= a + 1e-6)?.[0]
+          if (b0 == null) return null
+          const y = LT - 12
+          return <g key={i}>
+            <line x1={px(b0) + 2} y1={y} x2={px(a) - 2} y2={y} stroke="#475569" strokeDasharray="2 2" markerEnd="url(#mt59)" markerStart="url(#md59)" />
+            <text x={px(a) + 8} y={y + 4} fontSize={11} fill="#334155" stroke="#fff" strokeWidth={3} paintOrder="stroke">t1 = {fmt(s.t, 1)} s</text>
+          </g>
+        })}
+      </>}
+      <defs>
+        <marker id="mt59" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#475569" /></marker>
+        <marker id="md59" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" fill="#475569" /></marker>
+      </defs>
     </svg>
   )
 }
@@ -95,7 +138,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
   const c = tinh59(s59)
   const ref = useRef<M>({
     dv: "th", sc: null, avr: false, V: 82.56, kieu: "3p", dangChay: false, t0: 0, troi: 0, cat: false, tFcb: null,
-    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", vao: null, uMax: 0, dinh: 140, tg: 10,
+    events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", vao: null, duoi: null, uMax: 0, dinh: 140,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -108,7 +151,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
   const S87 = { g: ts.g, t: ts.t }
   const fault = FAULTS.find((f) => f.id === m.sc) ?? null
 
-  const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = false; m.dangChay = false; m.vao = null; m.tFcb = null; m.troi = 0; m.uMax = 0 }
+  const moi = () => { dungPhat(); m.events = []; m.lampsOn = new Set(); m.ack = false; m.mo = new Set(); m.cat = false; m.dangChay = false; m.vao = null; m.duoi = null; m.tFcb = null; m.troi = 0; m.uMax = 0 }
   const ghi = (src: string, ev: string, cls: Cls, det: Ev["det"], t?: number) => { m.events.push({ t: t ?? (m.events.length ? m.events[m.events.length - 1].t + 1 : 0), src, ev, cls, det }); ve() }
   const henLuc = (ms: number, f: () => void) => { const id = DH.hen(() => { f(); ve() }, ms); hen.current.push(id); return id }
   const bayGio = () => DH.bayGio() - m.t0
@@ -124,30 +167,36 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
       m.mo.add("FCB"); m.tFcb = bayGio() / 1000
       ghi(TENMC.FCB, "MỞ", "green", "MC FCB đã mở: mất kích từ, điện áp máy phát giảm dần", bayGio())
       ghi("Tổ máy", "SHUT DOWN", "red", "Lệnh dừng tổ máy (ELECTRIC TRIP): đóng cánh hướng, tổ máy dừng", bayGio())
-      if (!m.sc) { henLuc(5, () => ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm áp", bayGio())); m.dangChay = false; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
+      if (!m.sc) { henLuc(5, () => { ghi("Hợp bộ thí nghiệm", "NGỪNG BƠM", "blue", "Nhận tín hiệu cắt, hợp bộ tự ngừng bơm áp", bayGio()); ghi("59", "TRỞ VỀ", "green", "Hết áp bơm: START và TRIP trở về", bayGio()); m.vao = null }); m.dangChay = false; if (dongHo.current) { DH.huy(dongHo.current); dongHo.current = null } }
     })
   }
-  /* Theo dõi điện áp: vượt ngưỡng thì khởi động và hẹn cắt, xuống dưới trước khi hết giờ thì trở về */
+  /* Theo dõi điện áp: vượt ngưỡng thì khởi động (START) và hẹn cắt; xuống dưới mức trở về (ngưỡng − hysteresis) liền tReset1 thì trở về.
+     Sau khi cắt, áp giảm thì START và TRIP cùng trở về (như hình nguyên lý của hãng). */
   const xet = (u: number) => {
-    if (m.cat) return
-    const trong = u >= s59.pct
-    if (trong && m.vao == null) {
-      m.vao = bayGio()
-      ghi("59", "KHỞI ĐỘNG", "amber", (d) => `Điện áp ${d.U(u)} (${fmt(u, 1)} %) vượt ngưỡng ${d.U(s59.pct)}, bắt đầu đếm ${fmt(s59.t, 1)} s`, m.vao)
+    const t = bayGio()
+    if (m.vao == null) {
+      if (m.cat || u < s59.pct) return
+      m.vao = t; m.duoi = null
+      ghi("59", "KHỞI ĐỘNG", "amber", (d) => `START: điện áp ${d.U(u)} (${fmt(u, 1)} %) vượt ngưỡng ${d.U(s59.pct)}, bắt đầu đếm t1 = ${fmt(s59.t, 1)} s`, t)
       henCat.current = henLuc(s59.t * 1000, () => { if (m.vao != null) cat59() })
-    } else if (!trong && m.vao != null) {
-      DH.huy(henCat.current); henCat.current = null
-      ghi("59", "TRỞ VỀ", "green", `Điện áp xuống dưới ngưỡng trước ${fmt(s59.t, 1)} s`, bayGio()); m.vao = null
+      return
     }
+    if (u >= s59.pct - HYST59) { m.duoi = null; return }
+    if (m.duoi == null) { m.duoi = t; return }
+    if (t - m.duoi < T_RESET59 * 1000) return
+    if (!m.cat) { DH.huy(henCat.current); henCat.current = null }
+    ghi("59", "TRỞ VỀ", "green", m.cat ? "Điện áp đã giảm dưới mức trở về: START và TRIP trở về"
+      : (d) => `Điện áp xuống dưới mức trở về ${d.U(s59.pct - HYST59)} (ngưỡng − ${fmt(HYST59, 1)} %) quá tReset1 ${fmt(T_RESET59 * 1000, 0)} ms, chưa hết t1: START trở về`, t)
+    m.vao = null; m.duoi = null
   }
 
   /* Tình huống ⑪: dao động điện áp lưới, MC 271, 273, 901 đều đóng, không ngắn mạch; t = 0 lúc bắt đầu dao động */
-  const mm: Mau59 = mau59(m.dinh, m.tg, m.avr)
+  const mm: Mau59 = mau59(m.dinh, m.avr)
   const chon11 = () => {
     moi(); m.sc = "11"; m.t0 = DH.bayGio(); m.dangChay = true
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_11}: áp lưới dao động 100–${fmt(m.dinh, 0)} % trong ${fmt(m.tg, 1)} s, tổ máy đang phát 170 MW, MC 271, 273, 901 đều đóng · ${m.avr ? "AVR đáp ứng tốt" : `AVR đáp ứng không tốt (kích từ giữ ${fmt(SA_THAI.ifTai, 1)} A)`}` + (tatCa ? "" : " (chỉ xét 59)"), 0)
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_11}: áp lưới dao động không đều tới ${fmt(m.dinh, 0)} % trong ${fmt(DD59.tg, 0)} s, tổ máy đang phát 170 MW, MC 271, 273, 901 đều đóng · ${m.avr ? "AVR đáp ứng tốt" : `AVR đáp ứng không tốt (kích từ giữ ${fmt(SA_THAI.ifTai, 1)} A)`}` + (tatCa ? "" : " (chỉ xét 59)"), 0)
     if (tatCa) ghi("87, 21, 40, 46, 32, 78", "KHÔNG TÁC ĐỘNG", "grey", "Không có ngắn mạch, không mất kích từ, không mất đồng bộ: chỉ điện áp thay đổi", 5)
-    const ham = mau59(m.dinh, m.tg, m.avr)
+    const ham = mau59(m.dinh, m.avr)
     dongHo.current = DH.lap(() => {
       const t = bayGio() / 1000
       m.troi = t
@@ -228,7 +277,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
 
   const la11 = m.sc === "11"
   const kq = ketQua59(s59, mm)
-  const kq0 = ketQua59(s59, mau59(m.dinh, m.tg, false)), kq1 = ketQua59(s59, mau59(m.dinh, m.tg, true))
+  const kq0 = ketQua59(s59, mau59(m.dinh, false)), kq1 = ketQua59(s59, mau59(m.dinh, true))
   const xemTruoc = !m.dangChay && !m.sc && !m.events.length
   const tMax = la11 ? mm.tEnd : 2
   const vBom = m.cat && m.tFcb != null ? null : m.V
@@ -238,6 +287,20 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
   const uNay = apVe && troi != null ? apVe(Math.min(troi, tMax)) : !fault && !la11 ? pctBom() : null
   const demVao = m.vao != null && m.dangChay ? (bayGio() - m.vao) / 1000 : m.cat && m.vao != null ? s59.t : null
   const coDen = m.lampsOn.size > 0
+  /* Dải START, TRIP lấy từ nhật ký của 59 */
+  const lan: Lan = (() => {
+    const st: [number, number][] = [], tr: [number, number][] = [], tOn: number[] = []
+    let a: number | null = null, b: number | null = null
+    for (const e of m.events) {
+      if (e.src !== "59") continue
+      if (e.ev === "KHỞI ĐỘNG") { a = e.t / 1000; tOn.push(a) }
+      else if (e.ev === "CẮT") b = e.t / 1000
+      else if (e.ev === "TRỞ VỀ") { if (a != null) st.push([a, e.t / 1000]); if (b != null) tr.push([b, e.t / 1000]); a = b = null }
+    }
+    const den = (m.troi ?? 0)
+    if (a != null) st.push([a, den]); if (b != null) tr.push([b, den])
+    return { st, tr, tOn }
+  })()
   const dong = fault ? { tt: { v: fault.n[0], len: true }, bom: false } : null
 
   return (
@@ -289,12 +352,12 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                     ? <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">59 cắt ~{fmt(kq.tCat, 1)} s</span>
                     : <span className="rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">59 không cắt</span>}
                 </button>
-                {([["dinh", "Áp lưới lớn nhất", 100, 140, 1, "%"], ["tg", "Thời gian dao động", DD59.chuKy, 10, DD59.chuKy, "s"]] as const).map(([k, t, lo, hi, st, dvi]) => (
+                {([["dinh", "Áp lưới lớn nhất", 100, 140, 1, "%"]] as const).map(([k, t, lo, hi, st, dvi]) => (
                   <label key={k} className="flex items-center gap-3 text-[13px]">
                     <span className="w-32 shrink-0 text-muted-foreground">{t}</span>
                     <input type="range" min={lo} max={hi} step={st} value={m[k]} disabled={m.dangChay} className="min-w-0 flex-1 accent-primary"
                       onChange={(e) => { m[k] = Number(e.target.value); if (la11) lamLai(); ve() }} />
-                    <span className="w-14 shrink-0 text-right font-mono tabular-nums">{fmt(m[k], k === "tg" ? 1 : 0)} {dvi}</span>
+                    <span className="w-14 shrink-0 text-right font-mono tabular-nums">{fmt(m[k], 0)} {dvi}</span>
                   </label>
                 ))}
                 <div className="flex items-center gap-3 text-[13px]">
@@ -331,7 +394,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                 {uNay != null && <span className="tabular-nums">U <span className="font-mono">{dv.U(uNay)}</span> · <span className="font-mono">{fmt(uNay, 1)} %</span>
                   {la11 && <> · áp lưới <span className="font-mono">{fmt(mm.luoi(m.troi), 1)} %</span> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>}
               </div>
-              <DoThi59 s={s59} dv={dv} tMax={tMax} ap={apVe} luoi={la11 ? { f: mm.luoi, dinh: m.dinh } : null} troi={troi} xem={xemTruoc}
+              <DoThi59 s={s59} dv={dv} tMax={tMax} ap={apVe} luoi={la11 ? { f: mm.luoi, dinh: m.dinh } : null} troi={troi} xem={xemTruoc} lan={apVe && troi != null ? lan : null} zoom={la11}
                 onKeo={(pct) => { if (m.dangChay || la11) return; m.sc = null; m.V = Math.round(((pct * c.uDm) / 100) * 100) / 100; lamLai() }} />
 
               <section className="space-y-3 rounded-lg border p-3">
@@ -377,12 +440,12 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                   </div>
                 )}
               </section>
-              {la11 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">11. {SU_CO_11}.</b> Không có ngắn mạch, MC 271, 273 và 901 đều đóng, tổ máy đang phát 170 MW. Áp lưới 220 kV (nét đứt xám) dao động giữa 100 % và {fmt(m.dinh, 0)} % trong {fmt(m.tg, 1)} s.
+              {la11 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">11. {SU_CO_11}.</b> Không có ngắn mạch, MC 271, 273 và 901 đều đóng, tổ máy đang phát 170 MW. Áp lưới 220 kV (nét đứt xám) dao động không đều, lên cao nhất {fmt(m.dinh, 0)} %, trong {fmt(DD59.tg, 0)} s.
                 Máy phát nối thẳng với lưới qua T1 nên áp đầu cực (màu cam) bám theo áp lưới: theo hai biên bản thử ngắn mạch, áp lưới tăng 10 % thì áp đầu cực tăng khoảng {fmt(DD59.k * 10, 1)} % nếu kích từ không đổi.{" "}
                 {m.avr
                   ? `AVR đáp ứng tốt giảm kích từ (máy phát nhận công suất phản kháng từ lưới), áp đầu cực chỉ lên ${fmt(kq1.uMax, 1)} %${kq1.tCat != null ? `, vẫn vượt ngưỡng đủ ${fmt(s59.t, 1)} s nên 59 cắt` : `, dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt`}.`
-                  : `AVR đáp ứng không tốt, kích từ giữ nguyên ${fmt(SA_THAI.ifTai, 1)} A: áp đầu cực lên ${fmt(kq0.uMax, 1)} %. ` + (kq0.tCat != null ? `Áp nằm trên ${fmt(s59.pct, 0)} % liền ${fmt(s59.t, 1)} s nên 59 cắt MC 901, FCB và dừng tổ máy.` : kq0.kd ? `Mỗi lần áp lên quá ${fmt(s59.pct, 0)} % thì 59 khởi động, nhưng chưa đủ ${fmt(s59.t, 1)} s áp đã xuống nên trở về; 59 không cắt.` : `Vẫn dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt.`)}
-                {" "}Chu kỳ dao động {fmt(DD59.chuKy, 1)} s và tốc độ đáp ứng của AVR là giả định để minh họa.</p>}
+                  : `AVR đáp ứng không tốt, kích từ giữ nguyên ${fmt(SA_THAI.ifTai, 1)} A: áp đầu cực lên ${fmt(kq0.uMax, 1)} %. ` + (kq0.tCat != null ? `Lần vượt đầu áp sớm xuống dưới mức trở về nên START trở về; lần sau áp chỉ hơi chùng xuống nhưng vẫn trên mức trở về nên START giữ nguyên, đủ t1 = ${fmt(s59.t, 1)} s thì TRIP: cắt MC 901, FCB và dừng tổ máy.` : kq0.kd ? `Mỗi lần áp lên quá ${fmt(s59.pct, 0)} % thì 59 khởi động (START), nhưng chưa đủ t1 = ${fmt(s59.t, 1)} s áp đã xuống dưới mức trở về nên START trở về; 59 không cắt.` : `Vẫn dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt.`)}
+                {" "}Dạng dao động, tốc độ đáp ứng của AVR, mức trở về {fmt(HYST59, 1)} % và tReset1 {fmt(T_RESET59 * 1000, 0)} ms (mặc định của hãng) là giả định để minh họa.</p>}
               {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> 59 lấy áp ở TU901 (TU9H1). Khi ngắn mạch điện áp sụt xuống nên 59 không tác động; ngắn mạch do 87, 21 và bảo vệ đường dây xử lý.</p>}
             </TabsContent>
 

@@ -51,24 +51,33 @@ export const LAMPS59: { k: string; t: string; amber?: boolean }[] = [
 /* Số thử sa thải phụ tải (chỉ để tham khảo ở thẻ Trị số) và thử ngắn mạch máy phát */
 export const SA_THAI = { nMax: 150.7, uMax: 107.7, ifTai: 995.7, ifSc: 687, ifScMba: 779, xd: 0.8606 }
 
+/* Mức trở về (hysteresis) và thời gian trở về tReset1: theo mặc định của REG670 (giả định, chưa có trong phiếu chỉnh định) */
+export const HYST59 = 0.5 // % UB
+export const T_RESET59 = 0.025 // s
+
 /* ---------- Tình huống ⑪ dao động điện áp lưới 220 kV (MC 271, 273, 901 đều đóng, không ngắn mạch) ----------
- * Áp lưới dao động giữa 100 % và mức lớn nhất, chu kỳ 2,5 s, trong thời gian chọn, rồi về 100 %.
+ * Áp lưới dao động không đều trong 10 s giữa 100 % và mức lớn nhất (dạng dựng theo hình nguyên lý của hãng), rồi về 100 %.
  * Áp đầu cực ≈ 11,8 % × kích từ + 88,2 % × áp lưới: tỉ lệ lấy từ hai biên bản thử ngắn mạch
  * (điện kháng T1 ≈ 0,8606 × (779 − 687)/687 ≈ 0,115 so với Xd 0,8606 → 0,115/(0,8606 + 0,115) ≈ 11,8 %).
  * AVR đáp ứng không tốt: kích từ giữ nguyên (995,7 A). AVR đáp ứng tốt: giảm kích từ để giữ áp đầu cực,
  * tới giới hạn thiếu kích từ 40 %, hằng số thời gian 0,4 s (giả định). */
-export const DD59 = { chuKy: 2.5, k: 0.882, eMin: 0.4, tau: 0.4, buoc: 0.005, sau: 3 }
-export function apLuoi59(t: number, dinh: number, tg: number) {
-  if (t <= 0 || t >= tg) return 100
-  return 100 + (dinh - 100) * (1 - Math.cos((2 * Math.PI * t) / DD59.chuKy)) / 2
+export const DD59 = { tg: 10, k: 0.882, eMin: 0.4, tau: 0.4, buoc: 0.005, sau: 3, tDinh: 1.3 }
+// Các điểm mốc của dao động: [giây, phần của (mức lớn nhất − 100 %)]
+const MOC: [number, number][] = [[0, 0], [0.6, 0.05], [1.3, 1], [1.75, 0.55], [2.3, 0.97], [2.65, 0.88], [3.0, 0.95], [3.6, 0.4], [4.4, 0.75],
+  [5.2, 0.3], [6.0, 0.6], [6.8, 0.2], [7.6, 0.45], [8.5, 0.1], [9.3, 0.2], [10, 0]]
+export function apLuoi59(t: number, dinh: number) {
+  if (t <= 0 || t >= DD59.tg) return 100
+  let i = 0; while (MOC[i + 1][0] < t) i++
+  const [t0, f0] = MOC[i], [t1, f1] = MOC[i + 1], x = (t - t0) / (t1 - t0)
+  return 100 + (dinh - 100) * (f0 + ((f1 - f0) * (1 - Math.cos(Math.PI * x))) / 2)
 }
 /** Bảng áp lưới, áp đầu cực (% UB) mỗi 5 ms, từ 0 tới hết dao động + 3 s */
-export function mau59(dinh: number, tg: number, avr: boolean) {
-  const { k, eMin, tau, buoc, sau } = DD59
+export function mau59(dinh: number, avr: boolean) {
+  const { k, eMin, tau, buoc, sau, tg } = DD59
   const n = Math.ceil((tg + sau) / buoc), ug: number[] = [], ut: number[] = []
   let e = 1
   for (let i = 0; i <= n; i++) {
-    const u = apLuoi59(i * buoc, dinh, tg)
+    const u = apLuoi59(i * buoc, dinh)
     if (avr) { const eT = Math.max(eMin, Math.min(1.2, (100 - k * u) / (100 * (1 - k)))); e += ((eT - e) * buoc) / tau }
     ug.push(u); ut.push(100 * (1 - k) * e + k * u)
   }
@@ -76,13 +85,14 @@ export function mau59(dinh: number, tg: number, avr: boolean) {
   return { tEnd: tg + sau, luoi: (t: number) => lay(ug, t), dau: (t: number) => lay(ut, t) }
 }
 export type Mau59 = ReturnType<typeof mau59>
-/** Kết quả ⑪ tính trước: số lần khởi động, lúc cắt (s) hoặc null, áp đầu cực lớn nhất */
+/** Kết quả ⑪ tính trước (có mức trở về và tReset1): số lần khởi động, lúc cắt (s) hoặc null, áp đầu cực lớn nhất */
 export function ketQua59(s: TriSo59, mm: Mau59) {
-  let vao: number | null = null, kd = 0, uMax = 0
+  let tOn: number | null = null, duoi: number | null = null, kd = 0, uMax = 0
   for (let t = 0; t <= mm.tEnd; t += DD59.buoc) {
     const u = mm.dau(t); uMax = Math.max(uMax, u)
-    if (u >= s.pct) { if (vao == null) { vao = t; kd++ } else if (t - vao >= s.t - 1e-9) return { kd, tCat: Math.round(t * 100) / 100, uMax } }
-    else vao = null
+    if (tOn == null) { if (u >= s.pct) { tOn = t; kd++; duoi = null } continue }
+    if (t - tOn >= s.t - 1e-9) return { kd, tCat: Math.round(t * 100) / 100, uMax }
+    if (u < s.pct - HYST59) { if (duoi == null) duoi = t; else if (t - duoi >= T_RESET59 - 1e-9) { tOn = null; duoi = null } } else duoi = null
   }
   return { kd, tCat: null as number | null, uMax }
 }
