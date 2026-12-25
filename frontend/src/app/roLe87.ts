@@ -92,7 +92,7 @@ export const BV: { id: string; ten: string; ngan?: string; moTa: string; co: boo
   { id: "46", ten: "46", moTa: "Dòng thứ tự nghịch", co: true },
   // 59 (GĐ21): đang ở bước duyệt
   { id: "59", ten: "59", moTa: "Quá điện áp", co: true },
-  { id: "27", ten: "27", moTa: "Kém điện áp", co: true }, // 27 (GĐ22): bản xem thử, chờ duyệt
+  { id: "27", ten: "27", moTa: "Kém điện áp", co: true }, // 27 (GĐ22)
 ]
 
 export const LAMPS: { k: string; t: string; on: (k: KQ3) => boolean; amber?: boolean }[] = [

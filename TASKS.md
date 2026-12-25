@@ -115,3 +115,8 @@
 - [ ] Lưu trị số 59 cùng trị số rơ le, kiểm tra hợp lệ, sửa cần PIN, test (F89)
 - [ ] Trang 59 lấy trị số thật từ máy chủ; Biên soạn → Rơ le thêm phần 59 (F85–F89)
 - [ ] Build, chạy thử, đối chiếu C113–C117
+
+## GĐ22. Bảo vệ kém điện áp 27 (Đồng Nai 4) — chưa làm
+- [ ] Lưu trị số 27 (UB, ngưỡng, thời gian, mức khóa, IntBlkStVal1, tBlkUV1, nguồn) cùng trị số rơ le, kiểm tra hợp lệ, test (F96)
+- [ ] Trang 27 lấy trị số thật; Biên soạn → Rơ le thêm phần 27 (F90–F96)
+- [ ] Build, chạy thử, đối chiếu C118–C122
