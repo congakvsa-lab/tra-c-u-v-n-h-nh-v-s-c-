@@ -366,20 +366,20 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                       className="rounded-full border px-2.5 py-1 hover:bg-muted disabled:opacity-50">Vùng {d.vung} · {d.goc > 0 ? "+" : ""}{d.goc}°</button>
                   ))}
                 </div>
-                <div className="flex flex-wrap items-end gap-3 text-[14px]">
+                <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] items-end gap-2 text-[14px]">
                   {([["I", "Dòng", "A"], ["U", "Áp", "V"], ["goc", "Góc U so với I", "°"]] as const).map(([k, t, dvi]) => (
-                    <label key={k} className="space-y-1">
+                    <label key={k} className="min-w-0 space-y-1">
                       <span className="block text-[13px] text-muted-foreground">{t}</span>
-                      <InputGroup className="h-9 w-[120px]">
+                      <InputGroup className="h-9 w-full">
                         <InputGroupInput key={k + m[k]} inputMode="decimal" disabled={m.dangBom} defaultValue={k === "goc" ? String(m[k]) : fmt(m[k], 2)} className="text-right font-mono tabular-nums"
                           onBlur={(e) => nhap(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") nhap(k, (e.target as HTMLInputElement).value) }} />
                         <InputGroupAddon align="inline-end" className="text-[12px]">{dvi}</InputGroupAddon>
                       </InputGroup>
                     </label>
                   ))}
-                  <div className="ml-auto flex gap-2">
+                  <div className="flex gap-2">
                     {m.dangBom && m.fault && <Button size="sm" variant="outline" onClick={thoi}>Xóa sự cố</Button>}
-                    <NutBom size="sm" dang={m.dangBom && !m.fault} disabled={m.dangBom || m.I <= 0} onBom={bom} onDung={thoi} />
+                    <NutBom className="h-9" dang={m.dangBom && !m.fault} disabled={m.dangBom || m.I <= 0} onBom={bom} onDung={thoi} />
                   </div>
                 </div>
                 {(() => {
