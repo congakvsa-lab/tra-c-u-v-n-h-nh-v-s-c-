@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
-import { E59, LAMPS59, SA_THAI, TU59, T_TACH, ap11, dat59, donVi59, tinh59, tocDo11, tVuot59, type DV59, type DonVi59, type TriSo59 } from "./roLe59"
+import { AP_NGAN_MACH, E59, I_NGAN_MACH, LAMPS59, SA_THAI, TU59, T_TACH, XT59, ap11, dat59, donVi59, tinh59, tocDo11, tVuot59, type DV59, type DonVi59, type TriSo59 } from "./roLe59"
 import { NutCheDo } from "./HocRoLe21"
 import { SoDo } from "./HocRoLeHinh"
 import { NhanSuKien, hangSuKien } from "./nhanSuKien"
@@ -147,7 +147,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
     if (avr != null) m.avr = avr
     moi(); m.sc = "11"; m.t0 = DH.bayGio(); m.dangChay = true
     ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_11} khi tổ máy đang phát 170 MW · ${m.avr ? "AVR đáp ứng tốt" : `AVR đáp ứng không tốt (kích từ giữ ${fmt(SA_THAI.ifTai, 1)} A)`}` + (tatCa ? "" : " (chỉ xét 59)"), 0)
-    ghi("59", "KHÔNG TÁC ĐỘNG", "grey", "Trong lúc ngắn mạch điện áp đầu cực sụt xuống, 59 chưa khởi động", 5)
+    ghi("59", "KHÔNG TÁC ĐỘNG", "grey", `Trong lúc ngắn mạch điện áp đầu cực sụt còn khoảng ${fmt(AP_NGAN_MACH, 0)} %, 59 không khởi động`, 5)
     if (tatCa) ghi("87, 21, 40, 46, 32, 78", "KHÔNG TÁC ĐỘNG", "grey", "Sự cố ngoài vùng bảo vệ tổ máy và được bảo vệ đường dây cắt nhanh", 6)
     henLuc(100, () => ghi("BV đường dây", "CẮT", "red", "Cắt sự cố đường dây: lệnh cắt MC 271 và MC 273 (thời gian minh họa)", 100))
     henLuc(T_TACH * 1000, () => {
@@ -385,7 +385,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                   </div>
                 )}
               </section>
-              {la11 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">11. Sự cố ngoài đường dây 220 kV.</b> Ngắn mạch trên đường dây: trong {fmt(T_TACH, 3)} s đầu áp đầu cực sụt xuống; bảo vệ đường dây cắt MC 271 và 273, tổ máy đang phát 170 MW bị tách khỏi lưới (giống thử sa thải phụ tải). Tua bin còn nước nên tổ máy tăng tốc (đường nét đứt xám, đỉnh {fmt(SA_THAI.nMax, 1)} % sau khoảng {SA_THAI.tN} s theo biên bản), điện áp tăng theo tốc độ và kích từ.{" "}
+              {la11 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">11. Sự cố ngoài đường dây 220 kV.</b> Ngắn mạch trên đường dây gần trạm: trong {fmt(T_TACH, 3)} s đầu áp đầu cực sụt còn khoảng {fmt(AP_NGAN_MACH, 0)} % (tính từ thử ngắn mạch); bảo vệ đường dây cắt MC 271 và 273, tổ máy đang phát 170 MW bị tách khỏi lưới (giống thử sa thải phụ tải). Tua bin còn nước nên tổ máy tăng tốc (đường nét đứt xám, đỉnh {fmt(SA_THAI.nMax, 1)} % sau khoảng {SA_THAI.tN} s theo biên bản), điện áp tăng theo tốc độ và kích từ.{" "}
                 {m.avr
                   ? `AVR đáp ứng tốt giảm kích từ ngay, áp chỉ lên ${fmt(SA_THAI.uMax, 1)} % (16,96 kV, số đo khi thử sa thải) rồi về định mức, dưới ngưỡng ${fmt(s59.pct, 0)} % nên 59 không cắt; tổ máy chạy không tải, MC 901 vẫn đóng.`
                   : `AVR đáp ứng không tốt, kích từ giữ nguyên ${fmt(SA_THAI.ifTai, 1)} A: theo thử ngắn mạch, kích từ không tải khoảng ${fmt(SA_THAI.ifSc / SA_THAI.xd, 0)} A, nên sức điện động khoảng ${fmt(E59.dong * 100, 0)} % và nhân thêm với tốc độ; áp vượt ${fmt(s59.pct, 0)} % sau khoảng ${tv0 != null ? fmt(tv0, 1) : "–"} s, 59 giữ đủ ${fmt(s59.t, 1)} s thì cắt MC 901, FCB và dừng máy.`}
@@ -429,6 +429,8 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
                 Mô phỏng lấy thời gian theo cài đặt {fmt(s59.t, 1)} s; biên bản đo 0,536–0,54 s.
                 Tình huống ⑪ AVR đáp ứng không tốt: thử ngắn mạch máy phát cần {SA_THAI.ifSc} A kích từ cho dòng định mức 7331 A, Xd = {fmt(SA_THAI.xd, 4)} → kích từ không tải khoảng {fmt(SA_THAI.ifSc / SA_THAI.xd, 0)} A;
                 giữ {fmt(SA_THAI.ifTai, 1)} A thì sức điện động khoảng {fmt(E59.dong * 100, 0)} %; áp = sức điện động × tốc độ (bỏ qua bão hòa, T'd0 giả định {SA_THAI.td0} s).
+                Áp lúc ngắn mạch đường dây gần trạm: hai biên bản thử ngắn mạch (26/03/2012) cần 687 A kích từ cho dòng định mức khi ngắn mạch đầu cực máy phát và 779 A khi ngắn mạch phía 220 kV của T1
+                → điện kháng T1 khoảng {fmt(XT59, 3)} (đơn vị tương đối, ứng với áp đầu cực {fmt(XT59 * 100, 1)} % ở dòng định mức); khi ngắn mạch, dòng máy phát khoảng {fmt(I_NGAN_MACH, 1)} lần định mức nên áp đầu cực khoảng {fmt(AP_NGAN_MACH, 0)} %.
                 Nguồn: {s59.nguon}. Sửa trị số thật trong Biên soạn → Rơ le.
               </p>
             </TabsContent>

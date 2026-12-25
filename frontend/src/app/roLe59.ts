@@ -54,7 +54,7 @@ export const LAMPS59: { k: string; t: string; amber?: boolean }[] = [
  * AVR hỏng (giả định): kích từ giữ 995,7 A. Thử ngắn mạch: 687 A cho dòng định mức → kích từ không tải ≈ 687/0,8606 ≈ 798 A
  * → sức điện động E ≈ 995,7/798 ≈ 1,25 lần định mức; lúc vừa mở máy cắt áp nhảy lên E' ≈ 1,155 (x'd 0,2548),
  * rồi tăng dần về E với T'd0 giả định 6 s; áp = tốc độ × sức điện động (bỏ qua bão hòa). */
-export const SA_THAI = { nMax: 150.7, tN: 9, uMax: 107.7, tU: 4.5, ifTai: 995.7, ifSc: 687, xd: 0.8606, xd1: 0.2548, td0: 6, tKetThuc: 20 }
+export const SA_THAI = { nMax: 150.7, tN: 9, uMax: 107.7, tU: 4.5, ifTai: 995.7, ifSc: 687, ifScMba: 779, xd: 0.8606, xd1: 0.2548, td0: 6, tKetThuc: 20 }
 const E_DONG = SA_THAI.ifTai / (SA_THAI.ifSc / SA_THAI.xd) // ≈ 1,25
 const E_QUA = Math.hypot(1 + SA_THAI.xd1 * 0.527, SA_THAI.xd1 * 0.85) // ≈ 1,155 (cos φ 0,85)
 export const E59 = { dong: E_DONG, qua: E_QUA }
@@ -78,9 +78,14 @@ export function ap59(t: number, avr: boolean, tCatFcb: number | null = null) {
 }
 /* ---------- Tình huống ⑪ sự cố ngoài đường dây 220 kV (t = 0 lúc ngắn mạch) ----------
  * BV đường dây cắt sau 100 ms, MC 271, 273 mở sau 165 ms: tổ máy đang phát 170 MW bị tách khỏi lưới (sa thải phụ tải).
- * Trong lúc ngắn mạch áp đầu cực sụt (giả định 75 %); từ lúc tách lưới dùng diễn biến sa thải ở trên. */
+ * Áp đầu cực lúc ngắn mạch 3 pha gần trạm (phía 220 kV) tính từ hai biên bản thử ngắn mạch 26/03/2012:
+ * dòng định mức cần 687 A kích từ (riêng máy phát) và 779 A (có MBA) → XT ≈ 0,8606 × (779 − 687)/687 ≈ 0,115;
+ * dòng máy phát lúc ngắn mạch ≈ E' / (x'd + XT) ≈ 3,1 lần định mức → áp đầu cực = dòng × XT ≈ 36 %.
+ * Từ lúc tách lưới dùng diễn biến sa thải ở trên. */
 export const T_TACH = 0.165
-export const AP_NGAN_MACH = 75
+export const XT59 = SA_THAI.xd * (SA_THAI.ifScMba - SA_THAI.ifSc) / SA_THAI.ifSc
+export const I_NGAN_MACH = E_QUA / (SA_THAI.xd1 + XT59)
+export const AP_NGAN_MACH = Math.round(I_NGAN_MACH * XT59 * 1000) / 10
 export function tocDo11(t: number) { return tocDo59(t - T_TACH) }
 export function ap11(t: number, avr: boolean, tCatFcb: number | null = null): number {
   if (tCatFcb != null && t > tCatFcb) return ap11(tCatFcb, avr) * Math.exp(-(t - tCatFcb) / 0.8)
