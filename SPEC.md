@@ -160,6 +160,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F110. **Ngắn mạch ①–⑤**: 24G KHÔNG TÁC ĐỘNG (áp sụt, V/Hz dưới 110 %). Chế độ Chỉ 24G / Tất cả bảo vệ như F94.
 - F111. **Bơm thử** kiểu hợp bộ: bơm 3 pha áp pha (V) và tần số (Hz). Điểm mẫu: **Cấp 1 110 % · 69,86 V** (24G ALARM 5 s, cấp 2 đếm theo tMax 1000 s), **109 % · 69,22 V** (không tác động), **128 % · 81,29 V** (cắt 900 s), **137 % · 87,00 V** (cắt khoảng 338 s), **141 % · 89,50 V** (cắt 0,5 s), **45 Hz · 63,50 V** (V/Hz 111,1 %, cấp 1 báo động). Không tác động thì hợp bộ vẫn bơm đến khi bấm dừng; cắt thì tự ngừng bơm. Thẻ **Tín hiệu** (đèn 24G ALARM, RJ1A, RJ1B, GCB TRIP, FIELD CB TRIP, CÒI). Thẻ **Trị số**: bảng cấp 1, cấp 2, bảng điểm đặc tuyến; phiếu cũ (108 %, tMax 1800 s, 7 s ở 140 %) và biên bản thử (cấp 1 69,2 V 5,031 s; 87 V 340 s; 89,5 V 7,022 s) để tham khảo.
 - F112. Biên soạn → Rơ le có thêm phần 24G: UB (V), cấp 1 ngưỡng (%) và thời gian (s), cấp 2 ngưỡng đầu và ngưỡng tức thời (%), sáu điểm đặc tuyến (s), tMin, tMax (s), nguồn. Trang mô phỏng lấy số từ đây.
+- (GĐ24, người dùng xác nhận 25/12/2026) Tình huống 14: áp tăng theo hằng số 3 s, AVR đáp ứng đưa áp về 105 % (hằng số 2 s): chấp nhận. 24G chỉ cắt MC 901 và FCB, không dừng máy: đúng.
 
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
@@ -282,7 +283,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
-- (GĐ24) Tình huống 14: áp tăng theo hằng số 3 s và AVR đáp ứng đưa áp về 105 % (hằng số 2 s) là giả định. Tình huống ⑮: dạng dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm; AVR giảm áp 6 % là giả định. Đặc tuyến cấp 2 dùng sáu điểm của phiếu cũ nối thẳng, cắt ở tMax 1000 s (phiếu mới không ghi điểm).
+- (GĐ24) Tình huống ⑮: dạng dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm; AVR giảm áp 6 % là giả định. Đặc tuyến cấp 2 dùng sáu điểm của phiếu cũ nối thẳng, cắt ở tMax 1000 s (phiếu mới không ghi điểm).
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
