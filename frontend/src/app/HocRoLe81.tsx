@@ -454,23 +454,22 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
 
         <Card className="gap-0 py-0">
           <Tabs defaultValue="ch" className="gap-0">
-            <div className="overflow-x-auto overflow-y-hidden border-b px-2 pt-2">
+            <div className="flex items-center justify-between gap-2 overflow-x-auto overflow-y-hidden border-b px-2 pt-2">
               <TabsList variant="line">
                 <TabsTrigger value="ch">Đặc tính</TabsTrigger>
                 <TabsTrigger value="ann">Tín hiệu</TabsTrigger>
                 <TabsTrigger value="set">Trị số</TabsTrigger>
               </TabsList>
-            </div>
-
-            <TabsContent value="ch" className="space-y-3 p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex overflow-hidden rounded-lg border">
+              <div className="mb-1 inline-flex shrink-0 overflow-hidden rounded-lg border">
                   {(["H", "L"] as const).map((l) => (
                     <button key={l} type="button" disabled={m.dangChay} onClick={() => doiLoai(l)}
                       className={cn("px-3 py-1 text-[13px] not-first:border-l disabled:opacity-60", m.loai === l ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{TEN_LOAI[l]}</button>
                   ))}
                 </div>
-              </div>
+
+            </div>
+
+            <TabsContent value="ch" className="space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 {(() => {
                   const vaoVung = ns.some((g) => vao81(m.loai, fNay, g.f))
