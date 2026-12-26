@@ -431,3 +431,36 @@ def test_sua_tri_so_64r_bao_loi(client, bs):
         assert r.status_code == 400, x
         assert chu in r.json()["detail"], (x, r.json())
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+def test_tri_so_50_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    q = d["ts50"]
+    assert (q["iPct"], q["ib"], q["uMo"], q["uKhoa"], q["t"], q["ub"]) == (150.0, 7332.0, 70.0, 80.0, 3.0, 15750.0)
+    assert "27/50" in d["nguon50"]
+
+
+def test_sua_tri_so_50(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["ts50"]["t"] = 2
+    d["nguon50"] = "  Phiếu 27/50 mới  "
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["ts50"]["t"] == 2.0 and m["nguon50"] == "Phiếu 27/50 mới"
+    assert m["ts64r"]["r1"] == 5.0 and m["ts24"]["tMax"] == 1000.0
+    d2 = {k: v for k, v in m.items() if k not in ("ts50", "nguon50")}
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    assert client.get("/api/hoc-ro-le/tri-so").json()["ts50"]["t"] == 2.0
+
+
+def test_sua_tri_so_50_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("t", 0, "lớn hơn 0"), ("iPct", 90, "% IB"), ("ib", 7.3, "IB"), ("uMo", 85, "nhỏ hơn U>"),
+                      ("uKhoa", 120, "nhỏ hơn U>"), ("t", 1000, "giây"), ("ub", 15.75, "bằng V")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["ts50"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc
