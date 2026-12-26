@@ -554,7 +554,7 @@ export function RoLeBienSoan() {
       <Card>
         <CardHeader>
           <CardTitle className="t-the">Trị số bảo vệ quá dòng kiểm tra áp 27/50 (chết máy) – Đồng Nai 4, tổ máy H1</CardTitle>
-          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "27/50": tình huống 18 đóng nhầm MC 901, ngắn mạch và bơm thử. Cắt khi dòng lớn hơn I> trong lúc rơ le cho phép (áp dây lớn nhất dưới U<; lên trên U> thì khóa). Dòng lấy TI trung tính 10000/1, áp lấy TU9H1 (TU901) 15750/110 V. Chỉ cắt MC 901.</CardDescription>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "27/50": tình huống 18 đóng nhầm MC 901, ngắn mạch và bơm thử. Cắt khi dòng lớn hơn I{">"} trong lúc rơ le cho phép (áp dây lớn nhất dưới U{"<"}; lên trên U{">"} thì khóa). Dòng lấy TI trung tính 10000/1, áp lấy TU9H1 (TU901) 15750/110 V. Chỉ cắt MC 901.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
