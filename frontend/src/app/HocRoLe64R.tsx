@@ -35,13 +35,17 @@ const NAC_17 = [0, 0.1, 0.2, 0.5, 0.9, 1, 2, 4.9, 5, 8, 20]
 const lg = Math.log10
 
 /* ---------- Sơ đồ mạch rotor và mạch bơm ---------- */
-function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo }: {
+function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
   s: TriSo64R; mo: Set<string>; suCo: boolean; vt: ViTri; rf: number; rNay: number; onKeo: ((p: number) => void) | null
+  nut: { so: string; on: boolean; bam: () => void; ten: string; x: number; y: number }[]
 }) {
   const keo = useRef(false)
   const yTren = 160, yDuoi = 280, xR = 300, yDat = 446
   const yF = vt.loai === "rotor" ? Math.max(168, Math.min(272, yTren + vt.p * (yDuoi - yTren))) : 0
   const fcbMo = mo.has("FCB"), dung = mo.has("H1")
+  /* Màu máy phát như sơ đồ sự cố các trang khác: đỏ đang phát, vàng khi MC 901 mở còn FCB đóng, trắng khi cả hai mở */
+  const mf = !mo.has("901") ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
+    : !fcbMo ? { nen: "#F6D77A", vien: "#C9A227", song: "#7A5C00" } : { nen: "#fff", vien: "#94A3B8", song: "#94A3B8" }
   const coDC = !fcbMo // còn kích từ một chiều
   const mauDC = coDC ? "#334155" : "#CBD5E1"
   const i = iBom(s, rNay)
@@ -83,10 +87,9 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo }: {
       <circle cx={50} cy={232} r={3.5} fill="#334155" />
       <path d="M50 232 L96 232 L96 50 L180 50 L180 66" fill="none" stroke={dung ? "#94A3B8" : "#334155"} strokeWidth={2} />
       <text x={100} y={226} fontSize={10} fill="#64748B">TE1</text>
-      <circle cx={50} cy={298} r={22} fill={dung ? "#F1F5F9" : "#DCFCE7"} stroke={dung ? "#94A3B8" : "#16A34A"} strokeWidth={2.2} />
-      <path d="M38 298 q6 -10 12 0 t12 0" fill="none" stroke={dung ? "#64748B" : "#166534"} strokeWidth={2} />
+      <circle cx={50} cy={298} r={22} fill={mf.nen} stroke={mf.vien} strokeWidth={2.2} />
+      <path d="M38 298 q6 -10 12 0 t12 0" fill="none" stroke={mf.song} strokeWidth={2.2} />
       <text x={50} y={336} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0F172A">H1</text>
-      <text x={50} y={351} textAnchor="middle" fontSize={10} fontWeight={600} fill={dung ? "#64748B" : "#16A34A"}>{dung ? "đã dừng" : "đang phát"}</text>
       <g transform="translate(110 0)">
 
       {/* MBA kích từ và cầu chỉnh lưu */}
@@ -178,6 +181,15 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo }: {
       {onKeo && <rect x={xR - 24} y={yTren} width={60} height={yDuoi - yTren} fill="transparent" className="cursor-ns-resize"
         onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); keoP(e) }}
         onPointerMove={(e) => { if (keo.current) keoP(e) }} onPointerUp={() => { keo.current = false }} />}
+
+      {/* Nút tình huống bấm trên sơ đồ */}
+      {nut.map((n) => (
+        <g key={n.so} className="cursor-pointer" onClick={n.bam}>
+          <title>{n.ten}</title>
+          <circle cx={n.x} cy={n.y} r={n.on ? 11 : 9} fill={n.on ? "#DC2626" : "#fff"} stroke="#DC2626" strokeWidth={2} />
+          <text x={n.x} y={n.y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={n.on ? "#fff" : "#DC2626"}>{n.so}</text>
+        </g>
+      ))}
 
       {/* Số đo */}
       <rect x={352} y={46} width={196} height={86} rx={8} fill="#fff" stroke="#E2E8F0" />
@@ -423,6 +435,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
         <Card className="gap-0 py-0 xl:sticky xl:top-3">
           <CardContent className="px-4 pt-2 pb-3">
             <SoDo64R s={s} mo={m.mo} suCo={suCoSoDo} vt={vtSoDo} rf={rfSoDo} rNay={rNay}
+              nut={[{ so: "16", on: la16, bam: () => chon16(), ten: SU_CO_16, x: 258, y: 182 }, { so: "17", on: la17, bam: () => chon17(), ten: SU_CO_17, x: 258, y: 256 }]}
               onKeo={la17 || !m.sc ? (p) => { if (m.dangChay) return; m.vt = { loai: "rotor", p }; if (m.sc !== "17") { moi(); m.sc = "17" } else lamLai17(); ve() } : null} />
             <p className="t-ghichu">Kéo điểm đỏ dọc cuộn rotor để đổi vị trí chạm đất (tình huống 17). Điện trở cuộn rotor rất nhỏ so với Rf và áp một chiều bị tụ chặn, nên vị trí chạm đất gần như không làm đổi dòng bơm.</p>
           </CardContent>
