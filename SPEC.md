@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -162,6 +162,18 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F112. Biên soạn → Rơ le có thêm phần 24G: UB (V), cấp 1 ngưỡng (%) và thời gian (s), cấp 2 ngưỡng đầu và ngưỡng tức thời (%), sáu điểm đặc tuyến (mức % và thời gian s), tMin, tMax (s), nguồn. Trang mô phỏng lấy số từ đây.
 - (GĐ24, người dùng xác nhận 25/12/2026) Tình huống 14: áp tăng theo hằng số 3 s, AVR đáp ứng đưa áp về 105 % (hằng số 2 s): chấp nhận. 24G chỉ cắt MC 901 và FCB, không dừng máy: đúng.
 
+### Bảo vệ chạm đất rotor 64R (GĐ25 – Đồng Nai 4, số liệu người dùng cung cấp 26/12/2026)
+
+- F113. Thanh chọn bảo vệ có nút **64R** ("64R · Chạm đất rotor") sau 24G. Chọn 64R: tiêu đề "Bảo vệ chạm đất rotor"; thẻ bên trái thay sơ đồ một sợi bằng **sơ đồ mạch rotor riêng**: dải trạng thái MC 901 / MC FCB / H1; MBA kích từ → cầu chỉnh lưu → FCB → cuộn rotor (+ trên, − dưới); từ cực âm qua **Rp 220 Ω (RJ1D)** tới hộp **RXTTE4** (R 220 Ω, C 6,8 µF, bơm ~41 V 50 Hz, nguồn TU9T1 luôn có áp), cực **321** nối **trục máy phát (đất)**; hộp **REG670** nhận U và I; điện dung rotor – đất vẽ nét đứt (rơ le bù); đường dòng bơm chạy vòng có mũi chạy (xanh nhạt khi bình thường, đỏ đậm khi chạm đất); số đo **U bơm, I bơm, R đo**. Điểm chạm đất kéo được dọc cuộn rotor.
+- F114. Thẻ **Đặc tính**: đồ thị **điện trở rotor – đất theo thời gian, thang log 0,1 kΩ … 10 MΩ**, đường ngưỡng **5 kΩ** (cấp 1, vàng) và **1 kΩ** (cấp 2, đỏ), dải **CẤP 1** (lớp vàng "64R ACTION"), **CẤP 2**, **TRIP**; bên cạnh là **đồng hồ kiểu mê-gôm** (vùng đỏ dưới 1 kΩ, vàng 1–5 kΩ, xanh trên 5 kΩ).
+- F115. Logic 64R: dòng bơm I = U : √((Rp + R + Rf)² + Xc²), Xc = 468,1 Ω; rơ le tính ngược ra Rf. **Cấp 1** R ≤ 5 kΩ giữ **2 s**: báo **"U1(2) RJ1B 64R ACTION"**, không cắt. **Cấp 2** R ≤ 1 kΩ giữ **1 s**: **CẮT** MC 901 (+60 ms), FCB (+80 ms), **dừng tổ máy** (+100 ms); đèn U1(2) ELECTRIC TRIP, GCB TRIP, FIELD CB TRIP, SHUT DOWN, CÒI. Cắt rồi mà cấp 1 vẫn đủ thời gian thì vẫn ghi báo tín hiệu. **Chạm đất vẫn còn thì 64R giữ trạng thái khởi động, không trở về** (nguồn bơm từ TU9T1 vẫn có áp), chỉ hết khi Kết thúc hoặc chọn tình huống khác.
+- F116. Tình huống **16 Cách điện rotor giảm dần**: điện trở giảm theo thang log từ 2 MΩ xuống mức chọn bằng thanh **"R thấp nhất"** (0,5 – 50 kΩ, mặc định **3 kΩ**) trong **30 s (thời gian rút gọn, ghi rõ trên trang)**. 3 kΩ: KHỞI ĐỘNG khoảng 27,64 s, **báo tín hiệu khoảng 29,64 s**, không cắt. 0,5 kΩ: báo tín hiệu khoảng 23,67 s, **cắt khoảng 28,49 s**.
+- F117. Tình huống **17 Chạm đất rotor** (đột ngột): chọn vị trí **Gần cực + / Giữa cuộn / Gần cực − / Phía xoay chiều** (sau MBA kích từ, trước cầu chỉnh lưu) hoặc kéo trên sơ đồ, thanh **"Điện trở chạm đất Rf"** (0 – 20 kΩ, mặc định **0,2 kΩ**). Vị trí không làm đổi dòng bơm (điện trở cuộn rotor rất nhỏ, áp một chiều bị tụ chặn). 0,2 kΩ: KHỞI ĐỘNG 0 ms, **CẮT 1 000 ms**, MC 901 mở 1 060, FCB 1 080, SHUT DOWN 1 100, **báo tín hiệu 2 000 ms**, cuối ghi "Chạm đất vẫn còn: 64R giữ trạng thái khởi động". 2 kΩ: chỉ báo tín hiệu 2 000 ms. 8 kΩ: không tác động.
+- F118. **Ngắn mạch ①–⑤**: 64R KHÔNG TÁC ĐỘNG (cách điện rotor vẫn tốt). Chế độ Chỉ 64R / Tất cả bảo vệ như F94. Ở 16, 17 chế độ Tất cả bảo vệ ghi các bảo vệ khác không tác động (chạm đất một điểm mạch kích từ không sinh dòng sự cố).
+- F119. **Bơm thử**: nối điện trở thử giữa rotor và đất, rơ le tự bơm, hợp bộ ghi thời gian. Điện trở mẫu **5 kΩ, 4,9 kΩ** (báo tín hiệu 2 s), **1 kΩ, 0,9 kΩ** (cắt 1 s, báo tín hiệu 2 s), **5,1 kΩ** (không tác động, vẫn nối đến khi bấm dừng). Có tác động thì hợp bộ ngừng sau khi ghi đủ cả hai thời gian, 64R trở về khi tháo điện trở thử. Thẻ **Tín hiệu** (đèn U1(2) RJ1B 64R ACTION, U1(2) ELECTRIC TRIP, GCB TRIP, FIELD CB TRIP, SHUT DOWN, CÒI). Thẻ **Trị số**: bảng hai cấp (kèm dòng bơm tương ứng 7,51 mA và 27,08 mA), mạch bơm (Rp, R, C, Xc, áp bơm), thông số kích từ Đồng Nai 4 (định mức 344 V / 1430 A, không tải 131 V / 722 A, cường hành 688 V / 2860 A), biên bản (5 kΩ 2 s, 1 kΩ 1 s).
+- F120. Biên soạn → Rơ le có thêm phần 64R: ngưỡng và thời gian hai cấp, Rp, R, C, áp bơm, nguồn. Trang mô phỏng lấy số từ đây (làm ở bước xây).
+- (GĐ25, người dùng xác nhận 26/12/2026) Nguồn bơm lấy từ TU9T1 phía MBA T1 của MC 901 nên luôn có áp; cấp 1 chỉ báo tín hiệu, cấp 2 cắt MC 901, FCB và dừng máy; cắt rồi vẫn ghi báo tín hiệu cấp 1; chạm đất vẫn còn thì không trở về.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -230,6 +242,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Trị số rơ le 59 (GĐ21) | UB 15750 V; ngưỡng 130 % UB; thời gian 0,5 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 | Trị số rơ le 81 (GĐ23) | UB 15750 V; mức khóa 50 % UB; 81H cấp 1–3: 51,2 Hz / 0,5 s (phiếu A0); 81L cấp 1–3: 48,5 Hz / 60 s, 47,5 Hz / 30 s, 46 Hz / 0,5 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
 | Trị số rơ le 24G (GĐ24) | UB 15750 V; cấp 1 110 % / 5 s (báo động); cấp 2 110 → 140 %, điểm 110 % 7200 / 116 % 3600 / 122 % 1800 / 128 % 900 / 136 % 450 / 140 % 225 s, tMax 1000 s, từ 140 % cắt sau 7 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
+| Trị số rơ le 64R (GĐ25) | Cấp 1 R ≤ 5 kΩ / 2 s (báo tín hiệu); cấp 2 R ≤ 1 kΩ / 1 s (cắt MC 901, FCB, dừng máy); Rp 220 Ω, R 220 Ω, C 6,8 µF, áp bơm 41 V; nguồn | Biên soạn → Rơ le |
 | Trị số rơ le 27 (GĐ22) | UB 15750 V; ngưỡng 70 % UB; thời gian 5 s; mức khóa 20 % UB; IntBlkStVal1 10 % UB; tBlkUV1 5,2 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
@@ -284,6 +297,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 
 ## Cần xác nhận
 - (GĐ24) Tình huống ⑮: dạng ba đợt dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm. Đặc tuyến cấp 2 theo hình người dùng gửi (sáu điểm nối thẳng), cắt ở tMax 1000 s.
+- (GĐ25) 64R: bỏ qua điện dung rotor – đất (coi như rơ le đã bù); cách điện tốt giả định 2 MΩ; tình huống 16 rút gọn 30 s và giảm theo thang log là minh họa; áp bơm 41 V tính từ 110 V vào nấc 120 V.
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.
@@ -500,6 +514,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C130. (GĐ24) Bấm ⑮ (145 %): 24G ALARM khoảng 7 570 ms rồi TRỞ VỀ 14 140 ms, ALARM lần 2 khoảng 23 790 ms rồi TRỞ VỀ 31 140 ms, đợt 3 ALARM 40 550 ms, CẮT khoảng 44 930 ms, MC 901 và FCB MỞ. Kéo 140 %: báo động 3 lần, không cắt. Chế độ Tất cả bảo vệ 145 %: 59 cắt khoảng 38 230 ms.
 - [ ] C131. (GĐ24) Bơm 140 % · 88,91 V và 141 % · 89,50 V: 24G ALARM 5 000 ms, CẮT 7 000 ms, NGỪNG BƠM. 137 % · 87,00 V: cắt khoảng 394 s (×60). 109 % · 69,22 V: KHÔNG TÁC ĐỘNG. Bấm ③: 24G KHÔNG TÁC ĐỘNG.
 - [ ] C132. (GĐ24) Biên soạn → Rơ le (có PIN): sửa tMax 24G thành 600 s, lưu; trang 24G: đặc tuyến phẳng ở 600 s; bơm 128 % · 81,29 V cắt 600 s. Trả lại 1000 s.
+- [ ] C133. (GĐ25) Thanh chọn bảo vệ có "64R" sau "24G"; bấm 64R: tiêu đề "Bảo vệ chạm đất rotor", bên trái là sơ đồ mạch rotor có RXTTE4, REG670, Rp 220 Ω, cực 321, trục máy phát; số đo bình thường I bơm khoảng 0,02 mA, R đo 2 MΩ.
+- [ ] C134. (GĐ25) Bấm 17 (giữa cuộn, 0,2 kΩ): đường dòng bơm đỏ đậm qua điểm chạm đất; nhật ký KHỞI ĐỘNG 0 ms, CẮT 1 000 ms, MC 901 mở 1 060, MC FCB mở 1 080, SHUT DOWN 1 100, báo tín hiệu 2 000 ms, Kết thúc ghi "64R giữ trạng thái khởi động"; dải trạng thái ghi MC 901 mở, MC FCB mở, H1 đã dừng. Chọn Rf 2 kΩ: chỉ báo tín hiệu 2 000 ms. Rf 8 kΩ: không tác động.
+- [ ] C135. (GĐ25) Bấm 16 (3 kΩ): đường điện trở giảm từ 2 MΩ, khởi động khoảng 27 640 ms, báo tín hiệu khoảng 29 640 ms, không cắt. Chọn 0,5 kΩ: cắt khoảng 28 490 ms.
+- [ ] C136. (GĐ25) Bơm thử 5 kΩ và 4,9 kΩ: báo tín hiệu 2 000 ms, không cắt; 1 kΩ và 0,9 kΩ: CẮT 1 000 ms, báo tín hiệu 2 000 ms, NGỪNG BƠM, TRỞ VỀ; 5,1 kΩ: không tác động, nút "Đang bơm · Dừng" sáng đến khi bấm.
+- [ ] C137. (GĐ25) Biên soạn → Rơ le (có PIN): sửa ngưỡng cấp 1 64R thành 10 kΩ, lưu; trang 64R: bơm 5,1 kΩ báo tín hiệu 2 s. Trả lại 5 kΩ.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -596,6 +615,9 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ24. Bảo vệ quá kích từ 24G (Đồng Nai 4)
 - Chức năng: F105, F106, F107, F108, F109, F110, F111, F112
 - Hoàn thành khi: C128, C129, C130, C131, C132
+### GĐ25. Bảo vệ chạm đất rotor 64R (Đồng Nai 4)
+- Chức năng: F113, F114, F115, F116, F117, F118, F119, F120
+- Hoàn thành khi: C133, C134, C135, C136, C137
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.
