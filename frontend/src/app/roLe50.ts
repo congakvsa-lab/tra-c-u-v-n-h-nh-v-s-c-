@@ -68,13 +68,6 @@ export function soLieu18() {
   }
 }
 
-/* ---------- Tình huống ⑲: hòa đồng bộ bình thường ----------
- * Tổ máy đủ tốc độ, kích từ lên từ 1 s tới 6 s (áp 0 → 100 %); 8 s đóng MC 901 hòa lưới; dòng tăng 0 → 100 % tới 14 s. */
-export const HD19 = { tKt: 1, tAp: 6, tHoa: 8, tTai: 14, tHet: 16 }
-const lerp = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)))
-export const u19 = (t: number) => 100 * (1 - Math.cos(Math.PI * lerp(t, HD19.tKt, HD19.tAp))) / 2
-export const i19 = (t: number) => 100 * lerp(t, HD19.tHoa, HD19.tTai)
-
 /* ---------- Bộ chạy chung: lấy mẫu mỗi 5 ms, ghi sự kiện của 27/50 ---------- */
 export type Cls50 = "redsolid" | "red" | "amber" | "green" | "grey" | "blue"
 export type Ev50 = { t: number; src: string; ev: string; cls: Cls50; det: string; den?: string[]; mo?: string[] }

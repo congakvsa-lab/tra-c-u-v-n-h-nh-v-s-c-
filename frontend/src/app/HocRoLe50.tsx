@@ -13,7 +13,7 @@ import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
 import { apSuCo27 } from "./roLe27"
-import { CT50, DN18, HD19, LAMPS50, aTh, chay50, i19, mauLuc50, soLieu18, tinh50, u19, vPha, type Cls50, type Ev50, type KQ50, type TriSo50 } from "./roLe50"
+import { CT50, DN18, LAMPS50, aTh, chay50, mauLuc50, soLieu18, tinh50, vPha, type Cls50, type Ev50, type KQ50, type TriSo50 } from "./roLe50"
 import { NutCheDo } from "./HocRoLe21"
 import { SoDo } from "./HocRoLeHinh"
 import { NhanSuKien, hangSuKien } from "./nhanSuKien"
@@ -28,7 +28,6 @@ type M = {
 const NHOM_LOG: [string, string][] = [["all", "Tất cả"], ["sc", "Sự cố, bơm"], ["bv", "Bảo vệ"], ["mc", "Máy cắt"], ["nh", "Người học thao tác"]]
 const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠM", "THÔI BƠM", "NGỪNG BƠM", "KẾT THÚC", "KÍCH TỪ"].includes(e.ev) ? "sc" : e.ev === "MỞ" || e.ev === "ĐÓNG" ? "mc" : "bv"
 const SC18 = "Đóng nhầm MC 901 khi tổ máy đang dừng"
-const SC19 = "Hòa đồng bộ bình thường"
 const T_F = 0.5 // ngắn mạch xảy ra lúc 0,5 s (trước đó tổ máy phát bình thường)
 
 /* ---------- Đồ thị điện áp và dòng theo thời gian + ba dải CHO PHÉP, START, TRIP ---------- */
@@ -194,20 +193,6 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
     phat(kq, them, tatCa ? 3 : 6, () => {})
   }
 
-  /* ⑲ Hòa đồng bộ bình thường */
-  const chon19 = () => {
-    moi(); m.sc = "19"; m.mo = new Set(["901"])
-    const kq = chay50(s, { u: (t) => u19(t), i: (t) => i19(t), cp0: true, tHet: HD19.tHet })
-    const ms = (x: number) => Math.round(x * 1000)
-    const them: EvX[] = [
-      { t: ms(HD19.tKt), src: "Tổ máy", ev: "KÍCH TỪ", cls: "blue", det: "Tổ máy đủ tốc độ, đóng FCB, kích từ ban đầu: áp máy phát tăng dần lên định mức" },
-      { t: ms(HD19.tHoa), src: "MC 901", ev: "ĐÓNG", cls: "red", det: "Hòa đồng bộ: đủ điều kiện áp, tần số, góc pha thì đóng MC 901", dong: ["901"] },
-      { t: ms(HD19.tTai), src: "Tổ máy", ev: "KÍCH TỪ", cls: "blue", det: "Tăng tải lên định mức: dòng 100 % IB" },
-    ]
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SC19}: tổ máy khởi động, chưa kích từ, MC 901 đang mở (không có sự cố)`, 0)
-    phat(kq, them, HD19.tHet, () => ghi("27/50", "KHÔNG TÁC ĐỘNG", "grey", `Áp đã lên trên U> ${fmt(s.uKhoa, 0)} % trước khi đóng MC 901 nên rơ le khóa; dòng tải cũng không vượt ${fmt(s.iPct, 0)} % IB`, HD19.tHet * 1000))
-  }
-
   /* Ngắn mạch ①–⑤ lúc 0,5 s, tổ máy đang phát (áp 100 %, dòng 100 %: rơ le khóa) */
   const chonNganMach = (f: Fault) => {
     moi(); m.sc = f.id
@@ -286,7 +271,7 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
   const chonDiem = (d: typeof DIEM[number]) => { if (m.dangChay) return; m.V = d.V; m.A = d.A; m.truoc = d.truoc; m.sc = null; lamLai() }
   const lamLai = () => { moi(); m.sc = null; ve() }
 
-  const la18 = m.sc === "18", la19 = m.sc === "19"
+  const la18 = m.sc === "18"
   const troi = m.kq ? m.troi : null
   const nay = m.kq && troi != null ? mauLuc50(m.kq, troi) : null
   const uNay = nay?.u ?? uBom(), iNay = nay?.i ?? iBom()
@@ -320,11 +305,8 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
       <div className="grid items-start gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
         <Card className="gap-0 py-0 xl:sticky xl:top-3">
           <CardContent className="px-4 pt-2 pb-3">
-            <SoDo mo={m.mo} vung={{ g: false, t: false, gt: false }} dong={dong} dv={dvA} suCo={la18 || la19 ? null : m.sc} onSuCo={chonNganMach} bv21 tenKC="27/50" mfDung={la18}
-              diemThem={[
-                { so: "18", cho: "mc901", on: la18, bam: chon18, ten: SC18 },
-                { so: "19", cho: "mf", on: la19, bam: chon19, ten: SC19 + " (không sự cố)" },
-              ]} />
+            <SoDo mo={m.mo} vung={{ g: false, t: false, gt: false }} dong={dong} dv={dvA} suCo={la18 ? null : m.sc} onSuCo={chonNganMach} bv21 tenKC="27/50" mfDung={la18}
+              diemThem={[{ so: "18", cho: "mc901", on: la18, bam: chon18, ten: SC18 }]} />
           </CardContent>
           <CardContent className="space-y-2 border-t px-4 py-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -334,7 +316,6 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
             <div className="space-y-1">
               {([
                 { so: "18", ten: SC18, bam: chon18, on: la18, kq: tatCa ? "32 cắt 0,5 s" : `27/50 cắt ${fmt(s.t, 0)} s`, cat: !tatCa },
-                { so: "19", ten: SC19, bam: chon19, on: la19, kq: "27/50 không cắt", cat: false },
               ]).map((d) => (
                 <button key={d.so} type="button" onClick={d.bam}
                   className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", d.on && "border-red-600 bg-red-50")}>
@@ -433,7 +414,6 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
                 {tatCa ? `Ở chế độ Tất cả bảo vệ: 32 (máy phát hút khoảng ${fmt(n18.pMW, 0)} MW, ước lượng) và 40 (tổng trở −j${fmt(n18.z40, 1)} Ω, sát mép vòng tròn, ước lượng) cùng cắt ở 0,5 s, 32 cắt trước; 21 và 27/50 khởi động rồi trở về. 27/50 vẫn cần vì nó là bảo vệ dành riêng cho đóng nhầm, chỉ cần dòng lớn và áp thấp, không phụ thuộc điện kháng hay điện trở máy; khi 32 hoặc 40 không làm việc thì 27/50 cắt sau ${fmt(s.t, 0)} s.`
                   : `Dòng lớn hơn ${fmt(s.iPct, 0)} % IB trong lúc rơ le cho phép, đủ ${fmt(s.t, 0)} s thì 27/50 cắt MC 901.`}
                 {" "}Dòng giữ không đổi trong lúc mô phỏng; thực tế giảm dần khi rotor bị kéo quay. Xs lưới 0,05 lấy như trang 40 (giả định).</p>}
-              {la19 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">19. {SC19}.</b> Lúc kích từ còn thấp (áp dưới {fmt(s.uMo, 0)} %) rơ le cho phép nhưng chưa có dòng. Áp lên trên {fmt(s.uKhoa, 0)} % thì rơ le khóa, sau đó mới đóng MC 901 hòa lưới và tăng tải: dòng tải không vượt {fmt(s.iPct, 0)} % IB và rơ le đang khóa, nên 27/50 không tác động. Đây là lý do áp phải "có trước" mới phân biệt được vận hành bình thường với đóng nhầm.</p>}
               {fault && (() => { const k = kqNM(fault.id); return <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> Trước sự cố tổ máy phát bình thường: áp 100 %, rơ le khóa. Lúc sự cố dòng ở TI trung tính khoảng {fmt(k.i, 0)} % IB, áp đầu cực khoảng {fmt(k.u, 1)} %.{" "}
                 {k.i <= s.iPct ? `Dòng không vượt ${fmt(s.iPct, 0)} % IB nên 27/50 không khởi động.`
                   : k.u >= s.uMo ? `Áp không xuống dưới ${fmt(s.uMo, 0)} % nên rơ le vẫn khóa.`
