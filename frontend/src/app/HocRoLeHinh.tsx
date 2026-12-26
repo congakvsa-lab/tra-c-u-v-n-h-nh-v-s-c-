@@ -142,7 +142,7 @@ function Cuon64({ x, f, n59, h3, onKeo, khoa }: {
   )
 }
 
-export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64, diem11, diem12, diem14 }: {
+export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", diem6, diem7, diem8, diem10, cuon64, diem64, diem11, diem12, diem14, diemThem, mfDung }: {
   mo: Set<string>; vung: { g: boolean; t: boolean; gt: boolean }; dong: DongCT; dv: DonVi
   suCo: string | null; onSuCo: (f: Fault) => void; bv21?: boolean
   /** Bảo vệ đo tổng trở đang chọn (21 hoặc 40): ghi vào nhãn CT trung tính và TU901 */
@@ -151,6 +151,10 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   diem6?: { on: boolean; bam: () => void }
   diem8?: { on: boolean; bam: () => void } // 32: cánh hướng đóng (máy phát chạy động cơ)
   diem11?: { on: boolean; bam: () => void; ten?: string; so?: string } // 59, 27: dao động điện áp lưới 220 kV; 81 dùng làm ⑬ (so = "13")
+  /** 27/50: các điểm tình huống thêm (⑱ cạnh MC 901, ⑲ cạnh máy phát); vị trí "mc901" hoặc "mf" */
+  diemThem?: { so: string; cho: "mc901" | "mf"; on: boolean; bam: () => void; ten: string }[]
+  /** Tổ máy đang dừng (chưa quay, chưa kích từ): máy phát tô trắng dù MC 901 đóng (27/50 ⑱ đóng nhầm) */
+  mfDung?: boolean
   diem14?: { on: boolean; bam: () => void } // 24G: kích từ tăng cao khi chạy không tải, đặt cạnh máy phát
   diem12?: { on: boolean; bam: () => void } // 81: sự cố thanh cái trạm 500 kV Đắk Nông, đặt phía trên bên phải hai đường dây
   diem10?: { on: boolean; bam: () => void } // 46: hở một pha phía 220 kV, đặt cạnh đoạn TI231 – T1
@@ -165,7 +169,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   const dungDong = bv21 && !la64 && tenKC !== "59" && tenKC !== "27" && tenKC !== "81" && tenKC !== "24G" // 59, 27, 81 chỉ dùng áp, không lấy dòng
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
-  const mf = !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
+  const mf = mfDung ? { nen: "#fff", vien: LINE, song: LINE } : !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
     : !mo.has("FCB") ? { nen: "#F6D77A", vien: "#C9A227", song: "#7A5C00" }
     : { nen: "#fff", vien: LINE, song: LINE }
   const ln = (x1: number, y1: number, x2: number, y2: number, w = 2, c = LINE) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} />
@@ -349,6 +353,16 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
           <text x={500} y={-22} textAnchor="middle" fontSize={11} fill={diem12.on ? "#fff" : DO} fontWeight={700}>12</text>
         </g>
       )}
+      {diemThem?.map((d) => {
+        const cx = X + 46, cy = d.cho === "mc901" ? Y.mc901 : Y.mf + 30
+        return (
+          <g key={d.so} className="cursor-pointer" onClick={d.bam}>
+            <title>{d.ten}</title>
+            <circle cx={cx} cy={cy} r={d.on ? 11 : 9} fill={d.on ? DO : "#fff"} stroke={DO} strokeWidth={2} />
+            <text x={cx} y={cy + 4} textAnchor="middle" fontSize={11} fill={d.on ? "#fff" : DO} fontWeight={700}>{d.so}</text>
+          </g>
+        )
+      })}
       {diem14 && (
         <g className="cursor-pointer" onClick={diem14.bam}>
           <title>Kích từ tăng cao khi chạy không tải (MC 901 mở)</title>

@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -175,6 +175,17 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - (GĐ25, người dùng xác nhận 26/12/2026) Nguồn bơm lấy từ TU9T1 phía MBA T1 của MC 901 nên luôn có áp; cấp 1 chỉ báo tín hiệu, cấp 2 cắt MC 901, FCB và dừng máy; cắt rồi vẫn ghi báo tín hiệu cấp 1; chạm đất vẫn còn thì không trở về.
 - (GĐ25, người dùng xác nhận 26/12/2026) Cách điện tốt rơ le đo 2 MΩ; bỏ qua điện dung rotor – đất (rơ le tự bù); tình huống 16 rút gọn 30 s là minh họa; tình huống 17 mặc định Rf 0 Ω; không cộng điện trở cuộn rotor theo vị trí. Áp bơm 41 V (từ 110 V vào nấc 120 V); dòng hiển thị là dòng phía rơ le (qua biến dòng 1:10 trong RXTTE4): 5 kΩ ≈ 75 mA, 1 kΩ ≈ 271 mA, khớp biểu đồ độ nhạy REG670 50 Hz của hãng ở 0 µF.
 
+### Bảo vệ quá dòng kiểm tra áp 27/50 – "bảo vệ chết máy" (GĐ26 – Đồng Nai 4, số liệu người dùng cung cấp 26/12/2026)
+
+- F121. Thanh chọn bảo vệ có nút **27/50** ("27/50 · Quá dòng kiểm tra áp (chết máy)") sau 64R. Chọn 27/50: tiêu đề **"Bảo vệ quá dòng kiểm tra áp"**; thẻ bên trái **dùng đúng sơ đồ nhất thứ chung** như 87, 21: TU901 ghi "áp vào 27/50", TI trung tính ghi "dòng vào 27/50" (tô cam); ký hiệu **18** cạnh MC 901 và **19** cạnh máy phát, bấm vào là chạy như ①–⑤.
+- F122. Logic (theo phiếu): cắt khi **dòng > I> 150 % IB** (IB 7332 A, TI trung tính 10000/1, 1,0998 A thứ cấp) trong lúc rơ le **cho phép**, đủ **3 s**. Rơ le dùng **điện áp dây lớn nhất** của TU9H1: áp dưới **U< 70 % UB** (44,46 V pha; 77 V khi bơm một pha) thì **cho phép**, trên **U> 80 % UB** (50,807 V pha; 88 V một pha) thì **khóa**, ở giữa giữ trạng thái trước. Không có thời gian chờ "sẵn sàng". Dòng xuống dưới ngưỡng hoặc rơ le khóa thì trở về. Cắt: **chỉ MC 901** (+60 ms), khởi tạo chống hỏng máy cắt đầu cực (chỉ ghi nhật ký, chưa mô phỏng 50BF); đèn "U1(2) RJ1B 27/50 ACTION", "GCB TRIP", CÒI.
+- F123. Thẻ **Đặc tính**: đồ thị theo thời gian gồm hai khung: **áp dây lớn nhất** (0–110 % UB, đường U< 70 % đỏ cam, U> 80 % nét đứt xám, vùng dưới U< tô cam nhạt) và **dòng** (0–400 % IB, đường I> 150 %, vùng trên tô đỏ nhạt); ba dải **CHO PHÉP**, **START**, **TRIP**, mũi tên t = 3 s. Hàng trạng thái: Khóa / Cho phép / Đang đếm / Đã cắt, U (% và V pha), I (% và A), thời gian.
+- F124. Tình huống **⑱ Đóng nhầm MC 901 khi tổ máy đang dừng**: máy phát tô trắng (dừng), MC 901 và FCB mở; lúc **1 000 ms** MC 901 đóng nhầm. Máy phát coi như điện kháng X2 = 0,1091; T1 13 %; lưới 0,05 (như trang 40): dòng khoảng **346 % IB (25,4 kA)**, áp đầu cực **37,7 %**. **Chỉ 27/50**: cho phép từ đầu (áp 0), KHỞI ĐỘNG 1 000 ms, **CẮT 4 000 ms**, MC 901 mở 4 060 ms. **Tất cả bảo vệ**: 32 (hút khoảng 48 MW, ước lượng), 40 (−j9,5 Ω thứ cấp, sát mép vòng tròn, ước lượng), 21 (0,135 Ω, vùng 1 và 2) khởi động; 46 không tác động; lúc 1 500 ms **32 cắt trước**, 40 cắt cùng lúc; MC 901 mở 1 560 ms; 27/50 và 21 trở về. Có ghi chú vì sao vẫn cần 27/50.
+- F125. Tình huống **⑲ Hòa đồng bộ bình thường**: kích từ lên từ 1 s tới 6 s (áp 0 → 100 %), 8 s đóng MC 901, dòng tăng tới 100 % lúc 14 s. Rơ le cho phép lúc đầu, khóa khi áp vượt 80 % (khoảng 4 525 ms); **27/50 không tác động**.
+- F126. **Ngắn mạch ①–⑤** lúc 500 ms, trước đó tổ máy phát bình thường (áp 100 %, rơ le khóa); dòng TI trung tính và áp đầu cực như trang 21, 27: ① 340 % / 23,3 %, ② 116 % / 100 %, ③ 400 % / 1,3 %, ④ 350 % / 22,6 %, ⑤ 220 % / 28,6 %. **Chỉ 27/50**: ①, ③, ④, ⑤ cắt sau 3 s; ② không khởi động (dòng nhỏ); ① sau khi MC 901 mở máy phát vẫn nuôi chỗ sự cố (ghi chú cần 87G). **Tất cả bảo vệ**: 87 hoặc bảo vệ đường dây cắt trước, 27/50 khởi động rồi trở về.
+- F127. **Bơm thử**: chọn **Trước khi bơm** (áp định mức = đang khóa / tắt 0 V = đang cho phép), áp pha 3 pha (V), dòng (A). Điểm mẫu: Khóa 50,90 V · 1,10 A (không cắt); Cho phép 44,40 V · 1,10 A (cắt 3 s); Giữa 47,00 V · 1,10 A từ áp định mức (không cắt) và từ 0 V (cắt 3 s); Dòng thấp 44,40 V · 1,09 A (không cắt). Cắt thì hợp bộ tự ngừng bơm. Thẻ **Tín hiệu** như các trang khác; thẻ **Trị số**: bảng trị số, biên bản thử, bảng số liệu ⑱ (ước lượng). Biên soạn → Rơ le có thêm phần 27/50 (I> % IB, IB, U<, U>, thời gian, UB, nguồn); trang lấy số từ đây (làm ở bước xây).
+- (GĐ26, người dùng xác nhận 26/12/2026) Hiểu logic như F122 là đúng; tiêu đề "Bảo vệ quá dòng kiểm tra áp"; ⑱ ở chế độ Tất cả bảo vệ cho 32 và 40 cùng cắt 0,5 s nhưng **32 cắt trước**.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -244,6 +255,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Trị số rơ le 81 (GĐ23) | UB 15750 V; mức khóa 50 % UB; 81H cấp 1–3: 51,2 Hz / 0,5 s (phiếu A0); 81L cấp 1–3: 48,5 Hz / 60 s, 47,5 Hz / 30 s, 46 Hz / 0,5 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
 | Trị số rơ le 24G (GĐ24) | UB 15750 V; cấp 1 110 % / 5 s (báo động); cấp 2 110 → 140 %, điểm 110 % 7200 / 116 % 3600 / 122 % 1800 / 128 % 900 / 136 % 450 / 140 % 225 s, tMax 1000 s, từ 140 % cắt sau 7 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
 | Trị số rơ le 64R (GĐ25) | Cấp 1 R ≤ 5 kΩ / 2 s (báo tín hiệu); cấp 2 R ≤ 1 kΩ / 1 s (cắt MC 901, FCB, dừng máy); Rp 220 Ω, R 220 Ω, C 6,8 µF, áp bơm 41 V; nguồn | Biên soạn → Rơ le |
+| Trị số rơ le 27/50 (GĐ26) | I> 150 % IB (IB 7332 A); U< 70 % UB cho phép, U> 80 % UB khóa (áp dây lớn nhất); thời gian 3 s; UB 15750 V; nguồn | Có | Biên soạn → Rơ le |
 | Trị số rơ le 27 (GĐ22) | UB 15750 V; ngưỡng 70 % UB; thời gian 5 s; mức khóa 20 % UB; IntBlkStVal1 10 % UB; tBlkUV1 5,2 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
@@ -297,6 +309,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ26) ⑱: X2 0,1091 theo lý lịch (thấp hơn (X''d + X''q)/2 ≈ 0,19); lưới Xs 0,05 giả định; dòng giữ không đổi; công suất hút vào tính với điện trở rotor tương đương 0,02 (giả định); 40 cắt chỉ là ước lượng (điểm đo sát mép vòng tròn). Ngắn mạch ①–⑤: dòng giữ không đổi trong 3 s.
 - (GĐ24) Tình huống ⑮: dạng ba đợt dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm. Đặc tuyến cấp 2 theo hình người dùng gửi (sáu điểm nối thẳng), cắt ở tMax 1000 s.
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
@@ -519,6 +532,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C135. (GĐ25) Bấm 16 (3 kΩ): đường điện trở giảm từ 2 MΩ, khởi động khoảng 27 640 ms, báo tín hiệu khoảng 29 640 ms, không cắt. Chọn 0,5 kΩ: cắt khoảng 28 490 ms.
 - [x] C136. (GĐ25) Bơm thử 5 kΩ và 4,9 kΩ: báo tín hiệu 2 000 ms, không cắt; 1 kΩ và 0,9 kΩ: CẮT 1 000 ms, báo tín hiệu 2 000 ms, NGỪNG BƠM, TRỞ VỀ; 5,1 kΩ: không tác động, nút "Đang bơm · Dừng" sáng đến khi bấm.
 - [x] C137. (GĐ25) Biên soạn → Rơ le (có PIN): sửa ngưỡng cấp 1 64R thành 10 kΩ, lưu; trang 64R: bơm 5,1 kΩ báo tín hiệu 2 s. Trả lại 5 kΩ.
+- [ ] C138. (GĐ26) Thanh chọn bảo vệ có "27/50" sau "64R"; bấm 27/50: tiêu đề "Bảo vệ quá dòng kiểm tra áp", sơ đồ nhất thứ chung ghi "TU901 · áp vào 27/50" và "TI trung tính · 10000/1 · dòng vào 27/50", có ký hiệu 18 cạnh MC 901 và 19 cạnh máy phát.
+- [ ] C139. (GĐ26) Chỉ 27/50, bấm 18: máy phát trắng; nhật ký CHO PHÉP 0, MC 901 ĐÓNG 1 000, KHỞI ĐỘNG 1 000, CẮT 4 000, MC 901 MỞ 4 060, TRỞ VỀ 4 060. Tất cả bảo vệ: 32, 40, 21 khởi động 1 005, 46 không tác động; 32 CẮT 1 500 rồi 40 CẮT 1 500; MC 901 MỞ 1 560; 27/50 TRỞ VỀ 1 560.
+- [ ] C140. (GĐ26) Bấm 19: CHO PHÉP 0, KÍCH TỪ 1 000, BỊ KHÓA khoảng 4 525, MC 901 ĐÓNG 8 000; cuối "27/50 KHÔNG TÁC ĐỘNG".
+- [ ] C141. (GĐ26) Chỉ 27/50: ③ CHO PHÉP 500, KHỞI ĐỘNG 500, CẮT 3 500, MC 901 MỞ 3 560; ② không tác động (dòng 116 %). Bơm: Cho phép 44,40 V · 1,10 A cắt 3 000 ms, NGỪNG BƠM; Khóa 50,90 V không cắt; Giữa 47,00 V từ áp định mức không cắt, từ 0 V cắt 3 000 ms; Dòng thấp 1,09 A không cắt.
+- [ ] C142. (GĐ26) Biên soạn → Rơ le (có PIN): sửa thời gian 27/50 thành 2 s, lưu; trang 27/50 bơm Cho phép cắt 2 000 ms. Trả lại 3 s.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -618,6 +636,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ25. Bảo vệ chạm đất rotor 64R (Đồng Nai 4)
 - Chức năng: F113, F114, F115, F116, F117, F118, F119, F120
 - Hoàn thành khi: C133, C134, C135, C136, C137
+
+### GĐ26. Bảo vệ quá dòng kiểm tra áp 27/50 (Đồng Nai 4)
+- Chức năng: F121, F122, F123, F124, F125, F126, F127
+- Hoàn thành khi: C138, C139, C140, C141, C142
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.
