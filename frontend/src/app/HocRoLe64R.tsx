@@ -475,7 +475,6 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                   {troi != null && <> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>
               </div>
               <DoThi64R s={s} tMax={tMax} fn={fnR} troi={troi} lan={troi != null ? lan : null} xem={xemTruoc} />
-              </div>
 
               <section className="space-y-3 rounded-lg border p-3">
                 <h3 className="t-the">Bơm thử <span className="t-phu font-normal">(nối điện trở thử giữa rotor và đất, rơ le tự bơm, hợp bộ ghi thời gian)</span></h3>
