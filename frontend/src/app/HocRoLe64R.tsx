@@ -235,27 +235,6 @@ function DoThi64R({ s, tMax, fn, troi, lan, xem }: { s: TriSo64R; tMax: number; 
   )
 }
 
-/* ---------- Đồng hồ kiểu mê-gôm: kim chỉ điện trở theo thang log ---------- */
-function DongHo64R({ s, r }: { s: TriSo64R; r: number }) {
-  const cx = 130, cy = 110, rr = 92
-  const goc = (x: number) => Math.PI * (1 - (Math.min(Y_HI, Math.max(Y_LO, lg(Math.max(1e-6, x)))) - Y_LO) / (Y_HI - Y_LO))
-  const diem = (x: number, k = rr) => [cx + k * Math.cos(goc(x)), cy - k * Math.sin(goc(x))]
-  const cung = (a: number, b: number, mau: string) => {
-    const [x1, y1] = diem(a), [x2, y2] = diem(b)
-    return <path d={`M${x1} ${y1} A${rr} ${rr} 0 0 1 ${x2} ${y2}`} fill="none" stroke={mau} strokeWidth={14} />
-  }
-  const [kx, ky] = diem(r, rr - 18)
-  return (
-    <svg viewBox="0 0 260 140" className="h-auto w-full max-w-[300px]" role="img" aria-label={`Đồng hồ điện trở rotor – đất: ${ghiR(r)}`}>
-      {cung(0.1, s.r2, "#FCA5A5")}{cung(s.r2, s.r1, "#FCD34D")}{cung(s.r1, 10000, "#86EFAC")}
-      {[0.1, 1, 10, 100, 1000, 10000].map((x) => { const [a, b] = diem(x, rr + 16); return <text key={x} x={a} y={b + 4} textAnchor="middle" fontSize={10} fill="#64748B">{x >= 1000 ? `${x / 1000}M` : x < 1 ? "0,1" : x}</text> })}
-      <line x1={cx} y1={cy} x2={kx} y2={ky} stroke="#0F172A" strokeWidth={3} strokeLinecap="round" />
-      <circle cx={cx} cy={cy} r={6} fill="#0F172A" />
-      <text x={cx} y={cy + 24} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0F172A">{ghiR(r)}</text>
-    </svg>
-  )
-}
-
 /* ---------- Trang 64R ---------- */
 export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
   ts: TriSo; s21: TriSo21; s64r: TriSo64R; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void
@@ -495,12 +474,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                 <span className="tabular-nums">R <span className="font-mono">{ghiR(rNay)}</span> · I bơm <span className="font-mono">{fmt(iBom(s, rNay), 2)} mA</span>
                   {troi != null && <> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>
               </div>
-              <div className="grid items-center gap-3 lg:grid-cols-[1fr_auto]">
-                <DoThi64R s={s} tMax={tMax} fn={fnR} troi={troi} lan={troi != null ? lan : null} xem={xemTruoc} />
-                <div className="flex flex-col items-center gap-1">
-                  <DongHo64R s={s} r={rNay} />
-                  <span className="t-ghichu">Đỏ: dưới {fmt(s.r2, 0)} kΩ cắt · vàng: dưới {fmt(s.r1, 0)} kΩ báo</span>
-                </div>
+              <DoThi64R s={s} tMax={tMax} fn={fnR} troi={troi} lan={troi != null ? lan : null} xem={xemTruoc} />
               </div>
 
               <section className="space-y-3 rounded-lg border p-3">
