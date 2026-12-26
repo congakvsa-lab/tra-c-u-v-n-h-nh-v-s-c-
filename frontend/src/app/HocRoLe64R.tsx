@@ -58,26 +58,42 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo }: {
       : `M160 352 L160 292 L${xR} 292 L${xR} ${yF} L390 ${yF} L390 ${yDat} L125 ${yDat} L125 424`
   const cuon: string[] = [`M${xR} ${yTren}`]
   for (let k = 0; k < 6; k++) cuon.push(`a10 10 0 0 1 0 20`)
-  const trang = (ten: string, dong: boolean, x: number, nhanDong: string, nhanMo: string) => (
-    <g>
-      <rect x={x} y={6} width={150} height={28} rx={14} fill={dong ? "#DCFCE7" : "#F1F5F9"} stroke={dong ? "#16A34A" : "#94A3B8"} />
-      <circle cx={x + 16} cy={20} r={5} fill={dong ? "#16A34A" : "#94A3B8"} />
-      <text x={x + 28} y={24} fontSize={12} fontWeight={600} fill={dong ? "#166534" : "#475569"}>{ten}: {dong ? nhanDong : nhanMo}</text>
-    </g>
-  )
   return (
-    <svg viewBox="0 0 560 470" className="h-auto w-full select-none" role="img" aria-label="Sơ đồ mạch rotor, bộ bơm RXTTE4 và rơ le REG670 của bảo vệ chạm đất rotor 64R">
-      {trang("MC 901", !mo.has("901"), 4, "đóng", "mở")}
-      {trang("MC FCB", !fcbMo, 160, "đóng", "mở")}
-      {trang("H1", !dung, 316, "đang phát", "đã dừng")}
+    <svg viewBox="0 0 670 470" className="h-auto w-full select-none" role="img" aria-label="Sơ đồ máy phát H1, MC 901, mạch rotor, bộ bơm RXTTE4 và rơ le REG670 của bảo vệ chạm đất rotor 64R">
+      {/* Cột nhất thứ theo sơ đồ nhà máy: MBA T1 – TU9T1 – MC 901 – nhánh TE1 – máy phát H1 */}
+      <text x={8} y={16} fontSize={11} fill="#64748B">lên MBA T1 → 220 kV</text>
+      <circle cx={50} cy={32} r={10} fill="none" stroke="#334155" strokeWidth={1.6} />
+      <circle cx={50} cy={46} r={10} fill="none" stroke="#334155" strokeWidth={1.6} />
+      <text x={64} y={44} fontSize={11} fontWeight={600} fill="#334155">T1</text>
+      <line x1={50} y1={56} x2={50} y2={127} stroke="#334155" strokeWidth={2.2} />
+      <line x1={50} y1={84} x2={37} y2={84} stroke="#334155" strokeWidth={1.4} />
+      <circle cx={31} cy={80} r={5} fill="none" stroke="#B45309" strokeWidth={1.4} />
+      <circle cx={31} cy={88} r={5} fill="none" stroke="#B45309" strokeWidth={1.4} />
+      <text x={31} y={72} textAnchor="middle" fontSize={10} fontWeight={600} fill="#B45309">TU9T1</text>
+      <path d="M26 84 L12 84 L12 388 L150 388" fill="none" stroke="#D97706" strokeWidth={1.4} strokeDasharray="5 4" />
+      <text transform="translate(9 250) rotate(-90)" textAnchor="middle" fontSize={10} fill="#B45309">nguồn bơm 120 V (luôn có áp)</text>
+      <g>
+        <title>{"MC 901" + (mo.has("901") ? ": mở" : ": đóng")}</title>
+        <rect x={39} y={127} width={22} height={26} rx={2} fill={mo.has("901") ? "#ECFDF5" : "#FEF2F2"} stroke={mo.has("901") ? "#16A34A" : "#DC2626"} strokeWidth={2} />
+        {mo.has("901") ? <line x1={44} y1={148} x2={57} y2={131} stroke="#16A34A" strokeWidth={2.4} /> : <line x1={50} y1={131} x2={50} y2={149} stroke="#DC2626" strokeWidth={2.4} />}
+        <text x={66} y={138} fontSize={12} fontWeight={700} fill="#0F172A">901</text>
+        <text x={66} y={152} fontSize={10} fill={mo.has("901") ? "#16A34A" : "#DC2626"}>{mo.has("901") ? "mở" : "đóng"}</text>
+      </g>
+      <line x1={50} y1={153} x2={50} y2={276} stroke={dung ? "#94A3B8" : "#334155"} strokeWidth={2.2} />
+      <circle cx={50} cy={232} r={3.5} fill="#334155" />
+      <path d="M50 232 L96 232 L96 50 L180 50 L180 66" fill="none" stroke={dung ? "#94A3B8" : "#334155"} strokeWidth={2} />
+      <text x={100} y={226} fontSize={10} fill="#64748B">TE1</text>
+      <circle cx={50} cy={298} r={22} fill={dung ? "#F1F5F9" : "#DCFCE7"} stroke={dung ? "#94A3B8" : "#16A34A"} strokeWidth={2.2} />
+      <path d="M38 298 q6 -10 12 0 t12 0" fill="none" stroke={dung ? "#64748B" : "#166534"} strokeWidth={2} />
+      <text x={50} y={336} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0F172A">H1</text>
+      <text x={50} y={351} textAnchor="middle" fontSize={10} fontWeight={600} fill={dung ? "#64748B" : "#16A34A"}>{dung ? "đã dừng" : "đang phát"}</text>
+      <g transform="translate(110 0)">
 
       {/* MBA kích từ và cầu chỉnh lưu */}
-      <text x={70} y={52} textAnchor="middle" fontSize={11} fill="#64748B">từ đầu cực H1</text>
-      <line x1={70} y1={56} x2={70} y2={66} stroke={mauDC} strokeWidth={2} />
       <circle cx={70} cy={78} r={12} fill="none" stroke={mauDC} strokeWidth={2} />
       <circle cx={70} cy={96} r={12} fill="none" stroke={mauDC} strokeWidth={2} />
       <text x={90} y={84} fontSize={12} fontWeight={600} fill="#334155">MBA kích từ</text>
-      <text x={90} y={99} fontSize={11} fill="#64748B">phía xoay chiều</text>
+      <text x={90} y={99} fontSize={11} fill="#64748B">TE1 · phía xoay chiều</text>
       <line x1={70} y1={108} x2={70} y2={124} stroke={mauDC} strokeWidth={2} />
       <rect x={35} y={124} width={70} height={48} rx={4} fill="#F8FAFC" stroke="#64748B" />
       <text x={70} y={144} textAnchor="middle" fontSize={11} fontWeight={600} fill="#334155">Cầu chỉnh</text>
@@ -118,7 +134,7 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo }: {
       <text x={125} y={370} textAnchor="middle" fontSize={12} fontWeight={700} fill="#1E3A8A">RXTTE4 · bộ bơm</text>
       <text x={125} y={386} textAnchor="middle" fontSize={11} fill="#1E40AF">R {fmt(s.r, 0)} Ω · C {fmt(s.c, 1)} µF</text>
       <text x={125} y={401} textAnchor="middle" fontSize={11} fill="#1E40AF">bơm ~{fmt(s.uBom, 0)} V, 50 Hz</text>
-      <text x={125} y={416} textAnchor="middle" fontSize={10} fill="#64748B">nguồn TU9T1 (luôn có áp)</text>
+      <text x={125} y={416} textAnchor="middle" fontSize={10} fill="#B45309">nguồn TU9T1 (luôn có áp)</text>
       <line x1={125} y1={424} x2={125} y2={yDat} stroke="#334155" strokeWidth={2} />
       <text x={131} y={439} fontSize={10} fill="#64748B">321</text>
       <rect x={226} y={352} width={66} height={72} rx={6} fill="#F5F3FF" stroke="#6D28D9" strokeWidth={1.4} />
@@ -168,6 +184,7 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo }: {
       <text x={364} y={66} fontSize={12} fill="#64748B">Áp bơm U</text><text x={536} y={66} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill="#0F172A">{fmt(s.uBom, 1)} V</text>
       <text x={364} y={90} fontSize={12} fill="#64748B">Dòng bơm I</text><text x={536} y={90} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={suCo ? "#B91C1C" : "#0F172A"}>{fmt(i, i < 1 ? 2 : 1)} mA</text>
       <text x={364} y={114} fontSize={12} fill="#64748B">R đo (rơ le tính)</text><text x={536} y={114} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={rNay <= s.r2 ? "#B91C1C" : rNay <= s.r1 ? "#B45309" : "#166534"}>{ghiR(rNay)}</text>
+      </g>
     </svg>
   )
 }
