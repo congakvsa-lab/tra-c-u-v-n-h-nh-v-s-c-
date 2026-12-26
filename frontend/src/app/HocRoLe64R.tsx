@@ -478,6 +478,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                 </div>
                 {thanhKeo(NAC_17, m.rf, (x) => { m.rf = x; if (la17) lamLai17() }, "Điện trở chạm đất Rf")}
                 <p className="t-ghichu">Chạm đất đột ngột thường là chạm chết, điện trở gần 0 Ω.</p>
+                {m.vt.loai === "ac" && <p className="t-ghichu">Chạm phía hạ áp TE1: thực tế áp xoay chiều của TE1 cộng thêm vào áp bơm nên rơ le còn dễ tác động hơn mô phỏng. Chỉ thấy khi MC FCB đóng; phía cao áp TE1 thuộc 59N / 64N.</p>}
                 <p className="text-[12px] text-muted-foreground">Chạm đất {tenViTri(m.vt)}, Rf {ghiR(m.rf)}: dòng rơ le đo {fmt(iRL(s, m.rf), 0)} mA.{" "}
                   {kq17.tCat != null ? `Cấp 2 cắt ${fmt(kq17.tCat, 2)} s (MC 901, FCB, dừng máy), cấp 1 vẫn báo tín hiệu ${fmt(kq17.tAl!, 2)} s.` : kq17.tAl != null ? `Cấp 1 báo tín hiệu ${fmt(kq17.tAl, 2)} s, không cắt.` : "Trên ngưỡng cấp 1: không tác động."}</p>
               </div>
