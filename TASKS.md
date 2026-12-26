@@ -130,3 +130,8 @@
 - [x] Máy chủ lưu trị số 24G (ts24, nguon24), kiểm tra giá trị hợp lệ, test (F112)
 - [x] Biên soạn → Rơ le thêm phần 24G; trang 24G lấy số đã lưu (F105–F112)
 - [ ] Dựng, chạy thử và đối chiếu C128–C132
+
+## GĐ25. Bảo vệ chạm đất rotor 64R (Đồng Nai 4) — chưa làm
+- [ ] Máy chủ lưu trị số 64R (ts64r, nguon64r), kiểm tra giá trị hợp lệ, test (F120)
+- [ ] Biên soạn → Rơ le thêm phần 64R; trang 64R lấy số đã lưu (F113–F120)
+- [ ] Dựng, chạy thử và đối chiếu C133–C137
