@@ -135,3 +135,8 @@
 - [x] Máy chủ lưu trị số 64R (ts64r, nguon64r), kiểm tra giá trị hợp lệ, test (F120)
 - [x] Biên soạn → Rơ le thêm phần 64R; trang 64R lấy số đã lưu (F113–F120)
 - [x] Dựng, chạy thử và đối chiếu C133–C137
+
+## GĐ26. Bảo vệ quá dòng kiểm tra áp 27/50 (Đồng Nai 4) — chưa làm
+- [ ] Máy chủ lưu trị số 27/50 (ts50, nguon50), kiểm tra giá trị hợp lệ, test (F127)
+- [ ] Biên soạn → Rơ le thêm phần 27/50; trang 27/50 lấy số đã lưu (F121–F127)
+- [ ] Dựng, chạy thử và đối chiếu C138, C139, C141, C142
