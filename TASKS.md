@@ -138,5 +138,5 @@
 
 ## GĐ26. Bảo vệ quá dòng kiểm tra áp 27/50 (Đồng Nai 4) — đang làm
 - [x] Máy chủ lưu trị số 27/50 (ts50, nguon50), kiểm tra giá trị hợp lệ, test (F127)
-- [ ] Biên soạn → Rơ le thêm phần 27/50; trang 27/50 lấy số đã lưu (F121–F127)
+- [x] Biên soạn → Rơ le thêm phần 27/50; trang 27/50 lấy số đã lưu (F121–F127)
 - [ ] Dựng, chạy thử và đối chiếu C138, C139, C141, C142
