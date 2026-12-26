@@ -271,7 +271,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
   const [, ve] = useReducer((x: number) => x + 1, 0)
   const s = s64r
   const ref = useRef<M>({
-    sc: null, rMin: 3, rf: 0.2, vt: { loai: "rotor", p: 0.5 }, rBom: 5,
+    sc: null, rMin: 3, rf: 0, vt: { loai: "rotor", p: 0.5 }, rBom: 5,
     dangChay: false, t0: 0, troi: 0, kq: null, events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", khongTD: false,
   })
   const m = ref.current
@@ -477,6 +477,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                   ))}
                 </div>
                 {thanhKeo(NAC_17, m.rf, (x) => { m.rf = x; if (la17) lamLai17() }, "Điện trở chạm đất Rf")}
+                <p className="t-ghichu">Chạm đất đột ngột thường là chạm chết, điện trở gần 0 Ω.</p>
                 <p className="text-[12px] text-muted-foreground">Chạm đất {tenViTri(m.vt)}, Rf {ghiR(m.rf)}: dòng rơ le đo {fmt(iRL(s, m.rf), 0)} mA.{" "}
                   {kq17.tCat != null ? `Cấp 2 cắt ${fmt(kq17.tCat, 2)} s (MC 901, FCB, dừng máy), cấp 1 vẫn báo tín hiệu ${fmt(kq17.tAl!, 2)} s.` : kq17.tAl != null ? `Cấp 1 báo tín hiệu ${fmt(kq17.tAl, 2)} s, không cắt.` : "Trên ngưỡng cấp 1: không tác động."}</p>
               </div>
