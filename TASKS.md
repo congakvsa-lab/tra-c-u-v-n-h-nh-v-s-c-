@@ -133,5 +133,5 @@
 
 ## GĐ25. Bảo vệ chạm đất rotor 64R (Đồng Nai 4) — đang làm
 - [x] Máy chủ lưu trị số 64R (ts64r, nguon64r), kiểm tra giá trị hợp lệ, test (F120)
-- [ ] Biên soạn → Rơ le thêm phần 64R; trang 64R lấy số đã lưu (F113–F120)
+- [x] Biên soạn → Rơ le thêm phần 64R; trang 64R lấy số đã lưu (F113–F120)
 - [ ] Dựng, chạy thử và đối chiếu C133–C137

@@ -20,6 +20,7 @@ import { layS59, tinh59, type TriSo59 } from "./roLe59"
 import { layS27, tinh27, type TriSo27 } from "./roLe27"
 import { layS81, tinh81, type TriSo81 } from "./roLe81"
 import { layS24, tCap2, uDm24, type TriSo24 } from "./roLe24"
+import { iRL, layS64R, type TriSo64R } from "./roLe64R"
 
 type Chu = Record<string, string>
 const laDoc = (k: keyof SoBV) => k === "s2" || k === "s3"
@@ -91,6 +92,12 @@ const TS81: [Exclude<keyof TriSo81, "nguon">, string, string][] = [
   ["khoa", "Mức khóa (áp thứ tự thuận dưới)", "% UB"], ["ub", "Điện áp định mức UB", "V"],
 ]
 
+const TS64R: [Exclude<keyof TriSo64R, "nguon">, string, string][] = [
+  ["r1", "Cấp 1 – ngưỡng điện trở (báo tín hiệu)", "kΩ"], ["t1", "Cấp 1 – thời gian", "s"],
+  ["r2", "Cấp 2 – ngưỡng điện trở (cắt)", "kΩ"], ["t2", "Cấp 2 – thời gian", "s"],
+  ["rp", "Điện trở ngoài Rp (RJ1D)", "Ω"], ["r", "Điện trở R trong RXTTE4", "Ω"],
+  ["c", "Tụ chặn C", "µF"], ["uBom", "Áp bơm vào mạch rotor", "V"],
+]
 const TS24: [Exclude<keyof TriSo24, "nguon">, string, string][] = [
   ["a1", "Cấp 1 – ngưỡng (báo động)", "% UB/f"], ["t1", "Cấp 1 – thời gian", "s"],
   ["vLo", "Cấp 2 – điểm 1: mức", "% UB/f"], ["p1", "Cấp 2 – điểm 1: thời gian", "s"],
@@ -138,6 +145,9 @@ function sangChu(ts: TriSo): Chu {
   const s24 = layS24(ts)
   for (const [k] of TS24) c[`ts24.${k}`] = vn(s24[k])
   c.nguon24 = s24.nguon
+  const s64r = layS64R(ts)
+  for (const [k] of TS64R) c[`ts64r.${k}`] = vn(s64r[k])
+  c.nguon64r = s64r.nguon
   return c
 }
 
@@ -187,9 +197,11 @@ export function RoLeBienSoan() {
       nguon81: (c.nguon81 ?? "").trim(),
       ts24: Object.fromEntries(TS24.map(([k]) => [k, so(`ts24.${k}`)])),
       nguon24: (c.nguon24 ?? "").trim(),
+      ts64r: Object.fromEntries(TS64R.map(([k]) => [k, so(`ts64r.${k}`)])),
+      nguon64r: (c.nguon64r ?? "").trim(),
       ...(CO78 ? { db: { ...Object.fromEntries(DB.map(([k]) => [k, so(`db.${k}`)])), v2: c["db.v2"] === "1" }, nguon78: (c.nguon78 ?? "").trim() } : {}),
     }
-    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...Object.values(body.qa), ...Object.values(body.ka), ...Object.values(body.ts81), ...Object.values(body.ts24), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
+    const tatCa = [...Object.values(body.g), ...Object.values(body.t), body.ben15.inPrim, body.ben15.ct, body.ben220.inPrim, body.ben220.ct, ...Object.values(body.kc), ...Object.values(body.kt), ...Object.values(body.cd), ...Object.values(body.cs), ...Object.values(body.ns), ...Object.values(body.qa), ...Object.values(body.ka), ...Object.values(body.ts81), ...Object.values(body.ts24), ...Object.values(body.ts64r), ...(CO78 ? DB.map(([k]) => so(`db.${k}`)) : [])]
     if (tatCa.some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
@@ -500,6 +512,31 @@ export function RoLeBienSoan() {
           <label className="block max-w-2xl space-y-1 text-[13px]">
             <span>Nguồn số liệu 24G</span>
             <Textarea rows={2} value={c.nguon24 ?? ""} onChange={(e) => setC({ ...c, nguon24: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="t-the">Trị số bảo vệ chạm đất rotor 64R – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở trang Mô phỏng Rơ le khi chọn "64R": sơ đồ mạch rotor, đồ thị điện trở, tình huống 16 17 và bơm thử. Bộ bơm RXTTE4 + REG670, nguồn bơm lấy từ TU9T1 (luôn có áp). Cấp 1 chỉ báo tín hiệu; cấp 2 cắt MC 901, FCB và dừng máy.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {TS64R.map(([k, t, hau]) => (
+              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                <span>{t}</span>
+                {o(`ts64r.${k}`, hau)}
+              </label>
+            ))}
+          </div>
+          {(() => {
+            if (TS64R.some(([k]) => Number.isNaN(so(`ts64r.${k}`)))) return null
+            const v = { ...layS64R(goc), ...Object.fromEntries(TS64R.map(([k]) => [k, so(`ts64r.${k}`)])) } as TriSo64R
+            return <p className="text-[12px] text-muted-foreground">Dòng rơ le đo (qua biến dòng 1:10): cấp 1 {vn(Math.round(iRL(v, v.r1)))} mA · cấp 2 {vn(Math.round(iRL(v, v.r2)))} mA · chạm đất chết {vn(Math.round(iRL(v, 0)))} mA</p>
+          })()}
+          <label className="block max-w-2xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu 64R</span>
+            <Textarea rows={2} value={c.nguon64r ?? ""} onChange={(e) => setC({ ...c, nguon64r: e.target.value })} />
           </label>
         </CardContent>
       </Card>
