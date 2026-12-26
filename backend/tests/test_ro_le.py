@@ -397,3 +397,37 @@ def test_sua_tri_so_24_bao_loi(client, bs):
         assert r.status_code == 400, x
         assert chu in r.json()["detail"], (x, r.json())
     assert client.get("/api/hoc-ro-le/tri-so").json() == goc
+
+
+def test_tri_so_64r_mac_dinh(client):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    r = d["ts64r"]
+    assert (r["r1"], r["t1"], r["r2"], r["t2"]) == (5.0, 2.0, 1.0, 1.0)
+    assert (r["rp"], r["r"], r["c"], r["uBom"]) == (220.0, 220.0, 6.8, 41.0)
+    assert "RXTTE4" in d["nguon64r"]
+
+
+def test_sua_tri_so_64r(client, bs):
+    d = client.get("/api/hoc-ro-le/tri-so").json()
+    d["ts64r"]["r1"] = 10
+    d["nguon64r"] = "  Phiếu 64R mới  "
+    assert client.put("/api/bien-soan/tri-so-ro-le", json=d, headers={"X-Phien": "sai"}).status_code == 401
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d).status_code == 200
+    m = client.get("/api/hoc-ro-le/tri-so").json()
+    assert m["ts64r"]["r1"] == 10.0 and m["nguon64r"] == "Phiếu 64R mới"
+    assert m["ts24"]["tMax"] == 1000.0 and m["ts81"]["lF1"] == 48.5
+    d2 = {k: v for k, v in m.items() if k not in ("ts64r", "nguon64r")}
+    assert bs.put("/api/bien-soan/tri-so-ro-le", json=d2).status_code == 200
+    assert client.get("/api/hoc-ro-le/tri-so").json()["ts64r"]["r1"] == 10.0
+
+
+def test_sua_tri_so_64r_bao_loi(client, bs):
+    goc = client.get("/api/hoc-ro-le/tri-so").json()
+    for x, v, chu in [("t1", 0, "lớn hơn 0"), ("r1", 5000, "bằng kΩ"), ("r2", 5, "nhỏ hơn ngưỡng cấp 1"),
+                      ("t2", 1000, "giây"), ("rp", 220000, "bằng Ω"), ("c", 6800, "µF"), ("uBom", 4100, "áp bơm")]:
+        d = {k: (dict(v2) if isinstance(v2, dict) else v2) for k, v2 in goc.items()}
+        d["ts64r"][x] = v
+        r = bs.put("/api/bien-soan/tri-so-ro-le", json=d)
+        assert r.status_code == 400, x
+        assert chu in r.json()["detail"], (x, r.json())
+    assert client.get("/api/hoc-ro-le/tri-so").json() == goc

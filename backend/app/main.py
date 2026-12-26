@@ -1424,6 +1424,17 @@ class TriSo24(BaseModel):
     tMax: float
 
 
+class TriSo64R(BaseModel):
+    r1: float
+    t1: float
+    r2: float
+    t2: float
+    rp: float
+    r: float
+    c: float
+    uBom: float
+
+
 class TriSo81(BaseModel):
     ub: float
     khoa: float
@@ -1467,6 +1478,8 @@ class TriSoRoLeIn(BaseModel):
     nguon81: str = ""
     ts24: TriSo24 | None = None
     nguon24: str = ""
+    ts64r: TriSo64R | None = None
+    nguon64r: str = ""
 
 
 @app.get("/api/hoc-ro-le/tri-so")
@@ -1509,6 +1522,9 @@ def sua_tri_so_ro_le(b: TriSoRoLeIn, db: Session = Depends(get_db)):
     if gt["ts24"] is None:  # bản gửi cũ chưa có phần 24G: giữ số đang lưu
         gt["ts24"], gt["nguon24"] = cu["ts24"], cu["nguon24"]
     gt["nguon24"] = gt["nguon24"].strip()
+    if gt["ts64r"] is None:  # bản gửi cũ chưa có phần 64R: giữ số đang lưu
+        gt["ts64r"], gt["nguon64r"] = cu["ts64r"], cu["nguon64r"]
+    gt["nguon64r"] = gt["nguon64r"].strip()
     loi = ro_le.kiem_tra(gt)
     if loi:
         raise HTTPException(400, loi)

@@ -56,6 +56,9 @@ MAC_DINH = {
     "ts24": {"ub": 15750.0, "a1": 110.0, "t1": 5.0, "vLo": 110.0, "vHi": 140.0, "x2": 116.0, "x3": 122.0, "x4": 128.0, "x5": 136.0,
              "p1": 7200.0, "p2": 3600.0, "p3": 1800.0, "p4": 900.0, "p5": 450.0, "p6": 225.0, "tMin": 7.0, "tMax": 1000.0},
     "nguon24": "Bộ cài đặt 24G tổ máy H1 (người dùng gửi 25/12/2026): cấp 1 V/Hz > 110 % UB/f, 5 s, độc lập, báo động; cấp 2 đặc tuyến tự lập, V/Hz > 110 %, V/Hz >> 140 %, tMax 1000 s; điểm đặc tuyến 110 % 7200 s, 116 % 3600 s, 122 % 1800 s, 128 % 900 s, 136 % 450 s, 140 % 225 s; từ 140 % (88,91 V ở 50 Hz) cắt sau 7 s (người dùng xác nhận; phiếu ghi tMin 0,5 s). Biên bản thử cũ: cấp 1 69,2 V 5,031 s; cấp 2 87 V 340 s, 89,5 V 7,022 s",
+    # Bảo vệ chạm đất rotor 64R: ngưỡng điện trở (kΩ) và thời gian (s) hai cấp; Rp, R (Ω); tụ chặn C (µF); áp bơm (V)
+    "ts64r": {"r1": 5.0, "t1": 2.0, "r2": 1.0, "t2": 1.0, "rp": 220.0, "r": 220.0, "c": 6.8, "uBom": 41.0},
+    "nguon64r": "Phiếu chỉnh định và biên bản thử 64R tổ máy H1 (người dùng gửi 26/12/2026): bộ bơm RXTTE4 + REG670; cấp 1 5 kΩ, 2 s, báo tín hiệu; cấp 2 1 kΩ, 1 s, cắt MC 901, FCB, dừng máy; Rp 220 Ω (RJ1D), R 220 Ω, C 6,8 µF; nguồn bơm từ TU9T1 (110 V vào nấc 120 V, áp bơm khoảng 41 V). Biên bản: 5 kΩ tác động 2 s, 1 kΩ tác động 1 s",
     "nguon81": "Phiếu chỉnh định bảo vệ 81 tổ máy H1: 81H theo phiếu mới Điều độ A0 (cấp 1–3: 51,2 Hz / 0,5 s; phiếu cũ 51,5 Hz / 180 s, 52 Hz / 30 s, 54 Hz / 0,5 s); 81L 48,5 Hz / 60 s, 47,5 Hz / 30 s, 46 Hz / 0,5 s; khóa U1 < 50 % UB. Biên bản thử: 81H 54 Hz đo 0,68 s; 81L 48,498 / 47,498 / 45,998 Hz, 60,16 / 30,18 / 0,676 s; khóa đo 32,1–33,3 V",
 }
 
@@ -65,12 +68,12 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns", "qa", "ka", "ts81", "ts24"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns", "qa", "ka", "ts81", "ts24", "ts64r"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
         if isinstance(luu.get("db"), dict):
             gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
-        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46", "nguon59", "nguon27", "nguon81", "nguon24"):
+        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46", "nguon59", "nguon27", "nguon81", "nguon24", "nguon64r"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -208,6 +211,21 @@ def kiem_tra(gt: dict) -> str | None:
         return "24G: thời gian ghi bằng giây, ví dụ 5 hoặc 1000"
     if v["ub"] < 1000:
         return "24G: điện áp định mức ghi bằng V, ví dụ 15750"
+    r = gt["ts64r"]
+    if any(r[x] <= 0 for x in r):
+        return "64R: mọi trị số phải lớn hơn 0"
+    if r["r1"] > 1000 or r["r2"] > 1000:
+        return "64R: ngưỡng điện trở ghi bằng kΩ, ví dụ 5 hoặc 1"
+    if r["r2"] >= r["r1"]:
+        return "64R: ngưỡng cấp 2 (cắt) phải nhỏ hơn ngưỡng cấp 1 (báo tín hiệu), ví dụ 1 và 5 kΩ"
+    if r["t1"] > 600 or r["t2"] > 600:
+        return "64R: thời gian ghi bằng giây, ví dụ 2 hoặc 1"
+    if r["rp"] > 100000 or r["r"] > 100000:
+        return "64R: Rp và R ghi bằng Ω, ví dụ 220"
+    if r["c"] > 1000:
+        return "64R: tụ chặn ghi bằng µF, ví dụ 6,8"
+    if r["uBom"] > 1000:
+        return "64R: áp bơm ghi bằng V, ví dụ 41"
     return None
 
 
