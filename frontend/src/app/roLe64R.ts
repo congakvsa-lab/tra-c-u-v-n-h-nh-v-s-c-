@@ -34,6 +34,11 @@ export const xc64 = (s: TriSo64R) => 1 / (2 * Math.PI * 50 * s.c * 1e-6)
 /** Dòng bơm (mA) khi điện trở chạm đất là rf (kΩ); rf rất lớn thì dòng gần 0 */
 export const iBom = (s: TriSo64R, rf: number) => (s.uBom / Math.hypot(s.rp + s.r + rf * 1000, xc64(s))) * 1000
 /** Rơ le tính ngược điện trở chạm đất từ dòng đo được (kΩ) */
+/** Biến dòng trong RXTTE4 (ICT 1:10): rơ le đo dòng bằng 10 lần dòng chạy trong rotor */
+export const ICT = 10
+/** Dòng phía rơ le (mA), số REG670 hiển thị; khớp biểu đồ độ nhạy REG670 50 Hz của hãng ở 0 µF */
+export const iRL = (s: TriSo64R, rf: number) => iBom(s, rf) * ICT
+
 export const rTuDong = (s: TriSo64R, i: number) => {
   const z = s.uBom / (i / 1000)
   return Math.max(0, Math.sqrt(Math.max(0, z * z - xc64(s) ** 2)) - s.rp - s.r) / 1000

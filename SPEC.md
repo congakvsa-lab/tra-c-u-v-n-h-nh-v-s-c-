@@ -297,7 +297,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 
 ## Cần xác nhận
 - (GĐ24) Tình huống ⑮: dạng ba đợt dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm. Đặc tuyến cấp 2 theo hình người dùng gửi (sáu điểm nối thẳng), cắt ở tMax 1000 s.
-- (GĐ25) 64R: bỏ qua điện dung rotor – đất (coi như rơ le đã bù); cách điện tốt giả định 2 MΩ; tình huống 16 rút gọn 30 s và giảm theo thang log là minh họa; áp bơm 41 V tính từ 110 V vào nấc 120 V.
+- (GĐ25) 64R: bỏ qua điện dung rotor – đất (coi như rơ le đã bù); cách điện tốt giả định 2 MΩ; tình huống 16 rút gọn 30 s và giảm theo thang log là minh họa; áp bơm 41 V tính từ 110 V vào nấc 120 V. Dòng hiển thị là dòng phía rơ le (qua biến dòng 1:10 trong RXTTE4): 5 kΩ ≈ 75 mA, 1 kΩ ≈ 271 mA; khớp biểu đồ độ nhạy REG670 50 Hz của hãng ở 0 µF (người dùng gửi 26/12/2026).
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
 - (GĐ20) Ngắn mạch ①–⑤ trên trang 46 giả định là ngắn mạch hai pha (I2 = I sự cố / √3); ngắn mạch ba pha đối xứng thì 46 không thấy. Tình huống ⑩: dòng nghịch khi hở một pha tùy tải và lưới nên cho kéo trực tiếp, giữ không đổi trong lúc sự cố.
 - (GĐ15) Sự cố ⑤ (đường dây gần trạm): giả định bảo vệ đường dây cắt sau 100 ms nên 21 trở về. Thời gian thật tùy bảo vệ đường dây.

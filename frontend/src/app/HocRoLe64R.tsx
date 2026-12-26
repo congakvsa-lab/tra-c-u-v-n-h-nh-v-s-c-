@@ -13,7 +13,7 @@ import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
 import {
-  KT64R, LAMPS64R, R_TOT, T16, ghiR, iBom, mauLuc64R, moPhong64R, tenViTri, xc64, type Ev64R, type KQ64R, type TriSo64R, type ViTri,
+  KT64R, LAMPS64R, R_TOT, T16, ghiR, iRL, mauLuc64R, moPhong64R, tenViTri, xc64, type Ev64R, type KQ64R, type TriSo64R, type ViTri,
 } from "./roLe64R"
 import { NutCheDo } from "./HocRoLe21"
 import { NhanSuKien, hangSuKien } from "./nhanSuKien"
@@ -48,7 +48,7 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
     : !fcbMo ? { nen: "#F6D77A", vien: "#C9A227", song: "#7A5C00" } : { nen: "#fff", vien: "#94A3B8", song: "#94A3B8" }
   const coDC = !fcbMo // còn kích từ một chiều
   const mauDC = coDC ? "#334155" : "#CBD5E1"
-  const i = iBom(s, rNay)
+  const i = iRL(s, rNay)
   const keoP = (e: React.PointerEvent<SVGRectElement>) => {
     if (!onKeo) return
     const svg = e.currentTarget.ownerSVGElement!, b = svg.getBoundingClientRect()
@@ -192,10 +192,10 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
       ))}
 
       {/* Số đo */}
-      <rect x={352} y={46} width={196} height={86} rx={8} fill="#fff" stroke="#E2E8F0" />
+      <rect x={352} y={46} width={196} height={96} rx={8} fill="#fff" stroke="#E2E8F0" />
       <text x={364} y={66} fontSize={12} fill="#64748B">Áp bơm U</text><text x={536} y={66} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill="#0F172A">{fmt(s.uBom, 1)} V</text>
-      <text x={364} y={90} fontSize={12} fill="#64748B">Dòng bơm I</text><text x={536} y={90} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={suCo ? "#B91C1C" : "#0F172A"}>{fmt(i, i < 1 ? 2 : 1)} mA</text>
-      <text x={364} y={114} fontSize={12} fill="#64748B">R đo (rơ le tính)</text><text x={536} y={114} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={rNay <= s.r2 ? "#B91C1C" : rNay <= s.r1 ? "#B45309" : "#166534"}>{ghiR(rNay)}</text>
+      <text x={364} y={90} fontSize={12} fill="#64748B">Dòng rơ le đo I</text><text x={364} y={102} fontSize={9.5} fill="#94A3B8">(qua biến dòng 1:10)</text><text x={536} y={90} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={suCo ? "#B91C1C" : "#0F172A"}>{fmt(i, i < 1 ? 2 : 1)} mA</text>
+      <text x={364} y={124} fontSize={12} fill="#64748B">R đo (rơ le tính)</text><text x={536} y={124} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={rNay <= s.r2 ? "#B91C1C" : rNay <= s.r1 ? "#B45309" : "#166534"}>{ghiR(rNay)}</text>
       </g>
     </svg>
   )
@@ -314,7 +314,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
   }
   const chon17 = () => {
     moi(); m.sc = "17"; m.t0 = DH.bayGio(); m.dangChay = true
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_17} ${tenViTri(m.vt)}, Rf = ${ghiR(m.rf)}; dòng bơm tăng lên ${fmt(iBom(s, m.rf), 1)} mA` + (tatCa ? "" : " (chỉ xét 64R)"), 0)
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${SU_CO_17} ${tenViTri(m.vt)}, Rf = ${ghiR(m.rf)}; dòng rơ le đo tăng lên ${fmt(iRL(s, m.rf), 0)} mA` + (tatCa ? "" : " (chỉ xét 64R)"), 0)
     khongTDKhac()
     phat(kq17, () => ketThuc(kq17, giuKD(kq17)))
   }
@@ -343,7 +343,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
       if (v.v2 && xoa != null) henLuc(xoa + 5, () => ghi("21", "TRỞ VỀ", "green", "Sự cố đã được cắt trước khi hết thời gian trễ của 21", xoa! + 5))
       tHet = ((xoa ?? 0) + 1500) / 1000
     }
-    henLuc(8, () => ghi("64R", "KHÔNG TÁC ĐỘNG", "grey", `Sự cố phía stato, cách điện rotor vẫn tốt (R ≈ ${ghiR(R_TOT)}, dòng bơm ${fmt(iBom(s, R_TOT), 2)} mA)`, 8))
+    henLuc(8, () => ghi("64R", "KHÔNG TÁC ĐỘNG", "grey", `Sự cố phía stato, cách điện rotor vẫn tốt (R ≈ ${ghiR(R_TOT)}, dòng rơ le đo ${fmt(iRL(s, R_TOT), 2)} mA)`, 8))
     dongHo.current = DH.lap(() => {
       const t = bayGio() / 1000
       m.troi = Math.min(t, tHet)
@@ -355,7 +355,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
   /* Bơm thử: nối điện trở thử giữa cực âm rotor và đất; rơ le tự bơm, hợp bộ ghi thời gian tác động */
   const bom = () => {
     moi(); m.sc = null; m.t0 = DH.bayGio(); m.dangChay = true
-    ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Nối điện trở thử ${ghiR(m.rBom)} giữa rotor và đất: dòng bơm ${fmt(iBom(s, m.rBom), 2)} mA, rơ le đo ${ghiR(m.rBom)}`, 0)
+    ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Nối điện trở thử ${ghiR(m.rBom)} giữa rotor và đất: dòng rơ le đo ${fmt(iRL(s, m.rBom), 1)} mA, rơ le đo ${ghiR(m.rBom)}`, 0)
     const kq = moPhong64R(s, "bom", { rf: m.rBom })
     if (kq.chay) {
       henLuc(1000, () => { m.khongTD = true; ghi("64R", "KHÔNG TÁC ĐỘNG", "grey", `R ${ghiR(m.rBom)} > ${fmt(s.r1, 0)} kΩ: không khởi động; điện trở thử vẫn nối đến khi bấm dừng`, 1000) })
@@ -477,7 +477,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                   ))}
                 </div>
                 {thanhKeo(NAC_17, m.rf, (x) => { m.rf = x; if (la17) lamLai17() }, "Điện trở chạm đất Rf")}
-                <p className="text-[12px] text-muted-foreground">Chạm đất {tenViTri(m.vt)}, Rf {ghiR(m.rf)}: dòng bơm {fmt(iBom(s, m.rf), 1)} mA.{" "}
+                <p className="text-[12px] text-muted-foreground">Chạm đất {tenViTri(m.vt)}, Rf {ghiR(m.rf)}: dòng rơ le đo {fmt(iRL(s, m.rf), 0)} mA.{" "}
                   {kq17.tCat != null ? `Cấp 2 cắt ${fmt(kq17.tCat, 2)} s (MC 901, FCB, dừng máy), cấp 1 vẫn báo tín hiệu ${fmt(kq17.tAl!, 2)} s.` : kq17.tAl != null ? `Cấp 1 báo tín hiệu ${fmt(kq17.tAl, 2)} s, không cắt.` : "Trên ngưỡng cấp 1: không tác động."}</p>
               </div>
             </div>
@@ -501,7 +501,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                     : rNay <= s.r1 ? ["Vượt ngưỡng", "bg-amber-200 text-amber-950"] : ["Bình thường", "bg-green-100 text-green-800"]
                   return <Badge className={cn("text-[13px]", mau)}>{nhan}</Badge>
                 })()}
-                <span className="tabular-nums">R <span className="font-mono">{ghiR(rNay)}</span> · I bơm <span className="font-mono">{fmt(iBom(s, rNay), 2)} mA</span>
+                <span className="tabular-nums">R <span className="font-mono">{ghiR(rNay)}</span> · I rơ le <span className="font-mono">{fmt(iRL(s, rNay), 1)} mA</span>
                   {troi != null && <> · <span className="font-mono">{fmt(m.troi, 2)} s</span></>}</span>
               </div>
               <DoThi64R s={s} tMax={tMax} fn={fnR} troi={troi} lan={troi != null ? lan : null} xem={xemTruoc} />
@@ -518,7 +518,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                   <NutBom className="h-9" dang={m.dangChay && !m.sc} disabled={m.dangChay} onBom={bom} onDung={thoi} />
                   {m.dangChay && m.sc && <Button size="sm" variant="outline" className="h-9" onClick={thoi}>Dừng</Button>}
                 </div>
-                <p className="t-ghichu">{ghiR(m.rBom)}: dòng bơm {fmt(iBom(s, m.rBom), 2)} mA ·{" "}
+                <p className="t-ghichu">{ghiR(m.rBom)}: dòng rơ le đo {fmt(iRL(s, m.rBom), 1)} mA ·{" "}
                   {m.rBom <= s.r2 ? `cấp 2 cắt sau ${fmt(s.t2, 0)} s, cấp 1 báo sau ${fmt(s.t1, 0)} s` : m.rBom <= s.r1 ? `cấp 1 báo sau ${fmt(s.t1, 0)} s` : "trên ngưỡng, không tác động"}</p>
               </section>
               {la16 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">16. {SU_CO_16}.</b> Cuộn rotor bị ẩm, bám bụi than chổi than hoặc cách điện già đi làm điện trở rotor – đất giảm dần. Dòng bơm qua tụ tăng theo, rơ le tính ra điện trở nhỏ dần.
@@ -552,8 +552,8 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
               <Table>
                 <TableHeader><TableRow><TableHead>Cấp</TableHead><TableHead>Ngưỡng</TableHead><TableHead>Thời gian</TableHead><TableHead>Tác động</TableHead></TableRow></TableHeader>
                 <TableBody className="text-[13px]">
-                  <TableRow><TableCell>Cấp 1</TableCell><TableCell className="font-mono">R ≤ {fmt(s.r1, 0)} kΩ · I ≥ {fmt(iBom(s, s.r1), 2)} mA</TableCell><TableCell className="font-mono">{fmt(s.t1, 0)} s</TableCell><TableCell>Báo "U1(2) RJ1B 64R ACTION", không cắt</TableCell></TableRow>
-                  <TableRow><TableCell>Cấp 2</TableCell><TableCell className="font-mono">R ≤ {fmt(s.r2, 0)} kΩ · I ≥ {fmt(iBom(s, s.r2), 2)} mA</TableCell><TableCell className="font-mono">{fmt(s.t2, 0)} s</TableCell><TableCell>Cắt MC 901, FCB, dừng tổ máy</TableCell></TableRow>
+                  <TableRow><TableCell>Cấp 1</TableCell><TableCell className="font-mono">R ≤ {fmt(s.r1, 0)} kΩ · I ≥ {fmt(iRL(s, s.r1), 0)} mA</TableCell><TableCell className="font-mono">{fmt(s.t1, 0)} s</TableCell><TableCell>Báo "U1(2) RJ1B 64R ACTION", không cắt</TableCell></TableRow>
+                  <TableRow><TableCell>Cấp 2</TableCell><TableCell className="font-mono">R ≤ {fmt(s.r2, 0)} kΩ · I ≥ {fmt(iRL(s, s.r2), 0)} mA</TableCell><TableCell className="font-mono">{fmt(s.t2, 0)} s</TableCell><TableCell>Cắt MC 901, FCB, dừng tổ máy</TableCell></TableRow>
                 </TableBody>
               </Table>
               <Table>
@@ -562,7 +562,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                   <TableRow><TableCell>Rp ngoài (RJ1D)</TableCell><TableCell className="text-right font-mono">{fmt(s.rp, 0)} Ω</TableCell><TableCell>Áp / dòng kích từ định mức</TableCell><TableCell className="text-right font-mono">{KT64R.ufn} V / {KT64R.ifn} A</TableCell></TableRow>
                   <TableRow><TableCell>R trong RXTTE4</TableCell><TableCell className="text-right font-mono">{fmt(s.r, 0)} Ω</TableCell><TableCell>Áp / dòng kích từ không tải</TableCell><TableCell className="text-right font-mono">{KT64R.ufo} V / {KT64R.ifo} A</TableCell></TableRow>
                   <TableRow><TableCell>Tụ chặn C (dung kháng 50 Hz)</TableCell><TableCell className="text-right font-mono">{fmt(s.c, 1)} µF ({fmt(xc64(s), 1)} Ω)</TableCell><TableCell>Áp / dòng kích từ cường hành</TableCell><TableCell className="text-right font-mono">{KT64R.up} V / {KT64R.ip} A</TableCell></TableRow>
-                  <TableRow><TableCell>Áp bơm (từ TU9T1)</TableCell><TableCell className="text-right font-mono">{fmt(s.uBom, 0)} V</TableCell><TableCell>Dòng bơm khi chạm đất chết (0 Ω)</TableCell><TableCell className="text-right font-mono">{fmt(iBom(s, 0), 1)} mA</TableCell></TableRow>
+                  <TableRow><TableCell>Áp bơm (từ TU9T1)</TableCell><TableCell className="text-right font-mono">{fmt(s.uBom, 0)} V</TableCell><TableCell>Dòng rơ le đo khi chạm đất chết (0 Ω, qua biến dòng 1:10)</TableCell><TableCell className="text-right font-mono">{fmt(iRL(s, 0), 0)} mA</TableCell></TableRow>
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
