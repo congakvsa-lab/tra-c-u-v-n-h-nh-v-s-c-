@@ -420,9 +420,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                               {xong ? <Check className="size-3.5" /> : i + 1}
                             </span>
                             <span className={cn("text-[13px]", dangO ? "font-semibold" : xong ? "font-medium text-[#334155]" : "font-medium text-muted-foreground")}>{ten}</span>
-                            {dangO && p && i === 0 && <NutTiep ten="Sang kiểm tra thiết bị" onTiep={() => setP({ ...p, buoc: 3 })} />}
-                            {dangO && p && i === 1 && <NutTiep ten="Sang xác định nguyên nhân" onTiep={() => setP({ ...p, buoc: 4 })} />}
-                            {dangO && p && i === 2 && p.nnChot && <NutTiep ten="Sang xử lý sự cố" onTiep={() => setP({ ...p, buoc: 5 })} />}
                           </div>
                           {tom && <p className="t-phu mt-0.5 pl-[34px]">{tom}</p>}
                           {dangO && p && <div className="mt-3 space-y-3">
@@ -430,6 +427,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                             {i === 1 && <BuocKiemTra p={p} onKT={kiemTra} />}
                             {i === 2 && <BuocNguyenNhan p={p} onChot={chotNN} />}
                             {i === 3 && <BuocHanhDong p={p} onHD={bamHD} dang={dang} onKetThuc={() => void ketThuc()} />}
+                            {i === 0 && <NutTiep ten="Sang kiểm tra thiết bị" onTiep={() => setP({ ...p, buoc: 3 })} />}
+                            {i === 1 && <NutTiep ten="Sang xác định nguyên nhân" onTiep={() => setP({ ...p, buoc: 4 })} />}
+                            {i === 2 && p.nnChot && <NutTiep ten="Sang xử lý sự cố" onTiep={() => setP({ ...p, buoc: 5 })} />}
                           </div>}
                         </li>
                       )
@@ -583,7 +583,14 @@ function SoTT({ so, on }: { so: number | null; on: boolean }) {
 
 /** Nút sang bước tiếp: chỉ biểu tượng mũi tên, rê chuột hiện tên */
 function NutTiep({ ten, onTiep }: { ten: string; onTiep: () => void }) {
-  return <Button size="sm" title={ten} aria-label={ten} onClick={onTiep} className="ml-auto h-7 gap-1 px-2.5 text-[12px]">Tiếp<ArrowRight className="size-3.5" /></Button>
+  return (
+    <div className="flex justify-end">
+      <Button variant="outline" size="sm" title={ten} aria-label={ten} onClick={onTiep}
+        className="border-primary/30 text-primary hover:bg-primary/10 hover:text-primary h-7 gap-1 rounded-full bg-white px-3 text-[12px] font-medium">
+        Tiếp<ArrowRight className="size-3.5" />
+      </Button>
+    </div>
+  )
 }
 
 /** Bước 1 – Hiện tượng */
