@@ -431,7 +431,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                             {i === 2 && <BuocNguyenNhan p={p} onChot={chotNN} />}
                             {i === 4 && kq && <p className="text-[13px]"><b className="tabular-nums">{kq.ketQua.tong}</b>/100 điểm{" "}
                               <Badge className={kq.ketQua.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.ketQua.dat ? "Đạt" : "Không đạt"}</Badge>
-                              <span className="t-phu mt-1 block">Xem chi tiết ở khung Rút kinh nghiệm bên dưới.</span></p>}
+                              <span className="t-phu mt-1 block">Xem chi tiết ở khung Kết quả và rút kinh nghiệm bên dưới.</span></p>}
                             {i === 3 && <BuocHanhDong p={p} onHD={bamHD} dang={dang} onKetThuc={() => void ketThuc()} />}
                             {i === 0 && <NutTiep ten="Sang kiểm tra thiết bị" onTiep={() => setP({ ...p, buoc: 3 })} />}
                             {i === 1 && <NutTiep ten="Sang xác định nguyên nhân" onTiep={() => setP({ ...p, buoc: 4 })} />}
@@ -498,12 +498,12 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           <div className="@container">
           <div className={cn("grid items-start gap-3", p && kq && "@min-[1080px]:grid-cols-2")}>
           {p && kq && <KetQuaView p={p} kq={kq.ketQua} onLai={p.cap === "sat-hach" ? undefined : lamLai} />}
-          <Card className={cn(VIEN_KHUNG, "gap-0 py-0")}>
+          <Card className={cn(VIEN_KHUNG, "gap-0 py-0", kq && "flex h-[680px] flex-col")}>
             <div className={cn(DAU_KHUNG, "flex items-center justify-between")}>
               <p className={TEN_KHUNG}>Nhật ký sự kiện</p>
               {!!suKien.length && <span className="t-ghichu text-(--khung-chu)">{suKien.length} sự kiện · mới nhất ở trên</span>}
             </div>
-            <div className={cn("overflow-auto", kq ? "max-h-[720px]" : "max-h-56")}>
+            <div className={cn("overflow-auto", kq ? "min-h-0 flex-1" : "max-h-56")}>
               {!suKien.length ? <p className="text-muted-foreground px-4 py-3 text-[13px]">{p ? "Chưa có sự kiện." : "Chưa có sự kiện. Bấm Bắt đầu để chạy kịch bản."}</p> : (
                 <table className="w-full text-[13px]">
                   <thead className="bg-muted/60 sticky top-0 text-left">
@@ -799,15 +799,15 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boo
   const dg = new Map(kq.doiChieu.map((x) => [x.khoa, x.danhGia]))
   const tenKhoa = (k: string) => kq.doiChieu.find((x) => x.khoa === k)?.ten ?? (k.startsWith("tb:") ? `${k.split(":")[1] === "dong" ? "Đóng" : "Mở"} ${tenTB(k.split(":")[2])}` : tenHD(p.kb, k.slice(3)))
   return (
-    <Card className={cn(VIEN_KHUNG, "gap-0 py-0")}>
+    <Card className={cn(VIEN_KHUNG, "flex h-[680px] flex-col gap-0 py-0")}>
       <div className={cn(DAU_KHUNG, "flex flex-wrap items-center justify-between gap-2")}>
-        <p className={TEN_KHUNG}>Rút kinh nghiệm</p>
+        <p className={TEN_KHUNG}>Kết quả và rút kinh nghiệm</p>
         <span className="flex items-center gap-2 text-[13px] text-(--khung-chu)">
           <b className="tabular-nums">{kq.tong}</b>/100 điểm
           <Badge className={kq.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</Badge>
         </span>
       </div>
-      <div className="max-h-[720px] overflow-auto">
+      <div className="min-h-0 flex-1 overflow-auto">
         <div className="space-y-2 px-4 py-3">
           {!!kq.nghiemTrong.length && <div className="flex flex-wrap gap-1.5">{kq.nghiemTrong.map((n) => <Badge key={n} className="bg-red-100 whitespace-normal text-red-800">Lỗi nghiêm trọng: {n}</Badge>)}</div>}
           {p.bc.lyDo && <p className="text-[13px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
