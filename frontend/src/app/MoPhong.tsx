@@ -23,7 +23,7 @@ import {
   dayDaLam, dienBienDayDu, fmtGiay, khoaBuoc,
   type BaoCao, type CaiDat, type Cap, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TTMayPhat, type TruongHop,
 } from "./moPhongLogic"
-import { CHINH_LUU, DAY, KHOI, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
+import { CHINH_LUU, DAY, KHOI, KHUNG, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string }
 type NguoiTap = { id: number; hoTen: string; chucDanh: string }
@@ -608,14 +608,19 @@ function BuocHanhDong({ p, onHD, goiY, dang, onKetThuc }: { p: Phien; onHD: (id:
 export function SoDo({ tt, mf = {}, doiLuc, onBam }: { tt: Record<string, TT>; mf?: Record<string, TTMayPhat>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void }) {
   const mauDay = { cao: "#1e40af", ha: "#2563eb", td: "#d97706" }
   return (
-    <svg viewBox="0 0 1000 780" className="w-full select-none" role="img" aria-label="Sơ đồ một sợi Nhà máy Đồng Nai 4">
+    <svg viewBox={`0 0 ${KHUNG.w} ${KHUNG.h}`} className="w-full select-none" role="img" aria-label="Sơ đồ một sợi Nhà máy Đồng Nai 4">
       {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={mauDay[d.mau ?? "cao"]} strokeWidth={2} />)}
-      {THANH_CAI.map((b) => (
-        <g key={b.ten}>
-          <line x1={b.x1} x2={b.x2} y1={b.y} y2={b.y} stroke={b.mau === "td" ? "#b45309" : "#1e3a8a"} strokeWidth={6} strokeLinecap="round" />
-          <text x={b.nhanPhai ? b.x2 + 6 : b.x1 - 6} y={b.y + 4} textAnchor={b.nhanPhai ? "start" : "end"} fontSize={12} fontWeight={700} fill="#1e3a8a">{b.ten}</text>
-        </g>
-      ))}
+      {THANH_CAI.map((b) => {
+        const doc = b.y2 != null
+        const mau = b.mau === "td" ? "#b45309" : "#1e3a8a"
+        const [tx, ty, neo] = doc ? [b.x1, b.y - 10, "middle"] : b.nhan === "tren" ? [b.x1 - 4, b.y - 8, "end"] : b.nhanPhai ? [b.x2 + 6, b.y + 4, "start"] : [b.x1 - 6, b.y + 4, "end"]
+        return (
+          <g key={b.ten}>
+            <line x1={b.x1} x2={doc ? b.x1 : b.x2} y1={b.y} y2={doc ? b.y2 : b.y} stroke={mau} strokeWidth={6} strokeLinecap="round" />
+            <text x={tx} y={ty} textAnchor={neo as "start" | "middle" | "end"} fontSize={12} fontWeight={700} fill={mau}>{b.ten}</text>
+          </g>
+        )
+      })}
       {KHOI.map((k) => <KhoiSvg key={k.ten} k={k} mf={mf[k.ten]} />)}
       {CHINH_LUU.map((c) => <polygon key={c.x} points={`${c.x - 6},${c.y - 5} ${c.x + 6},${c.y - 5} ${c.x},${c.y + 5}`} fill="white" stroke="#0f172a" strokeWidth={1.3}><title>Bộ chỉnh lưu kích từ</title></polygon>)}
       {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 11 : 12} fontWeight={600} fill="#334155">{n.t}</text>)}
@@ -638,8 +643,7 @@ function KhoiSvg({ k, mf }: { k: (typeof KHOI)[number]; mf?: TTMayPhat }) {
         </g>
       )}
       {k.loai === "diesel" && <><circle cx={k.x} cy={k.y} r={10} fill="white" stroke={c} strokeWidth={1.5} /><text x={k.x} y={k.y + 4} textAnchor="middle" fontSize={11} fontWeight={700}>D</text></>}
-      {/* H2 ghi tên bên trái để chừa chỗ cho cuộn dây rô to bên phải */}
-      <text x={k.loai === "mf" ? (k.x > 500 ? k.x - 24 : k.x + 24) : k.x + (k.loai === "mba" ? 18 : 12)} y={k.y + 4} textAnchor={k.loai === "mf" && k.x > 500 ? "end" : "start"} fontSize={k.loai === "mf" || k.loai === "mba" ? 14 : 10} fontWeight={700} fill="#0f172a">{k.ten}</text>
+            <text x={k.loai === "mf" ? k.x : k.nhanTrai ? k.x - 12 : k.x + (k.loai === "mba" ? 18 : 12)} y={k.loai === "mf" ? k.y + 36 : k.y + 4} textAnchor={k.loai === "mf" ? "middle" : k.nhanTrai ? "end" : "start"} fontSize={k.loai === "mf" || k.loai === "mba" ? 14 : 10} fontWeight={700} fill="#0f172a">{k.ten}</text>
       {k.phu && <text x={k.x + 18} y={k.y + 17} fontSize={9} fill="#64748b">{k.phu}</text>}
     </g>
   )
@@ -679,9 +683,12 @@ function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: 
         : <><line y1={g[1] - 6} y2={g[1] + 6} x1={g[0]} x2={g[0]} stroke="#475569" strokeWidth={1.5} /><line y1={g[1] - 3.5} y2={g[1] + 3.5} x1={g[0] + dx * 3} x2={g[0] + dx * 3} stroke="#475569" strokeWidth={1.5} /></>}
     </>
   }
-  const nx = t.loai === "dtd" ? (t.huong === "d" ? cx + 10 : cx) : t.x + (t.ngang ? (t.nhan === "p" ? -4 : 4) : lx)
-  const ny = t.loai === "dtd" ? (t.huong === "d" ? cy + 4 : cy - 9) : t.ngang ? t.y - 12 : t.y + 4
-  const na = t.loai === "dtd" ? (t.huong === "d" ? "start" : "middle") : t.ngang ? (t.nhan === "p" ? "start" : "end") : anchor
+  // dao tiếp địa thả xuống: tên dưới ký hiệu đất; thiết bị nằm ngang: tên ở giữa phía trên
+  // dao tiếp địa nhánh ngang: tên ở ngoài ký hiệu đất, không đè lên đường dây
+  const ra = t.huong === "t" ? -1 : 1
+  const nx = t.loai === "dtd" ? (t.huong === "d" ? t.x : t.x + ra * 36) : t.ngang ? t.x : t.x + lx
+  const ny = t.loai === "dtd" ? (t.huong === "d" ? t.y + 44 : t.y + 4) : t.ngang ? t.y - (t.loai === "mc" ? 14 : 12) : t.y + 4
+  const na = t.loai === "dtd" ? (t.huong === "d" ? "middle" : t.huong === "t" ? "end" : "start") : t.ngang ? "middle" : anchor
   return (
     <g className={cn("cursor-pointer", moi && "animate-pulse")} onClick={onBam}>
       <title>{`${tenTB(t.id)} – đang ${dong ? "đóng" : "mở"}. Bấm để ${dong ? "mở" : "đóng"}`}</title>
