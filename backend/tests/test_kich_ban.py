@@ -120,6 +120,8 @@ def test_danh_sach_thiet_bi_khop_so_do():
     """Danh sách thiết bị máy chủ dùng để kiểm tra phải khớp với sơ đồ trên giao diện"""
     goc = Path(__file__).resolve().parents[2]
     ts = (goc / "frontend/src/app/soDoDN4.ts").read_text(encoding="utf-8")
+    # thiết bị ghi rời { id: "..." } và thiết bị ghi theo hàng ["272", "mc", 295]
     tren_so_do = re.findall(r'\{ id: "([^"]+)"', ts)
+    tren_so_do += re.findall(r'\["([^"]+)", "(?:mc|dcl|dtd)", \d+\]', ts)
     ds = json.loads((goc / "backend/app/thiet_bi_dn4.json").read_text(encoding="utf-8"))["thietBi"]
     assert sorted(tren_so_do) == sorted(ds)
