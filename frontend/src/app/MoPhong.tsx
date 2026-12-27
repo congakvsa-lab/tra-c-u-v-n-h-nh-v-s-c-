@@ -38,6 +38,8 @@ const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
 const TIEU_DE = "t-the"
 /** chiều cao chung của hàng ba cột: vừa màn hình nhưng không cao hơn sơ đồ (rộng 1000 × cao 810) cần, để khỏi thừa khoảng trống */
 const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.81_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_312px)_*_0.81_+_64px)))] @min-[1080px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_584px)_*_0.81_+_64px)))]"
+/** tên ngắn cho ô thông số: công suất tổ máy ghi P1, P2 (Q1, Q2) */
+const tenNganTS = (ma: string, ten: string) => { const m = /^H(\d)\.([PQ])$/.exec(ma); return m ? `${m[2]}${m[1]}` : ten }
 const CAC_BUOC = ["Hiện tượng", "Kiểm tra thiết bị", "Xác định nguyên nhân", "Xử lý sự cố", "Rút kinh nghiệm"]
 const LOAI_SU_KIEN: Record<string, { ten: string; mau: string }> = {
   cb: { ten: "Cảnh báo", mau: "bg-red-100 text-red-800" },
@@ -383,7 +385,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                   <div className="t-ghichu flex items-center gap-3">
                     <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm" style={{ background: MAU_TT.dong }} />Đóng</span>
                     <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm" style={{ background: MAU_TT.mo }} />Mở</span>
-                    <span>{p ? "Bấm vào thiết bị để thao tác" : "Bấm Bắt đầu để thao tác"}</span>
                   </div>
                 </div>
                 <div className="min-h-0 flex-1 p-2">
@@ -465,7 +466,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       const ve0 = !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0
                       return (
                         <div key={t.ma} className={cn("rounded-md border px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
-                          <p className="t-ghichu leading-tight">{t.ten}</p>
+                          <p className="t-ghichu leading-tight" title={t.ten}>{tenNganTS(t.ma, t.ten)}</p>
                           <p className={cn("font-mono text-[20px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
                         </div>
                       )

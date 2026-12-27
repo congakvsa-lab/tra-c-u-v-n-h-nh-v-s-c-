@@ -50,8 +50,8 @@ export const DAY: DayNoi[] = [
 ]
 
 export const KHOI: Khoi[] = [
-  { loai: "mba", x: 120, y: 410, ten: "T2", phu: "200 MVA" },
-  { loai: "mba", x: 880, y: 410, ten: "T1", phu: "200 MVA" },
+  { loai: "mba", x: 120, y: 410, ten: "T2" },
+  { loai: "mba", x: 880, y: 410, ten: "T1" },
   { loai: "mf", x: 120, y: 700, ten: "H2" },
   { loai: "mf", x: 880, y: 700, ten: "H1" },
   { loai: "td", x: 300, y: 545, ten: "TD92" },
@@ -66,9 +66,9 @@ export const KHOI: Khoi[] = [
 export const CHINH_LUU: { x: number; y: number }[] = [{ x: 185, y: 701 }, { x: 815, y: 701 }]
 
 export const NHAN: { x: number; y: number; t: string; neo?: "start" | "middle" | "end"; nho?: boolean }[] = [
-  { x: 860, y: 32, t: "ĐZ 273 – Đắk Nông I", neo: "end" },
-  { x: 860, y: 182, t: "ĐZ 274 – Đắk Nông II", neo: "end" },
-  { x: 665, y: 801, t: "ĐZ 22kV 470-E54", neo: "start", nho: true },
+  { x: 860, y: 32, t: "ĐZ 273", neo: "end" },
+  { x: 860, y: 182, t: "ĐZ 274", neo: "end" },
+  { x: 665, y: 801, t: "ĐZ 470", neo: "start", nho: true },
 ]
 
 /** Một hàng ngang: dao tiếp địa – dao cách ly – dao tiếp địa – máy cắt – dao tiếp địa – dao cách ly – dao tiếp địa */
