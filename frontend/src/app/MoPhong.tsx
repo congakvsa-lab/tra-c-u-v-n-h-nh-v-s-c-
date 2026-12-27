@@ -8,7 +8,6 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -34,6 +33,12 @@ const TU_RELE: { ten: string; co: string[] }[] = [
 ]
 const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
 const TIEU_DE = "t-the"
+/** đồng hồ đếm ngược từ thời gian chuẩn; quá giờ thì ghi dấu trừ. Không có chuẩn thì đếm lên */
+const demNguoc = (chuan: number | null | undefined, s: number) => {
+  if (!chuan) return fmtGiay(s)
+  const con = chuan * 60 - s
+  return (con < 0 ? "−" : "") + fmtGiay(Math.abs(con))
+}
 const MAU_MAT_DIEN = "#94a3b8"
 /** chiều cao chung của hàng ba cột: vừa màn hình nhưng không cao hơn sơ đồ (rộng 1000 × cao 810) cần, để khỏi thừa khoảng trống */
 const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.865_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_312px)_*_0.865_+_64px)))] @min-[1080px]:h-[var(--h)]"
@@ -344,9 +349,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           </>}
           <div className="ml-auto flex items-center gap-3">
             {p && !kq ? <>
-              <span className={cn("font-mono text-[20px] font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(dongHo)}</span>
-              {chuan && <span className={cn("text-[13px]", quaGio ? "font-semibold text-red-600" : "text-muted-foreground")}>{quaGio ? `quá ${chuan} phút chuẩn` : `chuẩn ${chuan} phút`}</span>}
-            </> : kb && chuan ? <span className="font-mono text-[20px] font-semibold tabular-nums" aria-label="Đồng hồ">00:00</span> : null}
+              <span className={cn("font-mono text-[20px] font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Thời gian còn lại">{demNguoc(chuan, dongHo)}</span>
+            </> : kb && chuan ? <span className="font-mono text-[20px] font-semibold tabular-nums" aria-label="Thời gian còn lại">{demNguoc(chuan, 0)}</span> : null}
             {dangLam && <HuyLuot onHuy={() => { setP(null); setKq(null) }} />}
             {/* nút chính duy nhất: ở bước 1 */}
             {!p && kb && <Button disabled={!nv || dang} onClick={() => void batDau(kb)}>{dang ? <Spinner className="size-4" /> : <Play className="size-4" />}Bắt đầu</Button>}
@@ -412,10 +416,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                         <li key={ten} className={cn("rounded-lg", dangO ? "border-primary/40 bg-primary/5 border p-3" : "px-3 py-2")}>
                           <div className="flex items-center gap-2.5">
                             <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold",
-                              xong ? "bg-green-600 text-white" : dangO ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
+                              xong ? "border border-slate-300 text-slate-500" : dangO ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
                               {xong ? <Check className="size-3.5" /> : i + 1}
                             </span>
-                            <span className={cn("text-[13px] font-semibold", !xong && !dangO && "text-muted-foreground")}>{ten}</span>
+                            <span className={cn("text-[13px]", dangO ? "font-semibold" : xong ? "font-medium text-[#334155]" : "font-medium text-muted-foreground")}>{ten}</span>
                             {dangO && p && i === 0 && <NutTiep ten="Sang kiểm tra thiết bị" onTiep={() => setP({ ...p, buoc: 3 })} />}
                             {dangO && p && i === 1 && <NutTiep ten="Sang xác định nguyên nhân" onTiep={() => setP({ ...p, buoc: 4 })} />}
                             {dangO && p && i === 2 && p.nnChot && <NutTiep ten="Sang xử lý sự cố" onTiep={() => setP({ ...p, buoc: 5 })} />}
@@ -456,7 +460,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       return (
                         <div key={t.ma} title={t.ten} className={cn("flex items-baseline justify-between gap-2 rounded-md border px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
                           <p className="t-ghichu min-w-0 truncate leading-tight">{tenNganTS(t.ma, t.ten)}</p>
-                          <p className={cn("font-mono text-[20px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
+                          <p className={cn("font-mono text-[16px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
                         </div>
                       )
                     })}
@@ -652,11 +656,9 @@ function BuocNguyenNhan({ p, onChot }: { p: Phien; onChot: (id: string, lyDo: st
 
 /** Bước 4 – Xử lý sự cố: mọi hành động của mọi trường hợp, xếp lẫn, không có bước bẫy (F33) */
 function BuocHanhDong({ p, onHD, dang, onKetThuc }: { p: Phien; onHD: (id: string) => void; dang: boolean; onKetThuc: () => void }) {
-  const [tim, setTim] = useState("")
-  const ds = p.thuTuHD.filter((id) => tenHD(p.kb, id).toLowerCase().includes(tim.trim().toLowerCase()))
+  const ds = p.thuTuHD
   return <>
     <p className="t-phu">Bấm hành động theo thứ tự bạn cho là đúng, bấm lại để bỏ. Đóng/mở thiết bị thì bấm thẳng trên sơ đồ.</p>
-    <Input placeholder="Tìm hành động…" value={tim} onChange={(e) => setTim(e.target.value)} className="bg-white" />
     <div className="flex flex-col gap-1.5">
       {ds.map((id) => <NutHD key={id} p={p} id={id} onHD={onHD} />)}
       {!ds.length && <p className="t-phu">Không có hành động phù hợp.</p>}
