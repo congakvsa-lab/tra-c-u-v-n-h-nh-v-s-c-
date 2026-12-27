@@ -375,7 +375,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         const canhBao = p?.canhBao ?? []
         const co = p?.co ?? []
         // ô thông số vẽ giữa sơ đồ; sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): nền vàng nhấp nháy, số đỏ
-        const oTS = k.thongSo.map((t) => ({ ma: t.ma, ten: tenNganTS(t.ma, t.ten), tenDu: t.ten, giaTri: so[t.ma] ?? "—", donVi: t.donVi, bao: !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0 }).sort((m, n) => (n.ma.startsWith("H2") ? 1 : 0) - (m.ma.startsWith("H2") ? 1 : 0)) // H2 bên trái, H1 bên phải như trên sơ đồ
+        const oTS = k.thongSo.map((t) => ({ ma: t.ma, ten: tenNganTS(t.ma, t.ten), tenDu: t.ten, giaTri: so[t.ma] ?? "—", donVi: t.donVi, bao: !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0 })).sort((m, n) => (n.ma.startsWith("H2") ? 1 : 0) - (m.ma.startsWith("H2") ? 1 : 0)) // H2 bên trái, H1 bên phải như trên sơ đồ
         const coGoiY = !!p && p.cap === "hoc" && ((p.buoc === 3 && !!(p.kb.mucKiemTra ?? []).length) || p.buoc === 5)
         const suKien = p ? [
           ...p.canhBao.map((c) => ({ s: c.s, loai: "cb", text: c.t, viPham: undefined as string | undefined, kqHD: "" })),
