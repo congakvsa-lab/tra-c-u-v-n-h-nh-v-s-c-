@@ -297,11 +297,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <p className="t-phu font-medium">{satHach
-          ? "Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 6"
-          : "Xử lý theo trình tự Hiện tượng → Kiểm tra thiết bị → Nguyên nhân → Xử lý sự cố trên sơ đồ Nhà máy Đồng Nai 4"}</p>
-      </div>
+      {satHach && <p className="t-phu font-medium">Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 6</p>}
       {/* thanh trên cùng */}
       <Card className="py-3">
         <CardContent className="flex flex-wrap items-center gap-3 px-4">
