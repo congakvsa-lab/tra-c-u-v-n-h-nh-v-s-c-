@@ -42,6 +42,8 @@ import { Trang64R } from "./HocRoLe64R"
 import { layS64R } from "./roLe64R"
 import { Trang50 } from "./HocRoLe50"
 import { layS50 } from "./roLe50"
+import { Trang51 } from "./HocRoLe51"
+import { layS51 } from "./roLe51gn"
 import { layS64 } from "./roLe64"
 import { Trang64 } from "./HocRoLe64"
 import { NhanSuKien, hangSuKien } from "./nhanSuKien"
@@ -100,6 +102,7 @@ function HocRoLeTrang() {
   if (!ts) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
   if (bv === "64S") return <Trang64 ts={ts} s64={layS64(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "50") return <Trang50 ts={ts} s21={layS21(ts)} s50={layS50(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
+  if (bv === "51GN") return <Trang51 ts={ts} s21={layS21(ts)} s51={layS51(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "64R") return <Trang64R ts={ts} s21={layS21(ts)} s64r={layS64R(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "24") return <Trang24 ts={ts} s21={layS21(ts)} s24={layS24(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />
   if (bv === "81") return <Trang81 ts={ts} s21={layS21(ts)} s81={layS81(ts)} onDoiBV={setBv} tatCa={tatCa} onTatCa={setTatCa} />

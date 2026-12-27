@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -185,6 +185,17 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F127. **Bơm thử**: chọn **Trước khi bơm** (áp định mức = đang khóa / tắt 0 V = đang cho phép), áp pha 3 pha (V), dòng (A). Điểm mẫu: Khóa 50,90 V · 1,10 A (không cắt); Cho phép 44,40 V · 1,10 A (cắt 3 s); Giữa 47,00 V · 1,10 A từ áp định mức (không cắt) và từ 0 V (cắt 3 s); Dòng thấp 44,40 V · 1,09 A (không cắt). Cắt thì hợp bộ tự ngừng bơm. Thẻ **Tín hiệu** như các trang khác; thẻ **Trị số**: bảng trị số, biên bản thử, bảng số liệu ⑱ (ước lượng). Biên soạn → Rơ le có thêm phần 27/50 (I> % IB, IB, U<, U>, thời gian, UB, nguồn); trang lấy số từ đây (làm ở bước xây).
 - (GĐ26, người dùng xác nhận 26/12/2026) Hiểu logic như F122 là đúng; tiêu đề "Bảo vệ quá dòng kiểm tra áp"; ⑱ ở chế độ Tất cả bảo vệ cho 32 và 40 cùng cắt 0,5 s nhưng **32 cắt trước**.
 
+### Bảo vệ so lệch ngang máy phát 51GN (GĐ27 – Đồng Nai 4, số liệu người dùng cung cấp 27/12/2026)
+
+- F128. Thanh chọn bảo vệ có nút **51GN** ("51GN · So lệch ngang máy phát") sau 27/50. Chọn 51GN: tiêu đề **"BV so lệch ngang"**; thẻ bên trái dùng sơ đồ nhất thứ chung (như 87, 21), có ký hiệu **19** và **20** cạnh máy phát, bấm vào là chạy; TU901 và TI trung tính không tô là đầu vào (51GN dùng TI riêng).
+- F129. Logic (theo phiếu): cắt khi **dòng qua TI 21TA0 ≥ 2 500 A** (TI 1000/1 A, 2,5 A thứ cấp); thời gian cài **0 s**, mô phỏng dùng **40 ms** (thực đo trong biên bản); cắt **MC 901 (GCB), MC FCB, dừng máy (Shutdown)**, tín hiệu "U1(2) RJ1B 51GN ACTION", "U1(2) ELECTRIC TRIP", "GCB TRIP", "FCB TRIP".
+- F130. Thẻ **Đặc tính**: **hình cuộn stato** 3 pha × 3 nhánh song song (36 vòng mỗi nhánh), ba điểm trung tính **N1, N2, N3** (nhánh k của ba pha nối vào Nk), nối chung ở thanh dẫn phía dưới: đường từ N3 qua **11TA0, 21TA0** (21TA0 tô cam, ghi "vào 51GN"), đường từ N1 qua **12TA0, 22TA0**, đường từ N2 xuống **DS12(22)** và máy biến áp nối đất trung tính. Khi có dòng chạy vòng, các nhánh pha A và đường nối trung tính tô cam, chỗ sự cố tô đỏ; ô "Dòng qua 21TA0" hiện A sơ cấp và thứ cấp. Bên dưới là **đồ thị dòng qua 21TA0 theo thời gian** (vạch I> 2 500 A, vùng trên ngưỡng tô đỏ nhạt) và hai dải **START, TRIP**.
+- F131. Tình huống **19 Chập vòng dây trong một nhánh** (pha A, lúc 500 ms): chọn **nhánh 1, 2 hoặc 3** và kéo **số vòng bị chập 1–36**. Dòng qua 21TA0 = 50 A (lệch bình thường, giả định) + 520 A × số vòng × hệ số nhánh (nhánh 3 nối N3: 1; nhánh 1, 2: 0,5 vì dòng chia đôi). Nhánh 3 cắt từ **5 vòng**, nhánh 1 và 2 từ **10 vòng**; trang ghi "ngưỡng ước lượng khoảng 5–10 vòng". Dưới ngưỡng: 51GN không tác động, nhật ký thêm dòng **NGUY HIỂM** "51GN không thấy, nhưng vòng chập vẫn đang nóng cháy…". Cắt rồi thì MC 901 mở +60 ms, MC FCB +80 ms, Shutdown +100 ms, dòng giảm dần và 51GN trở về.
+- F132. Tình huống **20 Chạm giữa hai nhánh cùng pha**: hỏng cách điện giữa thanh trên (nhánh 1, vòng 30) và thanh dưới (nhánh 3, vòng 18) cùng rãnh pha A, lệch 12 vòng: dòng qua 21TA0 khoảng 6 290 A, 51GN cắt 40 ms. Ở 19 và 20, chế độ **Tất cả bảo vệ** ghi thêm 87G, 46, 64S **không tác động** (87G: dòng vào bằng dòng ra mỗi pha; chưa chạm đất).
+- F133. **Ngắn mạch ①–⑤** lúc 500 ms: dòng qua 21TA0 = 50 A + 0,8 % dòng máy phát (giả định, ví dụ ① khoảng 249 A): 51GN không tác động; chế độ Tất cả bảo vệ thì 87 hoặc bảo vệ đường dây cắt như trang 27/50.
+- F134. **Bơm thử**: dòng thứ cấp vào kênh 21TA0 (A). Điểm mẫu 2,4 A (không cắt), 2,5 A (cắt 40 ms, như biên bản), 5 A (cắt). Hợp bộ ngừng bơm khi nhận tín hiệu cắt. Thẻ Tín hiệu có 5 đèn (4 tín hiệu và còi); thẻ Trị số có bảng phiếu chỉnh định, biên bản thử, số liệu cuộn dây và các giả định. Trị số 51GN (ngưỡng, tỷ số TI, thời gian cài, thời gian thực đo, nguồn) sửa được trong **Biên soạn → Rơ le** (có PIN).
+- (GĐ27, người dùng xác nhận 27/12/2026) Cuộn stato thanh dẫn 1 vòng/bối, 36 vòng/nhánh; cách hiểu ba điểm trung tính đúng, vẽ cả 12TA0/22TA0; cắt 40 ms (ghi chú cài 0 s); dòng lệch bình thường theo giả định; ngưỡng 5 vòng, ghi chú 5–10 vòng; chọn nhánh bị chập; không làm "sự cố phát triển"; tiêu đề "BV so lệch ngang".
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -255,6 +266,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Trị số rơ le 24G (GĐ24) | UB 15750 V; cấp 1 110 % / 5 s (báo động); cấp 2 110 → 140 %, điểm 110 % 7200 / 116 % 3600 / 122 % 1800 / 128 % 900 / 136 % 450 / 140 % 225 s, tMax 1000 s, từ 140 % cắt sau 7 s; nguồn | Có | Sửa trong Biên soạn → Rơ le |
 | Trị số rơ le 64R (GĐ25) | Cấp 1 R ≤ 5 kΩ / 2 s (báo tín hiệu); cấp 2 R ≤ 1 kΩ / 1 s (cắt MC 901, FCB, dừng máy); Rp 220 Ω, R 220 Ω, C 6,8 µF, áp bơm 41 V; nguồn | Biên soạn → Rơ le |
 | Trị số rơ le 27/50 (GĐ26) | I> 150 % IB (IB 7332 A); U< 70 % UB cho phép, U> 80 % UB khóa (áp dây lớn nhất); thời gian 3 s; UB 15750 V; nguồn | Có | Biên soạn → Rơ le |
+| Trị số rơ le 51GN (GĐ27) | Ngưỡng 2 500 A sơ cấp; TI 21TA0 1000/1 A; thời gian cài 0 s; thời gian thực đo 0,04 s; nguồn | Có | Biên soạn → Rơ le |
 | Trị số rơ le 27 (GĐ22) | UB 15750 V; ngưỡng 70 % UB; thời gian 5 s; mức khóa 20 % UB; IntBlkStVal1 10 % UB; tBlkUV1 5,2 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
@@ -308,6 +320,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ27) Dòng chạy vòng khi chập vòng là ước lượng: hệ số 520 A mỗi vòng chọn để ngưỡng 2 500 A ứng với 5 vòng (người dùng chọn); dòng lệch bình thường 50 A và 0,8 % dòng máy phát khi ngắn mạch ngoài là giả định, thay bằng số đo "G TRANSVERSE" khi có. Ngắn mạch ① ② trong cuộn dây coi như các nhánh còn cân bằng.
 - (GĐ26) ⑱: X2 0,1091 theo lý lịch (thấp hơn (X''d + X''q)/2 ≈ 0,19); lưới Xs 0,05 giả định; dòng giữ không đổi; công suất hút vào tính với điện trở rotor tương đương 0,02 (giả định); 40 cắt chỉ là ước lượng (điểm đo sát mép vòng tròn). Ngắn mạch ①–⑤: dòng giữ không đổi trong 3 s.
 - (GĐ24) Tình huống ⑮: dạng ba đợt dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm. Đặc tuyến cấp 2 theo hình người dùng gửi (sáu điểm nối thẳng), cắt ở tMax 1000 s.
 - (GĐ22) Áp đầu cực lúc ngắn mạch ①–⑤ tính gần đúng từ tổng trở và dòng của trang 21; ① (23,3 %) và ④ (22,6 %) chỉ cao hơn mức khóa 20 % một chút, nếu thực tế thấp hơn thì 27 bị khóa. Tình huống ⑪: dạng sụt áp là minh họa; AVR tốt tăng kích từ tới 2 lần, hằng số thời gian 0,4 s là giả định.
@@ -535,6 +548,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C139. (GĐ26) Chỉ 27/50, bấm 18: máy phát trắng; nhật ký CHO PHÉP 0, MC 901 ĐÓNG 1 000, KHỞI ĐỘNG 1 000, CẮT 4 000, MC 901 MỞ 4 060, TRỞ VỀ 4 060. Tất cả bảo vệ: 32, 40, 21 khởi động 1 005, 46 không tác động; 32 CẮT 1 500 rồi 40 CẮT 1 500; MC 901 MỞ 1 560; 27/50 TRỞ VỀ 1 560.
 - [x] C141. (GĐ26) Chỉ 27/50: ③ CHO PHÉP 500, KHỞI ĐỘNG 500, CẮT 3 500, MC 901 MỞ 3 560; ② không tác động (dòng 116 %). Bơm: Cho phép 44,40 V · 1,10 A cắt 3 000 ms, NGỪNG BƠM; Khóa 50,90 V không cắt; Giữa 47,00 V từ áp định mức không cắt, từ 0 V cắt 3 000 ms; Dòng thấp 1,09 A không cắt.
 - [x] C142. (GĐ26) Biên soạn → Rơ le (có PIN): sửa thời gian 27/50 thành 2 s, lưu; trang 27/50 bơm Cho phép cắt 2 000 ms. Trả lại 3 s.
+- [ ] C143. (GĐ27) Thanh chọn bảo vệ có "51GN" sau "27/50"; bấm 51GN: tiêu đề "BV so lệch ngang", sơ đồ nhất thứ chung có ký hiệu 19, 20 cạnh máy phát; thẻ Đặc tính có hình cuộn stato 3 pha × 3 nhánh, N1, N2, N3, 11TA0, 21TA0 (cam), 12TA0, 22TA0, DS12(22).
+- [ ] C144. (GĐ27) Chỉ 51GN, 19, nhánh 3: 4 vòng → 2 130 A, không tác động, có dòng NGUY HIỂM; 5 vòng → 2 650 A, KHỞI ĐỘNG 500, CẮT 540, MC 901 MỞ 600, MC FCB MỞ 620, Shutdown 640. Nhánh 1: 9 vòng không cắt, 10 vòng cắt.
+- [ ] C145. (GĐ27) 20: khoảng 6 290 A, CẮT 540; Tất cả bảo vệ ghi 87G, 46, 64S không tác động. ① khoảng 249 A, 51GN không tác động. Bơm 2,4 A không cắt; 2,5 A và 5 A CẮT 40 ms, NGỪNG BƠM 95.
+- [ ] C146. (GĐ27) Biên soạn → Rơ le (có PIN): sửa ngưỡng 51GN thành 3 000 A, lưu; trang 51GN bơm 2,5 A không cắt, 3 A cắt. Trả lại 2 500 A.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -638,6 +655,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ26. Bảo vệ quá dòng kiểm tra áp 27/50 (Đồng Nai 4)
 - Chức năng: F121, F122, F123, F124, F126, F127
 - Hoàn thành khi: C138, C139, C141, C142
+
+### GĐ27. Bảo vệ so lệch ngang máy phát 51GN (Đồng Nai 4)
+- Chức năng: F128, F129, F130, F131, F132, F133, F134
+- Hoàn thành khi: C143, C144, C145, C146
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.

@@ -97,6 +97,7 @@ export const BV: { id: string; ten: string; ngan?: string; moTa: string; co: boo
   { id: "24", ten: "24G", moTa: "Quá kích từ (V/Hz)", co: true }, // 24G (GĐ24)
   { id: "64R", ten: "64R", moTa: "Chạm đất rotor", co: true }, // 64R (GĐ25)
   { id: "50", ten: "27/50", moTa: "Quá dòng kiểm tra áp (chết máy)", co: true }, // 27/50 (GĐ26)
+  { id: "51GN", ten: "51GN", moTa: "So lệch ngang máy phát", co: true }, // 51GN (GĐ27)
 ]
 
 export const LAMPS: { k: string; t: string; on: (k: KQ3) => boolean; amber?: boolean }[] = [

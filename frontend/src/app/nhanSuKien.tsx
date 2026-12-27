@@ -30,6 +30,7 @@ const KIEU: Record<string, Kieu> = {
   "THÔI BƠM": { mau: "border-sky-200 bg-sky-50 text-sky-800", icon: Activity },
   "NGỪNG BƠM": { mau: "border-sky-200 bg-sky-50 text-sky-800", icon: Activity },
   "CẮT SỰ CỐ": { mau: "border-sky-200 bg-sky-50 text-sky-800", icon: CircleCheck },
+  "NGUY HIỂM": { mau: "border-amber-400 bg-amber-100 text-amber-900", icon: TriangleAlert },
 }
 const NGUOI_HOC: Kieu = { mau: "border-indigo-200 bg-indigo-50 text-indigo-800", icon: Hand }
 const CHU: Record<string, string> = { "BÁO ALARM": "Báo Alarm", "SHUT DOWN": "Shutdown", "GIẢI TRỪ 86": "Giải trừ 86" }

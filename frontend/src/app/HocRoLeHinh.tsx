@@ -152,7 +152,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   diem8?: { on: boolean; bam: () => void } // 32: cánh hướng đóng (máy phát chạy động cơ)
   diem11?: { on: boolean; bam: () => void; ten?: string; so?: string } // 59, 27: dao động điện áp lưới 220 kV; 81 dùng làm ⑬ (so = "13")
   /** 27/50: các điểm tình huống thêm (⑱ cạnh MC 901, ⑲ cạnh máy phát); vị trí "mc901" hoặc "mf" */
-  diemThem?: { so: string; cho: "mc901" | "mf"; on: boolean; bam: () => void; ten: string }[]
+  diemThem?: { so: string; cho: "mc901" | "mf"; on: boolean; bam: () => void; ten: string; dy?: number }[]
   /** Tổ máy đang dừng (chưa quay, chưa kích từ): máy phát tô trắng dù MC 901 đóng (27/50 ⑱ đóng nhầm) */
   mfDung?: boolean
   diem14?: { on: boolean; bam: () => void } // 24G: kích từ tăng cao khi chạy không tải, đặt cạnh máy phát
@@ -165,8 +165,8 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   diem64?: { chon: string | null; onChon: (id: "3" | "td") => void }
 }) {
   const la64 = tenKC === "64"
-  const dungAp = bv21 && tenKC !== "46" // 46 chỉ dùng dòng, không lấy áp
-  const dungDong = bv21 && !la64 && tenKC !== "59" && tenKC !== "27" && tenKC !== "81" && tenKC !== "24G" // 59, 27, 81 chỉ dùng áp, không lấy dòng
+  const dungAp = bv21 && tenKC !== "46" && tenKC !== "51GN" // 46 chỉ dùng dòng, không lấy áp
+  const dungDong = bv21 && !la64 && tenKC !== "51GN" && tenKC !== "59" && tenKC !== "27" && tenKC !== "81" && tenKC !== "24G" // 59, 27, 81 chỉ dùng áp, không lấy dòng
   const dungMF = mo.has("901")
   // Trạng thái tổ máy: đang phát (901 đóng) đỏ nhạt; 901 mở mà FCB còn đóng (không tải có kích từ) vàng nhạt; mất kích từ hẳn: trắng
   const mf = mfDung ? { nen: "#fff", vien: LINE, song: LINE } : !dungMF ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
@@ -354,7 +354,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
         </g>
       )}
       {diemThem?.map((d) => {
-        const cx = X + 46, cy = d.cho === "mc901" ? Y.mc901 : Y.mf + 30
+        const cx = X + 46, cy = (d.cho === "mc901" ? Y.mc901 : Y.mf + 30) + (d.dy ?? 0)
         return (
           <g key={d.so} className="cursor-pointer" onClick={d.bam}>
             <title>{d.ten}</title>
