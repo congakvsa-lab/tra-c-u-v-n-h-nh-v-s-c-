@@ -289,19 +289,19 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
     <div className="mx-auto max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
         <CardContent className="flex items-start gap-3 px-4 py-2.5">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
             {BV.filter((b) => b.co).map((b) => (
-              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "46" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={b.id === "46" ? "default" : "outline"} className="h-7 rounded-full px-2.5 text-[13px]" onClick={() => onDoiBV(b.id)}>
                 <b>{b.ngan ?? b.ten}</b>
               </Button>
             ))}
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
-            <div className="inline-flex overflow-hidden rounded-lg border">
+          <div className="flex shrink-0 items-center gap-1.5 pt-px">
+            <span className="text-[12.5px] text-muted-foreground">Đơn vị:</span>
+            <div className="inline-flex h-7 overflow-hidden rounded-full border bg-muted/40 p-0.5">
               {([["so", "A sơ cấp"], ["th", "A thứ cấp"]] as const).map(([k, t]) => (
                 <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
-                  className={cn("px-3 py-1 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+                  className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-white font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
               ))}
             </div>
           </div>
