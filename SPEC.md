@@ -548,10 +548,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C139. (GĐ26) Chỉ 27/50, bấm 18: máy phát trắng; nhật ký CHO PHÉP 0, MC 901 ĐÓNG 1 000, KHỞI ĐỘNG 1 000, CẮT 4 000, MC 901 MỞ 4 060, TRỞ VỀ 4 060. Tất cả bảo vệ: 32, 40, 21 khởi động 1 005, 46 không tác động; 32 CẮT 1 500 rồi 40 CẮT 1 500; MC 901 MỞ 1 560; 27/50 TRỞ VỀ 1 560.
 - [x] C141. (GĐ26) Chỉ 27/50: ③ CHO PHÉP 500, KHỞI ĐỘNG 500, CẮT 3 500, MC 901 MỞ 3 560; ② không tác động (dòng 116 %). Bơm: Cho phép 44,40 V · 1,10 A cắt 3 000 ms, NGỪNG BƠM; Khóa 50,90 V không cắt; Giữa 47,00 V từ áp định mức không cắt, từ 0 V cắt 3 000 ms; Dòng thấp 1,09 A không cắt.
 - [x] C142. (GĐ26) Biên soạn → Rơ le (có PIN): sửa thời gian 27/50 thành 2 s, lưu; trang 27/50 bơm Cho phép cắt 2 000 ms. Trả lại 3 s.
-- [ ] C143. (GĐ27) Thanh chọn bảo vệ có "51GN" sau "27/50"; bấm 51GN: tiêu đề "BV so lệch ngang", sơ đồ nhất thứ chung có ký hiệu 19, 20 cạnh máy phát; thẻ Đặc tính có hình cuộn stato 3 pha × 3 nhánh, N1, N2, N3, 11TA0, 21TA0 (cam), 12TA0, 22TA0, DS12(22).
-- [ ] C144. (GĐ27) Chỉ 51GN, 19, nhánh 3: 4 vòng → 2 130 A, không tác động, có dòng NGUY HIỂM; 5 vòng → 2 650 A, KHỞI ĐỘNG 500, CẮT 540, MC 901 MỞ 600, MC FCB MỞ 620, Shutdown 640. Nhánh 1: 9 vòng không cắt, 10 vòng cắt.
-- [ ] C145. (GĐ27) 20: khoảng 6 290 A, CẮT 540; Tất cả bảo vệ ghi 87G, 46, 64S không tác động. ① khoảng 249 A, 51GN không tác động. Bơm 2,4 A không cắt; 2,5 A và 5 A CẮT 40 ms, NGỪNG BƠM 95.
-- [ ] C146. (GĐ27) Biên soạn → Rơ le (có PIN): sửa ngưỡng 51GN thành 3 000 A, lưu; trang 51GN bơm 2,5 A không cắt, 3 A cắt. Trả lại 2 500 A.
+- [x] C143. (GĐ27) Thanh chọn bảo vệ có "51GN" sau "27/50"; bấm 51GN: tiêu đề "BV so lệch ngang", sơ đồ nhất thứ chung có ký hiệu 19, 20 cạnh máy phát; thẻ Đặc tính có hình cuộn stato 3 pha × 3 nhánh, N1, N2, N3, 11TA0, 21TA0 (cam), 12TA0, 22TA0, DS12(22).
+- [x] C144. (GĐ27) Chỉ 51GN, 19, nhánh 3: 4 vòng → 2 130 A, không tác động, có dòng NGUY HIỂM; 5 vòng → 2 650 A, KHỞI ĐỘNG 500, CẮT 540, MC 901 MỞ 600, MC FCB MỞ 620, Shutdown 640. Nhánh 1: 9 vòng không cắt, 10 vòng cắt.
+- [x] C145. (GĐ27) 20: khoảng 6 290 A, CẮT 540; Tất cả bảo vệ ghi 87G, 46, 64S không tác động. ① khoảng 249 A, 51GN không tác động. Bơm 2,4 A không cắt; 2,5 A và 5 A CẮT 40 ms, NGỪNG BƠM 95.
+- [x] C146. (GĐ27) Biên soạn → Rơ le (có PIN): sửa ngưỡng 51GN thành 3 000 A, lưu; trang 51GN bơm 2,5 A không cắt, 3 A cắt. Trả lại 2 500 A.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
