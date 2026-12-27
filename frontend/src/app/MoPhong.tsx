@@ -571,7 +571,7 @@ function NutGoiY({ onGoiY }: { onGoiY?: () => void }) {
 /** Bước 1 – Hiện tượng */
 function BuocHienTuong({ onTiep }: { onTiep: () => void }) {
   return <>
-    <p className="t-phu">Theo dõi cảnh báo, cờ rơ le, thông số và thiết bị đổi trạng thái trên sơ đồ. Bấm "Giải trừ còi" ở khung Cảnh báo. Nắm rõ hiện tượng thì sang kiểm tra thiết bị.</p>
+    <p className="t-phu">Theo dõi cảnh báo, cờ rơ le, thông số và thiết bị đổi trạng thái trên sơ đồ. Nắm rõ hiện tượng thì sang kiểm tra thiết bị.</p>
     <Button size="sm" onClick={onTiep}>Sang kiểm tra thiết bị</Button>
   </>
 }
