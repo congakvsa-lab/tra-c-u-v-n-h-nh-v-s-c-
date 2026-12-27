@@ -453,7 +453,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       {p.coi ? <BellRing className="size-3.5" /> : <BellOff className="size-3.5" />}{p.coi ? "Giải trừ còi" : "Còi tắt"}
                     </button>}
                   </div>
-                  <div className="max-h-44 space-y-1 overflow-auto px-4 py-2.5 text-[13px]">
+                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px]">
                     {!canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
                     {canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
                   </div>
@@ -475,16 +475,17 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 </Card>
                 <Card className="gap-0 py-0">
                   <div className="border-b px-4 py-2.5"><p className={TIEU_DE}>Mặt tủ rơ le</p></div>
-                  <div className="grid grid-cols-2 gap-2 p-3">
+                  <div className="divide-y px-3 py-1">
                     {TU_RELE.map((tu) => {
                       const them = co.filter((c) => c.tu === tu.ten && !tu.co.includes(c.co)).map((c) => c.co)
                       return (
-                        <div key={tu.ten} className="rounded-md border bg-slate-50 p-2">
-                          <p className="mb-1 text-[12px] font-semibold text-[#0F172A]">{tu.ten}</p>
+                        <div key={tu.ten} className="flex flex-wrap items-center gap-1 py-1.5">
+                          <span className="mr-1 text-[12px] font-semibold text-[#0F172A]">{tu.ten}</span>
                           {[...tu.co, ...them].map((c) => {
                             const sang = co.some((x) => x.tu === tu.ten && x.co === c)
-                            return <p key={c} className={cn("flex items-center gap-1.5 text-[12px]", sang ? "font-semibold text-red-700" : "text-[#475569]")}>
-                              <span className={cn("size-2 shrink-0 rounded-full", sang ? "bg-red-500 shadow-[0_0_6px_#ef4444]" : "bg-slate-300")} />{c}</p>
+                            return <span key={c} className={cn("inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[12px] leading-none",
+                              sang ? "border-red-300 bg-red-50 font-semibold text-red-700" : "border-slate-200 bg-white text-[#475569]")}>
+                              <span className={cn("size-2 shrink-0 rounded-full", sang ? "bg-red-500 shadow-[0_0_6px_#ef4444]" : "bg-slate-300")} />{c}</span>
                           })}
                         </div>
                       )
