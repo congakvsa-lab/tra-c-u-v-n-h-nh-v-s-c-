@@ -374,6 +374,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         const so = p?.so ?? k.banDau.so
         const canhBao = p?.canhBao ?? []
         const co = p?.co ?? []
+        // ô thông số vẽ giữa sơ đồ; sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): nền vàng nhấp nháy, số đỏ
+        const oTS = k.thongSo.map((t) => ({ ma: t.ma, ten: tenNganTS(t.ma, t.ten), tenDu: t.ten, giaTri: so[t.ma] ?? "—", donVi: t.donVi, bao: !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0 }).sort((m, n) => (n.ma.startsWith("H2") ? 1 : 0) - (m.ma.startsWith("H2") ? 1 : 0)) // H2 bên trái, H1 bên phải như trên sơ đồ
         const coGoiY = !!p && p.cap === "hoc" && ((p.buoc === 3 && !!(p.kb.mucKiemTra ?? []).length) || p.buoc === 5)
         const suKien = p ? [
           ...p.canhBao.map((c) => ({ s: c.s, loai: "cb", text: c.t, viPham: undefined as string | undefined, kqHD: "" })),
@@ -393,8 +395,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                   </div>
                 </div>
                 <div className="min-h-0 flex-1 p-2">
-                  {p ? <SoDo className="h-full" tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => kq ? toast.info("Lượt đã kết thúc. Bấm Làm lại để tập tiếp.") : void bamTB(t)} />
-                    : <SoDo className="h-full" tt={k.banDau.tt} mf={mayPhatBanDau(k)} doiLuc={{}} onBam={() => toast.info("Bấm Bắt đầu để thao tác trên sơ đồ")} />}
+                  {p ? <SoDo className="h-full" thongSo={oTS} tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => kq ? toast.info("Lượt đã kết thúc. Bấm Làm lại để tập tiếp.") : void bamTB(t)} />
+                    : <SoDo className="h-full" thongSo={oTS} tt={k.banDau.tt} mf={mayPhatBanDau(k)} doiLuc={{}} onBam={() => toast.info("Bấm Bắt đầu để thao tác trên sơ đồ")} />}
                 </div>
               </Card>
 
@@ -454,22 +456,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 </div>
               </Card>
 
-              {/* trái: cảnh báo, thông số, mặt tủ rơ le */}
-              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-3 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
-                <Card className={cn(VIEN_KHUNG, "shrink-0 gap-0 py-0")}>
-                  <div className="grid grid-cols-2 gap-2 p-3">
-                    {k.thongSo.map((t) => {
-                      // sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): chữ đỏ, nền nhấp nháy
-                      const ve0 = !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0
-                      return (
-                        <div key={t.ma} title={t.ten} className={cn("flex items-baseline justify-between gap-2 rounded-md border border-(--khung-vien) bg-(--khung-nen) px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
-                          <p className="t-ghichu min-w-0 truncate leading-tight">{tenNganTS(t.ma, t.ten)}</p>
-                          <p className={cn("font-mono text-[16px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </Card>
+              {/* trái: cảnh báo, mặt tủ rơ le */}
+              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-2 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
                 <Card className={cn(VIEN_KHUNG, "gap-0 py-0 @min-[1080px]:min-h-0 @min-[1080px]:flex-1")}>
                   <div className={cn(DAU_KHUNG, "flex items-center justify-between gap-2")}>
                     <p className={cn(TEN_KHUNG, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
@@ -685,7 +673,8 @@ function BuocHanhDong({ p, onHD, dang, onKetThuc }: { p: Phien; onHD: (id: strin
   </>
 }
 
-export function SoDo({ tt, mf = {}, doiLuc, onBam, className }: { tt: Record<string, TT>; mf?: Record<string, TTMayPhat>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void; className?: string }) {
+type OThongSo = { ma: string; ten: string; tenDu: string; giaTri: number | string; donVi: string; bao: boolean }
+export function SoDo({ tt, mf = {}, doiLuc, onBam, className, thongSo = [] }: { tt: Record<string, TT>; mf?: Record<string, TTMayPhat>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void; className?: string; thongSo?: OThongSo[] }) {
   const mauDay = { cao: "#1e40af", ha: "#2563eb", td: "#d97706" }
   const coDien = nutCoDien(tt, mf)
   return (
@@ -706,6 +695,21 @@ export function SoDo({ tt, mf = {}, doiLuc, onBam, className }: { tt: Record<str
       {KHOI.map((k) => <KhoiSvg key={k.ten} k={k} mf={mf[k.ten]} />)}
       {CHINH_LUU.map((c) => <polygon key={c.x} points={`${c.x - 6},${c.y - 5} ${c.x + 6},${c.y - 5} ${c.x},${c.y + 5}`} fill="white" stroke="#0f172a" strokeWidth={1.3}><title>Bộ chỉnh lưu kích từ</title></polygon>)}
       {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 11 : 12} fontWeight={600} fill="#334155">{n.t}</text>)}
+      {thongSo.slice(0, 4).map((o, i) => {
+        // khoảng trống giữa hai máy biến áp: tối đa 2 ô mỗi hàng, 2 hàng
+        const w = 150, h = 42, hang = Math.floor(i / 2), soO = Math.min(2, thongSo.length - hang * 2)
+        const x = 500 - (soO * w + (soO - 1) * 20) / 2 + (i % 2) * (w + 20)
+        const y = (thongSo.length > 2 ? 330 : 360) + hang * (h + 14)
+        return (
+          <g key={o.ma} className={cn(o.bao && "animate-pulse")}>
+            <title>{o.tenDu}</title>
+            <rect x={x} y={y} width={w} height={h} rx={6} fill={o.bao ? "#fef3c7" : "#F8FAFC"} stroke={o.bao ? "#f59e0b" : "#8FADD6"} strokeWidth={1.3} />
+            <text x={x + 12} y={y + h / 2 + 5} fontSize={14} fill="#475569">{o.ten}</text>
+            <text x={x + w - 40} y={y + h / 2 + 7} textAnchor="end" fontSize={20} fontWeight={700} fill={o.bao ? "#b91c1c" : "#0f172a"} className="font-mono tabular-nums">{o.giaTri}</text>
+            <text x={x + w - 10} y={y + h / 2 + 6} textAnchor="end" fontSize={12} fill="#64748b">{o.donVi}</text>
+          </g>
+        )
+      })}
       {THIET_BI.map((t) => <TBSvg key={t.id} t={t} tt={tt[t.id] ?? "mo"} moi={Date.now() - (doiLuc[t.id] ?? 0) < 4000} onBam={() => onBam(t)} />)}
     </svg>
   )
