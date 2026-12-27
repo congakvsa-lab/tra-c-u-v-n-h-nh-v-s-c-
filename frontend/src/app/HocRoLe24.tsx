@@ -384,7 +384,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
         <CardContent className="flex items-start gap-3 px-4 py-2.5">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
             {BV.filter((b) => b.co).map((b) => (
-              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={b.id === "24" ? "default" : "outline"} className="h-7 rounded-full px-2.5 text-[13px]" onClick={() => onDoiBV(b.id)}>
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={b.id === "24" ? "default" : "outline"} className="h-7 rounded-full px-2 text-[13px]" onClick={() => onDoiBV(b.id)}>
                 <b>{b.ngan ?? b.ten}</b>
               </Button>
             ))}

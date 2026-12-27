@@ -122,7 +122,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
   useTenBV("Bảo vệ so lệch")
   const ref = useRef<M>({
     S: chep(ts), fault: null, k: 1, diem: null, ack: false, lampTest: false, lock86: false, mo: new Set(), kq: null,
-    rl: rl0, dv: "pu", events: [], lampsOn: new Set(), dangBom: false, cheDo: "sc", locLog: "all", a: 1, b: 1, huong: 180,
+    rl: rl0, dv: "so", events: [], lampsOn: new Set(), dangBom: false, cheDo: "sc", locLog: "all", a: 1, b: 1, huong: 180,
   })
   const m = ref.current
   const hen = useRef<number[]>([])
@@ -271,7 +271,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
         <CardContent className="flex items-start gap-3 px-4 py-2.5">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
             {BV.filter((b) => b.co).map((b) => (
-              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={m.rl === b.id ? "default" : "outline"} className="h-7 rounded-full px-2.5 text-[13px]" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={m.rl === b.id ? "default" : "outline"} className="h-7 rounded-full px-2 text-[13px]" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
                 <b>{b.ngan ?? b.ten}</b>
               </Button>
             ))}
@@ -280,7 +280,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
           <div className="flex shrink-0 items-center gap-1.5 pt-px">
             <span className="text-[12.5px] text-muted-foreground">Đơn vị:</span>
             <div className="inline-flex h-7 overflow-hidden rounded-full border bg-muted/40 p-0.5">
-              {([["pu", "× In"], ["so", "A sơ cấp"], ["th", "A thứ cấp"]] as const).map(([k, t]) => (
+              {([["so", "A sơ cấp"], ["th", "A thứ cấp"]] as const).map(([k, t]) => (
                 <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
                   className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-white font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
               ))}
