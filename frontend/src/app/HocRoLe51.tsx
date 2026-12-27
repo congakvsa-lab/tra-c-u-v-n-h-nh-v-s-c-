@@ -54,21 +54,30 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
     for (let j = 0; j < k; j++) d += ` a ${h / 2} ${h / 2} 0 0 0 0 ${h}`
     return d
   }
-  const mauNh = (p: string, k: number) => (coDong && p === "A" ? (nhanhSC.includes(k) ? DO : CAM) : LINE)
+  const mauNh = (p: string, k: number) => (coDong && p === "A" && (sc === "19" || nhanhSC.includes(k)) ? (nhanhSC.includes(k) ? DO : CAM) : LINE)
   const mauDay = coDong ? CAM : LINE
   /* Đường dòng chạy vòng: từ nhánh bị chập (f) xuống điểm trung tính của nó, qua thanh dẫn chung sang điểm
    * trung tính của nhánh lành (h), lên nhánh lành tới đầu cực pha A rồi quay về nhánh bị chập. */
   const xDrop = [0, 600, 320, 40]
   const yDau = yT - 14
+  const duongDi = (pts: [number, number][], quaTI: boolean) => {
+    let dai = 0; for (let k = 1; k < pts.length; k++) dai += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])
+    return { d: pts.map(([x, y], k) => `${k ? "L" : "M"}${x} ${y}`).join(" "), dai, quaTI }
+  }
+  /* 19: hai vòng qua đầu cực pha A (nhánh bị chập ↔ từng nhánh lành) */
   const vong = (f: number, h: number) => {
     const xf = xNh("A", f), xh = xNh("A", h)
-    const pts: [number, number][] = [[xf, yDau], [xf, yBus[f]], [xDrop[f], yBus[f]], [xDrop[f], YDAY], [xDrop[h], YDAY], [xDrop[h], yBus[h]], [xh, yBus[h]], [xh, yDau], [xf, yDau]]
-    let dai = 0; for (let k = 1; k < pts.length; k++) dai += Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1])
-    return { d: pts.map(([x, y], k) => `${k ? "L" : "M"}${x} ${y}`).join(" "), dai, quaTI: f === 3 || h === 3 }
+    return duongDi([[xf, yDau], [xf, yBus[f]], [xDrop[f], yBus[f]], [xDrop[f], YDAY], [xDrop[h], YDAY], [xDrop[h], yBus[h]], [xh, yBus[h]], [xh, yDau], [xf, yDau]], f === 3 || h === 3)
   }
-  const fSC = sc === "19" ? nhanh : TH20.nTren
-  const hSC = sc === "19" ? [1, 2, 3].filter((k) => k !== nhanh) : [TH20.nDuoi]
-  const cacVong = coDong ? hSC.map((h) => vong(fSC, h)) : []
+  /* 20: vòng ngắn nhất qua chỗ chạm: nhánh 1 (vòng 30) → chỗ chạm → nhánh 3 (vòng 18) → N3 → 21TA0 → thanh dẫn chung → N1 → nhánh 1 */
+  const vong20 = () => {
+    const a = TH20.nTren, b = TH20.nDuoi, xa = xNh("A", a), xb = xNh("A", b)
+    return duongDi([[xa, yOf(TH20.vTren)], [xb, yOf(TH20.vDuoi)], [xb, yBus[b]], [xDrop[b], yBus[b]], [xDrop[b], YDAY], [xDrop[a], YDAY], [xDrop[a], yBus[a]], [xa, yBus[a]], [xa, yOf(TH20.vTren)]], a === 3 || b === 3)
+  }
+  const cacVong = !coDong ? [] : sc === "20" ? [vong20()] : [1, 2, 3].filter((k) => k !== nhanh).map((h) => vong(nhanh, h))
+  /* 19: dòng rất lớn ngay trong các vòng bị chập (vòng kín nhỏ quanh đoạn chập) */
+  const vongChap = coDong && sc === "19" ? (() => { const x = xNh("A", nhanh), y1 = yOf(v0 + n), y2 = yOf(v0)
+    return duongDi([[x - 9, y1], [x + 9, y1], [x + 9, y2], [x - 9, y2], [x - 9, y1]], false) })() : null
   const ti = (x: number, y: number, ten: string, la51: boolean, trai: boolean) => (
     <g>
       <circle cx={x} cy={y} r={9} fill="#fff" stroke={la51 ? CAM : "#0EA5E9"} strokeWidth={la51 ? 2.5 : 1.8} />
@@ -88,13 +97,12 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
               <path d={cuon(xNh(p, k))} fill="none" stroke={mauNh(p, k)} strokeWidth={coDong && p === "A" ? 2.6 : 2} />
               <line x1={xNh(p, k)} y1={yB} x2={xNh(p, k)} y2={yBus[k]} stroke={mauNh(p, k)} strokeWidth={2} />
               <circle cx={xNh(p, k)} cy={yBus[k]} r={3} fill={LINE} />
-              {p === "A" && <text x={xNh(p, k)} y={yB + 14} textAnchor="middle" fontSize={10} fill={XAM}>{k}</text>}
+              {p === "A" && <text x={xNh(p, k) + 6} y={yB + 16} fontSize={10.5} fontWeight={600} fill={XAM} stroke="#fff" strokeWidth={3} paintOrder="stroke">nh.{k}</text>}
             </g>
           ))}
         </g>
       ))}
-      <text x={W - 8} y={20} textAnchor="end" fontSize={11} fill={XAM}>mỗi pha 3 nhánh × {VONG} vòng</text>
-      <text x={xPha.A} y={yB + 26} textAnchor="middle" fontSize={10} fill={XAM}>nhánh pha A</text>
+      <text x={W - 8} y={YDAY + 22} textAnchor="end" fontSize={11} fill={XAM}>mỗi pha 3 nhánh × {VONG} vòng</text>
       {/* Ba điểm trung tính */}
       <line x1={xNh("A", 1)} y1={yBus[1]} x2={600} y2={yBus[1]} stroke={LINE} strokeWidth={2} />
       <line x1={xNh("A", 2)} y1={yBus[2]} x2={xNh("C", 2)} y2={yBus[2]} stroke={LINE} strokeWidth={2} />
@@ -105,7 +113,7 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
       {/* Đường nối xuống thanh dẫn chung */}
       <line x1={40} y1={yBus[3]} x2={40} y2={YDAY} stroke={mauDay} strokeWidth={2} />
       <line x1={600} y1={yBus[1]} x2={600} y2={YDAY} stroke={mauDay} strokeWidth={2} />
-      <line x1={320} y1={yBus[2]} x2={320} y2={YDAY} stroke={mauDay} strokeWidth={2} />
+      <line x1={320} y1={yBus[2]} x2={320} y2={YDAY} stroke={sc === "20" ? LINE : mauDay} strokeWidth={2} />
       <line x1={40} y1={YDAY} x2={600} y2={YDAY} stroke={mauDay} strokeWidth={2} />
       {ti(40, 272, "11TA0", false, true)}
       {ti(40, 300, "21TA0 · 1000/1 · vào 51GN", true, true)}
@@ -148,6 +156,16 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
           </g>
         )
       })}
+      {vongChap && (
+        <g pointerEvents="none">
+          <path d={vongChap.d} fill="none" stroke={DO} strokeWidth={1.5} strokeDasharray="3 2" />
+          {Array.from({ length: 4 }, (_, k) => (
+            <path key={k} d="M-5 -4 L4 0 L-5 4 Z" fill={DO}>
+              <animateMotion dur="0.9s" repeatCount="indefinite" rotate="auto" begin={`${(-k * 0.225).toFixed(3)}s`} path={vongChap.d} />
+            </path>
+          ))}
+        </g>
+      )}
       {coDong && (
         <text x={54} y={322} fontSize={11} fontWeight={700} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke" pointerEvents="none">
           dòng chạy vòng qua 21TA0 · {cacVong.every((v) => v.quaTI) ? "toàn bộ dòng" : "chỉ một vòng đi qua (một nửa dòng)"}</text>
