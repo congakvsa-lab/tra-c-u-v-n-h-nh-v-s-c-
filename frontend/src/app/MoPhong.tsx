@@ -7,10 +7,9 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
@@ -32,7 +31,6 @@ const TU_RELE: { ten: string; co: string[] }[] = [
   { ten: "REG670", co: ["Start", "Trip", "87G"] },
 ]
 const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
-const TIEU_DE = "t-the"
 /** màu khung dùng chung của màn hình diễn tập (bảng màu ở theme.css): viền, thanh tiêu đề, chữ tiêu đề */
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -797,63 +795,52 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boo
   const dg = new Map(kq.doiChieu.map((x) => [x.khoa, x.danhGia]))
   const tenKhoa = (k: string) => kq.doiChieu.find((x) => x.khoa === k)?.ten ?? (k.startsWith("tb:") ? `${k.split(":")[1] === "dong" ? "Đóng" : "Mở"} ${tenTB(k.split(":")[2])}` : tenHD(p.kb, k.slice(3)))
   return (
-    <div className="space-y-4">
-      <Card>
-        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
-          <div>
-            <CardTitle className="t-the">Rút kinh nghiệm</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[20px] leading-none font-semibold tabular-nums">{kq.tong}</span><span className="text-muted-foreground">/ 100 điểm</span>
-            <Badge className={kq.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</Badge>
-            {kq.nghiemTrong.map((n) => <Badge key={n} className="bg-red-100 whitespace-normal text-red-800">Lỗi nghiêm trọng: {n}</Badge>)}
-          </div>
+    <Card className={cn(VIEN_KHUNG, "gap-0 py-0")}>
+      <div className={cn(DAU_KHUNG, "flex flex-wrap items-center justify-between gap-2")}>
+        <p className={TEN_KHUNG}>Rút kinh nghiệm</p>
+        <span className="flex items-center gap-2 text-[13px] text-(--khung-chu)">
+          <b className="tabular-nums">{kq.tong}</b>/100 điểm
+          <Badge className={kq.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</Badge>
+        </span>
+      </div>
+      <div className="max-h-[720px] overflow-auto">
+        <div className="space-y-2 px-4 py-3">
+          {!!kq.nghiemTrong.length && <div className="flex flex-wrap gap-1.5">{kq.nghiemTrong.map((n) => <Badge key={n} className="bg-red-100 whitespace-normal text-red-800">Lỗi nghiêm trọng: {n}</Badge>)}</div>}
           {p.bc.lyDo && <p className="text-[13px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
+          {p.th.baiHoc && <p className="rounded-md bg-[#EFF6FF] px-3 py-2 text-[13px] text-[#1E3A8A]"><b>Bài học chính:</b> {p.th.baiHoc}</p>}
           <div className="flex flex-wrap gap-2 print:hidden">
-            {onLai && p.kb.truongHop.length > 1 && <Button onClick={() => onLai(true)}><Shuffle className="size-4" />Làm lại với nguyên nhân khác</Button>}
-            {onLai && <Button variant="outline" onClick={() => onLai(false)}><RotateCcw className="size-4" />Làm lại</Button>}
-            <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
+            {onLai && p.kb.truongHop.length > 1 && <Button size="sm" onClick={() => onLai(true)}><Shuffle className="size-4" />Làm lại với nguyên nhân khác</Button>}
+            {onLai && <Button size="sm" variant="outline" onClick={() => onLai(false)}><RotateCcw className="size-4" />Làm lại</Button>}
+            <Button size="sm" variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
           </div>
-          {p.th.baiHoc && <div className="rounded-r-lg border-l-4 border-l-[#1D5FBF] bg-[#EFF6FF] px-4 py-2 text-[13px] text-[#1E3A8A]"><b>Bài học chính:</b> {p.th.baiHoc}</div>}
-        </CardContent>
-      </Card>
-
-      <Card className="gap-3">
-        <CardHeader><CardTitle className={TIEU_DE}>Đối chiếu với trình tự chuẩn</CardTitle></CardHeader>
-        <CardContent>
-          <Table className="table-fixed">
-            <TableHeader><TableRow><TableHead>Bước chuẩn</TableHead><TableHead>Bạn làm</TableHead><TableHead className="w-32">Đánh giá</TableHead></TableRow></TableHeader>
-            <TableBody>
-              {Array.from({ length: Math.max(chuan.length, lam.length) }, (_, i) => {
-                const x = chuan[i], k = lam[i]
-                const thieu = x?.danhGia === "thieu"
-                const d = k ? DANH_GIA[dg.get(k) ?? "khong-thuoc"] : null
-                return (
-                  <TableRow key={i}>
-                    <TableCell className={cn("align-top whitespace-normal", thieu && "bg-red-50 text-red-800")}>
-                      {x && <>
-                        <span className="flex gap-1.5"><span className={cn("w-6 shrink-0 text-right", thieu ? "text-red-700" : "text-[#64748B]")}>{i + 1}.</span>
-                          <span>{x.khoa.startsWith("tb:") ? <b>{x.ten}</b> : x.ten}{thieu && <span className="font-semibold"> (thiếu)</span>}
-                            <span className="block text-[12px] text-[#64748B]">{x.nguon}</span>
-                            {x.danhGia !== "dung" && x.khoa.startsWith("tb:") && <a href="#lien-dong" className="text-primary block text-[12px] underline print:hidden">Xem bảng liên động</a>}
-                          </span></span>
-                      </>}
-                    </TableCell>
-                    <TableCell className="align-top whitespace-normal">
-                      {k && <span className="flex gap-1.5"><span className="w-6 shrink-0 text-right text-[#64748B]">{i + 1}.</span><span>{tenKhoa(k)}</span></span>}
-                    </TableCell>
-                    <TableCell className="align-top">{d && <Badge className={d.mau}>{d.chu}</Badge>}</TableCell>
-                  </TableRow>
-                )
-              })}
-            </TableBody>
-          </Table>
-          {!lam.length && <p className="text-muted-foreground mt-2 text-[13px]">Bạn chưa làm hành động hay thao tác nào.</p>}
-        </CardContent>
-      </Card>
-
-    </div>
+        </div>
+        <table className="w-full table-fixed text-[13px]">
+          <thead className="bg-muted/60 sticky top-0 text-left">
+            <tr><th className="px-4 py-1.5 font-medium">Bước chuẩn</th><th className="px-2 py-1.5 font-medium">Bạn làm</th><th className="w-28 px-2 py-1.5 font-medium">Đánh giá</th></tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: Math.max(chuan.length, lam.length) }, (_, i) => {
+              const x = chuan[i], k = lam[i]
+              const thieu = x?.danhGia === "thieu"
+              const d = k ? DANH_GIA[dg.get(k) ?? "khong-thuoc"] : null
+              return (
+                <tr key={i} className="border-t align-top">
+                  <td className={cn("px-4 py-1.5", thieu && "bg-red-50 text-red-800")}>
+                    {x && <span className="flex gap-1.5"><span className={cn("w-5 shrink-0 text-right", thieu ? "text-red-700" : "text-[#64748B]")}>{i + 1}.</span>
+                      <span>{x.khoa.startsWith("tb:") ? <b>{x.ten}</b> : x.ten}{thieu && <span className="font-semibold"> (thiếu)</span>}
+                        <span className="block text-[12px] text-[#64748B]">{x.nguon}</span>
+                        {x.danhGia !== "dung" && x.khoa.startsWith("tb:") && <a href="#lien-dong" className="text-primary block text-[12px] underline print:hidden">Xem bảng liên động</a>}
+                      </span></span>}
+                  </td>
+                  <td className="px-2 py-1.5">{k && <span className="flex gap-1.5"><span className="w-5 shrink-0 text-right text-[#64748B]">{i + 1}.</span><span>{tenKhoa(k)}</span></span>}</td>
+                  <td className="px-2 py-1.5">{d && <Badge className={d.mau}>{d.chu}</Badge>}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+        {!lam.length && <p className="text-muted-foreground px-4 py-3 text-[13px]">Bạn chưa làm hành động hay thao tác nào.</p>}
+      </div>
+    </Card>
   )
 }
