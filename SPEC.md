@@ -531,10 +531,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C135. (GĐ25) Bấm 16 (3 kΩ): đường điện trở giảm từ 2 MΩ, khởi động khoảng 27 640 ms, báo tín hiệu khoảng 29 640 ms, không cắt. Chọn 0,5 kΩ: cắt khoảng 28 490 ms.
 - [x] C136. (GĐ25) Bơm thử 5 kΩ và 4,9 kΩ: báo tín hiệu 2 000 ms, không cắt; 1 kΩ và 0,9 kΩ: CẮT 1 000 ms, báo tín hiệu 2 000 ms, NGỪNG BƠM, TRỞ VỀ; 5,1 kΩ: không tác động, nút "Đang bơm · Dừng" sáng đến khi bấm.
 - [x] C137. (GĐ25) Biên soạn → Rơ le (có PIN): sửa ngưỡng cấp 1 64R thành 10 kΩ, lưu; trang 64R: bơm 5,1 kΩ báo tín hiệu 2 s. Trả lại 5 kΩ.
-- [ ] C138. (GĐ26) Thanh chọn bảo vệ có "27/50" sau "64R"; bấm 27/50: tiêu đề "Bảo vệ quá dòng kiểm tra áp", sơ đồ nhất thứ chung ghi "TU901 · áp vào 27/50" và "TI trung tính · 10000/1 · dòng vào 27/50", có ký hiệu 18 cạnh MC 901.
-- [ ] C139. (GĐ26) Chỉ 27/50, bấm 18: máy phát trắng; nhật ký CHO PHÉP 0, MC 901 ĐÓNG 1 000, KHỞI ĐỘNG 1 000, CẮT 4 000, MC 901 MỞ 4 060, TRỞ VỀ 4 060. Tất cả bảo vệ: 32, 40, 21 khởi động 1 005, 46 không tác động; 32 CẮT 1 500 rồi 40 CẮT 1 500; MC 901 MỞ 1 560; 27/50 TRỞ VỀ 1 560.
-- [ ] C141. (GĐ26) Chỉ 27/50: ③ CHO PHÉP 500, KHỞI ĐỘNG 500, CẮT 3 500, MC 901 MỞ 3 560; ② không tác động (dòng 116 %). Bơm: Cho phép 44,40 V · 1,10 A cắt 3 000 ms, NGỪNG BƠM; Khóa 50,90 V không cắt; Giữa 47,00 V từ áp định mức không cắt, từ 0 V cắt 3 000 ms; Dòng thấp 1,09 A không cắt.
-- [ ] C142. (GĐ26) Biên soạn → Rơ le (có PIN): sửa thời gian 27/50 thành 2 s, lưu; trang 27/50 bơm Cho phép cắt 2 000 ms. Trả lại 3 s.
+- [x] C138. (GĐ26) Thanh chọn bảo vệ có "27/50" sau "64R"; bấm 27/50: tiêu đề "Bảo vệ quá dòng kiểm tra áp", sơ đồ nhất thứ chung ghi "TU901 · áp vào 27/50" và "TI trung tính · 10000/1 · dòng vào 27/50", có ký hiệu 18 cạnh MC 901.
+- [x] C139. (GĐ26) Chỉ 27/50, bấm 18: máy phát trắng; nhật ký CHO PHÉP 0, MC 901 ĐÓNG 1 000, KHỞI ĐỘNG 1 000, CẮT 4 000, MC 901 MỞ 4 060, TRỞ VỀ 4 060. Tất cả bảo vệ: 32, 40, 21 khởi động 1 005, 46 không tác động; 32 CẮT 1 500 rồi 40 CẮT 1 500; MC 901 MỞ 1 560; 27/50 TRỞ VỀ 1 560.
+- [x] C141. (GĐ26) Chỉ 27/50: ③ CHO PHÉP 500, KHỞI ĐỘNG 500, CẮT 3 500, MC 901 MỞ 3 560; ② không tác động (dòng 116 %). Bơm: Cho phép 44,40 V · 1,10 A cắt 3 000 ms, NGỪNG BƠM; Khóa 50,90 V không cắt; Giữa 47,00 V từ áp định mức không cắt, từ 0 V cắt 3 000 ms; Dòng thấp 1,09 A không cắt.
+- [x] C142. (GĐ26) Biên soạn → Rơ le (có PIN): sửa thời gian 27/50 thành 2 s, lưu; trang 27/50 bơm Cho phép cắt 2 000 ms. Trả lại 3 s.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
