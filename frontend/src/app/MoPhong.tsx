@@ -801,7 +801,7 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boo
       <Card>
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="t-the">Rút kinh nghiệm: {p.kb.ten}</CardTitle>
+            <CardTitle className="t-the">Rút kinh nghiệm</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -810,11 +810,6 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boo
             <Badge className={kq.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</Badge>
             {kq.nghiemTrong.map((n) => <Badge key={n} className="bg-red-100 whitespace-normal text-red-800">Lỗi nghiêm trọng: {n}</Badge>)}
           </div>
-          <p className="text-[13px] text-[#334155]">
-            Nguyên nhân bạn chọn: <b>{kq.nguyenNhanChon ?? "chưa chọn"}</b>{" "}
-            <Badge className={kq.nguyenNhanDung ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.nguyenNhanDung ? "Đúng" : "Sai"}</Badge>
-            {!kq.nguyenNhanDung && <> · Nguyên nhân đúng: <b>{kq.truongHop}</b></>}
-          </p>
           {p.bc.lyDo && <p className="text-[13px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
           <div className="flex flex-wrap gap-2 print:hidden">
             {onLai && p.kb.truongHop.length > 1 && <Button onClick={() => onLai(true)}><Shuffle className="size-4" />Làm lại với nguyên nhân khác</Button>}
