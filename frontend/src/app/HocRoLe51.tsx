@@ -56,6 +56,19 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
   }
   const mauNh = (p: string, k: number) => (coDong && p === "A" ? (nhanhSC.includes(k) ? DO : CAM) : LINE)
   const mauDay = coDong ? CAM : LINE
+  /* Đường dòng chạy vòng: từ nhánh bị chập (f) xuống điểm trung tính của nó, qua thanh dẫn chung sang điểm
+   * trung tính của nhánh lành (h), lên nhánh lành tới đầu cực pha A rồi quay về nhánh bị chập. */
+  const xDrop = [0, 600, 320, 40]
+  const yDau = yT - 14
+  const vong = (f: number, h: number) => {
+    const xf = xNh("A", f), xh = xNh("A", h)
+    const pts: [number, number][] = [[xf, yDau], [xf, yBus[f]], [xDrop[f], yBus[f]], [xDrop[f], YDAY], [xDrop[h], YDAY], [xDrop[h], yBus[h]], [xh, yBus[h]], [xh, yDau], [xf, yDau]]
+    let dai = 0; for (let k = 1; k < pts.length; k++) dai += Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1])
+    return { d: pts.map(([x, y], k) => `${k ? "L" : "M"}${x} ${y}`).join(" "), dai, quaTI: f === 3 || h === 3 }
+  }
+  const fSC = sc === "19" ? nhanh : TH20.nTren
+  const hSC = sc === "19" ? [1, 2, 3].filter((k) => k !== nhanh) : [TH20.nDuoi]
+  const cacVong = coDong ? hSC.map((h) => vong(fSC, h)) : []
   const ti = (x: number, y: number, ten: string, la51: boolean, trai: boolean) => (
     <g>
       <circle cx={x} cy={y} r={9} fill="#fff" stroke={la51 ? CAM : "#0EA5E9"} strokeWidth={la51 ? 2.5 : 1.8} />
@@ -120,6 +133,25 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
           <circle cx={x1} cy={yOf(TH20.vTren)} r={5} fill={DO} /><circle cx={x2} cy={yOf(TH20.vDuoi)} r={5} fill={DO} />
           <text x={x2 + 10} y={yOf(TH20.vDuoi) + 4} fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">chạm nhánh {TH20.nTren} – nhánh {TH20.nDuoi}</text>
         </g>) })()}
+      {/* Mũi tên dòng chạy vòng: vòng đi qua 21TA0 tô cam đậm, vòng không qua 21TA0 nhạt hơn */}
+      {cacVong.map((v, j) => {
+        const dur = v.dai / 110, nMui = Math.max(4, Math.round(v.dai / 70))
+        const mau = v.quaTI ? "#C2410C" : "#FDBA74"
+        return (
+          <g key={j} pointerEvents="none">
+            <path d={v.d} fill="none" stroke={mau} strokeWidth={6} opacity={0.18} strokeLinejoin="round" />
+            {Array.from({ length: nMui }, (_, k) => (
+              <path key={k} d="M-6 -4.5 L5 0 L-6 4.5 Z" fill={mau} stroke="#fff" strokeWidth={0.8}>
+                <animateMotion dur={`${dur.toFixed(2)}s`} repeatCount="indefinite" rotate="auto" begin={`${(-(k * dur) / nMui).toFixed(2)}s`} path={v.d} />
+              </path>
+            ))}
+          </g>
+        )
+      })}
+      {coDong && (
+        <text x={54} y={322} fontSize={11} fontWeight={700} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke" pointerEvents="none">
+          dòng chạy vòng qua 21TA0 · {cacVong.every((v) => v.quaTI) ? "toàn bộ dòng" : "chỉ một vòng đi qua (một nửa dòng)"}</text>
+      )}
       {/* Dòng qua 21TA0 */}
       <g>
         <rect x={64} y={340} width={178} height={46} rx={6} fill={iNay >= s.a ? "#FEF2F2" : "#F8FAFC"} stroke={iNay >= s.a ? DO : "#CBD5E1"} />
