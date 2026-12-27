@@ -796,16 +796,12 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boo
   const chuan = kq.doiChieu.filter((x) => x.danhGia !== "khong-thuoc")
   const dg = new Map(kq.doiChieu.map((x) => [x.khoa, x.danhGia]))
   const tenKhoa = (k: string) => kq.doiChieu.find((x) => x.khoa === k)?.ten ?? (k.startsWith("tb:") ? `${k.split(":")[1] === "dong" ? "Đóng" : "Mở"} ${tenTB(k.split(":")[2])}` : tenHD(p.kb, k.slice(3)))
-  const diem: [string, number | null, number][] = [
-    ["Nguyên nhân", kq.nguyenNhan, kq.toiDa.nguyenNhan], ["Xử lý sự cố", kq.hanhDong, kq.toiDa.hanhDong],
-  ]
   return (
     <div className="space-y-4">
       <Card>
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
           <div>
             <CardTitle className="t-the">Rút kinh nghiệm: {p.kb.ten}</CardTitle>
-            <p className="t-phu font-medium">{TEN_CAP[p.cap]} · Trường hợp: {p.th.ten} · Nguồn: {p.kb.nguon}{p.th.nguon ? `, ${p.th.nguon}` : ""}</p>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -814,23 +810,10 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boo
             <Badge className={kq.dat ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.dat ? "Đạt" : "Không đạt"} (từ {kq.datTu})</Badge>
             {kq.nghiemTrong.map((n) => <Badge key={n} className="bg-red-100 whitespace-normal text-red-800">Lỗi nghiêm trọng: {n}</Badge>)}
           </div>
-          <div className={cn("grid gap-2", diem.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
-            {diem.map(([t, d, m]) => {
-              const tl = m ? (d ?? 0) / m : 1
-              return <div key={t} className={cn("rounded-md border p-2", tl >= 1 ? "border-green-200 bg-green-50" : tl < 0.5 ? "border-red-200 bg-red-50" : "border-amber-200 bg-amber-50")}><p className="text-[13px] text-[#64748B]">{t}</p><p className="text-[20px] font-semibold tabular-nums">{String(d ?? 0).replace(".", ",")}<span className="text-muted-foreground text-[13px] font-normal"> / {m}</span></p></div>
-            })}
-          </div>
-          {(() => {
-            const dat = diem.reduce((a, [, d]) => a + (d ?? 0), 0), toiDa = diem.reduce((a, [, , m]) => a + m, 0)
-            if (toiDa === 100) return null
-            const so = (x: number) => String(Math.round(x * 10) / 10).replace(".", ",")
-            return <p className="text-[13px] text-[#64748B]">Quy đổi: {so(dat)}/{toiDa} × 100 = {kq.tong}</p>
-          })()}
           <p className="text-[13px] text-[#334155]">
             Nguyên nhân bạn chọn: <b>{kq.nguyenNhanChon ?? "chưa chọn"}</b>{" "}
             <Badge className={kq.nguyenNhanDung ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>{kq.nguyenNhanDung ? "Đúng" : "Sai"}</Badge>
             {!kq.nguyenNhanDung && <> · Nguyên nhân đúng: <b>{kq.truongHop}</b></>}
-            {" "}· Thời gian {fmtGiay(kq.tongGiay)} / chuẩn {kq.chuanPhut} phút (đã cộng thời gian kiểm tra; chỉ để tham khảo, không tính điểm)
           </p>
           {p.bc.lyDo && <p className="text-[13px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
           <div className="flex flex-wrap gap-2 print:hidden">
@@ -843,7 +826,7 @@ function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boo
       </Card>
 
       <Card className="gap-3">
-        <CardHeader><CardTitle className={TIEU_DE}>Đối chiếu với trình tự chuẩn ({kq.truongHop})</CardTitle></CardHeader>
+        <CardHeader><CardTitle className={TIEU_DE}>Đối chiếu với trình tự chuẩn</CardTitle></CardHeader>
         <CardContent>
           <Table className="table-fixed">
             <TableHeader><TableRow><TableHead>Bước chuẩn</TableHead><TableHead>Bạn làm</TableHead><TableHead className="w-32">Đánh giá</TableHead></TableRow></TableHeader>
