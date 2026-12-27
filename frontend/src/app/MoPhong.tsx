@@ -23,7 +23,7 @@ import {
   dayDaLam, dienBienDayDu, fmtGiay, khoaBuoc,
   type BaoCao, type CaiDat, type Cap, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TTMayPhat, type TruongHop,
 } from "./moPhongLogic"
-import { CHINH_LUU, DAY, KHOI, KHUNG, NHAN, THANH_CAI, THIET_BI, tenTB, type TBSoDo } from "./soDoDN4"
+import { CHINH_LUU, DAY, KHOI, KHUNG, NHAN, THANH_CAI, THIET_BI, nutCoDien, tenTB, type TBSoDo } from "./soDoDN4"
 
 type MucKB = { id: string; ten: string; nhom: 1 | 2 | 3; nhaMay: string; nguon: string }
 type NguoiTap = { id: number; hoTen: string; chucDanh: string }
@@ -36,6 +36,7 @@ const TU_RELE: { ten: string; co: string[] }[] = [
 ]
 const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
 const TIEU_DE = "t-the"
+const MAU_MAT_DIEN = "#94a3b8"
 /** chiều cao chung của hàng ba cột: vừa màn hình nhưng không cao hơn sơ đồ (rộng 1000 × cao 810) cần, để khỏi thừa khoảng trống */
 const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.865_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_312px)_*_0.865_+_64px)))] @min-[1080px]:h-[var(--h)]"
 /** tên ngắn cho ô thông số: công suất tổ máy ghi P1, P2 (Q1, Q2) */
@@ -385,6 +386,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                   <div className="t-ghichu flex items-center gap-3">
                     <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm" style={{ background: MAU_TT.dong }} />Đóng</span>
                     <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm" style={{ background: MAU_TT.mo }} />Mở</span>
+                    <span className="flex items-center gap-1"><span className="h-1 w-3.5 rounded-sm" style={{ background: MAU_MAT_DIEN }} />Thanh cái mất điện</span>
                   </div>
                 </div>
                 <div className="min-h-0 flex-1 p-2">
@@ -659,12 +661,14 @@ function BuocHanhDong({ p, onHD, dang, onKetThuc }: { p: Phien; onHD: (id: strin
 
 export function SoDo({ tt, mf = {}, doiLuc, onBam, className }: { tt: Record<string, TT>; mf?: Record<string, TTMayPhat>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void; className?: string }) {
   const mauDay = { cao: "#1e40af", ha: "#2563eb", td: "#d97706" }
+  const coDien = nutCoDien(tt, mf)
   return (
     <svg viewBox={`${KHUNG.x} ${KHUNG.y} ${KHUNG.w} ${KHUNG.h}`} className={cn("w-full select-none", className)} role="img" aria-label="Sơ đồ một sợi Nhà máy Đồng Nai 4">
       {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={mauDay[d.mau ?? "cao"]} strokeWidth={2} />)}
       {THANH_CAI.map((b) => {
         const doc = b.y2 != null
-        const mau = b.mau === "td" ? "#b45309" : "#1e3a8a"
+        // thanh cái mất điện: xám
+        const mau = !coDien.has(b.ten) ? MAU_MAT_DIEN : b.mau === "td" ? "#b45309" : "#1e3a8a"
         const [tx, ty, neo] = doc ? [b.x1, b.y - 10, "middle"] : b.nhan === "tren" ? [b.x1 - 4, b.y - 8, "end"] : b.nhanPhai ? [b.x2 + 6, b.y + 4, "start"] : [b.x1 - 6, b.y + 4, "end"]
         return (
           <g key={b.ten}>

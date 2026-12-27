@@ -122,3 +122,28 @@ export function tenTB(id: string) {
   if (!t) return id
   return (t.loai === "mc" ? (id.startsWith("QFB") ? "" : "MC ") : t.loai === "dcl" ? "DCL " : "DTĐ ") + id
 }
+
+/** Nối điện giữa các nút: [nút, nút, thiết bị nối tiếp phải đóng hết]. Dao tiếp địa không tính. */
+const NOI: [string, string, string[]][] = [
+  ["C22", "C23", ["272-2", "272", "272-3"]], ["C23", "C21", ["273-3", "273", "273-1"]],
+  ["C22", "C24", ["274-2", "274", "274-4"]], ["C24", "C21", ["271-4", "271", "271-1"]],
+  ["C23", "DZ273", ["273-7"]], ["C24", "DZ274", ["274-7"]],
+  ["C22", "T2", ["232-3"]], ["C21", "T1", ["231-3"]],
+  ["T2", "H2", ["902-3", "902"]], ["T1", "H1", ["901-3", "901"]],
+  ["T2", "TC II", ["942-3", "QFB2"]], ["T1", "TC I", ["941-3", "QFB1"]],
+  ["TC II", "TC I", ["QFB6", "QFB5"]], ["TC II", "TC III", ["QFB10", "QFB8"]], ["TC I", "TC III", ["QFB9", "QFB7"]],
+  ["TC III", "DIESEL", ["QFB3"]], ["TC III", "DZ470", ["QFB4", "485"]],
+]
+/** Nút đang có điện: nguồn là lưới (ĐZ 273, 274, 470) và tổ máy đang phát; lan qua các đoạn có thiết bị đóng hết */
+export function nutCoDien(tt: Record<string, TT>, mf: Record<string, string> = {}): Set<string> {
+  const co = new Set(["DZ273", "DZ274", "DZ470", ...["H1", "H2"].filter((h) => mf[h] === "chay")])
+  let them = true
+  while (them) {
+    them = false
+    for (const [a, b, tb] of NOI) {
+      if (co.has(a) === co.has(b) || !tb.every((id) => tt[id] === "dong")) continue
+      co.add(a); co.add(b); them = true
+    }
+  }
+  return co
+}
