@@ -465,8 +465,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       // sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): chữ đỏ, nền nhấp nháy
                       const ve0 = !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0
                       return (
-                        <div key={t.ma} className={cn("rounded-md border px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
-                          <p className="t-ghichu leading-tight" title={t.ten}>{tenNganTS(t.ma, t.ten)}</p>
+                        <div key={t.ma} title={t.ten} className={cn("flex items-baseline justify-between gap-2 rounded-md border px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
+                          <p className="t-ghichu min-w-0 truncate leading-tight">{tenNganTS(t.ma, t.ten)}</p>
                           <p className={cn("font-mono text-[20px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
                         </div>
                       )
