@@ -1,15 +1,13 @@
-// M7. Diễn tập sự cố 7 bước (GĐ12): Tình trạng → Hiện tượng → Xử lý ban đầu → Kiểm tra → Nguyên nhân → Hành động → Rút kinh nghiệm.
+// M7. Diễn tập sự cố 6 bước: Tình trạng → Hiện tượng → Kiểm tra thiết bị → Nguyên nhân → Xử lý sự cố → Rút kinh nghiệm (bỏ xử lý ban đầu, báo cáo sơ bộ, báo cáo kết luận theo người dùng 27/12/2026).
 // Sơ đồ ĐN4, tủ rơ-le, cảnh báo như cũ. Liên động (R11) và chấm điểm (R16) do máy chủ tính; lượt lưu theo người tập (F37).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { BellOff, BellRing, Check, CheckCircle2, CircleAlert, Dices, Lightbulb, Play, Printer, RotateCcw, Search, Send, Shuffle, Square, UserRound, X } from "lucide-react"
+import { BellOff, BellRing, Dices, Lightbulb, Play, Printer, RotateCcw, Search, Shuffle, Square, UserRound, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -21,7 +19,7 @@ import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { ChonKichBan, THONG_TIN_TRONG, type ThongTinNguoi } from "./DienTapPhu"
 import {
-  BAO_CAO_TRONG, HINH_THUC_BAO_CAO, NGUOI_SO_BO, NHOM_KB, TEN_CAP,
+  BAO_CAO_TRONG, NHOM_KB, TEN_CAP,
   dayDaLam, dienBienDayDu, fmtGiay, khoaBuoc,
   type BaoCao, type CaiDat, type Cap, type CoRele, type KetQua, type KichBan, type NhatKy, type TT, type TTMayPhat, type TruongHop,
 } from "./moPhongLogic"
@@ -76,7 +74,7 @@ const mucPhanBiet = (kb: KichBan, thId: string) =>
   (kb.mucKiemTra ?? []).filter((m) => m.can.includes(thId) && new Set(kb.truongHop.map((t) => m.ketQua[t.id] ?? "")).size > 1)
 const tenHD = (kb: KichBan, id: string) => kb.hanhDong.find((h) => h.id === id)?.ten ?? id
 
-/** M9. Sát hạch: cùng màn hình, nhưng bốc đề ngẫu nhiên, che tên kịch bản, không báo đúng sai đến bước 7 */
+/** M9. Sát hạch: cùng màn hình, nhưng bốc đề ngẫu nhiên, che tên kịch bản, không báo đúng sai đến bước 6 */
 export function SatHach() { return <ManMoPhong satHach /> }
 export function MoPhong() { return <ManMoPhong /> }
 
@@ -244,11 +242,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
     const t = p.kb.truongHop.find((x) => x.id === id)!
     ghi({ s: giay(), loai: "nn", th: id, text: `Chốt nguyên nhân: ${t.ten}${lyDo.trim() ? ` (lý do: ${lyDo.trim()})` : ""}` }, { nnChot: id, bc: { ...p.bc, lyDo: lyDo.trim() } })
   }
-  const baoSoBo = (ds: string[]) => {
-    if (!p || !ds.length) return
-    ghi({ s: giay(), loai: "bc", text: `Báo cáo sơ bộ: ${ds.join(", ")}` }, { buoc: p.buoc === 1 ? 2 : p.buoc, bc: { ...p.bc, soBo: [...new Set([...p.bc.soBo, ...ds])] } })
-  }
-  /** Học: gợi ý mục kiểm tra (bước 4) hoặc bước chuẩn kế tiếp chưa làm (bước 3, 6), kèm nguồn */
+  /** Học: gợi ý mục kiểm tra (bước 3) hoặc bước chuẩn kế tiếp chưa làm (bước 5), kèm nguồn */
   const [goiY, setGoiY] = useState<string | null>(null)
   const xinGoiY = () => {
     if (!p) return
@@ -259,8 +253,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
       t = m ? `Nên kiểm tra: ${m.gi} (${m.viTri})` : "Đã kiểm tra đủ các mục cần thiết. Bấm Đã kiểm tra xong."
     } else {
       const lam = dayDaLam(p.log)
-      const b = p.th.buoc.find((x) => !lam.includes(khoaBuoc(x)))
-      t = b ? `Bước tiếp theo: ${"tb" in b ? `${b.tt === "dong" ? "Đóng" : "Mở"} ${tenTB(b.tb)} trên sơ đồ` : tenHD(p.kb, b.hd)}${b.nguon ? ` · Nguồn: ${b.nguon}` : ""}` : "Đã làm đủ các bước chuẩn. Điền báo cáo kết luận rồi bấm Kết thúc."
+      const bd = new Set(p.kb.hanhDong.filter((h) => h.banDau).map((h) => h.id))
+      const b = p.th.buoc.find((x) => !lam.includes(khoaBuoc(x)) && !("hd" in x && bd.has(x.hd)))
+      t = b ? `Bước tiếp theo: ${"tb" in b ? `${b.tt === "dong" ? "Đóng" : "Mở"} ${tenTB(b.tb)} trên sơ đồ` : tenHD(p.kb, b.hd)}${b.nguon ? ` · Nguồn: ${b.nguon}` : ""}` : "Đã làm đủ các bước chuẩn. Bấm Kết thúc."
     }
     setGoiY(t)
     ghi({ s: giay(), loai: "goi-y", text: `Gợi ý: ${t}` })
@@ -305,7 +300,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
     <div className="space-y-4">
       <div>
         <p className="t-phu font-medium">{satHach
-          ? "Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 7"
+          ? "Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 6"
           : "Xử lý theo trình tự Hiện tượng → Kiểm tra → Nguyên nhân → Hành động → Báo cáo trên sơ đồ Nhà máy Đồng Nai 4"}</p>
       </div>
       {/* thanh trên cùng */}
@@ -340,9 +335,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           </>}
           <div className="ml-auto flex items-center gap-3">
             {dangLam && (
-              <span className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
-                {p.coi ? <BellRing className="size-4" /> : <BellOff className="size-4" />}{p.coi ? "Còi đang kêu" : "Còi tắt"}
-              </span>
+              <button type="button" disabled={!p.coi} onClick={() => setP({ ...p, coi: false })} title={p.coi ? "Bấm để giải trừ còi" : undefined}
+                className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
+                {p.coi ? <BellRing className="size-4" /> : <BellOff className="size-4" />}{p.coi ? "Còi đang kêu – bấm để giải trừ" : "Còi tắt"}
+              </button>
             )}
             {p && !kq ? <>
               <span className={cn("font-mono text-2xl font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(dongHo)}</span>
@@ -369,7 +365,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 <ul className="list-disc space-y-1 pl-5 text-[14px] leading-[1.6] text-[#334155]">
                   <li>Người thi: <b>{nguoi?.hoTen ?? "chưa chọn"}</b>. Phạm vi đề: {nhomBoc ? NHOM_KB[Number(nhomBoc) as 1 | 2 | 3] : "cả kho kịch bản"}.</li>
                   <li>Đồng hồ chạy từ lúc bấm Bắt đầu; mỗi mục kiểm tra cộng thêm thời gian ghi trên mục.</li>
-                  <li>Tên kịch bản, đúng sai và đáp án chỉ hiện ở bước 7.</li>
+                  <li>Tên kịch bản, đúng sai và đáp án chỉ hiện ở bước 6.</li>
                   <li>Đạt từ {cd.dat}/100 điểm và không có lỗi nghiêm trọng (vi phạm liên động, thao tác nguy hiểm).</li>
                   <li>Kết quả được lưu; người có mã PIN xem ở Biên soạn → Sát hạch.</li>
                 </ul>
@@ -383,7 +379,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           </CardContent></Card>
         : <div className="flex justify-center p-6"><Spinner className="size-6" /></div>)}
 
-      {p && kq && <KetQuaView p={p} kq={kq.ketQua} luotId={kq.id} ghiChuCu={tt.lanTruoc[p.kb.id]?.ghiChu} onLai={p.cap === "sat-hach" ? undefined : lamLai} />}
+      {p && kq && <KetQuaView p={p} kq={kq.ketQua} onLai={p.cap === "sat-hach" ? undefined : lamLai} />}
       {dangLam && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-4">
@@ -391,11 +387,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
             {goiY && <Alert className="border-[#1D5FBF] bg-[#EFF6FF] text-[#1E3A8A]"><Lightbulb className="size-4" /><AlertDescription className="text-[#1E3A8A]">{goiY}</AlertDescription></Alert>}
             <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="space-y-4">
-                {(p.buoc === 1 || p.buoc === 2) && <BuocBanDau p={p} onHD={bamHD} onBao={baoSoBo} onTiep={() => setP({ ...p, buoc: 3 })} goiY={p.cap === "hoc" ? xinGoiY : undefined} />}
+                {(p.buoc === 1 || p.buoc === 2) && <BuocHienTuong onTiep={() => setP({ ...p, buoc: 3 })} />}
                 {p.buoc === 3 && <BuocKiemTra p={p} onKT={kiemTra} onTiep={() => setP({ ...p, buoc: 4 })} goiY={p.cap === "hoc" ? xinGoiY : undefined} />}
                 {p.buoc === 4 && <BuocNguyenNhan p={p} onChot={chotNN} onTiep={() => setP({ ...p, buoc: 5 })} />}
-                {p.buoc === 5 && <BuocHanhDong p={p} onHD={bamHD} goiY={p.cap === "hoc" ? xinGoiY : undefined} />}
-                {p.buoc === 5 && <BaoCaoKetLuan p={p} onDoi={(bc) => setP({ ...p, bc })} dang={dang} onKetThuc={() => void ketThuc()} />}
+                {p.buoc === 5 && <BuocHanhDong p={p} onHD={bamHD} goiY={p.cap === "hoc" ? xinGoiY : undefined} dang={dang} onKetThuc={() => void ketThuc()} />}
               </div>
               <div className="space-y-4">
                 <Card className="gap-3">
@@ -497,59 +492,26 @@ function NutGoiY({ onGoiY }: { onGoiY?: () => void }) {
 }
 
 /** Bước 2 – 3: đọc hiện tượng, xử lý ban đầu, báo cáo sơ bộ (F30, F31) */
-function BuocBanDau({ p, onHD, onBao, onTiep, goiY }: { p: Phien; onHD: (id: string) => void; onBao: (ds: string[]) => void; onTiep: () => void; goiY?: () => void }) {
-  const [mo, setMo] = useState(false)
-  const [chon, setChon] = useState<string[]>([])
-  const ds = p.kb.hanhDong.filter((h) => h.banDau && !h.bay)
+function BuocHienTuong({ onTiep }: { onTiep: () => void }) {
   return (
     <Card className="gap-3">
-      <CardHeader className="flex flex-row items-start justify-between gap-2">
-        <CardTitle className={TIEU_DE}>{p.buoc === 1 ? "Bước 2 – Hiện tượng" : "Bước 3 – Xử lý ban đầu và báo cáo sơ bộ"}</CardTitle>
-        <NutGoiY onGoiY={goiY} />
-      </CardHeader>
+      <CardHeader><CardTitle className={TIEU_DE}>Bước 2 – Hiện tượng</CardTitle></CardHeader>
       <CardContent className="space-y-3">
-        <p className="t-phu">{p.buoc === 1
-          ? "Theo dõi cảnh báo, cờ rơ-le và còi bên phải. Bấm hành động xử lý ban đầu đầu tiên là sang bước 3."
-          : "Bấm các hành động ban đầu theo thứ tự bạn cho là đúng (bấm lại để bỏ), báo cáo sơ bộ nếu cần, rồi sang kiểm tra."}</p>
-        {ds.length ? <div className="flex flex-col gap-1.5">{ds.map((h) => <NutHD key={h.id} p={p} id={h.id} onHD={onHD} />)}</div>
-          : <p className="t-phu">Kịch bản này không có hành động ban đầu riêng.</p>}
-        {!!p.bc.soBo.length && <p className="text-[14px]"><span className="font-semibold">Đã báo sơ bộ:</span> {p.bc.soBo.join(", ")}</p>}
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => { setChon([]); setMo(true) }}><Send className="size-4" />Báo cáo sơ bộ</Button>
-          <Button onClick={onTiep}>Sang kiểm tra</Button>
-        </div>
+        <p className="t-phu">Theo dõi cảnh báo, cờ rơ le, thông số và thiết bị đổi trạng thái trên sơ đồ. Bấm nút còi ở thanh trên cùng để giải trừ còi. Nắm rõ hiện tượng thì sang kiểm tra thiết bị.</p>
+        <Button onClick={onTiep}>Sang kiểm tra thiết bị</Button>
       </CardContent>
-      <Dialog open={mo} onOpenChange={setMo}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Báo cáo sơ bộ</DialogTitle>
-            <DialogDescription>Chọn những người được báo. Báo cáo sơ bộ không tính điểm, được đặt cạnh đáp án ở bước 7.</DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {NGUOI_SO_BO.map((n) => (
-              <Label key={n} className="flex items-center gap-2 text-[14px] font-normal">
-                <Checkbox checked={chon.includes(n)} onCheckedChange={(v) => setChon(v ? [...chon, n] : chon.filter((x) => x !== n))} />{n}
-              </Label>
-            ))}
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setMo(false)}>Đóng</Button>
-            <Button disabled={!chon.length} onClick={() => { onBao(chon); setMo(false) }}>Ghi báo cáo</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </Card>
   )
 }
 
-/** Bước 4 – Kiểm tra: kiểm tra gì · thông số · vị trí; mỗi mục cộng thời gian vào đồng hồ (F32) */
+/** Bước 3 – Kiểm tra thiết bị: kiểm tra gì · thông số · vị trí; mỗi mục cộng thời gian vào đồng hồ (F32) */
 function BuocKiemTra({ p, onKT, onTiep, goiY }: { p: Phien; onKT: (id: string) => void; onTiep: () => void; goiY?: () => void }) {
   const ds = p.kb.mucKiemTra ?? []
   const da = new Set(p.log.flatMap((x) => (x.loai === "kt" ? [x.muc] : [])))
   return (
     <Card className="gap-3">
       <CardHeader className="flex flex-row items-start justify-between gap-2">
-        <CardTitle className={TIEU_DE}>Bước 4 – Kiểm tra: kiểm tra gì, thông số nào, ở đâu</CardTitle>
+        <CardTitle className={TIEU_DE}>Bước 3 – Kiểm tra thiết bị</CardTitle>
         {!!ds.length && <NutGoiY onGoiY={goiY} />}
       </CardHeader>
       <CardContent className="space-y-3">
@@ -577,7 +539,7 @@ function BuocKiemTra({ p, onKT, onTiep, goiY }: { p: Phien; onKT: (id: string) =
   )
 }
 
-/** Bước 5 – Xác định nguyên nhân. Học, Luyện: báo đúng sai ngay; Sát hạch: không báo (F32a) */
+/** Bước 4 – Xác định nguyên nhân. Học, Luyện: báo đúng sai ngay; Sát hạch: không báo (F32a) */
 function BuocNguyenNhan({ p, onChot, onTiep }: { p: Phien; onChot: (id: string, lyDo: string) => void; onTiep: () => void }) {
   const [chon, setChon] = useState("")
   const [lyDo, setLyDo] = useState("")
@@ -586,7 +548,7 @@ function BuocNguyenNhan({ p, onChot, onTiep }: { p: Phien; onChot: (id: string, 
   const pb = mucPhanBiet(p.kb, p.th.id)
   return (
     <Card className="gap-3">
-      <CardHeader><CardTitle className={TIEU_DE}>Bước 5 – Xác định nguyên nhân</CardTitle></CardHeader>
+      <CardHeader><CardTitle className={TIEU_DE}>Bước 4 – Xác định nguyên nhân</CardTitle></CardHeader>
       <CardContent className="space-y-3">
         <RadioGroup value={chot ?? chon} onValueChange={(v) => !chot && setChon(v)} className="gap-2">
           {p.kb.truongHop.map((t, i) => (
@@ -599,13 +561,13 @@ function BuocNguyenNhan({ p, onChot, onTiep }: { p: Phien; onChot: (id: string, 
         {!chot ? <Button disabled={!chon} onClick={() => onChot(chon, lyDo)}>Chốt nguyên nhân</Button> : (
           <div className="space-y-3">
             {p.cap === "sat-hach"
-              ? <p className="text-[14px] text-[#475569]">Đã ghi nguyên nhân. Đúng sai hiện ở bước 7.</p>
+              ? <p className="text-[14px] text-[#475569]">Đã ghi nguyên nhân. Đúng sai hiện ở bước 6.</p>
               : dung
                 ? <p className="flex items-center gap-2 text-[14px]"><Badge className="bg-green-100 text-green-800">Đúng</Badge>Nguyên nhân bạn chọn đúng.</p>
                 : <div className="space-y-1 text-[14px]">
                     <p><Badge className="mr-2 bg-red-100 text-red-800">Chưa đúng</Badge>Nguyên nhân đúng là: <b>{p.th.ten}</b>.</p>
                     {!!pb.length && <p className="text-[#475569]">Kết quả kiểm tra giúp phân biệt: {pb.map((m) => `${m.gi}: ${m.ketQua[p.th.id]}`).join(" · ")}</p>}
-                    <p className="text-[#475569]">Bạn làm tiếp bước 6 theo nguyên nhân đúng.</p>
+                    <p className="text-[#475569]">Bạn làm tiếp bước 5 theo nguyên nhân đúng.</p>
                   </div>}
             <Button onClick={onTiep}>Sang hành động</Button>
           </div>
@@ -615,14 +577,14 @@ function BuocNguyenNhan({ p, onChot, onTiep }: { p: Phien; onChot: (id: string, 
   )
 }
 
-/** Bước 6 – Hành động theo nguyên nhân: mọi hành động của mọi trường hợp, xếp lẫn, không có bước bẫy (F33) */
-function BuocHanhDong({ p, onHD, goiY }: { p: Phien; onHD: (id: string) => void; goiY?: () => void }) {
+/** Bước 5 – Xử lý sự cố: mọi hành động của mọi trường hợp, xếp lẫn, không có bước bẫy (F33) */
+function BuocHanhDong({ p, onHD, goiY, dang, onKetThuc }: { p: Phien; onHD: (id: string) => void; goiY?: () => void; dang: boolean; onKetThuc: () => void }) {
   const [tim, setTim] = useState("")
   const ds = p.thuTuHD.filter((id) => tenHD(p.kb, id).toLowerCase().includes(tim.trim().toLowerCase()))
   return (
     <Card className="gap-3">
       <CardHeader className="flex flex-row items-start justify-between gap-2">
-        <CardTitle className={TIEU_DE}>Bước 6 – Hành động theo nguyên nhân</CardTitle>
+        <CardTitle className={TIEU_DE}>Bước 5 – Xử lý sự cố</CardTitle>
         <NutGoiY onGoiY={goiY} />
       </CardHeader>
       <CardContent className="space-y-3">
@@ -631,23 +593,6 @@ function BuocHanhDong({ p, onHD, goiY }: { p: Phien; onHD: (id: string) => void;
         <div className="flex flex-col gap-1.5">
           {ds.map((id) => <NutHD key={id} p={p} id={id} onHD={onHD} />)}
           {!ds.length && <p className="t-phu">Không có hành động phù hợp.</p>}
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-/** Báo cáo kết luận (F34): không tính điểm */
-function BaoCaoKetLuan({ p, onDoi, dang, onKetThuc }: { p: Phien; onDoi: (bc: BaoCao) => void; dang: boolean; onKetThuc: () => void }) {
-  const bc = p.bc
-  const dat = (k: Partial<BaoCao>) => onDoi({ ...bc, ...k })
-  const bat = (ds: string[], x: string, v: boolean) => (v ? [...ds, x] : ds.filter((y) => y !== x))
-  return (
-    <Card className="gap-3">
-      <CardHeader><CardTitle className={TIEU_DE}>Báo cáo</CardTitle></CardHeader>
-      <CardContent className="space-y-3 text-[14px]">
-        <div className="space-y-1.5">
-          {HINH_THUC_BAO_CAO.map((h) => <Label key={h} className="flex items-center gap-2 font-normal"><Checkbox checked={bc.hinhThuc.includes(h)} onCheckedChange={(v) => dat({ hinhThuc: bat(bc.hinhThuc, h, !!v) })} />{h}</Label>)}
         </div>
         <Button className="w-full" variant="destructive" disabled={dang} onClick={onKetThuc}>{dang ? <Spinner className="size-4" /> : <Square className="size-4" />}Kết thúc</Button>
       </CardContent>
@@ -675,22 +620,22 @@ function mauTrangThai(t: string) {
   return "bg-green-500"
 }
 
-/** Bước 1 – Tình trạng thiết bị trước sự cố, kèm cách làm 7 bước */
+/** Bước 1 – Tình trạng thiết bị trước sự cố, kèm cách làm */
 function TinhHuong({ kb, satHach, cap, buoc1, coNguoi, onBatDau }: { kb: KichBan; satHach?: boolean; cap: Cap; buoc1: boolean; coNguoi: boolean; onBatDau: () => void }) {
   const { nhan, con } = tachTinhHuong(kb.banDau.ghiChu)
   const cachLam = [
     "Đọc tình trạng thiết bị và sơ đồ, bấm Đã nắm tình trạng – Bắt đầu",
-    "Theo dõi cảnh báo, cờ rơ-le; xử lý ban đầu, báo cáo sơ bộ",
-    "Kiểm tra: chọn mục cần kiểm tra để tìm nguyên nhân",
-    cap === "sat-hach" ? "Chốt nguyên nhân (đúng sai hiện ở bước 7)" : "Chốt nguyên nhân: ứng dụng báo đúng sai ngay",
-    "Làm hành động theo nguyên nhân, điền báo cáo kết luận, bấm Kết thúc",
+    "Hiện tượng: theo dõi cảnh báo, cờ rơ le, thông số; giải trừ còi",
+    "Kiểm tra thiết bị: chọn mục cần kiểm tra để tìm nguyên nhân",
+    cap === "sat-hach" ? "Chốt nguyên nhân (đúng sai hiện ở bước 6)" : "Chốt nguyên nhân: ứng dụng báo đúng sai ngay",
+    "Xử lý sự cố theo nguyên nhân, bấm Kết thúc",
   ]
   return (
     <Card>
       <CardHeader>
         <CardTitle className="t-lon">{kb.ten}</CardTitle>
         <p className="flex flex-wrap items-center gap-2 t-phu font-medium">
-          {satHach ? "Tên kịch bản được che đến bước 7" : `${NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: ${kb.nguon}`}
+          {satHach ? "Tên kịch bản được che đến bước 6" : `${NHOM_KB[kb.nhom]} · Nhà máy Đồng Nai 4 · Nguồn: ${kb.nguon}`}
           {nhan && <span className="bg-muted text-foreground rounded-full border px-2 py-0.5 text-[12px] font-medium">{nhan}</span>}
         </p>
       </CardHeader>
@@ -821,34 +766,21 @@ const DANH_GIA: Record<string, { chu: string; mau: string }> = {
   "khong-thuoc": { chu: "Thừa", mau: "bg-amber-100 text-amber-900" },
 }
 
-/** Bước 7 – Rút kinh nghiệm (F35) */
-function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; luotId: number; ghiChuCu?: string; onLai?: (khac: boolean) => void }) {
-  const [ghiChu, setGhiChu] = useState("")
-  const [daLuu, setDaLuu] = useState(false)
-  const [dangLuu, setDangLuu] = useState(false)
-  useEffect(() => { setGhiChu(""); setDaLuu(false) }, [luotId])
-  const luuGhiChu = async () => {
-    setDangLuu(true)
-    try { await api(`/dien-tap/luot/${luotId}/ghi-chu`, { method: "PUT", body: { ghiChu } }); setDaLuu(true); toast.success("Đã lưu ghi chú") }
-    catch (e) { toast.error((e as Error).message) } finally { setDangLuu(false) }
-  }
-  const muc = p.kb.mucKiemTra ?? []
-  const da = new Set(kq.daKiemTra), can = new Set(kq.canKiemTra)
+/** Bước 6 – Rút kinh nghiệm (F35) */
+function KetQuaView({ p, kq, onLai }: { p: Phien; kq: KetQua; onLai?: (khac: boolean) => void }) {
   const lam = useMemo(() => dayDaLam(p.log), [p.log])
   const chuan = kq.doiChieu.filter((x) => x.danhGia !== "khong-thuoc")
   const dg = new Map(kq.doiChieu.map((x) => [x.khoa, x.danhGia]))
   const tenKhoa = (k: string) => kq.doiChieu.find((x) => x.khoa === k)?.ten ?? (k.startsWith("tb:") ? `${k.split(":")[1] === "dong" ? "Đóng" : "Mở"} ${tenTB(k.split(":")[2])}` : tenHD(p.kb, k.slice(3)))
-  const dapAn = p.th.dapAnBaoCao ?? p.kb.dapAnBaoCao
   const diem: [string, number | null, number][] = [
-    ...(kq.coBanDau ? [["Xử lý ban đầu", kq.banDau, kq.toiDa.banDau] as [string, number | null, number]] : []),
-    ["Nguyên nhân", kq.nguyenNhan, kq.toiDa.nguyenNhan], ["Hành động", kq.hanhDong, kq.toiDa.hanhDong],
+    ["Nguyên nhân", kq.nguyenNhan, kq.toiDa.nguyenNhan], ["Xử lý sự cố", kq.hanhDong, kq.toiDa.hanhDong],
   ]
   return (
     <div className="space-y-4">
       <Card>
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="t-lon">Bước 7 – Rút kinh nghiệm: {p.kb.ten}</CardTitle>
+            <CardTitle className="t-lon">Bước 6 – Rút kinh nghiệm: {p.kb.ten}</CardTitle>
             <p className="t-phu font-medium">{TEN_CAP[p.cap]} · Trường hợp: {p.th.ten} · Nguồn: {p.kb.nguon}{p.th.nguon ? `, ${p.th.nguon}` : ""}</p>
           </div>
         </CardHeader>
@@ -868,7 +800,7 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             const dat = diem.reduce((a, [, d]) => a + (d ?? 0), 0), toiDa = diem.reduce((a, [, , m]) => a + m, 0)
             if (toiDa === 100) return null
             const so = (x: number) => String(Math.round(x * 10) / 10).replace(".", ",")
-            return <p className="text-[13px] text-[#64748B]">Quy đổi: {so(dat)}/{toiDa} × 100 = {kq.tong}{!kq.coBanDau && " (kịch bản chưa có hành động ban đầu nên phần Xử lý ban đầu không tính)"}</p>
+            return <p className="text-[13px] text-[#64748B]">Quy đổi: {so(dat)}/{toiDa} × 100 = {kq.tong}</p>
           })()}
           <p className="text-[14px] text-[#334155]">
             Nguyên nhân bạn chọn: <b>{kq.nguyenNhanChon ?? "chưa chọn"}</b>{" "}
@@ -877,6 +809,11 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
             {" "}· Thời gian {fmtGiay(kq.tongGiay)} / chuẩn {kq.chuanPhut} phút (đã cộng thời gian kiểm tra; chỉ để tham khảo, không tính điểm)
           </p>
           {p.bc.lyDo && <p className="text-[14px] text-[#334155]">Lý do bạn chọn: {p.bc.lyDo}</p>}
+          <div className="flex flex-wrap gap-2 print:hidden">
+            {onLai && p.kb.truongHop.length > 1 && <Button onClick={() => onLai(true)}><Shuffle className="size-4" />Làm lại với nguyên nhân khác</Button>}
+            {onLai && <Button variant="outline" onClick={() => onLai(false)}><RotateCcw className="size-4" />Làm lại</Button>}
+            <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
+          </div>
           {p.th.baiHoc && <div className="rounded-r-lg border-l-4 border-l-[#1D5FBF] bg-[#EFF6FF] px-4 py-2 text-[14px] text-[#1E3A8A]"><b>Bài học chính:</b> {p.th.baiHoc}</div>}
         </CardContent>
       </Card>
@@ -909,80 +846,12 @@ function KetQuaView({ p, kq, luotId, ghiChuCu, onLai }: { p: Phien; kq: KetQua; 
                   </TableRow>
                 )
               })}
-              <TableRow className="hover:bg-transparent"><TableCell colSpan={3} className="t-muc bg-muted/60 pt-3">Báo cáo</TableCell></TableRow>
-              {!!p.bc.soBo.length && <TableRow>
-                <TableCell className="align-top text-[#64748B]">Báo cáo sơ bộ</TableCell>
-                <TableCell className="align-top whitespace-normal">{p.bc.soBo.join(", ")}</TableCell>
-                <TableCell />
-              </TableRow>}
-              <TableRow>
-                <TableCell className="align-top whitespace-normal">
-                  {dapAn ? <ul className="space-y-0.5">{dapAn.hinhThuc.map((h) => <li key={h} className={cn(!p.bc.hinhThuc.includes(h) && "font-medium text-red-800")}>{h}{!p.bc.hinhThuc.includes(h) && " (thiếu)"}</li>)}</ul>
-                    : <span className="text-[#64748B]">Kịch bản chưa có đáp án tham khảo</span>}
-                </TableCell>
-                <TableCell className="align-top whitespace-normal">
-                  {p.bc.hinhThuc.length ? <ul className="space-y-0.5">{p.bc.hinhThuc.map((h) => <li key={h} className={cn(dapAn && !dapAn.hinhThuc.includes(h) && "text-amber-900")}>{h}{dapAn && !dapAn.hinhThuc.includes(h) && " (thừa)"}</li>)}</ul>
-                    : <span className="text-[#64748B]">Chưa chọn hình thức báo cáo</span>}
-                </TableCell>
-                <TableCell className="align-top">
-                  {(() => {
-                    if (!dapAn) return <span className="t-phu">Không tính điểm</span>
-                    const du = dapAn.hinhThuc.every((h) => p.bc.hinhThuc.includes(h)), thua = p.bc.hinhThuc.some((h) => !dapAn.hinhThuc.includes(h))
-                    return <><Badge className={du && !thua ? DANH_GIA.dung.mau : !du ? DANH_GIA.thieu.mau : DANH_GIA["khong-thuoc"].mau}>{du && !thua ? "Đúng" : !du ? "Thiếu" : "Thừa"}</Badge><span className="block pt-1 text-[12px] text-[#64748B]">Không tính điểm</span></>
-                  })()}
-                </TableCell>
-              </TableRow>
             </TableBody>
           </Table>
           {!lam.length && <p className="text-muted-foreground mt-2 text-[14px]">Bạn chưa làm hành động hay thao tác nào.</p>}
         </CardContent>
       </Card>
 
-      {!!muc.length && (
-        <Card className="gap-3">
-          <CardHeader><CardTitle className={TIEU_DE}>Bảng phân biệt nguyên nhân</CardTitle></CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader><TableRow><TableHead>Mục kiểm tra</TableHead>{p.kb.truongHop.map((t, i) => <TableHead key={t.id} className={cn("whitespace-normal", t.id === p.th.id && "text-[#0F172A]")}>Trường hợp {i + 1}{t.id === p.th.id ? " (lượt này)" : ""}</TableHead>)}</TableRow></TableHeader>
-              <TableBody>
-                {muc.map((m) => {
-                  const khac = new Set(p.kb.truongHop.map((t) => m.ketQua[t.id] ?? "")).size > 1
-                  return (
-                    <TableRow key={m.id}>
-                      <TableCell className="align-top whitespace-normal">
-                        <span className="flex items-start gap-1.5">
-                          {da.has(m.id) ? <Check className="mt-0.5 size-4 shrink-0 text-green-700" aria-label="Đã kiểm tra" /> : can.has(m.id) ? <CircleAlert className="mt-0.5 size-4 shrink-0 text-red-600" aria-label="Cần kiểm tra mà bỏ sót" /> : <span className="size-4 shrink-0" />}
-                          {m.gi}
-                        </span>
-                        {m.viTri && <span className="block pl-5.5 t-phu">{m.viTri}</span>}
-                      </TableCell>
-                      {p.kb.truongHop.map((t) => <TableCell key={t.id} className={cn("align-top whitespace-normal", khac && "font-semibold")}>{m.ketQua[t.id] ?? ""}</TableCell>)}
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
-            <p className="mt-2 t-phu font-medium">Dấu tích: đã kiểm tra · dấu chấm than: cần kiểm tra mà bỏ sót · chữ đậm: kết quả khác nhau giữa các trường hợp.</p>
-          </CardContent>
-        </Card>
-      )}
-
-      <Card className="gap-3 print:hidden">
-        <CardHeader><CardTitle className={TIEU_DE}>Ghi chú cho lần sau</CardTitle></CardHeader>
-        <CardContent className="space-y-3">
-          {ghiChuCu && !daLuu && <p className="text-[13px] text-[#64748B]">Ghi chú lần trước: {ghiChuCu}</p>}
-          <Textarea placeholder="Điều cần nhớ cho lần sau, ví dụ: kiểm tra mạch cuộn Trip trước khi kết luận" value={ghiChu} onChange={(e) => { setGhiChu(e.target.value); setDaLuu(false) }} />
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" disabled={dangLuu || !ghiChu.trim()} onClick={() => void luuGhiChu()}>{dangLuu && <Spinner className="size-4" />}Lưu ghi chú</Button>
-            {daLuu && <span className="flex items-center gap-1 text-[13px] text-green-700"><CheckCircle2 className="size-4" />Đã lưu, hiện lại ở lần làm sau bài này</span>}
-            <div className="ml-auto flex flex-wrap gap-2">
-              {onLai && p.kb.truongHop.length > 1 && <Button onClick={() => onLai(true)}><Shuffle className="size-4" />Làm lại với nguyên nhân khác</Button>}
-              {onLai && <Button variant="outline" onClick={() => onLai(false)}><RotateCcw className="size-4" />Làm lại</Button>}
-              <Button variant="outline" onClick={() => window.print()}><Printer className="size-4" />In</Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   )
 }

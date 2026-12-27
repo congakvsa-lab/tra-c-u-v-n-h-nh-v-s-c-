@@ -222,11 +222,11 @@ def cham_diem(kb: dict, th: dict, log: list[dict], giay_thuc: float, cd: dict) -
     dung = nn_dung(kb, th, chon)
     nguyen_nhan = cd["nguyenNhan"] if dung else 0
 
-    # hành động ban đầu (bước 3) và hành động theo nguyên nhân (bước 6) chấm riêng, cùng một cách
+    # Từ 27/12/2026 bỏ bước xử lý ban đầu: hành động ban đầu không còn trên màn hình nên không tính, không trừ
     hd_bd = {h["id"] for h in kb.get("hanhDong", []) if h.get("banDau")}
     la_bd = lambda k: k.startswith("hd:") and k[3:] in hd_bd  # noqa: E731
-    chuan = [khoa_buoc(b) for b in th["buoc"]]
-    lam = day_da_lam(log)
+    chuan = [k for k in (khoa_buoc(b) for b in th["buoc"]) if not la_bd(k)]
+    lam = [k for k in day_da_lam(log) if not la_bd(k)]
     khong_thuoc = [k for k in lam if k not in chuan]
     hd_sai = [k for k in dict.fromkeys(khong_thuoc) if k.startswith("hd:")]
     tt_sai = [k for k in khong_thuoc if k.startswith("tb:")]
@@ -236,9 +236,8 @@ def cham_diem(kb: dict, th: dict, log: list[dict], giay_thuc: float, cd: dict) -
         diem = toi_da * (len(kh) / len(c) if c else 1) - cd["truKhongThuoc"] * len(sai_hd) - cd["truSaiTB"] * len(sai_tt)
         return max(0.0, diem), {l[j] for j in kh}
 
-    chuan_bd = [k for k in chuan if la_bd(k)]
-    co_bd = bool(chuan_bd)
-    ban_dau, khop_bd = phan(cd["banDau"], chuan_bd, [k for k in lam if la_bd(k)], [k for k in hd_sai if la_bd(k)], [])
+    co_bd = False
+    ban_dau, khop_bd = 0.0, set[str]()
     hanh_dong, khop_hd = phan(cd["hanhDong"], [k for k in chuan if not la_bd(k)], [k for k in lam if not la_bd(k)],
                               [k for k in hd_sai if not la_bd(k)], tt_sai)
 

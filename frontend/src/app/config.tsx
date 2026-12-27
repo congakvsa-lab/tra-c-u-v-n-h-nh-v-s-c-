@@ -10,7 +10,6 @@ import { TinHieu, TinHieuMenu } from "./TinHieu"
 import { MoPhong, SatHach } from "./MoPhong"
 import { KichBanMau } from "./KichBanMau"
 import { DienTap7Mau } from "./DienTap7Mau"
-import { DienTapMoi } from "./DienTapMoi"
 import { HoiDapMau } from "./HoiDapMau"
 import { HoiDap } from "./HoiDap"
 import { HocRoLe } from "./HocRoLe"
@@ -34,7 +33,6 @@ export const config: AppConfig = {
     { id: "lien-dong", label: "Liên động thiết bị", icon: Link2, component: LienDong, menuGroup: "TÀI LIỆU THIẾT BỊ" },
     { id: "tin-hieu", label: "Tín hiệu tổ máy", icon: Radio, component: TinHieu, menuGroup: "TÀI LIỆU THIẾT BỊ", menuItem: TinHieuMenu },
     { id: "mo-phong", label: "Diễn tập sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
-    { id: "dien-tap-moi", label: "Diễn tập sự cố (xem thử)", icon: Activity, component: DienTapMoi, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
     { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
     { id: "hoc-ro-le", label: "Mô phỏng nguyên lý – Rơ le bảo vệ", icon: Zap, component: HocRoLe, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", menuItem: MoPhongLamViecMenu, useTieuDe: useTieuDeRoLe },
     ...(MAU ? [
