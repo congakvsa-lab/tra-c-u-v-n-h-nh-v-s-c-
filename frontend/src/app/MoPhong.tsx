@@ -1,7 +1,7 @@
 // M7. Diễn tập sự cố 6 bước: Tình trạng → Hiện tượng → Kiểm tra thiết bị → Nguyên nhân → Xử lý sự cố → Rút kinh nghiệm (bỏ xử lý ban đầu, báo cáo sơ bộ, báo cáo kết luận theo người dùng 27/12/2026).
 // Sơ đồ ĐN4, tủ rơ-le, cảnh báo như cũ. Liên động (R11) và chấm điểm (R16) do máy chủ tính; lượt lưu theo người tập (F37).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { BellOff, BellRing, Check, Dices, Lightbulb, Play, Printer, RotateCcw, Search, Shuffle, Square, UserRound, X } from "lucide-react"
+import { ArrowRight, BellOff, BellRing, Check, Dices, Lightbulb, Play, Printer, RotateCcw, Search, Shuffle, Square, UserRound, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
@@ -446,7 +446,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               {/* trái: cảnh báo, thông số, mặt tủ rơ le */}
               <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-3 @min-[1080px]:h-[var(--h)] @min-[1080px]:grid-cols-1 @min-[1080px]:overflow-auto">
                 <Card className="gap-0 py-0">
-                  <div className="border-b px-4 py-2.5"><p className={TIEU_DE}>Thông số</p></div>
                   <div className="grid grid-cols-2 gap-2 p-3">
                     {k.thongSo.map((t) => {
                       // sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): chữ đỏ, nền nhấp nháy
@@ -570,11 +569,16 @@ function NutGoiY({ onGoiY }: { onGoiY?: () => void }) {
   return onGoiY ? <Button variant="outline" size="sm" onClick={onGoiY}><Lightbulb className="size-4" />Gợi ý</Button> : null
 }
 
+/** Nút sang bước tiếp: chỉ biểu tượng mũi tên, rê chuột hiện tên */
+function NutTiep({ ten, onTiep }: { ten: string; onTiep: () => void }) {
+  return <div className="flex justify-end"><Button size="icon" title={ten} aria-label={ten} onClick={onTiep}><ArrowRight className="size-4" /></Button></div>
+}
+
 /** Bước 1 – Hiện tượng */
 function BuocHienTuong({ onTiep }: { onTiep: () => void }) {
   return <>
     <p className="t-phu">Theo dõi cảnh báo, cờ rơ le, thông số và thiết bị đổi trạng thái trên sơ đồ. Nắm rõ hiện tượng thì sang kiểm tra thiết bị.</p>
-    <Button size="sm" onClick={onTiep}>Sang kiểm tra thiết bị</Button>
+    <NutTiep ten="Sang kiểm tra thiết bị" onTiep={onTiep} />
   </>
 }
 
@@ -601,7 +605,7 @@ function BuocKiemTra({ p, onKT, onTiep }: { p: Phien; onKT: (id: string) => void
         ))}
       </div>
     </>}
-    <Button size="sm" onClick={onTiep}>{ds.length ? "Đã kiểm tra xong" : "Sang xác định nguyên nhân"}</Button>
+    <NutTiep ten={ds.length ? "Đã kiểm tra xong, sang xác định nguyên nhân" : "Sang xác định nguyên nhân"} onTiep={onTiep} />
   </>
 }
 
@@ -632,7 +636,7 @@ function BuocNguyenNhan({ p, onChot, onTiep }: { p: Phien; onChot: (id: string, 
                 {!!pb.length && <p className="text-[#475569]">Kết quả kiểm tra giúp phân biệt: {pb.map((m) => `${m.gi}: ${m.ketQua[p.th.id]}`).join(" · ")}</p>}
                 <p className="text-[#475569]">Bạn làm tiếp bước 4 theo nguyên nhân đúng.</p>
               </div>}
-        <Button size="sm" onClick={onTiep}>Sang xử lý sự cố</Button>
+        <NutTiep ten="Sang xử lý sự cố" onTiep={onTiep} />
       </div>
     )}
   </>
