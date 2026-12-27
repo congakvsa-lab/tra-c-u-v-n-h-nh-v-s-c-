@@ -141,7 +141,7 @@
 - [x] Biên soạn → Rơ le thêm phần 27/50; trang 27/50 lấy số đã lưu (F121–F127)
 - [x] Dựng, chạy thử và đối chiếu C138, C139, C141, C142
 
-## GĐ27. Bảo vệ so lệch ngang máy phát 51GN (Đồng Nai 4) — chưa làm
-- [ ] Máy chủ lưu trị số 51GN (ts51gn, nguon51gn), kiểm tra giá trị hợp lệ, test (F134)
+## GĐ27. Bảo vệ so lệch ngang máy phát 51GN (Đồng Nai 4) — đang làm
+- [x] Máy chủ lưu trị số 51GN (ts51gn, nguon51gn), kiểm tra giá trị hợp lệ, test (F134)
 - [ ] Biên soạn → Rơ le thêm phần 51GN; trang 51GN lấy số đã lưu (F128–F134)
 - [ ] Dựng, chạy thử và đối chiếu C143, C144, C145, C146

@@ -62,6 +62,9 @@ MAC_DINH = {
     # Bảo vệ quá dòng kiểm tra áp 27/50 ("chết máy"): I> (% IB), IB (A), U< cho phép và U> khóa (% UB), thời gian (s), UB (V)
     "ts50": {"iPct": 150.0, "ib": 7332.0, "uMo": 70.0, "uKhoa": 80.0, "t": 3.0, "ub": 15750.0},
     "nguon50": "Phiếu chỉnh định và biên bản thử 27/50 (bảo vệ chết máy) tổ máy H1 (người dùng gửi 26/12/2026): I> 150 % IB (IB 7332 A, 1,0998 A thứ cấp); U< 70 % UB cho phép, U> 80 % UB khóa, dùng điện áp dây lớn nhất; 3 s; cắt MC 901, khởi tạo chống hỏng máy cắt đầu cực. Biên bản: khóa 50,3 V, mở 44,4 V (3 pha), một pha 87,1 / 76,9 V; I 1,1 A; 3,01–3,04 s",
+    # Bảo vệ so lệch ngang máy phát 51GN: ngưỡng (A sơ cấp), tỷ số TI 21TA0, thời gian cài (s), thời gian thực đo (s)
+    "ts51gn": {"a": 2500.0, "ct": 1000.0, "t": 0.0, "tThuc": 0.04},
+    "nguon51gn": "Phiếu chỉnh định và biên bản thử 51GN (so lệch ngang máy phát) tổ máy H1 (người dùng gửi 27/12/2026): I > 2500 A (2,5 A thứ cấp), TI 21TA0 G TRANSVERSE 1000/1 A 5P20, thời gian cài 0 s; cắt GCB (MC 901), FCB, dừng máy, tín hiệu. Biên bản: đo lường bơm 1 A hiển thị 999,5 A; tác động 2,5 A, 0,04 s",
     "nguon81": "Phiếu chỉnh định bảo vệ 81 tổ máy H1: 81H theo phiếu mới Điều độ A0 (cấp 1–3: 51,2 Hz / 0,5 s; phiếu cũ 51,5 Hz / 180 s, 52 Hz / 30 s, 54 Hz / 0,5 s); 81L 48,5 Hz / 60 s, 47,5 Hz / 30 s, 46 Hz / 0,5 s; khóa U1 < 50 % UB. Biên bản thử: 81H 54 Hz đo 0,68 s; 81L 48,498 / 47,498 / 45,998 Hz, 60,16 / 30,18 / 0,676 s; khóa đo 32,1–33,3 V",
 }
 
@@ -71,12 +74,12 @@ def doc(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA)
     if cd:
         luu = json.loads(cd.gia_tri)
-        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns", "qa", "ka", "ts81", "ts24", "ts64r", "ts50"):
+        for k in ("g", "t", "ben15", "ben220", "kc", "kt", "cd", "cs", "ns", "qa", "ka", "ts81", "ts24", "ts64r", "ts50", "ts51gn"):
             if isinstance(luu.get(k), dict):
                 gt[k].update({x: float(v) for x, v in luu[k].items() if x in gt[k]})
         if isinstance(luu.get("db"), dict):
             gt["db"].update({x: (bool(v) if x == "v2" else float(v)) for x, v in luu["db"].items() if x in gt["db"]})
-        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46", "nguon59", "nguon27", "nguon81", "nguon24", "nguon64r", "nguon50"):
+        for k in ("nguon", "nguon21", "nguon40", "nguon78", "nguon64", "nguon32", "nguon46", "nguon59", "nguon27", "nguon81", "nguon24", "nguon64r", "nguon50", "nguon51gn"):
             if isinstance(luu.get(k), str):
                 gt[k] = luu[k]
     return gt
@@ -242,6 +245,15 @@ def kiem_tra(gt: dict) -> str | None:
         return "27/50: thời gian ghi bằng giây, ví dụ 3"
     if q["ub"] < 1000:
         return "27/50: điện áp định mức ghi bằng V, ví dụ 15750"
+    q = gt["ts51gn"]
+    if q["a"] <= 0 or q["ct"] <= 0 or q["t"] < 0 or q["tThuc"] < 0:
+        return "51GN: ngưỡng và tỷ số TI phải lớn hơn 0, thời gian không được âm"
+    if q["a"] < 10:
+        return "51GN: ngưỡng ghi bằng A sơ cấp, ví dụ 2500"
+    if q["ct"] < 10:
+        return "51GN: tỷ số TI ghi bằng A sơ cấp trên 1 A, ví dụ 1000"
+    if q["t"] > 60 or q["tThuc"] > 60:
+        return "51GN: thời gian ghi bằng giây, ví dụ 0 và 0,04"
     return None
 
 
