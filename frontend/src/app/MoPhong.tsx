@@ -343,9 +343,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           </>}
           <div className="ml-auto flex items-center gap-3">
             {p && !kq ? <>
-              <span className={cn("font-mono text-2xl font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(dongHo)}</span>
+              <span className={cn("font-mono text-[20px] font-semibold tabular-nums", quaGio && "text-red-600")} aria-label="Đồng hồ">{fmtGiay(dongHo)}</span>
               {chuan && <span className={cn("text-[13px]", quaGio ? "font-semibold text-red-600" : "text-muted-foreground")}>{quaGio ? `quá ${chuan} phút chuẩn` : `chuẩn ${chuan} phút`}</span>}
-            </> : kb && chuan ? <span className="font-mono text-2xl font-semibold tabular-nums" aria-label="Đồng hồ">00:00</span> : null}
+            </> : kb && chuan ? <span className="font-mono text-[20px] font-semibold tabular-nums" aria-label="Đồng hồ">00:00</span> : null}
             {dangLam && <HuyLuot onHuy={() => { setP(null); setKq(null) }} />}
             {/* nút chính duy nhất: ở bước 1 */}
             {!p && kb && <Button disabled={!nv || dang} onClick={() => void batDau(kb)} className="h-11 rounded-lg px-5 text-[14px]">{dang ? <Spinner className="size-4" /> : <Play className="size-4" />}Bắt đầu</Button>}
@@ -414,7 +414,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                               xong ? "bg-green-600 text-white" : dangO ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
                               {xong ? <Check className="size-3.5" /> : i + 1}
                             </span>
-                            <span className={cn("text-[14px] font-semibold", !xong && !dangO && "text-muted-foreground")}>{ten}</span>
+                            <span className={cn("text-[13px] font-semibold", !xong && !dangO && "text-muted-foreground")}>{ten}</span>
                           </div>
                           {tom && <p className="t-phu mt-0.5 pl-[34px]">{tom}</p>}
                           {dangO && p && <div className="mt-3 space-y-3">
@@ -429,7 +429,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                   </ol>
                   {!p && (satHach ? (
                     <div className="rounded-lg border p-3">
-                      <p className="mb-1 text-[14px] font-semibold">Quy định</p>
+                      <p className="mb-1 text-[13px] font-semibold">Quy định</p>
                       <ul className="list-disc space-y-1 pl-5 text-[13px] leading-[1.55] text-[#334155]">
                         <li>Người thi: <b>{nguoi?.hoTen ?? "chưa chọn"}</b>. Phạm vi đề: {nhomBoc ? NHOM_KB[Number(nhomBoc) as 1 | 2 | 3] : "cả kho kịch bản"}.</li>
                         <li>Đồng hồ chạy từ lúc bấm Bắt đầu; mỗi mục kiểm tra cộng thêm thời gian ghi trên mục.</li>
@@ -466,7 +466,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       return (
                         <div key={t.ma} className={cn("rounded-md border px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
                           <p className="t-ghichu leading-tight">{t.ten}</p>
-                          <p className={cn("font-mono text-[18px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
+                          <p className={cn("font-mono text-[20px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
                         </div>
                       )
                     })}
@@ -482,7 +482,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                           <p className="mb-1 text-[12px] font-semibold text-[#0F172A]">{tu.ten}</p>
                           {[...tu.co, ...them].map((c) => {
                             const sang = co.some((x) => x.tu === tu.ten && x.co === c)
-                            return <p key={c} className={cn("flex items-center gap-1.5 text-[11px]", sang ? "font-semibold text-red-700" : "text-[#475569]")}>
+                            return <p key={c} className={cn("flex items-center gap-1.5 text-[12px]", sang ? "font-semibold text-red-700" : "text-[#475569]")}>
                               <span className={cn("size-2 shrink-0 rounded-full", sang ? "bg-red-500 shadow-[0_0_6px_#ef4444]" : "bg-slate-300")} />{c}</p>
                           })}
                         </div>
@@ -555,7 +555,7 @@ function NutHD({ p, id, onHD }: { p: Phien; id: string; onHD: (id: string) => vo
   const so = dayDaLam(p.log).indexOf(`hd:${id}`) + 1
   return (
     <Button variant="outline" aria-pressed={!!so} onClick={() => onHD(id)}
-      className={cn("h-auto w-full justify-start gap-2 py-1.5 text-left text-[14px] font-normal whitespace-normal",
+      className={cn("h-auto w-full justify-start gap-2 py-1.5 text-left text-[13px] font-normal whitespace-normal",
         so && "border-primary bg-primary/15 font-medium text-primary ring-1 ring-primary hover:bg-primary/20")}>
       {so ? <span className="bg-primary text-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold">{so}</span>
         : <span className="border-muted-foreground/40 size-6 shrink-0 rounded-full border" />}
