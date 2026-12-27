@@ -66,6 +66,8 @@ export type Ev51 = { t: number; src: string; ev: string; cls: Cls51; det: string
 export type Mau51 = { t: number; i: number }
 export type KQ51 = { ev: Ev51[]; mau: Mau51[]; tCat: number | null; tHet: number; tMo: number | null }
 const ms = (t: number) => Math.round(t * 1000)
+/** Số nguyên có khoảng trắng ngăn hàng nghìn (tránh nhầm "1.350 A" với "1,350 A") */
+export const fA = (x: number) => fmt(x, 0).replace(/\./g, "\u202F")
 
 /** i(t, tMo): dòng qua 21TA0 (A sơ cấp); tMo: lúc MC 901 mở (do 51GN hoặc bảo vệ khác), null nếu chưa.
  *  tMoNgoai: lúc bảo vệ khác làm MC 901 mở. bom: hợp bộ tự ngừng bơm khi cắt. */
@@ -73,7 +75,7 @@ export function chay51(s: TriSo51, o: { i: (t: number, tMo: number | null) => nu
   const ev: Ev51[] = [], mau: Mau51[] = []
   const dt = 0.005, tc = tCat51(s)
   let tOn: number | null = null, tCat: number | null = null, tMo: number | null = o.tMoNgoai ?? null, tHet = o.tHet
-  const at = (i: number) => `${fmt(i, 0)} A (${fmt(aTh51(s, i), 3)} A thứ cấp)`
+  const at = (i: number) => `${fA(i)} A (${fmt(aTh51(s, i), 3)} A thứ cấp)`
   for (let k = 0; k * dt <= tHet + 1e-9; k++) {
     const t = k * dt
     const mo = tMo != null && t >= tMo - 1e-9 ? tMo : null
@@ -81,7 +83,7 @@ export function chay51(s: TriSo51, o: { i: (t: number, tMo: number | null) => nu
     const dk = i >= s.a
     if (tOn == null && dk && tCat == null) {
       tOn = t
-      ev.push({ t: ms(t), src: "51GN", ev: "KHỞI ĐỘNG", cls: "amber", det: `Dòng qua 21TA0 ${at(i)} vượt ngưỡng ${fmt(s.a, 0)} A` })
+      ev.push({ t: ms(t), src: "51GN", ev: "KHỞI ĐỘNG", cls: "amber", det: `Dòng qua 21TA0 ${at(i)} vượt ngưỡng ${fA(s.a)} A` })
     } else if (tOn != null && !dk) {
       ev.push({ t: ms(t), src: "51GN", ev: "TRỞ VỀ", cls: "green", det: o.bom && mo != null ? "Hết bơm: START và TRIP trở về" : tCat != null ? "Tổ máy đã tách và mất kích từ, dòng chạy vòng giảm dưới ngưỡng: START và TRIP trở về" : "Dòng xuống dưới ngưỡng: 51GN trở về" })
       tOn = null

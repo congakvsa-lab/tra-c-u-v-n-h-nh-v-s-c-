@@ -14,7 +14,7 @@ import { NutBom } from "./nutBom"
 import { BV, FAULTS, TENMC, donVi, fmt, tinhSuCo, type Fault, type TriSo } from "./roLe87"
 import { T_XOA_DZ, Z_SC, vung21, type TriSo21 } from "./roLe21"
 import {
-  I_LECH, K_VONG, LAMPS51, NHANH_TI, TH20, U_VONG, VONG, aTh51, chay51, iChap, iNgoai, iTh20, mauLuc51, tCat51, vongCat,
+  I_LECH, K_VONG, LAMPS51, fA, NHANH_TI, TH20, U_VONG, VONG, aTh51, chay51, iChap, iNgoai, iTh20, mauLuc51, tCat51, vongCat,
   type Cls51, type Ev51, type KQ51, type TriSo51,
 } from "./roLe51gn"
 import { NutCheDo } from "./HocRoLe21"
@@ -102,7 +102,7 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
           ))}
         </g>
       ))}
-      <text x={W - 8} y={YDAY + 22} textAnchor="end" fontSize={11} fill={XAM}>mỗi pha 3 nhánh × {VONG} vòng</text>
+      <text x={W - 8} y={YDAY + 40} textAnchor="end" fontSize={11} fill={XAM}>mỗi pha 3 nhánh × {VONG} vòng</text>
       {/* Ba điểm trung tính */}
       <line x1={xNh("A", 1)} y1={yBus[1]} x2={600} y2={yBus[1]} stroke={LINE} strokeWidth={2} />
       <line x1={xNh("A", 2)} y1={yBus[2]} x2={xNh("C", 2)} y2={yBus[2]} stroke={LINE} strokeWidth={2} />
@@ -133,7 +133,7 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
       {sc === "19" && (() => { const x = xNh("A", nhanh); return (
         <g>
           <line x1={x} y1={yOf(v0)} x2={x} y2={yOf(v0 + n)} stroke={DO} strokeWidth={7} strokeLinecap="round" opacity={0.85} />
-          <text x={x + 10} y={(yOf(v0) + yOf(v0 + n)) / 2 + 4} fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">chập {n} vòng</text>
+          <text x={x - 14} y={(yOf(v0) + yOf(v0 + n)) / 2 + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">chập {n} vòng</text>
         </g>) })()}
       {sc === "20" && (() => { const x1 = xNh("A", TH20.nTren), x2 = xNh("A", TH20.nDuoi); return (
         <g>
@@ -174,7 +174,7 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
       <g>
         <rect x={64} y={340} width={178} height={46} rx={6} fill={iNay >= s.a ? "#FEF2F2" : "#F8FAFC"} stroke={iNay >= s.a ? DO : "#CBD5E1"} />
         <text x={74} y={358} fontSize={11} fill={XAM}>Dòng qua 21TA0</text>
-        <text x={74} y={378} fontSize={14} fontWeight={700} fill={iNay >= s.a ? DO : LINE} className="tabular-nums">{fmt(iNay, 0)} A · {fmt(aTh51(s, iNay), 3)} A</text>
+        <text x={74} y={378} fontSize={14} fontWeight={700} fill={iNay >= s.a ? DO : LINE} className="tabular-nums">{fA(iNay)} A · {fmt(aTh51(s, iNay), 3)} A</text>
       </g>
     </svg>
   )
@@ -215,7 +215,7 @@ function DoThi51({ s, kq, troi, tMax, xem }: { s: TriSo51; kq: KQ51 | null; troi
       <rect x={L} y={T} width={W - L - R} height={py(s.a) - T} fill="#FEF2F2" />
       {vI.map((i) => <g key={"i" + i}>
         <line x1={L} y1={py(i)} x2={W - R} y2={py(i)} stroke="#F1F5F9" />
-        <text x={L - 6} y={py(i) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fmt(i, 0)}</text></g>)}
+        <text x={L - 6} y={py(i) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fA(i)}</text></g>)}
       {vT.map((t) => <g key={t}>
         <line x1={px(t)} y1={T} x2={px(t)} y2={B} stroke="#F1F5F9" />
         <text x={px(t)} y={B + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 1 : 0)}</text></g>)}
@@ -223,7 +223,7 @@ function DoThi51({ s, kq, troi, tMax, xem }: { s: TriSo51; kq: KQ51 | null; troi
       <text transform={`translate(16 ${(T + B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Dòng qua 21TA0 (A sơ cấp)</text>
       <text x={W - R} y={B + 26} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
       <line x1={L} y1={py(s.a)} x2={W - R} y2={py(s.a)} stroke="#B91C1C" strokeWidth={2} />
-      <text x={W - R - 6} y={py(s.a) - 6} textAnchor="end" fontSize={11.5} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">I&gt; {fmt(s.a, 0)} A ({fmt(aTh51(s, s.a), 1)} A thứ cấp) · cắt {fmt(tCat51(s) * 1000, 0)} ms</text>
+      <text x={W - R - 6} y={py(s.a) - 6} textAnchor="end" fontSize={11.5} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">I&gt; {fA(s.a)} A ({fmt(aTh51(s, s.a), 1)} A thứ cấp) · cắt {fmt(tCat51(s) * 1000, 0)} ms</text>
       {xem != null && <line x1={L} y1={py(xem)} x2={W - R} y2={py(xem)} stroke={CAM} strokeWidth={2} strokeDasharray="5 4" opacity={0.6} />}
       {mau.length > 1 && <path d={duong} fill="none" stroke={CAM} strokeWidth={2.5} />}
       {now && <circle cx={px(tCuoi)} cy={py(now.i)} r={5} fill="#FB923C" stroke="#9A3412" strokeWidth={2} />}
@@ -285,11 +285,11 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
         { t: ms(T_F) + 5, src: "64S", ev: "KHÔNG TÁC ĐỘNG", cls: "grey", det: "Chưa chạm đất (cách điện với vỏ rãnh còn tốt), áp trung tính không đổi" },
       )
     }
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${moTa} lúc ${fmt(T_F * 1000, 0)} ms: dòng qua 21TA0 khoảng ${fmt(iSC, 0)} A (${fmt(aTh51(s, iSC), 3)} A thứ cấp, ước lượng)` + (tatCa ? "" : " (chỉ xét 51GN)"), 0)
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${moTa} lúc ${fmt(T_F * 1000, 0)} ms: dòng qua 21TA0 khoảng ${fA(iSC)} A (${fmt(aTh51(s, iSC), 3)} A thứ cấp, ước lượng)` + (tatCa ? "" : " (chỉ xét 51GN)"), 0)
     m.sc = sc
     phat(kq, them, 3, () => {
       if (kq.tCat == null) {
-        ghi("51GN", "KHÔNG TÁC ĐỘNG", "grey", `Dòng ${fmt(iSC, 0)} A nhỏ hơn ngưỡng ${fmt(s.a, 0)} A`, Math.round(kq.tHet * 1000))
+        ghi("51GN", "KHÔNG TÁC ĐỘNG", "grey", `Dòng ${fA(iSC)} A nhỏ hơn ngưỡng ${fA(s.a)} A`, Math.round(kq.tHet * 1000))
         ghi("Mô phỏng", "NGUY HIỂM", "amber", "51GN không thấy, nhưng dòng trong chính các vòng bị chập rất lớn: vòng chập vẫn đang nóng cháy, sự cố sẽ lan rộng (chập thêm vòng thì 51GN cắt, chạm vỏ rãnh thì 64S cắt)", Math.round(kq.tHet * 1000))
       }
     })
@@ -321,8 +321,8 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
       if (v.v2 && xoa != null) them.push({ t: ms(xoa) + 5, src: "21", ev: "TRỞ VỀ", cls: "green", det: "Sự cố đã được cắt trước khi hết thời gian trễ của 21" })
     }
     const kq = chay51(s, { i: (t) => (t < T_F ? I_LECH : xoa != null && t >= xoa ? I_LECH : iF), tHet: T_F + 2 })
-    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${f.ten} lúc ${fmt(T_F * 1000, 0)} ms: dòng máy phát khoảng ${fmt(f.n[0] * 100, 0)} % IB; các nhánh tăng như nhau nên dòng qua 21TA0 chỉ tăng lên khoảng ${fmt(iF, 0)} A`, 0)
-    phat(kq, them, 3, () => ghi("51GN", "KHÔNG TÁC ĐỘNG", "grey", `Dòng qua 21TA0 khoảng ${fmt(iF, 0)} A nhỏ hơn ngưỡng ${fmt(s.a, 0)} A: ngắn mạch ngoài các nhánh không làm 51GN cắt nhầm`, Math.round(kq.tHet * 1000)))
+    ghi("Mô phỏng", "SỰ CỐ", "redsolid", `${f.ten} lúc ${fmt(T_F * 1000, 0)} ms: dòng máy phát khoảng ${fmt(f.n[0] * 100, 0)} % IB; các nhánh tăng như nhau nên dòng qua 21TA0 chỉ tăng lên khoảng ${fA(iF)} A`, 0)
+    phat(kq, them, 3, () => ghi("51GN", "KHÔNG TÁC ĐỘNG", "grey", `Dòng qua 21TA0 khoảng ${fA(iF)} A nhỏ hơn ngưỡng ${fA(s.a)} A: ngắn mạch ngoài các nhánh không làm 51GN cắt nhầm`, Math.round(kq.tHet * 1000)))
   }
 
   /* Bơm thử: dòng thứ cấp vào kênh 21TA0 */
@@ -331,7 +331,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
     moi(); m.sc = null
     const I = iBom()
     const kq = chay51(s, { i: (_t, mo) => (mo != null ? 0 : I), tHet: 1.5, bom: true })
-    ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Bơm ${fmt(m.A, 3)} A vào kênh 21TA0 (tương đương ${fmt(I, 0)} A sơ cấp)`, 0)
+    ghi("Hợp bộ thí nghiệm", "BƠM", "blue", `Bơm ${fmt(m.A, 3)} A vào kênh 21TA0 (tương đương ${fA(I)} A sơ cấp)`, 0)
     phat(kq, [], 2, () => { if (kq.tCat == null) ghi("51GN", "KHÔNG TÁC ĐỘNG", "grey", `${fmt(m.A, 3)} A nhỏ hơn ngưỡng ${fmt(aTh51(s, s.a), 2)} A`, 1500) })
   }
   const thoi = () => {
@@ -364,7 +364,9 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
   const dong = fault ? { tt: { v: fault.n[0], len: true }, bom: false } : null
   const v19 = vongCat(s, m.nhanh)
   const i19 = iChap(m.n, m.nhanh)
-  const trangThai = daCat ? { t: "Đã cắt", c: "bg-red-600 text-white" } : dangKD && m.dangChay ? { t: "Khởi động", c: "bg-amber-400 text-amber-950" } : { t: "Bình thường", c: "bg-slate-200 text-slate-800" }
+  const coSuCo = (m.sc === "19" || m.sc === "20") && m.events.some((e) => e.ev === "SỰ CỐ") && (m.dangChay || m.kq != null)
+  const trangThai = daCat ? { t: "Đã cắt", c: "bg-red-600 text-white" } : dangKD && m.dangChay ? { t: "Khởi động", c: "bg-amber-400 text-amber-950" }
+    : coSuCo && iNay > I_LECH * 2 ? { t: "Có sự cố · 51GN không thấy", c: "bg-amber-100 text-amber-900" } : { t: "Bình thường", c: "bg-slate-200 text-slate-800" }
   const la19 = m.sc === "19", la20 = m.sc === "20"
 
   return (
@@ -399,7 +401,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                 className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la19 && "border-red-600 bg-red-50")}>
                 <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", i19 >= s.a ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>19</span>
                 <span className="min-w-0 flex-1 truncate">{SC19}</span>
-                <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fmt(i19, 0)} A</span>
+                <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(i19)} A</span>
                 <span className={cn("text-[12px]", i19 >= s.a ? "rounded bg-red-100 px-1.5 py-0.5 font-semibold text-red-800" : "rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-900")}>{i19 >= s.a ? `cắt ${fmt(tCat51(s) * 1000, 0)} ms` : "không cắt · nguy hiểm"}</span>
               </button>
               <div className="space-y-2 rounded-lg border border-dashed px-3 py-2">
@@ -424,7 +426,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                 className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la20 && "border-red-600 bg-red-50")}>
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">20</span>
                 <span className="min-w-0 flex-1 truncate">{SC20}</span>
-                <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fmt(iTh20(), 0)} A</span>
+                <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(iTh20())} A</span>
                 <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">cắt {fmt(tCat51(s) * 1000, 0)} ms</span>
               </button>
               {FAULTS.map((f) => (
@@ -432,7 +434,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                   className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-slate-400 text-[12px] font-bold text-slate-500">{f.id}</span>
                   <span className="min-w-0 flex-1 truncate">{f.ten}</span>
-                  <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fmt(iNgoai(f.n[0] * 7331), 0)} A</span>
+                  <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(iNgoai(f.n[0] * 7331))} A</span>
                   <span className="text-[12px] text-muted-foreground">không tác động</span>
                 </button>
               ))}
@@ -454,7 +456,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
             <TabsContent value="ch" className="space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 <Badge className={cn("text-[13px]", trangThai.c)}>{trangThai.t}</Badge>
-                <span className="tabular-nums">I qua 21TA0 <span className="font-mono">{fmt(iNay, 0)} A</span> ({fmt(aTh51(s, iNay), 3)} A thứ cấp)
+                <span className="tabular-nums">I qua 21TA0 <span className="font-mono">{fA(iNay)} A</span> ({fmt(aTh51(s, iNay), 3)} A thứ cấp)
                   {troi != null && <> · <span className="font-mono">{fmt(troi, 2)} s</span></>}</span>
               </div>
               <CuonNgang s={s} sc={m.sc} nhanh={m.nhanh} n={m.n} iNay={iNay} chay={m.kq != null} />
@@ -483,13 +485,13 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                     <NutBom className="h-9" dang={m.dangChay && !m.sc} disabled={m.dangChay} onBom={bom} onDung={thoi} />
                   </div>
                 </div>
-                <p className="t-ghichu">{fmt(m.A, 3)} A × {fmt(s.ct, 0)} = {fmt(iBom(), 0)} A sơ cấp · ngưỡng cắt <span className="font-mono">{fmt(aTh51(s, s.a), 2)} A</span> ({fmt(s.a, 0)} A sơ cấp) · thời gian cài {fmt(s.t, 0)} s, thực đo {fmt(s.tThuc, 2)} s.</p>
+                <p className="t-ghichu">{fmt(m.A, 3)} A × {fA(s.ct)} = {fA(iBom())} A sơ cấp · ngưỡng cắt <span className="font-mono">{fmt(aTh51(s, s.a), 2)} A</span> ({fA(s.a)} A sơ cấp) · thời gian cài {fmt(s.t, 0)} s, thực đo {fmt(s.tThuc, 2)} s.</p>
               </section>
-              {la19 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">19. {SC19}.</b> Mỗi vòng khoảng {fmt(U_VONG, 0)} V. Chập {m.n} vòng ở nhánh {m.nhanh} làm nhánh đó yếu đi khoảng {fmt(U_VONG * m.n, 0)} V so với hai nhánh còn lại, đẩy dòng chạy vòng qua thanh dẫn trung tính: 21TA0 thấy khoảng {fmt(i19, 0)} A{m.nhanh === NHANH_TI ? "" : " (chỉ một nửa, vì dòng chia đôi về N1/N2 và N3)"}.{" "}
-                {i19 >= s.a ? `Vượt ${fmt(s.a, 0)} A: 51GN cắt MC 901, MC FCB và dừng máy sau ${fmt(tCat51(s) * 1000, 0)} ms.` : `Chưa tới ${fmt(s.a, 0)} A nên 51GN không cắt. Dòng trong chính các vòng bị chập lại rất lớn: chỗ chập nóng cháy và sẽ lan rộng; khi chập thêm vòng thì 51GN cắt, khi chạm vỏ rãnh thì 64S cắt.`}
+              {la19 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">19. {SC19}.</b> Mỗi vòng khoảng {fA(U_VONG)} V. Chập {m.n} vòng ở nhánh {m.nhanh} làm nhánh đó yếu đi khoảng {fA(U_VONG * m.n)} V so với hai nhánh còn lại, đẩy dòng chạy vòng qua thanh dẫn trung tính: 21TA0 thấy khoảng {fA(i19)} A{m.nhanh === NHANH_TI ? "" : " (chỉ một nửa, vì dòng chia đôi về N1/N2 và N3)"}.{" "}
+                {i19 >= s.a ? `Vượt ${fA(s.a)} A: 51GN cắt MC 901, MC FCB và dừng máy sau ${fmt(tCat51(s) * 1000, 0)} ms.` : `Chưa tới ${fA(s.a)} A nên 51GN không cắt. Dòng trong chính các vòng bị chập lại rất lớn: chỗ chập nóng cháy và sẽ lan rộng; khi chập thêm vòng thì 51GN cắt, khi chạm vỏ rãnh thì 64S cắt.`}
                 {" "}87G không thấy vì dòng vào và dòng ra mỗi pha vẫn bằng nhau. Số liệu là ước lượng.</p>}
-              {la20 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">20. {SC20}.</b> Dây quấn hai lớp: mỗi rãnh có thanh trên và thanh dưới, có thể thuộc hai nhánh khác nhau của cùng pha. Hỏng cách điện giữa hai thanh (nhánh {TH20.nTren} vòng {TH20.vTren}, nhánh {TH20.nDuoi} vòng {TH20.vDuoi}) nối tắt hai điểm lệch nhau {Math.abs(TH20.vTren - TH20.vDuoi)} vòng (khoảng {fmt(U_VONG * Math.abs(TH20.vTren - TH20.vDuoi), 0)} V): dòng qua 21TA0 khoảng {fmt(iTh20(), 0)} A, 51GN cắt sau {fmt(tCat51(s) * 1000, 0)} ms. 87G không thấy. Nếu hai thanh thuộc hai pha khác nhau thì là ngắn mạch giữa hai pha, 87G cắt. Số liệu là ước lượng.</p>}
-              {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> Dòng máy phát khoảng {fmt(fault.n[0] * 100, 0)} % IB nhưng ba nhánh mỗi pha tăng như nhau, nên dòng qua 21TA0 chỉ tăng từ {fmt(I_LECH, 0)} A lên khoảng {fmt(iNgoai(fault.n[0] * 7331), 0)} A (do các nhánh không hoàn toàn cân bằng). 51GN không tác động. Đây là lý do ngưỡng phải đặt cao hơn dòng lệch lúc ngắn mạch ngoài.{fault.id === "1" || fault.id === "2" ? " Mô phỏng coi ngắn mạch ở chỗ các nhánh còn cân bằng; thực tế sự cố trong cuộn dây có thể làm 51GN tác động tùy vị trí." : ""}</p>}
+              {la20 && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">20. {SC20}.</b> Dây quấn hai lớp: mỗi rãnh có thanh trên và thanh dưới, có thể thuộc hai nhánh khác nhau của cùng pha. Hỏng cách điện giữa hai thanh (nhánh {TH20.nTren} vòng {TH20.vTren}, nhánh {TH20.nDuoi} vòng {TH20.vDuoi}) nối tắt hai điểm lệch nhau {Math.abs(TH20.vTren - TH20.vDuoi)} vòng (khoảng {fA(U_VONG * Math.abs(TH20.vTren - TH20.vDuoi))} V): dòng qua 21TA0 khoảng {fA(iTh20())} A, 51GN cắt sau {fmt(tCat51(s) * 1000, 0)} ms. 87G không thấy. Nếu hai thanh thuộc hai pha khác nhau thì là ngắn mạch giữa hai pha, 87G cắt. Số liệu là ước lượng.</p>}
+              {fault && <p className="text-[13px] leading-normal text-slate-600"><b className="text-slate-800">{fault.id}. {fault.ten}.</b> Dòng máy phát khoảng {fmt(fault.n[0] * 100, 0)} % IB nhưng ba nhánh mỗi pha tăng như nhau, nên dòng qua 21TA0 chỉ tăng từ {fA(I_LECH)} A lên khoảng {fA(iNgoai(fault.n[0] * 7331))} A (do các nhánh không hoàn toàn cân bằng). 51GN không tác động. Đây là lý do ngưỡng phải đặt cao hơn dòng lệch lúc ngắn mạch ngoài.{fault.id === "1" || fault.id === "2" ? " Mô phỏng coi ngắn mạch ở chỗ các nhánh còn cân bằng; thực tế sự cố trong cuộn dây có thể làm 51GN tác động tùy vị trí." : ""}</p>}
             </TabsContent>
 
             <TabsContent value="ann" className="space-y-3 p-4">
@@ -512,9 +514,9 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
               <Table>
                 <TableHeader><TableRow><TableHead>Trị số</TableHead><TableHead>Phiếu chỉnh định</TableHead><TableHead>Sơ cấp</TableHead><TableHead>Thứ cấp</TableHead></TableRow></TableHeader>
                 <TableBody className="text-[13px]">
-                  <TableRow><TableCell>Ngưỡng I&gt;</TableCell><TableCell>I &gt; {fmt(s.a, 0)} A</TableCell><TableCell className="font-mono">{fmt(s.a, 0)} A</TableCell><TableCell className="font-mono">{fmt(aTh51(s, s.a), 2)} A</TableCell></TableRow>
+                  <TableRow><TableCell>Ngưỡng I&gt;</TableCell><TableCell>I &gt; {fA(s.a)} A</TableCell><TableCell className="font-mono">{fA(s.a)} A</TableCell><TableCell className="font-mono">{fmt(aTh51(s, s.a), 2)} A</TableCell></TableRow>
                   <TableRow><TableCell>Thời gian</TableCell><TableCell colSpan={3} className="font-mono">cài {fmt(s.t, 0)} s · thực đo {fmt(s.tThuc, 2)} s (mô phỏng dùng {fmt(tCat51(s) * 1000, 0)} ms) · cắt MC 901, MC FCB, dừng máy, tín hiệu</TableCell></TableRow>
-                  <TableRow><TableCell>TI</TableCell><TableCell colSpan={3} className="font-mono">21TA0 (G TRANSVERSE) {fmt(s.ct, 0)}/1 A 5P20, trên đường nối điểm trung tính N3</TableCell></TableRow>
+                  <TableRow><TableCell>TI</TableCell><TableCell colSpan={3} className="font-mono">21TA0 (G TRANSVERSE) {fA(s.ct)}/1 A 5P20, trên đường nối điểm trung tính N3</TableCell></TableRow>
                   <TableRow><TableCell>Biên bản thử</TableCell><TableCell colSpan={3} className="whitespace-normal font-mono">đo lường: bơm 1 A hiển thị 999,5 A (sai số −0,05 %) · tác động 2,5 A, 0,04 s · trip GCB, FCB, Shutdown, Signal: tốt</TableCell></TableRow>
                 </TableBody>
               </Table>
@@ -522,11 +524,11 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                 <TableHeader><TableRow><TableHead>Cuộn stato và ước lượng</TableHead><TableHead>Giá trị</TableHead></TableRow></TableHeader>
                 <TableBody className="text-[13px]">
                   <TableRow><TableCell>Dây quấn (bản vẽ DEC-DFEM-DN4-G007)</TableCell><TableCell className="font-mono">24 cực · 324 rãnh · q = 4½ · 3 nhánh song song · hai lớp · 1 vòng/bối → {VONG} vòng/nhánh</TableCell></TableRow>
-                  <TableRow><TableCell>Áp mỗi vòng</TableCell><TableCell className="font-mono">≈ {fmt(U_VONG, 0)} V (9 093 V / {VONG})</TableCell></TableRow>
-                  <TableRow><TableCell>Dòng qua 21TA0 mỗi vòng chập</TableCell><TableCell className="font-mono">≈ {fmt(K_VONG, 0)} A (nhánh nối N3) · ≈ {fmt(K_VONG / 2, 0)} A (nhánh khác)</TableCell></TableRow>
+                  <TableRow><TableCell>Áp mỗi vòng</TableCell><TableCell className="font-mono">≈ {fA(U_VONG)} V (9 093 V / {VONG})</TableCell></TableRow>
+                  <TableRow><TableCell>Dòng qua 21TA0 mỗi vòng chập</TableCell><TableCell className="font-mono">≈ {fA(K_VONG)} A (nhánh nối N3) · ≈ {fA(K_VONG / 2)} A (nhánh khác)</TableCell></TableRow>
                   <TableRow><TableCell>Ngưỡng theo số vòng</TableCell><TableCell className="font-mono">nhánh 3: {vongCat(s, 3) ?? "—"} vòng · nhánh 1, 2: {vongCat(s, 1) ?? "—"} vòng</TableCell></TableRow>
-                  <TableRow><TableCell>Dòng lệch lúc bình thường</TableCell><TableCell className="font-mono">{fmt(I_LECH, 0)} A (giả định)</TableCell></TableRow>
-                  <TableRow><TableCell>Ngắn mạch ngoài</TableCell><TableCell className="font-mono">dòng lệch ≈ {fmt(I_LECH, 0)} A + 0,8 % dòng máy phát (giả định)</TableCell></TableRow>
+                  <TableRow><TableCell>Dòng lệch lúc bình thường</TableCell><TableCell className="font-mono">{fA(I_LECH)} A (giả định)</TableCell></TableRow>
+                  <TableRow><TableCell>Ngắn mạch ngoài</TableCell><TableCell className="font-mono">dòng lệch ≈ {fA(I_LECH)} A + 0,8 % dòng máy phát (giả định)</TableCell></TableRow>
                 </TableBody>
               </Table>
               <p className="text-[12px] text-muted-foreground">
