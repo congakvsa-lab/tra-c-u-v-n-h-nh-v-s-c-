@@ -2,6 +2,7 @@
 // Bộ bơm RXTTE4 + REG670: bơm áp xoay chiều 50 Hz vào cực âm rotor qua tụ, đo dòng bơm, tính ra điện trở chạm đất.
 import * as DH from "./dongHoAo"
 import { useEffect, useReducer, useRef } from "react"
+import { useTenBV } from "./tenBV"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -269,6 +270,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
   ts: TriSo; s21: TriSo21; s64r: TriSo64R; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void
 }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
+  useTenBV("Bảo vệ chạm đất rotor")
   const s = s64r
   const ref = useRef<M>({
     sc: null, rMin: 3, rf: 0, vt: { loai: "rotor", p: 0.5 }, rBom: 5,
@@ -421,13 +423,14 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
   return (
     <div className="mx-auto max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
-        <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-          <h2 className="mr-2 border-r pr-4 text-[16px] leading-tight font-semibold">Bảo vệ chạm đất rotor</h2>
-          {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "64R" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
-              <b>{b.ngan ?? b.ten}</b>
-            </Button>
-          ))}
+        <CardContent className="flex items-start gap-3 px-4 py-2.5">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            {BV.filter((b) => b.co).map((b) => (
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "64R" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
+                <b>{b.ngan ?? b.ten}</b>
+              </Button>
+            ))}
+          </div>
         </CardContent>
       </Card>
 

@@ -1,6 +1,7 @@
 // Mô phỏng nguyên lý → Rơ le → 40 · Mất kích từ (GĐ16, F56–F62). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
 import * as DH from "./dongHoAo"
 import { useEffect, useMemo, useReducer, useRef } from "react"
+import { useTenBV } from "./tenBV"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -127,6 +128,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
   ts: TriSo; s21: TriSo21; s40: TriSo40; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void
 }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
+  useTenBV("Bảo vệ mất kích từ")
   const v40 = vong40(s40)
   const ref = useRef<M>({
     dv: "th", sc: null, z: null, I: 1, U: Math.round(v40.off * 100) / 100, goc: -90, mw: 170, dangChay: false, t0: 0, cat: false,
@@ -269,21 +271,23 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
   return (
     <div className="mx-auto max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
-        <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-          <h2 className="mr-2 border-r pr-4 text-[16px] leading-tight font-semibold">Bảo vệ mất kích từ</h2>
-          {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "40" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
-              <b>{b.ngan ?? b.ten}</b>
-            </Button>
-          ))}
-          {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
-          <div className="flex-1" />
-          <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
-          <div className="inline-flex overflow-hidden rounded-lg border">
-            {([["so", "Ω sơ cấp"], ["th", "Ω thứ cấp"]] as const).map(([k, t]) => (
-              <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
-                className={cn("px-3 py-1 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+        <CardContent className="flex items-start gap-3 px-4 py-2.5">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            {BV.filter((b) => b.co).map((b) => (
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "40" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
+                <b>{b.ngan ?? b.ten}</b>
+              </Button>
             ))}
+            {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
+            <div className="inline-flex overflow-hidden rounded-lg border">
+              {([["so", "Ω sơ cấp"], ["th", "Ω thứ cấp"]] as const).map(([k, t]) => (
+                <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
+                  className={cn("px-3 py-1 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+              ))}
+            </div>
           </div>
         </CardContent>
       </Card>

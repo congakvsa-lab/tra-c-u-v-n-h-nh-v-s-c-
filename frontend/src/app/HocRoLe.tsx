@@ -1,6 +1,7 @@
 // ĐÀO TẠO → Học rơ le 87G (GĐ14, F39–F46). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
 import * as DH from "./dongHoAo"
 import { useCallback, useEffect, useReducer, useRef, useState } from "react"
+import { useTenBV } from "./tenBV"
 import { ChevronRight, RotateCcw } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -118,6 +119,7 @@ function HocRoLeTrang() {
 
 function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
+  useTenBV("Bảo vệ so lệch")
   const ref = useRef<M>({
     S: chep(ts), fault: null, k: 1, diem: null, ack: false, lampTest: false, lock86: false, mo: new Set(), kq: null,
     rl: rl0, dv: "pu", events: [], lampsOn: new Set(), dangBom: false, cheDo: "sc", locLog: "all", a: 1, b: 1, huong: 180,
@@ -266,21 +268,23 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
     <div className="mx-auto max-w-[1500px] space-y-3">
       {/* Thanh chọn bảo vệ, đơn vị và dải diễn biến thời gian */}
       <Card className="gap-0 py-0">
-        <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-          <h2 className="mr-2 border-r pr-4 text-[16px] leading-tight font-semibold">Bảo vệ so lệch</h2>
-          {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
-              <b>{b.ngan ?? b.ten}</b>
-            </Button>
-          ))}
-          {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground" title="Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
-          <div className="flex-1" />
-          <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
-          <div className="inline-flex overflow-hidden rounded-lg border">
-            {([["pu", "× In"], ["so", "Ampe sơ cấp"], ["th", "Ampe thứ cấp"]] as const).map(([k, t]) => (
-              <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
-                className={cn("px-3 py-1 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+        <CardContent className="flex items-start gap-3 px-4 py-2.5">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            {BV.filter((b) => b.co).map((b) => (
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={m.rl === b.id ? "default" : "outline"} className="rounded-full" onClick={() => (b.id === "g" || b.id === "t" ? chonRL(b.id) : onDoiBV(b.id))}>
+                <b>{b.ngan ?? b.ten}</b>
+              </Button>
             ))}
+            {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground" title="Chừa chỗ sẵn, sẽ thêm khi có phiếu chỉnh định">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="text-[13px] text-muted-foreground">Đơn vị:</span>
+            <div className="inline-flex overflow-hidden rounded-lg border">
+              {([["pu", "× In"], ["so", "A sơ cấp"], ["th", "A thứ cấp"]] as const).map(([k, t]) => (
+                <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
+                  className={cn("px-3 py-1 text-[13px] not-first:border-l", m.dv === k ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
+              ))}
+            </div>
           </div>
         </CardContent>
         {dbt.length > 0 && (

@@ -1,6 +1,7 @@
 // Mô phỏng nguyên lý → Rơ le bảo vệ → 27/50 · Quá dòng kiểm tra áp ("bảo vệ chết máy", GĐ26). Chỉ học trực quan.
 import * as DH from "./dongHoAo"
 import { useEffect, useReducer, useRef } from "react"
+import { useTenBV } from "./tenBV"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -135,6 +136,7 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
   ts: TriSo; s21: TriSo21; s50: TriSo50; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void
 }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
+  useTenBV("Bảo vệ quá dòng kiểm tra áp")
   const s = s50, c = tinh50(s), n18 = soLieu18()
   const ref = useRef<M>({ sc: null, V: 44.4, A: 1.1, truoc: "dm", dangChay: false, t0: 0, troi: 0, kq: null, tMax: 6, events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all" })
   const m = ref.current
@@ -292,13 +294,14 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
   return (
     <div className="mx-auto max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
-        <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-          <h2 className="mr-2 border-r pr-4 text-[16px] leading-tight font-semibold">Bảo vệ quá dòng kiểm tra áp</h2>
-          {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "50" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
-              <b>{b.ngan ?? b.ten}</b>
-            </Button>
-          ))}
+        <CardContent className="flex items-start gap-3 px-4 py-2.5">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            {BV.filter((b) => b.co).map((b) => (
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "50" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
+                <b>{b.ngan ?? b.ten}</b>
+              </Button>
+            ))}
+          </div>
         </CardContent>
       </Card>
 

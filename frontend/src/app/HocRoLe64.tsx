@@ -1,6 +1,7 @@
 // Mô phỏng nguyên lý → Rơ le → 64S · Chạm đất stato (GĐ18): 59N + 64N (sóng cơ bản, hài bậc 3). Chỉ học trực quan.
 import * as DH from "./dongHoAo"
 import { useEffect, useReducer, useRef } from "react"
+import { useTenBV } from "./tenBV"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -154,6 +155,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
   ts: TriSo; s64: TriSo64; onDoiBV: (id: string) => void; tatCa: boolean; onTatCa: (v: boolean) => void
 }) {
   const [, ve] = useReducer((x: number) => x + 1, 0)
+  useTenBV("Bảo vệ chạm đất stato")
   const ref = useRef<M>({
     x: null, diem: null, sc: false, dangChay: false, t0: 0, cat: false, events: [], lampsOn: new Set(), ack: false, mo: new Set(), locLog: "all", tatF: false,
     loai: "f", uTD: DIEM_BB64.n59.u, uN: DIEM_BB64.f.u, u3n: DIEM_BB64.h3.u3n, u3t: DIEM_BB64.h3.u3t, gocT: 180, bom: null,
@@ -264,14 +266,15 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
   return (
     <div className="mx-auto max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
-        <CardContent className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-          <h2 className="mr-2 border-r pr-4 text-[16px] leading-tight font-semibold">Bảo vệ chạm đất stato</h2>
-          {BV.filter((b) => b.co).map((b) => (
-            <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "64S" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
-              <b>{b.ngan ?? b.ten}</b>
-            </Button>
-          ))}
-          {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
+        <CardContent className="flex items-start gap-3 px-4 py-2.5">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            {BV.filter((b) => b.co).map((b) => (
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} size="sm" variant={b.id === "64S" ? "default" : "outline"} className="rounded-full" onClick={() => onDoiBV(b.id)}>
+                <b>{b.ngan ?? b.ten}</b>
+              </Button>
+            ))}
+            {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
+          </div>
         </CardContent>
       </Card>
 
