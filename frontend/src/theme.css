@@ -24,6 +24,11 @@ body[data-style="a"] {
   --input: #CBD5E1;
   --ring: #1D5FBF;
   --destructive: #DC2626;
+  /* Khung màn hình diễn tập: thanh tiêu đề, chữ tiêu đề, viền, nền phụ */
+  --khung-dau: #A9C4E8;
+  --khung-chu: #0F295E;
+  --khung-vien: #8FADD6;
+  --khung-nen: #F5F8FC;
   --sidebar: #0F295E;
   --sidebar-foreground: #FFFFFF;
   --sidebar-primary: #1D5FBF;
@@ -87,7 +92,7 @@ body[data-style="a"] [data-slot="sidebar-inset"] > header {
 }
 body[data-style="a"] [data-slot="sidebar-inset"] > header [data-sidebar="trigger"] { color: #0F172A; }
 /* Thẻ nội dung trắng, viền mảnh, bóng rất nhẹ */
-body[data-style="a"] [data-slot="card"] { border: 1px solid #E2E8F0; box-shadow: 0 4px 12px rgb(15 23 42 / .04); }
+body[data-style="a"] [data-slot="card"] { border: 1px solid var(--vien-the, #E2E8F0); box-shadow: 0 4px 12px rgb(15 23 42 / .04); }
 body[data-style="a"] [data-slot="button"][data-variant="default"]:hover { background: #174C99; }
 /* Bo tròn hai góc trên của thanh tiêu đề cho khớp góc bo của khung nội dung (khi có thanh menu bên trái) */
 @media (min-width: 768px) {

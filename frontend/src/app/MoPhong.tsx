@@ -33,6 +33,10 @@ const TU_RELE: { ten: string; co: string[] }[] = [
 ]
 const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
 const TIEU_DE = "t-the"
+/** màu khung dùng chung của màn hình diễn tập (bảng màu ở theme.css): viền, thanh tiêu đề, chữ tiêu đề */
+const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
+const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
+const TEN_KHUNG = "t-the text-(--khung-chu)"
 /** đồng hồ đếm ngược từ thời gian chuẩn; quá giờ thì ghi dấu trừ. Không có chuẩn thì đếm lên */
 const demNguoc = (chuan: number | null | undefined, s: number) => {
   if (!chuan) return fmtGiay(s)
@@ -318,7 +322,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
     <div className="space-y-4">
       {satHach && <p className="t-phu font-medium">Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 5 (Rút kinh nghiệm)</p>}
       {/* thanh trên cùng */}
-      <Card className="py-3">
+      <Card className={cn(VIEN_KHUNG, "py-3")}>
         <CardContent className="flex flex-wrap items-center gap-3 px-4">
           <div className="flex items-center gap-1.5">
             <UserRound className="text-muted-foreground size-4" aria-hidden />
@@ -382,13 +386,13 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           <div className="@container">
             <div className="grid gap-3 [grid-template-areas:'sodo'_'buoc'_'trai'] @min-[760px]:grid-cols-[minmax(0,1fr)_300px] @min-[760px]:[grid-template-areas:'sodo_buoc'_'trai_trai'] @min-[1080px]:[--h:max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_584px)_*_0.865_+_64px)))] @min-[1080px]:grid-cols-[minmax(260px,1fr)_minmax(0,calc((var(--h)_-_64px)_*_1.156_+_16px))_minmax(300px,1fr)] @min-[1080px]:[grid-template-areas:'trai_sodo_buoc']">
               {/* giữa: sơ đồ nhất thứ, thu vừa khung */}
-              <Card className={cn("gap-0 py-0 [grid-area:sodo]", CAO_KHUNG)}>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
-                  <p className={TIEU_DE}>Sơ đồ nhất thứ</p>
-                  <div className="t-ghichu flex items-center gap-3">
+              <Card className={cn(VIEN_KHUNG, "gap-0 py-0 [grid-area:sodo]", CAO_KHUNG)}>
+                <div className={cn(DAU_KHUNG, "flex flex-wrap items-center justify-between gap-2")}>
+                  <p className={TEN_KHUNG}>Sơ đồ nhất thứ</p>
+                  <div className="t-ghichu flex items-center gap-3 text-(--khung-chu)">
                     <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm" style={{ background: MAU_TT.dong }} />Đóng</span>
                     <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm" style={{ background: MAU_TT.mo }} />Mở</span>
-                    <span className="flex items-center gap-1"><span className="h-1 w-3.5 rounded-sm" style={{ background: MAU_MAT_DIEN }} />Thanh cái mất điện</span>
+                    <span className="flex items-center gap-1"><span className="box-content h-1 w-3.5 rounded-sm border-2 border-white" style={{ background: MAU_MAT_DIEN }} />Thanh cái mất điện</span>
                   </div>
                 </div>
                 <div className="min-h-0 flex-1 p-2">
@@ -398,9 +402,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               </Card>
 
               {/* phải: các bước thực hiện */}
-              <Card className={cn("gap-0 overflow-hidden py-0 [grid-area:buoc]", CAO_KHUNG)}>
-                <div className="flex items-center justify-between gap-2 border-b px-4 py-2.5">
-                  <p className={TIEU_DE}>Các bước thực hiện</p>
+              <Card className={cn(VIEN_KHUNG, "gap-0 overflow-hidden py-0 [grid-area:buoc]", CAO_KHUNG)}>
+                <div className={cn(DAU_KHUNG, "flex items-center justify-between gap-2")}>
+                  <p className={TEN_KHUNG}>Các bước thực hiện</p>
                   {coGoiY && <NutGoiY onGoiY={xinGoiY} />}
                 </div>
                 <div className="min-h-0 flex-1 space-y-3 overflow-auto p-3">
@@ -452,13 +456,13 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
               {/* trái: cảnh báo, thông số, mặt tủ rơ le */}
               <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-3 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
-                <Card className="shrink-0 gap-0 py-0">
+                <Card className={cn(VIEN_KHUNG, "shrink-0 gap-0 py-0")}>
                   <div className="grid grid-cols-2 gap-2 p-3">
                     {k.thongSo.map((t) => {
                       // sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): chữ đỏ, nền nhấp nháy
                       const ve0 = !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0
                       return (
-                        <div key={t.ma} title={t.ten} className={cn("flex items-baseline justify-between gap-2 rounded-md border px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
+                        <div key={t.ma} title={t.ten} className={cn("flex items-baseline justify-between gap-2 rounded-md border border-(--khung-vien) bg-(--khung-nen) px-2.5 py-1.5", ve0 && "animate-pulse border-amber-400 bg-[#fef3c7]")}>
                           <p className="t-ghichu min-w-0 truncate leading-tight">{tenNganTS(t.ma, t.ten)}</p>
                           <p className={cn("font-mono text-[16px] font-semibold tabular-nums", ve0 && "text-red-700")}>{so[t.ma] ?? "—"} <span className="text-muted-foreground text-[12px] font-normal">{t.donVi}</span></p>
                         </div>
@@ -466,9 +470,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                     })}
                   </div>
                 </Card>
-                <Card className="gap-0 py-0 @min-[1080px]:min-h-0 @min-[1080px]:flex-1">
-                  <div className="flex items-center justify-between gap-2 border-b px-4 py-2.5">
-                    <p className={cn(TIEU_DE, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
+                <Card className={cn(VIEN_KHUNG, "gap-0 py-0 @min-[1080px]:min-h-0 @min-[1080px]:flex-1")}>
+                  <div className={cn(DAU_KHUNG, "flex items-center justify-between gap-2")}>
+                    <p className={cn(TEN_KHUNG, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
                     {p && <button type="button" disabled={!p.coi} onClick={() => setP({ ...p, coi: false })} title={p.coi ? "Bấm để giải trừ còi" : undefined}
                       className={cn("flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
                       {p.coi ? <BellRing className="size-3.5" /> : <BellOff className="size-3.5" />}{p.coi ? "Giải trừ còi" : "Còi tắt"}
@@ -479,9 +483,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                     {canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
                   </div>
                 </Card>
-                <Card className="shrink-0 gap-0 py-0">
-                  <div className="border-b px-4 py-2.5"><p className={TIEU_DE}>Mặt tủ rơ le</p></div>
-                  <div className="divide-y px-3 py-1">
+                <Card className={cn(VIEN_KHUNG, "shrink-0 gap-0 py-0")}>
+                  <div className={DAU_KHUNG}><p className={TEN_KHUNG}>Mặt tủ rơ le</p></div>
+                  <div className="divide-y divide-(--khung-vien) bg-(--khung-nen) px-3 py-1">
                     {TU_RELE.map((tu) => {
                       const them = co.filter((c) => c.tu === tu.ten && !tu.co.includes(c.co)).map((c) => c.co)
                       return (
@@ -503,10 +507,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
           </div>
 
           {/* dưới: nhật ký sự kiện hết chiều ngang */}
-          <Card className="gap-0 py-0">
-            <div className="flex items-center justify-between border-b px-4 py-2.5">
-              <p className={TIEU_DE}>Nhật ký sự kiện</p>
-              {!!suKien.length && <span className="t-ghichu">{suKien.length} sự kiện · mới nhất ở trên</span>}
+          <Card className={cn(VIEN_KHUNG, "gap-0 py-0")}>
+            <div className={cn(DAU_KHUNG, "flex items-center justify-between")}>
+              <p className={TEN_KHUNG}>Nhật ký sự kiện</p>
+              {!!suKien.length && <span className="t-ghichu text-(--khung-chu)">{suKien.length} sự kiện · mới nhất ở trên</span>}
             </div>
             <div className="max-h-56 overflow-auto">
               {!suKien.length ? <p className="text-muted-foreground px-4 py-3 text-[13px]">{p ? "Chưa có sự kiện." : "Chưa có sự kiện. Bấm Bắt đầu để chạy kịch bản."}</p> : (
