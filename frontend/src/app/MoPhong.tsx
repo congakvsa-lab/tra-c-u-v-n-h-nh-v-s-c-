@@ -9,9 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Textarea } from "@/components/ui/textarea"
@@ -418,12 +416,15 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                               {xong ? <Check className="size-3.5" /> : i + 1}
                             </span>
                             <span className={cn("text-[13px] font-semibold", !xong && !dangO && "text-muted-foreground")}>{ten}</span>
+                            {dangO && p && i === 0 && <NutTiep ten="Sang kiểm tra thiết bị" onTiep={() => setP({ ...p, buoc: 3 })} />}
+                            {dangO && p && i === 1 && <NutTiep ten="Sang xác định nguyên nhân" onTiep={() => setP({ ...p, buoc: 4 })} />}
+                            {dangO && p && i === 2 && p.nnChot && <NutTiep ten="Sang xử lý sự cố" onTiep={() => setP({ ...p, buoc: 5 })} />}
                           </div>
                           {tom && <p className="t-phu mt-0.5 pl-[34px]">{tom}</p>}
                           {dangO && p && <div className="mt-3 space-y-3">
-                            {i === 0 && <BuocHienTuong onTiep={() => setP({ ...p, buoc: 3 })} />}
-                            {i === 1 && <BuocKiemTra p={p} onKT={kiemTra} onTiep={() => setP({ ...p, buoc: 4 })} />}
-                            {i === 2 && <BuocNguyenNhan p={p} onChot={chotNN} onTiep={() => setP({ ...p, buoc: 5 })} />}
+                            {i === 0 && <BuocHienTuong />}
+                            {i === 1 && <BuocKiemTra p={p} onKT={kiemTra} />}
+                            {i === 2 && <BuocNguyenNhan p={p} onChot={chotNN} />}
                             {i === 3 && <BuocHanhDong p={p} onHD={bamHD} dang={dang} onKetThuc={() => void ketThuc()} />}
                           </div>}
                         </li>
@@ -446,8 +447,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               </Card>
 
               {/* trái: cảnh báo, thông số, mặt tủ rơ le */}
-              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-3 @min-[1080px]:h-[var(--h)] @min-[1080px]:grid-cols-1 @min-[1080px]:overflow-auto">
-                <Card className="gap-0 py-0">
+              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-3 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
+                <Card className="shrink-0 gap-0 py-0">
                   <div className="grid grid-cols-2 gap-2 p-3">
                     {k.thongSo.map((t) => {
                       // sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): chữ đỏ, nền nhấp nháy
@@ -461,7 +462,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                     })}
                   </div>
                 </Card>
-                <Card className="gap-0 py-0">
+                <Card className="gap-0 py-0 @min-[1080px]:min-h-0 @min-[1080px]:flex-1">
                   <div className="flex items-center justify-between gap-2 border-b px-4 py-2.5">
                     <p className={cn(TIEU_DE, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
                     {p && <button type="button" disabled={!p.coi} onClick={() => setP({ ...p, coi: false })} title={p.coi ? "Bấm để giải trừ còi" : undefined}
@@ -469,12 +470,12 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       {p.coi ? <BellRing className="size-3.5" /> : <BellOff className="size-3.5" />}{p.coi ? "Giải trừ còi" : "Còi tắt"}
                     </button>}
                   </div>
-                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px]">
+                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px] @min-[1080px]:max-h-none @min-[1080px]:min-h-0 @min-[1080px]:flex-1">
                     {!canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
                     {canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
                   </div>
                 </Card>
-                <Card className="gap-0 py-0">
+                <Card className="shrink-0 gap-0 py-0">
                   <div className="border-b px-4 py-2.5"><p className={TIEU_DE}>Mặt tủ rơ le</p></div>
                   <div className="divide-y px-3 py-1">
                     {TU_RELE.map((tu) => {
@@ -558,10 +559,9 @@ function NutHD({ p, id, onHD }: { p: Phien; id: string; onHD: (id: string) => vo
   const so = dayDaLam(p.log).indexOf(`hd:${id}`) + 1
   return (
     <Button variant="outline" aria-pressed={!!so} onClick={() => onHD(id)}
-      className={cn("h-auto w-full justify-start gap-2 py-1.5 text-left text-[13px] font-normal whitespace-normal",
-        so && "border-primary bg-primary/15 font-medium text-primary ring-1 ring-primary hover:bg-primary/20")}>
-      {so ? <span className="bg-primary text-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold">{so}</span>
-        : <span className="border-muted-foreground/40 size-6 shrink-0 rounded-full border" />}
+      className={cn("h-auto w-full items-start justify-start gap-2 bg-white px-2.5 py-1.5 text-left text-[13px] font-normal whitespace-normal",
+        so && "border-primary bg-primary/10 font-medium text-primary hover:bg-primary/15")}>
+      <SoTT so={so || null} on={!!so} />
       <span>{tenHD(p.kb, id)}</span>
     </Button>
   )
@@ -571,21 +571,24 @@ function NutGoiY({ onGoiY }: { onGoiY?: () => void }) {
   return onGoiY ? <Button variant="outline" size="sm" onClick={onGoiY}><Lightbulb className="size-4" />Gợi ý</Button> : null
 }
 
+/** Ô số thứ tự nhỏ (thay nút tròn): chọn thì nền xanh */
+function SoTT({ so, on }: { so: number | null; on: boolean }) {
+  return <span className={cn("mt-px flex size-[18px] shrink-0 items-center justify-center rounded text-[11px] font-semibold",
+    on ? "bg-primary text-primary-foreground" : "border border-slate-300 text-slate-500")}>{so ?? ""}</span>
+}
+
 /** Nút sang bước tiếp: chỉ biểu tượng mũi tên, rê chuột hiện tên */
 function NutTiep({ ten, onTiep }: { ten: string; onTiep: () => void }) {
-  return <div className="flex justify-end"><Button size="icon" title={ten} aria-label={ten} onClick={onTiep}><ArrowRight className="size-4" /></Button></div>
+  return <Button size="sm" title={ten} aria-label={ten} onClick={onTiep} className="ml-auto h-7 gap-1 px-2.5 text-[12px]">Tiếp<ArrowRight className="size-3.5" /></Button>
 }
 
 /** Bước 1 – Hiện tượng */
-function BuocHienTuong({ onTiep }: { onTiep: () => void }) {
-  return <>
-    <p className="t-phu">Theo dõi cảnh báo, cờ rơ le, thông số và thiết bị đổi trạng thái trên sơ đồ. Nắm rõ hiện tượng thì sang kiểm tra thiết bị.</p>
-    <NutTiep ten="Sang kiểm tra thiết bị" onTiep={onTiep} />
-  </>
+function BuocHienTuong() {
+  return <p className="t-phu">Theo dõi cảnh báo, cờ rơ le, thông số và thiết bị đổi trạng thái trên sơ đồ. Nắm rõ hiện tượng thì bấm Tiếp.</p>
 }
 
 /** Bước 2 – Kiểm tra thiết bị: kiểm tra gì · thông số · vị trí; mỗi mục cộng thời gian vào đồng hồ (F32) */
-function BuocKiemTra({ p, onKT, onTiep }: { p: Phien; onKT: (id: string) => void; onTiep: () => void }) {
+function BuocKiemTra({ p, onKT }: { p: Phien; onKT: (id: string) => void }) {
   const ds = p.kb.mucKiemTra ?? []
   const da = new Set(p.log.flatMap((x) => (x.loai === "kt" ? [x.muc] : [])))
   return <>
@@ -607,26 +610,30 @@ function BuocKiemTra({ p, onKT, onTiep }: { p: Phien; onKT: (id: string) => void
         ))}
       </div>
     </>}
-    <NutTiep ten={ds.length ? "Đã kiểm tra xong, sang xác định nguyên nhân" : "Sang xác định nguyên nhân"} onTiep={onTiep} />
   </>
 }
 
 /** Bước 3 – Xác định nguyên nhân. Học, Luyện: báo đúng sai ngay; Sát hạch: không báo (F32a) */
-function BuocNguyenNhan({ p, onChot, onTiep }: { p: Phien; onChot: (id: string, lyDo: string) => void; onTiep: () => void }) {
+function BuocNguyenNhan({ p, onChot }: { p: Phien; onChot: (id: string, lyDo: string) => void }) {
   const [chon, setChon] = useState("")
   const [lyDo, setLyDo] = useState("")
   const chot = p.nnChot
   const dung = nnDung(p.kb, p.th, chot)
   const pb = mucPhanBiet(p.kb, p.th.id)
   return <>
-    <RadioGroup value={chot ?? chon} onValueChange={(v) => !chot && setChon(v)} className="gap-2">
-      {p.kb.truongHop.map((t, i) => (
-        <Label key={t.id} className={cn("flex items-start gap-3 rounded-md border bg-white p-2.5 text-[13px] font-normal", (chot ?? chon) === t.id && "border-primary")}>
-          <RadioGroupItem value={t.id} disabled={!!chot} className="mt-0.5" />Trường hợp {i + 1}: {t.ten}
-        </Label>
-      ))}
-    </RadioGroup>
-    <Textarea placeholder="Lý do (không bắt buộc), ví dụ: hai cuộn Trip đứt mạch, SF6 bình thường" value={lyDo} onChange={(e) => setLyDo(e.target.value)} disabled={!!chot} className="bg-white" />
+    <div role="radiogroup" aria-label="Nguyên nhân" className="flex flex-col gap-1.5">
+      {p.kb.truongHop.map((t, i) => {
+        const on = (chot ?? chon) === t.id
+        return (
+          <button key={t.id} type="button" role="radio" aria-checked={on} disabled={!!chot && !on} onClick={() => !chot && setChon(t.id)}
+            className={cn("flex items-start gap-2 rounded-md border bg-white px-2.5 py-1.5 text-left text-[13px] transition-colors",
+              on ? "border-primary bg-primary/10 text-primary font-medium" : "hover:bg-muted/60", chot && !on && "opacity-50")}>
+            <SoTT so={i + 1} on={on} />{t.ten}
+          </button>
+        )
+      })}
+    </div>
+    <Textarea rows={2} placeholder="Lý do (không bắt buộc)" value={lyDo} onChange={(e) => setLyDo(e.target.value)} disabled={!!chot} className="min-h-0 bg-white text-[13px]" />
     {!chot ? <Button size="sm" disabled={!chon} onClick={() => onChot(chon, lyDo)}>Chốt nguyên nhân</Button> : (
       <div className="space-y-3">
         {p.cap === "sat-hach"
@@ -638,7 +645,6 @@ function BuocNguyenNhan({ p, onChot, onTiep }: { p: Phien; onChot: (id: string, 
                 {!!pb.length && <p className="text-[#475569]">Kết quả kiểm tra giúp phân biệt: {pb.map((m) => `${m.gi}: ${m.ketQua[p.th.id]}`).join(" · ")}</p>}
                 <p className="text-[#475569]">Bạn làm tiếp bước 4 theo nguyên nhân đúng.</p>
               </div>}
-        <NutTiep ten="Sang xử lý sự cố" onTiep={onTiep} />
       </div>
     )}
   </>
