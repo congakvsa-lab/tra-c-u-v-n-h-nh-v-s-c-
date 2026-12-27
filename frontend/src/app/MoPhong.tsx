@@ -633,13 +633,15 @@ function BuocNguyenNhan({ p, onChot }: { p: Phien; onChot: (id: string, lyDo: st
   const pb = mucPhanBiet(p.kb, p.th.id)
   return <>
     <div role="radiogroup" aria-label="Nguyên nhân" className="flex flex-col gap-1.5">
-      {p.kb.truongHop.map((t, i) => {
+      {p.kb.truongHop.map((t) => {
         const on = (chot ?? chon) === t.id
         return (
           <button key={t.id} type="button" role="radio" aria-checked={on} disabled={!!chot && !on} onClick={() => !chot && setChon(t.id)}
             className={cn("flex items-start gap-2 rounded-md border bg-white px-2.5 py-1.5 text-left text-[13px] transition-colors",
               on ? "border-primary bg-primary/10 text-primary font-medium" : "hover:bg-muted/60", chot && !on && "opacity-50")}>
-            <SoTT so={i + 1} on={on} />{t.ten}
+            <span className={cn("mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border", on ? "border-primary" : "border-slate-400")}>
+              {on && <span className="bg-primary size-2 rounded-full" />}
+            </span>{t.ten}
           </button>
         )
       })}
