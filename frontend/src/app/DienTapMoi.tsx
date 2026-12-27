@@ -195,10 +195,10 @@ export function DienTapMoi() {
 
       {/* thanh trên cùng */}
       <Card className="py-3">
-        <CardContent className="flex flex-wrap items-center gap-3 px-4">
+        <CardContent className="flex flex-wrap items-center gap-2 px-4">
           <div className="flex items-center gap-1.5">
             <UserRound className="text-muted-foreground size-4" aria-hidden />
-            <NativeSelect aria-label="Người tập" value={nguoi} onChange={(e) => setNguoi(e.target.value)} disabled={chay} className="min-w-56">
+            <NativeSelect aria-label="Người tập" value={nguoi} onChange={(e) => setNguoi(e.target.value)} disabled={chay} className="w-56">
               {NGUOI.map((n) => <NativeSelectOption key={n} value={n}>{n}</NativeSelectOption>)}
             </NativeSelect>
           </div>
@@ -210,9 +210,9 @@ export function DienTapMoi() {
               </button>
             ))}
           </div>
-          <NativeSelect aria-label="Kịch bản" value={KB.id} disabled className="min-w-72"><NativeSelectOption value={KB.id}>{KB.ten}</NativeSelectOption></NativeSelect>
+          <NativeSelect aria-label="Kịch bản" value={KB.id} disabled className="w-72"><NativeSelectOption value={KB.id}>{KB.ten}</NativeSelectOption></NativeSelect>
           {cap === "hoc" && !chay && (
-            <NativeSelect aria-label="Trường hợp" value={thHoc} onChange={(e) => setThHoc(e.target.value as ThId)} className="min-w-56">
+            <NativeSelect aria-label="Trường hợp" value={thHoc} onChange={(e) => setThHoc(e.target.value as ThId)} className="w-40">
               {KB.truongHop.map((t, i) => <NativeSelectOption key={t.id} value={t.id}>Trường hợp {i + 1}</NativeSelectOption>)}
             </NativeSelect>
           )}
@@ -223,8 +223,7 @@ export function DienTapMoi() {
                 {coi ? <BellRing className="size-4" /> : <BellOff className="size-4" />}{coi ? "Còi đang kêu – bấm để giải trừ" : "Còi tắt"}
               </button>
             )}
-            <span className="rounded-lg border bg-slate-50 px-3 py-1 font-mono text-[22px] font-semibold tabular-nums text-slate-900" aria-label="Đồng hồ">{fmtGiay(dongHo)}</span>
-            <span className="t-ghichu">chuẩn {KB.thoiGianChuan} phút</span>
+            <span className="flex items-baseline gap-1.5 rounded-lg border bg-slate-50 px-3 py-0.5"><span className="font-mono text-[20px] font-semibold tabular-nums text-slate-900" aria-label="Đồng hồ">{fmtGiay(dongHo)}</span><span className="t-ghichu">/ {KB.thoiGianChuan} phút</span></span>
             {!chay && buoc < 4 && <Button onClick={batDau} className="h-9 px-4"><Play className="size-4" />Bắt đầu</Button>}
             {(chay || buoc === 4) && <Button variant="outline" onClick={datLai} className="h-9"><RotateCcw className="size-4" />Làm lại</Button>}
           </div>
@@ -234,14 +233,14 @@ export function DienTapMoi() {
       {/* thanh bước */}
       <ThanhBuoc buoc={buoc} chay={chay} onChon={(i) => chay && i < 4 && setBuoc(i)} />
 
-      <div className="grid items-start gap-3 xl:grid-cols-[300px_minmax(0,1fr)_380px]">
-        {/* cột trái: cảnh báo + thông số */}
-        <div className="space-y-3">
+      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[280px_minmax(0,1fr)_360px]">
+        {/* cột trái: cảnh báo + thông số (màn hình vừa: nằm ngang trên sơ đồ) */}
+        <div className="grid gap-3 sm:grid-cols-2 lg:col-start-1 lg:row-start-1 2xl:col-start-1 2xl:grid-cols-1">
           <Card className="gap-0 py-0">
             <TieuDeKhoi ten="Cảnh báo" phu={cb.filter((x) => !x.ack).length ? `${cb.filter((x) => !x.ack).length} chưa xác nhận` : undefined}>
               <Button size="sm" variant="outline" className="h-7 text-[12px]" disabled={!cb.some((x) => !x.ack)} onClick={xacNhanHet}>Xác nhận hết</Button>
             </TieuDeKhoi>
-            <div className="max-h-[360px] space-y-2 overflow-auto p-3">
+            <div className="max-h-[230px] space-y-2 overflow-auto p-3 2xl:max-h-[420px]">
               {!cb.length && <p className="t-phu py-6 text-center">{chay ? "Chưa có cảnh báo." : "Bấm Bắt đầu để chạy sự cố."}</p>}
               {cb.map((c, i) => (
                 <div key={i} className={cn("rounded-lg border bg-white p-2.5", !c.ack && "border-slate-300 shadow-sm")}>
@@ -259,7 +258,7 @@ export function DienTapMoi() {
           </Card>
           <Card className="gap-0 py-0">
             <TieuDeKhoi ten="Thông số" />
-            <div className="grid grid-cols-2 gap-2 p-3">
+            <div className="grid grid-cols-3 gap-2 p-3 2xl:grid-cols-2">
               {[...KB.thongSo, { ma: "TONG", ten: "Nhà máy – P", donVi: "MW" }].map((t) => {
                 const v = t.ma === "TONG" ? (so["H1.P"] ?? 0) + (so["H2.P"] ?? 0) : so[t.ma] ?? 0
                 const goc = t.ma === "TONG" ? (KB.banDau.so["H1.P"] ?? 0) + (KB.banDau.so["H2.P"] ?? 0) : KB.banDau.so[t.ma] ?? 0
@@ -279,8 +278,8 @@ export function DienTapMoi() {
         </div>
 
         {/* cột giữa: sơ đồ */}
-        <Card className="gap-0 py-0">
-          <TieuDeKhoi ten="Sơ đồ nhất thứ Nhà máy Đồng Nai 4" phu={choKT ? "Bấm thiết bị có dấu kính lúp để kiểm tra" : buoc === 3 && chay ? "Bấm thiết bị để đóng / mở" : undefined}>
+        <Card className="gap-0 py-0 lg:col-start-1 lg:row-start-2 2xl:col-start-2 2xl:row-start-1">
+          <TieuDeKhoi ten="Sơ đồ nhất thứ ĐN4" phu={choKT ? "Bấm thiết bị có dấu kính lúp để kiểm tra" : buoc === 3 && chay ? "Bấm thiết bị để đóng / mở" : undefined}>
             <ChuGiai />
           </TieuDeKhoi>
           <div className="p-2">
@@ -289,7 +288,7 @@ export function DienTapMoi() {
         </Card>
 
         {/* cột phải: theo bước + nhật ký */}
-        <div className="space-y-3">
+        <div className="space-y-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 2xl:col-start-3 2xl:row-span-1">
           <Card className="gap-0 py-0">
             {!chay && buoc < 4 && (
               <div className="space-y-3 p-4">
@@ -548,25 +547,25 @@ function SoDoMoi({ tt, mf, so, doiLuc, soCo, coKT, noiChon, onBam, onKhoi }: {
       {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={MAU_DAY[d.mau ?? "cao"]} strokeWidth={d.mau === "td" ? 1.6 : 2.2} />)}
       {THANH_CAI.map((b) => {
         const td = b.mau === "td"
-        const nhan = td ? b.ten : `THANH CÁI ${b.ten} · 220 kV`
-        const vt = b.ten === "C23" ? { x: b.x2 + 8, y: b.y + 4, a: "start" } : b.ten === "C22" ? { x: b.x2 - 130, y: b.y + 17, a: "start" } : b.ten === "C21" ? { x: b.x1, y: b.y + 17, a: "start" }
+        const nhan = td ? b.ten : `${b.ten} · 220 kV`
+        const vt = b.ten === "C23" ? { x: b.x2 + 8, y: b.y + 4, a: "start" } : b.ten === "C22" ? { x: b.x2 - 95, y: b.y + 19, a: "start" } : b.ten === "C21" ? { x: b.x1, y: b.y + 19, a: "start" }
           : td ? { x: b.nhanPhai ? b.x2 + 6 : b.x1 - 6, y: b.y + 4, a: b.nhanPhai ? "start" : "end" } : { x: b.x1, y: b.y - 9, a: "start" }
         return (
           <g key={b.ten}>
             <line x1={b.x1} x2={b.x2} y1={b.y} y2={b.y} stroke={td ? "#B45309" : "#B91C1C"} strokeWidth={td ? 4 : 6} strokeLinecap="round" />
-            <text x={vt.x} y={vt.y} textAnchor={vt.a as "start" | "end"} fontSize={td ? 10 : 11} fontWeight={600} fill={td ? "#92400E" : "#991B1B"} letterSpacing={0.3}>{nhan}</text>
+            <text x={vt.x} y={vt.y} textAnchor={vt.a as "start" | "end"} fontSize={td ? 12 : 13} fontWeight={600} fill={td ? "#92400E" : "#991B1B"} letterSpacing={0.3}>{nhan}</text>
           </g>
         )
       })}
       {KHOI.map((k) => <KhoiMoi key={k.ten} k={k} mf={mf[k.ten]} p={so[`${k.ten}.P`]} />)}
       {CHINH_LUU.map((c) => <polygon key={c.x} points={`${c.x - 6},${c.y - 5} ${c.x + 6},${c.y - 5} ${c.x},${c.y + 5}`} fill="white" stroke="#334155" strokeWidth={1.2} />)}
-      {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 10 : 11.5} fontWeight={600} fill="#334155">{n.t}</text>)}
+      {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 12 : 14} fontWeight={600} fill="#334155">{n.t}</text>)}
       {THIET_BI.map((t) => <TBMoi key={t.id} t={t} tt={tt[t.id] ?? "mo"} moi={now - (doiLuc[t.id] ?? 0) < 4000} kt={!!coKT?.has(t.id)} chon={noiChon === t.id} onBam={() => onBam(t)} />)}
 
       {/* khối tủ bảo vệ rơ le, tủ DC, kích từ */}
-      <KhoiHop x={14} y={200} w={150} h={70} ten="TỦ BẢO VỆ RƠ LE" dong2="REC · RED · REL · REG670" dong3={soCo ? `${soCo} cờ đang sáng – bấm để đọc` : "Bấm để đọc cờ"}
+      <KhoiHop x={14} y={200} w={150} h={74} ten="TỦ BẢO VỆ RƠ LE" dong2="REC/RED/REL/REG670" dong3={soCo ? `${soCo} cờ sáng – bấm xem` : "Bấm để đọc cờ"}
         canh={soCo > 0} kt={!!coKT?.has("TU_RL")} chon={noiChon === "TU_RL"} onClick={() => onKhoi("TU_RL")} />
-      <KhoiHop x={14} y={282} w={150} h={52} ten="TỦ DC 220 V" dong2="Nguồn điều khiển ngăn 220 kV" kt={!!coKT?.has("TU_DC")} chon={noiChon === "TU_DC"} onClick={() => onKhoi("TU_DC")} />
+      <KhoiHop x={14} y={282} w={150} h={52} ten="TỦ DC 220 V" dong2="Nguồn điều khiển" kt={!!coKT?.has("TU_DC")} chon={noiChon === "TU_DC"} onClick={() => onKhoi("TU_DC")} />
       <KhoiHop x={40} y={600} w={130} h={50} ten="KÍCH TỪ H1" dong2={`FCB H1: ${tt.FCB1 === "dong" ? "ĐÓNG" : "CẮT"}`} mauDong2={tt.FCB1 === "dong" ? "#B91C1C" : "#15803D"} onClick={() => onKhoi("KT_H1")} />
       <KhoiHop x={830} y={600} w={130} h={50} ten="KÍCH TỪ H2" dong2={`FCB H2: ${tt.FCB2 === "dong" ? "ĐÓNG" : "CẮT"}`} mauDong2={tt.FCB2 === "dong" ? "#B91C1C" : "#15803D"} onClick={() => onKhoi("KT_H2")} />
       <path d="M170 625 H205 V680 H222" fill="none" stroke="#94A3B8" strokeDasharray="4 3" />
@@ -581,9 +580,9 @@ function KhoiHop({ x, y, w, h, ten, dong2, dong3, mauDong2, canh, kt, chon, onCl
   return (
     <g className="cursor-pointer" onClick={onClick}>
       <rect x={x} y={y} width={w} height={h} rx={8} fill="white" stroke={chon ? "#1D5FBF" : canh ? "#D97706" : "#CBD5E1"} strokeWidth={chon || canh ? 2 : 1.2} className={cn(canh && !chon && "animate-pulse")} />
-      <text x={x + 10} y={y + 18} fontSize={11} fontWeight={700} fill="#0F172A" letterSpacing={0.3}>{ten}</text>
-      <text x={x + 10} y={y + 33} fontSize={9.5} fill={mauDong2 ?? "#475569"} fontWeight={mauDong2 ? 600 : 400}>{dong2}</text>
-      {dong3 && <text x={x + 10} y={y + 50} fontSize={9.5} fill={canh ? "#B45309" : "#1D5FBF"} fontWeight={500}>{dong3}</text>}
+      <text x={x + 10} y={y + 18} fontSize={13} fontWeight={700} fill="#0F172A" letterSpacing={0.3}>{ten}</text>
+      <text x={x + 10} y={y + 35} fontSize={11.5} fill={mauDong2 ?? "#475569"} fontWeight={mauDong2 ? 600 : 400}>{dong2}</text>
+      {dong3 && <text x={x + 10} y={y + 54} fontSize={11.5} fill={canh ? "#B45309" : "#1D5FBF"} fontWeight={500}>{dong3}</text>}
       {kt && <KinhLup x={x + w - 2} y={y + 2} />}
     </g>
   )
@@ -606,8 +605,8 @@ function KhoiMoi({ k, mf, p }: { k: (typeof KHOI)[number]; mf?: TTMayPhat; p?: n
       <g>
         <circle cx={k.x} cy={k.y - 9} r={13} fill="white" stroke="#B91C1C" strokeWidth={1.8} />
         <circle cx={k.x} cy={k.y + 9} r={13} fill="none" stroke="#1D4ED8" strokeWidth={1.8} />
-        <text x={k.x + (phai ? 20 : -20)} y={k.y + 1} textAnchor={phai ? "start" : "end"} fontSize={13} fontWeight={700} fill="#0F172A">MBA {k.ten}</text>
-        <text x={k.x + 20} y={k.y + 14} fontSize={9.5} fill="#64748B">200 MVA · 230/15,75 kV</text>
+        <text x={k.x + (phai ? 20 : -20)} y={k.y + 1} textAnchor={phai ? "start" : "end"} fontSize={15.5} fontWeight={700} fill="#0F172A">MBA {k.ten}</text>
+        <text x={k.x + 20} y={k.y + 14} fontSize={11.5} fill="#64748B">200 MVA · 230/15,75 kV</text>
       </g>
     )
   }
@@ -618,9 +617,9 @@ function KhoiMoi({ k, mf, p }: { k: (typeof KHOI)[number]; mf?: TTMayPhat; p?: n
     return (
       <g>
         <circle cx={k.x} cy={k.y} r={22} fill={trang.nen} stroke="#0F172A" strokeWidth={1.8} className={cn(mf === "su-co" && "animate-pulse")} />
-        <text x={k.x} y={k.y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={trang.chu}>{k.ten}</text>
-        <text x={tx} y={k.y - 2} textAnchor={phai ? "start" : "end"} fontSize={12.5} fontWeight={700} fill="#0F172A">TỔ MÁY {k.ten}</text>
-        <text x={tx} y={k.y + 12} textAnchor={phai ? "start" : "end"} fontSize={10} fontWeight={600} fill={trang.mau}>{trang.ten}{p != null ? ` · ${p} MW` : ""}</text>
+        <text x={k.x} y={k.y + 5} textAnchor="middle" fontSize={17} fontWeight={700} fill={trang.chu}>{k.ten}</text>
+        <text x={tx} y={k.y - 2} textAnchor={phai ? "start" : "end"} fontSize={15} fontWeight={700} fill="#0F172A">TỔ MÁY {k.ten}</text>
+        <text x={tx} y={k.y + 12} textAnchor={phai ? "start" : "end"} fontSize={12} fontWeight={600} fill={trang.mau}>{trang.ten}{p != null ? ` · ${p} MW` : ""}</text>
       </g>
     )
   }
@@ -628,14 +627,14 @@ function KhoiMoi({ k, mf, p }: { k: (typeof KHOI)[number]; mf?: TTMayPhat; p?: n
     <g>
       <circle cx={k.x} cy={k.y - 6} r={8} fill="white" stroke={c} strokeWidth={1.3} />
       <circle cx={k.x} cy={k.y + 6} r={8} fill="none" stroke={c} strokeWidth={1.3} />
-      <text x={k.x + 12} y={k.y + 4} fontSize={10} fontWeight={600} fill="#0F172A">{k.ten}</text>
+      <text x={k.x + 12} y={k.y + 4} fontSize={12} fontWeight={600} fill="#0F172A">{k.ten}</text>
     </g>
   )
   return (
     <g>
       <circle cx={k.x} cy={k.y} r={10} fill="white" stroke={c} strokeWidth={1.4} />
-      <text x={k.x} y={k.y + 4} textAnchor="middle" fontSize={10} fontWeight={700}>D</text>
-      <text x={k.x - 14} y={k.y + 4} textAnchor="end" fontSize={10} fontWeight={600} fill="#0F172A">{k.ten}</text>
+      <text x={k.x} y={k.y + 4} textAnchor="middle" fontSize={12} fontWeight={700}>D</text>
+      <text x={k.x - 14} y={k.y + 4} textAnchor="end" fontSize={12} fontWeight={600} fill="#0F172A">{k.ten}</text>
     </g>
   )
 }
@@ -681,12 +680,12 @@ function TBMoi({ t, tt, moi, kt, chon, onBam }: { t: TBSoDo; tt: TT; moi: boolea
       <title>{`${tenTB(t.id)} – đang ${dong ? "đóng" : "mở"}`}</title>
       {hinh}
       {t.loai === "mc" && lon && !t.ngang ? <>
-        <text x={lx} y={t.y - 1} textAnchor={anchor} fontSize={12.5} fontWeight={700} fill="#0F172A">{t.ten ?? `MC ${ten}`}</text>
-        <text x={lx} y={t.y + 11} textAnchor={anchor} fontSize={9.5} fontWeight={600} fill={dong ? "#B91C1C" : "#15803D"}>{dong ? "ĐÓNG" : "CẮT"}</text>
+        <text x={lx} y={t.y - 1} textAnchor={anchor} fontSize={15} fontWeight={700} fill="#0F172A">{t.ten ?? `MC ${ten}`}</text>
+        <text x={lx} y={t.y + 11} textAnchor={anchor} fontSize={11.5} fontWeight={600} fill={dong ? "#B91C1C" : "#15803D"}>{dong ? "ĐÓNG" : "CẮT"}</text>
       </> : t.loai === "dtd"
-        ? <text x={t.huong === "d" ? cx + 10 : cx} y={t.huong === "d" ? cy + 4 : cy - 9} textAnchor={t.huong === "d" ? "start" : "middle"} fontSize={9} fill="#475569">{ten}</text>
+        ? <text x={t.huong === "d" ? cx + 10 : cx} y={t.huong === "d" ? cy + 4 : cy - 9} textAnchor={t.huong === "d" ? "start" : "middle"} fontSize={11} fill="#475569">{ten}</text>
         : <text x={t.ngang ? t.x + (phai ? -4 : 4) : t.x + (phai ? 13 : -13)} y={t.ngang ? t.y - 12 : t.y + 4} textAnchor={t.ngang ? (phai ? "start" : "end") : anchor}
-          fontSize={t.loai === "mc" ? 11 : 10} fontWeight={t.loai === "mc" ? 600 : 500} fill="#1E293B">{ten}</text>}
+          fontSize={t.loai === "mc" ? 13 : 12} fontWeight={t.loai === "mc" ? 600 : 500} fill="#1E293B">{ten}</text>}
       <circle cx={cx} cy={cy} r={12} fill="#fff" fillOpacity={0} />
       {kt && <KinhLup x={t.x + 14} y={t.y - 14} />}
     </g>
