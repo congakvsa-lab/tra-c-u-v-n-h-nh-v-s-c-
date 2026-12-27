@@ -12,7 +12,8 @@ export type ThanhCai = { ten: string; x1: number; x2: number; y: number; y2?: nu
 export type Khoi = { loai: "mba" | "mf" | "diesel" | "td"; x: number; y: number; ten: string; phu?: string; nhanTrai?: boolean }
 
 /** Khung vẽ */
-export const KHUNG = { w: 1000, h: 810 }
+/** khung nhìn ôm sát nét vẽ (bỏ lề trống quanh sơ đồ) */
+export const KHUNG = { x: 75, y: 15, w: 925, h: 800 }
 
 export const THANH_CAI: ThanhCai[] = [
   { ten: "C22", x1: 120, x2: 120, y: 80, y2: 300 },

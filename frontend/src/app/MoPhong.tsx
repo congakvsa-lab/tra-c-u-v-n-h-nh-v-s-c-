@@ -37,7 +37,7 @@ const TU_RELE: { ten: string; co: string[] }[] = [
 const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
 const TIEU_DE = "t-the"
 /** chiều cao chung của hàng ba cột: vừa màn hình nhưng không cao hơn sơ đồ (rộng 1000 × cao 810) cần, để khỏi thừa khoảng trống */
-const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.81_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_312px)_*_0.81_+_64px)))] @min-[1080px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_584px)_*_0.81_+_64px)))]"
+const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.865_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_312px)_*_0.865_+_64px)))] @min-[1080px]:h-[var(--h)]"
 /** tên ngắn cho ô thông số: công suất tổ máy ghi P1, P2 (Q1, Q2) */
 const tenNganTS = (ma: string, ten: string) => { const m = /^H(\d)\.([PQ])$/.exec(ma); return m ? `${m[2]}${m[1]}` : ten }
 const CAC_BUOC = ["Hiện tượng", "Kiểm tra thiết bị", "Xác định nguyên nhân", "Xử lý sự cố", "Rút kinh nghiệm"]
@@ -377,7 +377,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         ].sort((m, n) => n.s - m.s) : []
         return <>
           <div className="@container">
-            <div className="grid gap-3 [grid-template-areas:'sodo'_'buoc'_'trai'] @min-[760px]:grid-cols-[minmax(0,1fr)_300px] @min-[760px]:[grid-template-areas:'sodo_buoc'_'trai_trai'] @min-[1080px]:grid-cols-[260px_minmax(0,1fr)_300px] @min-[1080px]:[grid-template-areas:'trai_sodo_buoc']">
+            <div className="grid gap-3 [grid-template-areas:'sodo'_'buoc'_'trai'] @min-[760px]:grid-cols-[minmax(0,1fr)_300px] @min-[760px]:[grid-template-areas:'sodo_buoc'_'trai_trai'] @min-[1080px]:[--h:max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_584px)_*_0.865_+_64px)))] @min-[1080px]:grid-cols-[minmax(260px,1fr)_minmax(0,calc((var(--h)_-_64px)_*_1.156_+_16px))_minmax(300px,1fr)] @min-[1080px]:[grid-template-areas:'trai_sodo_buoc']">
               {/* giữa: sơ đồ nhất thứ, thu vừa khung */}
               <Card className={cn("gap-0 py-0 [grid-area:sodo]", CAO_KHUNG)}>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
@@ -444,20 +444,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               </Card>
 
               {/* trái: cảnh báo, thông số, mặt tủ rơ le */}
-              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-3 @min-[1080px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_584px)_*_0.81_+_64px)))] @min-[1080px]:grid-cols-1 @min-[1080px]:overflow-auto">
-                <Card className="gap-0 py-0">
-                  <div className="flex items-center justify-between gap-2 border-b px-4 py-2.5">
-                    <p className={cn(TIEU_DE, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
-                    {p && <button type="button" disabled={!p.coi} onClick={() => setP({ ...p, coi: false })} title={p.coi ? "Bấm để giải trừ còi" : undefined}
-                      className={cn("flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
-                      {p.coi ? <BellRing className="size-3.5" /> : <BellOff className="size-3.5" />}{p.coi ? "Giải trừ còi" : "Còi tắt"}
-                    </button>}
-                  </div>
-                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px]">
-                    {!canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
-                    {canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
-                  </div>
-                </Card>
+              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-3 @min-[1080px]:h-[var(--h)] @min-[1080px]:grid-cols-1 @min-[1080px]:overflow-auto">
                 <Card className="gap-0 py-0">
                   <div className="border-b px-4 py-2.5"><p className={TIEU_DE}>Thông số</p></div>
                   <div className="grid grid-cols-2 gap-2 p-3">
@@ -471,6 +458,19 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                         </div>
                       )
                     })}
+                  </div>
+                </Card>
+                <Card className="gap-0 py-0">
+                  <div className="flex items-center justify-between gap-2 border-b px-4 py-2.5">
+                    <p className={cn(TIEU_DE, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
+                    {p && <button type="button" disabled={!p.coi} onClick={() => setP({ ...p, coi: false })} title={p.coi ? "Bấm để giải trừ còi" : undefined}
+                      className={cn("flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold", p.coi ? "animate-pulse bg-red-600 text-white" : "bg-muted text-muted-foreground")}>
+                      {p.coi ? <BellRing className="size-3.5" /> : <BellOff className="size-3.5" />}{p.coi ? "Giải trừ còi" : "Còi tắt"}
+                    </button>}
+                  </div>
+                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px]">
+                    {!canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
+                    {canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
                   </div>
                 </Card>
                 <Card className="gap-0 py-0">
@@ -656,7 +656,7 @@ function BuocHanhDong({ p, onHD, dang, onKetThuc }: { p: Phien; onHD: (id: strin
 export function SoDo({ tt, mf = {}, doiLuc, onBam, className }: { tt: Record<string, TT>; mf?: Record<string, TTMayPhat>; doiLuc: Record<string, number>; onBam: (t: TBSoDo) => void; className?: string }) {
   const mauDay = { cao: "#1e40af", ha: "#2563eb", td: "#d97706" }
   return (
-    <svg viewBox={`0 0 ${KHUNG.w} ${KHUNG.h}`} className={cn("w-full select-none", className)} role="img" aria-label="Sơ đồ một sợi Nhà máy Đồng Nai 4">
+    <svg viewBox={`${KHUNG.x} ${KHUNG.y} ${KHUNG.w} ${KHUNG.h}`} className={cn("w-full select-none", className)} role="img" aria-label="Sơ đồ một sợi Nhà máy Đồng Nai 4">
       {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={mauDay[d.mau ?? "cao"]} strokeWidth={2} />)}
       {THANH_CAI.map((b) => {
         const doc = b.y2 != null
