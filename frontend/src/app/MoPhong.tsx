@@ -45,7 +45,7 @@ const demNguoc = (chuan: number | null | undefined, s: number) => {
 }
 const MAU_MAT_DIEN = "#94a3b8"
 /** chiều cao chung của hàng ba cột: vừa màn hình nhưng không cao hơn sơ đồ (rộng 1000 × cao 810) cần, để khỏi thừa khoảng trống */
-const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.851_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_292px)_*_0.851_+_64px)))] @min-[1280px]:h-[var(--h)]"
+const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.851_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_292px)_*_0.851_+_64px)))] @min-[1080px]:h-[var(--h)]"
 /** tên ngắn cho ô thông số: công suất tổ máy ghi P1, P2 (Q1, Q2) */
 const tenNganTS = (ma: string, ten: string) => { const m = /^H(\d)\.([PQ])$/.exec(ma); return m ? `${m[2]}${m[1]}` : ten }
 const CAC_BUOC = ["Hiện tượng", "Kiểm tra thiết bị", "Xác định nguyên nhân", "Xử lý sự cố", "Rút kinh nghiệm"]
@@ -385,7 +385,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         ].sort((m, n) => n.s - m.s) : []
         return <>
           <div className="@container">
-            <div className="grid gap-3 [grid-template-areas:'sodo'_'buoc'_'trai'] @min-[760px]:grid-cols-[minmax(0,1fr)_280px] @min-[760px]:[grid-template-areas:'sodo_buoc'_'trai_trai'] @min-[1280px]:[--h:max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_544px)_*_0.851_+_64px)))] @min-[1280px]:grid-cols-[minmax(240px,1fr)_minmax(0,calc((var(--h)_-_64px)_*_1.175_+_16px))_minmax(300px,1fr)] @min-[1280px]:[grid-template-areas:'trai_sodo_buoc']">
+            <div className="grid gap-3 [grid-template-areas:'sodo'_'buoc'_'trai'] @min-[760px]:grid-cols-[minmax(0,1fr)_280px] @min-[760px]:[grid-template-areas:'sodo_buoc'_'trai_trai'] @min-[1080px]:[--h:max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_544px)_*_0.851_+_64px)))] @min-[1080px]:grid-cols-[minmax(240px,1fr)_minmax(0,calc((var(--h)_-_64px)_*_1.175_+_16px))_minmax(300px,1fr)] @min-[1080px]:[grid-template-areas:'trai_sodo_buoc']">
               {/* giữa: sơ đồ nhất thứ, thu vừa khung */}
               <Card className={cn(VIEN_KHUNG, "gap-0 py-0 [grid-area:sodo]", CAO_KHUNG)}>
                 <div className={cn(DAU_KHUNG, "flex flex-wrap items-center justify-between gap-2")}>
@@ -459,8 +459,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               </Card>
 
               {/* trái: cảnh báo, mặt tủ rơ le */}
-              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-2 @min-[1280px]:flex @min-[1280px]:h-[var(--h)] @min-[1280px]:flex-col">
-                <Card className={cn(VIEN_KHUNG, "gap-0 py-0 @min-[1280px]:min-h-0 @min-[1280px]:flex-1")}>
+              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-2 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
+                <Card className={cn(VIEN_KHUNG, "gap-0 py-0 @min-[1080px]:min-h-0 @min-[1080px]:flex-1")}>
                   <div className={cn(DAU_KHUNG, "flex items-center justify-between gap-2")}>
                     <p className={cn(TEN_KHUNG, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
                     {p && <button type="button" disabled={!p.coi} onClick={() => setP({ ...p, coi: false })} title={p.coi ? "Bấm để giải trừ còi" : undefined}
@@ -468,7 +468,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       {p.coi ? <BellRing className="size-3.5" /> : <BellOff className="size-3.5" />}{p.coi ? "Giải trừ còi" : "Còi tắt"}
                     </button>}
                   </div>
-                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px] @min-[1280px]:max-h-none @min-[1280px]:min-h-0 @min-[1280px]:flex-1">
+                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px] @min-[1080px]:max-h-none @min-[1080px]:min-h-0 @min-[1080px]:flex-1">
                     {!canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
                     {canhBao.map((c, i) => {
                       const nang = MUC_NANG.test(c.t)
@@ -505,7 +505,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
           {/* dưới: nhật ký sự kiện hết chiều ngang; kết thúc rồi thì chia đôi với Rút kinh nghiệm */}
           <div className="@container">
-          <div className={cn("grid items-start gap-3", p && kq && "@min-[1280px]:grid-cols-2")}>
+          <div className={cn("grid items-start gap-3", p && kq && "@min-[1080px]:grid-cols-2")}>
           {p && kq && <KetQuaView p={p} kq={kq.ketQua} onLai={p.cap === "sat-hach" ? undefined : lamLai} />}
           <Card className={cn(VIEN_KHUNG, "gap-0 py-0", kq && "flex h-[680px] flex-col")}>
             <div className={cn(DAU_KHUNG, "flex items-center justify-between")}>
