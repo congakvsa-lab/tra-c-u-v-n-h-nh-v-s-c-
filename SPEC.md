@@ -337,9 +337,6 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
-- (GĐ28) Phần 6 và phần 7 của file Word lệch nhau về thứ tự các bước: đề xuất lấy phần 7 (đủ cả hành động và thao tác thiết bị), ghi chú vàng chỗ lệch.
-- (GĐ28) Dòng nền xám luôn bỏ qua. Người soạn gõ đè vào dòng xám thì nội dung đó không được lấy; đề xuất ghi chú vàng "dòng ví dụ đã bị sửa, không lấy" khi chữ trong dòng xám khác ví dụ gốc.
-- (GĐ28) Nhập file Word chỉ tạo kịch bản mới, không sửa kịch bản đã có.
 - (GĐ27) Dòng chạy vòng khi chập vòng là ước lượng: hệ số 520 A mỗi vòng chọn để ngưỡng 2 500 A ứng với 5 vòng (người dùng chọn); dòng lệch bình thường 50 A và 0,8 % dòng máy phát khi ngắn mạch ngoài là giả định, thay bằng số đo "G TRANSVERSE" khi có. Ngắn mạch ① ② trong cuộn dây coi như các nhánh còn cân bằng.
 - (GĐ26) ⑱: X2 0,1091 theo lý lịch (thấp hơn (X''d + X''q)/2 ≈ 0,19); lưới Xs 0,05 giả định; dòng giữ không đổi; công suất hút vào tính với điện trở rotor tương đương 0,02 (giả định); 40 cắt chỉ là ước lượng (điểm đo sát mép vòng tròn). Ngắn mạch ①–⑤: dòng giữ không đổi trong 3 s.
 - (GĐ24) Tình huống ⑮: dạng ba đợt dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm. Đặc tuyến cấp 2 theo hình người dùng gửi (sáu điểm nối thẳng), cắt ở tMax 1000 s.
@@ -391,6 +388,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ14) Học rơ le: mọi tính toán (điểm làm việc, vùng cắt, diễn biến, máy cắt mở) chạy ngay trên trình duyệt, không cần gọi máy chủ mỗi lần bấm; máy chủ chỉ cấp và lưu trị số chỉnh định (F47). Sơ đồ, đồ thị vẽ bằng hình vẽ trên trang (SVG) như bản xem thử. Bản xem thử dùng làm mẫu bố cục và cách tính; làm lại bằng các thành phần của ứng dụng. Thanh chọn bảo vệ đọc từ một danh sách bảo vệ, mỗi bảo vệ có: tên, vùng trên sơ đồ, biến dòng, đặc tính, máy cắt bị cắt; thêm bảo vệ mới là thêm một mục vào danh sách.
 
 ### Đã thống nhất với người dùng
+- (GĐ28, người dùng xác nhận 28/12/2026) Phần 6 và phần 7 lệch thứ tự thì lấy phần 7, ghi chú vàng chỗ lệch; dòng nền xám luôn bỏ qua, chữ trong dòng xám khác ví dụ gốc thì ghi chú vàng "dòng ví dụ đã bị sửa, không lấy"; nhập file Word chỉ tạo kịch bản mới, không sửa kịch bản đã có.
 - Liên động: bảng dùng cho Trạm 220kV Đồng Nai 3, Đồng Nai 4. Khi chép đã sửa 3 chỗ bản gốc ghi nhầm: dòng 902-3 "901: mở" thành "902: mở"; dòng 274-7 "272-44" thành "271-44"; "tại chổ" thành "tại chỗ". Bảng Tự dùng: 941-3, 942-3 thì cả hai điều kiện (QFB1/QFB2 mở và 941-38/942-38 mở) áp dụng cho cả đóng và mở, giống bảng Trạm 220kV; điều kiện đóng QFB4 hiểu theo từng nhà máy (Đồng Nai 3: 483, 483-38 mở; Đồng Nai 4: 485, QFB3 mở); hai bảng chọn bằng hai nút phía trên. Loại thiết bị xếp theo cách đánh số (không gạch nối: máy cắt; 1 chữ số sau gạch nối: dao cách ly; 2 chữ số: dao tiếp địa) đã được xác nhận. Trạng thái có màu theo quy ước SCADA: đóng đỏ, mở xanh lá (đã xác nhận). Đặt ở menu TÀI LIỆU; sửa trong Biên soạn có PIN; không hiện phần tra ngược (thiết bị khác cần thiết bị này).
 - Ngưỡng ghi theo nhà máy (ví dụ Điều 112 "ĐN3(55oC), ĐN4(70 oC)") giữ nguyên văn cả hai giá trị.
 - Lời các bước giữ nguyên văn quy trình, chỉ tách dòng và đánh số.
