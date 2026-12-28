@@ -485,20 +485,19 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 </Card>
                 <Card className={cn(VIEN_KHUNG, "shrink-0 gap-0 py-0")}>
                   <div className={DAU_KHUNG}><p className={TEN_KHUNG}>Mặt tủ rơ le</p></div>
-                  <div className="divide-y divide-(--khung-vien) bg-(--khung-nen) px-3 py-1">
+                  <div className="divide-y divide-(--khung-vien) bg-(--khung-nen) px-2 py-0.5">
                     {TU_RELE.map((tu) => {
                       const them = co.filter((c) => c.tu === tu.ten && !tu.co.includes(c.co)).map((c) => c.co)
+                      const den = [...tu.co, ...them]
                       return (
-                        <div key={tu.ten} className="space-y-1 py-1.5">
-                          <p className="text-[12px] font-semibold text-[#0F172A]">{tu.ten}</p>
-                          <div className="grid grid-cols-3 gap-1">
-                          {[...tu.co, ...them].map((c) => {
+                        <div key={tu.ten} className="grid grid-cols-[3.6rem_repeat(3,minmax(0,1fr))] items-center gap-0.5 py-1">
+                          <p className="self-start pt-[3px] text-[11px] font-semibold text-[#0F172A]" style={{ gridRow: `span ${Math.ceil(den.length / 3)}` }}>{tu.ten}</p>
+                          {den.map((c) => {
                             const sang = co.some((x) => x.tu === tu.ten && x.co === c)
-                            return <span key={c} title={c} className={cn("flex min-w-0 items-center gap-1 rounded border px-1.5 py-1 text-[12px] leading-none",
+                            return <span key={c} title={c} className={cn("flex min-w-0 items-center gap-1 rounded-sm border px-1 py-[3px] text-[11px] leading-none",
                               sang ? "border-amber-400 bg-amber-50 font-semibold text-[#0F172A]" : "border-slate-200 bg-white text-[#475569]")}>
-                              <span className={cn("size-2 shrink-0 rounded-full", sang ? "bg-red-500 shadow-[0_0_6px_#ef4444]" : "bg-slate-300")} /><span className="truncate">{c}</span></span>
+                              <span className={cn("size-1.5 shrink-0 rounded-full", sang ? "bg-red-500 shadow-[0_0_5px_#ef4444]" : "bg-slate-300")} /><span className="truncate">{c}</span></span>
                           })}
-                          </div>
                         </div>
                       )
                     })}
