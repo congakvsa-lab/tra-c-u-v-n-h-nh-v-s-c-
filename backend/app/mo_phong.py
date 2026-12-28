@@ -68,12 +68,23 @@ def loi_doc(dk: str) -> str:
     return f"{ds} phải {t['tt']}"
 
 
+def thao_tac_tu_xa(op: str, tt: str) -> bool:
+    """Dòng liên động có áp cho thao tác từ xa sang trạng thái tt ('dong'|'mo') không."""
+    op = op.strip()
+    if op == "Đóng/ mở":
+        return True
+    if tt == "dong":
+        return op.startswith("Đóng") and "từ xa" in op
+    return op == "Mở" or (op.startswith("Mở") and "từ xa" in op)
+
+
 def kiem_tra_ld(rows: list[dict], tb: str, tt: str, st: dict) -> str | None:
     """Đổi thiết bị tb sang trạng thái tt ('dong'|'mo') khi sơ đồ đang ở st. Trả về điều kiện chưa thỏa (dạng đọc được) hoặc None.
-    Máy cắt dùng điều kiện 'Đóng – từ xa'; thiết bị không có trên sơ đồ, điều kiện bằng lời, điều kiện nhà máy khác thì bỏ qua."""
-    ops = ["Đóng – từ xa", "Đóng – từ xa/ tại chỗ", "Đóng/ mở"] if tt == "dong" else ["Mở", "Đóng/ mở"]
+    Bấm trên sơ đồ là thao tác từ xa (người dùng chốt 28/12/2026): chỉ lấy điều kiện Đóng – từ xa, Mở – từ xa
+    (kể cả dòng ghi chung 'từ xa/ tại chỗ', 'Mở', 'Đóng/ mở'); bỏ dòng chỉ dành cho thao tác tại chỗ.
+    Thiết bị không có trên sơ đồ, điều kiện bằng lời, điều kiện nhà máy khác thì bỏ qua."""
     for r in rows:
-        if r["thietBi"] != tb or r["thaoTac"] not in ops:
+        if r["thietBi"] != tb or not thao_tac_tu_xa(r["thaoTac"], tt):
             continue
         nhom: list[list[str]] = [[]]
         for dk in r["dieuKien"]:

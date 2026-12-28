@@ -250,7 +250,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
       return
     } finally { dangKT.current = false }
     const text = `${moi === "dong" ? "Đóng" : "Mở"} ${tenTB(t.id)}`
-    if (viPham) toast.error(`Vi phạm liên động: ${viPham}`, { description: text })
+    if (viPham) toast.error(`Vi phạm liên động (thao tác từ xa): ${viPham}`, { description: text })
     setP((x) => x && { ...x, tt: { ...x.tt, [t.id]: moi }, doiLuc: { ...x.doiLuc, [t.id]: Date.now() }, log: [...x.log, { s, loai: "tt", tb: t.id, tt: moi, text, viPham: viPham ?? undefined }] })
   }
   const kiemTra = (id: string) => {
@@ -790,7 +790,7 @@ function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: 
   const na = t.loai === "dtd" ? (t.huong === "d" ? "middle" : t.huong === "t" ? "end" : "start") : t.ngang ? "middle" : anchor
   return (
     <g className={cn("cursor-pointer", moi && "animate-pulse")} onClick={onBam}>
-      <title>{`${tenTB(t.id)} – đang ${dong ? "đóng" : "mở"}. Bấm để ${dong ? "mở" : "đóng"}`}</title>
+      <title>{`${tenTB(t.id)} – đang ${dong ? "đóng" : "mở"}. Bấm để ${dong ? "mở" : "đóng"} từ xa`}</title>
       {hinh}
       <text x={nx} y={ny} textAnchor={na} fontSize={t.loai === "mc" ? 16 : 14} fontWeight={t.loai === "mc" ? 700 : 600} fill="#1e293b">{ten}</text>
       <circle cx={cx} cy={cy} r={12} fill="#fff" fillOpacity={0} />
