@@ -194,7 +194,8 @@ def day_da_lam(log: list[dict]) -> list[str]:
             k = f"hd:{x['hd']}"
             if k in out:
                 out.remove(k)
-        elif x.get("loai") == "tt":
+        elif x.get("loai") == "tt" and not x.get("chan"):
+            # thao tác bị liên động chặn (thiết bị không đổi trạng thái) không tính là đã làm
             out.append(f"tb:{x['tt']}:{x['tb']}")
     return out
 
@@ -250,8 +251,8 @@ def cham_diem(kb: dict, th: dict, log: list[dict], giay_thuc: float, cd: dict) -
             continue
         ten = f"{'Đóng' if x['tt'] == 'dong' else 'Mở'} {x['tb']}"
         if x.get("viPham"):
-            nghiem_trong.append(f"Vi phạm liên động khi {ten.lower()}: {x['viPham']}")
-        if f"tb:{x['tt']}:{x['tb']}" in nguy:
+            nghiem_trong.append(f"Sai liên động khi {ten.lower()}{' (bị chặn)' if x.get('chan') else ''}: {x['viPham']}")
+        if not x.get("chan") and f"tb:{x['tt']}:{x['tb']}" in nguy:
             nghiem_trong.append(f"Thao tác nguy hiểm: {ten}")
 
     tong_toi_da = (cd["banDau"] if co_bd else 0) + cd["nguyenNhan"] + cd["hanhDong"]

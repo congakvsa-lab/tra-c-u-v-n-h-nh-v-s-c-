@@ -81,7 +81,12 @@ def test_sai_thiet_bi_vi_pham_va_nguy_hiem(bs):
     # thao tác vi phạm liên động: lỗi nghiêm trọng, không đạt dù điểm cao
     vp = {**sai, "viPham": "271 đang đóng"}
     kq = nop(bs, a, nhat_ky_dung(kb, "th1") + [vp])["ketQua"]
-    assert not kq["dat"] and kq["nghiemTrong"] == ["Vi phạm liên động khi mở 272: 271 đang đóng"]
+    assert not kq["dat"] and kq["nghiemTrong"] == ["Sai liên động khi mở 272: 271 đang đóng"]
+    # bị liên động chặn: không tính là bước đã làm (không bị trừ điểm thao tác sai), vẫn ghi lỗi liên động
+    kq = nop(bs, a, nhat_ky_dung(kb, "th1") + [{**vp, "chan": True}])["ketQua"]
+    assert kq["tong"] == 100 and not kq["dat"]
+    assert kq["nghiemTrong"] == ["Sai liên động khi mở 272 (bị chặn): 271 đang đóng"]
+    assert not any(x["khoa"] == "tb:mo:272" for x in kq["doiChieu"])
     # thao tác người soạn đánh dấu nguy hiểm cho trường hợp
     kb2 = {**kb, "truongHop": [{**t, "nguyHiem": [{"tb": "272", "tt": "mo"}]} if t["id"] == "th1" else t for t in kb["truongHop"]]}
     assert bs.put(f"/api/bien-soan/kich-ban/{KB}", json={"kichBan": kb2}).status_code == 200

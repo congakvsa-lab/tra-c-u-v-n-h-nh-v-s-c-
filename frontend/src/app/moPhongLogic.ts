@@ -69,7 +69,7 @@ export const NHOM_KB: Record<1 | 2 | 3, string> = {
 /** Nhật ký thao tác của người tập; s là số giây kể từ lúc bắt đầu */
 export type NhatKy =
   | { s: number; loai: "hd" | "bo"; hd: string; text: string }
-  | { s: number; loai: "tt"; tb: string; tt: TT; text: string; viPham?: string }
+  | { s: number; loai: "tt"; tb: string; tt: TT; text: string; viPham?: string; chan?: boolean }
   | { s: number; loai: "nn"; th: string; text: string }
   | { s: number; loai: "kt"; muc: string; text: string }
   | { s: number; loai: "bc" | "goi-y"; text: string }
@@ -91,7 +91,7 @@ export function dayDaLam(log: NhatKy[]): string[] {
   for (const x of log) {
     if (x.loai === "hd") { const k = `hd:${x.hd}`; if (!out.includes(k)) out.push(k) }
     else if (x.loai === "bo") { const k = `hd:${x.hd}`; const i = out.indexOf(k); if (i >= 0) out.splice(i, 1) }
-    else if (x.loai === "tt") out.push(`tb:${x.tt}:${x.tb}`)
+    else if (x.loai === "tt" && !x.chan) out.push(`tb:${x.tt}:${x.tb}`)
   }
   return out
 }

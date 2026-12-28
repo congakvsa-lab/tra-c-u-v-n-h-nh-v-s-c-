@@ -250,8 +250,13 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
       return
     } finally { dangKT.current = false }
     const text = `${moi === "dong" ? "Đóng" : "Mở"} ${tenTB(t.id)}`
-    if (viPham) toast.error(`Vi phạm liên động (thao tác từ xa): ${viPham}`, { description: text })
-    setP((x) => x && { ...x, tt: { ...x.tt, [t.id]: moi }, doiLuc: { ...x.doiLuc, [t.id]: Date.now() }, log: [...x.log, { s, loai: "tt", tb: t.id, tt: moi, text, viPham: viPham ?? undefined }] })
+    if (viPham) {
+      // sai liên động: không cho thao tác, thiết bị giữ nguyên trạng thái; ghi nhật ký để rút kinh nghiệm
+      toast.error(`Sai liên động – không cho phép ${moi === "dong" ? "đóng" : "mở"} ${tenTB(t.id)}`, { description: `Điều kiện thao tác từ xa: ${viPham}` })
+      setP((x) => x && { ...x, log: [...x.log, { s, loai: "tt", tb: t.id, tt: moi, text: `${text} (bị chặn)`, viPham, chan: true }] })
+      return
+    }
+    setP((x) => x && { ...x, tt: { ...x.tt, [t.id]: moi }, doiLuc: { ...x.doiLuc, [t.id]: Date.now() }, log: [...x.log, { s, loai: "tt", tb: t.id, tt: moi, text }] })
   }
   const kiemTra = (id: string) => {
     if (!p) return
@@ -526,7 +531,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                           <td className="text-muted-foreground px-4 py-1.5 font-mono tabular-nums">{fmtGiay(x.s)}</td>
                           <td className="px-2 py-1.5"><Badge className={l.mau}>{l.ten}</Badge></td>
                           <td className={cn("px-2 py-1.5", x.viPham ? "font-medium text-red-700" : x.loai === "cb" && "font-medium text-[#0F172A]")}>
-                            {x.text}{x.viPham && ` – vi phạm liên động (${x.viPham})`}
+                            {x.text}{x.viPham && ` – sai liên động (${x.viPham})`}
                             {x.kqHD && <span className="text-primary block">→ {x.kqHD}</span>}
                           </td>
                         </tr>
