@@ -473,14 +473,15 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-2 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
                 {tsKhac.length > 0 && <Card className={cn(VIEN_KHUNG, "shrink-0 gap-0 py-0")}>
                   <div className={DAU_KHUNG}><p className={TEN_KHUNG}>Thông số</p></div>
-                  <div className="max-h-36 divide-y divide-(--khung-vien) overflow-auto bg-(--khung-nen) px-2 py-0.5">
+                  <div className="grid max-h-36 gap-0.5 overflow-auto bg-(--khung-nen) px-2 py-1.5">
                     {tsKhac.map((t) => (
-                      <div key={t.ma} title={t.ten} className={cn("flex items-center gap-2 rounded-sm px-1 py-[3px] text-[12px] leading-tight", t.doi && "bg-amber-50")}>
-                        <span className="min-w-0 flex-1 truncate text-[#475569]">{t.ten}</span>
+                      <div key={t.ma} title={t.ten} className={cn("flex items-center gap-1.5 rounded-sm border px-1.5 py-[3px] text-[11px] leading-none",
+                        t.doi ? "border-amber-400 bg-amber-50 font-semibold text-[#0F172A]" : "border-slate-200 bg-white text-[#475569]")}>
+                        <span className="min-w-0 flex-1 truncate">{t.ten}</span>
                         {t.doi > 0 && <ArrowUp className="size-3 shrink-0 text-amber-600" aria-label="tăng" />}
                         {t.doi < 0 && <ArrowDown className="size-3 shrink-0 text-amber-600" aria-label="giảm" />}
                         <span className={cn("shrink-0 font-mono font-semibold tabular-nums", t.doi ? "text-red-700" : "text-[#0F172A]")}>{typeof t.gt === "number" ? t.gt.toLocaleString("vi-VN") : "—"}</span>
-                        <span className="w-12 shrink-0 truncate text-[11px] text-[#64748B]">{t.donVi}</span>
+                        <span className="w-10 shrink-0 truncate font-normal text-[#64748B]">{t.donVi}</span>
                       </div>
                     ))}
                   </div>
