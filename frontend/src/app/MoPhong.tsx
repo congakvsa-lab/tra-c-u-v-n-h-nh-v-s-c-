@@ -746,24 +746,28 @@ function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: 
   if (t.loai === "mc") {
     hinh = <rect x={t.x - 9} y={t.y - 9} width={18} height={18} rx={2} fill={mau} stroke="#0f172a" strokeWidth={1} />
   } else if (t.loai === "dcl") {
-    const [a, b] = t.ngang ? [[t.x - 9, t.y], [t.x + 9, t.y]] : [[t.x, t.y + 9], [t.x, t.y - 9]]
-    const mo = t.ngang ? [t.x + 7, t.y - 9] : [t.x + 9, t.y - 7]
+    // dao cách ly: vòng tròn trên dây; đóng = vạch dọc theo dây (đỏ), mở = vạch vuông góc với dây (xanh)
+    const r = 8
+    const theoDay = t.ngang ? [1, 0] : [0, 1]
+    const v = dong ? theoDay : [theoDay[1], theoDay[0]]
     hinh = <>
-      <rect x={t.ngang ? t.x - 9 : t.x - 4} y={t.ngang ? t.y - 4 : t.y - 9} width={t.ngang ? 18 : 8} height={t.ngang ? 8 : 18} fill="white" />
-      <circle cx={a[0]} cy={a[1]} r={2} fill={mau} />
-      <line x1={a[0]} y1={a[1]} x2={dong ? b[0] : mo[0]} y2={dong ? b[1] : mo[1]} stroke={mau} strokeWidth={3} strokeLinecap="round" />
+      <circle cx={t.x} cy={t.y} r={r} fill="white" stroke={mau} strokeWidth={2} />
+      <line x1={t.x - v[0] * r} y1={t.y - v[1] * r} x2={t.x + v[0] * r} y2={t.y + v[1] * r} stroke={mau} strokeWidth={2.2} />
     </>
   } else {
-    // dao tiếp địa: nhánh ra một bên, lưỡi dao, ký hiệu đất
+    // dao tiếp địa: nhánh ra một bên, vòng tròn như dao cách ly, ký hiệu đất
+    const r = 7
     const dx = t.huong === "t" ? -1 : t.huong === "p" ? 1 : 0
     const dy = t.huong === "d" ? 1 : 0
-    const p0 = [t.x + dx * 8, t.y + dy * 8], p1 = [t.x + dx * 24, t.y + dy * 24]
-    const g = [t.x + dx * 28, t.y + dy * 28]
-    const lMo = dy ? [p1[0] + 8, p1[1] - 4] : [p1[0] - dx * 4, p1[1] - 8]
-    cx = (p0[0] + p1[0]) / 2; cy = (p0[1] + p1[1]) / 2
+    const c0 = [t.x + dx * 16, t.y + dy * 16]
+    const g = [t.x + dx * 30, t.y + dy * 30]
+    const v = dong ? [dx, dy] : [dy, dx]
+    cx = c0[0]; cy = c0[1]
     hinh = <>
-      <line x1={t.x} y1={t.y} x2={p0[0]} y2={p0[1]} stroke="#475569" strokeWidth={1.3} />
-      <line x1={p0[0]} y1={p0[1]} x2={dong ? p1[0] : lMo[0]} y2={dong ? p1[1] : lMo[1]} stroke={mau} strokeWidth={2.5} strokeLinecap="round" />
+      <line x1={t.x} y1={t.y} x2={c0[0] - dx * r} y2={c0[1] - dy * r} stroke="#475569" strokeWidth={1.3} />
+      <line x1={c0[0] + dx * r} y1={c0[1] + dy * r} x2={g[0]} y2={g[1]} stroke="#475569" strokeWidth={1.3} />
+      <circle cx={c0[0]} cy={c0[1]} r={r} fill="white" stroke={mau} strokeWidth={2} />
+      <line x1={c0[0] - v[0] * r} y1={c0[1] - v[1] * r} x2={c0[0] + v[0] * r} y2={c0[1] + v[1] * r} stroke={mau} strokeWidth={2} />
       {dy
         ? <><line x1={g[0] - 6} x2={g[0] + 6} y1={g[1]} y2={g[1]} stroke="#475569" strokeWidth={1.5} /><line x1={g[0] - 3.5} x2={g[0] + 3.5} y1={g[1] + 3} y2={g[1] + 3} stroke="#475569" strokeWidth={1.5} /></>
         : <><line y1={g[1] - 6} y2={g[1] + 6} x1={g[0]} x2={g[0]} stroke="#475569" strokeWidth={1.5} /><line y1={g[1] - 3.5} y2={g[1] + 3.5} x1={g[0] + dx * 3} x2={g[0] + dx * 3} stroke="#475569" strokeWidth={1.5} /></>}
@@ -772,14 +776,14 @@ function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: 
   // dao tiếp địa thả xuống: tên dưới ký hiệu đất; thiết bị nằm ngang: tên ở giữa phía trên
   // dao tiếp địa nhánh ngang: tên ở ngoài ký hiệu đất, không đè lên đường dây
   const ra = t.huong === "t" ? -1 : 1
-  const nx = t.loai === "dtd" ? (t.huong === "d" ? t.x : t.x + ra * 36) : t.ngang ? t.x : t.x + lx
-  const ny = t.loai === "dtd" ? (t.huong === "d" ? t.y + 44 : t.y + 4) : t.ngang ? t.y - (t.loai === "mc" ? 14 : 12) : t.y + 4
+  const nx = t.loai === "dtd" ? (t.huong === "d" ? t.x : t.x + ra * 38) : t.ngang ? t.x : t.x + lx
+  const ny = t.loai === "dtd" ? (t.huong === "d" ? t.y + 49 : t.y + 4) : t.ngang ? t.y - (t.loai === "mc" ? 15 : 13) : t.y + 4
   const na = t.loai === "dtd" ? (t.huong === "d" ? "middle" : t.huong === "t" ? "end" : "start") : t.ngang ? "middle" : anchor
   return (
     <g className={cn("cursor-pointer", moi && "animate-pulse")} onClick={onBam}>
       <title>{`${tenTB(t.id)} – đang ${dong ? "đóng" : "mở"}. Bấm để ${dong ? "mở" : "đóng"}`}</title>
       {hinh}
-      <text x={nx} y={ny} textAnchor={na} fontSize={t.loai === "mc" ? 12 : 10} fontWeight={t.loai === "mc" ? 700 : 500} fill="#1e293b">{ten}</text>
+      <text x={nx} y={ny} textAnchor={na} fontSize={t.loai === "mc" ? 14 : 12} fontWeight={t.loai === "mc" ? 700 : 600} fill="#1e293b">{ten}</text>
       <circle cx={cx} cy={cy} r={12} fill="#fff" fillOpacity={0} />
     </g>
   )

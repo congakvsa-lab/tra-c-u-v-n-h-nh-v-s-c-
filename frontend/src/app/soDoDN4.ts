@@ -68,7 +68,7 @@ export const CHINH_LUU: { x: number; y: number }[] = [{ x: 185, y: 701 }, { x: 8
 
 export const NHAN: { x: number; y: number; t: string; neo?: "start" | "middle" | "end"; nho?: boolean }[] = [
   { x: 860, y: 32, t: "ĐZ 273", neo: "end" },
-  { x: 860, y: 182, t: "ĐZ 274", neo: "end" },
+  { x: 860, y: 207, t: "ĐZ 274", neo: "end" },
   { x: 665, y: 801, t: "ĐZ 470", neo: "start", nho: true },
 ]
 
