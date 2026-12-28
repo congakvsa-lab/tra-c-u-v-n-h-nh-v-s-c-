@@ -3,7 +3,7 @@ import { ChevronRight, type LucideIcon } from "lucide-react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Toaster } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { go, type AppConfig, type Screen } from "./types"
@@ -67,6 +67,13 @@ function TieuDe({ s }: { s: Screen }) {
 const khongRieng = () => null
 
 // Khung trang dùng chung: không chứa nghiệp vụ. Nội dung khai báo trong src/app/config.tsx
+/** màn hình nhỏ (menu trượt ra): chọn trang xong thì tự đóng menu */
+function DongMenuKhiChuyen({ hash }: { hash: string }) {
+  const { setOpenMobile } = useSidebar()
+  useEffect(() => { setOpenMobile(false) }, [hash, setOpenMobile])
+  return null
+}
+
 export function AppShell({ config }: { config: AppConfig }) {
   const asked = new URLSearchParams(location.search).get("v")
   const [variantId, setVariantId] = useState(asked ?? config.variants[0].id)
@@ -120,6 +127,7 @@ export function AppShell({ config }: { config: AppConfig }) {
       {variant.layout === "sidebar" ? (
         <NhomMoCtx.Provider value={{ mo: nhomMo, datMo: datNhomMo }}>
         <SidebarProvider style={{ "--sidebar-width": "264px" } as CSSProperties}>
+          <DongMenuKhiChuyen hash={hash} />
           <Sidebar variant="inset">
             <SidebarHeader className="relative z-10 p-3 pb-0">{brand}<div className="-mx-0.5 mt-1 border-t border-white/15" /></SidebarHeader>
             <SidebarContent className="relative z-10 pb-3">

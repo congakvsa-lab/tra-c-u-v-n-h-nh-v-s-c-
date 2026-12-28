@@ -203,7 +203,7 @@ export function TinHieu() {
 
   return (
     <div className="w-full space-y-4">
-      <div ref={thanh} className="bg-background top-0 z-20 md:sticky -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
+      <div ref={thanh} className="bg-background top-0 z-20 lg:sticky -mx-1 flex flex-wrap items-center gap-x-6 gap-y-3 px-1 py-2">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <h2 className="t-the">{bang.loai} – {bang.nhaMay}</h2>
           <p className="t-phu mt-0.5">
@@ -237,7 +237,7 @@ export function TinHieu() {
       ) : (
         <>
         {/* Điện thoại: mỗi tín hiệu một thẻ, không cần kéo ngang */}
-        <div className="space-y-2 md:hidden">
+        <div className="space-y-2 lg:hidden">
           {khop.map((d, i) => (
             <Fragment key={d.id}>
               {d.nhom && d.nhom !== khop[i - 1]?.nhom && (
@@ -260,7 +260,7 @@ export function TinHieu() {
           ))}
           {khop.length === 0 && <p className="text-muted-foreground py-8 text-center">Không có tín hiệu nào khớp{q ? ` "${q}"` : ""}.</p>}
         </div>
-        <Card className="hidden gap-0 overflow-visible py-0 md:flex">
+        <Card className="hidden gap-0 overflow-visible py-0 lg:flex">
           <table className="w-full text-left text-[14px] leading-5">
             <thead className="sticky z-10 text-[13px] [&_th]:bg-[#EFF6FF] [&_th]:shadow-[inset_0_-1px_0_#BFDBFE] text-[#1E3A8A]" style={{ top: cao }}>
               <tr>

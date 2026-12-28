@@ -372,10 +372,10 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
   const la19 = m.sc === "19", la20 = m.sc === "20"
 
   return (
-    <div className="mx-auto max-w-[1500px] space-y-3">
+    <div className="mx-auto w-full max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
-        <CardContent className="flex items-start gap-3 px-4 py-2.5">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+        <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 px-4 py-2.5">
+          <div className="flex min-w-0 flex-1 basis-[280px] flex-wrap items-center gap-1">
             {BV.filter((b) => b.co).map((b) => (
               <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={b.id === "51GN" ? "default" : "outline"} className="h-7 rounded-full px-2 text-[13px]" onClick={() => onDoiBV(b.id)}>
                 <b>{b.ngan ?? b.ten}</b>
@@ -385,7 +385,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
         </CardContent>
       </Card>
 
-      <div className="grid items-start gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-3 xl:grid-cols-[minmax(420px,4fr)_6fr]">
         <Card className="gap-0 py-0 xl:sticky xl:top-3">
           <CardContent className="px-4 pt-2 pb-3">
             <SoDo mo={m.mo} vung={{ g: false, t: false, gt: false }} dong={dong} dv={dvA} suCo={la19 || la20 ? null : m.sc} onSuCo={chonNganMach} bv21 tenKC="51GN"
