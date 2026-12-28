@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -213,6 +213,20 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
   - Phần 8: kết quả riêng của nút theo trường hợp; diễn biến riêng theo trường hợp (cùng cột như phần 3, thêm cột TH).
 - F137. Ô nào không hiểu được hoặc sai mẫu thì **không dừng cả file**: biểu mẫu vẫn mở, ô đó có **ghi chú vàng** nói rõ vị trí trong file, ví dụ "Phần 7, TH2, bước 3: hành động «…» không có ở phần 6", "Phần 3, giây 4: thiết bị «275» không có trên sơ đồ", "Phần 5: có cột Kết quả TH4 nhưng phần 4 không có TH4". Số thứ tự ở các cột trường hợp của phần 6 mà khác thứ tự ở phần 7 thì lấy phần 7 và ghi chú vàng; trường hợp không có bảng ở phần 7 thì lấy thứ tự theo các số ở phần 6 (chỉ gồm hành động). Tên trùng với kịch bản đã có thì ghi chú vàng; bấm Lưu vẫn tạo kịch bản mới, không ghi đè. Khi Lưu, máy chủ kiểm tra lại như F23.
 
+### Sát hạch lý thuyết – thi trắc nghiệm (GĐ29, người dùng yêu cầu 28/12/2026)
+
+- F138. Trang **Sát hạch** chia hai thẻ: **Thực hành** (giữ nguyên nội dung hiện có: chọn người, bốc kịch bản, diễn tập) và **Lý thuyết** (thi trắc nghiệm, mới).
+- F139. Hai **bộ đề** riêng: **Trưởng ca** và **Điều hành viên**. Thẻ Lý thuyết có thanh công cụ giống thẻ Thực hành: chọn người thi; bộ đề tự lấy theo chức danh của người đó ("ĐHV", "Điều hành viên" → Điều hành viên; "TC", "Trưởng ca" → Trưởng ca); chức danh khác thì phải chọn bộ đề. Nút gạt **Luyện tập | Thi**, rồi nút **Bốc đề**.
+- F140. Bốc đề: lấy ngẫu nhiên số câu theo cài đặt của bộ đề, chia theo tỷ lệ số câu của từng chuyên môn trong ngân hàng (làm tròn, tổng đúng bằng số câu). **Thứ tự câu luôn đảo.** **Thứ tự phương án chỉ đảo ở câu có cột Trộn = Yes** và không có phương án nhắc tới phương án khác (R21); các câu còn lại giữ đúng thứ tự trong file.
+- F141. Làm bài: mỗi lần hiện một câu, phương án là các nút bấm lớn (dùng được trên điện thoại); có **lưới số câu** (đã làm, chưa làm, đánh dấu "xem lại" khác màu; bấm số nào nhảy tới câu đó) và nút Câu trước / Câu sau.
+  - **Luyện tập:** chọn phương án là biết ngay đúng sai (phương án chọn sai tô đỏ, phương án đúng tô xanh); không đồng hồ; cuối bài hiện số câu đúng; **không lưu**.
+  - **Thi:** đồng hồ đếm ngược theo cài đặt; chưa cho biết đúng sai; bấm **Nộp bài** (còn câu chưa làm thì hỏi lại); **hết giờ tự nộp**. Kết quả hiện ngay: số câu đúng / tổng, tỷ lệ %, **Đạt** khi đạt mức của bộ đề; danh sách câu sai kèm phương án đã chọn và phương án đúng. Kết quả **được lưu**.
+- F142. Biên soạn → Sát hạch (cần PIN) thêm phần **Lý thuyết**:
+  - Mỗi bộ đề hiện số câu, tên file và ngày nhập gần nhất; nút **Nhập file Excel** và **Tải file đã nhập**.
+  - Nhập file: chọn file .xlsx, ứng dụng đọc thẳng (**không dùng AI**), hiện **bảng xem trước**: tổng số câu sẽ lưu, số câu theo chuyên môn và độ khó, danh sách **ghi chú vàng** (R20–R23). Bấm **Lưu** thì **thay toàn bộ** bộ đề đó bằng nội dung file; chưa bấm thì không đổi gì.
+  - **Cài đặt** mỗi bộ đề: số câu mỗi đề, thời gian (phút), mức đạt (%), ký hiệu phương án (A B C D hoặc 1 2 3 4).
+  - **Kết quả thi lý thuyết**: danh sách lượt thi (người, bộ đề, ngày giờ, số câu đúng, %, Đạt / Không đạt), lọc theo bộ đề; bấm một lượt xem lại từng câu. Bài thi chép lại nội dung câu hỏi lúc thi, nên nhập lại bộ đề vẫn xem được bài cũ.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -285,6 +299,9 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Trị số rơ le 27/50 (GĐ26) | I> 150 % IB (IB 7332 A); U< 70 % UB cho phép, U> 80 % UB khóa (áp dây lớn nhất); thời gian 3 s; UB 15750 V; nguồn | Có | Biên soạn → Rơ le |
 | Trị số rơ le 51GN (GĐ27) | Ngưỡng 2 500 A sơ cấp; TI 21TA0 1000/1 A; thời gian cài 0 s; thời gian thực đo 0,04 s; nguồn | Có | Biên soạn → Rơ le |
 | Trị số rơ le 27 (GĐ22) | UB 15750 V; ngưỡng 70 % UB; thời gian 5 s; mức khóa 20 % UB; IntBlkStVal1 10 % UB; tBlkUV1 5,2 s; nguồn | Có | Lưu cùng trị số rơ le (cài đặt "tri_so_ro_le"), sửa trong Biên soạn → Rơ le, cần PIN |
+| Bộ đề trắc nghiệm (GĐ29) | Mã (Trưởng ca, Điều hành viên); số câu mỗi đề; thời gian (phút); mức đạt (%); ký hiệu phương án; tên file và ngày nhập gần nhất; file gốc | Có | Mặc định mỗi bộ: 30 câu, 30 phút, đạt 80 % (cần xác nhận) |
+| Câu hỏi trắc nghiệm (GĐ29) | Bộ đề; STT trong file; chuyên môn; bậc (chỉ tham khảo); nội dung; các phương án (2–12); số thứ tự phương án đúng; được trộn hay không; độ khó | Có | Nhập lại file thì thay toàn bộ câu của bộ đề đó |
+| Bài thi lý thuyết (GĐ29) | Người thi (chép họ tên, chức danh); bộ đề; giờ bắt đầu, giờ nộp; số câu, số câu đúng, %, đạt hay không; từng câu (chép nội dung, phương án theo thứ tự đã hiện, phương án đúng, phương án đã chọn) | Có | Chỉ lượt **Thi** mới lưu; Luyện tập không lưu |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -307,6 +324,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M4. **Soát và duyệt sự cố** (mở từ M3): biểu mẫu các mục bên trái, trang PDF gốc bên phải (trên điện thoại thì xếp trên dưới). Dòng bị đánh dấu có nút "Đã soát". Các nút: Lưu nháp, Duyệt, Thu hồi về nháp, Hết hiệu lực hoặc Dùng lại.
 - M12. **Học rơ le 87G** (menu ĐÀO TẠO → Mô phỏng nguyên lý → Rơ le, tiêu đề "Bảo vệ so lệch", dưới Sát hạch): giữ đúng bố cục bản xem thử `docs/xem-thu-hoc-role-87g.html`: trên cùng thanh chọn bảo vệ và đơn vị; dải diễn biến thời gian (chỉ hiện khi có sự cố); cột trái giữ cố định khi cuộn: sơ đồ một sợi, "Chọn điểm sự cố" (5 dòng gọn, mỗi dòng có nhãn màu các bảo vệ sẽ cắt), thanh mức dòng, Xóa; cột phải các thẻ F42, dưới đồ thị Đặc tính là khung "Tạo điểm làm việc" (chuyển giữa Sự cố trên sơ đồ / Bơm dòng thử) và khung "Trị số chỉnh định" mặc định đóng (lưới 3 cột, đơn vị trong ô, độ dốc ghi %, ô đã sửa có chấm vàng); dưới cùng nhật ký sự kiện. Màu, chữ theo DESIGN.md; nằm trong khung chung của ứng dụng. (GĐ15) Chọn 21 thì cùng bố cục: thẻ Đặc tính là mặt phẳng R–X, khung "Tạo điểm làm việc" là bơm dòng, áp, góc kiểu hợp bộ thí nghiệm có sáu nút điểm biên bản và thanh đếm thời gian; thẻ Véc tơ và Thứ tự nghịch ẩn.
 
+- M13. **Sát hạch → Lý thuyết** (GĐ29): thanh công cụ một hàng giống thẻ Thực hành (người thi, bộ đề, Luyện tập | Thi, Bốc đề). Khi làm bài: bên trái (trên điện thoại là trên cùng) khung câu hỏi với số câu, nội dung, các phương án dạng nút lớn, nút Câu trước / Đánh dấu xem lại / Câu sau; bên phải (trên điện thoại là dưới) đồng hồ (chế độ Thi), lưới số câu và nút Nộp bài. Nộp xong hiện khung kết quả và danh sách câu sai.
 ## Quy tắc kiểm tra
 - R1 (`khong_co_nguon`). Một dòng do AI soạn mà đoạn nguyên văn của nó không tìm thấy trong chữ của các trang được trích (so sánh bỏ qua khoảng trắng, xuống dòng và tiêu đề trang) thì đánh dấu **"Không thấy trong bản gốc"**.
 - R2 (`so_lieu_la`). Một con số, đơn vị hoặc mã thiết bị trong bản nháp (ví dụ 4,7 MPa, 55oC, 01D63-03, 87G) không có trong chữ của điều đó ở bản gốc thì đánh dấu **"Số liệu không khớp bản gốc"**.
@@ -336,7 +354,14 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R18 (`boc_truong_hop`, GĐ12). Cấp Luyện: bốc trong các trường hợp người tập chưa đạt ở cấp Luyện (chưa làm trước, rồi đến đã làm chưa đạt); đạt hết thì bốc ngẫu nhiên đều. Nút "Ngẫu nhiên" chọn kịch bản đến hẹn "Cần ôn lại" trước, không có thì ngẫu nhiên. Cấp Sát hạch bốc như F24.
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
+- R20 (`excel_dung_mau`, GĐ29). File nhập phải là .xlsx có hàng tên cột gồm `content`, `result`, `option1`, `option2` (như hàng 3 của file ngân hàng câu hỏi; dòng ghi chú và hàng tên cột tiếng Việt phía trên bỏ qua). Không có thì báo "File Excel không đúng mẫu ngân hàng câu hỏi" và không đổi gì. File .xls cũ: báo "Hãy mở bằng Excel và lưu lại dạng .xlsx".
+- R21 (`khong_tron`, GĐ29). Câu có Trộn = Yes nhưng một phương án nhắc tới phương án khác (ví dụ "Phương án B, C", "Đáp án 1, 3 đều đúng", "Cả 3 đáp án 1, 2, 3") thì **không đảo phương án** câu đó; ghi chú vàng liệt kê các câu này. Ô Trộn để trống coi là No.
+- R22 (`dap_an_le`, GĐ29). Một dòng bị **bỏ** (ghi chú vàng kèm STT và lý do) khi: nội dung trống; kiểu câu khác MC; ít hơn 2 phương án; cột Đáp án không phải số hoặc trỏ vào phương án trống. Các dòng còn lại vẫn nhập.
+- R23 (`to_vang_lech`, GĐ29). Nếu trong file có ô phương án **tô vàng** mà ô tô vàng khác số ở cột Đáp án thì **lấy theo cột Đáp án** và ghi chú vàng "STT 18: cột Đáp án ghi 4 nhưng ô tô vàng là phương án 3". Hai câu giống hệt nhau (cả nội dung và các phương án) thì giữ một, ghi chú vàng. Độ khó gộp chữ hoa chữ thường (EASY = easy), ô trống ghi "—".
 ## Cần xác nhận
+- (GĐ29) Cài đặt mặc định mỗi bộ đề: **30 câu, 30 phút, đạt 80 %** (đề xuất, sửa được trong Biên soạn).
+- (GĐ29) Ký hiệu phương án khi hiện: file Điều hành viên nhắc phương án bằng số ("Phương án 2, 3", "Cả 3 đáp án 1, 2, 3"; 55 ô, không ô nào dùng chữ) nên mặc định **1 2 3 4**; file Trưởng ca nhắc bằng chữ ("Phương án B, C", "Các câu A, B đều đúng"; 15 ô) và có 5 câu VHDN nhắc bằng số (STT 259–267) nên mặc định **A B C D**. Sửa được trong cài đặt bộ đề.
+- (GĐ29) Bộ đề lấy theo chức danh: chức danh hiện ghi "ĐHV"; người chức danh Trưởng ca cần ghi "TC" hoặc "Trưởng ca" trong Biên soạn → Nhân viên.
 - (GĐ27) Dòng chạy vòng khi chập vòng là ước lượng: hệ số 520 A mỗi vòng chọn để ngưỡng 2 500 A ứng với 5 vòng (người dùng chọn); dòng lệch bình thường 50 A và 0,8 % dòng máy phát khi ngắn mạch ngoài là giả định, thay bằng số đo "G TRANSVERSE" khi có. Ngắn mạch ① ② trong cuộn dây coi như các nhánh còn cân bằng.
 - (GĐ26) ⑱: X2 0,1091 theo lý lịch (thấp hơn (X''d + X''q)/2 ≈ 0,19); lưới Xs 0,05 giả định; dòng giữ không đổi; công suất hút vào tính với điện trở rotor tương đương 0,02 (giả định); 40 cắt chỉ là ước lượng (điểm đo sát mép vòng tròn). Ngắn mạch ①–⑤: dòng giữ không đổi trong 3 s.
 - (GĐ24) Tình huống ⑮: dạng ba đợt dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm. Đặc tuyến cấp 2 theo hình người dùng gửi (sáu điểm nối thẳng), cắt ở tMax 1000 s.
@@ -367,6 +392,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ9) Hỏi đáp: đầu vào là câu hỏi và vài câu trước đó trong cuộc trò chuyện. AI trả về câu trả lời ngắn gọn bằng tiếng Việt, mỗi ý gắn số nguồn, và danh sách nguồn đã dùng. Không có bước duyệt; người dùng tự đối chiếu nguồn.
 
 ## Ghi chú kỹ thuật
+- (GĐ29) File Excel .xlsx đọc bằng thư viện openpyxl (đã có trong máy chủ). Tìm hàng tên cột tiếng Anh (`fields`, `category`, `level`, `type`, `content`, `result`, `shufflable`, `difficulty`, `option1`…`option12`) trong 10 dòng đầu, đọc theo tên cột nên đổi thứ tự cột hay bỏ cột không bắt buộc vẫn đọc được. Ô tô vàng nhận theo màu nền FFFF00. Đã đọc thử hai file mẫu: Điều hành viên 328 câu (Kỹ thuật 297, VHDN 31; 4 phương án; Trộn: No 302, Yes 24, trống 2), Trưởng ca 273 câu (Kỹ thuật 237, PCTT 5, VHDN 31; Trộn: Yes 229, No 44; không ô nào tô vàng). Test dùng file Excel nhỏ tự tạo trong `backend/tests/fixtures/`, không dùng file trong `samples/`.
 - (GĐ28) File .docx là gói nén chứa văn bản dạng XML: máy chủ mở gói, đọc lần lượt các đoạn và bảng theo thứ tự, nhận phần theo tiêu đề "1. Thông tin chung" … "8. Phần riêng…", nhận dòng ví dụ theo màu nền xám của mẫu (EDEFF2), không cần cài thêm thư viện, không gọi AI. Test dùng file Word mẫu đã điền sẵn lưu trong `backend/tests/fixtures/`.
 - Bảng liên động `interlock.pdf` (Trạm 220kV): 3 trang, bản đánh máy có lớp chữ, 46 thiết bị, 54 dòng thao tác. Bảng `tự dùng interlock.pdf` (Tự dùng): 1 trang có lớp chữ, 14 thiết bị (bản gốc đánh số đến 13 vì trùng số 3), 26 dòng. Chép một lần vào ứng dụng bằng tay (không cần AI); sau đó sửa trong Biên soạn.
 - File mẫu `QT-VH-09 (Lần 4).pdf`: 172 trang, **bản đánh máy có lớp chữ** (không phải bản scan) nên đọc chữ trực tiếp được, không cần nhận dạng ảnh. Mỗi trang lặp lại tiêu đề ("QUY TRÌNH VẬN HÀNH…", "Mã hiệu", "Trang/Tổng số"); phần này phải bỏ trước khi gửi cho AI và trước khi so nguồn ở R1. Một điều có thể kéo sang trang sau. Chữ tiếng Việt lấy ra từ PDF lưu dấu tách rời khỏi chữ cái (ví dụ "dâ`u"), nên phải chuẩn hóa về dạng dấu liền trước khi tìm kiếm, so nguồn (R1) và hiển thị.
@@ -575,6 +601,14 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C148. (GĐ28) Điền file mẫu bằng đúng nội dung ví dụ 50BF vào các dòng trắng (3 trường hợp), lưu .docx, bấm Nhập file chọn file đó: biểu mẫu mở với tên "Trip MC 271 không thành công (50BF)", Nhóm 2, 20 phút, H1 và H2 đang phát, H1.P = H2.P = 170; diễn biến chung 4 mốc (3, 4, 8, 10 giây) như ví dụ; 3 trường hợp; 4 mục kiểm tra; 6 hành động; TH1 có 11 bước, bước 3 là "Mở 271-1"; TH3 có diễn biến riêng 2 mốc SF6. Bấm Lưu: kho có thêm kịch bản đó; ở Diễn tập sự cố chọn kịch bản đó, bấm Bắt đầu chạy được.
 - [ ] C149. (GĐ28) Cùng file nhưng phần 7 TH2 có một hành động không có ở phần 6, và phần 3 ghi "275 mở": biểu mẫu vẫn mở, hai chỗ đó có ghi chú vàng nói rõ phần, trường hợp, bước hoặc giây.
 - [ ] C150. (GĐ28) Nhập một file Word không theo mẫu: báo "File Word không đúng mẫu soạn kịch bản", không mở biểu mẫu. Nhập file .doc: báo lưu lại dạng .docx. File .json xuất từ ứng dụng và file PDF biên bản vẫn nhập như cũ.
+- [ ] C151. (GĐ29) Biên soạn → Sát hạch → Lý thuyết, nhập file ngân hàng câu hỏi Điều hành viên (PL1, 328 dòng) vào bộ đề **Điều hành viên**: bảng xem trước ghi 328 câu, Kỹ thuật 297, VHDN 31; ghi chú vàng gồm: STT 18 và 19 "cột Đáp án ghi 4 nhưng ô tô vàng là phương án 3"; STT 315, 317, 320, 322 không đảo phương án; STT 7 và 328 ô Trộn trống coi là No. Bấm Lưu: bộ đề Điều hành viên có 328 câu.
+- [ ] C152. (GĐ29) Nhập file Trưởng ca (PL5, 273 dòng) vào bộ đề **Trưởng ca**: xem trước ghi 272 câu (STT 7 và 22 giống hệt nhau, giữ một, ghi chú vàng), Kỹ thuật 236, PCTT 5, VHDN 31; STT 222, 223, 224 không đảo phương án; độ khó "MEDIUM" và "medium" gộp làm một.
+- [ ] C153. (GĐ29) Nhập file không đúng mẫu (một file Excel khác): báo "File Excel không đúng mẫu ngân hàng câu hỏi", bộ đề giữ nguyên. Nhập lại file PL1 sau khi đã thi một lượt: bộ đề thay toàn bộ, lượt thi cũ vẫn mở xem được đủ câu.
+- [ ] C154. (GĐ29) Sát hạch → thẻ **Lý thuyết**, chọn "Hoàng Kim chung – ĐHV": bộ đề tự là Điều hành viên. Chọn **Thi**, bấm Bốc đề: 30 câu, đồng hồ 30:00; khoảng 27 câu Kỹ thuật và 3 câu VHDN; câu có Trộn = No (ví dụ "Các cấp điều khiển tần số…", phương án 4 là "Cả 1, 2, 3 đều sai") giữ đúng thứ tự phương án như file.
+- [ ] C155. (GĐ29) Làm hết 30 câu, Nộp bài: hiện số câu đúng / 30 và %, Đạt khi từ 80 %; các câu sai hiện phương án đã chọn và phương án đúng. Biên soạn → Sát hạch → Lý thuyết thấy lượt thi này, mở ra xem lại đủ 30 câu.
+- [ ] C156. (GĐ29) Cài thời gian bộ đề 1 phút, bốc đề Thi, không nộp: hết giờ tự nộp, kết quả được lưu.
+- [ ] C157. (GĐ29) Chế độ **Luyện tập**: chọn một phương án sai thì phương án đó tô đỏ, phương án đúng tô xanh ngay; không có đồng hồ; làm xong không có lượt nào được lưu.
+- [ ] C158. (GĐ29) Thẻ **Thực hành** vẫn bốc kịch bản và diễn tập như trước. Trên điện thoại (rộng 375) làm bài trắc nghiệm không bị tràn ngang, bấm được phương án và lưới số câu.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -687,7 +721,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Chức năng: F135, F136, F137
 - Hoàn thành khi: C147, C148, C149, C150
 
+### GĐ29. Sát hạch lý thuyết – thi trắc nghiệm
+- Chức năng: F138, F139, F140, F141, F142
+- Hoàn thành khi: C151, C152, C153, C154, C155, C156, C157, C158
+
 ## Để sau
+- (GĐ29) Thống kê câu hay sai nhất; sửa từng câu trắc nghiệm ngay trên web; câu có hình ảnh; câu nhiều đáp án đúng.
 - Đánh dấu sự cố hay gặp.
 - Ghi nhận các lần sự cố thực tế để rút kinh nghiệm.
 - Tài khoản riêng cho từng người, phân quyền.
