@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -199,6 +199,20 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 - F134. **Bơm thử**: dòng thứ cấp vào kênh 21TA0 (A). Điểm mẫu 2,4 A (không cắt), 2,5 A (cắt 40 ms, như biên bản), 5 A (cắt). Hợp bộ ngừng bơm khi nhận tín hiệu cắt. Thẻ Tín hiệu có 5 đèn (4 tín hiệu và còi); thẻ Trị số có bảng phiếu chỉnh định, biên bản thử, số liệu cuộn dây và các giả định. Trị số 51GN (ngưỡng, tỷ số TI, thời gian cài, thời gian thực đo, nguồn) sửa được trong **Biên soạn → Rơ le** (có PIN).
 - (GĐ27, người dùng xác nhận 27/12/2026) Cuộn stato thanh dẫn 1 vòng/bối, 36 vòng/nhánh; cách hiểu ba điểm trung tính đúng, vẽ cả 12TA0/22TA0; cắt 40 ms (ghi chú cài 0 s); dòng lệch bình thường theo giả định; ngưỡng 5 vòng, ghi chú 5–10 vòng; chọn nhánh bị chập; không làm "sự cố phát triển"; tiêu đề "BV so lệch ngang".
 
+### Nhập file Word mẫu soạn kịch bản (GĐ28, người dùng yêu cầu 28/12/2026)
+
+- F135. Nút **Nhập file** trong Biên soạn → Kịch bản nhận thêm **file Word (.docx)** làm theo file mẫu `docs/Mau-soan-kich-ban-dien-tap.docx` (bản 28/12/2026). Ứng dụng đọc thẳng các bảng trong file, **không dùng AI, không tốn phí**. Đọc xong mở biểu mẫu soạn kịch bản đã điền sẵn (như F25), tiêu đề "Kịch bản mới từ <tên file>"; chưa lưu gì cho đến khi người soạn xem lại và bấm **Lưu**. Cạnh "Nhập file" có nút **Tải file mẫu Word** để tải đúng file mẫu. File .doc (Word cũ) thì báo "Hãy mở bằng Word và lưu lại dạng .docx". File Word không theo mẫu (không có tiêu đề "MẪU SOẠN KỊCH BẢN DIỄN TẬP SỰ CỐ" và các bảng phần 1–8) thì báo "File Word không đúng mẫu soạn kịch bản", không mở biểu mẫu. File .json và .pdf vẫn nhập như cũ.
+- F136. Cách đọc từng phần của file mẫu. Hàng tên cột, **dòng nền xám (dòng ví dụ)** và dòng trắng để trống thì bỏ qua.
+  - Phần 1: tên kịch bản; nhóm (nhận "Nhóm 2", "2" hoặc tên nhóm); nguồn; thời gian chuẩn (số phút).
+  - Phần 2: trạng thái H1, H2 ("Đang phát", "Không chạy", "Dừng sự cố"). Trạng thái thiết bị bắt đầu từ vận hành bình thường, rồi đổi theo cột "Thiết bị khác" (dạng "273 mở, QFB5 đóng"). Bảng thông số: mã, tên, đơn vị, giá trị ban đầu.
+  - Phần 3: mỗi dòng một mốc diễn biến chung: giây; cờ rơ le dạng "Tủ: cờ", mỗi dòng một cờ; cảnh báo mỗi dòng một; còi ghi "Có"; thiết bị tự đổi ("273 mở"); thông số đổi ("H1.P = 0"); máy phát chuyển sang ("H1: Dừng sự cố").
+  - Phần 4: mỗi dòng một trường hợp (TH1, TH2…): nguyên nhân, nhóm tín hiệu, nguồn, thiết bị được bỏ qua liên động.
+  - Phần 5: mỗi dòng một mục kiểm tra: kiểm tra gì, thông số, vị trí, phút; mỗi cột "Kết quả THn" là kết quả của trường hợp đó (bao nhiêu cột cũng được, ô trống là "Bình thường."); "Cần kiểm tra ở" ghi danh sách trường hợp.
+  - Phần 6: mỗi dòng một hành động (tên nút) và kết quả khi bấm.
+  - Phần 7: bảng ngay sau dòng "THn: …" là các bước đúng của trường hợp đó theo thứ tự; loại "Hành động" lấy tên nút ở phần 6, loại "Thao tác thiết bị" ghi "Đóng 273" hoặc "Mở 271-1"; cột Nguồn của từng bước.
+  - Phần 8: kết quả riêng của nút theo trường hợp; diễn biến riêng theo trường hợp (cùng cột như phần 3, thêm cột TH).
+- F137. Ô nào không hiểu được hoặc sai mẫu thì **không dừng cả file**: biểu mẫu vẫn mở, ô đó có **ghi chú vàng** nói rõ vị trí trong file, ví dụ "Phần 7, TH2, bước 3: hành động «…» không có ở phần 6", "Phần 3, giây 4: thiết bị «275» không có trên sơ đồ", "Phần 5: có cột Kết quả TH4 nhưng phần 4 không có TH4". Số thứ tự ở các cột trường hợp của phần 6 mà khác thứ tự ở phần 7 thì lấy phần 7 và ghi chú vàng; trường hợp không có bảng ở phần 7 thì lấy thứ tự theo các số ở phần 6 (chỉ gồm hành động). Tên trùng với kịch bản đã có thì ghi chú vàng; bấm Lưu vẫn tạo kịch bản mới, không ghi đè. Khi Lưu, máy chủ kiểm tra lại như F23.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -323,6 +337,9 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R19 (`lich_on`, GĐ12). Lượt Luyện không đạt thì kịch bản vào "Cần ôn lại" của người tập, hẹn sau 1 ngày; đến hẹn làm đạt thì hẹn tiếp 3 ngày, rồi 7 ngày; đạt 3 lần liên tiếp thì gỡ; không đạt thì hẹn lại 1 ngày. Lượt Học và Sát hạch không làm thay đổi lịch. Kịch bản bị ẩn hoặc xóa thì rời danh mục.
 
 ## Cần xác nhận
+- (GĐ28) Phần 6 và phần 7 của file Word lệch nhau về thứ tự các bước: đề xuất lấy phần 7 (đủ cả hành động và thao tác thiết bị), ghi chú vàng chỗ lệch.
+- (GĐ28) Dòng nền xám luôn bỏ qua. Người soạn gõ đè vào dòng xám thì nội dung đó không được lấy; đề xuất ghi chú vàng "dòng ví dụ đã bị sửa, không lấy" khi chữ trong dòng xám khác ví dụ gốc.
+- (GĐ28) Nhập file Word chỉ tạo kịch bản mới, không sửa kịch bản đã có.
 - (GĐ27) Dòng chạy vòng khi chập vòng là ước lượng: hệ số 520 A mỗi vòng chọn để ngưỡng 2 500 A ứng với 5 vòng (người dùng chọn); dòng lệch bình thường 50 A và 0,8 % dòng máy phát khi ngắn mạch ngoài là giả định, thay bằng số đo "G TRANSVERSE" khi có. Ngắn mạch ① ② trong cuộn dây coi như các nhánh còn cân bằng.
 - (GĐ26) ⑱: X2 0,1091 theo lý lịch (thấp hơn (X''d + X''q)/2 ≈ 0,19); lưới Xs 0,05 giả định; dòng giữ không đổi; công suất hút vào tính với điện trở rotor tương đương 0,02 (giả định); 40 cắt chỉ là ước lượng (điểm đo sát mép vòng tròn). Ngắn mạch ①–⑤: dòng giữ không đổi trong 3 s.
 - (GĐ24) Tình huống ⑮: dạng ba đợt dao động là minh họa; áp tăng bằng 0,8 phần độ lệch V/Hz, phần còn lại do tần số giảm. Đặc tuyến cấp 2 theo hình người dùng gửi (sáu điểm nối thẳng), cắt ở tMax 1000 s.
@@ -353,6 +370,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ9) Hỏi đáp: đầu vào là câu hỏi và vài câu trước đó trong cuộc trò chuyện. AI trả về câu trả lời ngắn gọn bằng tiếng Việt, mỗi ý gắn số nguồn, và danh sách nguồn đã dùng. Không có bước duyệt; người dùng tự đối chiếu nguồn.
 
 ## Ghi chú kỹ thuật
+- (GĐ28) File .docx là gói nén chứa văn bản dạng XML: máy chủ mở gói, đọc lần lượt các đoạn và bảng theo thứ tự, nhận phần theo tiêu đề "1. Thông tin chung" … "8. Phần riêng…", nhận dòng ví dụ theo màu nền xám của mẫu (EDEFF2), không cần cài thêm thư viện, không gọi AI. Test dùng file Word mẫu đã điền sẵn lưu trong `backend/tests/fixtures/`.
 - Bảng liên động `interlock.pdf` (Trạm 220kV): 3 trang, bản đánh máy có lớp chữ, 46 thiết bị, 54 dòng thao tác. Bảng `tự dùng interlock.pdf` (Tự dùng): 1 trang có lớp chữ, 14 thiết bị (bản gốc đánh số đến 13 vì trùng số 3), 26 dòng. Chép một lần vào ứng dụng bằng tay (không cần AI); sau đó sửa trong Biên soạn.
 - File mẫu `QT-VH-09 (Lần 4).pdf`: 172 trang, **bản đánh máy có lớp chữ** (không phải bản scan) nên đọc chữ trực tiếp được, không cần nhận dạng ảnh. Mỗi trang lặp lại tiêu đề ("QUY TRÌNH VẬN HÀNH…", "Mã hiệu", "Trang/Tổng số"); phần này phải bỏ trước khi gửi cho AI và trước khi so nguồn ở R1. Một điều có thể kéo sang trang sau. Chữ tiếng Việt lấy ra từ PDF lưu dấu tách rời khỏi chữ cái (ví dụ "dâ`u"), nên phải chuẩn hóa về dạng dấu liền trước khi tìm kiếm, so nguồn (R1) và hiển thị.
 - Cấu trúc: Chương VII "Xử lý sự cố có mạch bảo vệ" gồm Điều 89–195, chia 8 nhóm (I–VIII; nhóm VIII gồm A. báo động về điện, B. báo động về cơ). Chương VIII "Xử lý các tình huống khẩn cấp" gồm Điều 196–204; Điều 196 chỉ là định nghĩa, không phải sự cố. Ứng với khoảng 115 sự cố.
@@ -555,6 +573,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C144. (GĐ27) Chỉ 51GN, 19, nhánh 3: 4 vòng → 2 130 A, không tác động, có dòng NGUY HIỂM; 5 vòng → 2 650 A, KHỞI ĐỘNG 500, CẮT 540, MC 901 MỞ 600, MC FCB MỞ 620, Shutdown 640. Nhánh 1: 9 vòng không cắt, 10 vòng cắt.
 - [x] C145. (GĐ27) 20: khoảng 6 290 A, CẮT 540; Tất cả bảo vệ ghi 87G, 46, 64S không tác động. ① khoảng 249 A, 51GN không tác động. Bơm 2,4 A không cắt; 2,5 A và 5 A CẮT 40 ms, NGỪNG BƠM 95.
 - [x] C146. (GĐ27) Biên soạn → Rơ le (có PIN): sửa ngưỡng 51GN thành 3 000 A, lưu; trang 51GN bơm 2,5 A không cắt, 3 A cắt. Trả lại 2 500 A.
+- [ ] C147. (GĐ28) Biên soạn → Kịch bản (có PIN) có nút "Tải file mẫu Word"; bấm tải về file mẫu soạn kịch bản bản 28/12/2026 (7 trang, khổ ngang).
+- [ ] C148. (GĐ28) Điền file mẫu bằng đúng nội dung ví dụ 50BF vào các dòng trắng (3 trường hợp), lưu .docx, bấm Nhập file chọn file đó: biểu mẫu mở với tên "Trip MC 271 không thành công (50BF)", Nhóm 2, 20 phút, H1 và H2 đang phát, H1.P = H2.P = 170; diễn biến chung 4 mốc (3, 4, 8, 10 giây) như ví dụ; 3 trường hợp; 4 mục kiểm tra; 6 hành động; TH1 có 11 bước, bước 3 là "Mở 271-1"; TH3 có diễn biến riêng 2 mốc SF6. Bấm Lưu: kho có thêm kịch bản đó; ở Diễn tập sự cố chọn kịch bản đó, bấm Bắt đầu chạy được.
+- [ ] C149. (GĐ28) Cùng file nhưng phần 7 TH2 có một hành động không có ở phần 6, và phần 3 ghi "275 mở": biểu mẫu vẫn mở, hai chỗ đó có ghi chú vàng nói rõ phần, trường hợp, bước hoặc giây.
+- [ ] C150. (GĐ28) Nhập một file Word không theo mẫu: báo "File Word không đúng mẫu soạn kịch bản", không mở biểu mẫu. Nhập file .doc: báo lưu lại dạng .docx. File .json xuất từ ứng dụng và file PDF biên bản vẫn nhập như cũ.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -662,6 +684,10 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ27. Bảo vệ so lệch ngang máy phát 51GN (Đồng Nai 4)
 - Chức năng: F128, F129, F130, F131, F132, F133, F134
 - Hoàn thành khi: C143, C144, C145, C146
+
+### GĐ28. Nhập file Word mẫu soạn kịch bản
+- Chức năng: F135, F136, F137
+- Hoàn thành khi: C147, C148, C149, C150
 
 ## Để sau
 - Đánh dấu sự cố hay gặp.
