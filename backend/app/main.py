@@ -923,7 +923,7 @@ def kiem_tra_lien_dong(b: KiemTraLDIn, db: Session = Depends(get_db)):
 
 
 class CaiDatChamDiemIn(BaseModel):
-    banDau: float
+    banDau: float = 0  # không còn tính (28/12/2026), giữ để nhận bản cũ
     nguyenNhan: float
     hanhDong: float
     dat: float
@@ -1089,8 +1089,9 @@ def sua_cai_dat_cham_diem(b: CaiDatChamDiemIn, db: Session = Depends(get_db)):
     gt = b.model_dump()
     if any(v < 0 or v > 100 for v in gt.values()):
         raise HTTPException(400, "Mỗi con số phải từ 0 đến 100")
-    if abs(b.banDau + b.nguyenNhan + b.hanhDong - 100) > 1e-9:
-        raise HTTPException(400, "Xử lý ban đầu + Nguyên nhân + Hành động phải bằng 100")
+    if abs(b.nguyenNhan + b.hanhDong - 100) > 1e-9:
+        raise HTTPException(400, "Nguyên nhân + Hành động phải bằng 100")
+    gt["banDau"] = 0
     dien_tap.ghi_cai_dat(db, gt)
     db.commit()
     return gt

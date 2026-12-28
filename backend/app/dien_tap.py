@@ -11,8 +11,9 @@ from app.models import CaiDat, KichBanMoPhong, LichOn, LuotDienTap
 
 CAP = ("hoc", "luyen", "sat-hach")
 TEN_CAP = {"hoc": "Học", "luyen": "Luyện", "sat-hach": "Sát hạch"}
-CAI_DAT_MAC_DINH = {"banDau": 30, "nguyenNhan": 30, "hanhDong": 40, "dat": 80, "truKhongThuoc": 5, "truSaiTB": 10}
-KHOA_CAI_DAT = "cham_diem_3"  # R16 (19/12/2026): Xử lý ban đầu 30, Nguyên nhân 30, Hành động 40
+CAI_DAT_MAC_DINH = {"banDau": 0, "nguyenNhan": 30, "hanhDong": 70, "dat": 80, "truKhongThuoc": 5, "truSaiTB": 10}
+KHOA_CAI_DAT = "cham_diem_4"  # 28/12/2026: bỏ xử lý ban đầu; Nguyên nhân 30, Hành động 70
+KHOA_CAI_DAT_CU = "cham_diem_3"  # mức đạt và mức trừ đã chỉnh ở bản cũ thì giữ
 HINH_THUC_BAO_CAO = ["Báo cáo nhanh sự cố cho A0", "Báo cáo nhanh sự cố cho A2", "Báo cáo sự cố", "Nhắn tin báo cáo LĐ EVNGENCO1"]
 THU_TUC = ["Ghi sổ nhật ký vận hành", "Lập phiếu khiếm khuyết / đề nghị sửa chữa", "Treo biển, khóa cách ly thiết bị",
            "Đăng ký với điều độ khi đưa thiết bị trở lại"]
@@ -25,6 +26,9 @@ PHUT_MAC_DINH = 3
 def doc_cai_dat(db: Session) -> dict:
     cd = db.get(CaiDat, KHOA_CAI_DAT)
     gt = dict(CAI_DAT_MAC_DINH)
+    cu = db.get(CaiDat, KHOA_CAI_DAT_CU) if not cd else None
+    if cu:
+        gt.update({k: v for k, v in json.loads(cu.gia_tri).items() if k in ("dat", "truKhongThuoc", "truSaiTB")})
     if cd:
         gt.update({k: v for k, v in json.loads(cd.gia_tri).items() if k in gt})
     return gt

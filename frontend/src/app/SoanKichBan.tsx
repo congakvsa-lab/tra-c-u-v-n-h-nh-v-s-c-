@@ -1,5 +1,6 @@
 // Biểu mẫu soạn một kịch bản mô phỏng (F23, F38): điền từng ô, trạng thái ban đầu chọn bằng cách bấm thiết bị trên sơ đồ.
-// Bảng kiểm tra (mục × trường hợp), bảng hành động (hành động × trường hợp, ô là số thứ tự bước), đáp án báo cáo.
+// Bảng kiểm tra (mục × trường hợp), bảng hành động (hành động × trường hợp, ô là số thứ tự bước).
+// Từ 28/12/2026 không còn soạn: tình huống trước sự cố (chữ), đáp án báo cáo, đánh dấu xử lý ban đầu; dữ liệu cũ giữ nguyên khi lưu.
 // Thao tác nguy hiểm và bài học chính không còn soạn ở đây; kịch bản cũ có sẵn thì giữ nguyên khi lưu. Máy chủ kiểm tra lại toàn bộ khi lưu (R13) và cảnh báo trường hợp chưa phân biệt được (R17).
 import { useState } from "react"
 import { ArrowDown, ArrowUp, Copy, ListChecks, Plus, Trash2 } from "lucide-react"
@@ -79,7 +80,7 @@ export function tuKichBan(kb: KichBan): Nhap {
 export const kichBanTrong = (): Nhap => ({
   ten: "", nhom: 2, nguon: "", thoiGianChuan: "10", ghiChu: "", tt: trangThaiThuong(), mayPhat: { H1: "chay", H2: "chay" },
   thongSo: [{ ma: "H1.P", ten: "H1 – P", donVi: "MW", giaTri: "170" }, { ma: "H2.P", ten: "H2 – P", donVi: "MW", giaTri: "170" }],
-  dienBien: [mocTrong()], hanhDong: [{ id: maMoi("hd"), ten: "Xác nhận sự cố, reset còi", banDau: true }], truongHop: [thTrong()],
+  dienBien: [mocTrong()], hanhDong: [{ id: maMoi("hd"), ten: "" }], truongHop: [thTrong()],
   mucKiemTra: [], hinhThuc: [], nguyHiem: [],
 })
 
@@ -164,7 +165,7 @@ export function sangKichBan(n: Nhap): { kb: Omit<KichBan, "id" | "nhaMay">; loi:
       banDau: { tt: n.tt, so: soBD, ghiChu: n.ghiChu.split("\n").map((x) => x.trim()).filter(Boolean), mayPhat: { ...n.mayPhat } as Record<string, TTMayPhat> },
       thongSo: n.thongSo.filter((t) => t.ma.trim() || t.ten.trim()).map((t) => ({ ma: t.ma.trim(), ten: t.ten.trim(), donVi: t.donVi.trim() })),
       dienBien: n.dienBien.filter((m) => !laMocTrong(m)).map((m, j) => moc(m, `Diễn biến chung, mốc ${j + 1}`)),
-      hanhDong: n.hanhDong.map((h) => ({ id: h.id, ten: h.ten.trim(), ...(h.ketQua?.trim() ? { ketQua: h.ketQua.trim() } : {}), ...(h.bay ? { bay: true } : {}), ...(h.banDau ? { banDau: true } : {}) })),
+      hanhDong: n.hanhDong.filter((h) => h.ten.trim()).map((h) => ({ id: h.id, ten: h.ten.trim(), ...(h.ketQua?.trim() ? { ketQua: h.ketQua.trim() } : {}), ...(h.bay ? { bay: true } : {}), ...(h.banDau ? { banDau: true } : {}) })),
       truongHop, mucKiemTra, ...(daChung ? { dapAnBaoCao: daChung } : {}),
     },
   }
@@ -251,7 +252,6 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
           </O>
           <O t="Nguồn"><Input value={n.nguon} onChange={(e) => set({ nguon: e.target.value })} placeholder="Ví dụ: Biên bản 82/DN4_CA5 ngày 28/08/2026" /></O>
           <O t="Thời gian chuẩn (phút)"><Input inputMode="decimal" value={n.thoiGianChuan} onChange={(e) => set({ thoiGianChuan: e.target.value })} /></O>
-          <O t="Tình huống trước khi xảy ra sự cố (mỗi dòng một ý)" className="space-y-1 sm:col-span-2"><Textarea rows={3} value={n.ghiChu} onChange={(e) => set({ ghiChu: e.target.value })} /></O>
         </CardContent>
       </Card>
 
@@ -303,19 +303,6 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
 
       <BangHanhDong n={n} set={set} setTH={setTH} chuY={chuY} />
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="t-the">Đáp án tham khảo phần Báo cáo</CardTitle>
-          <CardDescription>Các hình thức báo cáo cần làm. Hiện cạnh lựa chọn của người tập ở bước 7, không tính điểm. Trường hợp nào khác thì đánh dấu riêng ở thẻ trường hợp đó.</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-2 sm:grid-cols-2">
-          {HINH_THUC_BAO_CAO.map((h) => (
-            <label key={h} className="flex items-center gap-2 text-[14px]">
-              <Checkbox checked={n.hinhThuc.includes(h)} onCheckedChange={(v) => set({ hinhThuc: bat(n.hinhThuc, h, !!v) })} />{h}
-            </label>
-          ))}
-        </CardContent>
-      </Card>
 
       {n.truongHop.map((th, i) => (
         <Card key={th.id}>
@@ -400,23 +387,6 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
               <DsMoc ds={th.dienBien} onDoi={(dienBien) => setTH(i, { dienBien })} />
             </div>
 
-            <div>
-              <div className="space-y-1.5">
-                <label className="flex items-center gap-2 text-[13px] font-medium">
-                  <Checkbox checked={th.dapAnRieng !== null} onCheckedChange={(v) => setTH(i, { dapAnRieng: v ? [...n.hinhThuc] : null })} />
-                  Đáp án báo cáo của trường hợp này khác đáp án chung
-                </label>
-                {th.dapAnRieng !== null && (
-                  <div className="grid gap-1.5 pl-6">
-                    {HINH_THUC_BAO_CAO.map((h) => (
-                      <label key={h} className="flex items-center gap-2 text-[14px]">
-                        <Checkbox checked={th.dapAnRieng!.includes(h)} onCheckedChange={(v) => setTH(i, { dapAnRieng: bat(th.dapAnRieng!, h, !!v) })} />{h}
-                      </label>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
           </CardContent>
         </Card>
       ))}
@@ -474,7 +444,7 @@ function BangKiemTra({ n, set, pb, onPhanBiet }: { n: Nhap; set: SetNhap; pb: { 
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
         <div>
           <CardTitle className="t-the">Bảng kiểm tra</CardTitle>
-          <CardDescription>Bước 4: người tập chọn mục để kiểm tra, xem kết quả của trường hợp đang tập. Ô để trống tính là «Bình thường.». Đánh dấu «Cần kiểm tra» ở mục giúp nhận ra trường hợp đó.</CardDescription>
+          <CardDescription>Bước 2 (Kiểm tra thiết bị): người tập chọn mục để kiểm tra, xem kết quả của trường hợp đang tập. Ô để trống tính là «Bình thường.». Đánh dấu «Cần kiểm tra» ở mục giúp nhận ra trường hợp đó.</CardDescription>
         </div>
         {onPhanBiet && <Button size="sm" variant="outline" disabled={pb.dang} onClick={onPhanBiet}>{pb.dang ? <Spinner className="size-4" /> : <ListChecks className="size-4" />}Kiểm tra phân biệt</Button>}
       </CardHeader>
@@ -540,7 +510,6 @@ function BangHanhDong({ n, set, setTH, chuY }: { n: Nhap; set: SetNhap; setTH: (
               <tr>
                 <th className="px-2 py-1.5 font-semibold">Hành động</th>
                 <th className="px-2 py-1.5 font-semibold">Kết quả hiện ra</th>
-                <th className="w-px px-2 py-1.5 font-semibold whitespace-nowrap">Xử lý ban đầu</th>
                 {n.truongHop.map((th, j) => <th key={th.id} className="w-12 px-1 py-1.5 text-center font-semibold" title={th.ten}>{nhanTH(j)}</th>)}
                 <th className="w-px" />
               </tr>
@@ -554,7 +523,6 @@ function BangHanhDong({ n, set, setTH, chuY }: { n: Nhap; set: SetNhap; setTH: (
                     <GhiChuVang t={chuY[`hd:${h.id}`]} />
                   </td>
                   <td className="min-w-48 px-2 py-1"><Input aria-label="Kết quả" placeholder="Không bắt buộc" value={h.ketQua ?? ""} onChange={(e) => doi(i, { ketQua: e.target.value })} /></td>
-                  <td className="px-2 py-1 text-center"><Checkbox className="mt-2" aria-label="Xử lý ban đầu" checked={!!h.banDau} onCheckedChange={(v) => doi(i, { banDau: !!v })} /></td>
                   {n.truongHop.map((th, j) => {
                     const so = th.buoc.findIndex((b) => b.loai === "hd" && b.hd === h.id)
                     return (
