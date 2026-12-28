@@ -32,7 +32,7 @@ export const KB_50BF_271: KichBan = {
     {
       t: 4,
       co: [{ tu: "REC670", co: "Trip" }, { tu: "REC670", co: "Trip L1" }, { tu: "REC670", co: "Trip L2" }, { tu: "REC670", co: "Trip L3" }, { tu: "REC670", co: "BFP TRBU" }],
-      canhBao: ["APR6 (CB271) BFR TRIPED", "Cắt MC 273, 274, 901, QFB1, FCB H1"],
+      canhBao: ["APR6 (CB271) BFR TRIPPED", "Cắt MC 273, 274, 901, QFB1, FCB H1"],
       coi: true,
       doi: { "273": "mo", "274": "mo", "901": "mo", QFB1: "mo", FCB1: "mo" },
     },

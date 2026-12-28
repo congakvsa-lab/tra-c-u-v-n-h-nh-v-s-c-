@@ -13,7 +13,7 @@ export type Khoi = { loai: "mba" | "mf" | "diesel" | "td"; x: number; y: number;
 
 /** Khung vẽ */
 /** khung nhìn ôm sát nét vẽ (bỏ lề trống quanh sơ đồ) */
-export const KHUNG = { x: 75, y: 15, w: 925, h: 800 }
+export const KHUNG = { x: 60, y: 15, w: 940, h: 800 }
 
 export const THANH_CAI: ThanhCai[] = [
   { ten: "C22", x1: 120, x2: 120, y: 80, y2: 300 },
@@ -57,7 +57,7 @@ export const KHOI: Khoi[] = [
   { loai: "mf", x: 880, y: 700, ten: "H1" },
   { loai: "td", x: 300, y: 545, ten: "TD92" },
   { loai: "td", x: 700, y: 545, ten: "TD91", nhanTrai: true },
-  { loai: "diesel", x: 470, y: 775, ten: "Diesel" },
+  { loai: "diesel", x: 470, y: 775, ten: "Diesel", nhanTrai: true },
   { loai: "td", x: 530, y: 775, ten: "BFT01" },
   { loai: "td", x: 185, y: 678, ten: "TE2" },
   { loai: "td", x: 815, y: 678, ten: "TE1", nhanTrai: true },
@@ -104,7 +104,7 @@ export const THIET_BI: TBSoDo[] = [
   { id: "QFB10", loai: "mc", x: 410, y: 668 }, { id: "QFB8", loai: "mc", x: 410, y: 698 },
   { id: "QFB9", loai: "mc", x: 590, y: 668, nhan: "p" }, { id: "QFB7", loai: "mc", x: 590, y: 698, nhan: "p" },
   { id: "QFB3", loai: "mc", x: 470, y: 742 }, { id: "QFB4", loai: "mc", x: 530, y: 742, nhan: "p" },
-  { id: "485", loai: "mc", x: 610, y: 797, ngang: true, ten: "MC 485" },
+  { id: "485", loai: "mc", x: 610, y: 797, ngang: true },
 ]
 
 /** Trạng thái bình thường: máy cắt, dao cách ly đóng; dao tiếp địa mở; các máy cắt nối thanh cái tự dùng mở; Diesel không chạy */

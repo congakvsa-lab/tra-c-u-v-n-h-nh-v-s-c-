@@ -1,7 +1,7 @@
 // M7. Diễn tập sự cố 6 bước: Tình trạng → Hiện tượng → Kiểm tra thiết bị → Nguyên nhân → Xử lý sự cố → Rút kinh nghiệm (bỏ xử lý ban đầu, báo cáo sơ bộ, báo cáo kết luận theo người dùng 27/12/2026).
 // Sơ đồ ĐN4, tủ rơ-le, cảnh báo như cũ. Liên động (R11) và chấm điểm (R16) do máy chủ tính; lượt lưu theo người tập (F37).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { ArrowRight, BellOff, BellRing, Check, Dices, Lightbulb, Play, Printer, RotateCcw, Search, Shuffle, Square, UserRound, X } from "lucide-react"
+import { ArrowRight, BellOff, BellRing, Check, Dices, Lightbulb, OctagonAlert, Play, Printer, RotateCcw, Search, Shuffle, Square, TriangleAlert, UserRound, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
@@ -30,6 +30,8 @@ const TU_RELE: { ten: string; co: string[] }[] = [
   { ten: "REL670", co: ["Start", "Trip", "21 Z1"] },
   { ten: "REG670", co: ["Start", "Trip", "87G"] },
 ]
+/** cảnh báo mức nặng (tác động, cắt, sự cố): biểu tượng đỏ; còn lại biểu tượng vàng */
+const MUC_NANG = /trip|cắt|tác động|sự cố|dừng/i
 const MAU_TT: Record<TT, string> = { dong: "#dc2626", mo: "#16a34a" }
 /** màu khung dùng chung của màn hình diễn tập (bảng màu ở theme.css): viền, thanh tiêu đề, chữ tiêu đề */
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
@@ -43,7 +45,7 @@ const demNguoc = (chuan: number | null | undefined, s: number) => {
 }
 const MAU_MAT_DIEN = "#94a3b8"
 /** chiều cao chung của hàng ba cột: vừa màn hình nhưng không cao hơn sơ đồ (rộng 1000 × cao 810) cần, để khỏi thừa khoảng trống */
-const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.865_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_312px)_*_0.865_+_64px)))] @min-[1080px]:h-[var(--h)]"
+const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.851_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_292px)_*_0.851_+_64px)))] @min-[1280px]:h-[var(--h)]"
 /** tên ngắn cho ô thông số: công suất tổ máy ghi P1, P2 (Q1, Q2) */
 const tenNganTS = (ma: string, ten: string) => { const m = /^H(\d)\.([PQ])$/.exec(ma); return m ? `${m[2]}${m[1]}` : ten }
 const CAC_BUOC = ["Hiện tượng", "Kiểm tra thiết bị", "Xác định nguyên nhân", "Xử lý sự cố", "Rút kinh nghiệm"]
@@ -383,7 +385,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         ].sort((m, n) => n.s - m.s) : []
         return <>
           <div className="@container">
-            <div className="grid gap-3 [grid-template-areas:'sodo'_'buoc'_'trai'] @min-[760px]:grid-cols-[minmax(0,1fr)_300px] @min-[760px]:[grid-template-areas:'sodo_buoc'_'trai_trai'] @min-[1080px]:[--h:max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_584px)_*_0.865_+_64px)))] @min-[1080px]:grid-cols-[minmax(260px,1fr)_minmax(0,calc((var(--h)_-_64px)_*_1.156_+_16px))_minmax(300px,1fr)] @min-[1080px]:[grid-template-areas:'trai_sodo_buoc']">
+            <div className="grid gap-3 [grid-template-areas:'sodo'_'buoc'_'trai'] @min-[760px]:grid-cols-[minmax(0,1fr)_280px] @min-[760px]:[grid-template-areas:'sodo_buoc'_'trai_trai'] @min-[1280px]:[--h:max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_544px)_*_0.851_+_64px)))] @min-[1280px]:grid-cols-[minmax(240px,1fr)_minmax(0,calc((var(--h)_-_64px)_*_1.175_+_16px))_minmax(300px,1fr)] @min-[1280px]:[grid-template-areas:'trai_sodo_buoc']">
               {/* giữa: sơ đồ nhất thứ, thu vừa khung */}
               <Card className={cn(VIEN_KHUNG, "gap-0 py-0 [grid-area:sodo]", CAO_KHUNG)}>
                 <div className={cn(DAU_KHUNG, "flex flex-wrap items-center justify-between gap-2")}>
@@ -457,8 +459,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               </Card>
 
               {/* trái: cảnh báo, mặt tủ rơ le */}
-              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-2 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
-                <Card className={cn(VIEN_KHUNG, "gap-0 py-0 @min-[1080px]:min-h-0 @min-[1080px]:flex-1")}>
+              <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-2 @min-[1280px]:flex @min-[1280px]:h-[var(--h)] @min-[1280px]:flex-col">
+                <Card className={cn(VIEN_KHUNG, "gap-0 py-0 @min-[1280px]:min-h-0 @min-[1280px]:flex-1")}>
                   <div className={cn(DAU_KHUNG, "flex items-center justify-between gap-2")}>
                     <p className={cn(TEN_KHUNG, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
                     {p && <button type="button" disabled={!p.coi} onClick={() => setP({ ...p, coi: false })} title={p.coi ? "Bấm để giải trừ còi" : undefined}
@@ -466,9 +468,14 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                       {p.coi ? <BellRing className="size-3.5" /> : <BellOff className="size-3.5" />}{p.coi ? "Giải trừ còi" : "Còi tắt"}
                     </button>}
                   </div>
-                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px] @min-[1080px]:max-h-none @min-[1080px]:min-h-0 @min-[1080px]:flex-1">
+                  <div className="max-h-32 space-y-1 overflow-auto px-4 py-2.5 text-[13px] @min-[1280px]:max-h-none @min-[1280px]:min-h-0 @min-[1280px]:flex-1">
                     {!canhBao.length && <p className="text-muted-foreground">Chưa có cảnh báo.</p>}
-                    {canhBao.map((c, i) => <p key={i} className="font-medium text-red-700"><span className="text-muted-foreground font-mono font-normal">{fmtGiay(c.s)}</span> {c.t}</p>)}
+                    {canhBao.map((c, i) => {
+                      const nang = MUC_NANG.test(c.t)
+                      return <p key={i} className="flex items-start gap-1.5 text-[#0F172A]">
+                        {nang ? <OctagonAlert className="mt-0.5 size-3.5 shrink-0 text-red-600" aria-label="Tác động, cắt" /> : <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-500" aria-label="Báo động" />}
+                        <span className="text-muted-foreground shrink-0 font-mono">{fmtGiay(c.s)}</span><span className={cn(i === 0 && "font-semibold")}>{c.t}</span></p>
+                    })}
                   </div>
                 </Card>
                 <Card className={cn(VIEN_KHUNG, "shrink-0 gap-0 py-0")}>
@@ -477,14 +484,16 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                     {TU_RELE.map((tu) => {
                       const them = co.filter((c) => c.tu === tu.ten && !tu.co.includes(c.co)).map((c) => c.co)
                       return (
-                        <div key={tu.ten} className="flex flex-wrap items-center gap-1 py-1.5">
-                          <span className="mr-1 text-[12px] font-semibold text-[#0F172A]">{tu.ten}</span>
+                        <div key={tu.ten} className="space-y-1 py-1.5">
+                          <p className="text-[12px] font-semibold text-[#0F172A]">{tu.ten}</p>
+                          <div className="grid grid-cols-3 gap-1">
                           {[...tu.co, ...them].map((c) => {
                             const sang = co.some((x) => x.tu === tu.ten && x.co === c)
-                            return <span key={c} className={cn("inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[12px] leading-none",
-                              sang ? "border-red-300 bg-red-50 font-semibold text-red-700" : "border-slate-200 bg-white text-[#475569]")}>
-                              <span className={cn("size-2 shrink-0 rounded-full", sang ? "bg-red-500 shadow-[0_0_6px_#ef4444]" : "bg-slate-300")} />{c}</span>
+                            return <span key={c} title={c} className={cn("flex min-w-0 items-center gap-1 rounded border px-1.5 py-1 text-[12px] leading-none",
+                              sang ? "border-amber-400 bg-amber-50 font-semibold text-[#0F172A]" : "border-slate-200 bg-white text-[#475569]")}>
+                              <span className={cn("size-2 shrink-0 rounded-full", sang ? "bg-red-500 shadow-[0_0_6px_#ef4444]" : "bg-slate-300")} /><span className="truncate">{c}</span></span>
                           })}
+                          </div>
                         </div>
                       )
                     })}
@@ -496,7 +505,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
           {/* dưới: nhật ký sự kiện hết chiều ngang; kết thúc rồi thì chia đôi với Rút kinh nghiệm */}
           <div className="@container">
-          <div className={cn("grid items-start gap-3", p && kq && "@min-[1080px]:grid-cols-2")}>
+          <div className={cn("grid items-start gap-3", p && kq && "@min-[1280px]:grid-cols-2")}>
           {p && kq && <KetQuaView p={p} kq={kq.ketQua} onLai={p.cap === "sat-hach" ? undefined : lamLai} />}
           <Card className={cn(VIEN_KHUNG, "gap-0 py-0", kq && "flex h-[680px] flex-col")}>
             <div className={cn(DAU_KHUNG, "flex items-center justify-between")}>
@@ -516,7 +525,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                         <tr key={i} className="border-t align-top">
                           <td className="text-muted-foreground px-4 py-1.5 font-mono tabular-nums">{fmtGiay(x.s)}</td>
                           <td className="px-2 py-1.5"><Badge className={l.mau}>{l.ten}</Badge></td>
-                          <td className={cn("px-2 py-1.5", (x.loai === "cb" || x.viPham) && "font-medium text-red-700")}>
+                          <td className={cn("px-2 py-1.5", x.viPham ? "font-medium text-red-700" : x.loai === "cb" && "font-medium text-[#0F172A]")}>
                             {x.text}{x.viPham && ` – vi phạm liên động (${x.viPham})`}
                             {x.kqHD && <span className="text-primary block">→ {x.kqHD}</span>}
                           </td>
@@ -688,13 +697,13 @@ export function SoDo({ tt, mf = {}, doiLuc, onBam, className, thongSo = [] }: { 
         return (
           <g key={b.ten}>
             <line x1={b.x1} x2={doc ? b.x1 : b.x2} y1={b.y} y2={doc ? b.y2 : b.y} stroke={mau} strokeWidth={6} strokeLinecap="round" />
-            <text x={tx} y={ty} textAnchor={neo as "start" | "middle" | "end"} fontSize={12} fontWeight={700} fill={mau}>{b.ten}</text>
+            <text x={tx} y={ty} textAnchor={neo as "start" | "middle" | "end"} fontSize={14} fontWeight={700} fill={mau}>{b.ten}</text>
           </g>
         )
       })}
       {KHOI.map((k) => <KhoiSvg key={k.ten} k={k} mf={mf[k.ten]} />)}
       {CHINH_LUU.map((c) => <polygon key={c.x} points={`${c.x - 6},${c.y - 5} ${c.x + 6},${c.y - 5} ${c.x},${c.y + 5}`} fill="white" stroke="#0f172a" strokeWidth={1.3}><title>Bộ chỉnh lưu kích từ</title></polygon>)}
-      {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 11 : 12} fontWeight={600} fill="#334155">{n.t}</text>)}
+      {NHAN.map((n) => <text key={n.t} x={n.x} y={n.y} textAnchor={n.neo ?? "start"} fontSize={n.nho ? 13 : 14} fontWeight={600} fill="#334155">{n.t}</text>)}
       {thongSo.slice(0, 4).map((o, i) => {
         // khoảng trống giữa hai máy biến áp: tối đa 2 ô mỗi hàng, 2 hàng
         const w = 150, h = 42, hang = Math.floor(i / 2), soO = Math.min(2, thongSo.length - hang * 2)
@@ -729,7 +738,7 @@ function KhoiSvg({ k, mf }: { k: (typeof KHOI)[number]; mf?: TTMayPhat }) {
         </g>
       )}
       {k.loai === "diesel" && <><circle cx={k.x} cy={k.y} r={10} fill="white" stroke={c} strokeWidth={1.5} /><text x={k.x} y={k.y + 4} textAnchor="middle" fontSize={11} fontWeight={700}>D</text></>}
-            <text x={k.loai === "mf" ? k.x : k.nhanTrai ? k.x - 12 : k.x + (k.loai === "mba" ? 18 : 12)} y={k.loai === "mf" ? k.y + 36 : k.y + 4} textAnchor={k.loai === "mf" ? "middle" : k.nhanTrai ? "end" : "start"} fontSize={k.loai === "mf" || k.loai === "mba" ? 14 : 10} fontWeight={700} fill="#0f172a">{k.ten}</text>
+            <text x={k.loai === "mf" ? k.x : k.nhanTrai ? k.x - 12 : k.x + (k.loai === "mba" ? 18 : 12)} y={k.loai === "mf" ? k.y + 36 : k.y + 4} textAnchor={k.loai === "mf" ? "middle" : k.nhanTrai ? "end" : "start"} fontSize={k.loai === "mf" || k.loai === "mba" ? 16 : 14} fontWeight={700} fill="#0f172a">{k.ten}</text>
       {k.phu && <text x={k.x + 18} y={k.y + 17} fontSize={9} fill="#64748b">{k.phu}</text>}
     </g>
   )
@@ -777,13 +786,13 @@ function TBSvg({ t, tt, moi, onBam }: { t: TBSoDo; tt: TT; moi: boolean; onBam: 
   // dao tiếp địa nhánh ngang: tên ở ngoài ký hiệu đất, không đè lên đường dây
   const ra = t.huong === "t" ? -1 : 1
   const nx = t.loai === "dtd" ? (t.huong === "d" ? t.x : t.x + ra * 38) : t.ngang ? t.x : t.x + lx
-  const ny = t.loai === "dtd" ? (t.huong === "d" ? t.y + 49 : t.y + 4) : t.ngang ? t.y - (t.loai === "mc" ? 15 : 13) : t.y + 4
+  const ny = t.loai === "dtd" ? (t.huong === "d" ? t.y + 51 : t.y + 5) : t.ngang ? t.y - (t.loai === "mc" ? 16 : 14) : t.y + 5
   const na = t.loai === "dtd" ? (t.huong === "d" ? "middle" : t.huong === "t" ? "end" : "start") : t.ngang ? "middle" : anchor
   return (
     <g className={cn("cursor-pointer", moi && "animate-pulse")} onClick={onBam}>
       <title>{`${tenTB(t.id)} – đang ${dong ? "đóng" : "mở"}. Bấm để ${dong ? "mở" : "đóng"}`}</title>
       {hinh}
-      <text x={nx} y={ny} textAnchor={na} fontSize={t.loai === "mc" ? 14 : 12} fontWeight={t.loai === "mc" ? 700 : 600} fill="#1e293b">{ten}</text>
+      <text x={nx} y={ny} textAnchor={na} fontSize={t.loai === "mc" ? 16 : 14} fontWeight={t.loai === "mc" ? 700 : 600} fill="#1e293b">{ten}</text>
       <circle cx={cx} cy={cy} r={12} fill="#fff" fillOpacity={0} />
     </g>
   )

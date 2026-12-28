@@ -32,7 +32,7 @@ def test_kich_ban_mau_c33(client):
     assert kb["banDau"]["so"] == {"H1.P": 170, "H2.P": 170}
     m4 = next(m for m in kb["dienBien"] if m["t"] == 4)
     assert {c["co"] for c in m4["co"] if c["tu"] == "REC670"} >= {"Trip", "Trip L1", "Trip L2", "Trip L3", "BFP TRBU"}
-    assert "APR6 (CB271) BFR TRIPED" in m4["canhBao"] and m4["coi"]
+    assert "APR6 (CB271) BFR TRIPPED" in m4["canhBao"] and m4["coi"]
     assert m4["doi"] == {"273": "mo", "274": "mo", "901": "mo", "QFB1": "mo", "FCB1": "mo"}
     assert any(m.get("so", {}).get("H1.P") == 0 for m in kb["dienBien"])
     # máy phát: ban đầu cả hai đang phát; khi H1 về 0 thì chuyển dừng sự cố
