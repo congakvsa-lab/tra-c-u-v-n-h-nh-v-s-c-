@@ -626,7 +626,7 @@ function NutTiep({ ten, onTiep }: { ten: string; onTiep: () => void }) {
 
 /** Bước 1 – Hiện tượng */
 function BuocHienTuong() {
-  return <p className="t-phu">Theo dõi cảnh báo, cờ rơ le, thông số và thiết bị đổi trạng thái trên sơ đồ. Nắm rõ hiện tượng thì bấm Tiếp.</p>
+  return <p className="t-phu">Theo dõi cảnh báo, rơ le, trạng thái sơ đồ nhất thứ.</p>
 }
 
 /** Bước 2 – Kiểm tra thiết bị: kiểm tra gì · thông số · vị trí; mỗi mục cộng thời gian vào đồng hồ (F32) */
