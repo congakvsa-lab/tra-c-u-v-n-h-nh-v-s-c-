@@ -1234,6 +1234,31 @@ def _ghi_nv(db: Session, b: NhanVienIn, nv: NhanVien | None = None) -> NhanVien:
     return nv
 
 
+@bs.post("/kich-ban/tu-word")
+def kich_ban_tu_word(file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """F135–F137: đọc file Word mẫu soạn kịch bản đã điền, trả bản nháp kèm ghi chú vàng. Không lưu gì, không dùng AI."""
+    from app import kich_ban_word
+    ten = (file.filename or "").lower()
+    if ten.endswith(".doc"):
+        raise HTTPException(400, "File .doc là dạng Word cũ. Hãy mở bằng Word và lưu lại dạng .docx")
+    try:
+        r = kich_ban_word.doc_mau(file.file.read())
+    except kich_ban_word.LoiWord as e:
+        raise HTTPException(400, str(e))
+    t = r["kichBan"].get("ten")
+    if t and mo_phong.ten_trung(db, t):
+        r["ghiChuKhac"].insert(0, f"Tên «{t}» trùng với kịch bản đã có trong kho. Đổi tên trước khi Lưu.")
+    return r
+
+
+@app.get("/api/mau-soan-kich-ban.docx")
+def file_mau_soan_kich_ban():
+    """F135: file Word mẫu để tải về điền"""
+    from app import kich_ban_word
+    return FileResponse(kich_ban_word.FILE_MAU, filename="Mau-soan-kich-ban-dien-tap.docx",
+                        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+
+
 @bs.post("/kich-ban/tu-pdf")
 def kich_ban_tu_pdf(file: UploadFile = File(...)):
     """F25, R14: AI đọc biên bản diễn tập PDF, trả kịch bản điền sẵn để người soạn xem và sửa. Không lưu gì."""

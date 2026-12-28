@@ -146,7 +146,7 @@
 - [x] Biên soạn → Rơ le thêm phần 51GN; trang 51GN lấy số đã lưu (F128–F134)
 - [x] Dựng, chạy thử và đối chiếu C143, C144, C145, C146
 
-## GĐ28. Nhập file Word mẫu soạn kịch bản — chưa làm
-- [ ] Máy chủ đọc file Word mẫu (.docx) thành bản nháp kịch bản kèm ghi chú vàng, phục vụ file mẫu để tải, test (F135–F137)
+## GĐ28. Nhập file Word mẫu soạn kịch bản — đang làm
+- [x] Máy chủ đọc file Word mẫu (.docx) thành bản nháp kịch bản kèm ghi chú vàng, phục vụ file mẫu để tải, test (F135–F137)
 - [ ] Biên soạn → Kịch bản: Nhập file nhận .docx, nút Tải file mẫu Word (F135)
 - [ ] Dựng, chạy thử và đối chiếu C147, C148, C149, C150
