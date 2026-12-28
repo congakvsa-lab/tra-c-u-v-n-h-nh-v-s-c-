@@ -47,7 +47,8 @@ export function ThiLyThuyet() {
   const [kq, setKq] = useState<KetQuaThi | null>(null)
   const [dangNop, setDangNop] = useState(false)
   const [hoiNop, setHoiNop] = useState(false)
-  const [ganNhat, setGanNhat] = useState<KetQuaThi | null>(null)
+  const [tk, setTk] = useState<{ soLan: number; caoNhat: KetQuaThi | null; ganNhat: KetQuaThi | null }>({ soLan: 0, caoNhat: null, ganNhat: null })
+  const ganNhat = tk.ganNhat
   const hanRef = useRef(0)
   const nopRef = useRef(false)
 
@@ -71,8 +72,9 @@ export function ThiLyThuyet() {
   // lần thi gần nhất của người đang chọn; nộp bài xong thì lấy lại
   useEffect(() => {
     let bo = false
-    if (!nv) { setGanNhat(null); return }
-    api<KetQuaThi | null>(`/trac-nghiem/nguoi/${nv}`).then((r) => { if (!bo) setGanNhat(r) }).catch(() => { if (!bo) setGanNhat(null) })
+    const trong = { soLan: 0, caoNhat: null, ganNhat: null }
+    if (!nv) { setTk(trong); return }
+    api<typeof tk>(`/trac-nghiem/nguoi/${nv}`).then((r) => { if (!bo) setTk(r ?? trong) }).catch(() => { if (!bo) setTk(trong) })
     return () => { bo = true }
   }, [nv, kq])
 
@@ -169,7 +171,7 @@ export function ThiLyThuyet() {
       {loi && <Alert variant="destructive"><AlertDescription>{loi}</AlertDescription></Alert>}
 
       {!de && (
-        <PhieuDuThi nguoi={nguoi} coThe={!!nv && !!bd && bd.tongCau > 0} dangBoc={dangBoc} onBoc={() => void bocDe()}
+        <PhieuDuThi nguoi={nguoi} soLan={tk.soLan} caoNhat={tk.caoNhat ? `${tk.caoNhat.dung}/${tk.caoNhat.soCau} câu (${tk.caoNhat.phanTram.toLocaleString("vi-VN")} %)` : null} coThe={!!nv && !!bd && bd.tongCau > 0} dangBoc={dangBoc} onBoc={() => void bocDe()}
           ganNhat={ganNhat ? { ngay: new Date(ganNhat.nop ?? ganNhat.batDau).toLocaleDateString("vi-VN"), diem: `${ganNhat.dung}/${ganNhat.soCau} câu (${ganNhat.phanTram.toLocaleString("vi-VN")} %)`, dat: ganNhat.dat } : null}
           deThi={bd ? [
             { nhan: "Bộ đề", giaTri: bd.ten },

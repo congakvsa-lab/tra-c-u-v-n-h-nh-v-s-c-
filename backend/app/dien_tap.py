@@ -344,9 +344,16 @@ def thong_tin_nguoi(db: Session, nv_id: int, hom_nay: date | None = None) -> dic
             ds = tien_do.setdefault(x.kich_ban_ma, [])
             if x.truong_hop_id not in ds:
                 ds.append(x.truong_hop_id)
+    # sát hạch thực hành: tính mọi lượt, kể cả kịch bản đã ẩn (luot đã xếp mới nhất trước)
+    sh = [x for x in luot if x.cap == "sat-hach"]
     return {
         "lichOn": [{"kichBan": x.kich_ban_ma, "han": x.han.isoformat(), "denHan": x.han <= hom_nay, "lanDat": x.lan_dat} for x in lich],
         "tienDo": tien_do, "lanTruoc": lan_truoc,
+        "satHach": {
+            "soLan": len(sh),
+            "caoNhat": max((x.tong for x in sh), default=None),
+            "ganNhat": {"luc": sh[0].luc.isoformat(timespec="seconds"), "tong": sh[0].tong, "dat": sh[0].dat} if sh else None,
+        },
     }
 
 

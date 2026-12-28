@@ -40,8 +40,11 @@ export function ChonHinhThuc({ value, onChange }: { value: HinhThuc; onChange: (
 export type DongPhieu = { nhan: string; giaTri: ReactNode }
 
 /** phiếu dự thi: người thi | đề thi, ba bước, nút Bốc đề lớn */
-export function PhieuDuThi({ nguoi, ganNhat, deThi, ghiChu, coThe, dangBoc, onBoc, canhBao }: {
+export function PhieuDuThi({ nguoi, soLan, caoNhat, ganNhat, deThi, ghiChu, coThe, dangBoc, onBoc, canhBao }: {
   nguoi?: { hoTen: string; chucDanh: string }
+  soLan: number
+  /** điểm cao nhất đã ghi sẵn đơn vị, null là chưa thi */
+  caoNhat: string | null
   /** lần thi gần nhất: null là chưa thi lần nào */
   ganNhat: { ngay: string; diem: string; dat: boolean } | null
   deThi: DongPhieu[]
@@ -60,14 +63,14 @@ export function PhieuDuThi({ nguoi, ganNhat, deThi, ghiChu, coThe, dangBoc, onBo
           <p className="t-ghichu font-semibold tracking-wide uppercase">Người thi</p>
           {nguoi ? <>
             <p className="flex items-center gap-2 text-[17px] font-semibold"><UserRound className="text-muted-foreground size-4.5" aria-hidden />{nguoi.hoTen}</p>
-            {nguoi.chucDanh && <p className="t-phu">{nguoi.chucDanh}</p>}
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-[14px]">
-              <span className="text-muted-foreground">Lần gần nhất:</span>
-              {ganNhat ? <>
-                <span className="tabular-nums">{ganNhat.ngay} · <b>{ganNhat.diem}</b></span>
-                {ganNhat.dat ? <Badge className="bg-green-100 text-green-700">Đạt</Badge> : <Badge className="bg-red-100 text-red-700">Không đạt</Badge>}
-              </> : <span>chưa thi lần nào</span>}
-            </div>
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 pt-1 text-[14px]">
+              {nguoi.chucDanh && <><dt className="text-muted-foreground">Chức danh</dt><dd className="font-medium">{nguoi.chucDanh}</dd></>}
+              <dt className="text-muted-foreground">Đã thi</dt><dd className="font-medium tabular-nums">{soLan ? `${soLan} lần` : "Chưa thi lần nào"}</dd>
+              {caoNhat && <><dt className="text-muted-foreground">Cao nhất</dt><dd className="font-medium tabular-nums">{caoNhat}</dd></>}
+              {ganNhat && <><dt className="text-muted-foreground">Gần nhất</dt>
+                <dd className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium tabular-nums">{ganNhat.ngay} · {ganNhat.diem}
+                  {ganNhat.dat ? <Badge className="bg-green-100 text-green-700">Đạt</Badge> : <Badge className="bg-red-100 text-red-700">Không đạt</Badge>}</dd></>}
+            </dl>
           </> : <p className="t-phu">Chưa chọn. Chọn tên ở ô đầu thanh phía trên.</p>}
         </section>
         <section className="space-y-2 px-5 py-4">

@@ -160,6 +160,12 @@ def test_ghi_chu_va_lan_truoc(bs):
     r = nop(bs, a, nhat_ky_dung(kb, "th1"))
     assert bs.put(f"/api/dien-tap/luot/{r['id']}/ghi-chu", json={"ghiChu": "  Quên kiểm tra mạch DC  "}).json()["ghiChu"] == "Quên kiểm tra mạch DC"
     lt = bs.get(f"/api/dien-tap/nguoi/{a}").json()["lanTruoc"][KB]
+    sh = bs.get(f"/api/dien-tap/nguoi/{a}").json()["satHach"]
+    assert sh == {"soLan": 0, "caoNhat": None, "ganNhat": None}  # lượt Luyện không tính là sát hạch
+    nop(bs, a, nhat_ky_dung(kb, "th1", nn="th3-1", kiem_tra=False), cap="sat-hach")
+    nop(bs, a, nhat_ky_dung(kb, "th1"), cap="sat-hach")
+    sh = bs.get(f"/api/dien-tap/nguoi/{a}").json()["satHach"]
+    assert sh["soLan"] == 2 and sh["caoNhat"] == 100 and sh["ganNhat"]["tong"] == 100
     assert lt["tong"] == 100 and lt["dat"] and lt["ghiChu"] == "Quên kiểm tra mạch DC" and lt["cap"] == "luyen"
     assert bs.put("/api/dien-tap/luot/99999/ghi-chu", json={"ghiChu": "x"}).status_code == 404
 

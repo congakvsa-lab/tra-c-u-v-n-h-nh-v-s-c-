@@ -332,7 +332,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   if (!nguoiDS.length) return <Alert><AlertDescription>Chưa có nhân viên nào trong danh sách. Người có mã PIN thêm nhân viên trong Biên soạn → Nhân viên.</AlertDescription></Alert>
   const dangLam = !!p && !kq
   const soKB = (kho ?? []).filter((k) => !nhomBoc || String(k.nhom) === nhomBoc).length
-  const lanSH = Object.values(tt.lanTruoc).filter((x) => x.cap === "sat-hach").sort((a, b) => b.luc.localeCompare(a.luc))[0]
+  const lanSH = tt.satHach?.ganNhat
   const ganNhatTH = lanSH ? { ngay: new Date(lanSH.luc).toLocaleDateString("vi-VN"), diem: `${lanSH.tong} điểm`, dat: lanSH.dat } : null
   const kbXem = p?.kb ?? kb
   const chuan = kbXem?.thoiGianChuan
@@ -386,7 +386,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
       {!nv && !satHach && <Alert><UserRound className="size-4" /><AlertDescription>Chọn tên của bạn ở ô đầu thanh trên cùng. Kết quả mọi lượt được lưu theo người tập; ứng dụng nhớ tên trên máy này.</AlertDescription></Alert>}
 
       {!p && !kb && (satHach
-        ? <PhieuDuThi nguoi={nguoi} ganNhat={ganNhatTH} coThe={!!nv && soKB > 0} dangBoc={dangBoc} onBoc={() => void bocDe()}
+        ? <PhieuDuThi nguoi={nguoi} ganNhat={ganNhatTH} soLan={tt.satHach?.soLan ?? 0} caoNhat={tt.satHach?.caoNhat != null ? `${tt.satHach.caoNhat} điểm` : null} coThe={!!nv && soKB > 0} dangBoc={dangBoc} onBoc={() => void bocDe()}
             deThi={[
               { nhan: "Kho kịch bản", giaTri: <>{kho?.length ?? 0} kịch bản <span className="text-muted-foreground font-normal">({([1, 2, 3] as const).map((n) => `Nhóm ${n}: ${kho?.filter((k) => k.nhom === n).length ?? 0}`).join(" · ")})</span></> },
               { nhan: "Bốc từ", giaTri: nhomBoc ? `${NHOM_KB[Number(nhomBoc) as 1 | 2 | 3]} (${soKB} kịch bản)` : "Cả kho" },

@@ -198,10 +198,12 @@ def test_bo_de_trong_va_dao_cau(bs):
 def test_lan_thi_gan_nhat(bs):
     _nhap(bs)
     nv = _nv()
-    assert bs.get(f"/api/trac-nghiem/nguoi/{nv}").json() is None
-    for chon in ([], [1] * 30):
+    assert bs.get(f"/api/trac-nghiem/nguoi/{nv}").json() == {"soLan": 0, "caoNhat": None, "ganNhat": None}
+    for chon in ([1] * 30, []):
         d = bs.post("/api/trac-nghiem/boc-de", json={"boDe": "dhv", "nhanVien": nv, "cheDo": "thi"}).json()
         bs.post(f"/api/trac-nghiem/nop/{d['id']}", json={"chon": chon})
     bs.post("/api/trac-nghiem/boc-de", json={"boDe": "dhv", "nhanVien": nv, "cheDo": "thi"})  # chưa nộp: không tính
     r = bs.get(f"/api/trac-nghiem/nguoi/{nv}").json()
-    assert r["tenBoDe"] == "Điều hành viên" and r["soCau"] == 30 and r["nop"] and "cau" not in r
+    assert r["soLan"] == 2
+    assert r["ganNhat"]["dung"] == 0 and r["ganNhat"]["tenBoDe"] == "Điều hành viên" and "cau" not in r["ganNhat"]
+    assert r["caoNhat"]["dung"] > 0

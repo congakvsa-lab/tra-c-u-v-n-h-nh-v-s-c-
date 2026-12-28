@@ -18,8 +18,10 @@ export type ThongTinNguoi = {
   /** kịch bản → các trường hợp đã đạt ở cấp Luyện */
   tienDo: Record<string, string[]>
   lanTruoc: Record<string, { tong: number; dat: boolean; luc: string; ghiChu: string; cap: Cap }>
+  /** sát hạch thực hành: số lần, điểm cao nhất, lần gần nhất */
+  satHach?: { soLan: number; caoNhat: number | null; ganNhat: { luc: string; tong: number; dat: boolean } | null }
 }
-export const THONG_TIN_TRONG: ThongTinNguoi = { lichOn: [], tienDo: {}, lanTruoc: {} }
+export const THONG_TIN_TRONG: ThongTinNguoi = { lichOn: [], tienDo: {}, lanTruoc: {}, satHach: { soLan: 0, caoNhat: null, ganNhat: null } }
 const ngay = (iso: string) => new Date(iso).toLocaleDateString("vi-VN")
 
 function NhanOn({ x }: { x?: LichOn }) {

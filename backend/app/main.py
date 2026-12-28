@@ -1670,10 +1670,11 @@ def nop_bai_trac_nghiem(bt_id: int, b: NopTNIn, db: Session = Depends(get_db)):
 
 @app.get("/api/trac-nghiem/nguoi/{nv_id}")
 def lan_thi_gan_nhat(nv_id: int, db: Session = Depends(get_db)):
-    """Lần thi lý thuyết gần nhất của một người (hiện trên phiếu dự thi), chưa thi thì null"""
-    bt = db.scalars(select(BaiThiLyThuyet).where(BaiThiLyThuyet.nhan_vien_id == nv_id, BaiThiLyThuyet.luc_nop.is_not(None))
-                    .order_by(BaiThiLyThuyet.luc_nop.desc()).limit(1)).first()
-    return _bai_thi_json(bt, False) if bt else None
+    """Phiếu dự thi: số lần đã thi lý thuyết, lần điểm cao nhất, lần gần nhất (chỉ bài đã nộp)"""
+    ds = db.scalars(select(BaiThiLyThuyet).where(BaiThiLyThuyet.nhan_vien_id == nv_id, BaiThiLyThuyet.luc_nop.is_not(None))
+                    .order_by(BaiThiLyThuyet.luc_nop.desc(), BaiThiLyThuyet.id.desc())).all()
+    cao = max(ds, key=lambda x: (x.phan_tram, x.dung), default=None)
+    return {"soLan": len(ds), "caoNhat": _bai_thi_json(cao, False) if cao else None, "ganNhat": _bai_thi_json(ds[0], False) if ds else None}
 
 
 @bs.get("/trac-nghiem")
