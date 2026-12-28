@@ -186,9 +186,9 @@ export type ChuY = Record<string, string>
 const VANG = "rounded-md bg-amber-50 ring-1 ring-amber-300"
 const GhiChuVang = ({ t }: { t?: string }) => (t ? <p className="col-span-full text-[12px] text-amber-800">⚠ {t}</p> : null)
 
-export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemThu, onPhanBiet, chuY = {} }: {
+export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemThu, onPhanBiet, chuY = {}, tuWord }: {
   dau: Nhap; tieuDe: string; dang: boolean; loiMayChu: string[]
-  onLuu: (n: Nhap) => void; onHuy: () => void; onXemThu?: () => void; chuY?: ChuY
+  onLuu: (n: Nhap) => void; onHuy: () => void; onXemThu?: () => void; chuY?: ChuY; tuWord?: boolean
   /** R17: trả về danh sách cảnh báo (rỗng là phân biệt được hết) */
   onPhanBiet?: (n: Nhap) => Promise<string[] | null>
 }) {
@@ -225,7 +225,7 @@ export function SoanKichBan({ dau, tieuDe, dang, loiMayChu, onLuu, onHuy, onXemT
       </div>
       {Object.keys(chuY).length > 0 && (
         <Alert className="border-amber-300 bg-amber-50">
-          <AlertTitle>AI đã điền sẵn từ biên bản. Kiểm tra {Object.keys(chuY).length} chỗ nền vàng trước khi Lưu.</AlertTitle>
+          <AlertTitle>{tuWord ? `Đã điền sẵn từ file Word. Có ${Object.keys(chuY).length} chỗ cần xem lại trước khi Lưu.` : `AI đã điền sẵn từ biên bản. Kiểm tra ${Object.keys(chuY).length} chỗ nền vàng trước khi Lưu.`}</AlertTitle>
           <AlertDescription>
             Chưa bấm Lưu thì chưa có gì vào kho kịch bản.
             {Object.entries(chuY).filter(([k]) => k.startsWith("khac:")).length > 0 && (

@@ -1,7 +1,7 @@
 // Thẻ "Kịch bản" trong Biên soạn (cần PIN): kho kịch bản mô phỏng (thêm, sửa, nhân bản, ẩn, xóa, xem thử,
 // xuất và nhập file .json) và cài đặt chấm điểm.
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Copy, Download, Eye, EyeOff, FileText, MoreHorizontal, Pencil, Play, Plus, Trash2, Upload } from "lucide-react"
+import { Copy, Download, Eye, EyeOff, FileDown, FileText, MoreHorizontal, Pencil, Play, Plus, Trash2, Upload } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -27,7 +27,7 @@ const O: { k: keyof CaiDat; t: string }[] = [
 export const KHOA_XEM_THU = "mo-phong-xem-thu"
 const xemThu = (ma: string) => { sessionStorage.setItem(KHOA_XEM_THU, ma); location.hash = "mo-phong" }
 
-type Soan = { ma: string | null; tieuDe: string; dau: Nhap; chuY?: ChuY }
+type Soan = { ma: string | null; tieuDe: string; dau: Nhap; chuY?: ChuY; tuWord?: boolean }
 type TuPdf = { kichBan: KichBan; chuY: ChuY; ghiChuKhac: string[]; loi: string[] }
 
 export function KichBanBienSoan() {
@@ -154,8 +154,24 @@ export function KichBanBienSoan() {
       window.scrollTo({ top: 0 })
     } catch (e) { setLoiNhap(loiThanhDs(e)) } finally { setDocPdf(null) }
   }
+  /** F135: đọc file Word mẫu soạn kịch bản (không dùng AI), mở biểu mẫu đã điền sẵn; chưa lưu gì */
+  const nhapWord = async (f: File) => {
+    setLoiNhap([])
+    try {
+      const form = new FormData()
+      form.append("file", f)
+      const r = await api<TuPdf>("/bien-soan/kich-ban/tu-word", { form })
+      const chuY: ChuY = {}
+      r.ghiChuKhac.forEach((g, i) => { chuY[`khac:${i}`] = g })
+      setLoiSoan(r.loi)
+      setSoan({ ma: null, tieuDe: `Kịch bản mới từ ${f.name}`, dau: tuKichBan({ ...r.kichBan, id: "" }), chuY, tuWord: true })
+      window.scrollTo({ top: 0 })
+    } catch (e) { setLoiNhap(loiThanhDs(e)) }
+  }
   const chonFile = async (f: File | undefined) => {
     if (!f) return
+    if (/\.doc$/i.test(f.name)) { setLoiNhap([`File «${f.name}» là dạng Word cũ (.doc). Hãy mở bằng Word và lưu lại dạng .docx`]); return }
+    if (/\.docx$/i.test(f.name)) { await nhapWord(f); return }
     if (/\.pdf$/i.test(f.name) || f.type === "application/pdf") { await nhapPdf(f); return }
     let duLieu: unknown
     try { duLieu = JSON.parse(await f.text()) } catch { setLoiNhap([`File «${f.name}» không đọc được: không phải file .json xuất từ ứng dụng này`]); return }
@@ -173,7 +189,7 @@ export function KichBanBienSoan() {
   }
 
   if (soan) {
-    return <SoanKichBan key={soan.ma ?? "moi"} dau={soan.dau} tieuDe={soan.tieuDe} dang={dangSoan} loiMayChu={loiSoan} chuY={soan.chuY}
+    return <SoanKichBan key={soan.ma ?? "moi"} dau={soan.dau} tieuDe={soan.tieuDe} dang={dangSoan} loiMayChu={loiSoan} chuY={soan.chuY} tuWord={soan.tuWord}
       onLuu={(n) => void luuSoan(n)} onHuy={() => { setSoan(null); setLoiSoan([]) }} onXemThu={soan.ma ? () => xemThu(soan.ma!) : undefined} onPhanBiet={phanBiet} />
   }
 
@@ -184,15 +200,16 @@ export function KichBanBienSoan() {
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
           <div>
             <CardTitle className="t-the">Kho kịch bản mô phỏng ({kho.length})</CardTitle>
-            <CardDescription>Dùng ở Đào tạo và diễn tập → Diễn tập sự cố. Kịch bản đang ẩn không hiện khi tập, vẫn xem thử được. Nhập file nhận file .json xuất từ ứng dụng, hoặc file PDF biên bản diễn tập (AI đọc và điền sẵn biểu mẫu, bạn kiểm tra rồi mới Lưu).</CardDescription>
+            <CardDescription>Dùng ở Đào tạo và diễn tập → Diễn tập sự cố. Kịch bản đang ẩn không hiện khi tập, vẫn xem thử được. Nhập file nhận file .json xuất từ ứng dụng, file Word soạn theo file mẫu (ứng dụng đọc các bảng và điền sẵn biểu mẫu), hoặc file PDF biên bản diễn tập (AI đọc và điền sẵn). Bạn kiểm tra rồi mới Lưu.</CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => { setLoiSoan([]); setSoan({ ma: null, tieuDe: "Thêm kịch bản", dau: kichBanTrong() }) }}><Plus className="size-4" />Thêm kịch bản</Button>
             <Button variant="outline" onClick={() => pdfRef.current?.click()}><FileText className="size-4" />Tạo từ biên bản PDF</Button>
             <Button variant="outline" onClick={() => fileRef.current?.click()}><Upload className="size-4" />Nhập file</Button>
+            <Button variant="outline" asChild><a href="/api/mau-soan-kich-ban.docx" download><FileDown className="size-4" />Tải file mẫu Word</a></Button>
             <Button variant="outline" disabled={!kho.length} onClick={() => void xuat()}><Download className="size-4" />{chon.size ? `Xuất file (${chon.size})` : "Xuất file (tất cả)"}</Button>
             <input ref={pdfRef} type="file" accept=".pdf,application/pdf" className="hidden" onChange={(e) => { void chonFile(e.target.files?.[0]); e.target.value = "" }} />
-            <input ref={fileRef} type="file" accept=".json,.pdf,application/json,application/pdf" className="hidden" onChange={(e) => { void chonFile(e.target.files?.[0]); e.target.value = "" }} />
+            <input ref={fileRef} type="file" accept=".json,.pdf,.docx,.doc,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="hidden" onChange={(e) => { void chonFile(e.target.files?.[0]); e.target.value = "" }} />
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
