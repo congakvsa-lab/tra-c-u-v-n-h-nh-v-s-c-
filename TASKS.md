@@ -151,8 +151,8 @@
 - [x] Biên soạn → Kịch bản: Nhập file nhận .docx, nút Tải file mẫu Word (F135)
 - [x] Dựng, chạy thử và đối chiếu C147, C148, C149, C150
 
-## GĐ29. Sát hạch lý thuyết – thi trắc nghiệm — chưa làm
-- [ ] Máy chủ: bảng bộ đề, câu hỏi, bài thi; đọc file Excel ngân hàng câu hỏi (R20–R23), xem trước, lưu thay toàn bộ; cài đặt bộ đề; bốc đề, chấm, lưu bài thi; test (F139–F142)
+## GĐ29. Sát hạch lý thuyết – thi trắc nghiệm — đang làm
+- [x] Máy chủ: bảng bộ đề, câu hỏi, bài thi; đọc file Excel ngân hàng câu hỏi (R20–R23), xem trước, lưu thay toàn bộ; cài đặt bộ đề; bốc đề, chấm, lưu bài thi; test (F139–F142)
 - [ ] Sát hạch: hai thẻ Thực hành | Lý thuyết; làm bài Luyện tập / Thi, đồng hồ, lưới số câu, kết quả (F138–F141)
 - [ ] Biên soạn → Sát hạch → Lý thuyết: nhập Excel, xem trước, cài đặt, kết quả thi (F142)
 - [ ] Dựng, chạy thử và đối chiếu C151–C158

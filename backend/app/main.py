@@ -1,5 +1,6 @@
 import re
 import uuid
+from urllib.parse import quote
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta
 import random
@@ -16,8 +17,8 @@ from sqlalchemy.orm import Session
 
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
-from app.models import BaoCao, HeThong, KichBanMoPhong, LanSoan, LienDong, LuotDienTap, LuotXem, NhanVien, SuCo, TaiLieu, TinHieu
-from app import dien_tap, hoi_dap, mo_phong, ro_le, sat_hach, tin_hieu
+from app.models import BaiThiLyThuyet, BaoCao, HeThong, KichBanMoPhong, LanSoan, LienDong, LuotDienTap, LuotXem, NhanVien, SuCo, TaiLieu, TinHieu
+from app import dien_tap, hoi_dap, mo_phong, ro_le, sat_hach, tin_hieu, trac_nghiem
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -1581,6 +1582,156 @@ def sua_tri_so_ro_le(b: TriSoRoLeIn, db: Session = Depends(get_db)):
     if loi:
         raise HTTPException(400, loi)
     return ro_le.ghi(db, gt)
+
+
+# ---------- Sát hạch lý thuyết – thi trắc nghiệm (GĐ29) ----------
+
+def _ma_bo_de(ma: str) -> str:
+    if ma not in trac_nghiem.BO_DE:
+        raise HTTPException(404, "Không có bộ đề này")
+    return ma
+
+
+async def _doc_file_excel(file: UploadFile) -> tuple[bytes, dict]:
+    ten = (file.filename or "").lower()
+    if ten.endswith(".xls"):
+        raise HTTPException(400, "File .xls là dạng Excel cũ. Hãy mở bằng Excel và lưu lại dạng .xlsx")
+    data = await file.read()
+    try:
+        return data, trac_nghiem.doc_excel(data)
+    except trac_nghiem.LoiExcel as e:
+        raise HTTPException(400, str(e))
+
+
+@app.get("/api/trac-nghiem")
+def ds_bo_de(db: Session = Depends(get_db)):
+    """F139: hai bộ đề và cài đặt (không có câu hỏi)"""
+    ra = [trac_nghiem.bo_de_json(db, trac_nghiem.bo_de(db, m)) for m in trac_nghiem.BO_DE]
+    db.commit()
+    return ra
+
+
+class BocTNIn(BaseModel):
+    boDe: str
+    nhanVien: int
+    cheDo: Literal["luyen", "thi"]
+
+
+@app.post("/api/trac-nghiem/boc-de")
+def boc_de_trac_nghiem(b: BocTNIn, db: Session = Depends(get_db)):
+    """F140: bốc đề. Luyện tập trả cả đáp án (biết ngay đúng sai, không lưu);
+    Thi giữ đáp án ở máy chủ, tạo bài đang làm để chấm khi nộp"""
+    bd = trac_nghiem.bo_de(db, _ma_bo_de(b.boDe))
+    nv = _nguoi(db, b.nhanVien)
+    de = trac_nghiem.boc(db, bd)
+    if not de:
+        raise HTTPException(404, f"Bộ đề {bd.ten} chưa có câu hỏi. Vào Biên soạn → Sát hạch → Lý thuyết để nhập file Excel.")
+    tt = {"boDe": bd.ma, "tenBoDe": bd.ten, "kyHieu": bd.ky_hieu, "mucDat": bd.muc_dat, "phut": bd.phut}
+    if b.cheDo == "luyen":
+        db.commit()
+        return {**tt, "cheDo": "luyen", "cau": de}
+    bt = BaiThiLyThuyet(nhan_vien_id=nv.id, ho_ten=nv.ho_ten, chuc_danh=nv.chuc_danh or "", bo_de=bd.ma, ten_bo_de=bd.ten,
+                        ky_hieu=bd.ky_hieu, muc_dat=bd.muc_dat, phut=bd.phut, luc_bat_dau=datetime.now(), so_cau=len(de), cau=de)
+    db.add(bt)
+    db.commit()
+    return {**tt, "cheDo": "thi", "id": bt.id, "cau": [{k: c[k] for k in ("noiDung", "phuongAn")} for c in de]}
+
+
+class NopTNIn(BaseModel):
+    chon: list[int | None]
+    hetGio: bool = False
+
+
+def _bai_thi_json(bt: BaiThiLyThuyet, chi_tiet: bool = True) -> dict:
+    r = {"id": bt.id, "hoTen": bt.ho_ten, "chucDanh": bt.chuc_danh, "boDe": bt.bo_de, "tenBoDe": bt.ten_bo_de,
+         "kyHieu": bt.ky_hieu, "mucDat": bt.muc_dat, "batDau": bt.luc_bat_dau.isoformat(timespec="seconds"),
+         "nop": bt.luc_nop.isoformat(timespec="seconds") if bt.luc_nop else None, "soCau": bt.so_cau, "dung": bt.dung,
+         "phanTram": bt.phan_tram, "dat": bt.dat, "hetGio": bt.het_gio}
+    if chi_tiet:
+        r["cau"] = bt.cau
+    return r
+
+
+@app.post("/api/trac-nghiem/nop/{bt_id}")
+def nop_bai_trac_nghiem(bt_id: int, b: NopTNIn, db: Session = Depends(get_db)):
+    """F141: nộp bài Thi (bấm Nộp hoặc hết giờ tự nộp). Chấm, lưu, trả kết quả kèm đáp án"""
+    bt = db.get(BaiThiLyThuyet, bt_id)
+    if not bt:
+        raise HTTPException(404, "Không tìm thấy bài thi")
+    if bt.luc_nop:
+        raise HTTPException(409, "Bài thi này đã nộp")
+    cau, dung = trac_nghiem.cham(bt.cau, b.chon)
+    bt.cau, bt.dung, bt.luc_nop, bt.het_gio = cau, dung, datetime.now(), b.hetGio
+    bt.phan_tram = round(100 * dung / bt.so_cau, 1) if bt.so_cau else 0
+    bt.dat = bt.phan_tram >= bt.muc_dat
+    db.commit()
+    return _bai_thi_json(bt)
+
+
+@bs.get("/trac-nghiem")
+def bs_ds_bo_de(db: Session = Depends(get_db)):
+    ra = [trac_nghiem.bo_de_json(db, trac_nghiem.bo_de(db, m)) for m in trac_nghiem.BO_DE]
+    db.commit()
+    return ra
+
+
+@bs.post("/trac-nghiem/{ma}/xem-truoc")
+async def xem_truoc_trac_nghiem(ma: str, file: UploadFile = File(...)):
+    """F142: đọc file, trả bảng xem trước và ghi chú vàng. Không lưu gì"""
+    _ma_bo_de(ma)
+    _, kq = await _doc_file_excel(file)
+    return {k: kq[k] for k in ("tong", "theoChuyenMon", "theoDoKho", "ghiChu")}
+
+
+@bs.post("/trac-nghiem/{ma}/luu")
+async def luu_trac_nghiem(ma: str, file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """F142: thay toàn bộ câu hỏi của bộ đề bằng nội dung file"""
+    data, kq = await _doc_file_excel(file)
+    bd = trac_nghiem.bo_de(db, _ma_bo_de(ma))
+    trac_nghiem.luu(db, bd, kq, file.filename or "ngan-hang.xlsx", data)
+    db.commit()
+    return trac_nghiem.bo_de_json(db, bd)
+
+
+class CaiDatTNIn(BaseModel):
+    soCau: int = Field(ge=1, le=500)
+    phut: int = Field(ge=1, le=300)
+    mucDat: int = Field(ge=1, le=100)
+    kyHieu: Literal["ABC", "123"]
+
+
+@bs.put("/trac-nghiem/{ma}/cai-dat")
+def cai_dat_trac_nghiem(ma: str, b: CaiDatTNIn, db: Session = Depends(get_db)):
+    bd = trac_nghiem.bo_de(db, _ma_bo_de(ma))
+    bd.so_cau, bd.phut, bd.muc_dat, bd.ky_hieu = b.soCau, b.phut, b.mucDat, b.kyHieu
+    db.commit()
+    return trac_nghiem.bo_de_json(db, bd)
+
+
+@bs.get("/trac-nghiem/{ma}/file")
+def tai_file_trac_nghiem(ma: str, db: Session = Depends(get_db)):
+    bd = trac_nghiem.bo_de(db, _ma_bo_de(ma))
+    if not bd.file:
+        raise HTTPException(404, "Bộ đề chưa nhập file")
+    return Response(bd.file, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(bd.ten_file or 'ngan-hang.xlsx')}"})
+
+
+@bs.get("/trac-nghiem/bai-thi")
+def ds_bai_thi(boDe: str | None = None, db: Session = Depends(get_db)):
+    """F142: các lượt thi đã nộp, mới nhất trước"""
+    q = select(BaiThiLyThuyet).where(BaiThiLyThuyet.luc_nop.is_not(None))
+    if boDe:
+        q = q.where(BaiThiLyThuyet.bo_de == boDe)
+    return [_bai_thi_json(r, False) for r in db.scalars(q.order_by(BaiThiLyThuyet.luc_nop.desc())).all()]
+
+
+@bs.get("/trac-nghiem/bai-thi/{bt_id}")
+def xem_bai_thi(bt_id: int, db: Session = Depends(get_db)):
+    bt = db.get(BaiThiLyThuyet, bt_id)
+    if not bt or not bt.luc_nop:
+        raise HTTPException(404, "Không tìm thấy bài thi")
+    return _bai_thi_json(bt)
 
 
 app.include_router(bs)

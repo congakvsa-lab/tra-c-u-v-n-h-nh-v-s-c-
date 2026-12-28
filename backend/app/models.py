@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from sqlalchemy import JSON, Boolean, Column, Date, DateTime, Float, ForeignKey, Integer, String, Table, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Column, Date, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Table, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -260,3 +260,56 @@ class LichOn(Base):
     kich_ban_ma: Mapped[str] = mapped_column(String(60))
     han: Mapped[date] = mapped_column(Date)
     lan_dat: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class BoDeTracNghiem(Base):
+    """Bộ đề trắc nghiệm (GĐ29): mỗi bộ một hàng, mã 'tc' (Trưởng ca) hoặc 'dhv' (Điều hành viên)"""
+    __tablename__ = "bo_de_trac_nghiem"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ma: Mapped[str] = mapped_column(String(10), unique=True)
+    ten: Mapped[str] = mapped_column(String(60))
+    so_cau: Mapped[int] = mapped_column(Integer, default=50)
+    phut: Mapped[int] = mapped_column(Integer, default=20)
+    muc_dat: Mapped[int] = mapped_column(Integer, default=80)
+    ky_hieu: Mapped[str] = mapped_column(String(10), default="ABC")
+    ten_file: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    luc_nhap: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    file: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+
+
+class CauHoiTracNghiem(Base):
+    """Một câu hỏi của bộ đề. Nhập lại file thì xóa hết câu cũ của bộ đề rồi thêm mới"""
+    __tablename__ = "cau_hoi_trac_nghiem"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bo_de_id: Mapped[int] = mapped_column(ForeignKey("bo_de_trac_nghiem.id", ondelete="CASCADE"), index=True)
+    stt: Mapped[str] = mapped_column(String(20))
+    chuyen_mon: Mapped[str] = mapped_column(String(120), default="")
+    bac: Mapped[str] = mapped_column(String(20), default="")
+    noi_dung: Mapped[str] = mapped_column(Text)
+    phuong_an: Mapped[list] = mapped_column(JSON, default=list)
+    dap_an: Mapped[int] = mapped_column(Integer)  # vị trí phương án đúng, đếm từ 0
+    tron: Mapped[bool] = mapped_column(Boolean, default=False)
+    do_kho: Mapped[str] = mapped_column(String(30), default="")
+
+
+class BaiThiLyThuyet(Base):
+    """Một lượt Thi lý thuyết. Chép nội dung câu lúc thi để nhập lại bộ đề vẫn xem được bài cũ.
+    luc_nop trống là bài đang làm (chưa nộp), không hiện trong kết quả"""
+    __tablename__ = "bai_thi_ly_thuyet"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nhan_vien_id: Mapped[int] = mapped_column(ForeignKey("nhan_vien.id"))
+    ho_ten: Mapped[str] = mapped_column(String(120))
+    chuc_danh: Mapped[str] = mapped_column(String(60), default="")
+    bo_de: Mapped[str] = mapped_column(String(10))
+    ten_bo_de: Mapped[str] = mapped_column(String(60))
+    ky_hieu: Mapped[str] = mapped_column(String(10), default="ABC")
+    muc_dat: Mapped[int] = mapped_column(Integer, default=80)
+    phut: Mapped[int] = mapped_column(Integer, default=20)
+    luc_bat_dau: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+    luc_nop: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    so_cau: Mapped[int] = mapped_column(Integer, default=0)
+    dung: Mapped[int] = mapped_column(Integer, default=0)
+    phan_tram: Mapped[float] = mapped_column(default=0)
+    dat: Mapped[bool] = mapped_column(Boolean, default=False)
+    het_gio: Mapped[bool] = mapped_column(Boolean, default=False)
+    cau: Mapped[list] = mapped_column(JSON, default=list)  # [{noiDung, phuongAn[], dapAn, chon}]
