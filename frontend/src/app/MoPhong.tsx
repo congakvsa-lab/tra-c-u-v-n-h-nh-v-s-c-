@@ -10,9 +10,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
+import { ThiLyThuyet } from "./ThiLyThuyet"
 import { ChonKichBan, THONG_TIN_TRONG, type ThongTinNguoi } from "./DienTapPhu"
 import {
   BAO_CAO_TRONG, NHOM_KB, TEN_CAP,
@@ -100,7 +102,20 @@ const mucPhanBiet = (kb: KichBan, thId: string) =>
 const tenHD = (kb: KichBan, id: string) => kb.hanhDong.find((h) => h.id === id)?.ten ?? id
 
 /** M9. Sát hạch: cùng màn hình, nhưng bốc đề ngẫu nhiên, che tên kịch bản, không báo đúng sai đến bước 6 */
-export function SatHach() { return <ManMoPhong satHach /> }
+/** F138: Sát hạch hai thẻ: Thực hành (diễn tập như cũ) và Lý thuyết (trắc nghiệm, GĐ29). Nhớ thẻ đang mở trên máy này */
+export function SatHach() {
+  const [the, setThe] = useState(() => localStorage.getItem("sat-hach-the") ?? "thuc-hanh")
+  return (
+    <Tabs value={the} onValueChange={(v) => { setThe(v); localStorage.setItem("sat-hach-the", v) }} className="gap-4">
+      <TabsList>
+        <TabsTrigger value="thuc-hanh">Thực hành</TabsTrigger>
+        <TabsTrigger value="ly-thuyet">Lý thuyết</TabsTrigger>
+      </TabsList>
+      <TabsContent value="thuc-hanh" forceMount className="data-[state=inactive]:hidden"><ManMoPhong satHach /></TabsContent>
+      <TabsContent value="ly-thuyet" forceMount className="data-[state=inactive]:hidden"><ThiLyThuyet /></TabsContent>
+    </Tabs>
+  )
+}
 export function MoPhong() { return <ManMoPhong /> }
 
 function ManMoPhong({ satHach = false }: { satHach?: boolean }) {

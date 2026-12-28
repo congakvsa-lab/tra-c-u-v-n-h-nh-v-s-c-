@@ -6,7 +6,8 @@ import { LienDongBienSoan } from "./LienDongBienSoan"
 import { TinHieuBienSoan } from "./TinHieuBienSoan"
 import { KichBanBienSoan } from "./KichBanBienSoan"
 import { RoLeBienSoan } from "./RoLeBienSoan"
-import { NhanVienBienSoan, TongHopSatHach } from "./SatHachBienSoan"
+import { NhanVienBienSoan } from "./SatHachBienSoan"
+import { SatHachBS } from "./LyThuyetBienSoan"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -106,7 +107,7 @@ function EditorBody() {
         <TabsContent value="tin-hieu" className="pt-2"><TinHieuBienSoan /></TabsContent>
         <TabsContent value="kich-ban" className="pt-2"><KichBanBienSoan /></TabsContent>
         <TabsContent value="nhan-vien" className="pt-2"><NhanVienBienSoan /></TabsContent>
-        <TabsContent value="sat-hach" className="pt-2"><TongHopSatHach /></TabsContent>
+        <TabsContent value="sat-hach" className="pt-2"><SatHachBS /></TabsContent>
         <TabsContent value="ro-le" className="pt-2"><RoLeBienSoan /></TabsContent>
       </Tabs>
     </div>
