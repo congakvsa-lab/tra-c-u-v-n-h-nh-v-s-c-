@@ -1,6 +1,6 @@
 // M13. Sát hạch → Lý thuyết (GĐ29): thi trắc nghiệm. Luyện tập biết ngay đúng sai, không lưu; Thi có đồng hồ, máy chủ chấm và lưu.
 import { useCallback, useEffect, useRef, useState } from "react"
-import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Flag, RotateCcw, Send, Shuffle, UserRound, X } from "lucide-react"
+import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Flag, RotateCcw, Send, UserRound, X } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge"
@@ -10,6 +10,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
+import { PhieuDuThi } from "./PhieuDuThi"
 
 type NguoiThi = { id: number; hoTen: string; chucDanh: string }
 export type BoDe = { ma: string; ten: string; soCau: number; phut: number; mucDat: number; kyHieu: string; tongCau: number; tenFile: string | null; lucNhap: string | null }
@@ -46,6 +47,7 @@ export function ThiLyThuyet() {
   const [kq, setKq] = useState<KetQuaThi | null>(null)
   const [dangNop, setDangNop] = useState(false)
   const [hoiNop, setHoiNop] = useState(false)
+  const [ganNhat, setGanNhat] = useState<KetQuaThi | null>(null)
   const hanRef = useRef(0)
   const nopRef = useRef(false)
 
@@ -66,6 +68,13 @@ export function ThiLyThuyet() {
   const nguoi = nguoiDS?.find((n) => String(n.id) === nv)
   useEffect(() => { if (nguoi) setBoDe(boDeTheoChucDanh(nguoi.chucDanh)) }, [nguoi])
   useEffect(() => { if (nv) localStorage.setItem(KHOA_NGUOI, nv) }, [nv])
+  // lần thi gần nhất của người đang chọn; nộp bài xong thì lấy lại
+  useEffect(() => {
+    let bo = false
+    if (!nv) { setGanNhat(null); return }
+    api<KetQuaThi | null>(`/trac-nghiem/nguoi/${nv}`).then((r) => { if (!bo) setGanNhat(r) }).catch(() => { if (!bo) setGanNhat(null) })
+    return () => { bo = true }
+  }, [nv, kq])
 
   const dangLam = !!de && !kq
   const thi = de?.cheDo === "thi"
@@ -150,7 +159,6 @@ export function ThiLyThuyet() {
               <Button key={m} size="sm" variant={cheDo === m ? "default" : "ghost"} disabled={dangLam} onClick={() => setCheDo(m)}>{m === "luyen" ? "Luyện tập" : "Thi"}</Button>
             ))}
           </div>
-          {!dangLam && <Button disabled={!nv || !boDe || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc đề</Button>}
           <div className="ml-auto flex items-center gap-3">
             {dangLam && thi && <span className={cn("font-mono text-[20px] font-semibold tabular-nums", conLai <= 60 && "text-red-600")} aria-label="Thời gian còn lại">{mmss(conLai)}</span>}
             {dangLam && !thi && <Button variant="outline" size="sm" onClick={() => { setDe(null); setKq(null) }}><X className="size-4" />Bỏ</Button>}
@@ -159,14 +167,20 @@ export function ThiLyThuyet() {
       </Card>
 
       {loi && <Alert variant="destructive"><AlertDescription>{loi}</AlertDescription></Alert>}
-      {!nv && <Alert><UserRound className="size-4" /><AlertDescription>Chọn tên người thi ở ô đầu thanh trên cùng. Bộ đề tự chọn theo chức danh.</AlertDescription></Alert>}
 
       {!de && (
-        <Card><CardContent className="space-y-2 pt-6 text-[14px]">
-          <p>Chọn người thi, bộ đề, chế độ <b>Luyện tập</b> hoặc <b>Thi</b>, rồi bấm <b>Bốc đề</b>.{bd && bd.tongCau > 0 && <> Mỗi đề {Math.min(bd.soCau, bd.tongCau)} câu{cheDo === "thi" && <>, {bd.phut} phút, đạt từ {bd.mucDat} %</>}.</>}</p>
-          <p className="t-phu">Luyện tập: chọn là biết ngay đúng sai, không lưu kết quả. Thi: có đồng hồ, hết giờ tự nộp, kết quả được lưu; người có mã PIN xem ở Biên soạn → Sát hạch → Lý thuyết.</p>
-          {bd && bd.tongCau === 0 && <p className="text-amber-700">Bộ đề {bd.ten} chưa có câu hỏi.</p>}
-        </CardContent></Card>
+        <PhieuDuThi nguoi={nguoi} coThe={!!nv && !!bd && bd.tongCau > 0} dangBoc={dangBoc} onBoc={() => void bocDe()}
+          ganNhat={ganNhat ? { ngay: new Date(ganNhat.nop ?? ganNhat.batDau).toLocaleDateString("vi-VN"), diem: `${ganNhat.dung}/${ganNhat.soCau} câu (${ganNhat.phanTram.toLocaleString("vi-VN")} %)`, dat: ganNhat.dat } : null}
+          deThi={bd ? [
+            { nhan: "Bộ đề", giaTri: bd.ten },
+            { nhan: "Ngân hàng", giaTri: `${bd.tongCau} câu` },
+            { nhan: "Mỗi đề", giaTri: cheDo === "thi" ? `${Math.min(bd.soCau, bd.tongCau)} câu · ${bd.phut} phút` : `${Math.min(bd.soCau, bd.tongCau)} câu · không tính giờ` },
+            { nhan: "Mức đạt", giaTri: cheDo === "thi" ? `Từ ${bd.mucDat} %` : "Luyện tập không chấm đạt" },
+          ] : [{ nhan: "Bộ đề", giaTri: <span className="text-amber-700">Chưa chọn. Chọn bộ đề ở thanh phía trên.</span> }]}
+          ghiChu={cheDo === "thi"
+            ? "Thi: có đồng hồ, chưa cho biết đúng sai, hết giờ tự nộp. Kết quả được lưu; người có mã PIN xem ở Biên soạn → Sát hạch → Lý thuyết."
+            : "Luyện tập: chọn phương án là biết ngay đúng sai, không lưu kết quả."}
+          canhBao={bd && bd.tongCau === 0 ? <p className="text-[13px] text-amber-700">Bộ đề {bd.ten} chưa có câu hỏi.</p> : undefined} />
       )}
 
       {de && kq && <KetQuaView kq={kq} luyen={de.cheDo === "luyen"} onLai={() => { setDe(null); setKq(null) }} />}

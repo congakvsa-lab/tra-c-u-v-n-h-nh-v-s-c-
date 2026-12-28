@@ -10,11 +10,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import { ThiLyThuyet } from "./ThiLyThuyet"
+import { ChonHinhThuc, PhieuDuThi, type HinhThuc } from "./PhieuDuThi"
 import { ChonKichBan, THONG_TIN_TRONG, type ThongTinNguoi } from "./DienTapPhu"
 import {
   BAO_CAO_TRONG, NHOM_KB, TEN_CAP,
@@ -104,16 +104,13 @@ const tenHD = (kb: KichBan, id: string) => kb.hanhDong.find((h) => h.id === id)?
 /** M9. Sát hạch: cùng màn hình, nhưng bốc đề ngẫu nhiên, che tên kịch bản, không báo đúng sai đến bước 6 */
 /** F138: Sát hạch hai thẻ: Thực hành (diễn tập như cũ) và Lý thuyết (trắc nghiệm, GĐ29). Nhớ thẻ đang mở trên máy này */
 export function SatHach() {
-  const [the, setThe] = useState(() => localStorage.getItem("sat-hach-the") ?? "thuc-hanh")
+  const [the, setThe] = useState<HinhThuc>(() => (localStorage.getItem("sat-hach-the") === "ly-thuyet" ? "ly-thuyet" : "thuc-hanh"))
   return (
-    <Tabs value={the} onValueChange={(v) => { setThe(v); localStorage.setItem("sat-hach-the", v) }} className="gap-4">
-      <TabsList>
-        <TabsTrigger value="thuc-hanh">Thực hành</TabsTrigger>
-        <TabsTrigger value="ly-thuyet">Lý thuyết</TabsTrigger>
-      </TabsList>
-      <TabsContent value="thuc-hanh" forceMount className="data-[state=inactive]:hidden"><ManMoPhong satHach /></TabsContent>
-      <TabsContent value="ly-thuyet" forceMount className="data-[state=inactive]:hidden"><ThiLyThuyet /></TabsContent>
-    </Tabs>
+    <div className="space-y-4">
+      <ChonHinhThuc value={the} onChange={(v) => { setThe(v); localStorage.setItem("sat-hach-the", v) }} />
+      <div className={cn(the !== "thuc-hanh" && "hidden")}><ManMoPhong satHach /></div>
+      <div className={cn(the !== "ly-thuyet" && "hidden")}><ThiLyThuyet /></div>
+    </div>
   )
 }
 export function MoPhong() { return <ManMoPhong /> }
@@ -334,6 +331,9 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
   if (!kho.length) return <Alert><AlertDescription>Chưa có kịch bản nào. Người có mã PIN thêm kịch bản trong Biên soạn.</AlertDescription></Alert>
   if (!nguoiDS.length) return <Alert><AlertDescription>Chưa có nhân viên nào trong danh sách. Người có mã PIN thêm nhân viên trong Biên soạn → Nhân viên.</AlertDescription></Alert>
   const dangLam = !!p && !kq
+  const soKB = (kho ?? []).filter((k) => !nhomBoc || String(k.nhom) === nhomBoc).length
+  const lanSH = Object.values(tt.lanTruoc).filter((x) => x.cap === "sat-hach").sort((a, b) => b.luc.localeCompare(a.luc))[0]
+  const ganNhatTH = lanSH ? { ngay: new Date(lanSH.luc).toLocaleDateString("vi-VN"), diem: `${lanSH.tong} điểm`, dat: lanSH.dat } : null
   const kbXem = p?.kb ?? kb
   const chuan = kbXem?.thoiGianChuan
   const dongHo = bay + (p?.phutKT ?? 0) * 60
@@ -342,7 +342,6 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
 
   return (
     <div className="space-y-4">
-      {satHach && <p className="t-phu font-medium">Bốc ngẫu nhiên một đề trong kho kịch bản, người thi không biết trước sự cố; đúng sai chỉ hiện ở bước 5 (Rút kinh nghiệm)</p>}
       {/* thanh trên cùng */}
       <Card className={cn(VIEN_KHUNG, "py-3")}>
         <CardContent className="flex flex-wrap items-center gap-3 px-4">
@@ -358,7 +357,7 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
               <NativeSelectOption value="">Cả kho kịch bản</NativeSelectOption>
               {([1, 2, 3] as const).map((n) => <NativeSelectOption key={n} value={String(n)}>{NHOM_KB[n]}</NativeSelectOption>)}
             </NativeSelect>
-            {!dangLam && <Button variant={kb && !p ? "outline" : "default"} disabled={!nv || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc đề</Button>}
+            {!dangLam && kb && <Button variant="outline" disabled={!nv || dangBoc} onClick={() => void bocDe()}>{dangBoc ? <Spinner className="size-4" /> : <Shuffle className="size-4" />}Bốc lại</Button>}
           </> : <>
             <div className="inline-flex rounded-md border p-0.5" role="group" aria-label="Cấp">
               {(["hoc", "luyen"] as const).map((c) => (
@@ -384,13 +383,18 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         </CardContent>
       </Card>
 
-      {!nv && <Alert><UserRound className="size-4" /><AlertDescription>Chọn tên của bạn ở ô đầu thanh trên cùng. Kết quả mọi lượt được lưu theo người tập; ứng dụng nhớ tên trên máy này.</AlertDescription></Alert>}
+      {!nv && !satHach && <Alert><UserRound className="size-4" /><AlertDescription>Chọn tên của bạn ở ô đầu thanh trên cùng. Kết quả mọi lượt được lưu theo người tập; ứng dụng nhớ tên trên máy này.</AlertDescription></Alert>}
 
       {!p && !kb && (satHach
-        ? <Card><CardContent className="space-y-2 pt-6 text-[14px]">
-            <p>Chọn người thi và nhóm kịch bản, rồi bấm <b>Bốc đề</b>. Ứng dụng bốc ngẫu nhiên một kịch bản và một nguyên nhân, không cho biết tên. Người thi làm đủ các bước rồi bấm <b>Kết thúc</b>.</p>
-            <p className="text-muted-foreground text-[13px]">Kết quả được lưu lại; người có mã PIN xem ở Biên soạn → Sát hạch.</p>
-          </CardContent></Card>
+        ? <PhieuDuThi nguoi={nguoi} ganNhat={ganNhatTH} coThe={!!nv && soKB > 0} dangBoc={dangBoc} onBoc={() => void bocDe()}
+            deThi={[
+              { nhan: "Kho kịch bản", giaTri: <>{kho?.length ?? 0} kịch bản <span className="text-muted-foreground font-normal">({([1, 2, 3] as const).map((n) => `Nhóm ${n}: ${kho?.filter((k) => k.nhom === n).length ?? 0}`).join(" · ")})</span></> },
+              { nhan: "Bốc từ", giaTri: nhomBoc ? `${NHOM_KB[Number(nhomBoc) as 1 | 2 | 3]} (${soKB} kịch bản)` : "Cả kho" },
+              { nhan: "Cách chấm", giaTri: cd ? `Nguyên nhân ${cd.nguyenNhan} · Xử lý ${cd.hanhDong}` : "—" },
+              { nhan: "Mức đạt", giaTri: cd ? `Từ ${cd.dat} điểm` : "—" },
+            ]}
+            ghiChu="Ứng dụng bốc ngẫu nhiên một kịch bản và một nguyên nhân, không cho biết tên sự cố. Đúng sai chỉ hiện ở bước Rút kinh nghiệm; kết quả được lưu."
+            canhBao={soKB === 0 && kho ? <p className="text-[13px] text-amber-700">Nhóm này chưa có kịch bản. Chọn nhóm khác hoặc Cả kho.</p> : undefined} />
         : <div className="flex justify-center p-6"><Spinner className="size-6" /></div>)}
 
       {(p || kb) && (() => {

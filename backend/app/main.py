@@ -1668,6 +1668,14 @@ def nop_bai_trac_nghiem(bt_id: int, b: NopTNIn, db: Session = Depends(get_db)):
     return _bai_thi_json(bt)
 
 
+@app.get("/api/trac-nghiem/nguoi/{nv_id}")
+def lan_thi_gan_nhat(nv_id: int, db: Session = Depends(get_db)):
+    """Lần thi lý thuyết gần nhất của một người (hiện trên phiếu dự thi), chưa thi thì null"""
+    bt = db.scalars(select(BaiThiLyThuyet).where(BaiThiLyThuyet.nhan_vien_id == nv_id, BaiThiLyThuyet.luc_nop.is_not(None))
+                    .order_by(BaiThiLyThuyet.luc_nop.desc()).limit(1)).first()
+    return _bai_thi_json(bt, False) if bt else None
+
+
 @bs.get("/trac-nghiem")
 def bs_ds_bo_de(db: Session = Depends(get_db)):
     ra = [trac_nghiem.bo_de_json(db, trac_nghiem.bo_de(db, m)) for m in trac_nghiem.BO_DE]

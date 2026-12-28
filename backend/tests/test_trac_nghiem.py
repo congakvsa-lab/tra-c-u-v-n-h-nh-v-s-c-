@@ -193,3 +193,15 @@ def test_bo_de_trong_va_dao_cau(bs):
         a = [c["noiDung"] for c in trac_nghiem.boc(db, bd, random.Random(1))]
         b = [c["noiDung"] for c in trac_nghiem.boc(db, bd, random.Random(2))]
     assert a != b and sorted(a) == sorted(b)  # thứ tự câu luôn đảo
+
+
+def test_lan_thi_gan_nhat(bs):
+    _nhap(bs)
+    nv = _nv()
+    assert bs.get(f"/api/trac-nghiem/nguoi/{nv}").json() is None
+    for chon in ([], [1] * 30):
+        d = bs.post("/api/trac-nghiem/boc-de", json={"boDe": "dhv", "nhanVien": nv, "cheDo": "thi"}).json()
+        bs.post(f"/api/trac-nghiem/nop/{d['id']}", json={"chon": chon})
+    bs.post("/api/trac-nghiem/boc-de", json={"boDe": "dhv", "nhanVien": nv, "cheDo": "thi"})  # chưa nộp: không tính
+    r = bs.get(f"/api/trac-nghiem/nguoi/{nv}").json()
+    assert r["tenBoDe"] == "Điều hành viên" and r["soCau"] == 30 and r["nop"] and "cau" not in r
