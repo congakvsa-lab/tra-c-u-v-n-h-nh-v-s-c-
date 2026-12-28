@@ -614,7 +614,7 @@ function BuocKiemTra({ p, onKT }: { p: Phien; onKT: (id: string) => void }) {
   const da = new Set(p.log.flatMap((x) => (x.loai === "kt" ? [x.muc] : [])))
   return <>
     {!ds.length ? <p className="t-phu">Kịch bản này chưa có mục kiểm tra.</p> : <>
-      <p className="t-phu">Chọn những mục cần kiểm tra để tìm nguyên nhân. Mỗi lần kiểm tra cộng thêm thời gian ghi trên mục; vẫn thao tác được trên sơ đồ.</p>
+      <p className="t-phu">Chọn những mục cần kiểm tra để tìm nguyên nhân.</p>
       <div className="grid gap-2">
         {ds.map((m) => (
           <div key={m.id} className="rounded-lg border bg-white p-2.5">
