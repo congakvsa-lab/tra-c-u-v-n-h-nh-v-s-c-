@@ -1,7 +1,7 @@
 // M7. Diễn tập sự cố 6 bước: Tình trạng → Hiện tượng → Kiểm tra thiết bị → Nguyên nhân → Xử lý sự cố → Rút kinh nghiệm (bỏ xử lý ban đầu, báo cáo sơ bộ, báo cáo kết luận theo người dùng 27/12/2026).
 // Sơ đồ ĐN4, tủ rơ-le, cảnh báo như cũ. Liên động (R11) và chấm điểm (R16) do máy chủ tính; lượt lưu theo người tập (F37).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { ArrowRight, BellOff, BellRing, Check, Dices, Lightbulb, OctagonAlert, Play, Printer, RotateCcw, Search, Shuffle, Square, TriangleAlert, UserRound, X } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUp, BellOff, BellRing, Check, Dices, Lightbulb, OctagonAlert, Play, Printer, RotateCcw, Search, Shuffle, Square, TriangleAlert, UserRound, X } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
@@ -48,6 +48,8 @@ const MAU_MAT_DIEN = "#94a3b8"
 const CAO_KHUNG = "h-[min(clamp(540px,calc(100vh_-_240px),800px),calc(100cqw_*_0.851_+_64px))] @min-[760px]:h-[max(480px,min(clamp(540px,calc(100vh_-_240px),800px),calc((100cqw_-_292px)_*_0.851_+_64px)))] @min-[1080px]:h-[var(--h)]"
 /** tên ngắn cho ô thông số: công suất tổ máy ghi P1, P2 (Q1, Q2) */
 const tenNganTS = (ma: string, ten: string) => { const m = /^H(\d)\.([PQ])$/.exec(ma); return m ? `${m[2]}${m[1]}` : ten }
+/** công suất tổ máy (H1.P, H2.Q…) vẽ trên sơ đồ; thông số khác hiện ở khung Thông số cột trái */
+const laCongSuat = (ma: string) => /^H\d\.[PQ]$/.test(ma)
 const CAC_BUOC = ["Hiện tượng", "Kiểm tra thiết bị", "Xác định nguyên nhân", "Xử lý sự cố", "Rút kinh nghiệm"]
 const LOAI_SU_KIEN: Record<string, { ten: string; mau: string }> = {
   cb: { ten: "Cảnh báo", mau: "bg-red-100 text-red-800" },
@@ -383,6 +385,10 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
         const co = p?.co ?? []
         // ô thông số vẽ giữa sơ đồ; sự cố làm thông số tụt về 0 (ví dụ công suất tổ máy bị cắt): nền vàng nhấp nháy, số đỏ
         const oTS = k.thongSo.map((t) => ({ ma: t.ma, ten: tenNganTS(t.ma, t.ten), tenDu: t.ten, giaTri: so[t.ma] ?? "—", donVi: t.donVi, bao: !!p && so[t.ma] === 0 && (k.banDau.so[t.ma] ?? 0) !== 0 })).sort((m, n) => (n.ma.startsWith("H2") ? 1 : 0) - (m.ma.startsWith("H2") ? 1 : 0)) // H2 bên trái, H1 bên phải như trên sơ đồ
+        const tsKhac = k.thongSo.filter((t) => !laCongSuat(t.ma)).map((t) => {
+          const gt = so[t.ma], goc = k.banDau.so[t.ma]
+          return { ...t, gt, doi: !!p && typeof gt === "number" && typeof goc === "number" && gt !== goc ? (gt > goc ? 1 : -1) : 0 }
+        })
         const coGoiY = !!p && p.cap === "hoc" && ((p.buoc === 3 && !!(p.kb.mucKiemTra ?? []).length) || p.buoc === 5)
         const suKien = p ? [
           ...p.canhBao.map((c) => ({ s: c.s, loai: "cb", text: c.t, viPham: undefined as string | undefined, kqHD: "" })),
@@ -402,8 +408,8 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                   </div>
                 </div>
                 <div className="min-h-0 flex-1 p-2">
-                  {p ? <SoDo className="h-full" thongSo={oTS} tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => kq ? toast.info("Lượt đã kết thúc. Bấm Làm lại để tập tiếp.") : void bamTB(t)} />
-                    : <SoDo className="h-full" thongSo={oTS} tt={k.banDau.tt} mf={mayPhatBanDau(k)} doiLuc={{}} onBam={() => toast.info("Bấm Bắt đầu để thao tác trên sơ đồ")} />}
+                  {p ? <SoDo className="h-full" thongSo={oTS.filter((o) => laCongSuat(o.ma))} tt={p.tt} mf={p.mf} doiLuc={p.doiLuc} onBam={(t) => kq ? toast.info("Lượt đã kết thúc. Bấm Làm lại để tập tiếp.") : void bamTB(t)} />
+                    : <SoDo className="h-full" thongSo={oTS.filter((o) => laCongSuat(o.ma))} tt={k.banDau.tt} mf={mayPhatBanDau(k)} doiLuc={{}} onBam={() => toast.info("Bấm Bắt đầu để thao tác trên sơ đồ")} />}
                 </div>
               </Card>
 
@@ -463,8 +469,22 @@ function ManMoPhong({ satHach = false }: { satHach?: boolean }) {
                 </div>
               </Card>
 
-              {/* trái: cảnh báo, mặt tủ rơ le */}
+              {/* trái: thông số (nếu có), cảnh báo, mặt tủ rơ le */}
               <div className="grid content-start gap-3 [grid-area:trai] @min-[760px]:grid-cols-2 @min-[1080px]:flex @min-[1080px]:h-[var(--h)] @min-[1080px]:flex-col">
+                {tsKhac.length > 0 && <Card className={cn(VIEN_KHUNG, "shrink-0 gap-0 py-0")}>
+                  <div className={DAU_KHUNG}><p className={TEN_KHUNG}>Thông số</p></div>
+                  <div className="max-h-36 divide-y divide-(--khung-vien) overflow-auto bg-(--khung-nen) px-2 py-0.5">
+                    {tsKhac.map((t) => (
+                      <div key={t.ma} title={t.ten} className={cn("flex items-center gap-2 rounded-sm px-1 py-[3px] text-[12px] leading-tight", t.doi && "bg-amber-50")}>
+                        <span className="min-w-0 flex-1 truncate text-[#475569]">{t.ten}</span>
+                        {t.doi > 0 && <ArrowUp className="size-3 shrink-0 text-amber-600" aria-label="tăng" />}
+                        {t.doi < 0 && <ArrowDown className="size-3 shrink-0 text-amber-600" aria-label="giảm" />}
+                        <span className={cn("shrink-0 font-mono font-semibold tabular-nums", t.doi ? "text-red-700" : "text-[#0F172A]")}>{typeof t.gt === "number" ? t.gt.toLocaleString("vi-VN") : "—"}</span>
+                        <span className="w-12 shrink-0 truncate text-[11px] text-[#64748B]">{t.donVi}</span>
+                      </div>
+                    ))}
+                  </div>
+                </Card>}
                 <Card className={cn(VIEN_KHUNG, "gap-0 py-0 @min-[1080px]:min-h-0 @min-[1080px]:flex-1")}>
                   <div className={cn(DAU_KHUNG, "flex items-center justify-between gap-2")}>
                     <p className={cn(TEN_KHUNG, "flex items-center gap-2")}>Cảnh báo{!!canhBao.length && <Badge className="bg-red-100 text-red-800">{canhBao.length}</Badge>}</p>
