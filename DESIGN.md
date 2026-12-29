@@ -45,4 +45,4 @@ Kiểu chữ định nghĩa một chỗ trong `frontend/src/index.css`; trang g�
 - Ngoại lệ có chủ ý: chữ trên sơ đồ và đồ thị rơ le (nhỏ để không đè hình).
 
 - Màu chính (nút chính, thẻ đang chọn, liên kết, viền ô khi bấm): xanh cùng họ logo **#1D5FBF**, khi rê chuột #174C99, nền nhạt #EFF6FF. Nền trang #F1F5F9, nền thẻ trắng, viền thẻ #E2E8F0, viền ô nhập #CBD5E1 (người dùng chọn 22/12/2026).
-- Khung ở màn hình diễn tập (Luyện, Học, Sát hạch): thanh tiêu đề #A9C4E8, chữ #0F295E, viền #8FADD6, nền phụ (ô công suất, mặt tủ rơ le) #F5F8FC; thân khung trắng. Mọi khung cùng một màu; đỏ, xanh lá, vàng chỉ dành cho trạng thái (người dùng yêu cầu 27/12/2026).
+- Khung ở màn hình diễn tập (Luyện, Học, Sát hạch): thanh tiêu đề nền nhạt #EEF3FB, chữ #0F2A5F, kẻ mảnh #D5DFEE bên dưới (đổi 29/12/2026), nền phụ (ô công suất, mặt tủ rơ le) #F5F8FC; thân khung trắng. Mọi khung cùng một màu; đỏ, xanh lá, vàng chỉ dành cho trạng thái (người dùng yêu cầu 27/12/2026).

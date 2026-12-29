@@ -1,4 +1,4 @@
-// Menu ĐÀO TẠO → "Mô phỏng nguyên lý" (mở ra các mục con). Hiện có: Rơ le.
+// Menu ĐÀO TẠO → "Mô phỏng nguyên lý" (mở ra các mục con). Hiện có: Rơ le, Kích từ.
 import { useEffect, useState } from "react"
 import { ChevronRight } from "lucide-react"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
@@ -8,6 +8,7 @@ import { go } from "@/shell/types"
 /** Mục con: thêm mô phỏng mới thì thêm một dòng (id màn hình, tên trên menu) */
 const MUC_CON: { id: string; ten: string }[] = [
   { id: "hoc-ro-le", ten: "Rơ le bảo vệ" },
+  { id: "kich-tu", ten: "Hệ thống kích từ" },
 ]
 
 export function MoPhongLamViecMenu() {

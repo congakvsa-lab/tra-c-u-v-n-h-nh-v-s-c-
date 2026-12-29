@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -227,6 +227,33 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
   - **Cài đặt** mỗi bộ đề: số câu mỗi đề, thời gian (phút), mức đạt (%), ký hiệu phương án (A B C D hoặc 1 2 3 4).
   - **Kết quả thi lý thuyết**: danh sách lượt thi (người, bộ đề, ngày giờ, số câu đúng, %, Đạt / Không đạt), lọc theo bộ đề; bấm một lượt xem lại từng câu. Bài thi chép lại nội dung câu hỏi lúc thi, nên nhập lại bộ đề vẫn xem được bài cũ.
 
+
+### Mô phỏng hệ thống kích từ UNITROL 5000 – đợt 1: lên máy đến không tải (GĐ30, người dùng yêu cầu 29/12/2026)
+
+Chỉ để xem và thao tác trực quan: không chấm điểm, không lưu kết quả người học. Số liệu theo tài liệu Đồng Nai 4 người dùng cung cấp (thông số máy phát, biên bản thí nghiệm hở mạch / ngắn mạch H1 3/2012, ảnh dao động ký khởi động, hướng dẫn vận hành HD-QT-VH4-04-06, ảnh màn hình máy tính trung tâm và bảng LCP).
+
+- F143. Menu ĐÀO TẠO → **Mô phỏng nguyên lý** thêm mục **"Hệ thống kích từ"** dưới "Rơ le bảo vệ". Trang gồm: thanh công cụ (tình huống: **Bình thường** | **Mồi từ thất bại**; nút **Tạm dừng / Tiếp tục**, **Chạy nhanh ×5**, **Làm lại**; đồng hồ thời gian mô phỏng); khung **Máy tính trung tâm**; khung **Mạch kích từ**; khung **Tại tủ kích từ**; **nhật ký sự kiện** dưới khung Tại tủ; hàng dưới là **diễn biến theo thời gian**. Chạy đúng thời gian thật.
+- F144. Khung **Máy tính trung tâm**, giữ đúng tên nhãn tiếng Anh như màn hình H1 OVERVIEW:
+  - **H1 CONTROL**: đèn Standstill, Start ready, NO VOLT, NO LOAD, GEN; nút **Start** (khởi động tổ máy tới không tải) và **Stop**.
+  - **GOVERNOR**: Unit speed (%), Guide vane open degree (%).
+  - **EXCITATION**: Reactive power Q, Q settings với nút ▲▼; đèn PSS on/off, AVR auto, AVR manual, COS-PHI ctrl on, MVar control on, Local mode, A-M Trf ready, Max setpoint, Min setpoint, Channel1 on, Channel2 on; số đo Ur (V), Ir (A). Trước khi hòa lưới, ▲▼ tăng/giảm điểm đặt điện áp; ô nhập Q settings bị khóa kèm ghi chú "dùng khi đã hòa lưới (đợt 2)".
+  - Nút điều khiển từ xa: **FCB ON / OFF**, **EXC ON / OFF**, **AUTO / MANUAL**, **Channel 1 / 2**. Chỉ làm được khi tủ đang ở REMOTE.
+- F145. Khung **Mạch kích từ** (vẽ theo sơ đồ khối hệ thống kích từ ĐN4): thanh cái đầu cực → máy biến áp kích từ **TE1** (15,75/0,7 kV) → hai cầu chỉnh lưu kênh 1, kênh 2 → máy cắt kích từ **FCB (Q02)** → cuộn rotor; nhánh **mồi từ** (Q13, nguồn ắc quy) nối vào rotor; bộ phóng điện quá áp (crowbar F02). Đường đang có dòng tô màu và có mũi tên chạy theo chiều dòng: lúc mồi từ thì chỉ nhánh mồi từ sáng; trên 30 % thì nhánh mồi từ tắt, nhánh TE1 → cầu chỉnh lưu sáng (tự nuôi). Bên cạnh có **đồ thị đặc tính không tải** (điện áp đầu cực theo dòng kích từ, các điểm của biên bản thí nghiệm) với **chấm làm việc** chạy theo thời gian; vùng 0–30 % tô nhạt và ghi "vùng mồi từ".
+- F146. Khung **Tại tủ kích từ**: bảng **LCP** giống ảnh tủ ĐN4: màn hình 8 dòng; hàng phím màn hình (reset lỗi, xem lỗi ⚠, [123] 8 giá trị số, ▬ 4 giá trị có thanh 0–100 %, chọn dòng, ↑ ↓, ⇈ ⇊, in – phím in chỉ có hình, không làm gì); 16 phím có đèn: EXC.CH.SELECT, EXC.CH.OFF, EXC.ON, EXC.OFF, CHANNEL ON, OTH.CH.ON, AUTO, MANUAL, Cos.Cont.ON, Cos.Cont.OFF, RAISE, LOWER, LOCAL CONTR., REMOTE CONTR., LAMP TEST, RELEASE. 8 giá trị theo hướng dẫn: điện áp máy phát (kV), dòng máy phát (A), dòng kích từ (A), áp kích từ (V), P (MW), Q (MVAr), tần số (Hz), điểm đặt AVR (%). Cạnh LCP có **công tắc FCB** (đóng / cắt tại chỗ, chỉ làm được khi ở LOCAL). LOCAL / REMOTE quyết định nơi được điều khiển: bấm ở nơi không có quyền thì không thực hiện, nhật ký ghi "Không đúng quyền điều khiển (đang ở LOCAL/REMOTE)". Cos.Cont.ON/OFF ở đợt 1 chỉ ghi nhật ký "chỉ có tác dụng khi đã hòa lưới".
+- F147. **Trình tự lên máy** theo hướng dẫn mục 5.5:
+  - Điều kiện cho EXC ON: tốc độ ≥ 95 %, máy cắt 901 mở, không còn lỗi chưa xóa, FCB đã đóng. Thiếu điều kiện nào thì không thực hiện và nhật ký ghi rõ điều kiện đó.
+  - **REMOTE, AUTO**: bấm Start ở máy tính trung tâm → cánh hướng mở 25 % rồi về 11,8 %, tốc độ lên định mức sau khoảng 33 s; tới 95 % tốc độ, tủ **tự** đóng FCB và EXC ON (theo chương trình chạy máy).
+  - **LOCAL**: tuabin lên tốc độ (Start ở máy tính trung tâm vẫn được); người học tự làm: AUTO hoặc MANUAL → chọn kênh → đóng FCB bằng công tắc → EXC.ON.
+  - **Mồi từ**: dòng kích từ lên nhanh (khoảng 1–2 s) tới khi điện áp đầu cực đạt 30 % thì **ngắt mồi từ**, cầu chỉnh lưu tự nuôi; **khởi động mềm** đưa điểm đặt lên 100 % (5 s cho 100 %). Ở không tải định mức: 15,75 kV, dòng kích từ khoảng 785 A, áp kích từ khoảng 141 V, đèn NO LOAD sáng.
+- F148. **Điều chỉnh khi không tải**:
+  - AUTO (giữ điện áp): RAISE / LOWER (hoặc ▲▼ ở máy tính trung tâm) đổi điểm đặt 1 % mỗi lần bấm, trong giới hạn 90–110 %; chạm giới hạn thì sáng đèn Max setpoint / Min setpoint và không đổi nữa.
+  - MANUAL (giữ dòng kích từ): RAISE / LOWER đổi điểm đặt dòng 1 % dòng kích từ không tải (7,85 A) mỗi lần bấm, giới hạn tương ứng 90–110 % điện áp.
+  - Chuyển AUTO ↔ MANUAL không giật: kênh đang không dùng luôn bám theo kênh đang dùng (đèn A-M Trf ready sáng khi đã bám xong).
+  - Điện áp đầu cực luôn lấy theo đặc tính không tải thí nghiệm, nên người học thấy đoạn cong do bão hòa: từ 100 % lên 105 % cần thêm khoảng 80 A, từ 105 % lên 110 % cần thêm khoảng 77 A, trong khi từ 50 % lên 55 % chỉ cần khoảng 35 A.
+- F149. **Dừng kích từ**: EXC OFF (hoặc Stop ở máy tính trung tâm) → cầu chỉnh lưu đảo chiều để dập từ nhanh, dòng kích từ về 0, rồi FCB mở; điện áp đầu cực còn lại **điện áp dư** khoảng 0,6 % (khoảng 0,1 kV). Stop ở máy tính trung tâm còn đưa cánh hướng về 0 và tốc độ giảm dần.
+- F150. Tình huống **Mồi từ thất bại** (nguồn mồi từ Q13 bị mở): EXC.ON → dòng kích từ không lên, điện áp chỉ còn điện áp dư; sau **10 s** chưa đạt 30 % thì báo lỗi **28 – Mồi từ thất bại (FIELD FLASH FAILT)**, cắt kích từ, FCB mở; đèn lỗi trên LCP nhấp nháy, phím ⚠ hiện lỗi 28 ở dòng 1. Người học đóng Q13 trên khung Mạch kích từ, bấm reset (giữ hơn 1 s để xóa cả lỗi trong bộ xử lý như hướng dẫn) rồi lên máy lại được.
+- F151. Biên soạn → **Kích từ** (cần PIN, giống Biên soạn → Rơ le): sửa được các giá trị giả định và số liệu: các điểm đặc tính không tải, điện trở cuộn kích từ, hằng số thời gian cuộn kích từ, ngưỡng và thời gian mồi từ, thời gian khởi động mềm, giới hạn điểm đặt, bước tăng giảm, điện áp dư; nút **Khôi phục giá trị gốc**.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -302,6 +329,7 @@ Cùng trang Mô phỏng nguyên lý → Rơ le bảo vệ, nút **59** (trang ri
 | Bộ đề trắc nghiệm (GĐ29) | Mã (Trưởng ca, Điều hành viên); số câu mỗi đề; thời gian (phút); mức đạt (%); ký hiệu phương án; tên file và ngày nhập gần nhất; file gốc | Có | Mặc định mỗi bộ: 50 câu, 20 phút, đạt 80 % |
 | Câu hỏi trắc nghiệm (GĐ29) | Bộ đề; STT trong file; chuyên môn; bậc (chỉ tham khảo); nội dung; các phương án (2–12); số thứ tự phương án đúng; được trộn hay không; độ khó | Có | Nhập lại file thì thay toàn bộ câu của bộ đề đó |
 | Bài thi lý thuyết (GĐ29) | Người thi (chép họ tên, chức danh); bộ đề; giờ bắt đầu, giờ nộp; số câu, số câu đúng, %, đạt hay không; từng câu (chép nội dung, phương án theo thứ tự đã hiện, phương án đúng, phương án đã chọn) | Có | Chỉ lượt **Thi** mới lưu; Luyện tập không lưu |
+| Thông số kích từ (GĐ30) | Đặc tính không tải H1 (3/2012, khi tăng): 0 % ↔ 0 A (dư 0,6 %), 10 % 68 A, 20 % 137 A, 30 % 202 A, 40 % 270 A, 50 % 340 A, 60 % 411 A, 70 % 492 A, 80 % 566 A, 90 % 659 A, 100 % 785 A, 105 % 865 A, 110 % 942 A, 120 % 1186 A, 125 % 1389 A; Uđm 15,75 kV; dòng kích từ không tải 785 A (thiết kế 722 A, chỉ ghi chú); định mức 1430 A / 344 V; trần 2860 A / 688 V; điện trở cuộn kích từ 0,18 Ω (thí nghiệm ngắn mạch: 124 V / 687 A); hằng số thời gian cuộn kích từ 6 s (giả định); mồi từ ngắt ở 30 %, tối đa 10 s; khởi động mềm 5 s cho 100 %; điểm đặt 90–110 %, bước 1 %; TE1 15,75/0,7 kV; nguồn | Có | Biên soạn → Kích từ |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -325,6 +353,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M12. **Học rơ le 87G** (menu ĐÀO TẠO → Mô phỏng nguyên lý → Rơ le, tiêu đề "Bảo vệ so lệch", dưới Sát hạch): giữ đúng bố cục bản xem thử `docs/xem-thu-hoc-role-87g.html`: trên cùng thanh chọn bảo vệ và đơn vị; dải diễn biến thời gian (chỉ hiện khi có sự cố); cột trái giữ cố định khi cuộn: sơ đồ một sợi, "Chọn điểm sự cố" (5 dòng gọn, mỗi dòng có nhãn màu các bảo vệ sẽ cắt), thanh mức dòng, Xóa; cột phải các thẻ F42, dưới đồ thị Đặc tính là khung "Tạo điểm làm việc" (chuyển giữa Sự cố trên sơ đồ / Bơm dòng thử) và khung "Trị số chỉnh định" mặc định đóng (lưới 3 cột, đơn vị trong ô, độ dốc ghi %, ô đã sửa có chấm vàng); dưới cùng nhật ký sự kiện. Màu, chữ theo DESIGN.md; nằm trong khung chung của ứng dụng. (GĐ15) Chọn 21 thì cùng bố cục: thẻ Đặc tính là mặt phẳng R–X, khung "Tạo điểm làm việc" là bơm dòng, áp, góc kiểu hợp bộ thí nghiệm có sáu nút điểm biên bản và thanh đếm thời gian; thẻ Véc tơ và Thứ tự nghịch ẩn.
 - M13. **Sát hạch → Lý thuyết** (GĐ29): thanh công cụ một hàng giống thẻ Thực hành (người thi, bộ đề, Luyện tập | Thi, Bốc đề). Khi làm bài: bên trái (trên điện thoại là trên cùng) khung câu hỏi với số câu, nội dung, các phương án dạng nút lớn, nút Câu trước / Đánh dấu xem lại / Câu sau; bên phải (trên điện thoại là dưới) đồng hồ (chế độ Thi), lưới số câu và nút Nộp bài. Nộp xong hiện khung kết quả và danh sách câu sai.
 
+- M14. **Hệ thống kích từ** (GĐ30, menu ĐÀO TẠO → Mô phỏng nguyên lý → Hệ thống kích từ): thanh công cụ một hàng trên cùng. Màn hình rộng: ba cột — trái **Máy tính trung tâm**, giữa **Mạch kích từ** (sơ đồ trên, đồ thị đặc tính không tải dưới), phải **Tại tủ kích từ** (LCP và công tắc FCB) và bên dưới là **nhật ký sự kiện** (giờ mô phỏng, nơi thao tác: Trung tâm / Tủ / Tự động, nội dung; thao tác bị từ chối ghi chữ đỏ); hàng dưới trải hết chiều ngang: **diễn biến theo thời gian** gồm hai đồ thị cạnh nhau (tốc độ % và điện áp đầu cực %; dòng kích từ A và áp kích từ V). Khung dùng cùng màu khung của màn hình diễn tập. Màn hình hẹp: các khung xếp chồng theo thứ tự trên.
 ## Quy tắc kiểm tra
 - R1 (`khong_co_nguon`). Một dòng do AI soạn mà đoạn nguyên văn của nó không tìm thấy trong chữ của các trang được trích (so sánh bỏ qua khoảng trắng, xuống dòng và tiêu đề trang) thì đánh dấu **"Không thấy trong bản gốc"**.
 - R2 (`so_lieu_la`). Một con số, đơn vị hoặc mã thiết bị trong bản nháp (ví dụ 4,7 MPa, 55oC, 01D63-03, 87G) không có trong chữ của điều đó ở bản gốc thì đánh dấu **"Số liệu không khớp bản gốc"**.
@@ -382,6 +411,10 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ17) Sự cố ⑦: trong lúc sự cố coi công suất điện bằng 0 và tổng trở rơ le thấy = T1 + 0,06 (đường dây, giả định); có lực cản giả định (hệ số 6) cho dao động tắt dần sau 2–3 lần vào vùng khởi động; mô phỏng dừng khi điểm đã trở về hơn 1,2 s.
 - (GĐ21) Tình huống ⑪: dạng dao động lưới dựng theo hình nguyên lý của hãng là minh họa (chưa có số liệu dao động lưới thực tế). AVR đáp ứng tốt: giả định giảm kích từ tới 40 % với hằng số thời gian 0,4 s; AVR không tốt: kích từ giữ nguyên 995,7 A. Áp đầu cực tính gần đúng theo tỉ lệ điện kháng T1 / máy phát từ thử ngắn mạch, bỏ qua bão hòa từ.
 
+- (GĐ30) Hằng số thời gian cuộn kích từ khi không tải (T'd0) = 6 s là giả định (lý lịch máy phát không ghi, chưa có biên bản thử bước điện áp); chỉ ảnh hưởng tốc độ điện áp lên / xuống.
+- (GĐ30) Điểm đặt điện áp 90–110 %, mỗi lần bấm 1 %; ở MANUAL giới hạn tương ứng 90–110 % điện áp; điện áp dư 0,6 % (suy từ hướng dẫn: khoảng 4,5 V ở đầu vào bộ chỉnh lưu 700 V). Cần đối chiếu cài đặt thật của tủ.
+- (GĐ30) Nguồn mồi từ dùng trong tình huống thất bại: Q13 (ắc quy). Sơ đồ khối có cả mồi từ xoay chiều (Q03); chưa rõ ĐN4 dùng nguồn nào làm chính.
+- (GĐ30) Điện trở cuộn kích từ lấy 0,18 Ω (thí nghiệm, cuộn còn nguội), nên áp kích từ không tải khoảng 141 V; khi cuộn nóng (0,24 Ω) sẽ khoảng 188 V.
 ## Dùng AI
 - Đầu vào: file PDF quy trình (có lớp chữ), chỉ phần Chương VII và VIII (trang 83–162 của QT-VH-09 lần 4).
 - AI trả về: mỗi điều một sự cố, đủ các mục ở Dữ liệu, kèm đoạn nguyên văn làm nguồn cho từng dòng, số trang, hệ thống, mức, từ khóa gợi ý.
@@ -609,6 +642,14 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C156. (GĐ29) Cài thời gian bộ đề 1 phút, bốc đề Thi, không nộp: hết giờ tự nộp, kết quả được lưu.
 - [x] C157. (GĐ29) Chế độ **Luyện tập**: chọn một phương án sai thì phương án đó tô đỏ, phương án đúng tô xanh ngay; không có đồng hồ; làm xong không có lượt nào được lưu.
 - [x] C158. (GĐ29) Thẻ **Thực hành** vẫn bốc kịch bản và diễn tập như trước. Trên điện thoại (rộng 375) làm bài trắc nghiệm không bị tràn ngang, bấm được phương án và lưới số câu.
+- [ ] C159. (GĐ30) Menu Mô phỏng nguyên lý có "Hệ thống kích từ" dưới "Rơ le bảo vệ"; mở ra thấy thanh công cụ, ba khung Máy tính trung tâm, Mạch kích từ, Tại tủ kích từ, có nhật ký dưới khung Tại tủ và đồ thị diễn biến theo thời gian ở hàng dưới; ban đầu đèn Standstill sáng, tốc độ 0 %, điện áp 0 kV, tủ ở REMOTE, AUTO, kênh 1.
+- [ ] C160. (GĐ30) Tình huống Bình thường, REMOTE: bấm Start → cánh hướng lên 25 % rồi về 11,8 %, tốc độ đạt 100 % sau khoảng 33 s; khi tốc độ qua 95 % nhật ký ghi FCB đóng, EXC ON; nhánh mồi từ sáng rồi tắt khi điện áp đạt 30 %; trong vòng 60 s từ lúc bấm Start: LCP hiện điện áp máy phát 15,75 kV, dòng kích từ khoảng 785 A, áp kích từ khoảng 141 V, điểm đặt 100 %; đèn NO LOAD sáng; chấm làm việc nằm ở điểm 100 % / 785 A trên đồ thị đặc tính.
+- [ ] C161. (GĐ30) Đang không tải, AUTO: bấm ▲ ở máy tính trung tâm 5 lần → điểm đặt 105 %, điện áp khoảng 16,54 kV, dòng kích từ khoảng 865 A. Bấm thêm tới khi điểm đặt 110 %: đèn Max setpoint sáng, bấm thêm không đổi. Bấm RAISE trên LCP lúc này: không đổi, nhật ký ghi "Không đúng quyền điều khiển (đang ở REMOTE)".
+- [ ] C162. (GĐ30) Bấm LOCAL CONTR. trên LCP (đèn LOCAL sáng, đèn Local mode ở máy tính trung tâm sáng); bấm MANUAL: điện áp không giật (lệch dưới 1 %), đèn AVR manual sáng; bấm RAISE 10 lần → dòng kích từ tăng khoảng 78,5 A so với trước. Bấm ▲ ở máy tính trung tâm: không đổi, nhật ký ghi "đang ở LOCAL".
+- [ ] C163. (GĐ30) LOCAL, tuabin đã ở 100 %, kích từ đang tắt: bấm EXC.ON khi FCB còn mở → không thực hiện, nhật ký ghi "FCB chưa đóng". Đóng công tắc FCB rồi EXC.ON → lên 100 % như C160. Làm lại với tốc độ dưới 95 % (Làm lại, bấm LOCAL CONTR., đóng công tắc FCB, bấm Start rồi bấm EXC.ON ngay): không thực hiện, nhật ký ghi "Tốc độ chưa đạt 95 %".
+- [ ] C164. (GĐ30) Đang không tải, bấm EXC.OFF (LOCAL) hoặc EXC OFF (REMOTE): dòng kích từ về 0 trong vòng vài giây, FCB mở, điện áp còn khoảng 0,1 kV (điện áp dư); đèn NO VOLT sáng.
+- [ ] C165. (GĐ30) Tình huống Mồi từ thất bại: Start (REMOTE) → khi EXC ON, dòng kích từ không lên; đúng 10 s sau nhật ký ghi lỗi 28 Mồi từ thất bại, FCB mở; đèn lỗi LCP nhấp nháy, phím ⚠ hiện "28" ở dòng 1. EXC ON lại khi chưa reset: không thực hiện ("còn lỗi chưa xóa"). Đóng Q13, giữ reset hơn 1 s, EXC ON → lên 100 % bình thường.
+- [ ] C166. (GĐ30) Tạm dừng: mọi số và đồ thị đứng yên, bấm Tiếp tục chạy tiếp; Chạy nhanh ×5: tuabin lên tốc độ trong khoảng 7 s đồng hồ thật. Biên soạn → Kích từ (có PIN): đổi điểm 100 % của đặc tính thành 800 A, lưu; trang kích từ lên máy lại thì dòng kích từ không tải khoảng 800 A; Khôi phục giá trị gốc thì về 785 A. Trên điện thoại (rộng 375) các khung xếp chồng, không tràn ngang.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -725,7 +766,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Chức năng: F138, F139, F140, F141, F142
 - Hoàn thành khi: C151, C152, C153, C154, C155, C156, C157, C158
 
+### GĐ30. Mô phỏng hệ thống kích từ – đợt 1: lên máy đến không tải (Đồng Nai 4)
+- Chức năng: F143, F144, F145, F146, F147, F148, F149, F150, F151
+- Hoàn thành khi: C159, C160, C161, C162, C163, C164, C165, C166
+
 ## Để sau
+- (GĐ30) Kích từ các đợt sau: đợt 2 hòa lưới và điều khiển Q (đặt Q từ máy tính trung tâm, biểu đồ P–Q của hãng, Xd ≈ 1,0); đợt 3 các bộ giới hạn (dòng kích từ max, dòng stator, thiếu kích từ, kích từ min, V/Hz – cần trị số cài 1301–1307, 1401–1406, 1501–1508, 1911–1913); đợt 4 PSS (cần biên bản thử PSS, trị số 2002–2024); đợt 5 sự cố (chuyển kênh, mất PT, sa thải tải theo dao động ký thí nghiệm).
 - (GĐ29) Thống kê câu hay sai nhất; sửa từng câu trắc nghiệm ngay trên web; câu có hình ảnh; câu nhiều đáp án đúng.
 - Đánh dấu sự cố hay gặp.
 - Ghi nhận các lần sự cố thực tế để rút kinh nghiệm.
