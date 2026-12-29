@@ -89,7 +89,9 @@ export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         {s.mc901 && (
           <>
             <circle cx={x(Q / SB)} cy={y(P / SB)} r="6" fill={mau} stroke="#fff" strokeWidth="2" />
-            <text x={Math.min(x(Q / SB) + 9, W - R - 110)} y={y(P / SB) + 16} className="fill-(--chu) text-[12px] font-semibold">{so(P, 0)} MW · {so(Q, 0)} MVAr</text>
+            {/* số của điểm làm việc ghi ở góc trên bên phải, ngoài vùng vẽ, để không che đường đặc tính */}
+            <circle cx={W - R - 4} cy={TP - 9} r="4" fill={mau} />
+            <text x={W - R - 12} y={TP - 5} textAnchor="end" className="fill-(--chu) text-[12px] font-semibold">{so(P, 0)} MW · {so(Q, 0)} MVAr</text>
           </>
         )}
         {!s.mc901 && <text x={x(0)} y={y(0.5)} textAnchor="middle" className="fill-(--chu-nhat) text-[12px]">Chưa hòa lưới (901 mở)</text>}
