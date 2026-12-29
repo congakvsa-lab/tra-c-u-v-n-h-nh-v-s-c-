@@ -246,7 +246,7 @@ function SoDoMach() {
 
 /** đồ thị đặc tính không tải: điện áp % theo dòng kích từ A; vùng 0–30 % là vùng mồi từ */
 function DoThiDacTinh() {
-  const W = 520, H = 250, L = 44, R = 12, TP = 14, B = 34
+  const W = 350, H = 280, L = 38, R = 20, TP = 16, B = 34
   const x = (a: number) => L + (a / 1400) * (W - L - R)
   const y = (u: number) => TP + (1 - u / 130) * (H - TP - B)
   const d = DAC_TINH.map((p, i) => `${i ? "L" : "M"}${x(p.a).toFixed(1)},${y(p.u).toFixed(1)}`).join(" ")
@@ -338,7 +338,7 @@ function TaiTu() {
 
 /** đồ thị theo thời gian: trên tốc độ % và điện áp %, dưới dòng kích từ A và áp kích từ V */
 function DoThiThoiGian() {
-  const W = 640, H = 150, L = 40, R = 40, TP = 10, B = 22, TMAX = 45
+  const W = 540, H = 150, L = 40, R = 40, TP = 10, B = 22, TMAX = 45
   const x = (t: number) => L + (t / TMAX) * (W - L - R)
   const ds = duongThoiGian(T.t)
   const duong = (k: "toc" | "u" | "ie" | "ue", max: number, y0: number, h: number) =>
@@ -419,20 +419,23 @@ export function KichTu() {
       <div className="@container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @min-[1080px]:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)_minmax(330px,1fr)]">
           <MayTinhTrungTam />
-          <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
-            <div className="p-3"><SoDoMach /></div>
-            <div className="border-t border-(--khung-vien) px-3 pt-2.5 pb-1">
-              <div className="t-muc text-(--khung-chu)">Đặc tính không tải H1 (thí nghiệm 3/2012)</div>
-            </div>
-            <div className="px-3 pb-3"><DoThiDacTinh /></div>
-          </Khung>
+          <div className="flex min-w-0 flex-col gap-3">
+            <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
+              <div className="p-3"><SoDoMach /></div>
+            </Khung>
+            <Khung ten="Diễn biến theo thời gian" className="flex-1">
+              <div className="@container"><DoThiThoiGian /></div>
+            </Khung>
+          </div>
           <div className="flex min-w-0 flex-col gap-3">
             <TaiTu />
-            <Khung ten="Nhật ký sự kiện" className="min-h-0 flex-1"><NhatKy /></Khung>
+            <Khung ten="Đặc tính không tải H1" phu="thí nghiệm 3/2012" className="flex-1">
+              <div className="p-3"><DoThiDacTinh /></div>
+            </Khung>
           </div>
         </div>
       </div>
-      <Khung ten="Diễn biến theo thời gian"><DoThiThoiGian /></Khung>
+      <Khung ten="Nhật ký sự kiện"><NhatKy /></Khung>
     </div>
   )
 }
