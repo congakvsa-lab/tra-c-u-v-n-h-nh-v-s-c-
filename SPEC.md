@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -254,6 +254,19 @@ Chỉ để xem và thao tác trực quan: không chấm điểm, không lưu k�
 - F150. Tình huống **Mồi từ thất bại** (nguồn mồi từ Q13 bị mở): EXC.ON → dòng kích từ không lên, điện áp chỉ còn điện áp dư; sau **10 s** chưa đạt 30 % thì báo lỗi **28 – Mồi từ thất bại (FIELD FLASH FAILT)**, cắt kích từ, FCB mở; đèn lỗi trên LCP nhấp nháy, phím ⚠ hiện lỗi 28 ở dòng 1. Người học đóng Q13 trên khung Mạch kích từ, bấm reset (giữ hơn 1 s để xóa cả lỗi trong bộ xử lý như hướng dẫn) rồi lên máy lại được.
 - F151. Biên soạn → **Kích từ** (cần PIN, giống Biên soạn → Rơ le): sửa được các giá trị giả định và số liệu: các điểm đặc tính không tải, điện trở cuộn kích từ, hằng số thời gian cuộn kích từ, ngưỡng và thời gian mồi từ, thời gian khởi động mềm, giới hạn điểm đặt, bước tăng giảm, điện áp dư; nút **Khôi phục giá trị gốc**.
 
+### Mô phỏng hệ thống kích từ UNITROL 5000 – đợt 2: hòa lưới và điều khiển Q (GĐ31, người dùng yêu cầu 29/12/2026)
+
+Nối tiếp trang Hệ thống kích từ (GĐ30), vẫn chỉ trực quan, không chấm điểm. Lưới 220 kV coi là nguồn vô cùng lớn nối qua máy biến áp T1 (0,13) và lưới tương đương (0,05), tổng 0,18 đơn vị tương đối trên 200 MVA.
+
+- F152. Ô lệnh **GEN** ở H1 CONTROL mở khóa: đang không tải (NO LOAD, AUTO, REMOTE) bấm GEN → **bộ hòa đồng bộ tự động** chạy: chỉnh điểm đặt AVR cho điện áp đầu cực khớp áp lưới (quy về phía 15,75 kV), chỉnh tốc độ qua bộ điều tốc cho tần số máy phát cao hơn lưới 0,1 Hz; khi lệch áp ≤ 2 %, lệch tần số ≤ 0,2 Hz và góc lệch về gần 0° (đóng trước theo thời gian đóng máy cắt) thì **đóng 901**, đèn GEN sáng, máy phát chuyển màu phát điện. Nhật ký ghi từng bước (bắt đầu hòa, khớp áp, khớp tần số, đóng 901 ở góc …°). Người học chỉ xem. Bấm GEN khi chưa ở không tải hoặc đang LOCAL thì không thực hiện và nhật ký ghi lý do.
+- F153. **Đồng bộ kế**: khi đang hòa hiện khung đồng bộ kế (mặt tròn có kim quay theo góc lệch, quay chậm dần khi tần số khớp), kèm 3 số: lệch áp (%), lệch tần số (Hz), góc (°), và đèn ĐỦ ĐIỀU KIỆN. Sau khi đóng 901 kim đứng ở 0°.
+- F154. Khối **GOVERNOR** thêm **P settings** (MW) với nút ▲▼ (mỗi lần 5 MW, 0–170 MW) và số đo **Active power P**. Chỉ dùng khi 901 đã đóng. P chạy dần về giá trị đặt theo tốc độ tăng/giảm tải **3 MW/s** (giả định, sửa được). Tần số máy phát bằng tần số lưới sau khi hòa.
+- F155. Thanh công cụ thêm thanh kéo **Áp lưới 220 kV**: 210–235 kV, mặc định 220 kV. Khi đã hòa lưới và AVR giữ áp, kéo áp lưới thì **Q tự đổi** (lưới lên → Q giảm, có thể sang nhận Q; lưới xuống → Q tăng), điện áp đầu cực gần như không đổi.
+- F156. **Điều khiển Q khi đã hòa lưới (đợt 2 chỉ có cách ca trực dùng thường xuyên)**: AVR giữ điện áp; nút ▲▼ ở khối EXCITATION (REMOTE) hoặc RAISE / LOWER trên LCP (LOCAL) đổi điểm đặt điện áp 1 % mỗi lần → Q đổi khoảng 11–12 MVAr mỗi bước. Giới hạn điểm đặt vẫn 90–105 %. MANUAL vẫn dùng được (giữ dòng kích từ; khi đó kéo áp lưới thì điện áp đầu cực đổi theo). Ô nhập Q settings, ô lệnh MVar control on, COS-PHI ctrl on và phím Cos.Cont.ON vẫn khóa, ghi chú "đợt sau".
+- F157. **Biểu đồ P–Q** (theo GENERATOR POWER CHART của hãng, trục đơn vị tương đối 200 MVA, hiện kèm MW / MVAr): đường giới hạn công suất tuabin 170 MW, đường phát nóng stator (dòng định mức 7331 A), đường phát nóng rotor (dòng kích từ định mức 1430 A, Q ≈ 0,73 ở P = 0), đường ổn định lý thuyết và **ổn định thực tế dư 10 %**; **chấm làm việc** chạy theo P, Q thật. Ra ngoài đường nào thì chấm đổi đỏ và nhật ký ghi **cảnh báo** (ví dụ "Vượt giới hạn phát nóng rotor: Ie 1542 A > 1430 A"), về lại trong vùng thì ghi "Hết cảnh báo". Chưa có bộ giới hạn tự kéo về (đợt 3).
+- F158. **Tách lưới**: đang phát bấm NO LOAD → bộ điều tốc giảm P về gần 0 (≤ 2 MW), tủ kích từ đưa Q về gần 0 (chỉnh điểm đặt cho áp đầu cực bằng áp lưới), rồi mở 901; tổ máy về không tải, điện áp đầu cực giữ bằng áp lưới lúc tách. Bấm **Standstill** khi đang phát: làm như trên rồi tiếp tục dập từ (FCB vẫn đóng) và dừng tuabin như F149. NO VOLT khi đang phát: không thực hiện, nhật ký ghi "Cần tách lưới trước (NO LOAD)".
+- F159. Hiển thị bổ sung: diễn biến theo thời gian thêm đồ thị **P (MW) và Q (MVAr)**; LCP và máy tính trung tâm hiện dòng máy phát, P, Q, tần số thật; khung đồ thị bên phải có 2 thẻ **Đặc tính không tải** | **Biểu đồ P–Q**, tự chuyển sang P–Q khi đóng 901 và về Đặc tính không tải khi mở 901. Biên soạn → Kích từ thêm: Xd, Xq, điện kháng T1 + lưới, ngưỡng hòa (lệch áp, lệch tần số, thời gian đóng 901), tốc độ tăng/giảm tải, công suất tuabin tối đa, điện áp lưới quy chuẩn.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -331,6 +344,7 @@ Chỉ để xem và thao tác trực quan: không chấm điểm, không lưu k�
 | Bài thi lý thuyết (GĐ29) | Người thi (chép họ tên, chức danh); bộ đề; giờ bắt đầu, giờ nộp; số câu, số câu đúng, %, đạt hay không; từng câu (chép nội dung, phương án theo thứ tự đã hiện, phương án đúng, phương án đã chọn) | Có | Chỉ lượt **Thi** mới lưu; Luyện tập không lưu |
 | Thông số kích từ (GĐ30) | Đặc tính không tải H1 (3/2012, khi tăng): 0 % ↔ 0 A (dư 0,6 %), 10 % 68 A, 20 % 137 A, 30 % 202 A, 40 % 270 A, 50 % 340 A, 60 % 411 A, 70 % 492 A, 80 % 566 A, 90 % 659 A, 100 % 785 A, 105 % 865 A, 110 % 942 A, 120 % 1186 A, 125 % 1389 A; Uđm 15,75 kV; dòng kích từ không tải 785 A (thiết kế 722 A, chỉ ghi chú); định mức 1430 A / 344 V; trần 2860 A / 688 V; điện trở cuộn kích từ 0,18 Ω (thí nghiệm ngắn mạch: 124 V / 687 A); hằng số thời gian cuộn kích từ 6 s (chưa bão hòa, kiểm chứng từ thử bước 5 % năm 2020); mồi từ ngắt ở 30 %, tối đa 10 s; khởi động mềm 8 s; bộ AVR theo phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 (DC GAIN 600, P GAIN 60, HF GAIN 60, TA1–3 5 s, TB1–3 25 ms, giới hạn V/Hz 105 %, UMAX ở tần số định mức 105 %, RAMP TIME REF 60 s; H1 và H2 giống nhau); điểm đặt 90–105 %, bước 1 %, giữ phím chạy dốc 60 s; TE1 15,75/0,7 kV; nguồn | Có | Biên soạn → Kích từ |
 | Thông số cài AVR và PSS (GĐ30, dùng cho các đợt sau) | Phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 (H1 = H2): RAMP TIME1/2 REF A 60 s; TC FOLLOW UP AVR 10 s; TC IMPOSED CTRL A 100 s; Q DROOP 0 %; P DROOP 0 %; REF V/Hz LIM 105 %; REF UMAX fNOM 105 %; REF UMAX 115 %; DELAY V/Hz LIM 0 s; SOFTSTART RAMP 8 s; CEILING FACTOR 821 %; DC GAIN 600; P GAIN 60; HF GAIN 60; TA1–3 5 s; TB1–3 25 ms; PSS2A: KS1 14, KS2 0,5, KS3 1, T1 0,09, T2 0,02, T3 0,29, T4 0,02, T7 4, T8 0,6, T9 0,12, TW1–3 4, TW4 0 s, N 1, M 5, T10 0,46, T11 0,85 s | Có | Biên soạn → Kích từ |
+| Thông số máy phát và lưới cho hòa lưới (GĐ31) | 200 MVA, 170 MW, 15,75 kV, 7331 A; Xd 1,0 (theo tỉ số ngắn mạch thí nghiệm 1,14; lý lịch 0,8606), Xq 0,6147; T1 0,13 + lưới 0,05 đơn vị tương đối; dòng kích từ định mức 1430 A; ngưỡng hòa 2 % / 0,2 Hz; tăng giảm tải 3 MW/s; áp lưới quy chuẩn 220 kV | Có | Sửa trong Biên soạn → Kích từ (cần PIN) |
 
 Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - Theo từng tổ máy: Tuabin và van chính; Ổ trục; Máy phát; Kích từ; Điều tốc và dầu điều tốc; Máy biến áp chính; Máy cắt đầu cực; Bảo vệ và điều khiển; Nước kỹ thuật (làm mát).
@@ -355,6 +369,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M13. **Sát hạch → Lý thuyết** (GĐ29): thanh công cụ một hàng giống thẻ Thực hành (người thi, bộ đề, Luyện tập | Thi, Bốc đề). Khi làm bài: bên trái (trên điện thoại là trên cùng) khung câu hỏi với số câu, nội dung, các phương án dạng nút lớn, nút Câu trước / Đánh dấu xem lại / Câu sau; bên phải (trên điện thoại là dưới) đồng hồ (chế độ Thi), lưới số câu và nút Nộp bài. Nộp xong hiện khung kết quả và danh sách câu sai.
 
 - M14. **Hệ thống kích từ** (GĐ30, menu ĐÀO TẠO → Mô phỏng nguyên lý → Hệ thống kích từ): thanh công cụ một hàng trên cùng. Màn hình rộng: ba cột — trái **Máy tính trung tâm**; giữa **Mạch kích từ** (sơ đồ) và ngay dưới là **diễn biến theo thời gian** gồm hai đồ thị xếp chồng (tốc độ % và điện áp đầu cực %; dòng kích từ A và áp kích từ V); phải **Tại tủ kích từ** (LCP) và dưới là **đặc tính không tải** (chấm làm việc chạy theo thời gian). Hàng dưới trải hết chiều ngang: **nhật ký sự kiện** (giờ mô phỏng, nơi thao tác: Trung tâm / Tủ / Tự động, nội dung; thao tác bị từ chối ghi chữ đỏ). Các đồ thị nằm ngay trong màn hình đầu, không phải kéo trang mới thấy; sơ đồ thu vừa chiều cao bảng LCP để mép trên khung diễn biến và khung đặc tính thẳng hàng. Khung dùng cùng màu khung của màn hình diễn tập. Màn hình hẹp: các khung xếp chồng theo thứ tự trên.
+  - (GĐ31) Thanh công cụ thêm thanh kéo Áp lưới 220 kV; khối GOVERNOR thêm P settings ▲▼ và Active power P; khung đồng bộ kế hiện trong khung Máy tính trung tâm dưới H1 CONTROL khi đang hòa; khung đồ thị bên phải có 2 thẻ Đặc tính không tải | Biểu đồ P–Q; diễn biến thêm đồ thị P, Q.
 ## Quy tắc kiểm tra
 - R1 (`khong_co_nguon`). Một dòng do AI soạn mà đoạn nguyên văn của nó không tìm thấy trong chữ của các trang được trích (so sánh bỏ qua khoảng trắng, xuống dòng và tiêu đề trang) thì đánh dấu **"Không thấy trong bản gốc"**.
 - R2 (`so_lieu_la`). Một con số, đơn vị hoặc mã thiết bị trong bản nháp (ví dụ 4,7 MPa, 55oC, 01D63-03, 87G) không có trong chữ của điều đó ở bản gốc thì đánh dấu **"Số liệu không khớp bản gốc"**.
@@ -415,6 +430,10 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ30) Hằng số thời gian cuộn kích từ khi không tải (T'd0) lấy 6 s (giá trị chưa bão hòa). Lý lịch không ghi; tính từ thử bước −5 % khi không tải (báo cáo 12/2020, H1, hình 2): ở khoảng 95 % điện áp đo được 3,4–3,7 s, quy về chưa bão hòa theo độ dốc đặc tính không tải được khoảng 6–6,7 s. Mô phỏng tính theo từ thông nên gần điện áp định mức tự ngắn lại như thực đo. Có số của nhà chế tạo thì sửa trong Biên soạn → Kích từ.
 - (GĐ30) Điện trở cuộn kích từ lấy 0,18 Ω (thí nghiệm, cuộn còn nguội), nên áp kích từ không tải khoảng 141 V; khi cuộn nóng (0,24 Ω) sẽ khoảng 188 V.
 - (GĐ30) Giữ RAISE / LOWER trên LCP: hiểu RAMP TIME REF 60 s là thời gian chạy hết dải 90–105 % (khoảng 0,25 %/s); giới hạn dưới 90 % theo mặc định của hãng (phụ lục không ghi). Sửa được trong Biên soạn → Kích từ.
+- (GĐ31) Dòng kích từ khi phát tính theo sức điện động: Ie = Ie không tải ở điện áp đầu cực + 881 A cho mỗi đơn vị sức điện động vượt điện áp đầu cực (chỉnh để điểm định mức 170 MW, cos φ 0,85 ra đúng 1430 A). Sửa được hệ số trong Biên soạn.
+- (GĐ31) Điện áp lưới quy về 15,75 kV theo tỉ số 220/15,75 kV (chưa có nấc phân áp thật của T1). Nếu T1 là 242/15,75 kV thì áp lưới 230 kV chỉ là 0,95 đơn vị tương đối; sửa được "áp lưới quy chuẩn".
+- (GĐ31) Ngưỡng hòa (lệch áp 2 %, lệch tần số 0,2 Hz, đích trượt +0,1 Hz, thời gian đóng 901 trước góc 0 là 0,1 s) và tốc độ tăng giảm tải 3 MW/s là giả định, chưa có trị số cài bộ hòa và bộ điều tốc.
+- (GĐ31) Điện kháng lưới tương đương 0,05 là giả định; nó quyết định Q đổi bao nhiêu khi đổi 1 % điểm đặt (0,18 tổng → khoảng 11 MVAr / 1 %).
 ## Dùng AI
 - Đầu vào: file PDF quy trình (có lớp chữ), chỉ phần Chương VII và VIII (trang 83–162 của QT-VH-09 lần 4).
 - AI trả về: mỗi điều một sự cố, đủ các mục ở Dữ liệu, kèm đoạn nguyên văn làm nguồn cho từng dòng, số trang, hệ thống, mức, từ khóa gợi ý.
@@ -651,6 +670,14 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C164. (GĐ30) Đang không tải, bấm EXC.OFF (LOCAL) hoặc ô lệnh NO VOLT (REMOTE): dòng kích từ về 0 trong vòng vài giây, FCB vẫn đóng, điện áp còn khoảng 0,1 kV (điện áp dư); đèn NO VOLT sáng.
 - [x] C165. (GĐ30) Tình huống Mồi từ thất bại: lệnh NO LOAD (REMOTE) → khi EXC ON, dòng kích từ không lên; đúng 10 s sau nhật ký ghi lỗi 28 Mồi từ thất bại, FCB mở; đèn lỗi LCP nhấp nháy, phím ⚠ hiện "28" ở dòng 1. Bấm lại NO LOAD khi chưa reset: kích từ không lên ("còn lỗi chưa xóa"). Đóng Q13, giữ reset trên LCP hơn 1 s (hoặc ô lệnh Alarm reset), bấm NO LOAD → lên 100 % bình thường.
 - [x] C166. (GĐ30) Tạm dừng: mọi số và đồ thị đứng yên, bấm Tiếp tục chạy tiếp; Chạy nhanh ×5: tuabin lên tốc độ trong khoảng 7 s đồng hồ thật. Biên soạn → Kích từ (có PIN): đổi điểm 100 % của đặc tính thành 800 A, lưu; trang kích từ lên máy lại thì dòng kích từ không tải khoảng 800 A; Khôi phục giá trị gốc thì về 785 A. Trên điện thoại (rộng 375) các khung xếp chồng, không tràn ngang.
+- [ ] C167. (GĐ31) Không tải 15,75 kV, áp lưới 220 kV, REMOTE AUTO: bấm GEN → khung đồng bộ kế hiện, kim quay chậm (khoảng 1 vòng / 10 s), đèn ĐỦ ĐIỀU KIỆN sáng khi lệch áp ≤ 2 % và lệch tần số ≤ 0,2 Hz; 901 đóng khi góc gần 0°, nhật ký ghi "Đóng 901 ở góc …°"; ngay sau hòa P ≈ 0 MW, Q ≈ 0 MVAr, Ie ≈ 785 A.
+- [ ] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự lên khoảng 102,3 % (16,1 kV); sau khi đóng Q ≈ 0 MVAr (không bị nhận khoảng 25 MVAr như khi không khớp áp).
+- [ ] C169. (GĐ31) Đã hòa, 220 kV: P settings ▲ đến 170 MW → P tăng dần khoảng 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q nằm trong vùng (màu xanh).
+- [ ] C170. (GĐ31) Ở 170 MW, 220 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 103 %) → Q khoảng 47 MVAr, Ie khoảng 1230 A; kéo áp lưới lên 230 kV với điểm đặt 100 % → Q khoảng −38 MVAr (nhận Q), Ie khoảng 900 A.
+- [ ] C171. (GĐ31) 170 MW, áp lưới 210 kV, điểm đặt 105 % → Q khoảng 124 MVAr, Ie khoảng 1540 A, dòng máy phát khoảng 7350 A: chấm đỏ, nhật ký ghi cảnh báo phát nóng rotor và phát nóng stator; không có tác động cắt, không tự kéo về.
+- [ ] C172. (GĐ31) 170 MW, áp lưới 235 kV, điểm đặt 90 % → Q khoảng −155 MVAr: chấm đỏ, nhật ký ghi cảnh báo vượt giới hạn ổn định thực tế (và phát nóng stator); đưa điểm đặt lên lại 100 % thì nhật ký ghi "Hết cảnh báo".
+- [ ] C173. (GĐ31) Đang phát 170 MW bấm NO LOAD → P giảm về ≤ 2 MW (khoảng 57 s), Q về gần 0, 901 mở, khung đồ thị về thẻ Đặc tính không tải, tổ máy ở không tải; bấm Standstill khi đang phát → tách lưới như trên, rồi dập từ (FCB vẫn đóng), tuabin dừng. Bấm NO VOLT khi đang phát → không thực hiện, nhật ký ghi "Cần tách lưới trước (NO LOAD)".
+- [ ] C174. (GĐ31) Biên soạn → Kích từ (PIN): đổi tốc độ tăng giảm tải thành 5 MW/s, lưu → trang kích từ từ 0 lên 170 MW mất khoảng 34 s; Khôi phục giá trị gốc về 3 MW/s.
 ## Giai đoạn
 ### GĐ1. Tra cứu và biên soạn tay
 - Chức năng: F1, F2, F3, F4, F5, F6, F7
@@ -771,8 +798,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Chức năng: F143, F144, F145, F146, F147, F148, F149, F150, F151
 - Hoàn thành khi: C159, C160, C161, C162, C163, C164, C165, C166
 
+### GĐ31. Mô phỏng hệ thống kích từ – đợt 2: hòa lưới và điều khiển Q (Đồng Nai 4)
+- Chức năng: F152, F153, F154, F155, F156, F157, F158, F159
+- Hoàn thành khi: C167, C168, C169, C170, C171, C172, C173, C174
+
 ## Để sau
-- (GĐ30) Kích từ các đợt sau: đợt 2 hòa lưới và điều khiển Q (đặt Q từ máy tính trung tâm, biểu đồ P–Q của hãng, Xd ≈ 1,0); đợt 3 các bộ giới hạn (dòng kích từ max, dòng stator, thiếu kích từ, kích từ min, V/Hz – cần trị số cài 1301–1307, 1401–1406, 1501–1508, 1911–1913); đợt 4 PSS (cần biên bản thử PSS, trị số 2002–2024); đợt 5 sự cố (chuyển kênh, mất PT, sa thải tải theo dao động ký thí nghiệm).
+- (GĐ31) Đặt Q trực tiếp (MVar control on, ô Q settings), giữ cos φ (COS-PHI ctrl on, Cos.Cont.ON); hòa lưới bằng tay. (GĐ30) Kích từ các đợt sau: đợt 3 các bộ giới hạn (dòng kích từ max, dòng stator, thiếu kích từ, kích từ min, V/Hz – cần trị số cài 1301–1307, 1401–1406, 1501–1508, 1911–1913); đợt 4 PSS (cần biên bản thử PSS, trị số 2002–2024); đợt 5 sự cố (chuyển kênh, mất PT, sa thải tải theo dao động ký thí nghiệm).
 - (GĐ29) Thống kê câu hay sai nhất; sửa từng câu trắc nghiệm ngay trên web; câu có hình ảnh; câu nhiều đáp án đúng.
 - Đánh dấu sự cố hay gặp.
 - Ghi nhận các lần sự cố thực tế để rút kinh nghiệm.
