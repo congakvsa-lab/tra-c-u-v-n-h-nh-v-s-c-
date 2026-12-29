@@ -460,7 +460,7 @@ function BangLCP({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; ts: TriS
       <div className="mt-3 grid grid-cols-8 gap-1.5">
         {phim.map(([t, sang]) => (
           <button key={t} onClick={() => bam(t)} onPointerDown={() => nhan(t)}
-            className="relative h-12 overflow-hidden whitespace-pre-line rounded border border-[#b9bdb4] bg-[#e7e9e2] px-0 pt-2 text-[7.5px] font-semibold leading-[9px] tracking-tighter text-[#2f3437] hover:bg-white active:bg-[#cfd3c8]">
+            className="relative flex aspect-square max-h-12 items-center justify-center overflow-hidden whitespace-pre-line rounded border border-[#b9bdb4] bg-[#e7e9e2] px-0 pt-1 text-[7.5px] font-semibold leading-[9px] tracking-tighter text-[#2f3437] hover:bg-white active:bg-[#cfd3c8]">
             {t}
             <span className={cn("absolute right-1 top-0.5 size-1.5 rounded-full", sang || thuDen ? "bg-amber-400 shadow-[0_0_4px_#fbbf24]" : "bg-slate-400")} />
           </button>
@@ -632,7 +632,7 @@ export function KichTu() {
             <div className="flex flex-1 items-center justify-center p-2"><SoDoMach s={s} lam={lam} noLoad={d.noLoad} /></div>
           </Khung>
           <Khung ten="Tại tủ kích từ" phu="Bảng LCP">
-            <div className="p-3"><BangLCP s={s} d={d} lam={lam} ts={ts} /></div>
+            <div className="flex flex-1 flex-col justify-center p-3"><BangLCP s={s} d={d} lam={lam} ts={ts} /></div>
           </Khung>
           <Khung ten="Diễn biến theo thời gian">
             <div className="@container"><DoThiThoiGian s={s} ts={ts} /></div>
