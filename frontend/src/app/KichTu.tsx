@@ -214,7 +214,6 @@ function SoDoMach() {
       <MayCat x={434} y={232} mo={!T.fcb} ngang />
       <line x1="447" y1="232" x2="452" y2="232" stroke={cDC} strokeWidth="2" />
       <text x="416" y="208" className={chu}>Q02 (FCB)</text>
-      <text x="434" y="254" textAnchor="middle" className="fill-[#1D5FBF] text-[11.5px]">bấm để đóng/cắt</text>
       <line x1="452" y1="232" x2="526" y2="232" stroke={cDC} strokeWidth="2" />
       <line x1="526" y1="232" x2="526" y2="402" stroke={cDC} strokeWidth="2" />
       {/* bộ phóng điện F02 (thyristor T1 song song ngược) rẽ từ mạch kích từ, dưới là R02 để hở */}
