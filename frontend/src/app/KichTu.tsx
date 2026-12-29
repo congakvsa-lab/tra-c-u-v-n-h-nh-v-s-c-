@@ -130,6 +130,14 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
           <OSo ten="Ir" gt={so(s.ie, 0)} dv="A" />
         </div>
       </KhoiCon>
+      <KhoiCon ten="GENERATOR">
+        <div className="grid grid-cols-2 gap-2">
+          <OSo ten="U" gt={so((ts.uDm * s.u) / 100, 2)} dv="kV" />
+          <OSo ten="I" gt={so(s.mc901 ? s.iMF : 0, 0)} dv="A" />
+          <OSo ten="f" gt={so((50 * s.toc) / 100, 2)} dv="Hz" />
+          <OSo ten="cos φ" gt={s.mc901 && Math.hypot(s.pe, s.q) > 1 ? so(s.pe / Math.hypot(s.pe, s.q), 2) : "–"} dv="" />
+        </div>
+      </KhoiCon>
     </Khung>
   )
 }
