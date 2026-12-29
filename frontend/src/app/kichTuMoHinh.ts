@@ -5,7 +5,8 @@
 // - Mồi từ: nguồn ắc quy qua Q13 đẩy dòng lên tới khi áp đạt ngưỡng (30 %), sau đó cầu chỉnh lưu tự nuôi từ đầu cực
 //   (áp trần tỉ lệ điện áp đầu cực), khởi động mềm đưa điểm đặt lên dần.
 // - AVR (AUTO) giữ điện áp, MANUAL giữ dòng kích từ; kênh không dùng luôn bám theo nên chuyển không giật.
-// - Dập từ: cầu đảo chiều (áp âm) kéo dòng về gần 0 rồi mở FCB, phần còn lại xả qua F02 / R02.
+// - Dập từ khi dừng bình thường: cầu đảo chiều (áp âm) kéo dòng về 0, FCB vẫn đóng. FCB chỉ mở khi sự cố (lỗi 28)
+//   hoặc khi người học tự cắt; cắt FCB lúc còn dòng thì dòng xả qua F02 / R02.
 
 export type TriSoKT = {
   dacTinh: [number, number][]
@@ -328,10 +329,10 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     s.tDap += dt
     uf = -Math.max(tran, 20)
     s.ie = Math.max(0, s.ie + (uf - R * s.ie) / L * dt)
-    if (s.ie < 0.05 * dongKhongTai(ts) || s.tDap > 3) {
-      s.excOn = false; s.dapTu = false; s.fcb = false
-      if (s.ie > 0.5) s.xaF02 = true
-      ghi(s, "Tự động", "Dòng kích từ về 0 – mở FCB")
+    if (s.ie < 0.5) {
+      // dừng bình thường: FCB vẫn đóng (FCB chỉ mở khi sự cố)
+      s.ie = 0; s.excOn = false; s.dapTu = false
+      ghi(s, "Tự động", "Dòng kích từ về 0 – kích từ tắt, FCB vẫn đóng")
     }
   } else if (s.excOn && s.dangMoiTu) {
     s.tMoiTu += dt
