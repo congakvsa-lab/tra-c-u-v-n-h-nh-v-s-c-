@@ -110,7 +110,7 @@ export function DongBoKe({ goc, dU, dF, du }: { goc: number; dU: number; dF: num
     <div className="flex items-center gap-3">
       <svg viewBox="0 0 100 100" className="size-24 shrink-0" role="img" aria-label="Đồng bộ kế">
         <circle cx="50" cy="50" r="44" fill="#fff" stroke="#94a3b8" strokeWidth="2" />
-        <path d="M50 6 A44 44 0 0 1 61 7.4 L50 50 Z M50 6 A44 44 0 0 0 39 7.4 L50 50 Z" fill="#dcfce7" />
+        <path d="M50 50 L28 11.9 A44 44 0 0 1 72 11.9 Z" fill="#dcfce7" />
         {Array.from({ length: 12 }, (_, k) => { const a = (k * 30 * Math.PI) / 180; return <line key={k} x1={50 + 38 * Math.sin(a)} y1={50 - 38 * Math.cos(a)} x2={50 + 44 * Math.sin(a)} y2={50 - 44 * Math.cos(a)} stroke="#94a3b8" /> })}
         <text x="50" y="30" textAnchor="middle" className="fill-(--chu-nhat) text-[8px]">0°</text>
         <text x="80" y="54" textAnchor="middle" className="fill-(--chu-nhat) text-[7px]">nhanh</text>
@@ -119,9 +119,9 @@ export function DongBoKe({ goc, dU, dF, du }: { goc: number; dU: number; dF: num
         <circle cx="50" cy="50" r="3.5" fill="#334155" />
       </svg>
       <div className="min-w-0 flex-1 space-y-1 text-[13px]">
-        <div className="flex justify-between"><span className="text-(--chu-phu)">Lệch áp</span><span className="font-mono tabular-nums">{so(dU)} %</span></div>
-        <div className="flex justify-between"><span className="text-(--chu-phu)">Lệch tần số</span><span className="font-mono tabular-nums">{so(dF, 2)} Hz</span></div>
-        <div className="flex justify-between"><span className="text-(--chu-phu)">Góc</span><span className="font-mono tabular-nums">{so(((goc % 360) + 540) % 360 - 180, 0)}°</span></div>
+        <div className="flex justify-between"><span className="text-(--chu-phu)">Lệch áp</span><span className="font-mono tabular-nums">{so(dU)} % <span className="text-(--chu-nhat)">≤ 10</span></span></div>
+        <div className="flex justify-between"><span className="text-(--chu-phu)">Lệch tần số</span><span className="font-mono tabular-nums">{so(dF, 2)} Hz <span className="text-(--chu-nhat)">≤ 0,25</span></span></div>
+        <div className="flex justify-between"><span className="text-(--chu-phu)">Góc</span><span className="font-mono tabular-nums">{so(((goc % 360) + 540) % 360 - 180, 0)}° <span className="text-(--chu-nhat)">≤ 30</span></span></div>
         <div className="flex items-center gap-2 pt-0.5">
           <span className={cn("size-3 rounded-[2px] border", du ? "border-transparent bg-green-600" : "border-slate-300 bg-slate-100")} />
           <span className={du ? "text-(--chu)" : "text-(--chu-nhat)"}>ĐỦ ĐIỀU KIỆN</span>

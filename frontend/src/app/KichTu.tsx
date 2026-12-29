@@ -92,7 +92,7 @@ function MayTinhTrungTam({ s, d, lam, m }: { s: TrangThaiKT; d: Den; lam: Lam; m
       </KhoiCon>
       {m && (
         <KhoiCon ten="SYNCHRONIZING · đồng bộ kế">
-          <DongBoKe goc={m.goc} dU={m.dU} dF={m.dF} du={Math.abs(m.dU) <= 2 && Math.abs(m.dF) <= 0.2} />
+          <DongBoKe goc={m.goc} dU={m.dU} dF={m.dF} du={Math.abs(m.dU) <= 10 && Math.abs(m.dF) <= 0.25 && Math.abs(((m.goc % 360) + 540) % 360 - 180) <= 30} />
         </KhoiCon>
       )}
       <KhoiCon ten="GOVERNOR">
@@ -109,7 +109,7 @@ function MayTinhTrungTam({ s, d, lam, m }: { s: TrangThaiKT; d: Den; lam: Lam; m
             <button onClick={() => (m ? m.doiSp(-1) : lam({ loai: "tangGiam", huong: -1, noi: "Trung tâm" }))} className="grid h-4 w-7 place-items-center rounded-b border border-t-0 border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Giảm điểm đặt"><ChevronDown className="size-3.5" /></button>
           </div>
         </div>
-        <p className="t-ghichu">{m ? "Đã hòa lưới: ▲▼ đổi điểm đặt điện áp, AVR giữ áp nên Q đổi theo. Ô Q settings dùng ở đợt sau." : "Chưa hòa lưới: ▲▼ tăng/giảm điểm đặt điện áp. Ô Q settings dùng khi đã hòa lưới (đợt 2)."}</p>
+        <p className="t-ghichu">{m ? "Đã hòa lưới: mỗi lần ▲▼ đổi điểm đặt 0,45 % (Q đổi khoảng 5 MVAr), AVR giữ áp. Ô Q settings dùng ở đợt sau." : "Chưa hòa lưới: ▲▼ tăng/giảm điểm đặt điện áp. Ô Q settings dùng khi đã hòa lưới (đợt 2)."}</p>
         <div className="grid grid-cols-[auto_auto] justify-between gap-x-2 gap-y-1.5 pt-1">
           <DenLenh ten="PSS on/off" onClick={() => lam({ loai: "khoa", ten: "PSS on/off" })} khoa="PSS dùng ở đợt 4" />
           <DenVuong ten="Local mode" sang={d.local} />
@@ -504,7 +504,7 @@ export function KichTu() {
   const [nhanh, setNhanh] = useState(1)
   // GĐ31 xem thử
   const [dot2, setDot2] = useState(false)
-  const [apLuoi, setApLuoi] = useState(220)
+  const [apLuoi, setApLuoi] = useState(230)
   const [sp2, setSp2] = useState(100)
   const [pDat, setPDat] = useState(170)
   const [the, setThe] = useState<"dt" | "pq">("dt")
@@ -533,11 +533,11 @@ export function KichTu() {
   const lam = useCallback<Lam>((t) => setS((x) => thaoTac(x, t, tsRef.current)), [])
   const lamLai = (th: TinhHuong = tinhHuong) => { setS(khoiTao(ts, th)); setDung(false) }
   const d = den(s, ts)
-  const lv = diemLamViec(sp2 / 100, apLuoi / 220, pDat / 200)
+  const lv = diemLamViec(sp2 / 100, apLuoi / 230, pDat / 200)
   const m: Mau2 | undefined = dot2 ? {
-    goc: (s.t * 36) % 360, dU: sp2 - (apLuoi / 220) * 100, dF: 0.1, p: pDat, pDat, q: lv.Q * 200,
+    goc: (s.t * 36) % 360, dU: sp2 - (apLuoi / 230) * 100, dF: 0.1, p: pDat, pDat, q: lv.Q * 200,
     doiP: (x) => setPDat((v) => Math.max(0, Math.min(170, v + x))),
-    doiSp: (x) => setSp2((v) => Math.max(90, Math.min(105, v + x))),
+    doiSp: (x) => setSp2((v) => Math.round(Math.max(90, Math.min(105, v + x * 0.45)) * 100) / 100),
   } : undefined
 
   return (
@@ -561,7 +561,7 @@ export function KichTu() {
         {dot2 && (
           <label className="flex items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 text-[13px]">
             Áp lưới 220 kV
-            <input type="range" min={210} max={235} step={1} value={apLuoi} onChange={(e) => setApLuoi(+e.target.value)} className="w-32 accent-[#1D5FBF]" aria-label="Áp lưới" />
+            <input type="range" min={210} max={245} step={1} value={apLuoi} onChange={(e) => setApLuoi(+e.target.value)} className="w-32 accent-[#1D5FBF]" aria-label="Áp lưới" />
             <span className="w-14 font-mono tabular-nums">{apLuoi} kV</span>
           </label>
         )}
