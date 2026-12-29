@@ -157,7 +157,7 @@
 - [x] Biên soạn → Sát hạch → Lý thuyết: nhập Excel, xem trước, cài đặt, kết quả thi (F142)
 - [x] Dựng, chạy thử và đối chiếu C151–C158 (người dùng thử C151–C158 đạt)
 
-## GĐ30. Mô phỏng hệ thống kích từ UNITROL 5000 – đợt 1: lên máy đến không tải — đang làm
+## GĐ30. Mô phỏng hệ thống kích từ UNITROL 5000 – đợt 1: lên máy đến không tải — xong
 - [x] Lưu trị số cài kích từ (bảng cài đặt, API đọc/ghi, mặc định từ báo cáo 2020) và Biên soạn → Kích từ có PIN (F151)
 - [x] Bộ tính mô phỏng: tuabin lên tốc độ, mồi từ, tự nuôi, khởi động mềm, AVR / MANUAL, dập từ theo đặc tính không tải (F147–F149)
 - [x] Máy tính trung tâm: ô lệnh cạnh đèn, đèn, số đo; quyền LOCAL / REMOTE (F144)
