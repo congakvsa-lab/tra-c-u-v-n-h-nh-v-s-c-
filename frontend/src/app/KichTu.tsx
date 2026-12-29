@@ -133,7 +133,7 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
 
 function trangThaiMach(s: TrangThaiKT) {
   if (s.xaF02) return "Xả dòng kích từ qua F02 / R02"
-  if (s.dapTu) return "Dập từ: cầu chỉnh lưu đảo chiều"
+  if (s.dapTu) return "Dập từ: áp âm, dòng giảm dần (cùng chiều)"
   if (s.dangMoiTu) return s.q13 ? "Mồi từ từ ắc quy (Q13 → A03)" : "Mồi từ: không có nguồn (Q13 đang mở)"
   if (s.excOn) return "Tự nuôi: đầu cực → TE1 → +EG.1"
   return "Kích từ tắt"
@@ -154,6 +154,23 @@ function MayCat({ x, y, mo, ngang, onClick }: { x: number; y: number; mo: boolea
   )
 }
 
+/** mũi tên nhỏ chạy dọc đường dòng điện; nhanh chậm theo độ lớn dòng */
+function MuiTenDong({ d, dai, ie }: { d: string; dai: number; ie: number }) {
+  if (ie < 5) return null
+  const v = Math.round((15 + 55 * Math.min(1, ie / 1430)) / 10) * 10 // px/s, làm tròn để không giật
+  const n = Math.max(3, Math.round(dai / 34))
+  const dur = dai / v
+  return (
+    <g pointerEvents="none">
+      {Array.from({ length: n }, (_, i) => (
+        <path key={`${d}-${v}-${i}`} d="M-4,-3.5 L3,0 L-4,3.5" fill="none" stroke="#b91c1c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <animateMotion path={d} dur={`${dur.toFixed(2)}s`} begin={`${(-(i * dur) / n).toFixed(2)}s`} repeatCount="indefinite" rotate="auto" />
+        </path>
+      ))}
+    </g>
+  )
+}
+
 function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
   const tuNuoi = s.excOn && !s.dangMoiTu
   const cAC = tuNuoi ? DO : XAM // nhánh tự nuôi: rẽ đầu cực → MBA kích từ → cầu chỉnh lưu
@@ -163,6 +180,11 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
   // màu máy phát như trang Rơ le: phát (901 đóng) đỏ nhạt; 901 mở, FCB đóng (không tải có kích từ) vàng nhạt; mất kích từ: trắng
   const mf = s.mc901 ? { nen: "#FBC4C4", vien: DO, chu: "#7F1D1D" } : s.fcb && s.excOn ? { nen: "#F6D77A", vien: "#C9A227", chu: "#7A5C00" } : { nen: "#fff", vien: XAM, chu: "#475569" }
   const cF02 = s.xaF02 ? DO : XAM // FCB mở khi còn dòng: xả qua F02
+  const cCau = tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều từ cầu tới Q02 (hai cực)
+  const cAm = cDC === DO || s.xaF02 ? DO : XAM // dây − phía rotor
+  // đường dòng một chiều: cầu (+) → Q02 → cuộn rotor → dây (−) → Q02 → cầu; khi xả: rotor → F02 / R02 → rotor
+  const vongChinh = "M268,232 L526,232 L526,402 L84,402 L84,362 L444,362 L444,258 L268,258"
+  const vongXa = "M486,362 L486,232 L526,232 L526,402 L84,402 L84,362 Z"
   const chu = "fill-(--chu) text-[14px] font-semibold"
   const phu = "fill-(--chu-nhat) text-[12.5px]"
   // thyristor: tam giác + vạch, cực điều khiển chéo
@@ -188,7 +210,13 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <text x="22" y="430" className={chu}>G</text>
       {/* cuộn kích từ cạnh máy phát */}
       <path d="M84,372 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
-      <line x1="84" y1="372" x2="84" y2="366" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="372" x2="84" y2="362" stroke={cAm} strokeWidth="2" />
+      {/* dây (−): đầu − cuộn rotor → bộ dập từ → cực − của Q02 → cầu chỉnh lưu */}
+      <line x1="84" y1="362" x2="486" y2="362" stroke={cAm} strokeWidth="2" />
+      <line x1="444" y1="362" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
+      <circle cx="444" cy="362" r="3.5" fill={cAm} />
+      <text x="92" y="358" className="fill-(--chu) text-[13px] font-bold">−</text>
+      <text x="92" y="398" className="fill-(--chu) text-[13px] font-bold">+</text>
       <line x1="84" y1="402" x2="526" y2="402" stroke={cDC} strokeWidth="2" />
       {/* rẽ sang MBA kích từ */}
       <line x1="50" y1="232" x2="100" y2="232" stroke={cAC} strokeWidth="2" />
@@ -199,7 +227,10 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <rect x="182" y="194" width="84" height="76" rx="3" fill="#fff" stroke={tuNuoi ? DO : XAM} strokeWidth="1.6" />
       {[200, 224, 248].map((x) => [thyr(x, 214, tuNuoi ? DO : XAM), thyr(x, 250, tuNuoi ? DO : XAM)])}
       <text x="224" y="188" textAnchor="middle" className={chu}>+EG.1</text>
-      <line x1="266" y1="232" x2="416" y2="232" stroke={tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM} strokeWidth="2" />
+      <line x1="266" y1="232" x2="416" y2="232" stroke={cCau} strokeWidth="2" />
+      <line x1="266" y1="258" x2="421" y2="258" stroke={cCau} strokeWidth="2" />
+      <text x="272" y="226" className="fill-(--chu) text-[13px] font-bold">+</text>
+      <text x="272" y="274" className="fill-(--chu) text-[13px] font-bold">−</text>
       {/* tủ mồi từ A03 */}
       <rect x="300" y="132.7" width="108" height="76.2" rx="3" fill="none" stroke="#94a3b8" strokeDasharray="4 3" />
       <text x="412" y="139.5" className={chu}>A03</text>
@@ -237,6 +268,10 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <line x1="416" y1="232" x2="421" y2="232" stroke={tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM} strokeWidth="2" />
       <MayCat x={434} y={232} mo={!s.fcb} ngang onClick={() => lam({ loai: "fcb" })} />
       <line x1="447" y1="232" x2="452" y2="232" stroke={cDC} strokeWidth="2" />
+      {/* cực − của Q02 (FCB cắt cả hai cực) */}
+      <MayCat x={434} y={258} mo={!s.fcb} ngang onClick={() => lam({ loai: "fcb" })} />
+      <line x1="434" y1="243" x2="434" y2="247" stroke={s.fcb ? DO : "#16A34A"} strokeWidth="1.4" strokeDasharray="2 1.5" />
+      <line x1="447" y1="258" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
       <text x="416" y="208" className={cn(chu, "cursor-pointer")} onClick={() => lam({ loai: "fcb" })}>Q02 (FCB)</text>
       <line x1="452" y1="232" x2="526" y2="232" stroke={cDC} strokeWidth="2" />
       <line x1="526" y1="232" x2="526" y2="402" stroke={cDC} strokeWidth="2" />
@@ -244,22 +279,25 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <line x1="486" y1="232" x2="486" y2="262" stroke={cF02} strokeWidth="1.6" />
       <rect x="452" y="262" width="62" height="62" rx="3" fill="#fff" stroke={cF02} strokeWidth="1.4" />
       <text x="492" y="257" className={chu}>F02</text>
-      <g stroke={XAM} strokeWidth="1.4" fill="none">
+      <g stroke={cF02} strokeWidth="1.4" fill="none">
         <line x1="486" y1="262" x2="486" y2="274" />
         <line x1="474" y1="274" x2="500" y2="274" />
         <line x1="474" y1="306" x2="500" y2="306" />
         <line x1="486" y1="306" x2="486" y2="324" />
       </g>
-      {thyr(474, 290, XAM)}
-      <g transform="rotate(180 500 290)">{thyr(500, 290, XAM)}</g>
+      {thyr(474, 290, cF02)}
+      <g transform="rotate(180 500 290)">{thyr(500, 290, cF02)}</g>
       <text x="492" y="320" className="fill-(--chu-nhat) text-[11px]">T1</text>
-      <line x1="486" y1="324" x2="486" y2="330" stroke={XAM} strokeWidth="1.6" />
-      <rect x="480" y="330" width="12" height="24" fill="#fff" stroke={XAM} strokeWidth="1.4" />
+      <line x1="486" y1="324" x2="486" y2="330" stroke={cF02} strokeWidth="1.6" />
+      <rect x="480" y="330" width="12" height="24" fill="#fff" stroke={cF02} strokeWidth="1.4" />
       <line x1="476" y1="352" x2="496" y2="332" stroke={XAM} strokeWidth="1.2" />
       <text x="500" y="346" className={phu}>R02</text>
-      <line x1="486" y1="354" x2="486" y2="366" stroke={XAM} strokeWidth="1.6" />
-      <line x1="480" y1="366" x2="492" y2="366" stroke={XAM} strokeWidth="1.6" />
+      <line x1="486" y1="354" x2="486" y2="362" stroke={cF02} strokeWidth="1.6" />
+      <circle cx="486" cy="362" r="3.5" fill={cAm} />
       <circle cx="486" cy="232" r="3.5" fill={cDC} />
+      {/* mũi tên chiều dòng điện */}
+      {s.xaF02 ? <MuiTenDong d={vongXa} dai={1224} ie={s.ie} />
+        : (s.fcb && (s.excOn || s.ie > 0.5)) && <MuiTenDong d={vongChinh} dai={1550} ie={s.ie} />}
       {/* nhãn trạng thái */}
       <rect x="120" y="300" width="250" height="44" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
       <text x="132" y="318" className="fill-(--chu-phu) text-[12px]">Đang:</text>
