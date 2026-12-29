@@ -6,6 +6,7 @@ import { LienDongBienSoan } from "./LienDongBienSoan"
 import { TinHieuBienSoan } from "./TinHieuBienSoan"
 import { KichBanBienSoan } from "./KichBanBienSoan"
 import { RoLeBienSoan } from "./RoLeBienSoan"
+import { KichTuBienSoan } from "./KichTuBienSoan"
 import { NhanVienBienSoan } from "./SatHachBienSoan"
 import { SatHachBS } from "./LyThuyetBienSoan"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -99,6 +100,7 @@ function EditorBody() {
           <TabsTrigger value="nhan-vien">Nhân viên</TabsTrigger>
           <TabsTrigger value="sat-hach">Sát hạch</TabsTrigger>
           <TabsTrigger value="ro-le">Rơ le</TabsTrigger>
+          <TabsTrigger value="kich-tu">Kích từ</TabsTrigger>
         </TabsList>
         <TabsContent value="su-co" className="pt-2"><IncidentsTab /></TabsContent>
         <TabsContent value="tai-lieu" className="pt-2"><DocsTab /></TabsContent>
@@ -109,6 +111,7 @@ function EditorBody() {
         <TabsContent value="nhan-vien" className="pt-2"><NhanVienBienSoan /></TabsContent>
         <TabsContent value="sat-hach" className="pt-2"><SatHachBS /></TabsContent>
         <TabsContent value="ro-le" className="pt-2"><RoLeBienSoan /></TabsContent>
+        <TabsContent value="kich-tu" className="pt-2"><KichTuBienSoan /></TabsContent>
       </Tabs>
     </div>
   )

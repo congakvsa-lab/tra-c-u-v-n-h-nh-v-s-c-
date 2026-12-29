@@ -1,0 +1,132 @@
+// Biên soạn → Kích từ (GĐ30, F151): sửa trị số dùng cho trang Mô phỏng nguyên lý → Hệ thống kích từ.
+import { useCallback, useEffect, useState } from "react"
+import { toast } from "sonner"
+import { Plus, RefreshCw, RotateCcw, Trash2 } from "lucide-react"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
+import { Textarea } from "@/components/ui/textarea"
+import { api } from "./api"
+import type { TriSoKT } from "./kichTuMoHinh"
+
+type SoKT = Exclude<keyof TriSoKT, "dacTinh" | "nguon">
+const O: [SoKT, string, string][] = [
+  ["uDm", "Điện áp định mức máy phát", "kV"],
+  ["rKt", "Điện trở cuộn kích từ", "Ω"],
+  ["td0", "Hằng số thời gian cuộn kích từ khi không tải (T'd0)", "s"],
+  ["moiTuNguong", "Ngắt mồi từ khi điện áp đạt", "%"],
+  ["moiTuToiDa", "Mồi từ tối đa (quá thì báo lỗi 28)", "s"],
+  ["khoiDongMem", "Khởi động mềm (SOFTSTART RAMP)", "s"],
+  ["spMin", "Giới hạn dưới điểm đặt", "%"],
+  ["spMax", "Giới hạn trên điểm đặt (REF UMAX fNOM)", "%"],
+  ["buoc", "Mỗi lần bấm tăng / giảm", "%"],
+  ["docGiu", "Giữ phím: chạy hết dải điểm đặt trong", "s"],
+  ["uDu", "Điện áp dư sau dập từ", "%"],
+  ["tLenToc", "Tuabin từ 0 lên tốc độ định mức", "s"],
+]
+const vn = (x: number) => String(Math.round(x * 10000) / 10000).replace(".", ",")
+type Chu = { so: Record<string, string>; dt: [string, string][]; nguon: string }
+const sangChu = (t: TriSoKT): Chu => ({
+  so: Object.fromEntries(O.map(([k]) => [k, vn(t[k])])),
+  dt: t.dacTinh.map(([u, a]) => [vn(u), vn(a)]),
+  nguon: t.nguon,
+})
+const so = (s: string) => Number(s.trim().replace(",", "."))
+
+export function KichTuBienSoan() {
+  const [goc, setGoc] = useState<TriSoKT | null>(null)
+  const [c, setC] = useState<Chu | null>(null)
+  const [loiTai, setLoiTai] = useState<string | null>(null)
+  const [loi, setLoi] = useState<string | null>(null)
+  const [dang, setDang] = useState(false)
+  const tai = useCallback(() => {
+    setLoiTai(null)
+    api<TriSoKT>("/kich-tu/tri-so").then((t) => { setGoc(t); setC(sangChu(t)) }).catch((e: Error) => setLoiTai(e.message))
+  }, [])
+  useEffect(tai, [tai])
+
+  if (loiTai) return (
+    <Alert variant="destructive"><AlertTitle>Không tải được trị số kích từ</AlertTitle>
+      <AlertDescription className="flex items-center gap-2">{loiTai}<Button size="sm" variant="outline" onClick={tai}><RefreshCw /> Thử lại</Button></AlertDescription></Alert>
+  )
+  if (!goc || !c) return <div className="flex justify-center p-6"><Spinner className="size-6" /></div>
+
+  const doi = sangChu(goc)
+  const coSua = JSON.stringify(c) !== JSON.stringify(doi)
+  const luu = async () => {
+    setLoi(null)
+    const body = {
+      ...Object.fromEntries(O.map(([k]) => [k, so(c.so[k] ?? "")])),
+      dacTinh: c.dt.map(([u, a]) => [so(u), so(a)]),
+      nguon: c.nguon.trim(),
+    }
+    if ([...O.map(([k]) => so(c.so[k] ?? "")), ...body.dacTinh.flat()].some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
+    setDang(true)
+    try {
+      const t = await api<TriSoKT>("/bien-soan/tri-so-kich-tu", { method: "PUT", body })
+      setGoc(t); setC(sangChu(t)); toast.success("Đã lưu trị số kích từ")
+    } catch (e) { setLoi((e as Error).message) } finally { setDang(false) }
+  }
+  const khoiPhuc = async () => {
+    setLoi(null); setDang(true)
+    try {
+      const t = await api<TriSoKT>("/bien-soan/tri-so-kich-tu", { method: "DELETE" })
+      setGoc(t); setC(sangChu(t)); toast.success("Đã khôi phục giá trị gốc")
+    } catch (e) { setLoi((e as Error).message) } finally { setDang(false) }
+  }
+  const datDt = (i: number, j: 0 | 1, v: string) => setC({ ...c, dt: c.dt.map((r, k) => (k === i ? (j ? [r[0], v] : [v, r[1]]) : r)) })
+  const vienDt = (i: number, j: 0 | 1) => (doi.dt[i]?.[j] !== c.dt[i][j] ? " border-blue-500" : "")
+
+  return (
+    <div className="space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle className="t-the">Trị số mô phỏng hệ thống kích từ UNITROL 5000 – Đồng Nai 4, tổ máy H1</CardTitle>
+          <CardDescription>Dùng ở Đào tạo và diễn tập → Mô phỏng nguyên lý → Hệ thống kích từ. Điện áp đầu cực luôn lấy theo đặc tính không tải bên dưới; dòng kích từ không tải là dòng ở điểm 100 %.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid max-w-3xl gap-x-6 gap-y-2 sm:grid-cols-2">
+            {O.map(([k, t, hau]) => (
+              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+                <span>{t}</span>
+                <div className="flex items-center gap-1.5">
+                  <Input value={c.so[k] ?? ""} onChange={(e) => setC({ ...c, so: { ...c.so, [k]: e.target.value } })} inputMode="decimal"
+                    className={"h-8 w-24 text-right" + (c.so[k] !== doi.so[k] ? " border-blue-500" : "")} />
+                  <span className="w-6 text-[12px] text-muted-foreground">{hau}</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          <div className="space-y-2">
+            <div className="t-muc">Đặc tính không tải (điện áp đầu cực % – dòng kích từ A)</div>
+            <div className="grid max-w-3xl grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">
+              {c.dt.map(([u, a], i) => (
+                <div key={i} className="flex items-center gap-1.5 text-[13px]">
+                  <Input value={u} disabled={i === 0} onChange={(e) => datDt(i, 0, e.target.value)} inputMode="decimal" className={"h-8 w-16 text-right" + vienDt(i, 0)} />
+                  <span className="text-muted-foreground">%</span>
+                  <Input value={a} disabled={i === 0} onChange={(e) => datDt(i, 1, e.target.value)} inputMode="decimal" className={"h-8 w-20 text-right" + vienDt(i, 1)} />
+                  <span className="text-muted-foreground">A</span>
+                  {i > 0 && <Button size="icon" variant="ghost" className="size-7" aria-label="Xóa điểm" onClick={() => setC({ ...c, dt: c.dt.filter((_, k) => k !== i) })}><Trash2 className="size-3.5" /></Button>}
+                </div>
+              ))}
+            </div>
+            <Button size="sm" variant="outline" onClick={() => setC({ ...c, dt: [...c.dt, ["", ""]] })}><Plus /> Thêm điểm</Button>
+          </div>
+          <label className="block max-w-3xl space-y-1 text-[13px]">
+            <span>Nguồn số liệu</span>
+            <Textarea rows={3} value={c.nguon} onChange={(e) => setC({ ...c, nguon: e.target.value })} />
+          </label>
+        </CardContent>
+      </Card>
+      {loi && <Alert variant="destructive"><AlertTitle>Chưa lưu</AlertTitle><AlertDescription>{loi}</AlertDescription></Alert>}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button disabled={dang || !coSua} onClick={() => void luu()}>{dang && <Spinner className="size-4" />}Lưu trị số</Button>
+        <Button variant="outline" disabled={dang || !coSua} onClick={() => { setC(doi); setLoi(null) }}>Bỏ thay đổi</Button>
+        <Button variant="outline" disabled={dang} onClick={() => void khoiPhuc()}><RotateCcw /> Khôi phục giá trị gốc</Button>
+        {coSua && <span className="text-[13px] text-blue-700">Có thay đổi chưa lưu (ô viền xanh)</span>}
+      </div>
+    </div>
+  )
+}

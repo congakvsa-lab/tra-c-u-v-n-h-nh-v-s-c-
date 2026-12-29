@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 from app import ai_soan, bao_cao, logic
 from app.database import BAO_CAO_DIR, PDF_DIR, ROOT, SessionLocal, get_db
 from app.models import BaiThiLyThuyet, BaoCao, HeThong, KichBanMoPhong, LanSoan, LienDong, LuotDienTap, LuotXem, NhanVien, SuCo, TaiLieu, TinHieu
-from app import dien_tap, hoi_dap, mo_phong, ro_le, sat_hach, tin_hieu, trac_nghiem
+from app import dien_tap, hoi_dap, kich_tu, mo_phong, ro_le, sat_hach, tin_hieu, trac_nghiem
 
 TT_TEN = {"nhap": "Nháp", "da-duyet": "Đã duyệt", "het-hieu-luc": "Hết hiệu lực"}
 
@@ -1582,6 +1582,46 @@ def sua_tri_so_ro_le(b: TriSoRoLeIn, db: Session = Depends(get_db)):
     if loi:
         raise HTTPException(400, loi)
     return ro_le.ghi(db, gt)
+
+
+# ---------- Mô phỏng hệ thống kích từ (GĐ30) ----------
+
+class TriSoKichTuIn(BaseModel):
+    dacTinh: list[tuple[float, float]]
+    uDm: float
+    rKt: float
+    td0: float
+    moiTuNguong: float
+    moiTuToiDa: float
+    khoiDongMem: float
+    spMin: float
+    spMax: float
+    buoc: float
+    docGiu: float
+    uDu: float
+    tLenToc: float
+    nguon: str = ""
+
+
+@app.get("/api/kich-tu/tri-so")
+def xem_tri_so_kich_tu(db: Session = Depends(get_db)):
+    return kich_tu.doc(db)
+
+
+@bs.put("/tri-so-kich-tu")
+def sua_tri_so_kich_tu(b: TriSoKichTuIn, db: Session = Depends(get_db)):
+    gt = b.model_dump()
+    gt["dacTinh"] = [[float(u), float(a)] for u, a in gt["dacTinh"]]
+    gt["nguon"] = gt["nguon"].strip()
+    loi = kich_tu.kiem_tra(gt)
+    if loi:
+        raise HTTPException(400, loi)
+    return kich_tu.ghi(db, gt)
+
+
+@bs.delete("/tri-so-kich-tu")
+def khoi_phuc_tri_so_kich_tu(db: Session = Depends(get_db)):
+    return kich_tu.khoi_phuc(db)
 
 
 # ---------- Sát hạch lý thuyết – thi trắc nghiệm (GĐ29) ----------
