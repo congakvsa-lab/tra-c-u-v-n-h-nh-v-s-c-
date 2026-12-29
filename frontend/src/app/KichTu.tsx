@@ -115,7 +115,7 @@ function MayTinhTrungTam() {
   )
 }
 
-/** sơ đồ mạch kích từ theo bản vẽ ĐN4: rẽ trước 901 → TE1 → +EG.1 → Q02 → cuộn kích từ; tủ mồi từ A03 (Q03/T03, Q13/V03, V01, R01/R03); bộ phóng điện F02 (T1) + khối kích A02, R02 */
+/** sơ đồ mạch kích từ theo bản vẽ ĐN4: rẽ trước 901 → TE1 → +EG.1 → Q02 → cuộn kích từ; tủ mồi từ A03 (Q03/T03, Q13/V03, V01, R01/R03); bộ phóng điện F02 (T1), R02 */
 /** Máy cắt như trang Rơ le bảo vệ: đỏ vạch theo dây = đóng, xanh lá vạch chéo = mở; ngang = đặt trên dây nằm ngang */
 function MayCat({ x, y, mo, ngang, onClick }: { x: number; y: number; mo: boolean; ngang?: boolean; onClick?: () => void }) {
   const mau = mo ? "#16A34A" : DO
@@ -217,7 +217,7 @@ function SoDoMach() {
       <text x="434" y="254" textAnchor="middle" className="fill-[#1D5FBF] text-[11.5px]">bấm để đóng/cắt</text>
       <line x1="452" y1="232" x2="526" y2="232" stroke={cDC} strokeWidth="2" />
       <line x1="526" y1="232" x2="526" y2="402" stroke={cDC} strokeWidth="2" />
-      {/* bộ phóng điện F02 (thyristor T1 song song ngược) – nối mạch kích từ; A02 là khối kích mở, chỉ nối vào F02, không nối mạch DC */}
+      {/* bộ phóng điện F02 (thyristor T1 song song ngược) rẽ từ mạch kích từ, dưới là R02 để hở */}
       <line x1="486" y1="232" x2="486" y2="262" stroke={XAM} strokeWidth="1.6" />
       <rect x="452" y="262" width="62" height="62" rx="3" fill="#fff" stroke={XAM} strokeWidth="1.4" />
       <text x="492" y="257" className={chu}>F02</text>
@@ -230,15 +230,6 @@ function SoDoMach() {
       {thyr(474, 290, XAM)}
       <g transform="rotate(180 500 290)">{thyr(500, 290, XAM)}</g>
       <text x="492" y="320" className="fill-(--chu-nhat) text-[11px]">T1</text>
-      <rect x="455" y="281" width="9" height="10" fill="#fff" stroke={XAM} strokeWidth="1.2" />
-      <rect x="398" y="272" width="42" height="30" rx="2" fill="#fff" stroke={XAM} strokeWidth="1.4" />
-      <g stroke={XAM} strokeWidth="1.4" fill="none">
-        <line x1="406" y1="294" x2="414" y2="294" />
-        <line x1="414" y1="294" x2="426" y2="282" />
-        <line x1="426" y1="294" x2="433" y2="294" />
-        <line x1="440" y1="286" x2="455" y2="286" />
-      </g>
-      <text x="419" y="320" textAnchor="middle" className={chu}>A02</text>
       <line x1="486" y1="324" x2="486" y2="330" stroke={XAM} strokeWidth="1.6" />
       <rect x="480" y="330" width="12" height="24" fill="#fff" stroke={XAM} strokeWidth="1.4" />
       <line x1="476" y1="352" x2="496" y2="332" stroke={XAM} strokeWidth="1.2" />
