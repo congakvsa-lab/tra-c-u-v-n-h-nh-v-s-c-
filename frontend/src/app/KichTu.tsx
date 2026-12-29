@@ -19,6 +19,8 @@ const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
 const TEN_KHUNG = "t-the text-(--khung-chu)"
 const DO = "#dc2626"
+// màu đồ thị Diễn biến: đỏ sẫm cho dòng kích từ (đỏ tươi để cho "có điện" và cảnh báo), nâu ô liu cho áp kích từ (cam để cho sự kiện / giới hạn)
+const M_IE = "#991b1b", M_UE = "#854d0e", M_P = "#15803d"
 const XAM = "#94a3b8"
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
 type Den = ReturnType<typeof den>
@@ -509,7 +511,7 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   return (
     <div className="space-y-1 p-3">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
-        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], ["Dòng kích từ (A)", DO], ["Áp kích từ (V)", "#d97706"], ...(coLuoi ? [["P (MW)", "#0f766e"], ["Q (MVAr)", "#7c3aed"]] : [])].map(([t, m]) => (
+        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], ["Dòng kích từ (A)", M_IE], ["Áp kích từ (V)", M_UE], ...(coLuoi ? [["P (MW)", M_P], ["Q (MVAr)", "#7c3aed"]] : [])].map(([t, m]) => (
           <span key={t} className="flex items-center gap-1.5"><span className="h-0.5 w-4" style={{ background: m }} />{t}</span>
         ))}
       </div>
@@ -546,21 +548,21 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
               </>
             ) : k === 2 ? (
               <>
-                {truc([0, 100, 200], 0, 200, "trai", "#0f766e")}
+                {truc([0, 100, 200], 0, 200, "trai", M_P)}
                 {truc([-200, 0, 200], -200, 200, "phai", "#7c3aed")}
-                <path d={duong("p", 0, 200)} fill="none" stroke="#0f766e" strokeWidth="2" />
+                <path d={duong("p", 0, 200)} fill="none" stroke={M_P} strokeWidth="2" />
                 <path d={duong("q", -200, 200)} fill="none" stroke="#7c3aed" strokeWidth="1.8" />
               </>
             ) : (
               <>
-                {coLuoi ? truc([0, 1000, 2000], 0, ieMax, "trai", DO) : truc([0, 500, 1000], 0, 1000, "trai", DO)}
+                {coLuoi ? truc([0, 1000, 2000], 0, ieMax, "trai", M_IE) : truc([0, 500, 1000], 0, 1000, "trai", M_IE)}
                 {/* mức nhiệt (1301) và mức trần (1303): vạch đứt nét, số ghi ở lề trái cạnh trục */}
                 {coLuoi && [ts.ghIeTh, ts.ghIeMax].map((pt) => { const a = (pt / 100) * ts.ieDm; return a <= ieMax && (
-                  <g key={pt}><line x1={L} x2={W - R} y1={yIe(a)} y2={yIe(a)} stroke={DO} strokeOpacity="0.45" strokeDasharray="5 3" />
-                    <text x={L - 5} y={yIe(a) + 3} textAnchor="end" className="text-[8.5px] font-semibold" fill={DO}>{so(a, 0)}</text></g>) })}
-                {truc([-500, 0, 500], -500, 500, "phai", "#d97706")}
-                <path d={duong("ie", 0, ieMax)} fill="none" stroke={DO} strokeWidth="2" />
-                <path d={duong("ue", -500, 500)} fill="none" stroke="#d97706" strokeWidth="1.6" />
+                  <g key={pt}><line x1={L} x2={W - R} y1={yIe(a)} y2={yIe(a)} stroke={M_IE} strokeOpacity="0.45" strokeDasharray="5 3" />
+                    <text x={L - 5} y={yIe(a) + 3} textAnchor="end" className="text-[8.5px] font-semibold" fill={M_IE}>{so(a, 0)}</text></g>) })}
+                {truc([-500, 0, 500], -500, 500, "phai", M_UE)}
+                <path d={duong("ie", 0, ieMax)} fill="none" stroke={M_IE} strokeWidth="2" />
+                <path d={duong("ue", -500, 500)} fill="none" stroke={M_UE} strokeWidth="1.6" />
               </>
             )}
             <line x1={x(s.t)} x2={x(s.t)} y1={TP} y2={TP + h} stroke="#0F172A" strokeWidth="1" />

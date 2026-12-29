@@ -85,7 +85,7 @@ export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         <path d={duong(GH.stator105)} fill="none" {...nen(s.ghDang.s, "#1D5FBF")} strokeDasharray="2 2.5" />
         <path d={duong(GH.rotor110)} fill="none" {...nen(s.ghDang.r, "#b45309")} strokeDasharray="2 2.5" />
         <path d={duong(qp)} fill="none" {...nen(s.ghDang.u, "#0e7490")} strokeDasharray="5 2.5" />
-        <line x1={x(-1.1)} x2={x(1.1)} y1={y(PMAX)} y2={y(PMAX)} stroke="#0f766e" strokeWidth="1.5" strokeDasharray="6 3" />
+        <line x1={x(-1.1)} x2={x(1.1)} y1={y(PMAX)} y2={y(PMAX)} stroke="#15803d" strokeWidth="1.5" strokeDasharray="6 3" />
         {s.mc901 && (
           <>
             <circle cx={x(Q / SB)} cy={y(P / SB)} r="6" fill={mau} stroke="#fff" strokeWidth="2" />
@@ -97,7 +97,7 @@ export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         {!s.mc901 && <text x={x(0)} y={y(0.5)} textAnchor="middle" className="fill-(--chu-nhat) text-[12px]">Chưa hòa lưới (901 mở)</text>}
       </svg>
       <div className="flex flex-wrap gap-x-3 gap-y-0.5 px-1 text-[11.5px] text-(--chu-phu)">
-        {([["#1D5FBF", "Phát nóng stator", ""], ["#b45309", "Phát nóng rotor", ""], ["#7c3aed", "Ổn định thực tế (dư 10 %)", ""], ["#64748b", "Ổn định lý thuyết", "4 3"], ["#0f766e", `Tuabin ${so(ts.pMax, 0)} MW`, "6 3"], ["#1D5FBF", `Giới hạn stator ${so(ts.ghITh, 0)} %`, "2 2.5"], ["#b45309", `Giới hạn dòng kích từ ${so(ts.ghIeTh, 0)} %`, "2 2.5"], ["#0e7490", "Giới hạn thiếu kích từ Q(P)", "5 2.5"], [CAM, "Bộ đang giới hạn", ""]] as const).map(([m, t, g]) => (
+        {([["#1D5FBF", "Phát nóng stator", ""], ["#b45309", "Phát nóng rotor", ""], ["#7c3aed", "Ổn định thực tế (dư 10 %)", ""], ["#64748b", "Ổn định lý thuyết", "4 3"], ["#15803d", `Tuabin ${so(ts.pMax, 0)} MW`, "6 3"], ["#1D5FBF", `Giới hạn stator ${so(ts.ghITh, 0)} %`, "2 2.5"], ["#b45309", `Giới hạn dòng kích từ ${so(ts.ghIeTh, 0)} %`, "2 2.5"], ["#0e7490", "Giới hạn thiếu kích từ Q(P)", "5 2.5"], [CAM, "Bộ đang giới hạn", ""]] as const).map(([m, t, g]) => (
           <span key={t} className="flex items-center gap-1.5"><svg width="16" height="4"><line x1="0" x2="16" y1="2" y2="2" stroke={m} strokeWidth="2" strokeDasharray={g || undefined} /></svg>{t}</span>
         ))}
       </div>
