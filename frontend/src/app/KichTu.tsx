@@ -267,11 +267,12 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <circle cx="354" cy="232" r="3.5" fill={tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM} />
       {/* Q02 – máy cắt kích từ */}
       <line x1="416" y1="232" x2="417" y2="232" stroke={cCau} strokeWidth="2" />
-      {/* Q02 – một máy cắt, một tiếp điểm, cắt cả hai cực + và − */}
+      {/* Q02 – một máy cắt (một ô), hai tiếp điểm trên dây + và dây − */}
       <g onClick={() => lam({ loai: "fcb" })} className="cursor-pointer">
         <rect x="417" y="221" width="24" height="48" rx="2" fill={s.fcb ? "#FEF2F2" : "#ECFDF5"} stroke={s.fcb ? DO : "#16A34A"} strokeWidth="2" />
-        {s.fcb ? <line x1="420" y1="245" x2="438" y2="245" stroke={DO} strokeWidth="2.4" />
-          : <line x1="422" y1="255" x2="436" y2="235" stroke="#16A34A" strokeWidth="2.4" />}
+        {[232, 258].map((y) => s.fcb
+          ? <line key={y} x1="420" y1={y} x2="438" y2={y} stroke={DO} strokeWidth="2.4" />
+          : <line key={y} x1="422" y1={y + 6} x2="436" y2={y - 6} stroke="#16A34A" strokeWidth="2.4" />)}
       </g>
       <line x1="441" y1="232" x2="452" y2="232" stroke={cDC} strokeWidth="2" />
       <line x1="441" y1="258" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
