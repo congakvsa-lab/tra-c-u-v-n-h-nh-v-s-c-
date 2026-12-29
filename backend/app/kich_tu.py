@@ -74,6 +74,15 @@ MAC_DINH = {
     "qMin": -104.0,  # MVAr, Q đặt nhỏ nhất
     "qMax": 104.0,   # MVAr, Q đặt lớn nhất
     "qBuoc": 5.0,   # MVAr mỗi lần bấm ▲▼
+    # GĐ34 – PSS (sổ setting 2025, báo cáo thử nghiệm 2020)
+    "pssKs1": 14.0,   # 2003 PSS KS1
+    "pssPMin": 50.0,  # 2019 PSS P MACH MIN, % SB
+    "pssUMin": 90.0,  # 2021 PSS U MACH MIN, %
+    "pssUMax": 110.0,  # 2020 PSS U MACH MAX, %
+    "pssTOn": 5.0,    # 2032 PSS T-ON, s
+    "pssGh": 5.0,     # 2023/2024 PSS UST MAX/MIN, %
+    "hQt": 3.3,       # s, hằng số quán tính (tính ngược từ dao động 1,6 Hz năm 2020)
+    "skSut": 60.0,    # %, áp lưới còn lại khi sự cố lưới thoáng qua 100 ms
     "nguon": "Biên bản thí nghiệm hở mạch / ngắn mạch H1 3/2012; phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 "
              "(SOFTSTART RAMP 8 s, REF UMAX fNOM 105 %, RAMP TIME REF 60 s); hướng dẫn vận hành HD-QT-VH4-04-06; "
              "T'd0 6 s tính từ thử bước −5 % năm 2020; bộ giới hạn theo sổ so sánh setting hệ thống kích từ ĐN4 (2025)",
@@ -81,7 +90,7 @@ MAC_DINH = {
 
 SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
       "sDm", "pMax", "iDm", "ieDm", "xd", "xq", "xe", "heSoIe", "uLuoiChuan", "hoaGoc", "hoaDf", "hoaDu", "tDongMC",
-      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre", "qToc", "qMin", "qMax", "qBuoc")
+      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre", "qToc", "qMin", "qMax", "qBuoc", "pssKs1", "pssPMin", "pssUMin", "pssUMax", "pssTOn", "pssGh", "hQt", "skSut")
 
 
 def doc(db: Session) -> dict:
@@ -216,6 +225,20 @@ def kiem_tra_gioi_han(gt: dict) -> str | None:
         return "Dải Q đặt: Q nhỏ nhất phải nhỏ hơn Q lớn nhất, trong khoảng −300 đến 300 MVAr, ví dụ −104 và 104"
     if not 0.5 <= gt["qBuoc"] <= 50:
         return "Bước Q mỗi lần bấm ghi bằng MVAr, từ 0,5 đến 50, ví dụ 5"
+    if not 0 <= gt["pssKs1"] <= 60:
+        return "Hệ số khuếch đại PSS KS1 (2003) từ 0 đến 60, ví dụ 14"
+    if not 0 <= gt["pssPMin"] <= 100:
+        return "Công suất nhỏ nhất để PSS làm việc (2019) ghi theo %, từ 0 đến 100, ví dụ 50"
+    if not 50 <= gt["pssUMin"] < gt["pssUMax"] <= 150:
+        return "Dải điện áp PSS làm việc (2021/2020): điện áp nhỏ nhất phải nhỏ hơn lớn nhất, trong 50–150 %, ví dụ 90 và 110"
+    if not 0 <= gt["pssTOn"] <= 60:
+        return "Thời gian chờ PSS vào làm việc (2032) ghi bằng giây, từ 0 đến 60, ví dụ 5"
+    if not 0.5 <= gt["pssGh"] <= 20:
+        return "Giới hạn tín hiệu PSS (2023) ghi theo %, từ 0,5 đến 20, ví dụ 5"
+    if not 1 <= gt["hQt"] <= 15:
+        return "Hằng số quán tính H ghi bằng giây, từ 1 đến 15, ví dụ 3,3"
+    if not 0 <= gt["skSut"] < 100:
+        return "Mức áp lưới còn lại khi sự cố lưới thoáng qua ghi theo %, từ 0 đến dưới 100, ví dụ 60"
     return None
 
 

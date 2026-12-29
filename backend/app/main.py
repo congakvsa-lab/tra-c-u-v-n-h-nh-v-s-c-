@@ -1644,6 +1644,14 @@ class TriSoKichTuIn(BaseModel):
     qMin: float = -104.0
     qMax: float = 104.0
     qBuoc: float = 5.0
+    pssKs1: float = 14.0
+    pssPMin: float = 50.0
+    pssUMin: float = 90.0
+    pssUMax: float = 110.0
+    pssTOn: float = 5.0
+    pssGh: float = 5.0
+    hQt: float = 3.3
+    skSut: float = 60.0
     nguon: str = ""
 
 

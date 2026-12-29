@@ -54,6 +54,10 @@ def test_sua_bao_loi(client, bs):
         (("qToc", 0), "Tốc độ giữ Q"),
         (("qMin", 110), "Dải Q đặt"),
         (("qBuoc", 0), "Bước Q"),
+        (("pssKs1", 100), "KS1"),
+        (("pssUMin", 120), "Dải điện áp PSS"),
+        (("hQt", 0.5), "quán tính"),
+        (("skSut", 100), "sự cố lưới thoáng qua"),
     ]:
         d = dict(goc)
         d[sua[0]] = sua[1]
@@ -100,3 +104,14 @@ def test_tri_so_giu_q_gd33(client, bs):
     assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
     assert client.get("/api/kich-tu/tri-so").json()["qToc"] == 4.0
     assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["qToc"] == 2.0
+
+
+def test_tri_so_pss_gd34(client, bs):
+    """GĐ34: trị số PSS theo sổ setting 2025 (C194), sửa và khôi phục được."""
+    d = client.get("/api/kich-tu/tri-so").json()
+    assert (d["pssKs1"], d["pssPMin"], d["pssUMin"], d["pssUMax"], d["pssTOn"], d["pssGh"]) == (14, 50, 90, 110, 5, 5)
+    assert (d["hQt"], d["skSut"]) == (3.3, 60)
+    d["pssKs1"] = 0
+    assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
+    assert client.get("/api/kich-tu/tri-so").json()["pssKs1"] == 0.0
+    assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["pssKs1"] == 14.0
