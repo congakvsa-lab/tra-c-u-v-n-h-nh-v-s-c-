@@ -109,9 +109,6 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
             <button onClick={() => lam({ loai: "tangGiam", huong: -1, noi: "Trung tâm" })} className="grid h-4 w-7 place-items-center rounded-b border border-t-0 border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Giảm điểm đặt"><ChevronDown className="size-3.5" /></button>
           </div>
         </div>
-        <p className="t-ghichu">{s.mvar ? `MVar control on: tủ giữ Q bằng Q đặt (${so(ts.qToc, 0)} MVAr/s). Gõ số vào ô Q settings hoặc ▲▼ đổi ${so(ts.qBuoc, 0)} MVAr mỗi lần.`
-          : s.mc901 ? `Đã hòa lưới: mỗi lần ▲▼ đổi điểm đặt ${so(ts.buocLuoi, 2)} % (Q đổi khoảng 5 MVAr), AVR giữ áp. Bật MVar control on để đặt Q.`
-          : `Chưa hòa lưới: mỗi lần ▲▼ đổi điểm đặt điện áp ${so(ts.buoc, 0)} %.`}</p>
         <div className="grid grid-cols-[auto_auto] justify-between gap-x-2 gap-y-1.5 pt-1">
           <DenLenh ten="PSS on/off" sang={d.pss} onClick={() => lam({ loai: "pss" })} />
           <DenVuong ten="Local mode" sang={d.local} />
