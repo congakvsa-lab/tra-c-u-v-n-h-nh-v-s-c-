@@ -4,6 +4,7 @@ import { useMemo } from "react"
 import { ChevronUp, ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { sucDienDong, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
+import { GH3 } from "./kichTuDot3Mau"
 
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
 
@@ -31,7 +32,18 @@ function duongGioiHan(ts: TriSoKT) {
     for (let d = 0; d <= dm; d += 0.002) { if (pd(E, d) >= 0.9 * pm) { d2 = d; break } }
     thucTe.push([qd(E, d2), 0.9 * pm])
   }
-  return { stator, rotor, ldThuyet, thucTe }
+  // GĐ32 xem thử: đường các bộ giới hạn (stator 105 %, dòng kích từ 110 %, thiếu kích từ Q(P)) ở điện áp định mức
+  const stator105: [number, number][] = [], rotor110: [number, number][] = []
+  const r105 = GH3.iTh / 100
+  for (let a = -90; a <= 90; a += 2) { const r = (a * Math.PI) / 180; stator105.push([r105 * Math.sin(r), r105 * Math.cos(r)]) }
+  const e110 = 1 + ((GH3.ieTh / 100) * ts.ieDm - ieKT) / ts.heSoIe
+  for (let P = 0; P <= 1.0501; P += 0.02) {
+    let lo = -0.5, hi = 1.5
+    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (sucDienDong(ts, P, m, 1) > e110) hi = m; else lo = m }
+    if (lo * lo + P * P <= r105 * r105 + 0.0005) rotor110.push([lo, P])
+  }
+  const qp: [number, number][] = GH3.qp.map(([p, q]) => [q / 100, p / 100])
+  return { stator, rotor, ldThuyet, thucTe, stator105, rotor110, qp }
 }
 
 export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
@@ -67,6 +79,9 @@ export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         <path d={duong(GH.rotor)} fill="none" stroke="#b45309" strokeWidth="1.8" />
         <path d={duong(GH.ldThuyet)} fill="none" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
         <path d={duong(GH.thucTe)} fill="none" stroke="#7c3aed" strokeWidth="1.8" />
+        <path d={duong(GH.stator105)} fill="none" stroke="#1D5FBF" strokeWidth="1.3" strokeDasharray="2 2.5" />
+        <path d={duong(GH.rotor110)} fill="none" stroke="#b45309" strokeWidth="1.3" strokeDasharray="2 2.5" />
+        <path d={duong(GH.qp)} fill="none" stroke="#ea580c" strokeWidth="2.6" strokeDasharray="5 2.5" />
         <line x1={x(-1.1)} x2={x(1.1)} y1={y(PMAX)} y2={y(PMAX)} stroke="#0f766e" strokeWidth="1.5" strokeDasharray="6 3" />
         {s.mc901 && (
           <>
@@ -77,7 +92,7 @@ export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         {!s.mc901 && <text x={x(0)} y={y(0.5)} textAnchor="middle" className="fill-(--chu-nhat) text-[12px]">Chưa hòa lưới (901 mở)</text>}
       </svg>
       <div className="flex flex-wrap gap-x-3 gap-y-0.5 px-1 text-[11.5px] text-(--chu-phu)">
-        {([["#1D5FBF", "Phát nóng stator", ""], ["#b45309", "Phát nóng rotor", ""], ["#7c3aed", "Ổn định thực tế (dư 10 %)", ""], ["#64748b", "Ổn định lý thuyết", "4 3"], ["#0f766e", `Tuabin ${so(ts.pMax, 0)} MW`, "6 3"]] as const).map(([m, t, g]) => (
+        {([["#1D5FBF", "Phát nóng stator", ""], ["#b45309", "Phát nóng rotor", ""], ["#7c3aed", "Ổn định thực tế (dư 10 %)", ""], ["#64748b", "Ổn định lý thuyết", "4 3"], ["#0f766e", `Tuabin ${so(ts.pMax, 0)} MW`, "6 3"], ["#1D5FBF", "Giới hạn stator 105 %", "2 2.5"], ["#b45309", "Giới hạn dòng kích từ 110 %", "2 2.5"], ["#ea580c", "Giới hạn thiếu kích từ Q(P)", "5 2.5"]] as const).map(([m, t, g]) => (
           <span key={t} className="flex items-center gap-1.5"><svg width="16" height="4"><line x1="0" x2="16" y1="2" y2="2" stroke={m} strokeWidth="2" strokeDasharray={g || undefined} /></svg>{t}</span>
         ))}
       </div>

@@ -12,6 +12,7 @@ import {
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, PSettings } from "./KichTuLuoi"
+import { BoGioiHanMau, SuKienMau } from "./kichTuDot3Mau"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -609,6 +610,7 @@ export function KichTu() {
             className="w-32 accent-[#1D5FBF]" aria-label="Áp lưới" />
           <span className="w-14 font-mono tabular-nums">{s.apLuoi} kV</span>
         </label>
+        <SuKienMau />
         <span className={cn("ml-auto rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 font-mono text-[15px] tabular-nums", dung && "text-(--chu-nhat)")}>{dinhGio(s.t)}</span>
       </div>
       <div className="@container">
@@ -634,7 +636,10 @@ export function KichTu() {
           </Khung>
         </div>
       </div>
-      <Khung ten="Nhật ký sự kiện"><NhatKy s={s} /></Khung>
+      <div className="grid gap-3 @min-[1080px]:grid-cols-[minmax(0,1.7fr)_minmax(360px,1fr)] [@media(min-width:1080px)]:grid-cols-[minmax(0,1.7fr)_minmax(360px,1fr)]">
+        <Khung ten="Nhật ký sự kiện"><NhatKy s={s} /></Khung>
+        <Khung ten="Bộ giới hạn" phu="xem thử – số liệu mẫu"><BoGioiHanMau /></Khung>
+      </div>
     </div>
   )
 }
