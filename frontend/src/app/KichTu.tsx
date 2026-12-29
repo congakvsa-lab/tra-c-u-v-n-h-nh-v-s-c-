@@ -471,6 +471,13 @@ function BangLCP({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; ts: TriS
 }
 
 /** đồ thị theo thời gian: trên tốc độ % và điện áp %, dưới dòng kích từ A và áp kích từ V */
+// số thứ tự các mốc bộ giới hạn / sự kiện: dùng chung cho đồ thị và nhật ký
+function soMoc(nk: TrangThaiKT["nhatKy"]) {
+  let n = 0
+  return nk.map((d) => (d.vach ? ++n : 0))
+}
+const MAU_MOC = "#ea580c"
+
 function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const W = 540, H = 150, L = 40, R = 40, TP = 10, B = 22
   const KHUNG = 180 // s, quá thì trượt theo thời gian
@@ -487,8 +494,15 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
     ))
   const buocNhan = (tMax - t0) <= 60 ? 10 : 30
   const nhanT = Array.from({ length: Math.floor((tMax - t0) / buocNhan) + 1 }, (_, i) => Math.ceil(t0 / buocNhan) * buocNhan + i * buocNhan).filter((t) => t <= tMax)
-  const moc = s.nhatKy.filter((d) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901") || d.vach) && d.t >= t0)
-    .map((d) => ({ t: d.t, ten: d.vach ?? (d.nd.startsWith("EXC ON") ? "EXC ON" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901"), gh: !!d.vach }))
+  const so_ = soMoc(s.nhatKy)
+  const moc = s.nhatKy.map((d, i) => ({ d, n: so_[i] }))
+    .filter(({ d }) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901") || d.vach) && d.t >= t0)
+    .map(({ d, n }) => ({ t: d.t, ten: d.vach ? d.nd : d.nd.startsWith("EXC ON") ? "EXC ON" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901", gh: !!d.vach, n }))
+  // dải số tròn phía trên đồ thị dòng kích từ: hai tầng so le khi các mốc sát nhau
+  const mocGh = moc.filter((m) => m.gh)
+  const tang: number[] = []
+  { const cuoi = [-1e9, -1e9]; for (const m of mocGh) { const xx = x(m.t); const l = xx - cuoi[0] >= 15 ? 0 : xx - cuoi[1] >= 15 ? 1 : 0; cuoi[l] = xx; tang.push(l) } }
+  const HD = mocGh.length ? 30 : 0
   const coLuoi = s.mau.some((m) => m.t >= t0 && (m.p > 0.01 || Math.abs(m.q) > 0.01)) || s.mc901
   const ieMax = coLuoi ? (ds.some((m) => m.ie > 1900) || s.suKien?.loai === "sut" ? 3000 : 2000) : 1000
   const yIe = (a: number) => TP + (1 - a / ieMax) * h
@@ -501,14 +515,27 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
       </div>
       <div className="grid gap-x-6 @min-[900px]:grid-cols-2">
         {(coLuoi ? [0, 1, 2] : [0, 1]).map((k) => (
-          <svg key={k} viewBox={`0 0 ${W} ${H}`} className="w-full">
+          <div key={k}>
+          {/* hai cột: chừa khoảng bằng dải số để trục thời gian hai đồ thị thẳng hàng */}
+          {k === 0 && HD > 0 && <svg viewBox={`0 0 ${W} ${HD}`} className="hidden w-full @min-[900px]:block" aria-hidden />}
+          {k === 1 && HD > 0 && (
+            <svg viewBox={`0 0 ${W} ${HD}`} className="w-full" aria-label="Các mốc bộ giới hạn và sự kiện">
+              {mocGh.map((m, i) => { const xx = x(m.t), yy = 8 + tang[i] * 13; return (
+                <g key={m.n} className="cursor-default">
+                  <title>{`${m.n}. ${dinhGio(m.t)} – ${m.ten}`}</title>
+                  <line x1={xx} x2={xx} y1={yy + 6} y2={HD} stroke="#fdba74" strokeDasharray="2 2" />
+                  <circle cx={xx} cy={yy} r="6.5" fill="#fff" stroke={MAU_MOC} strokeWidth="1.3" />
+                  <text x={xx} y={yy + 3} textAnchor="middle" className="text-[8.5px] font-semibold" fill={MAU_MOC}>{m.n}</text>
+                </g>) })}
+            </svg>
+          )}
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
             {[0, 0.25, 0.5, 0.75, 1].map((f) => <line key={f} x1={L} x2={W - R} y1={TP + f * h} y2={TP + f * h} stroke="#E2E8F0" />)}
             {nhanT.map((t) => <text key={t} x={x(t)} y={H - 6} textAnchor="middle" className="fill-(--chu-nhat) text-[10px]">{dinhGio(t)}</text>)}
             {moc.map((m, i) => (
               <g key={i}>
                 <line x1={x(m.t)} x2={x(m.t)} y1={TP} y2={TP + h} stroke={m.gh ? "#fdba74" : "#94a3b8"} strokeDasharray="3 3" />
                 {k === 0 && !m.gh && <text x={x(m.t) + 4} y={TP + 12} className="fill-(--chu-nhat) text-[10px]">{m.ten}</text>}
-                {k === 1 && m.gh && <text x={x(m.t) > W - R - 110 ? x(m.t) - 3 : x(m.t) + 3} textAnchor={x(m.t) > W - R - 110 ? "end" : "start"} y={TP + 10 + (i % 3) * 10} className="fill-orange-700 text-[9px]">{m.ten}</text>}
               </g>
             ))}
             {k === 0 ? (
@@ -526,10 +553,11 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
               </>
             ) : (
               <>
-                {coLuoi ? truc(ieMax > 2000 ? [0, 1000, 2000, 3000] : [0, 1000, 2000], 0, ieMax, "trai", DO) : truc([0, 500, 1000], 0, 1000, "trai", DO)}
+                {coLuoi ? truc([0, 1000, 2000], 0, ieMax, "trai", DO) : truc([0, 500, 1000], 0, 1000, "trai", DO)}
+                {/* mức nhiệt (1301) và mức trần (1303): vạch đứt nét, số ghi ở lề trái cạnh trục */}
                 {coLuoi && [ts.ghIeTh, ts.ghIeMax].map((pt) => { const a = (pt / 100) * ts.ieDm; return a <= ieMax && (
                   <g key={pt}><line x1={L} x2={W - R} y1={yIe(a)} y2={yIe(a)} stroke={DO} strokeOpacity="0.45" strokeDasharray="5 3" />
-                    <text x={W - R - 2} y={yIe(a) - 2} textAnchor="end" className="text-[9px]" fill={DO}>{so(a, 0)} A</text></g>) })}
+                    <text x={L - 5} y={yIe(a) + 3} textAnchor="end" className="text-[8.5px] font-semibold" fill={DO}>{so(a, 0)}</text></g>) })}
                 {truc([-500, 0, 500], -500, 500, "phai", "#d97706")}
                 <path d={duong("ie", 0, ieMax)} fill="none" stroke={DO} strokeWidth="2" />
                 <path d={duong("ue", -500, 500)} fill="none" stroke="#d97706" strokeWidth="1.6" />
@@ -537,6 +565,7 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
             )}
             <line x1={x(s.t)} x2={x(s.t)} y1={TP} y2={TP + h} stroke="#0F172A" strokeWidth="1" />
           </svg>
+          </div>
         ))}
       </div>
     </div>
@@ -546,13 +575,17 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
 function NhatKy({ s }: { s: TrangThaiKT }) {
   const cuoi = useRef<HTMLDivElement>(null)
   useEffect(() => { cuoi.current?.scrollTo({ top: cuoi.current.scrollHeight }) }, [s.nhatKy.length])
+  const so_ = soMoc(s.nhatKy)
   return (
     <div ref={cuoi} className="max-h-[260px] space-y-1 overflow-auto px-4 py-2.5 text-[13px]">
       {s.nhatKy.map((d, i) => (
-        <div key={i} className="flex gap-2">
+        <div key={i} className="flex items-start gap-2">
           <span className="w-11 shrink-0 font-mono tabular-nums text-(--chu-nhat)">{dinhGio(d.t)}</span>
           <span className={cn("h-5 shrink-0 rounded-full px-2 text-[11px] leading-5", d.noi === "Tủ" ? "bg-amber-100 text-amber-900" : d.noi === "Trung tâm" ? "bg-blue-100 text-blue-800" : "bg-slate-100 text-slate-700")}>{d.noi}</span>
-          <span className={cn(d.loi && "text-red-700")}>{d.nd}</span>
+          <span className={cn(d.loi && "text-red-700")}>
+            {so_[i] > 0 && <span className="mr-1.5 inline-flex size-[18px] items-center justify-center rounded-full border border-orange-500 align-[1px] text-[10px] font-semibold text-orange-600">{so_[i]}</span>}
+            {d.nd}
+          </span>
         </div>
       ))}
     </div>
