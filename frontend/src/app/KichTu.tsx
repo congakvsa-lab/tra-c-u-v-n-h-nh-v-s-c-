@@ -623,6 +623,17 @@ export function KichTu() {
   }, [dung, nhanh])
 
   const lam = useCallback<Lam>((t) => setS((x) => thaoTac(x, t, tsRef.current)), [])
+  // phím cách: tạm dừng / chạy tiếp (như trang Rơ le bảo vệ); không bắt khi đang gõ vào ô
+  useEffect(() => {
+    const phim = (e: KeyboardEvent) => {
+      if (e.code !== "Space") return
+      const el = e.target as HTMLElement
+      if (el.closest("input, textarea, select, [contenteditable=true]")) return
+      e.preventDefault(); setDung((x) => !x)
+    }
+    window.addEventListener("keydown", phim)
+    return () => window.removeEventListener("keydown", phim)
+  }, [])
   const lamLai = (th: TinhHuong = tinhHuong) => { setS(khoiTao(ts, th)); setDung(false) }
   const d = den(s, ts)
   // đóng 901 thì tự chuyển sang biểu đồ P–Q, mở 901 thì về đặc tính không tải
@@ -634,6 +645,15 @@ export function KichTu() {
 
   return (
     <div className="min-w-0 space-y-3">
+      {(dung || s.lenh !== "dung" || s.toc > 0.01) && (
+        <button type="button" onClick={() => setDung((x) => !x)} title="Phím cách: tạm dừng / chạy tiếp"
+          className={cn("fixed right-24 bottom-6 z-40 flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-semibold shadow-lg ring-1 transition-colors",
+            dung ? "bg-amber-400 text-amber-950 ring-amber-500 hover:bg-amber-300" : "bg-white text-slate-800 ring-slate-300 hover:bg-slate-50")}>
+          {dung ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
+          {dung ? "Chạy tiếp" : "Tạm dừng"}
+          <span className={cn("rounded border px-1 text-[11px] font-normal", dung ? "border-amber-700/40" : "border-slate-300 text-slate-500")}>phím cách</span>
+        </button>
+      )}
       {loiTai && (
         <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-900">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
