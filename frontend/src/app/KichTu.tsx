@@ -601,23 +601,23 @@ export function KichTu() {
       )}
       {/* thanh công cụ */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} className="w-56" aria-label="Tình huống">
+        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} size="sm" className="w-52" aria-label="Tình huống">
           <NativeSelectOption value="bt">Tình huống: Bình thường</NativeSelectOption>
           <NativeSelectOption value="mt">Tình huống: Mồi từ thất bại</NativeSelectOption>
         </NativeSelect>
-        <Button variant="outline" onClick={() => setDung((x) => !x)}>{dung ? <><Play /> Tiếp tục</> : <><Pause /> Tạm dừng</>}</Button>
-        <Button variant={nhanh > 1 ? "default" : "outline"} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Chạy nhanh ×5</Button>
-        <Button variant="outline" onClick={() => lamLai()}><RotateCcw /> Làm lại</Button>
-        <label className="flex items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-2.5 py-1.5 text-[13px]">
+        <Button size="sm" variant="outline" onClick={() => setDung((x) => !x)}>{dung ? <><Play /> Tiếp tục</> : <><Pause /> Tạm dừng</>}</Button>
+        <Button size="sm" variant={nhanh > 1 ? "default" : "outline"} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Nhanh ×5</Button>
+        <Button size="sm" variant="outline" onClick={() => lamLai()}><RotateCcw /> Làm lại</Button>
+        <label className="flex h-7 items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-2.5 text-[12.5px]">
           Áp lưới
           <input type="range" min={210} max={245} step={1} value={s.apLuoi} disabled={s.apSK != null} onChange={(e) => lam({ loai: "apLuoi", kv: +e.target.value })}
             onPointerUp={(e) => lam({ loai: "apLuoi", kv: +(e.target as HTMLInputElement).value, ghiLai: true })}
             onKeyUp={(e) => lam({ loai: "apLuoi", kv: +(e.target as HTMLInputElement).value, ghiLai: true })}
-            className="w-24 accent-[#1D5FBF]" aria-label="Áp lưới" />
-          <span className={cn("w-14 font-mono tabular-nums", s.apSK != null && "font-semibold text-orange-700")}>{Math.round(apHL(s))} kV</span>
+            className="w-20 accent-[#1D5FBF]" aria-label="Áp lưới" />
+          <span className={cn("w-12 font-mono tabular-nums", s.apSK != null && "font-semibold text-orange-700")}>{Math.round(apHL(s))} kV</span>
         </label>
         <SuKien s={s} lam={lam} />
-        <span className={cn("ml-auto rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 font-mono text-[15px] tabular-nums", dung && "text-(--chu-nhat)")}>{dinhGio(s.t)}</span>
+        <span className={cn("ml-auto flex h-7 items-center rounded-md border border-(--khung-vien) bg-white px-2.5 font-mono text-[13.5px] tabular-nums", dung && "text-(--chu-nhat)")}>{dinhGio(s.t)}</span>
       </div>
       <div className="@container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @min-[1080px]:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)_minmax(330px,1fr)]">
