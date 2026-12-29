@@ -2,7 +2,7 @@
 import { pssTrangThai, soDao, TEN_SU_KIEN, type DaoDong, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
 
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
-const XANH = "#1D5FBF", XAM = "#94a3b8"
+const XANH = "#1D5FBF", XAM = "#94a3b8", CAM = "#ea580c"
 
 function moTa(d: DaoDong) {
   const m = soDao(d)
@@ -43,7 +43,7 @@ export function DaoDongP({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         <text x={L} y={TP - 5} className="fill-(--chu-phu) text-[11px]">P lệch so với P tuabin (MW)</text>
         <text x={W - R} y={H - 4} textAnchor="end" className="fill-(--chu-phu) text-[11px]">thời gian (s)</text>
         {d?.loai === "buoc" && <line x1={x(10)} x2={x(10)} y1={TP} y2={H - B} stroke={XAM} strokeDasharray="3 3" />}
-        {tr && <path d={duong(tr)} fill="none" stroke={XAM} strokeWidth="1.3" strokeDasharray="4 3" opacity="0.8" />}
+        {tr && <path d={duong(tr)} fill="none" stroke={CAM} strokeWidth="1.5" strokeDasharray="4 3" />}
         {d && <path d={duong(d)} fill="none" stroke={XANH} strokeWidth="1.6" />}
         {!d && <text x={W / 2} y={H / 2} textAnchor="middle" className="fill-(--chu-nhat) text-[12px]">Chưa có lần đo</text>}
       </svg>
@@ -59,7 +59,7 @@ export function DaoDongP({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         )}
         {tr && (
           <p className="flex gap-2">
-            <span className="mt-1.5 h-0 w-4 shrink-0 border-t-[1.5px] border-dashed" style={{ borderColor: XAM }} />
+            <span className="mt-1.5 h-0 w-4 shrink-0 border-t-[1.5px] border-dashed" style={{ borderColor: CAM }} />
             <span className="text-(--chu-phu)">Lần trước – {TEN_SU_KIEN[tr.loai]}, P {so(tr.p0, 0)} MW, PSS: {tr.pss}. {moTa(tr)}</span>
           </p>
         )}
