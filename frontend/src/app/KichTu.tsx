@@ -228,6 +228,8 @@ function SoDoMach() {
       <line x1="476" y1="352" x2="496" y2="332" stroke={XAM} strokeWidth="1.2" />
       <text x="500" y="346" className={phu}>R02</text>
       <line x1="486" y1="354" x2="486" y2="402" stroke={XAM} strokeWidth="1.6" />
+      <circle cx="486" cy="232" r="3.5" fill={cDC} />
+      <circle cx="486" cy="402" r="3.5" fill={cDC} />
       {/* nhãn trạng thái */}
       <rect x="120" y="300" width="250" height="44" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
       <text x="132" y="318" className="fill-(--chu-phu) text-[12px]">Đang:</text>
