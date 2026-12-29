@@ -94,6 +94,7 @@ export type TrangThaiKT = {
   apLuoi: number // kV
   mc901: boolean
   hoa: boolean // bộ hòa đồng bộ đang chạy
+  choGen: boolean // lệnh GEN khi chưa không tải: tự lên NO VOLT → NO LOAD rồi hòa
   tocLech: number // %, độ lệch tốc độ bộ hòa đặt thêm
   goc: number // °, góc lệch máy phát – lưới
   choDong: number // s còn lại tới khi 901 đóng (−1: chưa ra lệnh)
@@ -260,7 +261,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     mem: 0, diemDat: 100, diemDatDong: dongKhongTai(ts),
     ie: 0, ue: 0, u: 0,
     loi: null, choTuDong: false, giuPhim: 0,
-    apLuoi: ts.uLuoiChuan, mc901: false, hoa: false, tocLech: 0, goc: 180, choDong: -1,
+    apLuoi: ts.uLuoiChuan, mc901: false, hoa: false, choGen: false, tocLech: 0, goc: 180, choDong: -1,
     p: 0, pDat: 0, q: 0, iMF: 0, tach: null, canhBao: [], hoaKhop: 0,
     ghBat: tatCa(true), ghDang: tatCa(false), ghCho: tatCa(0),
     nhietR: 0, nhietS: 0, tangR: false, tangS: false, nongR: false, nongS: false,
@@ -324,6 +325,7 @@ function batDauMoiTu(s: TrangThaiKT, noi: Noi) {
 }
 
 function dapTu(s: TrangThaiKT, noi: Noi, ly_do: string) {
+  s.choGen = false
   if (!s.excOn) return
   s.dangMoiTu = false; s.dapTu = true; s.tDap = 0
   ghi(s, noi, `${ly_do} – cầu chỉnh lưu đảo chiều, dập từ`)
@@ -341,6 +343,7 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
         break
       }
       if (s.hoa) { s.hoa = false; s.choDong = -1; ghi(s, TT, "Lệnh NO LOAD – dừng hòa đồng bộ") ; break }
+      if (s.choGen) { s.choGen = false; ghi(s, TT, "Lệnh NO LOAD – bỏ hòa lưới, dừng ở không tải"); break }
       ghi(s, TT, "Lệnh NO LOAD – khởi động tổ máy H1 tới không tải")
       s.lenh = "noLoad"
       if (s.local) ghi(s, "Tự động", "Tủ kích từ đang ở LOCAL – kích từ chờ thao tác tại tủ")
@@ -372,13 +375,21 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     case "gen": {
       if (s.mc901) { ghi(s, TT, "GEN – tổ máy đang nối lưới"); break }
       if (s.hoa) { ghi(s, TT, "GEN – đang hòa đồng bộ"); break }
+      if (s.choGen) { ghi(s, TT, "GEN – đang lên máy, tới không tải sẽ tự hòa"); break }
       const thieu: string[] = []
       if (s.suKien) thieu.push("đang có sự kiện")
       if (s.local) thieu.push("tủ kích từ đang ở LOCAL")
       if (!s.auto) thieu.push("AVR đang ở MANUAL")
-      if (!(s.excOn && !s.dangMoiTu && !s.dapTu && s.toc >= 99.5 && s.u >= 90 && s.lenh === "noLoad")) thieu.push("tổ máy chưa ở không tải (NO LOAD)")
       if (s.loi != null) thieu.push("còn lỗi chưa xóa")
       if (thieu.length) { ghi(s, TT, `GEN không thực hiện: ${thieu.join("; ")}`, true); break }
+      if (!(s.excOn && !s.dangMoiTu && !s.dapTu && s.toc >= 99.5 && s.u >= 90 && s.lenh === "noLoad")) {
+        // chưa không tải: tự chạy NO VOLT → NO LOAD rồi hòa (như lệnh GEN thật)
+        s.choGen = true
+        ghi(s, TT, "Lệnh GEN – tự động lên máy: NO VOLT → NO LOAD → hòa đồng bộ")
+        if (s.lenh !== "noLoad") s.lenh = "noLoad"
+        if (!(s.excOn && !s.dapTu) && !s.choTuDong) s.choTuDong = true
+        break
+      }
       s.hoa = true; s.choDong = -1; s.hoaKhop = 0
       ghi(s, TT, `Lệnh GEN – bắt đầu hòa đồng bộ (áp lưới ${so(s.apLuoi)} kV)`)
       break
@@ -695,6 +706,15 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     else {
       if (!s.fcb) { s.fcb = true; ghi(s, "Tự động", "Tốc độ đạt 95 % – tủ kích từ tự đóng FCB") }
       batDauMoiTu(s, "Tự động")
+    }
+  }
+  // GEN tự động: tới không tải thì bắt đầu hòa
+  if (s.choGen) {
+    const huy = s.loi != null ? "có lỗi" : s.local ? "tủ kích từ chuyển LOCAL" : !s.auto ? "AVR chuyển MANUAL" : s.suKien ? "có sự kiện" : s.lenh !== "noLoad" ? "lệnh khác" : ""
+    if (huy) { s.choGen = false; ghi(s, "Tự động", `Bỏ hòa lưới tự động: ${huy}`, true) }
+    else if (s.excOn && !s.dangMoiTu && !s.dapTu && s.toc >= 99.5 && s.u >= Math.min(99.5, s.diemDat - 0.5) && s.pha >= 1) {
+      s.choGen = false; s.hoa = true; s.choDong = -1; s.hoaKhop = 0
+      ghi(s, "Tự động", `Đã không tải – bắt đầu hòa đồng bộ (áp lưới ${so(s.apLuoi)} kV)`)
     }
   }
 
