@@ -68,7 +68,7 @@ function KhoiCon({ ten, children }: { ten: string; children: React.ReactNode }) 
 
 function MayTinhTrungTam() {
   return (
-    <Khung ten="Máy tính trung tâm" phu="H1 OVERVIEW">
+    <Khung ten="Máy tính trung tâm" phu="H1 OVERVIEW" className="flex-1">
       <KhoiCon ten="H1 CONTROL">
         <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
           <DenLenh ten="Alarm reset" />
@@ -151,7 +151,7 @@ function SoDoMach() {
     </g>
   )
   return (
-    <svg viewBox="0 72 560 368" className="mx-auto w-full max-w-[600px]" role="img" aria-label="Sơ đồ mạch kích từ Đồng Nai 4">
+    <svg viewBox="0 72 560 368" className="mx-auto max-h-[300px] w-full max-w-[600px]" role="img" aria-label="Sơ đồ mạch kích từ Đồng Nai 4">
       {/* máy phát, thanh dẫn lên 901 */}
       <line x1="50" y1="96" x2="50" y2="370" stroke={cMF} strokeWidth="2.4" />
       <MayCat x={50} y={167} mo={!T.mc901} />
@@ -426,21 +426,18 @@ export function KichTu() {
       </div>
       <div className="@container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @min-[1080px]:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)_minmax(330px,1fr)]">
-          <MayTinhTrungTam />
-          <div className="flex min-w-0 flex-col gap-3">
-            <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
-              <div className="p-3"><SoDoMach /></div>
-            </Khung>
-            <Khung ten="Diễn biến theo thời gian" className="flex-1">
-              <div className="@container"><DoThiThoiGian /></div>
-            </Khung>
-          </div>
-          <div className="flex min-w-0 flex-col gap-3">
-            <TaiTu />
-            <Khung ten="Đặc tính không tải H1" phu="thí nghiệm 3/2012" className="flex-1">
-              <div className="p-3"><DoThiDacTinh /></div>
-            </Khung>
-          </div>
+          {/* hai hàng: sơ đồ | LCP ở trên, diễn biến | đặc tính ở dưới, mép trên hàng dưới thẳng nhau */}
+          <div className="@min-[1080px]:row-span-2 flex min-w-0 flex-col"><MayTinhTrungTam /></div>
+          <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
+            <div className="flex flex-1 items-center justify-center p-2"><SoDoMach /></div>
+          </Khung>
+          <TaiTu />
+          <Khung ten="Diễn biến theo thời gian">
+            <div className="@container"><DoThiThoiGian /></div>
+          </Khung>
+          <Khung ten="Đặc tính không tải H1" phu="thí nghiệm 3/2012">
+            <div className="p-3"><DoThiDacTinh /></div>
+          </Khung>
         </div>
       </div>
       <Khung ten="Nhật ký sự kiện"><NhatKy /></Khung>
