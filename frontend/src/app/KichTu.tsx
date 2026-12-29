@@ -285,7 +285,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <line x1="526" y1="232" x2="526" y2="422" stroke={cDC} strokeWidth="2" />
       {/* bộ phóng điện F02 (thyristor T1 song song ngược) rẽ từ mạch kích từ, dưới là R02 để hở */}
       <line x1="486" y1="232" x2="486" y2="262" stroke={cF02} strokeWidth="1.6" />
-      <rect x="452" y="262" width="62" height="62" rx="3" fill="#fff" stroke={cF02} strokeWidth="1.4" />
+      <rect x="458" y="262" width="56" height="62" rx="3" fill="#fff" stroke={cF02} strokeWidth="1.4" />
       <text x="492" y="257" className={chu}>F02</text>
       <g stroke={cF02} strokeWidth="1.4" fill="none">
         <line x1="486" y1="262" x2="486" y2="274" />
@@ -307,9 +307,8 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       {s.xaF02 ? <MuiTenDong d={vongXa} dai={1264} ie={s.ie} />
         : (s.fcb && (s.excOn || s.ie > 0.5)) && <MuiTenDong d={vongChinh} dai={1590} ie={s.ie} />}
       {/* nhãn trạng thái */}
-      <rect x="120" y="300" width="250" height="44" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
-      <text x="132" y="318" className="fill-(--chu-phu) text-[12px]">Đang:</text>
-      <text x="132" y="336" className="fill-(--chu) text-[13px] font-semibold">{trangThaiMach(s)}</text>
+      <rect x="110" y="306" width="290" height="26" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
+      <text x="120" y="323.5" className="text-[12.5px]"><tspan className="fill-(--chu-phu)">Đang: </tspan><tspan className="fill-(--chu) font-semibold">{trangThaiMach(s)}</tspan></text>
     </svg>
   )
 }
