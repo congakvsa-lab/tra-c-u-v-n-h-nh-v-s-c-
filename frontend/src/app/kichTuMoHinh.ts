@@ -312,13 +312,13 @@ const tatCa = <T,>(v: T) => ({ r: v, s: v, u: v, m: v, v: v }) as Record<GhKey, 
 
 // ---------- đèn ----------
 export function den(s: TrangThaiKT, ts: TriSoKT) {
-  const daCoAp = s.excOn && !s.dangMoiTu && !s.dapTu
   const [iMin, iMax] = gioiHanDong(ts, s)
   return {
     standstill: s.toc < 1 && s.lenh === "dung",
     startReady: s.toc < 1 && s.lenh === "dung" && s.loi == null && !s.excOn,
-    noVolt: s.toc >= 95 && !s.excOn && s.lenh !== "dung",
-    noLoad: daCoAp && s.toc >= 95 && s.u >= 90 && !s.mc901,
+    // đèn trạng thái (người dùng chốt 29/12/2026): tốc độ ≥ 95 % → NO VOLT; thêm điện áp ≥ 95 % Uđm → NO LOAD (NO VOLT tắt); 901 đóng → GEN (NO LOAD tắt)
+    noVolt: s.toc >= 95 && s.u < 95 && !s.mc901,
+    noLoad: s.toc >= 95 && s.u >= 95 && !s.mc901,
     gen: s.mc901,
     auto: s.auto, manual: !s.auto, local: s.local,
     amTrf: s.excOn && !s.dangMoiTu,
