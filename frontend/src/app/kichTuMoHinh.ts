@@ -63,7 +63,7 @@ export type SuKien = "sut" | "cao" | "tan"
 export const TEN_SU_KIEN: Record<SuKien, string> = {
   sut: "Sụt áp lưới còn 60 % trong 30 s", cao: "Áp lưới lên 250 kV trong 60 s", tan: "Tần số thấp khi không tải",
 }
-const TEN_GH: Record<GhKey, string> = {
+export const TEN_GH: Record<GhKey, string> = {
   r: "Dòng kích từ lớn nhất", s: "Dòng stator", u: "Thiếu kích từ Q(P)", m: "Dòng kích từ nhỏ nhất", v: "V/Hz",
 }
 const SK_SUT = 0.6, SK_SUT_T = 30, SK_CAO = 250, SK_CAO_T = 60, SK_TAN = 10, SK_TAN_GIU = 30 // sự kiện (F165)

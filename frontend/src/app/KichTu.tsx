@@ -8,7 +8,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  MAC_DINH_KT, apHL, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
+  MAC_DINH_KT, TEN_GH, apHL, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, PSettings } from "./KichTuLuoi"
@@ -172,6 +172,45 @@ function MuiTenDong({ d, dai, ie }: { d: string; dai: number; ie: number }) {
   )
 }
 
+// màu trạng thái tổ máy, dùng chung cho máy phát trên sơ đồ và dải trạng thái
+function mauMay(s: TrangThaiKT, noLoad: boolean) {
+  return s.mc901 ? { nen: "#EF8A82", vien: "#C8554D", chu: "#fff", ten: "Đang phát" }
+    : noLoad ? { nen: "#FBD3DC", vien: "#E0849A", chu: "#9F1239", ten: "Không tải" }
+    : s.toc < 1 ? { nen: "#BBF7D0", vien: "#16A34A", chu: "#14532D", ten: "Dừng" }
+    : { nen: "#fff", vien: "#94a3b8", chu: "#475569", ten: s.excOn ? "Đang lên áp" : s.toc >= 95 ? "Không kích từ" : "Đang lên tốc độ" }
+}
+
+/** dải trạng thái: liếc qua biết tổ máy đang ở đâu */
+function DaiTrangThai({ s, ts, noLoad }: { s: TrangThaiKT; ts: TriSoKT; noLoad: boolean }) {
+  const m = mauMay(s, noLoad)
+  const gh = (Object.keys(s.ghDang) as (keyof typeof s.ghDang)[]).filter((k) => s.ghDang[k])
+  const o = (ten: string, gt: string, dv: string) => (
+    <div className="flex items-baseline gap-1.5 border-l border-(--khung-vien) pl-3">
+      <span className="text-[12px] text-(--chu-nhat)">{ten}</span>
+      <span className="font-mono text-[18px] font-semibold tabular-nums text-(--chu)">{gt}</span>
+      <span className="text-[12px] text-(--chu-phu)">{dv}</span>
+    </div>
+  )
+  return (
+    <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-(--khung-vien) bg-white px-4 py-2">
+      <div className="flex items-center gap-2.5 pr-1">
+        <span className="text-[12px] text-(--chu-nhat)">Tổ máy H1</span>
+        <span className="rounded-md border-2 px-3 py-0.5 text-[15px] font-semibold" style={{ background: m.nen, borderColor: m.vien, color: m.chu }}>{m.ten}</span>
+      </div>
+      {o("Điện áp", so((s.u / 100) * ts.uDm, 2), "kV")}
+      {o("Tần số", so(s.toc / 2, 2), "Hz")}
+      {o("Dòng kích từ", so(s.ie, 0), "A")}
+      {o("P", so(s.p, 1), "MW")}
+      {o("Q", so(s.q, 1), "MVAr")}
+      <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+        {s.loi != null && <span className="rounded-full bg-red-600 px-2 py-0.5 text-[12px] font-medium text-white">Lỗi {s.loi}</span>}
+        {s.canhBao.length > 0 && <span className="rounded-full bg-red-50 px-2 py-0.5 text-[12px] font-medium text-red-700 ring-1 ring-red-200">Vượt biểu đồ P–Q</span>}
+        {gh.map((k) => <span key={k} className="rounded-full bg-orange-500 px-2 py-0.5 text-[12px] font-medium text-white">Giới hạn {TEN_GH[k].toLowerCase()}</span>)}
+      </div>
+    </div>
+  )
+}
+
 function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => void; noLoad: boolean }) {
   const tuNuoi = s.excOn && !s.dangMoiTu
   const cAC = tuNuoi ? DO : XAM // nhánh tự nuôi: rẽ đầu cực → MBA kích từ → cầu chỉnh lưu
@@ -180,10 +219,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
   const cMF = s.u > 1 ? DO : XAM // máy phát có điện áp
   // màu máy phát (người dùng chốt 29/12/2026): Standstill xanh lá; đang quay chưa kích từ (NO VOLT) trắng;
   // đã kích từ, xác lập không tải (NO LOAD) hồng nhạt; hòa lưới (901 đóng) đỏ như các trang khác
-  const mf = s.mc901 ? { nen: "#EF8A82", vien: "#C8554D", chu: "#fff" }
-    : noLoad ? { nen: "#FBD3DC", vien: "#E0849A", chu: "#9F1239" }
-    : s.toc < 1 ? { nen: "#BBF7D0", vien: "#16A34A", chu: "#14532D" }
-    : { nen: "#fff", vien: XAM, chu: "#475569" }
+  const mf = mauMay(s, noLoad)
   const cF02 = s.xaF02 ? DO : XAM // FCB mở khi còn dòng: xả qua F02
   const cCau = tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều từ cầu tới Q02 (hai cực)
   const cAm = cDC === DO || s.xaF02 ? DO : XAM // dây − phía rotor
@@ -606,7 +642,7 @@ export function KichTu() {
           <NativeSelectOption value="mt">Tình huống: Mồi từ thất bại</NativeSelectOption>
         </NativeSelect>
         <Button size="sm" variant="outline" onClick={() => setDung((x) => !x)}>{dung ? <><Play /> Tiếp tục</> : <><Pause /> Tạm dừng</>}</Button>
-        <Button size="sm" variant={nhanh > 1 ? "default" : "outline"} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Nhanh ×5</Button>
+        <Button size="sm" variant="outline" className={cn(nhanh > 1 && "border-[#1D5FBF] bg-[#EEF4FC] text-[#1D5FBF] hover:bg-[#E2ECFA]")} aria-pressed={nhanh > 1} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Nhanh ×5</Button>
         <Button size="sm" variant="outline" onClick={() => lamLai()}><RotateCcw /> Làm lại</Button>
         <label className="flex h-7 items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-2.5 text-[12.5px]">
           Áp lưới
@@ -619,6 +655,7 @@ export function KichTu() {
         <SuKien s={s} lam={lam} />
         <span className={cn("ml-auto flex h-7 items-center rounded-md border border-(--khung-vien) bg-white px-2.5 font-mono text-[13.5px] tabular-nums", dung && "text-(--chu-nhat)")}>{dinhGio(s.t)}</span>
       </div>
+      <DaiTrangThai s={s} ts={ts} noLoad={d.noLoad} />
       <div className="@container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @min-[1080px]:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)_minmax(330px,1fr)]">
           {/* hai hàng: sơ đồ | LCP ở trên, diễn biến | đặc tính ở dưới, mép trên hàng dưới thẳng nhau */}
