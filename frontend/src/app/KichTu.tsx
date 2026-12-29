@@ -209,8 +209,9 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <line x1="40" y1="428" x2="60" y2="428" stroke={XAM} strokeWidth="1.6" />
       <text x="22" y="430" className={chu}>G</text>
       {/* cuộn kích từ cạnh máy phát */}
-      <path d="M84,372 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
-      <line x1="84" y1="372" x2="84" y2="362" stroke={cAm} strokeWidth="2" />
+      <path d="M84,367 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="397" x2="84" y2="402" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="367" x2="84" y2="362" stroke={cAm} strokeWidth="2" />
       {/* dây (−): đầu − cuộn rotor → bộ dập từ → cực − của Q02 → cầu chỉnh lưu */}
       <line x1="84" y1="362" x2="486" y2="362" stroke={cAm} strokeWidth="2" />
       <line x1="444" y1="362" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
@@ -228,7 +229,7 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       {[200, 224, 248].map((x) => [thyr(x, 214, tuNuoi ? DO : XAM), thyr(x, 250, tuNuoi ? DO : XAM)])}
       <text x="224" y="188" textAnchor="middle" className={chu}>+EG.1</text>
       <line x1="266" y1="232" x2="416" y2="232" stroke={cCau} strokeWidth="2" />
-      <line x1="266" y1="258" x2="421" y2="258" stroke={cCau} strokeWidth="2" />
+      <line x1="266" y1="258" x2="417" y2="258" stroke={cCau} strokeWidth="2" />
       <text x="272" y="226" className="fill-(--chu) text-[13px] font-bold">+</text>
       <text x="272" y="274" className="fill-(--chu) text-[13px] font-bold">−</text>
       {/* tủ mồi từ A03 */}
@@ -265,13 +266,15 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <line x1="354" y1="204.8" x2="354" y2="232" stroke={cMT} strokeWidth="1.6" />
       <circle cx="354" cy="232" r="3.5" fill={tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM} />
       {/* Q02 – máy cắt kích từ */}
-      <line x1="416" y1="232" x2="421" y2="232" stroke={tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM} strokeWidth="2" />
-      <MayCat x={434} y={232} mo={!s.fcb} ngang onClick={() => lam({ loai: "fcb" })} />
-      <line x1="447" y1="232" x2="452" y2="232" stroke={cDC} strokeWidth="2" />
-      {/* cực − của Q02 (FCB cắt cả hai cực) */}
-      <MayCat x={434} y={258} mo={!s.fcb} ngang onClick={() => lam({ loai: "fcb" })} />
-      <line x1="434" y1="243" x2="434" y2="247" stroke={s.fcb ? DO : "#16A34A"} strokeWidth="1.4" strokeDasharray="2 1.5" />
-      <line x1="447" y1="258" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
+      <line x1="416" y1="232" x2="417" y2="232" stroke={cCau} strokeWidth="2" />
+      {/* Q02 – một máy cắt, một tiếp điểm, cắt cả hai cực + và − */}
+      <g onClick={() => lam({ loai: "fcb" })} className="cursor-pointer">
+        <rect x="417" y="221" width="24" height="48" rx="2" fill={s.fcb ? "#FEF2F2" : "#ECFDF5"} stroke={s.fcb ? DO : "#16A34A"} strokeWidth="2" />
+        {s.fcb ? <line x1="420" y1="245" x2="438" y2="245" stroke={DO} strokeWidth="2.4" />
+          : <line x1="422" y1="255" x2="436" y2="235" stroke="#16A34A" strokeWidth="2.4" />}
+      </g>
+      <line x1="441" y1="232" x2="452" y2="232" stroke={cDC} strokeWidth="2" />
+      <line x1="441" y1="258" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
       <text x="416" y="208" className={cn(chu, "cursor-pointer")} onClick={() => lam({ loai: "fcb" })}>Q02 (FCB)</text>
       <line x1="452" y1="232" x2="526" y2="232" stroke={cDC} strokeWidth="2" />
       <line x1="526" y1="232" x2="526" y2="402" stroke={cDC} strokeWidth="2" />
