@@ -156,3 +156,12 @@
 - [x] Sát hạch: hai thẻ Thực hành | Lý thuyết; làm bài Luyện tập / Thi, đồng hồ, lưới số câu, kết quả (F138–F141)
 - [x] Biên soạn → Sát hạch → Lý thuyết: nhập Excel, xem trước, cài đặt, kết quả thi (F142)
 - [x] Dựng, chạy thử và đối chiếu C151–C158 (người dùng thử C151–C158 đạt)
+
+## GĐ30. Mô phỏng hệ thống kích từ UNITROL 5000 – đợt 1: lên máy đến không tải — chưa làm
+- [ ] Lưu trị số cài kích từ (bảng cài đặt, API đọc/ghi, mặc định từ báo cáo 2020) và Biên soạn → Kích từ có PIN (F151)
+- [ ] Bộ tính mô phỏng: tuabin lên tốc độ, mồi từ, tự nuôi, khởi động mềm, AVR / MANUAL, dập từ theo đặc tính không tải (F147–F149)
+- [ ] Máy tính trung tâm: ô lệnh cạnh đèn, đèn, số đo; quyền LOCAL / REMOTE (F144)
+- [ ] Sơ đồ mạch kích từ chạy theo trạng thái, bấm Q02 đóng/cắt FCB, bấm Q13 (F145)
+- [ ] Bảng LCP: phím, đèn, màn hình 4 / 8 dòng (F146)
+- [ ] Đồ thị đặc tính không tải có chấm làm việc, diễn biến theo thời gian, nhật ký (M14)
+- [ ] Tạm dừng, chạy nhanh ×5, làm lại; tình huống mồi từ thất bại (F150)
