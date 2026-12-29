@@ -44,6 +44,13 @@ def test_sua_bao_loi(client, bs):
         (("manMax", 0), "Dải điểm đặt MANUAL"),
         (("manMax", 30), "Giới hạn trên MANUAL"),
         (("docGiuMan", 1), "MANUAL khi giữ phím"),
+        (("ghIeTh", 200), "Mức nhiệt dòng kích từ phải nhỏ hơn mức trần"),
+        (("ghIEq", 100), "Mức nhiệt dòng stator phải nhỏ hơn"),
+        (("ghIeT", 0), "1305"),
+        (("qp25", -45), "đi lên hoặc bằng"),
+        (("qp0", 10), "1501–1505"),
+        (("vhzMax", 100), "1913"),
+        (("ghIeMin", 120), "1507"),
     ]:
         d = dict(goc)
         d[sua[0]] = sua[1]
@@ -67,3 +74,16 @@ def test_tri_so_hoa_luoi_gd31(client, bs):
     cu = {k: v for k, v in d.items() if k not in ("docTai", "buocLuoi", "hoaGoc")}
     assert bs.put("/api/bien-soan/tri-so-kich-tu", json=cu).status_code == 200
     assert client.get("/api/kich-tu/tri-so").json()["buocLuoi"] == 0.45
+
+
+def test_tri_so_gioi_han_gd32(client, bs):
+    """GĐ32: trị số bộ giới hạn theo sổ setting 2025, sửa và khôi phục được (C182)."""
+    d = client.get("/api/kich-tu/tri-so").json()
+    assert (d["ghIeTh"], d["ghIeMax"], d["ghIeT"], d["ghIeTc"], d["ghIeNguoi"]) == (110, 200, 10, 1, 100)
+    assert (d["ghITh"], d["ghIEq"], d["ghIT"], d["ghITc"], d["ghINguoi"]) == (105, 130, 10, 1, 100)
+    assert [d[k] for k in ("qp0", "qp25", "qp50", "qp75", "qp100")] == [-40, -40, -36, -28, -20]
+    assert (d["ghIeMin"], d["vhzDoc"], d["vhzU"], d["vhzMax"], d["vhzTre"]) == (0, 105, 105, 115, 0)
+    d["ghIeT"] = 5
+    assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
+    assert client.get("/api/kich-tu/tri-so").json()["ghIeT"] == 5.0
+    assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["ghIeT"] == 10.0

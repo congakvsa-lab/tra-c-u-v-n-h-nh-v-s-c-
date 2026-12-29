@@ -48,14 +48,35 @@ MAC_DINH = {
     "manMin": 0.0,
     "manMax": 110.0,
     "docGiuMan": 300.0,
+    # GĐ32 – các bộ giới hạn (sổ so sánh setting hệ thống kích từ ĐN4 2025)
+    "ghIeTh": 110.0,  # 1301 REF1 IETH, % dòng kích từ định mức
+    "ghIeMax": 200.0,  # 1303 REF1 IEMAX
+    "ghIeT": 10.0,  # 1305 TIME IEMAX SEL, s
+    "ghIeTc": 1.0,  # 1306 TC IERED MAX-TH, s
+    "ghIeNguoi": 100.0,  # 1307 TIME IE BACK INT, s
+    "ghITh": 105.0,  # 1401 REF1 I MACH TH, % dòng stator định mức
+    "ghIEq": 130.0,  # 1403 I MACH EQUIVALENT
+    "ghIT": 10.0,  # 1404 TIME I EQUIVALENT, s
+    "ghITc": 1.0,  # 1405 TC I MACH RED, s
+    "ghINguoi": 100.0,  # 1406 TIME I BACK INT, s
+    "qp0": -40.0,  # 1501 REF0 Q(P) LIM, % của S định mức
+    "qp25": -40.0,  # 1502
+    "qp50": -36.0,  # 1503
+    "qp75": -28.0,  # 1504
+    "qp100": -20.0,  # 1505
+    "ghIeMin": 0.0,  # 1507 REF IEMIN LIM AVR, %
+    "vhzDoc": 105.0,  # 1911 REF V/Hz LIM AVR, %
+    "vhzU": 105.0,  # 1912 REF UMAX fNOM AVR, %
+    "vhzMax": 115.0,  # 1913 REF UMAX AVR, %
+    "vhzTre": 0.0,  # 1914 DELAY V/Hz LIM, s
     "nguon": "Biên bản thí nghiệm hở mạch / ngắn mạch H1 3/2012; phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 "
              "(SOFTSTART RAMP 8 s, REF UMAX fNOM 105 %, RAMP TIME REF 60 s); hướng dẫn vận hành HD-QT-VH4-04-06; "
-             "T'd0 6 s tính từ thử bước −5 % năm 2020",
+             "T'd0 6 s tính từ thử bước −5 % năm 2020; bộ giới hạn theo sổ so sánh setting hệ thống kích từ ĐN4 (2025)",
 }
 
 SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
       "sDm", "pMax", "iDm", "ieDm", "xd", "xq", "xe", "heSoIe", "uLuoiChuan", "hoaGoc", "hoaDf", "hoaDu", "tDongMC",
-      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan")
+      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre")
 
 
 def doc(db: Session) -> dict:
@@ -144,6 +165,46 @@ def kiem_tra(gt: dict) -> str | None:
         return "Giới hạn trên MANUAL phải đủ đưa máy lên không tải định mức"
     if not 10 <= gt["docGiuMan"] <= 3600:
         return "Thời gian chạy hết dải MANUAL khi giữ phím ghi bằng giây, từ 10 đến 3600, ví dụ 300"
+    return kiem_tra_gioi_han(gt)
+
+
+def kiem_tra_gioi_han(gt: dict) -> str | None:
+    """GĐ32: trị số các bộ giới hạn."""
+    if not 50 <= gt["ghIeTh"] <= 300:
+        return "Mức nhiệt dòng kích từ (1301) ghi theo % dòng kích từ định mức, từ 50 đến 300, ví dụ 110"
+    if not gt["ghIeTh"] < gt["ghIeMax"] <= 500:
+        return "Mức nhiệt dòng kích từ phải nhỏ hơn mức trần (1303), trần tối đa 500 %"
+    if not 0.1 <= gt["ghIeT"] <= 1000:
+        return "Thời gian ở trần dòng kích từ (1305) ghi bằng giây, từ 0,1 đến 1000, ví dụ 10"
+    if not 0.01 <= gt["ghIeTc"] <= 100:
+        return "Hằng số hạ mức dòng kích từ (1306) ghi bằng giây, từ 0,01 đến 100, ví dụ 1"
+    if not 1 <= gt["ghIeNguoi"] <= 10000:
+        return "Thời gian nguội dòng kích từ (1307) ghi bằng giây, từ 1 đến 10000, ví dụ 100"
+    if not 50 <= gt["ghITh"] <= 300:
+        return "Mức nhiệt dòng stator (1401) ghi theo % dòng stator định mức, từ 50 đến 300, ví dụ 105"
+    if not gt["ghITh"] < gt["ghIEq"] <= 500:
+        return "Mức nhiệt dòng stator phải nhỏ hơn mức quy đổi (1403), tối đa 500 %"
+    if not 0.1 <= gt["ghIT"] <= 1000:
+        return "Thời gian ở mức quy đổi dòng stator (1404) ghi bằng giây, từ 0,1 đến 1000, ví dụ 10"
+    if not 0.01 <= gt["ghITc"] <= 100:
+        return "Hằng số hạ mức dòng stator (1405) ghi bằng giây, từ 0,01 đến 100, ví dụ 1"
+    if not 1 <= gt["ghINguoi"] <= 10000:
+        return "Thời gian nguội dòng stator (1406) ghi bằng giây, từ 1 đến 10000, ví dụ 100"
+    qp = [gt[k] for k in ("qp0", "qp25", "qp50", "qp75", "qp100")]
+    if not all(-150 <= q <= 0 for q in qp):
+        return "Đường thiếu kích từ Q(P) (1501–1505) ghi theo % của công suất định mức, từ −150 đến 0, ví dụ −40"
+    if any(b < a for a, b in zip(qp, qp[1:])):
+        return "Đường thiếu kích từ Q(P): Q giới hạn phải đi lên hoặc bằng khi P tăng (ví dụ −40, −40, −36, −28, −20)"
+    if not 0 <= gt["ghIeMin"] <= 100:
+        return "Dòng kích từ nhỏ nhất (1507) ghi theo % dòng kích từ định mức, từ 0 đến 100, ví dụ 0"
+    if not 50 <= gt["vhzDoc"] <= 200:
+        return "Độ dốc V/Hz (1911) ghi theo %, từ 50 đến 200, ví dụ 105"
+    if not 100 <= gt["vhzU"] <= 150:
+        return "Điện áp tối đa ở tần số định mức (1912) ghi theo %, từ 100 đến 150, ví dụ 105"
+    if not gt["vhzU"] <= gt["vhzMax"] <= 150:
+        return "Điện áp tối đa tuyệt đối (1913) phải từ mức 1912 trở lên, tối đa 150 %"
+    if not 0 <= gt["vhzTre"] <= 600:
+        return "Thời gian trễ V/Hz (1914) ghi bằng giây, từ 0 đến 600, ví dụ 0"
     return None
 
 

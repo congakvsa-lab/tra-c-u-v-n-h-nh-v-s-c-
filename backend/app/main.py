@@ -1620,6 +1620,26 @@ class TriSoKichTuIn(BaseModel):
     manMin: float = 0.0
     manMax: float = 110.0
     docGiuMan: float = 300.0
+    ghIeTh: float = 110.0
+    ghIeMax: float = 200.0
+    ghIeT: float = 10.0
+    ghIeTc: float = 1.0
+    ghIeNguoi: float = 100.0
+    ghITh: float = 105.0
+    ghIEq: float = 130.0
+    ghIT: float = 10.0
+    ghITc: float = 1.0
+    ghINguoi: float = 100.0
+    qp0: float = -40.0
+    qp25: float = -40.0
+    qp50: float = -36.0
+    qp75: float = -28.0
+    qp100: float = -20.0
+    ghIeMin: float = 0.0
+    vhzDoc: float = 105.0
+    vhzU: float = 105.0
+    vhzMax: float = 115.0
+    vhzTre: float = 0.0
     nguon: str = ""
 
 
