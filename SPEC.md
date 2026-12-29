@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -287,6 +287,13 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - **Nhật ký** ghi từng bước, ví dụ: "Giới hạn dòng kích từ: bắt đầu tích nhiệt (Ie 1 650 A > 1 573 A)"; "Giới hạn dòng kích từ: đủ nhiệt – hạ mức về 1 573 A"; "Giới hạn dòng kích từ: hết nhiệt – trả trần 2 860 A"; "Giới hạn dòng stator: đủ nhiệt – kéo Q về (I 7 863 A > 7 698 A)"; khi đã kéo tới mép ổn định mà Q chưa về 0 thì ghi thêm "Bộ stator không kéo Q thêm được – sát giới hạn ổn định"; "Giới hạn thiếu kích từ Q(P) làm việc: giữ Q ≥ −82 MVAr" / "thôi làm việc"; "Giới hạn V/Hz làm việc: 47,6 Hz, điện áp tối đa 100 %" / "thôi làm việc"; "Bắt đầu sự kiện: Sụt áp lưới còn 60 % (138 kV) trong 30 s" / "Hết sự kiện".
 - F167. **Biên soạn → Kích từ** thêm nhóm "**Bộ giới hạn (đợt 3)**": các trị số 1301, 1303, 1305, 1306, 1307; 1401, 1403, 1404, 1405, 1406; 1501–1505; 1507; 1911, 1912, 1913, 1914, kèm số hiệu tham số trong tên ô. Lưu cùng thông số kích từ, cần PIN. Kiểm tra: mức nhiệt nhỏ hơn mức trần (1301 < 1303; 1401 < 1403); các thời gian lớn hơn 0; Q(P) từ −150 % đến 0 và đi lên hoặc bằng khi P tăng; 1913 ≥ 1912.
 
+### Kích từ – đặt P và Q trực tiếp (GĐ33)
+- F168. **Gõ thẳng P đặt**: đã hòa lưới, bấm vào ô **P settings** ở khối GOVERNOR, gõ số MW (0–170, số nguyên) rồi Enter hoặc bấm ra ngoài → P đặt đổi, P thực chạy dần tới đó 3 MW/s như hiện nay; nhật ký "P settings … MW". Ngoài dải 0–170 hoặc không phải số → không nhận, ghi lý do. Nút ▲▼ (5 MW mỗi lần) giữ nguyên. Chưa hòa hoặc đang tách lưới: ô khóa như hiện nay.
+- F169. **MVar control on (giữ Q)**: ô lệnh **MVar control on** ở khối EXCITATION mở khóa khi đã hòa lưới, REMOTE, AUTO. Bấm → bật (đèn sáng), bấm lại → tắt. Khi bật, **Q đặt** lấy bằng Q đang có (làm tròn), không giật; ô **Q settings** hiện số Q đặt. Gõ Q đặt vào ô (**−104 đến +104 MVAr**) hoặc bấm ▲▼ (**5 MVAr** mỗi lần). Tủ kích từ tự chỉnh dần điểm đặt điện áp AVR để Q về Q đặt với tốc độ **2 MVAr/s** (dùng tạm, sửa được). Áp lưới hay P thay đổi thì Q vẫn giữ, điện áp đầu cực đổi theo. Điểm đặt điện áp vẫn trong dải 90–105 %; chạm mép mà Q chưa tới → nhật ký "Điểm đặt điện áp đã ở giới hạn – Q chưa đạt Q đặt". Các bộ giới hạn đợt 3 vẫn được ưu tiên: Q đặt vượt đường thiếu kích từ Q(P) hay giới hạn stator thì bộ giới hạn giữ lại, khung Bộ giới hạn và đường trên P–Q tô cam như đợt 3.
+- F170. **Tự tắt MVar control** (về AVR giữ áp ở điểm đặt đang có, nhật ký ghi lý do): bấm lại ô MVar control on; chuyển MANUAL; chuyển LOCAL; lệnh NO LOAD hoặc Standstill khi đang phát (trình tự tách lưới đưa Q về gần 0 như đợt 2); cắt 901. Khi MVar control tắt, ▲▼ ở Q settings trở lại đổi điểm đặt điện áp như đợt 2.
+- F171. **COS-PHI ctrl on** không dùng (ca trực không dùng): ô vẫn khóa, ghi chú "không dùng ở Đồng Nai 4". Phím Cos.Cont.ON/OFF trên LCP giữ như hiện nay.
+- F172. **Biên soạn → Kích từ** thêm vào nhóm đợt 2: tốc độ giữ Q (MVAr/s, mặc định 2), Q đặt nhỏ nhất (−104 MVAr), Q đặt lớn nhất (+104 MVAr), bước Q mỗi lần bấm (5 MVAr).
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -426,6 +433,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R23 (`to_vang_lech`, GĐ29). Nếu trong file có ô phương án **tô vàng** mà ô tô vàng khác số ở cột Đáp án thì **lấy theo cột Đáp án** và ghi chú vàng "STT 18: cột Đáp án ghi 4 nhưng ô tô vàng là phương án 3". Hai câu giống hệt nhau (cả nội dung và các phương án) thì giữ một, ghi chú vàng. Độ khó gộp chữ hoa chữ thường (EASY = easy), ô trống ghi "—".
 
 ## Cần xác nhận
+- (GĐ33) Tốc độ tủ kích từ đưa Q về Q đặt khi bật MVar control: dùng tạm **2 MVAr/s** (từ 0 lên 100 MVAr mất khoảng 50 s). Sửa được trong Biên soạn → Kích từ.
 - (GĐ29) Ký hiệu phương án khi hiện: Điều hành viên **1 2 3 4**, Trưởng ca **A B C D** (theo cách các phương án trong file nhắc nhau; đổi được trong cài đặt bộ đề). Chỉ là nhãn đứng trước phương án, **nội dung phương án giữ nguyên như file**. Mức đạt mặc định 80 % (sửa được).
 - (GĐ29) Bộ đề lấy theo chức danh: chức danh hiện ghi "ĐHV"; người chức danh Trưởng ca cần ghi "TC" hoặc "Trưởng ca" trong Biên soạn → Nhân viên.
 - (GĐ27) Dòng chạy vòng khi chập vòng là ước lượng: hệ số 520 A mỗi vòng chọn để ngưỡng 2 500 A ứng với 5 vòng (người dùng chọn); dòng lệch bình thường 50 A và 0,8 % dòng máy phát khi ngắn mạch ngoài là giả định, thay bằng số đo "G TRANSVERSE" khi có. Ngắn mạch ① ② trong cuộn dây coi như các nhánh còn cân bằng.
@@ -696,6 +704,11 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C166. (GĐ30) Tạm dừng: mọi số và đồ thị đứng yên, bấm Tiếp tục chạy tiếp; Chạy nhanh ×5: tuabin lên tốc độ trong khoảng 7 s đồng hồ thật. Biên soạn → Kích từ (có PIN): đổi điểm 100 % của đặc tính thành 800 A, lưu; trang kích từ lên máy lại thì dòng kích từ không tải khoảng 800 A; Khôi phục giá trị gốc thì về 785 A. Trên điện thoại (rộng 375) các khung xếp chồng, không tràn ngang.
 - [x] C167. (GĐ31) Không tải 15,75 kV, áp lưới 230 kV, REMOTE AUTO: bấm GEN → khung đồng bộ kế hiện, kim quay chậm (khoảng 1 vòng / 10 s), đèn ĐỦ ĐIỀU KIỆN sáng khi δ ≤ 30°, Δf ≤ 0,25 Hz, ΔU ≤ 10 %; 901 đóng khi góc gần 0°, nhật ký ghi "Đóng 901 ở góc …°"; ngay sau hòa P ≈ 0 MW, Q ≈ 0 MVAr, Ie ≈ 785 A.
 - [x] C183. (GĐ32) Tổ máy đứng yên, bấm GEN một lần → tổ máy tự lên tốc độ, khoảng 28 s tự kích từ, khoảng 37 s đạt 15,75 kV (NO LOAD) rồi tự hòa, 901 đóng khoảng 42 s; không cần bấm NO LOAD trước.
+- [ ] C184. (GĐ33) Đã hòa, P 120 MW: bấm vào ô P settings, gõ 150, Enter → nhật ký "P settings 150 MW", P chạy lên 150 MW trong khoảng 10 s. Gõ 200 → không nhận, nhật ký báo ngoài dải 0–170 MW.
+- [ ] C185. (GĐ33) Đã hòa, 170 MW, 230 kV, Q khoảng 13 MVAr: bấm MVar control on → đèn sáng, ô Q settings hiện 13 MVAr. Gõ 60 → Q tăng dần khoảng 2 MVAr/s, khoảng 24 s sau Q ≈ 60 MVAr, điểm đặt điện áp tự lên, điện áp đầu cực trên 15,75 kV.
+- [ ] C186. (GĐ33) Đang C185 (MVar control on, Q đặt 60): kéo áp lưới xuống 220 kV → Q tạm tăng rồi về lại khoảng 60 MVAr, điện áp đầu cực thấp hơn trước. Bấm ▼ ở Q settings hai lần → Q đặt 50 MVAr, Q về 50.
+- [ ] C187. (GĐ33) MVar control on, 170 MW: gõ Q đặt −104 → Q giảm tới khoảng −50 MVAr thì bộ thiếu kích từ Q(P) giữ lại (đường Q(P) tô cam), Q không xuống thêm. Gõ 105 → không nhận (ngoài dải −104 đến +104).
+- [ ] C188. (GĐ33) MVar control on: bấm AVR manual (hoặc chuyển LOCAL, hoặc NO LOAD) → MVar control tự tắt, nhật ký ghi lý do; bấm ▲▼ ở Q settings lại đổi điểm đặt điện áp như đợt 2. Ô COS-PHI ctrl on vẫn khóa.
 - [x] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự về khoảng 97,8 % (15,40 kV); sau khi đóng Q ≈ 0 MVAr (nếu giữ 100 % thì sau hòa Q khoảng 24 MVAr).
 - [x] C169. (GĐ31) Đã hòa, 230 kV: P settings ▲ đến 170 MW → P tăng dần 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q màu xanh.
 - [x] C170. (GĐ31) Ở 170 MW, 230 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 101,35 %) → Q tăng mỗi lần khoảng 5 MVAr, lên khoảng 28 MVAr, Ie khoảng 1150 A; về 100 % rồi kéo áp lưới lên 235 kV → Q khoảng −11 MVAr (nhận Q), Ie khoảng 990 A.
@@ -837,10 +850,14 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 
 ### GĐ32. Mô phỏng hệ thống kích từ – đợt 3: các bộ giới hạn (Đồng Nai 4)
 - Chức năng: F160, F161, F162, F163, F164, F165, F166, F167
-- Hoàn thành khi: C175, C176, C177, C178, C179, C180, C181, C182
+- Hoàn thành khi: C175, C176, C177, C178, C179, C180, C181, C182, C183
+
+### GĐ33. Kích từ – đặt P và Q trực tiếp (Đồng Nai 4)
+- Chức năng: F168, F169, F170, F171, F172
+- Hoàn thành khi: C184, C185, C186, C187, C188
 
 ## Để sau
-- (GĐ31) Đặt Q trực tiếp (MVar control on, ô Q settings), giữ cos φ (COS-PHI ctrl on, Cos.Cont.ON); hòa lưới bằng tay. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: đợt 4 PSS (cần biên bản thử PSS, trị số 2002–2024); đợt 5 sự cố (chuyển kênh, mất PT, sa thải tải theo dao động ký thí nghiệm).
+- (GĐ31) Hòa lưới bằng tay. (GĐ33) Giữ cos φ (COS-PHI ctrl on) – ca trực không dùng. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: đợt 4 PSS (cần biên bản thử PSS, trị số 2002–2024); đợt 5 sự cố (chuyển kênh, mất PT, sa thải tải theo dao động ký thí nghiệm).
 - (GĐ29) Thống kê câu hay sai nhất; sửa từng câu trắc nghiệm ngay trên web; câu có hình ảnh; câu nhiều đáp án đúng.
 - Đánh dấu sự cố hay gặp.
 - Ghi nhận các lần sự cố thực tế để rút kinh nghiệm.
