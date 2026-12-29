@@ -1,4 +1,4 @@
-// GĐ30 – Mô phỏng hệ thống kích từ UNITROL 5000, đợt 1 (lên máy đến không tải), Đồng Nai 4.
+// GĐ30–31 – Mô phỏng hệ thống kích từ UNITROL 5000, Đồng Nai 4: đợt 1 lên máy đến không tải, đợt 2 hòa lưới và điều khiển Q.
 // Chỉ để xem và thao tác trực quan; mọi tính toán ở kichTuMoHinh.ts, trị số lấy từ Biên soạn → Kích từ.
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Pause, Play, FastForward, RotateCcw, ChevronUp, ChevronDown, AlertTriangle } from "lucide-react"
@@ -8,13 +8,10 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  MAC_DINH_KT, chay, den, dinhGio, giaTriLCP, khoiTao, thaoTac,
+  MAC_DINH_KT, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
-import { BieuDoPQ, DongBoKe, PSettings, diemLamViec } from "./kichTuDot2Mau"
-
-/** GĐ31 xem thử: số liệu giả của đợt 2 */
-type Mau2 = { goc: number; dU: number; dF: number; p: number; pDat: number; q: number; doiP: (d: number) => void; doiSp: (d: number) => void }
+import { BieuDoPQ, DongBoKe, PSettings } from "./KichTuLuoi"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -77,7 +74,8 @@ function KhoiCon({ ten, children }: { ten: string; children: React.ReactNode }) 
   )
 }
 
-function MayTinhTrungTam({ s, d, lam, m }: { s: TrangThaiKT; d: Den; lam: Lam; m?: Mau2 }) {
+function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; ts: TriSoKT }) {
+  const dU = s.mc901 ? 0 : s.u - ugPu(s, ts) * 100, dF = s.mc901 ? 0 : (50 * s.toc) / 100 - 50, a = gocLech(s.goc)
   return (
     <Khung ten="Máy tính trung tâm" phu="H1 OVERVIEW" className="flex-1">
       <KhoiCon ten="H1 CONTROL">
@@ -87,29 +85,29 @@ function MayTinhTrungTam({ s, d, lam, m }: { s: TrangThaiKT; d: Den; lam: Lam; m
           <DenVuong ten="Start ready" sang={d.startReady} />
           <DenLenh ten="NO LOAD" sang={d.noLoad} onClick={() => lam({ loai: "noLoad" })} />
           <DenLenh ten="Standstill" sang={d.standstill} onClick={() => lam({ loai: "standstill" })} />
-          <DenLenh ten="GEN" sang={m ? true : d.gen} onClick={() => lam({ loai: "gen" })} khoa={m ? undefined : "Hòa lưới dùng ở đợt 2"} />
+          <DenLenh ten="GEN" sang={d.gen} onClick={() => lam({ loai: "gen" })} />
         </div>
       </KhoiCon>
-      {m && (
+      {(s.hoa || s.mc901) && (
         <KhoiCon ten="SYNCHRONIZING · đồng bộ kế">
-          <DongBoKe goc={m.goc} dU={m.dU} dF={m.dF} du={Math.abs(m.dU) <= 10 && Math.abs(m.dF) <= 0.25 && Math.abs(((m.goc % 360) + 540) % 360 - 180) <= 30} />
+          <DongBoKe ts={ts} goc={s.goc} dU={dU} dF={dF} du={s.mc901 || (Math.abs(dU) <= ts.hoaDu && Math.abs(dF) <= ts.hoaDf && Math.abs(a) <= ts.hoaGoc)} />
         </KhoiCon>
       )}
       <KhoiCon ten="GOVERNOR">
         <OSo ten="Unit speed" gt={so(s.toc)} dv="%" />
         <OSo ten="Guide vane open degree" gt={so(s.canh)} dv="%" />
-        {m && <PSettings pDat={m.pDat} p={m.p} doi={m.doiP} />}
+        <PSettings pDat={s.pDat} p={s.p} doi={(x) => lam({ loai: "pDat", huong: x > 0 ? 1 : -1 })} />
       </KhoiCon>
       <KhoiCon ten="EXCITATION">
-        <OSo ten="Reactive power Q" gt={so(m ? m.q : 0, m ? 1 : 2)} dv="MVAr" />
+        <OSo ten="Reactive power Q" gt={so(s.q, 1)} dv="MVAr" />
         <div className="flex items-center gap-2">
           <div className="flex-1"><OSo ten="Q settings" gt="—" dv="MVAr" /></div>
           <div className="flex flex-col">
-            <button onClick={() => (m ? m.doiSp(1) : lam({ loai: "tangGiam", huong: 1, noi: "Trung tâm" }))} className="grid h-4 w-7 place-items-center rounded-t border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Tăng điểm đặt"><ChevronUp className="size-3.5" /></button>
-            <button onClick={() => (m ? m.doiSp(-1) : lam({ loai: "tangGiam", huong: -1, noi: "Trung tâm" }))} className="grid h-4 w-7 place-items-center rounded-b border border-t-0 border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Giảm điểm đặt"><ChevronDown className="size-3.5" /></button>
+            <button onClick={() => lam({ loai: "tangGiam", huong: 1, noi: "Trung tâm" })} className="grid h-4 w-7 place-items-center rounded-t border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Tăng điểm đặt"><ChevronUp className="size-3.5" /></button>
+            <button onClick={() => lam({ loai: "tangGiam", huong: -1, noi: "Trung tâm" })} className="grid h-4 w-7 place-items-center rounded-b border border-t-0 border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Giảm điểm đặt"><ChevronDown className="size-3.5" /></button>
           </div>
         </div>
-        <p className="t-ghichu">{m ? "Đã hòa lưới: mỗi lần ▲▼ đổi điểm đặt 0,45 % (Q đổi khoảng 5 MVAr), AVR giữ áp. Ô Q settings dùng ở đợt sau." : "Chưa hòa lưới: ▲▼ tăng/giảm điểm đặt điện áp. Ô Q settings dùng khi đã hòa lưới (đợt 2)."}</p>
+        <p className="t-ghichu">{s.mc901 ? `Đã hòa lưới: mỗi lần ▲▼ đổi điểm đặt ${so(ts.buocLuoi, 2)} % (Q đổi khoảng 5 MVAr), AVR giữ áp. Ô Q settings dùng ở đợt sau.` : `Chưa hòa lưới: mỗi lần ▲▼ đổi điểm đặt điện áp ${so(ts.buoc, 0)} %. Ô Q settings dùng ở đợt sau.`}</p>
         <div className="grid grid-cols-[auto_auto] justify-between gap-x-2 gap-y-1.5 pt-1">
           <DenLenh ten="PSS on/off" onClick={() => lam({ loai: "khoa", ten: "PSS on/off" })} khoa="PSS dùng ở đợt 4" />
           <DenVuong ten="Local mode" sang={d.local} />
@@ -117,9 +115,9 @@ function MayTinhTrungTam({ s, d, lam, m }: { s: TrangThaiKT; d: Den; lam: Lam; m
           <DenVuong ten="A-M Trf ready" sang={d.amTrf} />
           <DenVuong ten="AVR manual" sang={d.manual} />
           <DenVuong ten="Max setpoint" sang={d.maxSp} />
-          <DenLenh ten="COS-PHI ctrl on" onClick={() => lam({ loai: "khoa", ten: "COS-PHI ctrl on" })} khoa="Dùng khi đã hòa lưới (đợt 2)" />
+          <DenLenh ten="COS-PHI ctrl on" onClick={() => lam({ loai: "khoa", ten: "COS-PHI ctrl on" })} khoa="Dùng ở đợt sau" />
           <DenVuong ten="Min setpoint" sang={d.minSp} />
-          <DenLenh ten="MVar control on" onClick={() => lam({ loai: "khoa", ten: "MVar control on" })} khoa="Dùng khi đã hòa lưới (đợt 2)" />
+          <DenLenh ten="MVar control on" onClick={() => lam({ loai: "khoa", ten: "MVar control on" })} khoa="Dùng ở đợt sau" />
           <DenVuong ten="Channel1 on" sang={d.ch1} />
           <span />
           <DenVuong ten="Channel2 on" sang={d.ch2} />
@@ -163,7 +161,7 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
   const cDC = (s.excOn && s.fcb && s.ie > 0.5) || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều sau Q02 tới cuộn kích từ
   const cMF = s.u > 1 ? DO : XAM // máy phát có điện áp
   // màu máy phát như trang Rơ le: phát (901 đóng) đỏ nhạt; 901 mở, FCB đóng (không tải có kích từ) vàng nhạt; mất kích từ: trắng
-  const mf = s.fcb && s.excOn ? { nen: "#F6D77A", vien: "#C9A227", chu: "#7A5C00" } : { nen: "#fff", vien: XAM, chu: "#475569" }
+  const mf = s.mc901 ? { nen: "#FBC4C4", vien: DO, chu: "#7F1D1D" } : s.fcb && s.excOn ? { nen: "#F6D77A", vien: "#C9A227", chu: "#7A5C00" } : { nen: "#fff", vien: XAM, chu: "#475569" }
   const cF02 = s.xaF02 ? DO : XAM // FCB mở khi còn dòng: xả qua F02
   const chu = "fill-(--chu) text-[14px] font-semibold"
   const phu = "fill-(--chu-nhat) text-[12.5px]"
@@ -180,7 +178,7 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
     <svg viewBox="0 72 560 368" className="mx-auto max-h-[300px] w-full max-w-[600px]" role="img" aria-label="Sơ đồ mạch kích từ Đồng Nai 4">
       {/* máy phát, thanh dẫn lên 901 */}
       <line x1="50" y1="96" x2="50" y2="370" stroke={cMF} strokeWidth="2.4" />
-      <MayCat x={50} y={167} mo />
+      <MayCat x={50} y={167} mo={!s.mc901} />
       <text x="70" y="172" className={chu}>901</text>
       <circle cx="50" cy="232" r="4" fill={cMF} />
       <circle cx="50" cy="392" r="24" fill={mf.nen} stroke={mf.vien} strokeWidth="2.4" />
@@ -430,7 +428,7 @@ function DoThiThoiGian({ s }: { s: TrangThaiKT }) {
   const x = (t: number) => L + ((t - t0) / (tMax - t0)) * (W - L - R)
   const ds = s.mau.filter((p) => p.t >= t0)
   const h = H - TP - B
-  const duong = (k: "toc" | "u" | "ie" | "ue", min: number, max: number) =>
+  const duong = (k: "toc" | "u" | "ie" | "ue" | "p" | "q", min: number, max: number) =>
     ds.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${(TP + (1 - (Math.min(max, Math.max(min, p[k])) - min) / (max - min)) * h).toFixed(1)}`).join(" ")
   const truc = (nhan: number[], min: number, max: number, ben: "trai" | "phai", mau: string) =>
     nhan.map((v) => (
@@ -438,23 +436,25 @@ function DoThiThoiGian({ s }: { s: TrangThaiKT }) {
     ))
   const buocNhan = (tMax - t0) <= 60 ? 10 : 30
   const nhanT = Array.from({ length: Math.floor((tMax - t0) / buocNhan) + 1 }, (_, i) => Math.ceil(t0 / buocNhan) * buocNhan + i * buocNhan).filter((t) => t <= tMax)
-  const moc = s.nhatKy.filter((d) => d.nd.startsWith("EXC ON") && d.t >= t0)
+  const moc = s.nhatKy.filter((d) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901")) && d.t >= t0)
+    .map((d) => ({ t: d.t, ten: d.nd.startsWith("EXC ON") ? "EXC ON" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901" }))
+  const coLuoi = s.mau.some((m) => m.t >= t0 && (m.p > 0.01 || Math.abs(m.q) > 0.01)) || s.mc901
   return (
     <div className="space-y-1 p-3">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
-        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], ["Dòng kích từ (A)", DO], ["Áp kích từ (V)", "#d97706"]].map(([t, m]) => (
+        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], ["Dòng kích từ (A)", DO], ["Áp kích từ (V)", "#d97706"], ...(coLuoi ? [["P (MW)", "#0f766e"], ["Q (MVAr)", "#7c3aed"]] : [])].map(([t, m]) => (
           <span key={t} className="flex items-center gap-1.5"><span className="h-0.5 w-4" style={{ background: m }} />{t}</span>
         ))}
       </div>
       <div className="grid gap-x-6 @min-[900px]:grid-cols-2">
-        {[0, 1].map((k) => (
+        {(coLuoi ? [0, 1, 2] : [0, 1]).map((k) => (
           <svg key={k} viewBox={`0 0 ${W} ${H}`} className="w-full">
             {[0, 0.25, 0.5, 0.75, 1].map((f) => <line key={f} x1={L} x2={W - R} y1={TP + f * h} y2={TP + f * h} stroke="#E2E8F0" />)}
             {nhanT.map((t) => <text key={t} x={x(t)} y={H - 6} textAnchor="middle" className="fill-(--chu-nhat) text-[10px]">{dinhGio(t)}</text>)}
             {moc.map((m, i) => (
               <g key={i}>
                 <line x1={x(m.t)} x2={x(m.t)} y1={TP} y2={TP + h} stroke="#94a3b8" strokeDasharray="3 3" />
-                {k === 0 && <text x={x(m.t) + 4} y={TP + 12} className="fill-(--chu-nhat) text-[10px]">EXC ON</text>}
+                {k === 0 && <text x={x(m.t) + 4} y={TP + 12} className="fill-(--chu-nhat) text-[10px]">{m.ten}</text>}
               </g>
             ))}
             {k === 0 ? (
@@ -463,11 +463,18 @@ function DoThiThoiGian({ s }: { s: TrangThaiKT }) {
                 <path d={duong("toc", 0, 120)} fill="none" stroke="#64748b" strokeWidth="1.6" />
                 <path d={duong("u", 0, 120)} fill="none" stroke="#1D5FBF" strokeWidth="2" />
               </>
+            ) : k === 2 ? (
+              <>
+                {truc([0, 100, 200], 0, 200, "trai", "#0f766e")}
+                {truc([-200, 0, 200], -200, 200, "phai", "#7c3aed")}
+                <path d={duong("p", 0, 200)} fill="none" stroke="#0f766e" strokeWidth="2" />
+                <path d={duong("q", -200, 200)} fill="none" stroke="#7c3aed" strokeWidth="1.8" />
+              </>
             ) : (
               <>
-                {truc([0, 500, 1000], 0, 1000, "trai", DO)}
+                {coLuoi ? truc([0, 1000, 2000], 0, 2000, "trai", DO) : truc([0, 500, 1000], 0, 1000, "trai", DO)}
                 {truc([-500, 0, 500], -500, 500, "phai", "#d97706")}
-                <path d={duong("ie", 0, 1000)} fill="none" stroke={DO} strokeWidth="2" />
+                <path d={duong("ie", 0, coLuoi ? 2000 : 1000)} fill="none" stroke={DO} strokeWidth="2" />
                 <path d={duong("ue", -500, 500)} fill="none" stroke="#d97706" strokeWidth="1.6" />
               </>
             )}
@@ -502,18 +509,13 @@ export function KichTu() {
   const [s, setS] = useState<TrangThaiKT>(() => khoiTao(MAC_DINH_KT, "bt"))
   const [dung, setDung] = useState(false)
   const [nhanh, setNhanh] = useState(1)
-  // GĐ31 xem thử
-  const [dot2, setDot2] = useState(false)
-  const [apLuoi, setApLuoi] = useState(230)
-  const [sp2, setSp2] = useState(100)
-  const [pDat, setPDat] = useState(170)
   const [the, setThe] = useState<"dt" | "pq">("dt")
   const tsRef = useRef(ts)
   tsRef.current = ts
 
   useEffect(() => {
     api<TriSoKT>("/kich-tu/tri-so")
-      .then((t) => { setTs(t); setS(khoiTao(t, "bt")) })
+      .then((t0) => { const t = { ...MAC_DINH_KT, ...t0 }; setTs(t); setS(khoiTao(t, "bt")) })
       .catch((e: Error) => setLoiTai(e.message))
   }, [])
 
@@ -533,12 +535,9 @@ export function KichTu() {
   const lam = useCallback<Lam>((t) => setS((x) => thaoTac(x, t, tsRef.current)), [])
   const lamLai = (th: TinhHuong = tinhHuong) => { setS(khoiTao(ts, th)); setDung(false) }
   const d = den(s, ts)
-  const lv = diemLamViec(sp2 / 100, apLuoi / 230, pDat / 200)
-  const m: Mau2 | undefined = dot2 ? {
-    goc: (s.t * 36) % 360, dU: sp2 - (apLuoi / 230) * 100, dF: 0.1, p: pDat, pDat, q: lv.Q * 200,
-    doiP: (x) => setPDat((v) => Math.max(0, Math.min(170, v + x))),
-    doiSp: (x) => setSp2((v) => Math.round(Math.max(90, Math.min(105, v + x * 0.45)) * 100) / 100),
-  } : undefined
+  // đóng 901 thì tự chuyển sang biểu đồ P–Q, mở 901 thì về đặc tính không tải
+  const mc901 = s.mc901
+  useEffect(() => { setThe(mc901 ? "pq" : "dt") }, [mc901])
 
   return (
     <div className="min-w-0 space-y-3">
@@ -550,27 +549,27 @@ export function KichTu() {
       )}
       {/* thanh công cụ */}
       <div className="flex flex-wrap items-center gap-2">
-        <NativeSelect value={dot2 ? "xt2" : tinhHuong} onChange={(e) => { if (e.target.value === "xt2") { setDot2(true); setThe("pq"); return } setDot2(false); setThe("dt"); const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} className="w-60" aria-label="Tình huống">
+        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} className="w-60" aria-label="Tình huống">
           <NativeSelectOption value="bt">Tình huống: Bình thường</NativeSelectOption>
           <NativeSelectOption value="mt">Tình huống: Mồi từ thất bại</NativeSelectOption>
-          <NativeSelectOption value="xt2">Xem thử đợt 2 (số liệu giả)</NativeSelectOption>
         </NativeSelect>
         <Button variant="outline" onClick={() => setDung((x) => !x)}>{dung ? <><Play /> Tiếp tục</> : <><Pause /> Tạm dừng</>}</Button>
         <Button variant={nhanh > 1 ? "default" : "outline"} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Chạy nhanh ×5</Button>
         <Button variant="outline" onClick={() => lamLai()}><RotateCcw /> Làm lại</Button>
-        {dot2 && (
-          <label className="flex items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 text-[13px]">
-            Áp lưới 220 kV
-            <input type="range" min={210} max={245} step={1} value={apLuoi} onChange={(e) => setApLuoi(+e.target.value)} className="w-32 accent-[#1D5FBF]" aria-label="Áp lưới" />
-            <span className="w-14 font-mono tabular-nums">{apLuoi} kV</span>
-          </label>
-        )}
+        <label className="flex items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 text-[13px]">
+          Áp lưới 220 kV
+          <input type="range" min={210} max={245} step={1} value={s.apLuoi} onChange={(e) => lam({ loai: "apLuoi", kv: +e.target.value })}
+            onPointerUp={(e) => lam({ loai: "apLuoi", kv: +(e.target as HTMLInputElement).value, ghiLai: true })}
+            onKeyUp={(e) => lam({ loai: "apLuoi", kv: +(e.target as HTMLInputElement).value, ghiLai: true })}
+            className="w-32 accent-[#1D5FBF]" aria-label="Áp lưới" />
+          <span className="w-14 font-mono tabular-nums">{s.apLuoi} kV</span>
+        </label>
         <span className={cn("ml-auto rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 font-mono text-[15px] tabular-nums", dung && "text-(--chu-nhat)")}>{dinhGio(s.t)}</span>
       </div>
       <div className="@container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @min-[1080px]:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)_minmax(330px,1fr)]">
           {/* hai hàng: sơ đồ | LCP ở trên, diễn biến | đặc tính ở dưới, mép trên hàng dưới thẳng nhau */}
-          <div className="@min-[1080px]:row-span-2 flex min-w-0 flex-col"><MayTinhTrungTam s={s} d={d} lam={lam} m={m} /></div>
+          <div className="@min-[1080px]:row-span-2 flex min-w-0 flex-col"><MayTinhTrungTam s={s} d={d} lam={lam} ts={ts} /></div>
           <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
             <div className="flex flex-1 items-center justify-center p-2"><SoDoMach s={s} lam={lam} /></div>
           </Khung>
@@ -586,7 +585,7 @@ export function KichTu() {
                 <button key={k} onClick={() => setThe(k)} className={cn("rounded-t-md border border-b-0 px-3 py-1 text-[13px]", the === k ? "border-(--khung-vien) bg-white font-medium text-(--chu)" : "border-transparent text-(--chu-phu) hover:text-(--chu)")}>{t}</button>
               ))}
             </div>
-            <div className="p-3">{the === "pq" ? <BieuDoPQ P={dot2 ? pDat : 0} Q={dot2 ? lv.Q * 200 : 0} ie={dot2 ? lv.ie : 0} i={dot2 ? lv.i : 0} /> : <DoThiDacTinh s={s} ts={ts} />}</div>
+            <div className="p-3">{the === "pq" ? <BieuDoPQ s={s} ts={ts} /> : <DoThiDacTinh s={s} ts={ts} />}</div>
           </Khung>
         </div>
       </div>

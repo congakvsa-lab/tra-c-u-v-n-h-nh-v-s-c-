@@ -1,4 +1,4 @@
-// Biên soạn → Kích từ (GĐ30, F151): sửa trị số dùng cho trang Mô phỏng nguyên lý → Hệ thống kích từ.
+// Biên soạn → Kích từ (GĐ30 F151, GĐ31 F159): sửa trị số dùng cho trang Mô phỏng nguyên lý → Hệ thống kích từ.
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Plus, RefreshCw, RotateCcw, Trash2 } from "lucide-react"
@@ -26,10 +26,30 @@ const O: [SoKT, string, string][] = [
   ["uDu", "Điện áp dư sau dập từ", "%"],
   ["tLenToc", "Tuabin từ 0 lên tốc độ định mức", "s"],
 ]
+/** GĐ31 – hòa lưới và điều khiển Q */
+const O2: [SoKT, string, string][] = [
+  ["sDm", "Công suất biểu kiến định mức", "MVA"],
+  ["pMax", "Công suất tuabin tối đa", "MW"],
+  ["iDm", "Dòng stator định mức", "A"],
+  ["ieDm", "Dòng kích từ định mức (giới hạn phát nóng rotor)", "A"],
+  ["xd", "Điện kháng đồng bộ dọc trục Xd", "đvtđ"],
+  ["xq", "Điện kháng đồng bộ ngang trục Xq", "đvtđ"],
+  ["xe", "Điện kháng T1 + lưới tương đương", "đvtđ"],
+  ["heSoIe", "Hệ số dòng kích từ theo sức điện động", "A"],
+  ["uLuoiChuan", "Áp lưới quy chuẩn (nấc T1, ứng với 15,75 kV)", "kV"],
+  ["hoaGoc", "Điều kiện hòa: góc lệch δ ≤", "°"],
+  ["hoaDf", "Điều kiện hòa: lệch tần số Δf ≤", "Hz"],
+  ["hoaDu", "Điều kiện hòa: lệch áp ΔU ≤", "%"],
+  ["tDongMC", "Thời gian đóng máy cắt 901", "s"],
+  ["truotHoa", "Độ trượt đích của bộ hòa", "Hz"],
+  ["docTai", "Tốc độ tăng / giảm tải", "MW/s"],
+  ["buocLuoi", "Mỗi lần bấm tăng / giảm khi đã hòa lưới", "%"],
+]
+const TAT_CA = [...O, ...O2]
 const vn = (x: number) => String(Math.round(x * 10000) / 10000).replace(".", ",")
 type Chu = { so: Record<string, string>; dt: [string, string][]; nguon: string }
 const sangChu = (t: TriSoKT): Chu => ({
-  so: Object.fromEntries(O.map(([k]) => [k, vn(t[k])])),
+  so: Object.fromEntries(TAT_CA.map(([k]) => [k, vn(t[k])])),
   dt: t.dacTinh.map(([u, a]) => [vn(u), vn(a)]),
   nguon: t.nguon,
 })
@@ -58,11 +78,11 @@ export function KichTuBienSoan() {
   const luu = async () => {
     setLoi(null)
     const body = {
-      ...Object.fromEntries(O.map(([k]) => [k, so(c.so[k] ?? "")])),
+      ...Object.fromEntries(TAT_CA.map(([k]) => [k, so(c.so[k] ?? "")])),
       dacTinh: c.dt.map(([u, a]) => [so(u), so(a)]),
       nguon: c.nguon.trim(),
     }
-    if ([...O.map(([k]) => so(c.so[k] ?? "")), ...body.dacTinh.flat()].some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
+    if ([...TAT_CA.map(([k]) => so(c.so[k] ?? "")), ...body.dacTinh.flat()].some((v) => Number.isNaN(v))) { setLoi("Mỗi ô phải là một con số"); return }
     setDang(true)
     try {
       const t = await api<TriSoKT>("/bien-soan/tri-so-kich-tu", { method: "PUT", body })
@@ -79,6 +99,21 @@ export function KichTuBienSoan() {
   const datDt = (i: number, j: 0 | 1, v: string) => setC({ ...c, dt: c.dt.map((r, k) => (k === i ? (j ? [r[0], v] : [v, r[1]]) : r)) })
   const vienDt = (i: number, j: 0 | 1) => (doi.dt[i]?.[j] !== c.dt[i][j] ? " border-blue-500" : "")
 
+  const oSo = (ds: [SoKT, string, string][]) => (
+    <div className="grid max-w-4xl gap-x-6 gap-y-2 sm:grid-cols-2">
+      {ds.map(([k, t, hau]) => (
+        <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
+          <span>{t}</span>
+          <div className="flex items-center gap-1.5">
+            <Input value={c.so[k] ?? ""} onChange={(e) => setC({ ...c, so: { ...c.so, [k]: e.target.value } })} inputMode="decimal"
+              className={"h-8 w-24 text-right" + (c.so[k] !== doi.so[k] ? " border-blue-500" : "")} />
+            <span className="w-9 text-[12px] text-muted-foreground">{hau}</span>
+          </div>
+        </label>
+      ))}
+    </div>
+  )
+
   return (
     <div className="space-y-4">
       <Card>
@@ -87,18 +122,10 @@ export function KichTuBienSoan() {
           <CardDescription>Dùng ở Đào tạo và diễn tập → Mô phỏng nguyên lý → Hệ thống kích từ. Điện áp đầu cực luôn lấy theo đặc tính không tải bên dưới; dòng kích từ không tải là dòng ở điểm 100 %.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid max-w-3xl gap-x-6 gap-y-2 sm:grid-cols-2">
-            {O.map(([k, t, hau]) => (
-              <label key={k} className="flex items-center justify-between gap-2 text-[13px]">
-                <span>{t}</span>
-                <div className="flex items-center gap-1.5">
-                  <Input value={c.so[k] ?? ""} onChange={(e) => setC({ ...c, so: { ...c.so, [k]: e.target.value } })} inputMode="decimal"
-                    className={"h-8 w-24 text-right" + (c.so[k] !== doi.so[k] ? " border-blue-500" : "")} />
-                  <span className="w-6 text-[12px] text-muted-foreground">{hau}</span>
-                </div>
-              </label>
-            ))}
-          </div>
+          <div className="t-muc">Lên máy đến không tải (đợt 1)</div>
+          {oSo(O)}
+          <div className="t-muc">Hòa lưới và điều khiển Q (đợt 2)</div>
+          {oSo(O2)}
           <div className="space-y-2">
             <div className="t-muc">Đặc tính không tải (điện áp đầu cực % – dòng kích từ A)</div>
             <div className="grid max-w-3xl grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">

@@ -1,0 +1,136 @@
+// GĐ31 – các khung của đợt 2 (hòa lưới, điều khiển Q): biểu đồ P–Q, đồng bộ kế, P settings.
+// Mọi tính toán ở kichTuMoHinh.ts.
+import { useMemo } from "react"
+import { ChevronUp, ChevronDown } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { sucDienDong, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
+
+const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
+
+/** đường cong giới hạn (Q, P) theo đơn vị tương đối, ở điện áp đầu cực định mức */
+function duongGioiHan(ts: TriSoKT) {
+  const stator: [number, number][] = [], rotor: [number, number][] = [], ldThuyet: [number, number][] = [], thucTe: [number, number][] = []
+  for (let a = -90; a <= 90; a += 2) { const r = (a * Math.PI) / 180; stator.push([Math.sin(r), Math.cos(r)]) }
+  // phát nóng rotor: sức điện động ứng với dòng kích từ định mức (Ie = Ie không tải + heSoIe·(E − 1))
+  const ieKT = ts.dacTinh.find(([u]) => u === 100)?.[1] ?? 785
+  const eDm = 1 + (ts.ieDm - ieKT) / ts.heSoIe
+  for (let P = 0; P <= 1.0001; P += 0.02) {
+    let lo = -0.5, hi = 1.5
+    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (sucDienDong(ts, P, m, 1) > eDm) hi = m; else lo = m }
+    if (lo * lo + P * P <= 1.0005) rotor.push([lo, P])
+  }
+  // ổn định: P(δ) = E/Xd·sinδ + ½(1/Xq − 1/Xd)·sin2δ; thực tế dư 10 %
+  const k2 = 0.5 * (1 / ts.xq - 1 / ts.xd)
+  const pd = (E: number, d: number) => (E / ts.xd) * Math.sin(d) + k2 * Math.sin(2 * d)
+  const qd = (E: number, d: number) => (E / ts.xd) * Math.cos(d) - (Math.sin(d) ** 2 / ts.xq + Math.cos(d) ** 2 / ts.xd)
+  for (let E = 0; E <= 1.6; E += 0.04) {
+    let dm = 0, pm = -1
+    for (let d = 0; d <= Math.PI / 2; d += 0.002) { const p = pd(E, d); if (p > pm) { pm = p; dm = d } }
+    ldThuyet.push([qd(E, dm), pm])
+    let d2 = 0
+    for (let d = 0; d <= dm; d += 0.002) { if (pd(E, d) >= 0.9 * pm) { d2 = d; break } }
+    thucTe.push([qd(E, d2), 0.9 * pm])
+  }
+  return { stator, rotor, ldThuyet, thucTe }
+}
+
+export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
+  const GH = useMemo(() => duongGioiHan(ts), [ts])
+  const SB = ts.sDm, PMAX = ts.pMax / ts.sDm
+  const W = 350, H = 300, L = 30, R = 14, TP = 18, B = 34
+  const x = (q: number) => L + ((q + 1.1) / 2.2) * (W - L - R)
+  const y = (p: number) => TP + (1 - p / 1.1) * (H - TP - B)
+  const duong = (ds: [number, number][]) => ds.filter(([q, p]) => q >= -1.1 && q <= 1.1 && p >= 0 && p <= 1.1)
+    .map(([q, p], k) => `${k ? "L" : "M"}${x(q).toFixed(1)},${y(p).toFixed(1)}`).join(" ")
+  const mau = s.canhBao.length ? "#dc2626" : "#16a34a"
+  const P = s.p, Q = s.q
+  return (
+    <div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Biểu đồ P–Q">
+        {[-1, -0.5, 0, 0.5, 1].map((q) => (
+          <g key={q}>
+            <line x1={x(q)} x2={x(q)} y1={TP} y2={H - B} stroke={q === 0 ? "#94a3b8" : "#F1F5F9"} />
+            <text x={x(q)} y={H - B + 14} textAnchor="middle" className="fill-(--chu-nhat) text-[11px]">{so(q * SB, 0)}</text>
+          </g>
+        ))}
+        {[0.25, 0.5, 0.75, 1].map((p) => (
+          <g key={p}>
+            <line x1={L} x2={W - R} y1={y(p)} y2={y(p)} stroke="#F1F5F9" />
+            <text x={L - 4} y={y(p) + 4} textAnchor="end" className="fill-(--chu-nhat) text-[11px]">{so(p * SB, 0)}</text>
+          </g>
+        ))}
+        <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} stroke="#94a3b8" />
+        <text x={L} y={TP - 5} className="fill-(--chu-phu) text-[11px]">P (MW)</text>
+        <text x={W - R} y={H - 4} textAnchor="end" className="fill-(--chu-phu) text-[11px]">Q (MVAr) · phát →</text>
+        <text x={L + 2} y={H - 4} className="fill-(--chu-phu) text-[11px]">← nhận</text>
+        <path d={duong(GH.stator)} fill="none" stroke="#1D5FBF" strokeWidth="1.8" />
+        <path d={duong(GH.rotor)} fill="none" stroke="#b45309" strokeWidth="1.8" />
+        <path d={duong(GH.ldThuyet)} fill="none" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+        <path d={duong(GH.thucTe)} fill="none" stroke="#7c3aed" strokeWidth="1.8" />
+        <line x1={x(-1.1)} x2={x(1.1)} y1={y(PMAX)} y2={y(PMAX)} stroke="#0f766e" strokeWidth="1.5" strokeDasharray="6 3" />
+        {s.mc901 && (
+          <>
+            <circle cx={x(Q / SB)} cy={y(P / SB)} r="6" fill={mau} stroke="#fff" strokeWidth="2" />
+            <text x={Math.min(x(Q / SB) + 9, W - R - 110)} y={y(P / SB) + 16} className="fill-(--chu) text-[12px] font-semibold">{so(P, 0)} MW · {so(Q, 0)} MVAr</text>
+          </>
+        )}
+        {!s.mc901 && <text x={x(0)} y={y(0.5)} textAnchor="middle" className="fill-(--chu-nhat) text-[12px]">Chưa hòa lưới (901 mở)</text>}
+      </svg>
+      <div className="flex flex-wrap gap-x-3 gap-y-0.5 px-1 text-[11.5px] text-(--chu-phu)">
+        {([["#1D5FBF", "Phát nóng stator", ""], ["#b45309", "Phát nóng rotor", ""], ["#7c3aed", "Ổn định thực tế (dư 10 %)", ""], ["#64748b", "Ổn định lý thuyết", "4 3"], ["#0f766e", `Tuabin ${so(ts.pMax, 0)} MW`, "6 3"]] as const).map(([m, t, g]) => (
+          <span key={t} className="flex items-center gap-1.5"><svg width="16" height="4"><line x1="0" x2="16" y1="2" y2="2" stroke={m} strokeWidth="2" strokeDasharray={g || undefined} /></svg>{t}</span>
+        ))}
+      </div>
+      {s.canhBao.length > 0 && (
+        <ul className="mt-1 space-y-0.5 text-[12.5px] text-red-700">{s.canhBao.map((c) => <li key={c}>⚠ {c}</li>)}</ul>
+      )}
+    </div>
+  )
+}
+
+/** đồng bộ kế: kim quay theo góc lệch */
+export function DongBoKe({ goc, dU, dF, du, ts }: { goc: number; dU: number; dF: number; du: boolean; ts: TriSoKT }) {
+  const r = (goc * Math.PI) / 180
+  return (
+    <div className="flex items-center gap-3">
+      <svg viewBox="0 0 100 100" className="size-24 shrink-0" role="img" aria-label="Đồng bộ kế">
+        <circle cx="50" cy="50" r="44" fill="#fff" stroke="#94a3b8" strokeWidth="2" />
+        <path d="M50 50 L28 11.9 A44 44 0 0 1 72 11.9 Z" fill="#dcfce7" />
+        {Array.from({ length: 12 }, (_, k) => { const a = (k * 30 * Math.PI) / 180; return <line key={k} x1={50 + 38 * Math.sin(a)} y1={50 - 38 * Math.cos(a)} x2={50 + 44 * Math.sin(a)} y2={50 - 44 * Math.cos(a)} stroke="#94a3b8" /> })}
+        <text x="50" y="30" textAnchor="middle" className="fill-(--chu-nhat) text-[8px]">0°</text>
+        <text x="80" y="54" textAnchor="middle" className="fill-(--chu-nhat) text-[7px]">nhanh</text>
+        <text x="20" y="54" textAnchor="middle" className="fill-(--chu-nhat) text-[7px]">chậm</text>
+        <line x1="50" y1="50" x2={50 + 36 * Math.sin(r)} y2={50 - 36 * Math.cos(r)} stroke="#dc2626" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="50" cy="50" r="3.5" fill="#334155" />
+      </svg>
+      <div className="min-w-0 flex-1 space-y-1 text-[13px]">
+        <div className="flex justify-between"><span className="text-(--chu-phu)">Lệch áp</span><span className="font-mono tabular-nums">{so(dU)} %</span></div>
+        <div className="flex justify-between"><span className="text-(--chu-phu)">Lệch tần số</span><span className="font-mono tabular-nums">{so(dF, 2)} Hz</span></div>
+        <div className="flex justify-between"><span className="text-(--chu-phu)">Góc</span><span className="font-mono tabular-nums">{so(((goc % 360) + 540) % 360 - 180, 0)}°</span></div>
+        <div className="flex items-center gap-2 pt-0.5">
+          <span className={cn("size-3 rounded-[2px] border", du ? "border-transparent bg-green-600" : "border-slate-300 bg-slate-100")} />
+          <span className={du ? "text-(--chu)" : "text-(--chu-nhat)"}>ĐỦ ĐIỀU KIỆN</span>
+        </div>
+        <div className="t-ghichu">Hòa khi δ ≤ {so(ts.hoaGoc, 0)}°, Δf ≤ {so(ts.hoaDf, 2)} Hz, ΔU ≤ {so(ts.hoaDu, 0)} %</div>
+      </div>
+    </div>
+  )
+}
+
+/** P settings ▲▼ của khối GOVERNOR */
+export function PSettings({ pDat, p, doi }: { pDat: number; p: number; doi: (d: number) => void }) {
+  const nut = "grid h-4 w-7 place-items-center border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200"
+  const o = "flex items-center justify-between gap-2 rounded-md border border-(--khung-vien) bg-(--khung-nen) px-2.5 py-1 text-[13px]"
+  return (
+    <>
+      <div className={o}><span className="text-(--chu-phu)">Active power P</span><span className="font-mono tabular-nums">{so(p)} <span className="text-(--chu-nhat)">MW</span></span></div>
+      <div className="flex items-center gap-2">
+        <div className={cn(o, "flex-1")}><span className="text-(--chu-phu)">P settings</span><span className="font-mono tabular-nums">{so(pDat, 0)} <span className="text-(--chu-nhat)">MW</span></span></div>
+        <div className="flex flex-col">
+          <button onClick={() => doi(5)} className={cn(nut, "rounded-t")} aria-label="Tăng P"><ChevronUp className="size-3.5" /></button>
+          <button onClick={() => doi(-5)} className={cn(nut, "rounded-b border-t-0")} aria-label="Giảm P"><ChevronDown className="size-3.5" /></button>
+        </div>
+      </div>
+    </>
+  )
+}

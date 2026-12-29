@@ -168,9 +168,9 @@
 
 ## GĐ31. Mô phỏng hệ thống kích từ – đợt 2: hòa lưới và điều khiển Q — đang làm
 - [x] Trị số mới (Xd, Xq, T1 + lưới, điều kiện hòa, tăng giảm tải, bước khi hòa, áp lưới quy chuẩn, hệ số Ie) lưu và kiểm tra ở backend, test (F159)
-- [ ] Bộ tính: hòa đồng bộ tự động, đồng bộ kế, đóng 901 (F152, F153)
-- [ ] Bộ tính: P theo bộ điều tốc, áp lưới, AVR giữ áp → Q, Ie, dòng máy phát; MANUAL khi nối lưới (F154, F155, F156)
-- [ ] Bộ tính: cảnh báo ngoài biểu đồ P–Q; tách lưới NO LOAD / Standstill (F157, F158)
-- [ ] Giao diện: GEN mở khóa, đồng bộ kế, P settings, thanh kéo áp lưới, thẻ P–Q, đồ thị P/Q, LCP số thật (F152–F159)
-- [ ] Biên soạn → Kích từ thêm các trị số mới (F159)
-- [ ] Thử các tình huống C167–C174, build
+- [x] Bộ tính: hòa đồng bộ tự động, đồng bộ kế, đóng 901 (F152, F153)
+- [x] Bộ tính: P theo bộ điều tốc, áp lưới, AVR giữ áp → Q, Ie, dòng máy phát; MANUAL khi nối lưới (F154, F155, F156)
+- [x] Bộ tính: cảnh báo ngoài biểu đồ P–Q; tách lưới NO LOAD / Standstill (F157, F158)
+- [x] Giao diện: GEN mở khóa, đồng bộ kế, P settings, thanh kéo áp lưới, thẻ P–Q, đồ thị P/Q, LCP số thật (F152–F159)
+- [x] Biên soạn → Kích từ thêm các trị số mới (F159)
+- [x] Thử các tình huống C167–C174, build
