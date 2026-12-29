@@ -10,7 +10,12 @@
 //   hoặc khi người học tự cắt; cắt FCB lúc còn dòng thì dòng xả qua F02 / R02.
 // - Nối lưới (GĐ31): lưới vô cùng lớn qua điện kháng xe (T1 + lưới). Với P và điện áp đầu cực Ut, Q = (Ut² − Ut·Ug·cosδ)/xe,
 //   sức điện động cực lồi tính từ P, Q, Ut (xd, xq); dòng kích từ = Ie không tải(Ut) + heSoIe·(E − Ut).
-//   Ngược lại, từ dòng kích từ thật tìm Ut (chia đôi). AVR đặt dòng cần cho Ut đặt; MANUAL giữ dòng.
+//   Ngược lại, từ dòng kích từ thật tìm Ut (chia đôi) trên nhánh ổn định; thiếu dòng giữ đồng bộ thì Ut lấy ở mép ổn định
+//   (không mô phỏng trượt cực). AVR đặt dòng cần cho Ut đặt; MANUAL giữ dòng.
+// - Bộ giới hạn (GĐ32, chỉ AUTO): dòng kích từ lớn nhất và dòng stator tích nhiệt theo công thức của hãng
+//   t = (MAX − 0,9·TH)² / (x − 0,9·TH)² · T; đủ nhiệt thì hạ mức về TH (hằng số TC), nguội hết thì trả mức trần.
+//   Thiếu kích từ Q(P) và dòng kích từ nhỏ nhất tác động ngay. Nhóm quá kích từ lấy nhỏ nhất, nhóm thiếu kích từ
+//   lấy lớn nhất và được ưu tiên. V/Hz hạ điện áp lớn nhất theo tần số (cả khi không tải).
 
 export type TriSoKT = {
   dacTinh: [number, number][]
@@ -22,6 +27,12 @@ export type TriSoKT = {
   uLuoiChuan: number; hoaGoc: number; hoaDf: number; hoaDu: number; tDongMC: number; truotHoa: number
   docTai: number; buocLuoi: number
   manMin: number; manMax: number; docGiuMan: number // MANUAL: % dòng kích từ định mức, s chạy hết dải
+  // GĐ32 – bộ giới hạn (sổ setting 2025)
+  ghIeTh: number; ghIeMax: number; ghIeT: number; ghIeTc: number; ghIeNguoi: number // 1301, 1303, 1305, 1306, 1307
+  ghITh: number; ghIEq: number; ghIT: number; ghITc: number; ghINguoi: number // 1401, 1403, 1404, 1405, 1406
+  qp0: number; qp25: number; qp50: number; qp75: number; qp100: number // 1501–1505, % của S định mức
+  ghIeMin: number // 1507
+  vhzDoc: number; vhzU: number; vhzMax: number; vhzTre: number // 1911, 1912, 1913, 1914
   nguon: string
 }
 
@@ -32,6 +43,10 @@ export const MAC_DINH_KT: TriSoKT = {
   spMin: 90, spMax: 105, buoc: 1, docGiu: 60, uDu: 0.6, tLenToc: 33,
   sDm: 200, pMax: 170, iDm: 7331, ieDm: 1430, xd: 1.0, xq: 0.6147, xe: 0.18, heSoIe: 881,
   uLuoiChuan: 230, hoaGoc: 30, hoaDf: 0.25, hoaDu: 10, tDongMC: 0.1, truotHoa: 0.1, docTai: 3, buocLuoi: 0.45, manMin: 0, manMax: 110, docGiuMan: 300,
+  ghIeTh: 110, ghIeMax: 200, ghIeT: 10, ghIeTc: 1, ghIeNguoi: 100,
+  ghITh: 105, ghIEq: 130, ghIT: 10, ghITc: 1, ghINguoi: 100,
+  qp0: -40, qp25: -40, qp50: -36, qp75: -28, qp100: -20, ghIeMin: 0,
+  vhzDoc: 105, vhzU: 105, vhzMax: 115, vhzTre: 0,
   nguon: "",
 }
 
@@ -40,7 +55,19 @@ const U_MOI_TU = 160 // V, áp mồi từ từ ắc quy (qua R01/R03) đặt và
 const TC_AVR = 0.3 // s, độ nhanh bộ điều chỉnh khi chưa chạm trần
 
 export type Noi = "Trung tâm" | "Tủ" | "Tự động"
-export type Dong = { t: number; noi: Noi; nd: string; loi?: boolean }
+export type Dong = { t: number; noi: Noi; nd: string; loi?: boolean; vach?: string }
+/** các bộ giới hạn: r dòng kích từ lớn nhất, s dòng stator, u thiếu kích từ Q(P), m dòng kích từ nhỏ nhất, v V/Hz */
+export type GhKey = "r" | "s" | "u" | "m" | "v"
+export const GH_KEYS: GhKey[] = ["r", "s", "u", "m", "v"]
+export type SuKien = "sut" | "cao" | "tan"
+export const TEN_SU_KIEN: Record<SuKien, string> = {
+  sut: "Sụt áp lưới còn 60 % trong 30 s", cao: "Áp lưới lên 250 kV trong 60 s", tan: "Tần số thấp khi không tải",
+}
+const TEN_GH: Record<GhKey, string> = {
+  r: "Dòng kích từ lớn nhất", s: "Dòng stator", u: "Thiếu kích từ Q(P)", m: "Dòng kích từ nhỏ nhất", v: "V/Hz",
+}
+const SK_SUT = 0.6, SK_SUT_T = 30, SK_CAO = 250, SK_CAO_T = 60, SK_TAN = 10, SK_TAN_GIU = 30 // sự kiện (F165)
+const MUC_S_TRAN = 3.32 // mức giới hạn stator khi chưa đủ nhiệt (332 %, theo 1405)
 export type Mau = { t: number; toc: number; u: number; ie: number; ue: number; p: number; q: number }
 export type TinhHuong = "bt" | "mt"
 
@@ -74,6 +101,22 @@ export type TrangThaiKT = {
   tach: null | "noLoad" | "dung"
   canhBao: string[] // các cảnh báo P–Q đang có
   hoaKhop: number // bit 1: đã khớp áp, bit 2: đã khớp tần số (để ghi nhật ký một lần)
+  // GĐ32 – bộ giới hạn
+  ghBat: Record<GhKey, boolean> // công tắc bật/tắt (như 7004–7009), không lưu
+  ghDang: Record<GhKey, boolean> // đang giới hạn
+  ghCho: Record<GhKey, number> // s, giữ trạng thái "đang giới hạn" thêm một chút để khỏi nhấp nháy
+  nhietR: number; nhietS: number // 0..1 nhiệt tích lũy rotor, stator
+  tangR: boolean; tangS: boolean // đang tích nhiệt
+  nongR: boolean; nongS: boolean // đã đủ nhiệt (mức đã hạ về mức nhiệt)
+  mucR: number // A, mức giới hạn dòng kích từ đang dùng
+  mucS: number // đvtđ, mức giới hạn dòng stator đang dùng
+  satS: boolean // đã ghi "sát giới hạn ổn định"
+  daNhietR: boolean; daNhietS: boolean // đã có nhiệt (để ghi "đã nguội hết" một lần)
+  ieCan: number; iCan: number // dòng kích từ (A) và dòng stator (đvtđ) mà AVR đang muốn – để biết nguyên nhân quá dòng còn không
+  vhzT: number; uVhz: number // s đã vượt đường V/Hz; % điện áp lớn nhất theo V/Hz
+  suKien: null | { loai: SuKien; t0: number }
+  apSK: number | null // kV, áp lưới do sự kiện đặt
+  tocSK: number // %, tốc độ giảm do sự kiện
   nhatKy: Dong[]
   mau: Mau[]
 }
@@ -120,12 +163,67 @@ export function diemLuoi(ts: TriSoKT, ut: number, ug: number, P: number) {
   const e = sucDienDong(ts, P, Q, ut)
   return { Q, e, ie: Math.max(0, dongTheoAp(ts, ut * 100) + ts.heSoIe * (e - ut)) }
 }
-/** điện áp đầu cực (đvtđ) ứng với dòng kích từ ie khi nối lưới */
-function utTheoDong(ts: TriSoKT, ie: number, ug: number, P: number) {
-  let lo = 0.2, hi = 1.6
+/** mép ổn định: điện áp đầu cực có dòng kích từ nhỏ nhất còn giữ đồng bộ với P, ug (tìm vàng) → [ut, ie] */
+export function mepOnDinh(ts: TriSoKT, ug: number, P: number): [number, number] {
+  let a = Math.max(0.05, ((P * ts.xe) / ug) * 1.0001), b = 1.8
+  const g = 0.381966
+  let c = a + g * (b - a), d = b - g * (b - a), fc = diemLuoi(ts, c, ug, P).ie, fd = diemLuoi(ts, d, ug, P).ie
+  for (let k = 0; k < 44; k++) {
+    if (fc < fd) { b = d; d = c; fd = fc; c = a + g * (b - a); fc = diemLuoi(ts, c, ug, P).ie }
+    else { a = c; c = d; fc = fd; d = b - g * (b - a); fd = diemLuoi(ts, d, ug, P).ie }
+  }
+  const u = (a + b) / 2
+  return [u, diemLuoi(ts, u, ug, P).ie]
+}
+/** điện áp đầu cực (đvtđ) ứng với dòng kích từ ie khi nối lưới, trên nhánh ổn định; thiếu dòng thì lấy mép ổn định */
+function utTheoDong(ts: TriSoKT, ie: number, ug: number, P: number, mep = mepOnDinh(ts, ug, P)) {
+  if (ie <= mep[1]) return mep[0]
+  let lo = mep[0], hi = 1.8
   for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (diemLuoi(ts, m, ug, P).ie > ie) hi = m; else lo = m }
   return (lo + hi) / 2
 }
+/** dòng kích từ cần để có Q = Qt (đvtđ) khi nối lưới; [ie, đạt được] – Qt thấp hơn Q ở mép ổn định thì trả dòng ở mép */
+function ieTheoQ(ts: TriSoKT, Qt: number, ug: number, P: number, mep: [number, number]): [number, boolean] {
+  if (diemLuoi(ts, mep[0], ug, P).Q >= Qt) return [mep[1], false]
+  let lo = mep[0], hi = 1.8
+  if (diemLuoi(ts, hi, ug, P).Q <= Qt) return [diemLuoi(ts, hi, ug, P).ie, true]
+  for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (diemLuoi(ts, m, ug, P).Q > Qt) hi = m; else lo = m }
+  return [diemLuoi(ts, (lo + hi) / 2, ug, P).ie, true]
+}
+/** điện áp đầu cực trên nhánh ổn định có Q = Qt; [ut, đạt được] */
+function utTheoQ(ts: TriSoKT, Qt: number, ug: number, P: number, mep: [number, number]): [number, boolean] {
+  if (diemLuoi(ts, mep[0], ug, P).Q >= Qt) return [mep[0], false]
+  let lo = mep[0], hi = 1.8
+  if (diemLuoi(ts, hi, ug, P).Q <= Qt) return [hi, true]
+  for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (diemLuoi(ts, m, ug, P).Q > Qt) hi = m; else lo = m }
+  return [(lo + hi) / 2, true]
+}
+const dongStator = (ts: TriSoKT, ut: number, ug: number, P: number) => Math.hypot(P, diemLuoi(ts, ut, ug, P).Q) / ut
+/** dòng kích từ để dòng stator bằng iT (đvtđ), về phía quá kích từ (Q > 0) hoặc thiếu kích từ (Q < 0) mà không đổi chiều Q;
+ *  [ie, đạt được] – không đạt (P riêng đã vượt) thì trả dòng ở Q = 0 (hoặc mép ổn định) */
+function ieTheoI(ts: TriSoKT, iT: number, phia: 1 | -1, ug: number, P: number, mep: [number, number]): [number, boolean] {
+  const [u0, co0] = utTheoQ(ts, 0, ug, P, mep)
+  if (dongStator(ts, u0, ug, P) >= iT) return [diemLuoi(ts, u0, ug, P).ie, co0 && false]
+  let lo = phia > 0 ? u0 : mep[0], hi = phia > 0 ? 1.8 : u0
+  if (phia > 0 && dongStator(ts, hi, ug, P) <= iT) return [diemLuoi(ts, hi, ug, P).ie, true]
+  if (phia < 0 && dongStator(ts, lo, ug, P) <= iT) return [diemLuoi(ts, lo, ug, P).ie, true]
+  for (let k = 0; k < 40; k++) {
+    const m = (lo + hi) / 2, vuot = dongStator(ts, m, ug, P) > iT
+    if (phia > 0 ? vuot : !vuot) hi = m; else lo = m
+  }
+  return [diemLuoi(ts, (lo + hi) / 2, ug, P).ie, true]
+}
+/** thời gian cho phép ở x (đvtđ) theo công thức hãng */
+const tQua = (x: number, th: number, mx: number, T: number) => ((mx - 0.9 * th) ** 2 / (x - 0.9 * th) ** 2) * T
+/** Q nhỏ nhất (đvtđ) theo đường thiếu kích từ Q(P) ở P (đvtđ), nhân bình phương điện áp đầu cực */
+export function qpGioiHan(ts: TriSoKT, P: number, ut: number) {
+  const ds: [number, number][] = [[0, ts.qp0], [0.25, ts.qp25], [0.5, ts.qp50], [0.75, ts.qp75], [1, ts.qp100]]
+  let q = ds[ds.length - 1][1]
+  for (let i = 1; i < ds.length; i++) if (P <= ds[i][0]) { const [a, b] = ds[i - 1], [c, d] = ds[i]; q = b + ((Math.max(P, 0) - a) / (c - a)) * (d - b); break }
+  return (q / 100) * ut * ut
+}
+/** điện áp đầu cực lớn nhất (%) theo đường V/Hz ở tốc độ toc (%) */
+export const vhzGioiHan = (ts: TriSoKT, toc: number) => Math.max(0, Math.min(ts.vhzMax, ts.vhzU - ts.vhzDoc * (1 - toc / 100)))
 /** công suất lớn nhất truyền được ứng với sức điện động E ở điện áp U (máy cực lồi) */
 export function pLonNhat(ts: TriSoKT, E: number, U: number) {
   const k2 = 0.5 * U * U * (1 / ts.xq - 1 / ts.xd)
@@ -133,7 +231,9 @@ export function pLonNhat(ts: TriSoKT, E: number, U: number) {
   for (let d = 0; d <= Math.PI / 2 + 1e-9; d += 0.004) pm = Math.max(pm, (E * U / ts.xd) * Math.sin(d) + k2 * Math.sin(2 * d))
   return pm
 }
-export const ugPu = (s: TrangThaiKT, ts: TriSoKT) => s.apLuoi / ts.uLuoiChuan
+/** áp lưới đang có (sự kiện đè lên thanh kéo) */
+export const apHL = (s: TrangThaiKT) => s.apSK ?? s.apLuoi
+export const ugPu = (s: TrangThaiKT, ts: TriSoKT) => apHL(s) / ts.uLuoiChuan
 /** góc lệch quy về −180..180 */
 export const gocLech = (g: number) => (((g % 360) + 540) % 360) - 180
 /** các cảnh báo khi ra ngoài biểu đồ P–Q */
@@ -162,12 +262,17 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     loi: null, choTuDong: false, giuPhim: 0,
     apLuoi: ts.uLuoiChuan, mc901: false, hoa: false, tocLech: 0, goc: 180, choDong: -1,
     p: 0, pDat: 0, q: 0, iMF: 0, tach: null, canhBao: [], hoaKhop: 0,
+    ghBat: tatCa(true), ghDang: tatCa(false), ghCho: tatCa(0),
+    nhietR: 0, nhietS: 0, tangR: false, tangS: false, nongR: false, nongS: false,
+    mucR: (ts.ghIeMax / 100) * ts.ieDm, mucS: MUC_S_TRAN, satS: false, ieCan: 0, iCan: 0, daNhietR: false, daNhietS: false, vhzT: 0, uVhz: ts.vhzU,
+    suKien: null, apSK: null, tocSK: 0,
     nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: nguồn mồi từ Q13 đang mở" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
     mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0 }],
   }
 }
 
-const ghi = (s: TrangThaiKT, noi: Noi, nd: string, loi = false) => { s.nhatKy = [...s.nhatKy, { t: s.t, noi, nd, ...(loi ? { loi } : {}) }] }
+const ghi = (s: TrangThaiKT, noi: Noi, nd: string, loi = false, vach?: string) => { s.nhatKy = [...s.nhatKy, { t: s.t, noi, nd, ...(loi ? { loi } : {}), ...(vach ? { vach } : {}) }] }
+const tatCa = <T,>(v: T) => ({ r: v, s: v, u: v, m: v, v: v }) as Record<GhKey, T>
 
 // ---------- đèn ----------
 export function den(s: TrangThaiKT, ts: TriSoKT) {
@@ -199,6 +304,7 @@ export type ThaoTac =
   | { loai: "quyen"; local: boolean } | { loai: "cosCont"; on: boolean } | { loai: "release" }
   | { loai: "reset"; giu: boolean }
   | { loai: "pDat"; huong: 1 | -1 } | { loai: "apLuoi"; kv: number; ghiLai?: boolean }
+  | { loai: "ghBat"; k: GhKey; bat: boolean } | { loai: "suKien"; ten: SuKien } | { loai: "dungSuKien" }
 
 const sai = (s: TrangThaiKT, noi: Noi, ten: string) =>
   ghi(s, noi, `${ten} – không đúng quyền điều khiển (đang ở ${s.local ? "LOCAL" : "REMOTE"})`, true)
@@ -267,6 +373,7 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       if (s.mc901) { ghi(s, TT, "GEN – tổ máy đang nối lưới"); break }
       if (s.hoa) { ghi(s, TT, "GEN – đang hòa đồng bộ"); break }
       const thieu: string[] = []
+      if (s.suKien) thieu.push("đang có sự kiện")
       if (s.local) thieu.push("tủ kích từ đang ở LOCAL")
       if (!s.auto) thieu.push("AVR đang ở MANUAL")
       if (!(s.excOn && !s.dangMoiTu && !s.dapTu && s.toc >= 99.5 && s.u >= 90 && s.lenh === "noLoad")) thieu.push("tổ máy chưa ở không tải (NO LOAD)")
@@ -284,7 +391,37 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       else { s.pDat = moi; ghi(s, TT, `P settings ${so(moi)} MW`) }
       break
     }
+    case "ghBat": {
+      if (s.ghBat[tt.k] === tt.bat) break
+      s.ghBat = { ...s.ghBat, [tt.k]: tt.bat }
+      ghi(s, TU, `${tt.bat ? "Bật" : "Tắt"} bộ giới hạn ${TEN_GH[tt.k]}`)
+      break
+    }
+    case "suKien": {
+      if (s.suKien) { ghi(s, "Tự động", `Đang có sự kiện "${TEN_SU_KIEN[s.suKien.loai]}" – bấm Dừng sự kiện trước`); break }
+      if (tt.ten !== "tan") {
+        if (!s.mc901 || s.tach) { ghi(s, "Tự động", `Sự kiện "${TEN_SU_KIEN[tt.ten]}" chỉ dùng khi đã hòa lưới`, true); break }
+      } else if (s.mc901 || s.hoa || !s.auto || !(s.excOn && !s.dangMoiTu && !s.dapTu && s.lenh === "noLoad" && s.pha >= 1)) {
+        ghi(s, "Tự động", `Sự kiện "${TEN_SU_KIEN.tan}" chỉ dùng khi không tải, 901 mở, AUTO`, true); break
+      }
+      s.suKien = { loai: tt.ten, t0: s.t }
+      const nd = tt.ten === "sut" ? `Sụt áp lưới còn 60 % (${so(SK_SUT * ts.uLuoiChuan)} kV) trong ${SK_SUT_T} s`
+        : tt.ten === "cao" ? `Áp lưới lên ${SK_CAO} kV trong ${SK_CAO_T} s` : `Tần số thấp khi không tải (tốc độ xuống ${100 - SK_TAN} %, giữ ${SK_TAN_GIU} s)`
+      ghi(s, "Tự động", `Bắt đầu sự kiện: ${nd}`, false, "Sự kiện")
+      break
+    }
+    case "dungSuKien": {
+      if (!s.suKien) break
+      if (s.suKien.loai === "tan") {
+        // đang giảm hoặc giữ: chuyển sang pha lên lại
+        const el = s.t - s.suKien.t0
+        if (el < SK_TAN + SK_TAN_GIU) s.suKien = { loai: "tan", t0: s.t - (SK_TAN + SK_TAN_GIU) - (SK_TAN - s.tocSK) }
+        ghi(s, "Tự động", "Dừng sự kiện – tốc độ lên lại 100 %")
+      } else ketThucSuKien(s, ts, "Dừng sự kiện")
+      break
+    }
     case "apLuoi": {
+      if (s.apSK != null) break
       s.apLuoi = tt.kv
       if (tt.ghiLai) ghi(s, "Tự động", `Áp lưới 220 kV đổi thành ${so(tt.kv)} kV`)
       break
@@ -399,6 +536,130 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
   return s
 }
 
+// ---------- bộ giới hạn (GĐ32) ----------
+function ketThucSuKien(s: TrangThaiKT, ts: TriSoKT, ly_do = "Hết sự kiện") {
+  if (!s.suKien) return
+  const loai = s.suKien.loai
+  s.suKien = null; s.apSK = null; s.tocSK = 0
+  ghi(s, "Tự động", loai === "tan" ? `${ly_do} – tốc độ về 100 %` : `${ly_do} – áp lưới trở về ${so(s.apLuoi)} kV`, false, "Hết sự kiện")
+  void ts
+}
+
+/** sự kiện theo thời gian: đặt áp lưới hoặc giảm tốc độ */
+function chaySuKien(s: TrangThaiKT, ts: TriSoKT) {
+  const sk = s.suKien
+  if (!sk) return
+  const el = s.t - sk.t0
+  if (sk.loai === "sut" || sk.loai === "cao") {
+    if (!s.mc901) { ketThucSuKien(s, ts); return }
+    s.apSK = sk.loai === "sut" ? SK_SUT * ts.uLuoiChuan : SK_CAO
+    if (el >= (sk.loai === "sut" ? SK_SUT_T : SK_CAO_T)) ketThucSuKien(s, ts)
+  } else {
+    if (s.mc901 || s.lenh !== "noLoad") { ketThucSuKien(s, ts); return }
+    s.tocSK = el < SK_TAN ? el : el < SK_TAN + SK_TAN_GIU ? SK_TAN : Math.max(0, SK_TAN - (el - SK_TAN - SK_TAN_GIU))
+    if (el >= 2 * SK_TAN + SK_TAN_GIU) ketThucSuKien(s, ts)
+  }
+}
+
+/** nhiệt tích lũy và mức giới hạn của bộ dòng kích từ lớn nhất và bộ stator */
+function chayNhiet(s: TrangThaiKT, ts: TriSoKT, dt: number) {
+  // rotor
+  const xr = s.ie / ts.ieDm, thr = ts.ghIeTh / 100, mxr = ts.ghIeMax / 100
+  const tangR = xr > thr + 1e-6
+  if (tangR) {
+    if (!s.tangR && s.nhietR <= 0) ghi(s, "Tự động", `Giới hạn dòng kích từ: bắt đầu tích nhiệt (Ie ${so(s.ie)} A > ${so(thr * ts.ieDm)} A)`)
+    s.nhietR = Math.min(1, s.nhietR + dt / tQua(xr, thr, mxr, ts.ghIeT))
+  } else s.nhietR = Math.max(0, s.nhietR - dt / ts.ghIeNguoi)
+  s.tangR = tangR
+  if (!s.nongR && s.nhietR >= 1) {
+    s.nongR = true
+    ghi(s, "Tự động", `Giới hạn dòng kích từ: đủ nhiệt – hạ mức về ${so(thr * ts.ieDm)} A${s.ghBat.r ? "" : " (bộ đang tắt – không giới hạn)"}`, false, "Đủ nhiệt rotor")
+  }
+  if (s.nongR && s.nhietR <= 0) { s.nongR = false; ghi(s, "Tự động", `Giới hạn dòng kích từ: hết nhiệt – trả trần ${so(mxr * ts.ieDm)} A`) }
+  else if (s.nongR && s.ieCan < thr * ts.ieDm - 1) {
+    // hết nguyên nhân quá dòng: trả trần, nhiệt còn và nguội dần (lần sau thời gian ở trần ngắn hơn)
+    s.nongR = false
+    ghi(s, "Tự động", `Giới hạn dòng kích từ: hết quá dòng – trả trần ${so(mxr * ts.ieDm)} A (nhiệt còn ${so(s.nhietR * 100)} %, đang nguội)`)
+  }
+  if (!s.nongR && !tangR && s.nhietR <= 0 && s.daNhietR) { s.daNhietR = false; ghi(s, "Tự động", "Giới hạn dòng kích từ: đã nguội hết") }
+  if (s.nongR) s.daNhietR = true
+  s.mucR += ((s.nongR ? thr : mxr) * ts.ieDm - s.mucR) * Math.min(1, dt / ts.ghIeTc)
+  // stator
+  const xs = s.mc901 ? s.iMF / ts.iDm : 0, ths = ts.ghITh / 100, mxs = ts.ghIEq / 100
+  const tangS = xs > ths + 1e-6
+  if (tangS) {
+    if (!s.tangS && s.nhietS <= 0) ghi(s, "Tự động", `Giới hạn dòng stator: bắt đầu tích nhiệt (I ${so(s.iMF)} A > ${so(ths * ts.iDm)} A)`)
+    s.nhietS = Math.min(1, s.nhietS + dt / tQua(xs, ths, mxs, ts.ghIT))
+  } else s.nhietS = Math.max(0, s.nhietS - dt / ts.ghINguoi)
+  s.tangS = tangS
+  if (!s.nongS && s.nhietS >= 1) {
+    s.nongS = true
+    if (!s.ghBat.s) ghi(s, "Tự động", "Giới hạn dòng stator: đủ nhiệt (bộ đang tắt – không giới hạn)", false, "Đủ nhiệt stator")
+  }
+  if (s.nongS && s.nhietS <= 0) { s.nongS = false; ghi(s, "Tự động", "Giới hạn dòng stator: hết nhiệt – trả mức 332 %") }
+  else if (s.nongS && (!s.mc901 || s.iCan < ths - 1e-3)) {
+    s.nongS = false
+    ghi(s, "Tự động", `Giới hạn dòng stator: hết quá dòng – trả mức 332 % (nhiệt còn ${so(s.nhietS * 100)} %, đang nguội)`)
+  }
+  if (!s.nongS && !tangS && s.nhietS <= 0 && s.daNhietS) { s.daNhietS = false; ghi(s, "Tự động", "Giới hạn dòng stator: đã nguội hết") }
+  if (s.nongS) s.daNhietS = true
+  s.mucS += ((s.nongS ? ths : MUC_S_TRAN) - s.mucS) * Math.min(1, dt / ts.ghITc)
+}
+
+/** cập nhật cờ "đang giới hạn" (giữ thêm 1 s cho khỏi nhấp nháy) và ghi nhật ký khi vào / ra */
+function capNhatDang(s: TrangThaiKT, ts: TriSoKT, act: Record<GhKey, boolean>, dt: number, them: { qm?: number; satS?: boolean }) {
+  const cho = { ...s.ghCho }, dang = { ...s.ghDang }
+  for (const k of GH_KEYS) {
+    cho[k] = act[k] ? 1 : Math.max(0, cho[k] - dt)
+    const moi = cho[k] > 0
+    if (moi === dang[k]) continue
+    dang[k] = moi
+    if (moi) {
+      const nd = k === "r" ? (s.nongR ? `Giới hạn dòng kích từ làm việc: giữ Ie ≤ ${so(s.mucR)} A` : `Giới hạn dòng kích từ làm việc: giữ ở trần ${so(s.mucR)} A`)
+        : k === "s" ? (s.nongS ? `Giới hạn dòng stator: đủ nhiệt – kéo Q về (I ${so(s.iMF)} A > ${so((ts.ghITh / 100) * ts.iDm)} A)` : `Giới hạn dòng stator làm việc: kéo Q về (I ${so(s.iMF)} A)`)
+        : k === "u" ? `Giới hạn thiếu kích từ Q(P) làm việc: giữ Q ≥ ${so((them.qm ?? 0) * ts.sDm)} MVAr`
+        : k === "m" ? `Giới hạn dòng kích từ nhỏ nhất làm việc: giữ Ie ≥ ${so((ts.ghIeMin / 100) * ts.ieDm)} A`
+        : `Giới hạn V/Hz làm việc: ${so((50 * s.toc) / 100, 1)} Hz, điện áp tối đa ${so(s.uVhz, 1)} %`
+      ghi(s, "Tự động", nd, false, `${TEN_GH[k]} làm việc`)
+    } else {
+      ghi(s, "Tự động", `Giới hạn ${TEN_GH[k] === "V/Hz" ? "V/Hz" : TEN_GH[k].charAt(0).toLowerCase() + TEN_GH[k].slice(1)} thôi làm việc`, false, `${TEN_GH[k]} thôi`)
+      if (k === "s") s.satS = false
+    }
+  }
+  if (dang.s && them.satS && !s.satS) { s.satS = true; ghi(s, "Tự động", "Bộ stator không kéo Q thêm được – sát giới hạn ổn định") }
+  s.ghCho = cho; s.ghDang = dang
+}
+
+/** các bộ giới hạn khi nối lưới, AUTO: sửa dòng kích từ đặt iRef0 của AVR */
+function apGioiHan(s: TrangThaiKT, ts: TriSoKT, iRef0: number, ug: number, P: number, mep: [number, number]) {
+  const act = tatCa(false)
+  const ut = Math.max(s.u / 100, 0.05), Q = s.q / ts.sDm
+  let iRef = iRef0, satS = false, qm: number | undefined
+  // nhóm quá kích từ: lấy nhỏ nhất
+  // chỉ báo "đang giới hạn" khi dòng thật đã tới gần mức (lúc dòng còn đang lên thì trần áp kích từ là giới hạn)
+  if (s.ghBat.r && iRef > s.mucR) { iRef = s.mucR; act.r = s.ie >= 0.98 * s.mucR }
+  if (s.ghBat.s && Q >= 0 && s.mucS < MUC_S_TRAN - 1e-3) {
+    const [iS, toi] = ieTheoI(ts, s.mucS, 1, ug, P, mep)
+    if (iRef > iS + 0.01) { iRef = iS; act.s = true; satS = !toi }
+  }
+  // nhóm thiếu kích từ: lấy lớn nhất, ưu tiên
+  if (s.ghBat.s && Q < 0 && s.mucS < MUC_S_TRAN - 1e-3) {
+    const [iS] = ieTheoI(ts, s.mucS, -1, ug, P, mep)
+    if (iRef < iS - 0.01) { iRef = iS; act.s = true }
+  }
+  void ut
+  if (s.ghBat.u) {
+    qm = qpGioiHan(ts, P, ut)
+    const [iU] = ieTheoQ(ts, qm, ug, P, mep)
+    if (iU > iRef + 0.01) { iRef = iU; act.u = true }
+  }
+  if (s.ghBat.m && ts.ghIeMin > 0) {
+    const m = (ts.ghIeMin / 100) * ts.ieDm
+    if (m > iRef + 0.01) { iRef = m; act.m = true }
+  }
+  return { iRef, act, satS, qm }
+}
+
 // ---------- chạy theo thời gian ----------
 const cong = (x: number) => { const k = Math.min(1, Math.max(0, x)); return 100 * (3 * k * k - 2 * k * k * k) }
 
@@ -409,10 +670,11 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   if (s.lenh !== "dung" || s.mc901) s.pha = Math.min(1, s.pha + dt / ts.tLenToc)
   else s.pha = Math.max(0, s.pha - dt / (3 * ts.tLenToc))
   const tocTruoc = s.toc
+  chaySuKien(s, ts)
   const tocDich = s.hoa ? (ts.truotHoa / 50) * 100 : 0
   if (s.mc901) s.tocLech = 0
   else s.tocLech += Math.max(-0.05 * dt, Math.min(0.05 * dt, tocDich - s.tocLech))
-  s.toc = cong(s.pha) + s.tocLech
+  s.toc = cong(s.pha) + s.tocLech - s.tocSK
   // công suất P theo bộ điều tốc
   if (s.mc901) s.p += Math.max(-ts.docTai * dt, Math.min(ts.docTai * dt, s.pDat - s.p))
   else s.p = 0
@@ -529,14 +791,25 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
       ghi(s, "Tự động", "Lỗi 28 – Mồi từ thất bại (FIELD FLASH FAILT): cắt kích từ, mở FCB", true)
     }
   } else if (s.excOn && s.mc901) {
-    // nối lưới: AVR đặt dòng cần cho điện áp đặt; MANUAL giữ dòng
+    // nối lưới: AVR đặt dòng cần cho điện áp đặt (qua các bộ giới hạn); MANUAL giữ dòng
     const ug = ugP / 100, P = s.p / ts.sDm
     s.mem = s.diemDat
-    const iRef = s.auto ? diemLuoi(ts, Math.min(s.diemDat, 105) / 100, ug, P).ie : s.diemDatDong
+    const mep = mepOnDinh(ts, ug, P)
+    s.uVhz = vhzGioiHan(ts, s.toc)
+    const vhzCo = s.auto && s.ghBat.v && s.diemDat > s.uVhz
+    s.vhzT = vhzCo ? s.vhzT + dt : 0
+    const uDat = vhzCo && s.vhzT >= ts.vhzTre ? s.uVhz : s.diemDat
+    let iRef = s.auto ? diemLuoi(ts, uDat / 100, ug, P).ie : s.diemDatDong
+    if (s.auto) { s.ieCan = iRef; s.iCan = dongStator(ts, uDat / 100, ug, P) } else { s.ieCan = s.diemDatDong; s.iCan = s.iMF / ts.iDm }
+    if (s.auto) {
+      const g = apGioiHan(s, ts, iRef, ug, P, mep)
+      iRef = g.iRef
+      capNhatDang(s, ts, { ...g.act, v: vhzCo && s.vhzT >= ts.vhzTre }, dt, { qm: g.qm, satS: g.satS })
+    } else capNhatDang(s, ts, tatCa(false), dt, {})
     uf = R * iRef + (L * (iRef - s.ie)) / TC_AVR
     uf = Math.max(-tran, Math.min(tran, uf))
     s.ie = Math.max(0, s.ie + (uf - R * s.ie) / L * dt)
-    const ut = utTheoDong(ts, s.ie, ug, P)
+    const ut = utTheoDong(ts, s.ie, ug, P, mep)
     s.u = ut * 100
     const d = diemLuoi(ts, ut, ug, P)
     s.q = d.Q * ts.sDm
@@ -556,14 +829,20 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     const dich = s.auto ? s.diemDat : apTheoDong(ts, s.diemDatDong)
     if (s.mem < dich) s.mem = Math.min(dich, s.mem + (100 / Math.max(ts.khoiDongMem, 0.1)) * dt)
     else s.mem = dich
-    const vhz = 1.05 * Math.max(s.toc, 1) // giới hạn V/Hz 105 %
+    // giới hạn V/Hz (1911–1914): chỉ AUTO
+    s.uVhz = vhzGioiHan(ts, Math.max(s.toc, 1))
+    const vhzCo = s.auto && s.ghBat.v && s.mem > s.uVhz
+    s.vhzT = vhzCo ? s.vhzT + dt : 0
+    const vhzTd = vhzCo && s.vhzT >= ts.vhzTre
     let iRef: number
     if (s.auto) {
-      const uDat = Math.min(s.mem, vhz)
+      const uDat = vhzTd ? s.uVhz : s.mem
       iRef = dongTheoAp(ts, (uDat * 100) / Math.max(s.toc, 1))
     } else {
-      iRef = Math.min(s.diemDatDong, dongTheoAp(ts, (Math.min(s.mem, vhz) * 100) / Math.max(s.toc, 1)))
+      iRef = s.diemDatDong
     }
+    // ghi nhật ký V/Hz chỉ khi tuabin đã lên đủ tốc độ (bỏ qua lúc đang lên máy)
+    capNhatDang(s, ts, { ...tatCa(false), v: vhzTd && s.pha >= 1 && s.lenh !== "dung" }, dt, {})
     uf = R * iRef + (L * (iRef - s.ie)) / TC_AVR
     uf = Math.max(-tran, Math.min(tran, uf))
     s.ie = Math.max(0, s.ie + (uf - R * s.ie) / L * dt)
@@ -572,10 +851,13 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     else if (s.toc >= 95) s.diemDat = Math.min(ts.spMax, Math.max(ts.spMin, (s.u * 100) / s.toc))
     const uTruoc = s.u
     const uMoi = Math.max(apTheoDong(ts, s.ie), ts.uDu) * s.toc / 100
-    if (uTruoc < 99.5 && uMoi >= 99.5 && s.lenh !== "dung") ghi(s, "Tự động", `Điện áp đầu cực đạt ${so(ts.uDm * s.diemDat / 100, 2)} kV – NO LOAD`)
+    if (uTruoc < 99.5 && uMoi >= 99.5 && s.lenh !== "dung" && !s.suKien) ghi(s, "Tự động", `Điện áp đầu cực đạt ${so(ts.uDm * s.diemDat / 100, 2)} kV – NO LOAD`)
   } else {
     s.ie = Math.max(0, s.ie - (R * s.ie) / L * dt)
   }
+  if (!(s.excOn && !s.dangMoiTu && !s.dapTu)) capNhatDang(s, ts, tatCa(false), dt, {})
+  if (!s.mc901) { s.ieCan = s.ie; s.iCan = 0 }
+  chayNhiet(s, ts, dt)
   s.ue = s.xaF02 ? 0 : uf
   if (!s.mc901) s.u = Math.max(apTheoDong(ts, s.ie), ts.uDu) * s.toc / 100
   // ghi mẫu đồ thị mỗi 0,25 s
@@ -591,6 +873,27 @@ export function chay(s0: TrangThaiKT, dt: number, ts: TriSoKT): TrangThaiKT {
   let con = dt
   while (con > 1e-9) { const h = Math.min(0.02, con); buoc(s, h, ts); con -= h }
   return s
+}
+
+export type TrangThaiGH = "cho" | "tich" | "gh" | "nguoi" | "tat"
+/** các dòng của khung Bộ giới hạn (F166) */
+export function bangGioiHan(s: TrangThaiKT, ts: TriSoKT) {
+  const tt = (k: GhKey, nhiet?: number, tang?: boolean): TrangThaiGH =>
+    !s.ghBat[k] ? "tat" : s.ghDang[k] ? "gh" : tang ? "tich" : (nhiet ?? 0) > 0 ? "nguoi" : "cho"
+  const qm = s.mc901 ? qpGioiHan(ts, s.p / ts.sDm, s.u / 100) * ts.sDm : null
+  const ieMin = (ts.ghIeMin / 100) * ts.ieDm
+  return [
+    { k: "r" as GhKey, ten: TEN_GH.r, so: "1301/1303", tt: tt("r", s.nhietR, s.tangR), nhiet: s.nhietR,
+      gt: `Ie ${so(s.ie)} A / ${s.nongR || s.mucR < (ts.ghIeMax / 100) * ts.ieDm - 1 ? "mức" : "trần"} ${so(s.mucR)} A` },
+    { k: "s" as GhKey, ten: TEN_GH.s, so: "1401/1403", tt: tt("s", s.nhietS, s.tangS), nhiet: s.nhietS,
+      gt: `I ${so(s.iMF)} A / ${s.mucS < MUC_S_TRAN - 0.01 ? `mức ${so(s.mucS * ts.iDm)} A` : `tích nhiệt từ ${so((ts.ghITh / 100) * ts.iDm)} A`}` },
+    { k: "u" as GhKey, ten: TEN_GH.u, so: "1501–1505", tt: tt("u"),
+      gt: qm == null ? "chưa hòa lưới" : `Q ${so(s.q)} MVAr / ≥ ${so(qm)} MVAr` },
+    { k: "m" as GhKey, ten: TEN_GH.m, so: "1507", tt: tt("m"),
+      gt: ieMin <= 0 ? "0 A – không tác dụng" : `Ie ${so(s.ie)} A / ≥ ${so(ieMin)} A` },
+    { k: "v" as GhKey, ten: TEN_GH.v, so: "1911–1914", tt: tt("v"),
+      gt: `${so((50 * s.toc) / 100, 2)} Hz / điện áp tối đa ${so(s.uVhz, 1)} %` },
+  ]
 }
 
 /** 8 giá trị LCP */

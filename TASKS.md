@@ -177,8 +177,8 @@
 
 ## GĐ32. Mô phỏng hệ thống kích từ – đợt 3: các bộ giới hạn — đang làm
 - [x] Trị số bộ giới hạn (1301–1307, 1401–1406, 1501–1507, 1911–1914) trong thông số kích từ, kiểm tra hợp lệ, test (F161–F164, F167)
-- [ ] Mô hình: dòng kích từ lớn nhất, dòng stator, thiếu kích từ Q(P), dòng kích từ nhỏ nhất, V/Hz; chỉ AUTO; công tắc bật/tắt; ưu tiên nhóm (F160–F164)
-- [ ] Sự kiện: sụt áp lưới 60 % 30 s, áp lưới 250 kV 60 s, tần số thấp khi không tải (F165)
-- [ ] Khung Bộ giới hạn (trạng thái, thanh nhiệt), đường giới hạn tô cam trên P–Q, vạch trên đồ thị dòng kích từ, nhật ký (F166)
-- [ ] Biên soạn → Kích từ: nhóm Bộ giới hạn (đợt 3) (F167)
-- [ ] Chạy thử C175–C182, build
+- [x] Mô hình: dòng kích từ lớn nhất, dòng stator, thiếu kích từ Q(P), dòng kích từ nhỏ nhất, V/Hz; chỉ AUTO; công tắc bật/tắt; ưu tiên nhóm (F160–F164)
+- [x] Sự kiện: sụt áp lưới 60 % 30 s, áp lưới 250 kV 60 s, tần số thấp khi không tải (F165)
+- [x] Khung Bộ giới hạn (trạng thái, thanh nhiệt), đường giới hạn tô cam trên P–Q, vạch trên đồ thị dòng kích từ, nhật ký (F166)
+- [x] Biên soạn → Kích từ: nhóm Bộ giới hạn (đợt 3) (F167)
+- [x] Chạy thử C175–C182, build

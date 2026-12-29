@@ -48,7 +48,29 @@ const O2: [SoKT, string, string][] = [
   ["docTai", "Tốc độ tăng / giảm tải", "MW/s"],
   ["buocLuoi", "Mỗi lần bấm tăng / giảm khi đã hòa lưới", "%"],
 ]
-const TAT_CA = [...O, ...O2]
+const O3: [SoKT, string, string][] = [
+  ["ghIeTh", "Dòng kích từ: mức bắt đầu tích nhiệt (1301)", "% Ie đm"],
+  ["ghIeMax", "Dòng kích từ: mức trần (1303)", "% Ie đm"],
+  ["ghIeT", "Dòng kích từ: thời gian cho phép ở trần (1305)", "s"],
+  ["ghIeTc", "Dòng kích từ: hằng số tác động (1306)", "s"],
+  ["ghIeNguoi", "Dòng kích từ: thời gian nguội (1307)", "s"],
+  ["ghITh", "Dòng stator: mức bắt đầu tích nhiệt (1401)", "% I đm"],
+  ["ghIEq", "Dòng stator: mức quy đổi (1403)", "% I đm"],
+  ["ghIT", "Dòng stator: thời gian ở mức quy đổi (1404)", "s"],
+  ["ghITc", "Dòng stator: hằng số tác động (1405)", "s"],
+  ["ghINguoi", "Dòng stator: thời gian nguội (1406)", "s"],
+  ["qp0", "Thiếu kích từ: Q ở P = 0 (1501)", "% S đm"],
+  ["qp25", "Thiếu kích từ: Q ở P = 25 % (1502)", "% S đm"],
+  ["qp50", "Thiếu kích từ: Q ở P = 50 % (1503)", "% S đm"],
+  ["qp75", "Thiếu kích từ: Q ở P = 75 % (1504)", "% S đm"],
+  ["qp100", "Thiếu kích từ: Q ở P = 100 % (1505)", "% S đm"],
+  ["ghIeMin", "Dòng kích từ nhỏ nhất (1507)", "% Ie đm"],
+  ["vhzDoc", "V/Hz: độ dốc (1911)", "%"],
+  ["vhzU", "V/Hz: điện áp ở 50 Hz (1912)", "%"],
+  ["vhzMax", "V/Hz: điện áp lớn nhất (1913)", "%"],
+  ["vhzTre", "V/Hz: thời gian trễ (1914)", "s"],
+]
+const TAT_CA = [...O, ...O2, ...O3]
 const vn = (x: number) => String(Math.round(x * 10000) / 10000).replace(".", ",")
 type Chu = { so: Record<string, string>; dt: [string, string][]; nguon: string }
 const sangChu = (t: TriSoKT): Chu => ({
@@ -129,6 +151,8 @@ export function KichTuBienSoan() {
           {oSo(O)}
           <div className="t-muc">Hòa lưới và điều khiển Q (đợt 2)</div>
           {oSo(O2)}
+          <div className="t-muc">Các bộ giới hạn (đợt 3, sổ setting 2025)</div>
+          {oSo(O3)}
           <div className="space-y-2">
             <div className="t-muc">Đặc tính không tải (điện áp đầu cực % – dòng kích từ A)</div>
             <div className="grid max-w-3xl grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">

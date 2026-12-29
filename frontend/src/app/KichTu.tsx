@@ -8,11 +8,11 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  MAC_DINH_KT, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
+  MAC_DINH_KT, apHL, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, PSettings } from "./KichTuLuoi"
-import { BoGioiHanMau, SuKienMau } from "./kichTuDot3Mau"
+import { BoGioiHan, SuKien } from "./KichTuGioiHan"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -466,7 +466,7 @@ function BangLCP({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; ts: TriS
 }
 
 /** đồ thị theo thời gian: trên tốc độ % và điện áp %, dưới dòng kích từ A và áp kích từ V */
-function DoThiThoiGian({ s }: { s: TrangThaiKT }) {
+function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const W = 540, H = 150, L = 40, R = 40, TP = 10, B = 22
   const KHUNG = 180 // s, quá thì trượt theo thời gian
   const tMax = s.t <= KHUNG ? Math.max(45, Math.ceil(s.t / 15) * 15) : s.t
@@ -482,9 +482,11 @@ function DoThiThoiGian({ s }: { s: TrangThaiKT }) {
     ))
   const buocNhan = (tMax - t0) <= 60 ? 10 : 30
   const nhanT = Array.from({ length: Math.floor((tMax - t0) / buocNhan) + 1 }, (_, i) => Math.ceil(t0 / buocNhan) * buocNhan + i * buocNhan).filter((t) => t <= tMax)
-  const moc = s.nhatKy.filter((d) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901")) && d.t >= t0)
-    .map((d) => ({ t: d.t, ten: d.nd.startsWith("EXC ON") ? "EXC ON" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901" }))
+  const moc = s.nhatKy.filter((d) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901") || d.vach) && d.t >= t0)
+    .map((d) => ({ t: d.t, ten: d.vach ?? (d.nd.startsWith("EXC ON") ? "EXC ON" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901"), gh: !!d.vach }))
   const coLuoi = s.mau.some((m) => m.t >= t0 && (m.p > 0.01 || Math.abs(m.q) > 0.01)) || s.mc901
+  const ieMax = coLuoi ? (ds.some((m) => m.ie > 1900) || s.suKien?.loai === "sut" ? 3000 : 2000) : 1000
+  const yIe = (a: number) => TP + (1 - a / ieMax) * h
   return (
     <div className="space-y-1 p-3">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
@@ -499,8 +501,9 @@ function DoThiThoiGian({ s }: { s: TrangThaiKT }) {
             {nhanT.map((t) => <text key={t} x={x(t)} y={H - 6} textAnchor="middle" className="fill-(--chu-nhat) text-[10px]">{dinhGio(t)}</text>)}
             {moc.map((m, i) => (
               <g key={i}>
-                <line x1={x(m.t)} x2={x(m.t)} y1={TP} y2={TP + h} stroke="#94a3b8" strokeDasharray="3 3" />
-                {k === 0 && <text x={x(m.t) + 4} y={TP + 12} className="fill-(--chu-nhat) text-[10px]">{m.ten}</text>}
+                <line x1={x(m.t)} x2={x(m.t)} y1={TP} y2={TP + h} stroke={m.gh ? "#fdba74" : "#94a3b8"} strokeDasharray="3 3" />
+                {k === 0 && !m.gh && <text x={x(m.t) + 4} y={TP + 12} className="fill-(--chu-nhat) text-[10px]">{m.ten}</text>}
+                {k === 1 && m.gh && <text x={x(m.t) > W - R - 110 ? x(m.t) - 3 : x(m.t) + 3} textAnchor={x(m.t) > W - R - 110 ? "end" : "start"} y={TP + 10 + (i % 3) * 10} className="fill-orange-700 text-[9px]">{m.ten}</text>}
               </g>
             ))}
             {k === 0 ? (
@@ -518,9 +521,12 @@ function DoThiThoiGian({ s }: { s: TrangThaiKT }) {
               </>
             ) : (
               <>
-                {coLuoi ? truc([0, 1000, 2000], 0, 2000, "trai", DO) : truc([0, 500, 1000], 0, 1000, "trai", DO)}
+                {coLuoi ? truc(ieMax > 2000 ? [0, 1000, 2000, 3000] : [0, 1000, 2000], 0, ieMax, "trai", DO) : truc([0, 500, 1000], 0, 1000, "trai", DO)}
+                {coLuoi && [ts.ghIeTh, ts.ghIeMax].map((pt) => { const a = (pt / 100) * ts.ieDm; return a <= ieMax && (
+                  <g key={pt}><line x1={L} x2={W - R} y1={yIe(a)} y2={yIe(a)} stroke={DO} strokeOpacity="0.45" strokeDasharray="5 3" />
+                    <text x={W - R - 2} y={yIe(a) - 2} textAnchor="end" className="text-[9px]" fill={DO}>{so(a, 0)} A</text></g>) })}
                 {truc([-500, 0, 500], -500, 500, "phai", "#d97706")}
-                <path d={duong("ie", 0, coLuoi ? 2000 : 1000)} fill="none" stroke={DO} strokeWidth="2" />
+                <path d={duong("ie", 0, ieMax)} fill="none" stroke={DO} strokeWidth="2" />
                 <path d={duong("ue", -500, 500)} fill="none" stroke="#d97706" strokeWidth="1.6" />
               </>
             )}
@@ -604,13 +610,13 @@ export function KichTu() {
         <Button variant="outline" onClick={() => lamLai()}><RotateCcw /> Làm lại</Button>
         <label className="flex items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 text-[13px]">
           Áp lưới 220 kV
-          <input type="range" min={210} max={245} step={1} value={s.apLuoi} onChange={(e) => lam({ loai: "apLuoi", kv: +e.target.value })}
+          <input type="range" min={210} max={245} step={1} value={s.apLuoi} disabled={s.apSK != null} onChange={(e) => lam({ loai: "apLuoi", kv: +e.target.value })}
             onPointerUp={(e) => lam({ loai: "apLuoi", kv: +(e.target as HTMLInputElement).value, ghiLai: true })}
             onKeyUp={(e) => lam({ loai: "apLuoi", kv: +(e.target as HTMLInputElement).value, ghiLai: true })}
             className="w-32 accent-[#1D5FBF]" aria-label="Áp lưới" />
-          <span className="w-14 font-mono tabular-nums">{s.apLuoi} kV</span>
+          <span className={cn("w-14 font-mono tabular-nums", s.apSK != null && "font-semibold text-orange-700")}>{Math.round(apHL(s))} kV</span>
         </label>
-        <SuKienMau />
+        <SuKien s={s} lam={lam} />
         <span className={cn("ml-auto rounded-md border border-(--khung-vien) bg-white px-3 py-1.5 font-mono text-[15px] tabular-nums", dung && "text-(--chu-nhat)")}>{dinhGio(s.t)}</span>
       </div>
       <div className="@container">
@@ -624,7 +630,7 @@ export function KichTu() {
             <div className="p-3"><BangLCP s={s} d={d} lam={lam} ts={ts} /></div>
           </Khung>
           <Khung ten="Diễn biến theo thời gian">
-            <div className="@container"><DoThiThoiGian s={s} /></div>
+            <div className="@container"><DoThiThoiGian s={s} ts={ts} /></div>
           </Khung>
           <Khung ten={the === "pq" ? "Biểu đồ P–Q" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : "thí nghiệm 3/2012"}>
             <div className="flex gap-1 border-b border-(--khung-vien) px-3 pt-2">
@@ -638,7 +644,7 @@ export function KichTu() {
       </div>
       <div className="grid gap-3 @min-[1080px]:grid-cols-[minmax(0,1.7fr)_minmax(360px,1fr)] [@media(min-width:1080px)]:grid-cols-[minmax(0,1.7fr)_minmax(360px,1fr)]">
         <Khung ten="Nhật ký sự kiện"><NhatKy s={s} /></Khung>
-        <Khung ten="Bộ giới hạn" phu="xem thử – số liệu mẫu"><BoGioiHanMau /></Khung>
+        <Khung ten="Bộ giới hạn" phu="tham số 13xx, 14xx, 15xx, 19xx"><BoGioiHan s={s} ts={ts} lam={lam} /></Khung>
       </div>
     </div>
   )

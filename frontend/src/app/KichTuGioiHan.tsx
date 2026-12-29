@@ -1,0 +1,66 @@
+// GĐ32 – các khung của đợt 3 (bộ giới hạn): ô chọn sự kiện, khung Bộ giới hạn. Mọi tính toán ở kichTuMoHinh.ts.
+import { useState } from "react"
+import { Play, Square } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { cn } from "@/lib/utils"
+import { bangGioiHan, TEN_SU_KIEN, type SuKien as LoaiSK, type ThaoTac, type TrangThaiGH, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
+
+type Lam = (t: ThaoTac) => void
+
+export function SuKien({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
+  const [chon, setChon] = useState<LoaiSK>("sut")
+  const dang = s.suKien != null
+  return (
+    <div className="flex items-center gap-1.5">
+      <NativeSelect value={dang ? s.suKien!.loai : chon} disabled={dang} onChange={(e) => setChon(e.target.value as LoaiSK)} className="w-72" aria-label="Sự kiện">
+        {(Object.keys(TEN_SU_KIEN) as LoaiSK[]).map((k) => <NativeSelectOption key={k} value={k}>Sự kiện: {TEN_SU_KIEN[k]}</NativeSelectOption>)}
+      </NativeSelect>
+      {dang
+        ? <Button variant="default" onClick={() => lam({ loai: "dungSuKien" })}><Square /> Dừng sự kiện</Button>
+        : <Button variant="outline" onClick={() => lam({ loai: "suKien", ten: chon })}><Play /> Bắt đầu</Button>}
+    </div>
+  )
+}
+
+const NHAN: Record<TrangThaiGH, [string, string]> = {
+  cho: ["Chờ", "bg-slate-100 text-slate-600"],
+  tich: ["Đang tích nhiệt", "bg-amber-100 text-amber-900"],
+  gh: ["Đang giới hạn", "bg-orange-500 text-white"],
+  nguoi: ["Đang nguội", "bg-sky-100 text-sky-800"],
+  tat: ["Tắt", "bg-white text-slate-400 border border-slate-200"],
+}
+
+export function BoGioiHan({ s, ts, lam }: { s: TrangThaiKT; ts: TriSoKT; lam: Lam }) {
+  const ds = bangGioiHan(s, ts)
+  return (
+    <div className="divide-y divide-(--khung-vien) px-4 py-1">
+      {ds.map((r) => {
+        const pt = Math.round((r.nhiet ?? 0) * 100)
+        return (
+          <div key={r.k} className="space-y-1 py-1.5">
+            <div className="flex items-center gap-2">
+              <Switch checked={s.ghBat[r.k]} onCheckedChange={(v) => lam({ loai: "ghBat", k: r.k, bat: v })} aria-label={`Bật/tắt ${r.ten}`} />
+              <span className="min-w-0 flex-1 text-[13px] font-medium text-(--chu)">{r.ten} <span className="font-normal text-(--chu-nhat)">{r.so}</span></span>
+              <span className={cn("h-5 shrink-0 rounded-full px-2 text-[11px] leading-5", NHAN[r.tt][1])}>{NHAN[r.tt][0]}</span>
+            </div>
+            <div className="flex items-center gap-2 pl-11 text-[12.5px]">
+              <span className="font-mono tabular-nums text-(--chu-phu)">{r.gt}</span>
+              {r.nhiet != null && (
+                <span className="ml-auto flex items-center gap-1.5">
+                  <span className="text-[11px] text-(--chu-nhat)">nhiệt</span>
+                  <span className="h-2 w-24 overflow-hidden rounded-full bg-slate-100">
+                    <span className={cn("block h-full rounded-full", pt >= 100 ? "bg-orange-500" : "bg-amber-400")} style={{ width: `${Math.min(100, pt)}%` }} />
+                  </span>
+                  <span className="w-9 text-right font-mono tabular-nums text-(--chu-phu)">{pt} %</span>
+                </span>
+              )}
+            </div>
+          </div>
+        )
+      })}
+      <div className="t-ghichu py-1.5">Theo sổ setting 2025. Chỉ tác động ở AUTO; ở MANUAL chỉ còn cảnh báo. Công tắc dùng để học, tải lại trang thì bật lại.</div>
+    </div>
+  )
+}
