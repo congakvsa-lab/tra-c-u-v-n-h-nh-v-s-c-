@@ -69,6 +69,11 @@ MAC_DINH = {
     "vhzU": 105.0,  # 1912 REF UMAX fNOM AVR, %
     "vhzMax": 115.0,  # 1913 REF UMAX AVR, %
     "vhzTre": 0.0,  # 1914 DELAY V/Hz LIM, s
+    # GĐ33 – MVar control (giữ Q)
+    "qToc": 2.0,    # MVAr/s, tốc độ đưa Q về Q đặt
+    "qMin": -104.0,  # MVAr, Q đặt nhỏ nhất
+    "qMax": 104.0,   # MVAr, Q đặt lớn nhất
+    "qBuoc": 5.0,   # MVAr mỗi lần bấm ▲▼
     "nguon": "Biên bản thí nghiệm hở mạch / ngắn mạch H1 3/2012; phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 "
              "(SOFTSTART RAMP 8 s, REF UMAX fNOM 105 %, RAMP TIME REF 60 s); hướng dẫn vận hành HD-QT-VH4-04-06; "
              "T'd0 6 s tính từ thử bước −5 % năm 2020; bộ giới hạn theo sổ so sánh setting hệ thống kích từ ĐN4 (2025)",
@@ -76,7 +81,7 @@ MAC_DINH = {
 
 SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
       "sDm", "pMax", "iDm", "ieDm", "xd", "xq", "xe", "heSoIe", "uLuoiChuan", "hoaGoc", "hoaDf", "hoaDu", "tDongMC",
-      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre")
+      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre", "qToc", "qMin", "qMax", "qBuoc")
 
 
 def doc(db: Session) -> dict:
@@ -205,6 +210,12 @@ def kiem_tra_gioi_han(gt: dict) -> str | None:
         return "Điện áp tối đa tuyệt đối (1913) phải từ mức 1912 trở lên, tối đa 150 %"
     if not 0 <= gt["vhzTre"] <= 600:
         return "Thời gian trễ V/Hz (1914) ghi bằng giây, từ 0 đến 600, ví dụ 0"
+    if not 0.1 <= gt["qToc"] <= 50:
+        return "Tốc độ giữ Q ghi bằng MVAr mỗi giây, từ 0,1 đến 50, ví dụ 2"
+    if not (-300 <= gt["qMin"] < gt["qMax"] <= 300):
+        return "Dải Q đặt: Q nhỏ nhất phải nhỏ hơn Q lớn nhất, trong khoảng −300 đến 300 MVAr, ví dụ −104 và 104"
+    if not 0.5 <= gt["qBuoc"] <= 50:
+        return "Bước Q mỗi lần bấm ghi bằng MVAr, từ 0,5 đến 50, ví dụ 5"
     return None
 
 

@@ -1640,6 +1640,10 @@ class TriSoKichTuIn(BaseModel):
     vhzU: float = 105.0
     vhzMax: float = 115.0
     vhzTre: float = 0.0
+    qToc: float = 2.0
+    qMin: float = -104.0
+    qMax: float = 104.0
+    qBuoc: float = 5.0
     nguon: str = ""
 
 

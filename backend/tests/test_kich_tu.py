@@ -51,6 +51,9 @@ def test_sua_bao_loi(client, bs):
         (("qp0", 10), "1501–1505"),
         (("vhzMax", 100), "1913"),
         (("ghIeMin", 120), "1507"),
+        (("qToc", 0), "Tốc độ giữ Q"),
+        (("qMin", 110), "Dải Q đặt"),
+        (("qBuoc", 0), "Bước Q"),
     ]:
         d = dict(goc)
         d[sua[0]] = sua[1]
@@ -87,3 +90,13 @@ def test_tri_so_gioi_han_gd32(client, bs):
     assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
     assert client.get("/api/kich-tu/tri-so").json()["ghIeT"] == 5.0
     assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["ghIeT"] == 10.0
+
+
+def test_tri_so_giu_q_gd33(client, bs):
+    """GĐ33: trị số MVar control (tốc độ 2 MVAr/s, dải −104…104, bước 5), sửa và khôi phục được."""
+    d = client.get("/api/kich-tu/tri-so").json()
+    assert (d["qToc"], d["qMin"], d["qMax"], d["qBuoc"]) == (2, -104, 104, 5)
+    d["qToc"] = 4
+    assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
+    assert client.get("/api/kich-tu/tri-so").json()["qToc"] == 4.0
+    assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["qToc"] == 2.0
