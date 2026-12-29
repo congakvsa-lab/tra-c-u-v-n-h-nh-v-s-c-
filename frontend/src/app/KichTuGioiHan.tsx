@@ -5,17 +5,20 @@ import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
-import { bangGioiHan, TEN_SU_KIEN, type SuKien as LoaiSK, type ThaoTac, type TrangThaiGH, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
+import { bangGioiHan, type SuKien as LoaiSK, type ThaoTac, type TrangThaiGH, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
 
 type Lam = (t: ThaoTac) => void
+
+// tên ngắn cho ô chọn (nhật ký vẫn ghi tên đầy đủ)
+const NGAN: Record<LoaiSK, string> = { sut: "Sụt áp lưới 60 % – 30 s", cao: "Áp lưới 250 kV – 60 s", tan: "Tần số thấp (không tải)" }
 
 export function SuKien({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
   const [chon, setChon] = useState<LoaiSK>("sut")
   const dang = s.suKien != null
   return (
     <div className="flex items-center gap-1.5">
-      <NativeSelect value={dang ? s.suKien!.loai : chon} disabled={dang} onChange={(e) => setChon(e.target.value as LoaiSK)} className="w-72" aria-label="Sự kiện">
-        {(Object.keys(TEN_SU_KIEN) as LoaiSK[]).map((k) => <NativeSelectOption key={k} value={k}>Sự kiện: {TEN_SU_KIEN[k]}</NativeSelectOption>)}
+      <NativeSelect value={dang ? s.suKien!.loai : chon} disabled={dang} onChange={(e) => setChon(e.target.value as LoaiSK)} className="w-64" aria-label="Sự kiện">
+        {(Object.keys(NGAN) as LoaiSK[]).map((k) => <NativeSelectOption key={k} value={k}>Sự kiện: {NGAN[k]}</NativeSelectOption>)}
       </NativeSelect>
       {dang
         ? <Button variant="default" onClick={() => lam({ loai: "dungSuKien" })}><Square /> Dừng sự kiện</Button>
