@@ -411,9 +411,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ17) Sự cố ⑦: trong lúc sự cố coi công suất điện bằng 0 và tổng trở rơ le thấy = T1 + 0,06 (đường dây, giả định); có lực cản giả định (hệ số 6) cho dao động tắt dần sau 2–3 lần vào vùng khởi động; mô phỏng dừng khi điểm đã trở về hơn 1,2 s.
 - (GĐ21) Tình huống ⑪: dạng dao động lưới dựng theo hình nguyên lý của hãng là minh họa (chưa có số liệu dao động lưới thực tế). AVR đáp ứng tốt: giả định giảm kích từ tới 40 % với hằng số thời gian 0,4 s; AVR không tốt: kích từ giữ nguyên 995,7 A. Áp đầu cực tính gần đúng theo tỉ lệ điện kháng T1 / máy phát từ thử ngắn mạch, bỏ qua bão hòa từ.
 
-- (GĐ30) Hằng số thời gian cuộn kích từ khi không tải (T'd0) = 6 s là giả định (lý lịch máy phát không ghi, chưa có biên bản thử bước điện áp); chỉ ảnh hưởng tốc độ điện áp lên / xuống.
-- (GĐ30) Điểm đặt điện áp 90–110 %, mỗi lần bấm 1 %; ở MANUAL giới hạn tương ứng 90–110 % điện áp; điện áp dư 0,6 % (suy từ hướng dẫn: khoảng 4,5 V ở đầu vào bộ chỉnh lưu 700 V). Cần đối chiếu cài đặt thật của tủ.
-- (GĐ30) Nguồn mồi từ dùng trong tình huống thất bại: Q13 (ắc quy). Sơ đồ khối có cả mồi từ xoay chiều (Q03); chưa rõ ĐN4 dùng nguồn nào làm chính.
+- (GĐ30) Hằng số thời gian cuộn kích từ khi không tải (T'd0) = 6 s là giả định (lý lịch máy phát không ghi, chưa có biên bản thử bước điện áp); chỉ ảnh hưởng tốc độ điện áp lên / xuống. Người dùng đồng ý dùng tạm (29/12/2026), có số thật sẽ bổ sung.
 - (GĐ30) Điện trở cuộn kích từ lấy 0,18 Ω (thí nghiệm, cuộn còn nguội), nên áp kích từ không tải khoảng 141 V; khi cuộn nóng (0,24 Ω) sẽ khoảng 188 V.
 ## Dùng AI
 - Đầu vào: file PDF quy trình (có lớp chữ), chỉ phần Chương VII và VIII (trang 83–162 của QT-VH-09 lần 4).
@@ -474,6 +472,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ21, 25/12/2026) Người dùng xác nhận bảo vệ 59: chỉ một cấp 130 % UB, 0,5 s, cắt luôn không báo động; thời gian lấy theo cài đặt; tín hiệu U1(2) RJ1A 59 ACTION, U1(2) RJ1B 59 ACTION, U1(2) ELECTRIC TRIP; cắt 901, FCB, dừng tổ máy; áp TU901 (TU9H1). Tình huống ⑪ là dao động điện áp lưới (máy cắt đều đóng, không ngắn mạch), bỏ tình huống sa thải phụ tải; số thử sa thải chỉ để tham khảo: tốc độ max 150,7 %, áp buồng xoắn max 1,475 MPa, kích từ max 995,741 A (lúc phát đầy tải trước sa thải, theo dao động ký), áp max 16,96 kV. Thử ngắn mạch 26/03/2012: 687 A kích từ cho dòng định mức (riêng máy phát), 779 A (có MBA). 59 và 27 làm hai trang riêng. Phiếu chỉnh định 59: HystAbs1 = 0,5 % UB, tReset1 = 0,025 s (người dùng xác nhận 25/12/2026).
 - (GĐ19, 25/12/2026) Người dùng chốt: ngưỡng 32 là 4,40 MW theo phiếu và biên bản (không phải 2,33 MW); thanh kéo công suất ngược 0–6 MW, từ 4,40 MW trở lên giữ đủ 0,5 s thì cắt MC 901, dưới 4,40 MW không cắt; sau khi cắt FCB vẫn đóng (màu vàng) như 40, 78; thời gian theo cài đặt 0,5 s. Giả định để minh họa: công suất giảm đều trong 4 s, vô công về 0 khi chạy động cơ; ⑨ −5 MW trong 0,3 s.
 
+- (GĐ30, người dùng xác nhận 29/12/2026) Điểm đặt điện áp 90–110 %, mỗi lần bấm 1 %, chạm giới hạn sáng đèn Max / Min setpoint; nguồn mồi từ chính là Q13 (ắc quy); ở REMOTE AUTO tủ tự đóng FCB và EXC ON khi tốc độ qua 95 %; điện áp dư sau dập từ khoảng 0,1 kV (0,6 %).
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
 
