@@ -165,7 +165,7 @@ function SoDoMach() {
       {/* cuộn kích từ cạnh máy phát */}
       <path d="M84,372 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
       <line x1="84" y1="372" x2="84" y2="366" stroke={cDC} strokeWidth="2" />
-      <line x1="84" y1="402" x2="630" y2="402" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="402" x2="606" y2="402" stroke={cDC} strokeWidth="2" />
       {/* rẽ sang MBA kích từ */}
       <line x1="50" y1="232" x2="150" y2="232" stroke={cAC} strokeWidth="2" />
       <circle cx="162" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
@@ -175,7 +175,7 @@ function SoDoMach() {
       <rect x="262" y="194" width="84" height="76" rx="3" fill="#fff" stroke={tuNuoi ? DO : XAM} strokeWidth="1.6" />
       {[280, 304, 328].map((x) => [thyr(x, 214, tuNuoi ? DO : XAM), thyr(x, 250, tuNuoi ? DO : XAM)])}
       <text x="304" y="188" textAnchor="middle" className={chu}>+EG.1</text>
-      <line x1="346" y1="232" x2="520" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
+      <line x1="346" y1="232" x2="496" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
       {/* tủ mồi từ A03 */}
       <rect x="380" y="86" width="108" height="112" rx="3" fill="none" stroke="#94a3b8" strokeDasharray="4 3" />
       <text x="492" y="96" className={chu}>A03</text>
@@ -211,23 +211,23 @@ function SoDoMach() {
       <line x1="434" y1="192" x2="434" y2="232" stroke={cMT} strokeWidth="1.6" />
       <circle cx="434" cy="232" r="3.5" fill={tuNuoi || T.dangMoiTu ? DO : XAM} />
       {/* Q02 – máy cắt kích từ */}
-      <line x1="520" y1="232" x2="525" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
-      <MayCat x={538} y={232} mo={!T.fcb} ngang />
-      <line x1="551" y1="232" x2="556" y2="232" stroke={cDC} strokeWidth="2" />
-      <text x="538" y="206" textAnchor="middle" className={chu}>Q02 (FCB)</text>
-      <text x="538" y="254" textAnchor="middle" className="fill-[#1D5FBF] text-[11.5px]">bấm để đóng/cắt</text>
-      <line x1="556" y1="232" x2="630" y2="232" stroke={cDC} strokeWidth="2" />
-      <line x1="630" y1="232" x2="630" y2="402" stroke={cDC} strokeWidth="2" />
+      <line x1="496" y1="232" x2="501" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
+      <MayCat x={514} y={232} mo={!T.fcb} ngang />
+      <line x1="527" y1="232" x2="532" y2="232" stroke={cDC} strokeWidth="2" />
+      <text x="496" y="208" className={chu}>Q02 (FCB)</text>
+      <text x="514" y="254" textAnchor="middle" className="fill-[#1D5FBF] text-[11.5px]">bấm để đóng/cắt</text>
+      <line x1="532" y1="232" x2="606" y2="232" stroke={cDC} strokeWidth="2" />
+      <line x1="606" y1="232" x2="606" y2="402" stroke={cDC} strokeWidth="2" />
       {/* bộ phóng điện A02 (T1) và R02 */}
-      <line x1="590" y1="232" x2="590" y2="270" stroke={XAM} strokeWidth="1.6" />
-      <rect x="556" y="270" width="68" height="44" rx="3" fill="#fff" stroke={XAM} strokeWidth="1.4" />
-      {[574, 590, 606].map((x) => thyr(x, 292, XAM))}
-      <text x="550" y="290" textAnchor="end" className={chu}>A02</text>
-      <line x1="590" y1="314" x2="590" y2="330" stroke={XAM} strokeWidth="1.6" />
-      <rect x="584" y="330" width="12" height="24" fill="#fff" stroke={XAM} strokeWidth="1.4" />
-      <line x1="580" y1="352" x2="600" y2="332" stroke={XAM} strokeWidth="1.2" />
-      <text x="604" y="346" className={phu}>R02</text>
-      <line x1="590" y1="354" x2="590" y2="402" stroke={XAM} strokeWidth="1.6" />
+      <line x1="566" y1="232" x2="566" y2="270" stroke={XAM} strokeWidth="1.6" />
+      <rect x="532" y="270" width="68" height="44" rx="3" fill="#fff" stroke={XAM} strokeWidth="1.4" />
+      {[550, 566, 582].map((x) => thyr(x, 292, XAM))}
+      <text x="526" y="290" textAnchor="end" className={chu}>A02</text>
+      <line x1="566" y1="314" x2="566" y2="330" stroke={XAM} strokeWidth="1.6" />
+      <rect x="560" y="330" width="12" height="24" fill="#fff" stroke={XAM} strokeWidth="1.4" />
+      <line x1="556" y1="352" x2="576" y2="332" stroke={XAM} strokeWidth="1.2" />
+      <text x="580" y="346" className={phu}>R02</text>
+      <line x1="566" y1="354" x2="566" y2="402" stroke={XAM} strokeWidth="1.6" />
       {/* nhãn trạng thái */}
       <rect x="120" y="300" width="250" height="44" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
       <text x="132" y="318" className="fill-(--chu-phu) text-[12px]">Đang:</text>
