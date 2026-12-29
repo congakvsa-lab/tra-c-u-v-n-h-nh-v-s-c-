@@ -647,7 +647,7 @@ export function KichTu() {
     <div className="min-w-0 space-y-3">
       {(dung || s.lenh !== "dung" || s.toc > 0.01) && (
         <button type="button" onClick={() => setDung((x) => !x)} title="Phím cách: tạm dừng / chạy tiếp"
-          className={cn("fixed right-24 bottom-6 z-40 flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-semibold shadow-lg ring-1 transition-colors",
+          className={cn("fixed right-6 bottom-6 z-40 flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-semibold shadow-lg ring-1 transition-colors",
             dung ? "bg-amber-400 text-amber-950 ring-amber-500 hover:bg-amber-300" : "bg-white text-slate-800 ring-slate-300 hover:bg-slate-50")}>
           {dung ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
           {dung ? "Chạy tiếp" : "Tạm dừng"}

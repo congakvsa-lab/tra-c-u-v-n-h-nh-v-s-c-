@@ -194,7 +194,7 @@ export function AppShell({ config }: { config: AppConfig }) {
           </div>
         </div>
       )}
-      {config.floating && !["bien-soan", "hoc-ro-le"].includes(activeId) && <config.floating />}
+      {config.floating && !["bien-soan", "hoc-ro-le", "kich-tu"].includes(activeId) && <config.floating />}
       <Toaster richColors position="top-center" />
     </TooltipProvider>
   )
