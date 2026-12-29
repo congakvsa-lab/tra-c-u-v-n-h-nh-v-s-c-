@@ -27,12 +27,31 @@ MAC_DINH = {
     "docGiu": 60.0,       # s, RAMP TIME REF: giữ phím chạy hết dải spMin–spMax
     "uDu": 0.6,           # %, điện áp dư sau dập từ
     "tLenToc": 33.0,      # s, tuabin từ 0 lên tốc độ định mức
+    # GĐ31 – hòa lưới và điều khiển Q
+    "sDm": 200.0,         # MVA
+    "pMax": 170.0,        # MW, công suất tuabin tối đa
+    "iDm": 7331.0,        # A, dòng stator định mức
+    "ieDm": 1430.0,       # A, dòng kích từ định mức
+    "xd": 1.0,            # đvtđ (theo tỉ số ngắn mạch thí nghiệm 1,14)
+    "xq": 0.6147,         # đvtđ
+    "xe": 0.18,           # đvtđ, T1 0,13 + lưới tương đương 0,05
+    "heSoIe": 881.0,      # A cho mỗi đvtđ sức điện động vượt điện áp đầu cực
+    "uLuoiChuan": 230.0,  # kV, nấc T1 230/15,75 kV
+    "hoaGoc": 30.0,       # °, điều kiện hòa
+    "hoaDf": 0.25,        # Hz
+    "hoaDu": 10.0,        # %
+    "tDongMC": 0.1,       # s, thời gian đóng 901
+    "truotHoa": 0.1,      # Hz, độ trượt đích của bộ hòa
+    "docTai": 3.0,        # MW/s
+    "buocLuoi": 0.45,     # %, mỗi lần bấm khi đã hòa lưới (≈ 5 MVAr)
     "nguon": "Biên bản thí nghiệm hở mạch / ngắn mạch H1 3/2012; phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 "
              "(SOFTSTART RAMP 8 s, REF UMAX fNOM 105 %, RAMP TIME REF 60 s); hướng dẫn vận hành HD-QT-VH4-04-06; "
              "T'd0 6 s tính từ thử bước −5 % năm 2020",
 }
 
-SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc")
+SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
+      "sDm", "pMax", "iDm", "ieDm", "xd", "xq", "xe", "heSoIe", "uLuoiChuan", "hoaGoc", "hoaDf", "hoaDu", "tDongMC",
+      "truotHoa", "docTai", "buocLuoi")
 
 
 def doc(db: Session) -> dict:
@@ -85,6 +104,36 @@ def kiem_tra(gt: dict) -> str | None:
         return "Điện áp dư ghi theo %, từ 0 đến 5, ví dụ 0,6"
     if not 5 <= gt["tLenToc"] <= 300:
         return "Thời gian tuabin lên tốc độ ghi bằng giây, từ 5 đến 300, ví dụ 33"
+    if not 10 <= gt["sDm"] <= 2000:
+        return "Công suất biểu kiến định mức ghi bằng MVA, ví dụ 200"
+    if not 0 < gt["pMax"] <= gt["sDm"]:
+        return "Công suất tuabin tối đa ghi bằng MW, lớn hơn 0 và không quá công suất định mức (ví dụ 170)"
+    if not 100 <= gt["iDm"] <= 100000:
+        return "Dòng stator định mức ghi bằng A, ví dụ 7331"
+    if not d[-1][1] * 0.5 <= gt["ieDm"] <= 10000:
+        return "Dòng kích từ định mức ghi bằng A, ví dụ 1430"
+    if not (0.3 <= gt["xq"] <= gt["xd"] <= 3):
+        return "Điện kháng: Xq từ 0,3 và không lớn hơn Xd; Xd tối đa 3 (ví dụ Xd 1,0, Xq 0,6147)"
+    if not 0.02 <= gt["xe"] <= 1:
+        return "Điện kháng T1 + lưới ghi theo đơn vị tương đối, từ 0,02 đến 1, ví dụ 0,18"
+    if not 100 <= gt["heSoIe"] <= 5000:
+        return "Hệ số dòng kích từ ghi bằng A, từ 100 đến 5000, ví dụ 881"
+    if not 100 <= gt["uLuoiChuan"] <= 600:
+        return "Áp lưới quy chuẩn (nấc T1) ghi bằng kV, ví dụ 230"
+    if not 1 <= gt["hoaGoc"] <= 60:
+        return "Góc hòa cho phép ghi bằng độ, từ 1 đến 60, ví dụ 30"
+    if not 0.01 <= gt["hoaDf"] <= 1:
+        return "Lệch tần số cho phép khi hòa ghi bằng Hz, từ 0,01 đến 1, ví dụ 0,25"
+    if not 0.5 <= gt["hoaDu"] <= 20:
+        return "Lệch áp cho phép khi hòa ghi theo %, từ 0,5 đến 20, ví dụ 10"
+    if not 0 <= gt["tDongMC"] <= 1:
+        return "Thời gian đóng máy cắt 901 ghi bằng giây, từ 0 đến 1, ví dụ 0,1"
+    if not 0.01 <= gt["truotHoa"] < gt["hoaDf"]:
+        return "Độ trượt đích của bộ hòa ghi bằng Hz, nhỏ hơn lệch tần số cho phép (ví dụ 0,1)"
+    if not 0.1 <= gt["docTai"] <= 50:
+        return "Tốc độ tăng giảm tải ghi bằng MW/s, từ 0,1 đến 50, ví dụ 3"
+    if not 0.05 <= gt["buocLuoi"] <= 5:
+        return "Bước tăng giảm khi đã hòa lưới ghi theo %, từ 0,05 đến 5, ví dụ 0,45"
     return None
 
 

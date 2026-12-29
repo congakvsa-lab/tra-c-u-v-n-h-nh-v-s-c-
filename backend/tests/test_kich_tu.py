@@ -34,6 +34,13 @@ def test_sua_bao_loi(client, bs):
         (("td0", 0.1), "Hằng số thời gian"),
         (("spMin", 100), "Giới hạn điểm đặt"),
         (("buoc", 0), "Bước"),
+        (("xq", 1.2), "Điện kháng"),
+        (("pMax", 250), "Công suất tuabin"),
+        (("hoaGoc", 0), "Góc hòa"),
+        (("truotHoa", 0.3), "Độ trượt"),
+        (("docTai", 0), "Tốc độ tăng giảm tải"),
+        (("buocLuoi", 0), "Bước tăng giảm khi đã hòa"),
+        (("uLuoiChuan", 50), "Áp lưới quy chuẩn"),
     ]:
         d = dict(goc)
         d[sua[0]] = sua[1]
@@ -41,3 +48,18 @@ def test_sua_bao_loi(client, bs):
         assert r.status_code == 400, sua
         assert chu in r.json()["detail"], (sua, r.json())
     assert client.get("/api/kich-tu/tri-so").json() == goc
+
+
+def test_tri_so_hoa_luoi_gd31(client, bs):
+    """GĐ31: trị số hòa lưới có mặc định, sửa và khôi phục được (C174)."""
+    d = client.get("/api/kich-tu/tri-so").json()
+    assert d["uLuoiChuan"] == 230.0 and d["hoaGoc"] == 30.0 and d["hoaDf"] == 0.25 and d["hoaDu"] == 10.0
+    assert d["docTai"] == 3.0 and d["buocLuoi"] == 0.45 and d["pMax"] == 170.0 and d["xd"] == 1.0
+    d["docTai"] = 5
+    assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
+    assert client.get("/api/kich-tu/tri-so").json()["docTai"] == 5.0
+    assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["docTai"] == 3.0
+    # bản cũ không gửi trị số GĐ31 vẫn lưu được, các trị số đó về mặc định
+    cu = {k: v for k, v in d.items() if k not in ("docTai", "buocLuoi", "hoaGoc")}
+    assert bs.put("/api/bien-soan/tri-so-kich-tu", json=cu).status_code == 200
+    assert client.get("/api/kich-tu/tri-so").json()["buocLuoi"] == 0.45

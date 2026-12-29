@@ -1600,6 +1600,23 @@ class TriSoKichTuIn(BaseModel):
     docGiu: float
     uDu: float
     tLenToc: float
+    # GĐ31: có giá trị mặc định để bản cũ không gửi vẫn lưu được
+    sDm: float = 200.0
+    pMax: float = 170.0
+    iDm: float = 7331.0
+    ieDm: float = 1430.0
+    xd: float = 1.0
+    xq: float = 0.6147
+    xe: float = 0.18
+    heSoIe: float = 881.0
+    uLuoiChuan: float = 230.0
+    hoaGoc: float = 30.0
+    hoaDf: float = 0.25
+    hoaDu: float = 10.0
+    tDongMC: float = 0.1
+    truotHoa: float = 0.1
+    docTai: float = 3.0
+    buocLuoi: float = 0.45
     nguon: str = ""
 
 
