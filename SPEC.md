@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -294,6 +294,13 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
 - F171. **COS-PHI ctrl on** không dùng (ca trực không dùng): ô vẫn khóa, ghi chú "không dùng ở Đồng Nai 4". Phím Cos.Cont.ON/OFF trên LCP giữ như hiện nay.
 - F172. **Biên soạn → Kích từ** thêm vào nhóm đợt 2: tốc độ giữ Q (MVAr/s, mặc định 2), Q đặt nhỏ nhất (−104 MVAr), Q đặt lớn nhất (+104 MVAr), bước Q mỗi lần bấm (5 MVAr).
 
+### Kích từ – đợt 4: PSS (GĐ34)
+- F173. **Dao động công suất sau hòa lưới**: khi có nhiễu (xung, bước điện áp, sự cố lưới), góc rotor và P dao động quanh điểm làm việc rồi tắt dần, thay cho việc P đứng yên như đợt 2–3. Tần số dao động khoảng **1,6 Hz** ở 160 MW (đo trong báo cáo thử nghiệm 2020, hình 9). Hằng số quán tính tổ máy dùng **H ≈ 3,3 s** (tính ngược từ 1,6 Hz). Khi PSS không tác động, dao động tắt chậm: khoảng **5–6 nhịp, 4 s**. Khi PSS tác động: **1–2 nhịp, khoảng 1,5 s**.
+- F174. **PSS on/off** (ô lệnh ở khối EXCITATION, mở khóa): mặc định **bật sẵn**. Bấm để tắt, bấm lại để bật; đèn sáng khi bật. PSS **chỉ tác động** khi đủ cả các điều kiện theo sổ setting 2025: đã hòa lưới, AUTO, **P ≥ 50 % (100 MW)** (2019 PSS P MACH MIN), điện áp đầu cực **90–110 %** (2020/2021), và đã đủ điều kiện liên tục **5 s** (2032 PSS T-ON). Thiếu điều kiện thì PSS **khóa** (không tác động), nhật ký ghi lý do. Tín hiệu PSS giới hạn **±5 %** điểm đặt điện áp (2023/2024). Hệ số khuếch đại **KS1 = 14** (2003), không đổi trên trang.
+- F175. **Ba sự kiện mới** trong ô Sự kiện (chỉ dùng khi đã hòa lưới, AUTO): **Xung điện áp +5 %/100 ms** (như thử nghiệm 2020 hình 9–11); **Bước điện áp ±3 %** (+3 % giữ 10 s rồi về, như hình 6–8); **Sự cố lưới thoáng qua** (áp lưới còn **30 %** trong 100 ms rồi phục hồi). Khi bắt đầu các sự kiện này, chạy nhanh ×5 tự tắt để xem đúng thời gian thật.
+- F176. **Thẻ "Dao động P"** (thẻ thứ ba ở khung dưới bên phải, cạnh Đặc tính không tải và Biểu đồ P–Q): đồ thị P (MW) trong **10 s** quanh lúc nhiễu, trục thời gian tính bằng giây. **Lần chạy trước** vẽ nét đứt mờ để so (như hình so sánh của báo cáo 2020). Dưới đồ thị ghi: PSS lúc đó (đang tác động / bật nhưng khóa – lý do / tắt), biên độ lần dao động đầu (MW), số nhịp dao động, thời gian tắt (s). Bắt đầu sự kiện PSS thì tự chuyển sang thẻ này.
+- F177. **Biên soạn → Kích từ** thêm nhóm "**PSS (đợt 4)**": KS1 (2003), P nhỏ nhất (2019, %), điện áp nhỏ nhất / lớn nhất (2021/2020, %), thời gian chờ vào (2032, s), giới hạn tín hiệu (2023, %), hằng số quán tính H (s), mức sụt áp sự cố lưới thoáng qua (%).
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -433,6 +440,9 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R23 (`to_vang_lech`, GĐ29). Nếu trong file có ô phương án **tô vàng** mà ô tô vàng khác số ở cột Đáp án thì **lấy theo cột Đáp án** và ghi chú vàng "STT 18: cột Đáp án ghi 4 nhưng ô tô vàng là phương án 3". Hai câu giống hệt nhau (cả nội dung và các phương án) thì giữ một, ghi chú vàng. Độ khó gộp chữ hoa chữ thường (EASY = easy), ô trống ghi "—".
 
 ## Cần xác nhận
+- (GĐ34) Hằng số quán tính H ≈ 3,3 s tính ngược từ tần số dao động 1,6 Hz đo năm 2020 (hồ sơ máy phát không ghi). Mức tắt dao động (PSS tắt 5–6 nhịp / 4 s, PSS bật 1–2 nhịp / 1,5 s) đọc từ hình 9–11 báo cáo 2020. Sửa được trong Biên soạn.
+- (GĐ34) Sự cố lưới thoáng qua: áp lưới còn 30 % trong 100 ms (số tạm, người dùng chọn). Sửa được trong Biên soạn.
+- (GĐ34) PSS chỉ tác động ở AUTO (ở MANUAL PSS khóa) – theo cách làm thông thường của UNITROL 5000.
 - (GĐ29) Ký hiệu phương án khi hiện: Điều hành viên **1 2 3 4**, Trưởng ca **A B C D** (theo cách các phương án trong file nhắc nhau; đổi được trong cài đặt bộ đề). Chỉ là nhãn đứng trước phương án, **nội dung phương án giữ nguyên như file**. Mức đạt mặc định 80 % (sửa được).
 - (GĐ29) Bộ đề lấy theo chức danh: chức danh hiện ghi "ĐHV"; người chức danh Trưởng ca cần ghi "TC" hoặc "Trưởng ca" trong Biên soạn → Nhân viên.
 - (GĐ27) Dòng chạy vòng khi chập vòng là ước lượng: hệ số 520 A mỗi vòng chọn để ngưỡng 2 500 A ứng với 5 vòng (người dùng chọn); dòng lệch bình thường 50 A và 0,8 % dòng máy phát khi ngắn mạch ngoài là giả định, thay bằng số đo "G TRANSVERSE" khi có. Ngắn mạch ① ② trong cuộn dây coi như các nhánh còn cân bằng.
@@ -708,6 +718,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C186. (GĐ33) Đang C185 (MVar control on, Q đặt 60): kéo áp lưới xuống 220 kV → Q tạm tăng rồi về lại khoảng 60 MVAr, điện áp đầu cực thấp hơn trước. Bấm ▼ ở Q settings hai lần → Q đặt 50 MVAr, Q về 50.
 - [x] C187. (GĐ33) MVar control on, 170 MW: gõ Q đặt −104 → Q giảm dần, điện áp đầu cực giảm theo (khoảng 94,5 %, 14,9 kV); tới khoảng −44 MVAr thì bộ thiếu kích từ Q(P) giữ lại (đường Q(P) tô cam), Q không xuống thêm. Giới hạn ở đây là −44 chứ không phải −50 MVAr vì đường Q(P) nhân bình phương điện áp đầu cực (−50 × 0,945² ≈ −44). Gõ lại Q đặt 20 → Q lên lại 20 MVAr. Gõ 105 → không nhận (ngoài dải −104 đến +104).
 - [x] C188. (GĐ33) MVar control on: bấm AVR manual (hoặc chuyển LOCAL, hoặc NO LOAD) → MVar control tự tắt, nhật ký ghi lý do; bấm ▲▼ ở Q settings lại đổi điểm đặt điện áp như đợt 2. Ô COS-PHI ctrl on vẫn khóa.
+- [ ] C189. (GĐ34) Đã hòa, 160 MW, AUTO, PSS bật sẵn (đèn PSS on/off sáng; nhật ký "PSS vào làm việc" khoảng 5 s sau khi P ≥ 100 MW): chọn sự kiện "Xung điện áp +5 %/100 ms", bấm Bắt đầu → chạy nhanh tự tắt, thẻ Dao động P tự mở; P dao động khoảng 1,6 Hz, lần đầu khoảng ±6 MW, tắt sau 1–2 nhịp (khoảng 1,5 s); dưới đồ thị ghi "PSS: đang tác động".
+- [ ] C190. (GĐ34) Bấm PSS on/off (tắt, đèn tối), làm lại C189 → P dao động 5–6 nhịp, tắt sau khoảng 4 s; nét đứt mờ là lần trước (PSS bật) để so; dưới đồ thị ghi "PSS: tắt".
+- [ ] C191. (GĐ34) 160 MW, PSS bật: sự kiện "Bước điện áp ±3 %" → điện áp đầu cực lên 3 %, P dao động nhỏ (khoảng ±3 MW) rồi tắt; 10 s sau điện áp về, P dao động lần hai rồi tắt.
+- [ ] C192. (GĐ34) 170 MW, PSS bật: sự kiện "Sự cố lưới thoáng qua" → áp lưới còn 30 % trong 100 ms, P dao động lớn (lần đầu khoảng ±100 MW, góc rotor lắc thêm khoảng 15°) rồi tắt sau khoảng 2 s, không mất đồng bộ; PSS tắt thì dao động kéo dài khoảng 4–5 s.
+- [ ] C193. (GĐ34) Đã hòa, P 80 MW, PSS bật: dưới thẻ Dao động P ghi "PSS: bật nhưng khóa – P dưới 100 MW"; sự kiện xung → dao động kéo dài như PSS tắt. Đặt P 120 MW → khoảng 5 s sau khi P vượt 100 MW nhật ký "PSS vào làm việc".
+- [ ] C194. (GĐ34) Biên soạn → Kích từ: nhóm PSS (đợt 4) hiện KS1 14, P nhỏ nhất 50 %, điện áp 90–110 %, chờ 5 s, giới hạn 5 %, H 3,3 s, sụt áp 30 %; sửa KS1 thành 0 rồi lưu → PSS bật mà dao động như PSS tắt; khôi phục giá trị gốc được.
 - [x] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự về khoảng 97,8 % (15,40 kV); sau khi đóng Q ≈ 0 MVAr (nếu giữ 100 % thì sau hòa Q khoảng 24 MVAr).
 - [x] C169. (GĐ31) Đã hòa, 230 kV: P settings ▲ đến 170 MW → P tăng dần 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q màu xanh.
 - [x] C170. (GĐ31) Ở 170 MW, 230 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 101,35 %) → Q tăng mỗi lần khoảng 5 MVAr, lên khoảng 28 MVAr, Ie khoảng 1150 A; về 100 % rồi kéo áp lưới lên 235 kV → Q khoảng −11 MVAr (nhận Q), Ie khoảng 990 A.
@@ -855,8 +871,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Chức năng: F168, F169, F170, F171, F172
 - Hoàn thành khi: C184, C185, C186, C187, C188
 
+### GĐ34. Kích từ – đợt 4: PSS (Đồng Nai 4)
+- Chức năng: F173, F174, F175, F176, F177
+- Hoàn thành khi: C189, C190, C191, C192, C193, C194
+
 ## Để sau
-- (GĐ31) Hòa lưới bằng tay. (GĐ33) Giữ cos φ (COS-PHI ctrl on) – ca trực không dùng. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: đợt 4 PSS (cần biên bản thử PSS, trị số 2002–2024); đợt 5 sự cố (chuyển kênh, mất PT, sa thải tải theo dao động ký thí nghiệm).
+- (GĐ31) Hòa lưới bằng tay. (GĐ33) Giữ cos φ (COS-PHI ctrl on) – ca trực không dùng. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: (GĐ34) PSS: đổi KS1 bằng thanh kéo trên trang; bộ lọc đầy đủ PSS2A (T1–T11, TW1–TW4, N, M) và APSS (2025–2029) – đợt 4 làm dạng giản lược (KS1 quy ra độ tắt dao động); dao động liên khu vực tần số thấp; thay đổi P nhanh gây dao động. đợt 5 sự cố (chuyển kênh, mất PT, sa thải tải theo dao động ký thí nghiệm).
 - (GĐ29) Thống kê câu hay sai nhất; sửa từng câu trắc nghiệm ngay trên web; câu có hình ảnh; câu nhiều đáp án đúng.
 - Đánh dấu sự cố hay gặp.
 - Ghi nhận các lần sự cố thực tế để rút kinh nghiệm.
