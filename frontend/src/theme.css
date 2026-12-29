@@ -25,9 +25,9 @@ body[data-style="a"] {
   --ring: #1D5FBF;
   --destructive: #DC2626;
   /* Khung màn hình diễn tập: thanh tiêu đề, chữ tiêu đề, viền, nền phụ */
-  --khung-dau: #A9C4E8;
-  --khung-chu: #0F295E;
-  --khung-vien: #8FADD6;
+  --khung-dau: #EEF3FB;
+  --khung-chu: #0F2A5F;
+  --khung-vien: #D5DFEE;
   --khung-nen: #F5F8FC;
   --sidebar: #0F295E;
   --sidebar-foreground: #FFFFFF;
