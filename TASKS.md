@@ -165,3 +165,12 @@
 - [x] Bảng LCP: phím, đèn, màn hình 4 / 8 dòng (F146)
 - [x] Đồ thị đặc tính không tải có chấm làm việc, diễn biến theo thời gian, nhật ký (M14)
 - [x] Tạm dừng, chạy nhanh ×5, làm lại; tình huống mồi từ thất bại (F150)
+
+## GĐ31. Mô phỏng hệ thống kích từ – đợt 2: hòa lưới và điều khiển Q — chưa làm
+- [ ] Trị số mới (Xd, Xq, T1 + lưới, điều kiện hòa, tăng giảm tải, bước khi hòa, áp lưới quy chuẩn, hệ số Ie) lưu và kiểm tra ở backend, test (F159)
+- [ ] Bộ tính: hòa đồng bộ tự động, đồng bộ kế, đóng 901 (F152, F153)
+- [ ] Bộ tính: P theo bộ điều tốc, áp lưới, AVR giữ áp → Q, Ie, dòng máy phát; MANUAL khi nối lưới (F154, F155, F156)
+- [ ] Bộ tính: cảnh báo ngoài biểu đồ P–Q; tách lưới NO LOAD / Standstill (F157, F158)
+- [ ] Giao diện: GEN mở khóa, đồng bộ kế, P settings, thanh kéo áp lưới, thẻ P–Q, đồ thị P/Q, LCP số thật (F152–F159)
+- [ ] Biên soạn → Kích từ thêm các trị số mới (F159)
+- [ ] Thử các tình huống C167–C174, build
