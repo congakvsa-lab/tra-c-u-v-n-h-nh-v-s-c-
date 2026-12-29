@@ -1,5 +1,6 @@
 // GĐ30 – Mô phỏng hệ thống kích từ UNITROL 5000, đợt 1 (lên máy đến không tải).
 // BẢN XEM THỬ BỐ CỤC: số liệu đứng yên ở trạng thái không tải (lấy trong kichTuMau.ts), các nút chưa chạy.
+import { useState } from "react"
 import { Pause, FastForward, RotateCcw, ChevronUp, ChevronDown, Info } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -150,9 +151,9 @@ function SoDoMach() {
     </g>
   )
   return (
-    <svg viewBox="0 0 560 440" className="mx-auto w-full max-w-[600px]" role="img" aria-label="Sơ đồ mạch kích từ Đồng Nai 4">
+    <svg viewBox="0 72 560 368" className="mx-auto w-full max-w-[600px]" role="img" aria-label="Sơ đồ mạch kích từ Đồng Nai 4">
       {/* máy phát, thanh dẫn lên 901 */}
-      <line x1="50" y1="40" x2="50" y2="370" stroke={cMF} strokeWidth="2.4" />
+      <line x1="50" y1="96" x2="50" y2="370" stroke={cMF} strokeWidth="2.4" />
       <MayCat x={50} y={167} mo={!T.mc901} />
       <text x="70" y="172" className={chu}>901</text>
       <circle cx="50" cy="232" r="4" fill={cMF} />
@@ -176,38 +177,37 @@ function SoDoMach() {
       <text x="224" y="188" textAnchor="middle" className={chu}>+EG.1</text>
       <line x1="266" y1="232" x2="416" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
       {/* tủ mồi từ A03 */}
-      <rect x="300" y="86" width="108" height="112" rx="3" fill="none" stroke="#94a3b8" strokeDasharray="4 3" />
-      <text x="412" y="96" className={chu}>A03</text>
+      <rect x="300" y="132.7" width="108" height="76.2" rx="3" fill="none" stroke="#94a3b8" strokeDasharray="4 3" />
+      <text x="412" y="139.5" className={chu}>A03</text>
       {/* nhánh Q03 – T03 (xoay chiều) */}
-      <line x1="330" y1="10" x2="330" y2="22" stroke={XAM} strokeWidth="1.6" />
-      <line x1="330" y1="22" x2="340" y2="36" stroke={XAM} strokeWidth="1.6" />
-      <line x1="330" y1="38" x2="330" y2="48" stroke={XAM} strokeWidth="1.6" />
-      <text x="292" y="34" className={phu}>Q03</text>
-      <circle cx="330" cy="56" r="7" fill="none" stroke={XAM} strokeWidth="1.6" />
-      <circle cx="330" cy="66" r="7" fill="none" stroke={XAM} strokeWidth="1.6" />
-      <text x="292" y="66" className={phu}>T03</text>
-      <line x1="330" y1="73" x2="330" y2="104" stroke={XAM} strokeWidth="1.6" />
+      <line x1="330" y1="81" x2="330" y2="89.2" stroke={XAM} strokeWidth="1.6" />
+      <line x1="330" y1="89.2" x2="340" y2="98.7" stroke={XAM} strokeWidth="1.6" />
+      <line x1="330" y1="100.1" x2="330" y2="106.9" stroke={XAM} strokeWidth="1.6" />
+      <text x="292" y="97.4" className={phu}>Q03</text>
+      <circle cx="330" cy="112.3" r="5.5" fill="none" stroke={XAM} strokeWidth="1.6" />
+      <circle cx="330" cy="119.1" r="5.5" fill="none" stroke={XAM} strokeWidth="1.6" />
+      <text x="292" y="119.1" className={phu}>T03</text>
+      <line x1="330" y1="123.9" x2="330" y2="145" stroke={XAM} strokeWidth="1.6" />
       {/* nhánh Q13 – V03 (một chiều, ắc quy) */}
-      <line x1="378" y1="10" x2="378" y2="22" stroke={cMT} strokeWidth="1.6" />
-      <line x1="378" y1="22" x2={T.q13 ? 378 : 388} y2="36" stroke={cMT} strokeWidth="1.8" />
-      <line x1="378" y1="38" x2="378" y2="52" stroke={cMT} strokeWidth="1.6" />
-      <text x="390" y="30" className={chu}>Q13</text>
-      <text x="390" y="44" className={phu}>ắc quy</text>
-      <path d="M372,54 L384,54 L378,64 z M372,64 L384,64" fill="#fff" stroke={cMT} strokeWidth="1.6" />
-      <text x="390" y="64" className={phu}>V03</text>
-      <line x1="378" y1="64" x2="378" y2="140" stroke={cMT} strokeWidth="1.6" />
+      <line x1="378" y1="81" x2="378" y2="89.2" stroke={cMT} strokeWidth="1.6" />
+      <line x1="378" y1="89.2" x2={T.q13 ? 378 : 388} y2="98.7" stroke={cMT} strokeWidth="1.8" />
+      <line x1="378" y1="100.1" x2="378" y2="109.6" stroke={cMT} strokeWidth="1.6" />
+      <text x="390" y="94.6" className={chu}>Q13</text>
+      <path d="M372,111 L384,111 L378,117.8 z M372,117.8 L384,117.8" fill="#fff" stroke={cMT} strokeWidth="1.6" />
+      <text x="390" y="117.8" className={phu}>V03</text>
+      <line x1="378" y1="117.8" x2="378" y2="169.4" stroke={cMT} strokeWidth="1.6" />
       {/* V01, R01/R03, công tắc mồi từ */}
-      <rect x="318" y="104" width="24" height="18" fill="#fff" stroke={XAM} strokeWidth="1.4" />
-      <path d="M324,108 L336,108 L330,116 z M324,116 L336,116" fill="none" stroke={XAM} strokeWidth="1.2" />
-      <text x="312" y="100" textAnchor="end" className={phu}>V01</text>
-      <line x1="330" y1="122" x2="330" y2="140" stroke={XAM} strokeWidth="1.6" />
-      <line x1="330" y1="140" x2="378" y2="140" stroke={T.dangMoiTu ? DO : XAM} strokeWidth="1.6" />
-      <line x1="354" y1="140" x2="354" y2="146" stroke={cMT} strokeWidth="1.6" />
-      <rect x="344" y="146" width="8" height="18" fill="#fff" stroke={cMT} strokeWidth="1.4" />
-      <rect x="358" y="146" width="8" height="18" fill="#fff" stroke={cMT} strokeWidth="1.4" />
-      <line x1="354" y1="164" x2="354" y2="176" stroke={cMT} strokeWidth="1.6" />
-      <line x1="354" y1="176" x2={T.dangMoiTu ? 354 : 362} y2="190" stroke={cMT} strokeWidth="1.6" />
-      <line x1="354" y1="192" x2="354" y2="232" stroke={cMT} strokeWidth="1.6" />
+      <rect x="318" y="145" width="24" height="12.2" fill="#fff" stroke={XAM} strokeWidth="1.4" />
+      <path d="M324,147.7 L336,147.7 L330,153.1 z M324,153.1 L336,153.1" fill="none" stroke={XAM} strokeWidth="1.2" />
+      <text x="312" y="142.2" textAnchor="end" className={phu}>V01</text>
+      <line x1="330" y1="157.2" x2="330" y2="169.4" stroke={XAM} strokeWidth="1.6" />
+      <line x1="330" y1="169.4" x2="378" y2="169.4" stroke={T.dangMoiTu ? DO : XAM} strokeWidth="1.6" />
+      <line x1="354" y1="169.4" x2="354" y2="173.5" stroke={cMT} strokeWidth="1.6" />
+      <rect x="344" y="173.5" width="8" height="12.2" fill="#fff" stroke={cMT} strokeWidth="1.4" />
+      <rect x="358" y="173.5" width="8" height="12.2" fill="#fff" stroke={cMT} strokeWidth="1.4" />
+      <line x1="354" y1="185.8" x2="354" y2="193.9" stroke={cMT} strokeWidth="1.6" />
+      <line x1="354" y1="193.9" x2={T.dangMoiTu ? 354 : 362} y2="203.4" stroke={cMT} strokeWidth="1.6" />
+      <line x1="354" y1="204.8" x2="354" y2="232" stroke={cMT} strokeWidth="1.6" />
       <circle cx="354" cy="232" r="3.5" fill={tuNuoi || T.dangMoiTu ? DO : XAM} />
       {/* Q02 – máy cắt kích từ */}
       <line x1="416" y1="232" x2="421" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
@@ -289,8 +289,12 @@ const DONG_LCP = [
   ["08 AVR setpoint", `${so(T.diemDat, 1)} %`, T.diemDat],
 ] as const
 
+/** 4 giá trị hiện mặc định (có thanh): điện áp máy phát, dòng kích từ, áp kích từ, điểm đặt AVR */
+const LCP_4 = [0, 2, 3, 7]
+
 /** bảng LCP trên mặt tủ, theo ảnh tủ ĐN4 */
 function BangLCP() {
+  const [tamDong, setTamDong] = useState(false) // mặc định 4 dòng có thanh; phím [123] → 8 dòng số, phím ▬ → về 4 dòng
   const phimMH = ["Reset", "⚠", "123", "▬", "↓#", "↑", "↓", "⇈", "⇊", "In"]
   const phim: [string, boolean][] = [
     ["EXC.CH.\nSELECT", T.den.ch1], ["EXC.\nON", T.excOn], ["CHANNEL\nON", T.den.ch1], ["AUTO", T.den.auto], ["Cos.Cont.\nON", false], ["RAISE", false], ["LOCAL\nCONTR.", T.den.local], ["LAMP\nTEST", false],
@@ -299,18 +303,22 @@ function BangLCP() {
   return (
     <div className="rounded-xl bg-[#2f3437] p-3">
       <div className="rounded-md bg-[#9ccf6a] px-2.5 py-2 font-mono text-[12px] leading-[17px] text-[#1f3b14] shadow-inner">
-        {DONG_LCP.map(([ten, gt, pt]) => (
-          <div key={ten}>
-            <div className="flex justify-between gap-2"><span className="truncate">{ten}</span><span className="tabular-nums">+ {gt}</span></div>
-            <div className="mb-0.5 h-1 rounded-sm bg-[#7fb34f]"><div className="h-1 rounded-sm bg-[#1f3b14]" style={{ width: `${Math.min(100, pt)}%` }} /></div>
-          </div>
-        ))}
+        {tamDong
+          ? DONG_LCP.map(([ten, gt]) => (
+              <div key={ten} className="flex justify-between gap-2"><span className="truncate">{ten}</span><span className="tabular-nums">+ {gt}</span></div>
+            ))
+          : DONG_LCP.filter((_, i) => LCP_4.includes(i)).map(([ten, gt, pt]) => (
+              <div key={ten}>
+                <div className="flex justify-between gap-2"><span className="truncate">{ten}</span><span className="tabular-nums">+ {gt}</span></div>
+                <div className="mb-1 h-1.5 rounded-sm bg-[#7fb34f]"><div className="h-1.5 rounded-sm bg-[#1f3b14]" style={{ width: `${Math.min(100, pt)}%` }} /></div>
+              </div>
+            ))}
       </div>
       <div className="mt-2.5 grid grid-cols-10 gap-1">
         {phimMH.map((t) => (
-          <button key={t} className={cn("relative h-7 rounded border border-[#b9bdb4] bg-[#e7e9e2] text-[11px] font-semibold text-[#2f3437] hover:bg-white", t === "⚠" && "text-red-700")}>
+          <button key={t} onClick={t === "123" ? () => setTamDong(true) : t === "▬" ? () => setTamDong(false) : undefined} className={cn("relative h-7 rounded border border-[#b9bdb4] bg-[#e7e9e2] text-[11px] font-semibold text-[#2f3437] hover:bg-white", t === "⚠" && "text-red-700")}>
             {t}
-            {(t === "123" || t === "⚠") && <span className={cn("absolute right-0.5 top-0.5 size-1.5 rounded-full", t === "123" ? "bg-amber-400" : "bg-slate-400")} />}
+            {(t === "123" || t === "▬" || t === "⚠") && <span className={cn("absolute right-0.5 top-0.5 size-1.5 rounded-full", (t === "123" && tamDong) || (t === "▬" && !tamDong) ? "bg-amber-400" : "bg-slate-400")} />}
           </button>
         ))}
       </div>
