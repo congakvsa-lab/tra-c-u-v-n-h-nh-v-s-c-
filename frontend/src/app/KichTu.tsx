@@ -352,7 +352,7 @@ export function KichTu() {
     <div className="min-w-0 space-y-3">
       <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-900">
         <Info className="mt-0.5 size-4 shrink-0" />
-        Bản xem thử bố cục: số liệu đứng yên ở thời điểm 41 s sau khi bấm Start (đã lên không tải). Các nút chưa chạy.
+        Bản xem thử bố cục: số liệu đứng yên ở thời điểm 41 s sau khi ra lệnh NO LOAD (đã lên không tải). Các nút chưa chạy.
       </div>
       {/* thanh công cụ */}
       <div className="flex flex-wrap items-center gap-2">

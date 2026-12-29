@@ -20,7 +20,7 @@ const R_KT = 0.18 // Ω, cuộn kích từ (thí nghiệm ngắn mạch 124 V / 
 const L_KT = 6 * R_KT // H, từ hằng số thời gian giả định 6 s
 const T_EXC = 28.7 // s, tốc độ qua 95 %
 
-/** trạng thái lúc chụp (41 s sau Start, đã lên không tải) */
+/** trạng thái lúc chụp (41 s sau lệnh NO LOAD, đã lên không tải) */
 export const TRANG_THAI = {
   t: 41,
   tocDo: 100, canhHuong: 11.8,
@@ -54,7 +54,7 @@ export function duongThoiGian(tNow: number) {
 }
 
 export const NHAT_KY: { gio: string; noi: "Trung tâm" | "Tủ" | "Tự động"; nd: string; loi?: boolean }[] = [
-  { gio: "00:00", noi: "Trung tâm", nd: "Start – khởi động tổ máy H1" },
+  { gio: "00:00", noi: "Trung tâm", nd: "Lệnh NO LOAD – khởi động tổ máy H1 tới không tải" },
   { gio: "00:01", noi: "Tự động", nd: "Cánh hướng mở 25 %" },
   { gio: "00:14", noi: "Tự động", nd: "Cánh hướng về độ mở không tải 11,8 %" },
   { gio: "00:28", noi: "Tự động", nd: "Tốc độ đạt 95 % – tủ kích từ tự đóng FCB" },
