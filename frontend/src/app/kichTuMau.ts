@@ -25,7 +25,7 @@ export const TRANG_THAI = {
   t: 41,
   tocDo: 100, canhHuong: 11.8,
   u: 100, ie: 785, ue: Math.round(785 * R_KT), ig: 0, p: 0, q: 0, f: 50, diemDat: 100,
-  excOn: true, fcb: true, q13: false, dangMoiTu: false,
+  excOn: true, fcb: true, q13: false, dangMoiTu: false, mc901: false,
   den: {
     standstill: false, startReady: false, noVolt: false, noLoad: true, gen: false,
     pss: false, auto: true, manual: false, cosPhi: false, mvar: false,

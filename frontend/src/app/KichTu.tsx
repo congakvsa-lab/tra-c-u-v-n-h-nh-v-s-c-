@@ -31,7 +31,7 @@ function Den({ ten, sang, mau = "bg-green-600" }: { ten: string; sang?: boolean;
   return (
     <div className="flex items-center gap-2 text-[13px]">
       <span className={cn("size-3 shrink-0 rounded-[2px] border", sang ? cn(mau, "border-transparent") : "border-slate-300 bg-slate-100")} />
-      <span className={sang ? "text-(--chu)" : "text-(--chu-nhat)"}>{ten}</span>
+      <span className={cn("whitespace-nowrap", sang ? "text-(--chu)" : "text-(--chu-nhat)")}>{ten}</span>
     </div>
   )
 }
@@ -42,7 +42,7 @@ function DenLenh({ ten, sang, khoa }: { ten: string; sang?: boolean; khoa?: bool
     <div className="flex items-center gap-2 text-[13px]">
       <span className={cn("size-3 shrink-0 rounded-[2px] border", sang ? "border-transparent bg-green-600" : "border-slate-300 bg-slate-100")} />
       <button disabled={khoa} title={khoa ? "Dùng ở đợt 2" : `Lệnh ${ten}`} className="size-4 shrink-0 rounded-[3px] border border-slate-400 bg-gradient-to-b from-white to-slate-200 shadow-sm hover:border-[#1D5FBF] disabled:opacity-40" />
-      <span className={sang ? "text-(--chu)" : "text-(--chu-nhat)"}>{ten}</span>
+      <span className={cn("whitespace-nowrap", sang ? "text-(--chu)" : "text-(--chu-nhat)")}>{ten}</span>
     </div>
   )
 }
@@ -93,7 +93,7 @@ function MayTinhTrungTam() {
           </div>
         </div>
         <p className="t-ghichu">Chưa hòa lưới: ▲▼ tăng/giảm điểm đặt điện áp. Ô Q settings dùng khi đã hòa lưới (đợt 2).</p>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-1">
+        <div className="grid grid-cols-[auto_auto] justify-between gap-x-2 gap-y-1.5 pt-1">
           <DenLenh ten="PSS on/off" sang={T.den.pss} khoa />
           <Den ten="Local mode" sang={T.den.local} />
           <DenLenh ten="AVR auto" sang={T.den.auto} />
@@ -116,69 +116,114 @@ function MayTinhTrungTam() {
   )
 }
 
-/** sơ đồ mạch kích từ: đầu cực → TE1 → 2 cầu chỉnh lưu → FCB → rotor; nhánh mồi từ Q13; crowbar F02 */
+/** sơ đồ mạch kích từ theo bản vẽ ĐN4: rẽ trước 901 → TE1 → +EG.1 → Q02 → cuộn kích từ; tủ mồi từ A03 (Q03/T03, Q13/V03, V01, R01/R03); bộ phóng điện A02 (T1), R02 */
 function SoDoMach() {
   const tuNuoi = !T.dangMoiTu && T.excOn
-  const cTN = tuNuoi ? DO : XAM // màu nhánh tự nuôi
-  const cMT = T.dangMoiTu ? DO : XAM // màu nhánh mồi từ
-  const cRotor = T.excOn ? DO : XAM
+  const cAC = tuNuoi ? DO : XAM // nhánh tự nuôi: rẽ đầu cực → MBA kích từ → cầu chỉnh lưu
+  const cMT = T.dangMoiTu ? DO : XAM // nhánh mồi từ một chiều: Q13 → V03 → A03
+  const cDC = T.excOn && T.fcb ? DO : XAM // mạch một chiều sau Q02 tới cuộn kích từ
+  const cMF = T.u > 1 ? DO : XAM // máy phát có điện áp
+  const chu = "fill-(--chu) text-[14px] font-semibold"
+  const phu = "fill-(--chu-nhat) text-[12.5px]"
+  // thyristor: tam giác + vạch, cực điều khiển chéo
+  const thyr = (x: number, y: number, c: string) => (
+    <g key={`${x}-${y}`} stroke={c} strokeWidth="1.4" fill="none">
+      <line x1={x} y1={y - 11} x2={x} y2={y + 11} />
+      <path d={`M${x - 6},${y - 5} L${x + 6},${y - 5} L${x},${y + 5} z`} fill="#fff" />
+      <line x1={x - 6} y1={y + 5} x2={x + 6} y2={y + 5} />
+      <line x1={x + 2} y1={y + 2} x2={x + 7} y2={y + 8} />
+    </g>
+  )
   return (
-    <svg viewBox="0 0 520 300" className="w-full" role="img" aria-label="Sơ đồ mạch kích từ">
-      <defs>
-        <marker id="mt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill={DO} /></marker>
-      </defs>
-      {/* thanh cái đầu cực */}
-      <line x1="40" y1="24" x2="200" y2="24" stroke={DO} strokeWidth="4" />
-      <text x="40" y="16" className="fill-(--chu-phu) text-[12px]">Đầu cực máy phát 15,75 kV</text>
-      {/* xuống TE1 */}
-      <line x1="120" y1="24" x2="120" y2="52" stroke={cTN} strokeWidth="2" />
-      <circle cx="120" cy="64" r="12" fill="none" stroke={cTN} strokeWidth="2" />
-      <circle cx="120" cy="80" r="12" fill="none" stroke={cTN} strokeWidth="2" />
-      <text x="140" y="70" className="fill-(--chu) text-[13px] font-semibold">TE1</text>
-      <text x="140" y="85" className="fill-(--chu-nhat) text-[11px]">15,75 / 0,7 kV · 1700 kVA</text>
-      <line x1="120" y1="92" x2="120" y2="112" stroke={cTN} strokeWidth="2" />
-      <line x1="70" y1="112" x2="170" y2="112" stroke={cTN} strokeWidth="2" />
-      {/* 2 cầu chỉnh lưu */}
-      {[{ x: 70, ten: "Kênh 1", on: T.den.ch1 }, { x: 170, ten: "Kênh 2", on: T.den.ch2 }].map((k) => (
-        <g key={k.ten}>
-          <line x1={k.x} y1="112" x2={k.x} y2="124" stroke={cTN} strokeWidth="2" />
-          <rect x={k.x - 26} y="124" width="52" height="36" rx="4" fill="#fff" stroke={k.on && tuNuoi ? DO : XAM} strokeWidth="2" />
-          <path d={`M${k.x - 8},134 L${k.x + 8},134 L${k.x},148 z M${k.x - 8},148 L${k.x + 8},148`} fill="none" stroke={k.on && tuNuoi ? DO : XAM} strokeWidth="1.6" />
-          <text x={k.x + 30} y="146" className="fill-(--chu-phu) text-[11px]">{k.ten}</text>
-          <line x1={k.x} y1="160" x2={k.x} y2="190" stroke={k.on && tuNuoi ? DO : XAM} strokeWidth="2" />
-        </g>
-      ))}
-      <line x1="70" y1="190" x2="250" y2="190" stroke={cTN} strokeWidth="2" markerEnd={tuNuoi ? "url(#mt)" : undefined} />
-      {/* FCB */}
-      <rect x="250" y="180" width="20" height="20" fill={T.fcb ? DO : "#fff"} stroke={T.fcb ? DO : "#16a34a"} strokeWidth="2" />
-      <text x="260" y="174" textAnchor="middle" className="fill-(--chu) text-[13px] font-semibold">FCB</text>
-      <text x="260" y="214" textAnchor="middle" className="fill-(--chu-nhat) text-[11px]">Q02</text>
-      <text x="260" y="228" textAnchor="middle" className="fill-[#1D5FBF] text-[10px]">bấm để đóng/cắt từ xa</text>
-      <line x1="270" y1="190" x2="400" y2="190" stroke={cRotor} strokeWidth="2" />
-      {/* crowbar F02 */}
-      <line x1="340" y1="190" x2="340" y2="222" stroke={XAM} strokeWidth="1.6" />
-      <rect x="330" y="222" width="20" height="22" fill="#fff" stroke={XAM} strokeWidth="1.6" />
-      <text x="356" y="238" className="fill-(--chu-nhat) text-[11px]">F02</text>
-      <line x1="340" y1="244" x2="340" y2="270" stroke={XAM} strokeWidth="1.6" />
-      {/* rotor */}
-      <line x1="400" y1="190" x2="440" y2="190" stroke={cRotor} strokeWidth="2" />
-      <path d="M440,190 c8,-14 16,-14 24,0 c8,-14 16,-14 24,0 c8,-14 16,-14 24,0" fill="none" stroke={cRotor} strokeWidth="2.4" transform="translate(-30,0)" />
-      <line x1="482" y1="190" x2="500" y2="190" stroke={cRotor} strokeWidth="2" />
-      <line x1="500" y1="190" x2="500" y2="270" stroke={cRotor} strokeWidth="2" />
-      <line x1="340" y1="270" x2="500" y2="270" stroke={cRotor} strokeWidth="2" />
-      <text x="452" y="166" textAnchor="middle" className="fill-(--chu) text-[13px] font-semibold">Rotor</text>
-      {/* nhánh mồi từ */}
-      <line x1="420" y1="60" x2="420" y2="190" stroke={cMT} strokeWidth="2" strokeDasharray={T.dangMoiTu ? undefined : "5 4"} />
-      <rect x="400" y="36" width="40" height="24" rx="3" fill="#fff" stroke={cMT} strokeWidth="2" />
-      <text x="420" y="52" textAnchor="middle" className="fill-(--chu) text-[11px]">DC</text>
-      <text x="446" y="52" className="fill-(--chu-nhat) text-[11px]">Ắc quy</text>
-      <rect x="410" y="96" width="20" height="20" fill={T.q13 ? DO : "#fff"} stroke={T.q13 ? DO : "#16a34a"} strokeWidth="2" />
-      <text x="438" y="111" className="fill-(--chu) text-[13px] font-semibold">Q13</text>
-      <text x="438" y="126" className="fill-(--chu-nhat) text-[11px]">mồi từ</text>
+    <svg viewBox="0 0 660 440" className="w-full" role="img" aria-label="Sơ đồ mạch kích từ Đồng Nai 4">
+      {/* máy phát, thanh dẫn lên 901 */}
+      <line x1="50" y1="40" x2="50" y2="370" stroke={cMF} strokeWidth="2.4" />
+      <rect x="38" y="150" width="24" height="34" fill={T.mc901 ? DO : "#fff"} stroke={T.mc901 ? DO : "#16a34a"} strokeWidth="2" />
+      <text x="70" y="172" className={chu}>901</text>
+      <circle cx="50" cy="232" r="4" fill={cMF} />
+      <circle cx="50" cy="392" r="24" fill="#fff" stroke={cMF} strokeWidth="2.4" />
+      <text x="50" y="398" textAnchor="middle" className="fill-(--chu) text-[14px] font-semibold">3~</text>
+      <line x1="50" y1="416" x2="50" y2="428" stroke={XAM} strokeWidth="1.6" />
+      <line x1="40" y1="428" x2="60" y2="428" stroke={XAM} strokeWidth="1.6" />
+      <text x="22" y="430" className={chu}>G</text>
+      {/* cuộn kích từ cạnh máy phát */}
+      <path d="M84,372 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="372" x2="84" y2="366" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="402" x2="630" y2="402" stroke={cDC} strokeWidth="2" />
+      <text x="96" y="364" className={phu}>cuộn kích từ (rotor)</text>
+      {/* rẽ sang MBA kích từ */}
+      <line x1="50" y1="232" x2="150" y2="232" stroke={cAC} strokeWidth="2" />
+      <text x="72" y="222" className={phu}>3×15,75 kV</text>
+      <circle cx="162" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
+      <circle cx="180" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
+      <text x="171" y="188" textAnchor="middle" className={chu}>TE1</text>
+      <text x="171" y="206" textAnchor="middle" className={phu}>1700 kVA · 15,75/0,7 kV</text>
+      <text x="171" y="174" textAnchor="middle" className={phu}></text>
+      <line x1="192" y1="232" x2="262" y2="232" stroke={cAC} strokeWidth="2" />
+      <text x="200" y="222" className={phu}>0,7 kV AC</text>
+      {/* cầu chỉnh lưu +EG.1 */}
+      <rect x="262" y="194" width="84" height="76" rx="3" fill="#fff" stroke={tuNuoi ? DO : XAM} strokeWidth="1.6" />
+      {[280, 304, 328].map((x) => [thyr(x, 214, tuNuoi ? DO : XAM), thyr(x, 250, tuNuoi ? DO : XAM)])}
+      <text x="304" y="188" textAnchor="middle" className={chu}>+EG.1</text>
+      <text x="304" y="288" textAnchor="middle" className={phu}>V1..6 · kênh {T.den.ch2 ? 2 : 1}</text>
+      <line x1="346" y1="232" x2="520" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
+      {/* tủ mồi từ A03 */}
+      <rect x="380" y="86" width="108" height="112" rx="3" fill="none" stroke="#94a3b8" strokeDasharray="4 3" />
+      <text x="492" y="96" className={chu}>A03</text>
+      {/* nhánh Q03 – T03 (xoay chiều) */}
+      <line x1="410" y1="10" x2="410" y2="22" stroke={XAM} strokeWidth="1.6" />
+      <line x1="410" y1="22" x2="420" y2="36" stroke={XAM} strokeWidth="1.6" />
+      <line x1="410" y1="38" x2="410" y2="48" stroke={XAM} strokeWidth="1.6" />
+      <text x="372" y="34" className={phu}>Q03</text>
+      <circle cx="410" cy="56" r="7" fill="none" stroke={XAM} strokeWidth="1.6" />
+      <circle cx="410" cy="66" r="7" fill="none" stroke={XAM} strokeWidth="1.6" />
+      <text x="372" y="66" className={phu}>T03</text>
+      <line x1="410" y1="73" x2="410" y2="104" stroke={XAM} strokeWidth="1.6" />
+      {/* nhánh Q13 – V03 (một chiều, ắc quy) */}
+      <line x1="458" y1="10" x2="458" y2="22" stroke={cMT} strokeWidth="1.6" />
+      <line x1="458" y1="22" x2={T.q13 ? 458 : 468} y2="36" stroke={cMT} strokeWidth="1.8" />
+      <line x1="458" y1="38" x2="458" y2="52" stroke={cMT} strokeWidth="1.6" />
+      <text x="470" y="30" className={chu}>Q13</text>
+      <text x="470" y="44" className={phu}>ắc quy</text>
+      <path d="M452,54 L464,54 L458,64 z M452,64 L464,64" fill="#fff" stroke={cMT} strokeWidth="1.6" />
+      <text x="470" y="64" className={phu}>V03</text>
+      <line x1="458" y1="64" x2="458" y2="140" stroke={cMT} strokeWidth="1.6" />
+      {/* V01, R01/R03, công tắc mồi từ */}
+      <rect x="398" y="104" width="24" height="18" fill="#fff" stroke={XAM} strokeWidth="1.4" />
+      <path d="M404,108 L416,108 L410,116 z M404,116 L416,116" fill="none" stroke={XAM} strokeWidth="1.2" />
+      <text x="392" y="100" textAnchor="end" className={phu}>V01</text>
+      <line x1="410" y1="122" x2="410" y2="140" stroke={XAM} strokeWidth="1.6" />
+      <line x1="410" y1="140" x2="458" y2="140" stroke={T.dangMoiTu ? DO : XAM} strokeWidth="1.6" />
+      <line x1="434" y1="140" x2="434" y2="146" stroke={cMT} strokeWidth="1.6" />
+      <rect x="424" y="146" width="8" height="18" fill="#fff" stroke={cMT} strokeWidth="1.4" />
+      <rect x="438" y="146" width="8" height="18" fill="#fff" stroke={cMT} strokeWidth="1.4" />
+      <text x="452" y="160" className={phu}>R01/R03</text>
+      <line x1="434" y1="164" x2="434" y2="176" stroke={cMT} strokeWidth="1.6" />
+      <line x1="434" y1="176" x2={T.dangMoiTu ? 434 : 442} y2="190" stroke={cMT} strokeWidth="1.6" />
+      <line x1="434" y1="192" x2="434" y2="232" stroke={cMT} strokeWidth="1.6" />
+      <circle cx="434" cy="232" r="3.5" fill={tuNuoi || T.dangMoiTu ? DO : XAM} />
+      {/* Q02 – máy cắt kích từ */}
+      <line x1="520" y1="232" x2={T.fcb ? 556 : 552} y2={T.fcb ? 232 : 214} stroke={T.fcb ? DO : "#16a34a"} strokeWidth="2.4" />
+      <circle cx="520" cy="232" r="3" fill={DO} />
+      <text x="538" y="206" textAnchor="middle" className={chu}>Q02 (FCB)</text>
+      <text x="538" y="254" textAnchor="middle" className="fill-[#1D5FBF] text-[11.5px]">bấm để đóng/cắt</text>
+      <line x1="556" y1="232" x2="630" y2="232" stroke={cDC} strokeWidth="2" />
+      <line x1="630" y1="232" x2="630" y2="402" stroke={cDC} strokeWidth="2" />
+      {/* bộ phóng điện A02 (T1) và R02 */}
+      <line x1="590" y1="232" x2="590" y2="270" stroke={XAM} strokeWidth="1.6" />
+      <rect x="556" y="270" width="68" height="44" rx="3" fill="#fff" stroke={XAM} strokeWidth="1.4" />
+      {[574, 590, 606].map((x) => thyr(x, 292, XAM))}
+      <text x="550" y="290" textAnchor="end" className={chu}>A02</text>
+      <text x="550" y="304" textAnchor="end" className={phu}>T1 · phóng điện</text>
+      <line x1="590" y1="314" x2="590" y2="330" stroke={XAM} strokeWidth="1.6" />
+      <rect x="584" y="330" width="12" height="24" fill="#fff" stroke={XAM} strokeWidth="1.4" />
+      <line x1="580" y1="352" x2="600" y2="332" stroke={XAM} strokeWidth="1.2" />
+      <text x="604" y="346" className={phu}>R02</text>
+      <line x1="590" y1="354" x2="590" y2="402" stroke={XAM} strokeWidth="1.6" />
       {/* nhãn trạng thái */}
-      <rect x="40" y="226" width="220" height="44" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
-      <text x="52" y="244" className="fill-(--chu-phu) text-[12px]">Đang:</text>
-      <text x="52" y="262" className="fill-(--chu) text-[13px] font-semibold">{T.dangMoiTu ? "Mồi từ (nguồn ắc quy)" : tuNuoi ? "Tự nuôi từ TE1 qua kênh 1" : "Kích từ tắt"}</text>
+      <rect x="120" y="300" width="250" height="44" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
+      <text x="132" y="318" className="fill-(--chu-phu) text-[12px]">Đang:</text>
+      <text x="132" y="336" className="fill-(--chu) text-[13px] font-semibold">{T.dangMoiTu ? "Mồi từ từ ắc quy (Q13 → A03)" : tuNuoi ? "Tự nuôi: đầu cực → TE1 → +EG.1" : "Kích từ tắt"}</text>
     </svg>
   )
 }
@@ -368,7 +413,7 @@ export function KichTu() {
       <div className="@container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @min-[1080px]:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)_minmax(330px,1fr)]">
           <MayTinhTrungTam />
-          <Khung ten="Mạch kích từ" phu="TE1 → chỉnh lưu → FCB → rotor">
+          <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
             <div className="p-3"><SoDoMach /></div>
             <div className="border-t border-(--khung-vien) px-3 pt-2.5 pb-1">
               <div className="t-muc text-(--khung-chu)">Đặc tính không tải H1 (thí nghiệm 3/2012)</div>
