@@ -316,7 +316,7 @@ function BangLCP() {
       </div>
       <div className="mt-2.5 grid grid-cols-10 gap-1">
         {phimMH.map((t) => (
-          <button key={t} onClick={t === "123" ? () => setTamDong(true) : t === "▬" ? () => setTamDong(false) : undefined} className={cn("relative h-7 rounded border border-[#b9bdb4] bg-[#e7e9e2] text-[11px] font-semibold text-[#2f3437] hover:bg-white", t === "⚠" && "text-red-700")}>
+          <button key={t} onClick={t === "123" ? () => setTamDong(true) : t === "▬" ? () => setTamDong(false) : undefined} className={cn("relative h-7 overflow-hidden rounded border border-[#b9bdb4] bg-[#e7e9e2] px-0 text-[9.5px] font-semibold tracking-tighter text-[#2f3437] hover:bg-white", t === "⚠" && "text-red-700")}>
             {t}
             {(t === "123" || t === "▬" || t === "⚠") && <span className={cn("absolute right-0.5 top-0.5 size-1.5 rounded-full", (t === "123" && tamDong) || (t === "▬" && !tamDong) ? "bg-amber-400" : "bg-slate-400")} />}
           </button>
@@ -324,7 +324,7 @@ function BangLCP() {
       </div>
       <div className="mt-3 grid grid-cols-8 gap-1.5">
         {phim.map(([t, sang]) => (
-          <button key={t} className="relative h-12 whitespace-pre-line rounded border border-[#b9bdb4] bg-[#e7e9e2] px-0 pt-2 text-[8.5px] font-semibold leading-[10px] tracking-tight text-[#2f3437] hover:bg-white">
+          <button key={t} className="relative h-12 overflow-hidden whitespace-pre-line rounded border border-[#b9bdb4] bg-[#e7e9e2] px-0 pt-2 text-[7.5px] font-semibold leading-[9px] tracking-tighter text-[#2f3437] hover:bg-white">
             {t}
             <span className={cn("absolute right-1 top-0.5 size-1.5 rounded-full", sang ? "bg-amber-400 shadow-[0_0_4px_#fbbf24]" : "bg-slate-400")} />
           </button>
