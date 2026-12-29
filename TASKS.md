@@ -183,7 +183,7 @@
 - [x] Biên soạn → Kích từ: nhóm Bộ giới hạn (đợt 3) (F167)
 - [x] Chạy thử C175–C182, build
 
-## GĐ33. Kích từ – đặt P và Q trực tiếp — đang làm
+## GĐ33. Kích từ – đặt P và Q trực tiếp — xong
 - [x] Trị số: tốc độ giữ Q, dải Q đặt, bước Q; kiểm tra hợp lệ, test (F172)
 - [x] Mô hình: P đặt gõ số; MVar control giữ Q, tự tắt; COS-PHI khóa (F168–F171)
 - [x] Giao diện: ô P settings, ô Q settings gõ được, ô lệnh MVar control on; Biên soạn (F168, F169, F172)
