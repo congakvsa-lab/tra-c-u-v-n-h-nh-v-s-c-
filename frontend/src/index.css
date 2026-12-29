@@ -148,3 +148,7 @@
 @utility t-ghichu { font-size: 12px; line-height: 16px; color: var(--color-chu-nhat); }
 /* Số lớn trên ô thống kê: chữ số đều nhau */
 @utility t-so { font-size: 24px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* đèn chế độ đang chuyển tới: nhấp nháy tắt / sáng (trang Hệ thống kích từ) */
+@keyframes den-nhap { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0.12 } }
+.den-nhap { animation: den-nhap 1s linear infinite; }

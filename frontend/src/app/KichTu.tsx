@@ -49,10 +49,10 @@ function DenVuong({ ten, sang }: { ten: string; sang?: boolean }) {
 }
 
 /** đèn kèm ô lệnh vuông bên cạnh như màn hình H1 OVERVIEW: bấm ô lệnh để ra lệnh từ xa */
-function DenLenh({ ten, sang, onClick, khoa }: { ten: string; sang?: boolean; onClick: () => void; khoa?: string }) {
+function DenLenh({ ten, sang, nhap, onClick, khoa }: { ten: string; sang?: boolean; nhap?: boolean; onClick: () => void; khoa?: string }) {
   return (
     <div className="flex items-center gap-2 text-[13px]">
-      <span className={cn("size-3 shrink-0 rounded-[2px] border", sang ? "border-transparent bg-green-600" : "border-slate-300 bg-slate-100")} />
+      <span className={cn("size-3 shrink-0 rounded-[2px] border", sang || nhap ? "border-transparent bg-green-600" : "border-slate-300 bg-slate-100", nhap && !sang && "den-nhap")} />
       <button onClick={onClick} title={khoa ?? `Lệnh ${ten}`} aria-label={`Lệnh ${ten}`}
         className={cn("size-4 shrink-0 rounded-[3px] border border-slate-400 bg-gradient-to-b from-white to-slate-200 shadow-sm hover:border-[#1D5FBF] active:from-slate-200 active:to-white", khoa && "opacity-40")} />
       <span className={cn("whitespace-nowrap", sang ? "text-(--chu)" : "text-(--chu-nhat)")}>{ten}</span>
@@ -85,11 +85,11 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
       <KhoiCon ten="H1 CONTROL">
         <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
           <DenLenh ten="Alarm reset" sang={s.loi != null} onClick={() => lam({ loai: "alarmReset" })} />
-          <DenLenh ten="NO VOLT" sang={d.noVolt} onClick={() => lam({ loai: "noVolt" })} />
+          <DenLenh ten="NO VOLT" sang={d.noVolt} nhap={d.nhapNoVolt} onClick={() => lam({ loai: "noVolt" })} />
           <DenVuong ten="Start ready" sang={d.startReady} />
-          <DenLenh ten="NO LOAD" sang={d.noLoad} onClick={() => lam({ loai: "noLoad" })} />
-          <DenLenh ten="Standstill" sang={d.standstill} onClick={() => lam({ loai: "standstill" })} />
-          <DenLenh ten="GEN" sang={d.gen} onClick={() => lam({ loai: "gen" })} />
+          <DenLenh ten="NO LOAD" sang={d.noLoad} nhap={d.nhapNoLoad} onClick={() => lam({ loai: "noLoad" })} />
+          <DenLenh ten="Standstill" sang={d.standstill} nhap={d.nhapStandstill} onClick={() => lam({ loai: "standstill" })} />
+          <DenLenh ten="GEN" sang={d.gen} nhap={d.nhapGen} onClick={() => lam({ loai: "gen" })} />
         </div>
       </KhoiCon>
       {(s.hoa || s.mc901) && (

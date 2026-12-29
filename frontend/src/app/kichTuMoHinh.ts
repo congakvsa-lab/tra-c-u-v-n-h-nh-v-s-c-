@@ -319,6 +319,11 @@ export function den(s: TrangThaiKT, ts: TriSoKT) {
     // đèn trạng thái (người dùng chốt 29/12/2026): tốc độ ≥ 95 % → NO VOLT; thêm điện áp ≥ 95 % Uđm → NO LOAD (NO VOLT tắt); 901 đóng → GEN (NO LOAD tắt)
     noVolt: s.toc >= 95 && s.u < 95 && !s.mc901,
     noLoad: s.toc >= 95 && s.u >= 95 && !s.mc901,
+    // đèn chế độ đã chọn nhấp nháy trong lúc đang chuyển tới (người dùng chốt 29/12/2026)
+    nhapGen: s.loi == null && !s.mc901 && (s.choGen || s.hoa),
+    nhapNoLoad: s.loi == null && (s.tach === "noLoad" || (!s.mc901 && s.lenh === "noLoad" && !s.choGen && !s.hoa && !(s.toc >= 95 && s.u >= 95))),
+    nhapNoVolt: s.loi == null && !s.mc901 && s.lenh === "noVolt" && !(s.toc >= 95 && s.u < 95),
+    nhapStandstill: s.tach === "dung" || (s.lenh === "dung" && s.toc >= 1),
     gen: s.mc901,
     auto: s.auto, manual: !s.auto, local: s.local,
     amTrf: s.excOn && !s.dangMoiTu,
