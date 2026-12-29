@@ -117,12 +117,28 @@ function MayTinhTrungTam() {
 }
 
 /** sơ đồ mạch kích từ theo bản vẽ ĐN4: rẽ trước 901 → TE1 → +EG.1 → Q02 → cuộn kích từ; tủ mồi từ A03 (Q03/T03, Q13/V03, V01, R01/R03); bộ phóng điện A02 (T1), R02 */
+/** Máy cắt như trang Rơ le bảo vệ: đỏ vạch theo dây = đóng, xanh lá vạch chéo = mở; ngang = đặt trên dây nằm ngang */
+function MayCat({ x, y, mo, ngang, onClick }: { x: number; y: number; mo: boolean; ngang?: boolean; onClick?: () => void }) {
+  const mau = mo ? "#16A34A" : DO
+  const w = ngang ? 26 : 22, h = ngang ? 22 : 26
+  return (
+    <g onClick={onClick} className={onClick ? "cursor-pointer" : undefined}>
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={2} fill={mo ? "#ECFDF5" : "#FEF2F2"} stroke={mau} strokeWidth={2} />
+      {mo ? <line x1={x - 6} y1={y + 8} x2={x + 7} y2={y - 9} stroke={mau} strokeWidth={2.4} />
+        : ngang ? <line x1={x - 9} y1={y} x2={x + 9} y2={y} stroke={mau} strokeWidth={2.4} />
+        : <line x1={x} y1={y - 9} x2={x} y2={y + 9} stroke={mau} strokeWidth={2.4} />}
+    </g>
+  )
+}
+
 function SoDoMach() {
   const tuNuoi = !T.dangMoiTu && T.excOn
   const cAC = tuNuoi ? DO : XAM // nhánh tự nuôi: rẽ đầu cực → MBA kích từ → cầu chỉnh lưu
   const cMT = T.dangMoiTu ? DO : XAM // nhánh mồi từ một chiều: Q13 → V03 → A03
   const cDC = T.excOn && T.fcb ? DO : XAM // mạch một chiều sau Q02 tới cuộn kích từ
   const cMF = T.u > 1 ? DO : XAM // máy phát có điện áp
+  // màu máy phát như trang Rơ le: phát (901 đóng) đỏ nhạt; 901 mở, FCB đóng (không tải có kích từ) vàng nhạt; mất kích từ: trắng
+  const mf = T.mc901 ? { nen: "#EF8A82", vien: "#C8554D", chu: "#fff" } : T.fcb && T.excOn ? { nen: "#F6D77A", vien: "#C9A227", chu: "#7A5C00" } : { nen: "#fff", vien: XAM, chu: "#475569" }
   const chu = "fill-(--chu) text-[14px] font-semibold"
   const phu = "fill-(--chu-nhat) text-[12.5px]"
   // thyristor: tam giác + vạch, cực điều khiển chéo
@@ -138,11 +154,11 @@ function SoDoMach() {
     <svg viewBox="0 0 660 440" className="w-full" role="img" aria-label="Sơ đồ mạch kích từ Đồng Nai 4">
       {/* máy phát, thanh dẫn lên 901 */}
       <line x1="50" y1="40" x2="50" y2="370" stroke={cMF} strokeWidth="2.4" />
-      <rect x="38" y="150" width="24" height="34" fill={T.mc901 ? DO : "#fff"} stroke={T.mc901 ? DO : "#16a34a"} strokeWidth="2" />
+      <MayCat x={50} y={167} mo={!T.mc901} />
       <text x="70" y="172" className={chu}>901</text>
       <circle cx="50" cy="232" r="4" fill={cMF} />
-      <circle cx="50" cy="392" r="24" fill="#fff" stroke={cMF} strokeWidth="2.4" />
-      <text x="50" y="398" textAnchor="middle" className="fill-(--chu) text-[14px] font-semibold">3~</text>
+      <circle cx="50" cy="392" r="24" fill={mf.nen} stroke={mf.vien} strokeWidth="2.4" />
+      <text x="50" y="398" textAnchor="middle" className="text-[14px] font-semibold" fill={mf.chu}>3~</text>
       <line x1="50" y1="416" x2="50" y2="428" stroke={XAM} strokeWidth="1.6" />
       <line x1="40" y1="428" x2="60" y2="428" stroke={XAM} strokeWidth="1.6" />
       <text x="22" y="430" className={chu}>G</text>
@@ -195,8 +211,9 @@ function SoDoMach() {
       <line x1="434" y1="192" x2="434" y2="232" stroke={cMT} strokeWidth="1.6" />
       <circle cx="434" cy="232" r="3.5" fill={tuNuoi || T.dangMoiTu ? DO : XAM} />
       {/* Q02 – máy cắt kích từ */}
-      <line x1="520" y1="232" x2={T.fcb ? 556 : 552} y2={T.fcb ? 232 : 214} stroke={T.fcb ? DO : "#16a34a"} strokeWidth="2.4" />
-      <circle cx="520" cy="232" r="3" fill={DO} />
+      <line x1="520" y1="232" x2="525" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
+      <MayCat x={538} y={232} mo={!T.fcb} ngang />
+      <line x1="551" y1="232" x2="556" y2="232" stroke={cDC} strokeWidth="2" />
       <text x="538" y="206" textAnchor="middle" className={chu}>Q02 (FCB)</text>
       <text x="538" y="254" textAnchor="middle" className="fill-[#1D5FBF] text-[11.5px]">bấm để đóng/cắt</text>
       <line x1="556" y1="232" x2="630" y2="232" stroke={cDC} strokeWidth="2" />
