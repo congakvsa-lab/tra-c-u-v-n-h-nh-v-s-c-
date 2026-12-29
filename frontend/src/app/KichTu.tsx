@@ -171,20 +171,24 @@ function MuiTenDong({ d, dai, ie }: { d: string; dai: number; ie: number }) {
   )
 }
 
-function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
+function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => void; noLoad: boolean }) {
   const tuNuoi = s.excOn && !s.dangMoiTu
   const cAC = tuNuoi ? DO : XAM // nhánh tự nuôi: rẽ đầu cực → MBA kích từ → cầu chỉnh lưu
   const cMT = s.dangMoiTu && s.q13 ? DO : XAM // nhánh mồi từ một chiều: Q13 → V03 → A03
   const cDC = (s.excOn && s.fcb && s.ie > 0.5) || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều sau Q02 tới cuộn kích từ
   const cMF = s.u > 1 ? DO : XAM // máy phát có điện áp
-  // màu máy phát như trang Rơ le: phát (901 đóng) đỏ nhạt; 901 mở, FCB đóng (không tải có kích từ) vàng nhạt; mất kích từ: trắng
-  const mf = s.mc901 ? { nen: "#FBC4C4", vien: DO, chu: "#7F1D1D" } : s.fcb && s.excOn ? { nen: "#F6D77A", vien: "#C9A227", chu: "#7A5C00" } : { nen: "#fff", vien: XAM, chu: "#475569" }
+  // màu máy phát (người dùng chốt 29/12/2026): Standstill xanh lá; đang quay chưa kích từ (NO VOLT) trắng;
+  // đã kích từ, xác lập không tải (NO LOAD) hồng nhạt; hòa lưới (901 đóng) đỏ như các trang khác
+  const mf = s.mc901 ? { nen: "#EF8A82", vien: "#C8554D", chu: "#fff" }
+    : noLoad ? { nen: "#FBD3DC", vien: "#E0849A", chu: "#9F1239" }
+    : s.toc < 1 ? { nen: "#BBF7D0", vien: "#16A34A", chu: "#14532D" }
+    : { nen: "#fff", vien: XAM, chu: "#475569" }
   const cF02 = s.xaF02 ? DO : XAM // FCB mở khi còn dòng: xả qua F02
   const cCau = tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều từ cầu tới Q02 (hai cực)
   const cAm = cDC === DO || s.xaF02 ? DO : XAM // dây − phía rotor
   // đường dòng một chiều: cầu (+) → Q02 → cuộn rotor → dây (−) → Q02 → cầu; khi xả: rotor → F02 / R02 → rotor
-  const vongChinh = "M268,232 L526,232 L526,402 L84,402 L84,362 L444,362 L444,258 L268,258"
-  const vongXa = "M486,362 L486,232 L526,232 L526,402 L84,402 L84,362 Z"
+  const vongChinh = "M268,232 L526,232 L526,422 L84,422 L84,362 L444,362 L444,258 L268,258"
+  const vongXa = "M486,362 L486,232 L526,232 L526,422 L84,422 L84,362 Z"
   const chu = "fill-(--chu) text-[14px] font-semibold"
   const phu = "fill-(--chu-nhat) text-[12.5px]"
   // thyristor: tam giác + vạch, cực điều khiển chéo
@@ -209,16 +213,16 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <line x1="40" y1="428" x2="60" y2="428" stroke={XAM} strokeWidth="1.6" />
       <text x="22" y="430" className={chu}>G</text>
       {/* cuộn kích từ cạnh máy phát */}
-      <path d="M84,367 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
-      <line x1="84" y1="397" x2="84" y2="402" stroke={cDC} strokeWidth="2" />
-      <line x1="84" y1="367" x2="84" y2="362" stroke={cAm} strokeWidth="2" />
+      <path d="M84,377 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="407" x2="84" y2="422" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="377" x2="84" y2="362" stroke={cAm} strokeWidth="2" />
       {/* dây (−): đầu − cuộn rotor → bộ dập từ → cực − của Q02 → cầu chỉnh lưu */}
       <line x1="84" y1="362" x2="486" y2="362" stroke={cAm} strokeWidth="2" />
       <line x1="444" y1="362" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
       <circle cx="444" cy="362" r="3.5" fill={cAm} />
-      <text x="92" y="358" className="fill-(--chu) text-[13px] font-bold">−</text>
-      <text x="92" y="398" className="fill-(--chu) text-[13px] font-bold">+</text>
-      <line x1="84" y1="402" x2="526" y2="402" stroke={cDC} strokeWidth="2" />
+      <text x="94" y="374" className="fill-(--chu) text-[13px] font-bold">−</text>
+      <text x="94" y="418" className="fill-(--chu) text-[13px] font-bold">+</text>
+      <line x1="84" y1="422" x2="526" y2="422" stroke={cDC} strokeWidth="2" />
       {/* rẽ sang MBA kích từ */}
       <line x1="50" y1="232" x2="100" y2="232" stroke={cAC} strokeWidth="2" />
       <circle cx="112" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
@@ -278,7 +282,7 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <line x1="441" y1="258" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
       <text x="416" y="208" className={cn(chu, "cursor-pointer")} onClick={() => lam({ loai: "fcb" })}>Q02 (FCB)</text>
       <line x1="452" y1="232" x2="526" y2="232" stroke={cDC} strokeWidth="2" />
-      <line x1="526" y1="232" x2="526" y2="402" stroke={cDC} strokeWidth="2" />
+      <line x1="526" y1="232" x2="526" y2="422" stroke={cDC} strokeWidth="2" />
       {/* bộ phóng điện F02 (thyristor T1 song song ngược) rẽ từ mạch kích từ, dưới là R02 để hở */}
       <line x1="486" y1="232" x2="486" y2="262" stroke={cF02} strokeWidth="1.6" />
       <rect x="452" y="262" width="62" height="62" rx="3" fill="#fff" stroke={cF02} strokeWidth="1.4" />
@@ -300,8 +304,8 @@ function SoDoMach({ s, lam }: { s: TrangThaiKT; lam: (t: ThaoTac) => void }) {
       <circle cx="486" cy="362" r="3.5" fill={cAm} />
       <circle cx="486" cy="232" r="3.5" fill={cDC} />
       {/* mũi tên chiều dòng điện */}
-      {s.xaF02 ? <MuiTenDong d={vongXa} dai={1224} ie={s.ie} />
-        : (s.fcb && (s.excOn || s.ie > 0.5)) && <MuiTenDong d={vongChinh} dai={1550} ie={s.ie} />}
+      {s.xaF02 ? <MuiTenDong d={vongXa} dai={1264} ie={s.ie} />
+        : (s.fcb && (s.excOn || s.ie > 0.5)) && <MuiTenDong d={vongChinh} dai={1590} ie={s.ie} />}
       {/* nhãn trạng thái */}
       <rect x="120" y="300" width="250" height="44" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
       <text x="132" y="318" className="fill-(--chu-phu) text-[12px]">Đang:</text>
@@ -613,7 +617,7 @@ export function KichTu() {
           {/* hai hàng: sơ đồ | LCP ở trên, diễn biến | đặc tính ở dưới, mép trên hàng dưới thẳng nhau */}
           <div className="@min-[1080px]:row-span-2 flex min-w-0 flex-col"><MayTinhTrungTam s={s} d={d} lam={lam} ts={ts} /></div>
           <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
-            <div className="flex flex-1 items-center justify-center p-2"><SoDoMach s={s} lam={lam} /></div>
+            <div className="flex flex-1 items-center justify-center p-2"><SoDoMach s={s} lam={lam} noLoad={d.noLoad} /></div>
           </Khung>
           <Khung ten="Tại tủ kích từ" phu="Bảng LCP">
             <div className="p-3"><BangLCP s={s} d={d} lam={lam} ts={ts} /></div>
