@@ -150,22 +150,15 @@ function SoDoMach() {
       <path d="M84,372 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
       <line x1="84" y1="372" x2="84" y2="366" stroke={cDC} strokeWidth="2" />
       <line x1="84" y1="402" x2="630" y2="402" stroke={cDC} strokeWidth="2" />
-      <text x="96" y="364" className={phu}>cuộn kích từ (rotor)</text>
       {/* rẽ sang MBA kích từ */}
       <line x1="50" y1="232" x2="150" y2="232" stroke={cAC} strokeWidth="2" />
-      <text x="72" y="222" className={phu}>3×15,75 kV</text>
       <circle cx="162" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
       <circle cx="180" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
-      <text x="171" y="188" textAnchor="middle" className={chu}>TE1</text>
-      <text x="171" y="206" textAnchor="middle" className={phu}>1700 kVA · 15,75/0,7 kV</text>
-      <text x="171" y="174" textAnchor="middle" className={phu}></text>
       <line x1="192" y1="232" x2="262" y2="232" stroke={cAC} strokeWidth="2" />
-      <text x="200" y="222" className={phu}>0,7 kV AC</text>
       {/* cầu chỉnh lưu +EG.1 */}
       <rect x="262" y="194" width="84" height="76" rx="3" fill="#fff" stroke={tuNuoi ? DO : XAM} strokeWidth="1.6" />
       {[280, 304, 328].map((x) => [thyr(x, 214, tuNuoi ? DO : XAM), thyr(x, 250, tuNuoi ? DO : XAM)])}
       <text x="304" y="188" textAnchor="middle" className={chu}>+EG.1</text>
-      <text x="304" y="288" textAnchor="middle" className={phu}>V1..6 · kênh {T.den.ch2 ? 2 : 1}</text>
       <line x1="346" y1="232" x2="520" y2="232" stroke={tuNuoi || T.dangMoiTu ? DO : XAM} strokeWidth="2" />
       {/* tủ mồi từ A03 */}
       <rect x="380" y="86" width="108" height="112" rx="3" fill="none" stroke="#94a3b8" strokeDasharray="4 3" />
@@ -197,7 +190,6 @@ function SoDoMach() {
       <line x1="434" y1="140" x2="434" y2="146" stroke={cMT} strokeWidth="1.6" />
       <rect x="424" y="146" width="8" height="18" fill="#fff" stroke={cMT} strokeWidth="1.4" />
       <rect x="438" y="146" width="8" height="18" fill="#fff" stroke={cMT} strokeWidth="1.4" />
-      <text x="452" y="160" className={phu}>R01/R03</text>
       <line x1="434" y1="164" x2="434" y2="176" stroke={cMT} strokeWidth="1.6" />
       <line x1="434" y1="176" x2={T.dangMoiTu ? 434 : 442} y2="190" stroke={cMT} strokeWidth="1.6" />
       <line x1="434" y1="192" x2="434" y2="232" stroke={cMT} strokeWidth="1.6" />
@@ -214,7 +206,6 @@ function SoDoMach() {
       <rect x="556" y="270" width="68" height="44" rx="3" fill="#fff" stroke={XAM} strokeWidth="1.4" />
       {[574, 590, 606].map((x) => thyr(x, 292, XAM))}
       <text x="550" y="290" textAnchor="end" className={chu}>A02</text>
-      <text x="550" y="304" textAnchor="end" className={phu}>T1 · phóng điện</text>
       <line x1="590" y1="314" x2="590" y2="330" stroke={XAM} strokeWidth="1.6" />
       <rect x="584" y="330" width="12" height="24" fill="#fff" stroke={XAM} strokeWidth="1.4" />
       <line x1="580" y1="352" x2="600" y2="332" stroke={XAM} strokeWidth="1.2" />
