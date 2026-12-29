@@ -13,6 +13,7 @@ import {
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, OGo, PSettings } from "./KichTuLuoi"
 import { BoGioiHan, SuKien } from "./KichTuGioiHan"
+import { DaoDongP } from "./KichTuPss"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -97,7 +98,7 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
       <KhoiCon ten="GOVERNOR">
         <OSo ten="Unit speed" gt={so(s.toc)} dv="%" />
         <OSo ten="Guide vane open degree" gt={so(s.canh)} dv="%" />
-        <PSettings pDat={s.pDat} p={s.p} doi={(x) => lam({ loai: "pDat", huong: x > 0 ? 1 : -1 })} mo={s.mc901 && !s.tach} nhan={(mw) => lam({ loai: "pDatSo", mw })} />
+        <PSettings pDat={s.pDat} p={s.pe} doi={(x) => lam({ loai: "pDat", huong: x > 0 ? 1 : -1 })} mo={s.mc901 && !s.tach} nhan={(mw) => lam({ loai: "pDatSo", mw })} />
       </KhoiCon>
       <KhoiCon ten="EXCITATION">
         <OSo ten="Reactive power Q" gt={so(s.q, 1)} dv="MVAr" />
@@ -112,7 +113,7 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
           : s.mc901 ? `Đã hòa lưới: mỗi lần ▲▼ đổi điểm đặt ${so(ts.buocLuoi, 2)} % (Q đổi khoảng 5 MVAr), AVR giữ áp. Bật MVar control on để đặt Q.`
           : `Chưa hòa lưới: mỗi lần ▲▼ đổi điểm đặt điện áp ${so(ts.buoc, 0)} %.`}</p>
         <div className="grid grid-cols-[auto_auto] justify-between gap-x-2 gap-y-1.5 pt-1">
-          <DenLenh ten="PSS on/off" onClick={() => lam({ loai: "khoa", ten: "PSS on/off" })} khoa="PSS dùng ở đợt 4" />
+          <DenLenh ten="PSS on/off" sang={d.pss} onClick={() => lam({ loai: "pss" })} />
           <DenVuong ten="Local mode" sang={d.local} />
           <DenLenh ten="AVR auto" sang={d.auto} onClick={() => lam({ loai: "avrAuto" })} />
           <DenVuong ten="A-M Trf ready" sang={d.amTrf} />
@@ -601,7 +602,7 @@ export function KichTu() {
   const [s, setS] = useState<TrangThaiKT>(() => khoiTao(MAC_DINH_KT, "bt"))
   const [dung, setDung] = useState(false)
   const [nhanh, setNhanh] = useState(1)
-  const [the, setThe] = useState<"dt" | "pq">("dt")
+  const [the, setThe] = useState<"dt" | "pq" | "dao">("dt")
   const tsRef = useRef(ts)
   tsRef.current = ts
 
@@ -630,6 +631,9 @@ export function KichTu() {
   // đóng 901 thì tự chuyển sang biểu đồ P–Q, mở 901 thì về đặc tính không tải
   const mc901 = s.mc901
   useEffect(() => { setThe(mc901 ? "pq" : "dt") }, [mc901])
+  // bắt đầu sự kiện PSS: tắt chạy nhanh, mở thẻ Dao động P (F175, F176)
+  const daoT0 = s.dao?.t0
+  useEffect(() => { if (daoT0 != null) { setNhanh(1); setThe("dao") } }, [daoT0])
 
   return (
     <div className="min-w-0 space-y-3">
@@ -672,13 +676,13 @@ export function KichTu() {
           <Khung ten="Diễn biến theo thời gian">
             <div className="@container"><DoThiThoiGian s={s} ts={ts} /></div>
           </Khung>
-          <Khung ten={the === "pq" ? "Biểu đồ P–Q" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : "thí nghiệm 3/2012"}>
+          <Khung ten={the === "pq" ? "Biểu đồ P–Q" : the === "dao" ? "Dao động công suất P" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : the === "dao" ? "quanh lúc nhiễu" : "thí nghiệm 3/2012"}>
             <div className="flex gap-1 border-b border-(--khung-vien) px-3 pt-2">
-              {([["dt", "Đặc tính không tải"], ["pq", "Biểu đồ P–Q"]] as const).map(([k, t]) => (
+              {([["dt", "Đặc tính không tải"], ["pq", "Biểu đồ P–Q"], ["dao", "Dao động P"]] as const).map(([k, t]) => (
                 <button key={k} onClick={() => setThe(k)} className={cn("rounded-t-md border border-b-0 px-3 py-1 text-[13px]", the === k ? "border-(--khung-vien) bg-white font-medium text-(--chu)" : "border-transparent text-(--chu-phu) hover:text-(--chu)")}>{t}</button>
               ))}
             </div>
-            <div className="p-3">{the === "pq" ? <BieuDoPQ s={s} ts={ts} /> : <DoThiDacTinh s={s} ts={ts} />}</div>
+            <div className="p-3">{the === "pq" ? <BieuDoPQ s={s} ts={ts} /> : the === "dao" ? <DaoDongP s={s} ts={ts} /> : <DoThiDacTinh s={s} ts={ts} />}</div>
           </Khung>
         </div>
       </div>

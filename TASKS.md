@@ -191,6 +191,6 @@
 
 ## GĐ34. Kích từ – đợt 4: PSS — đang làm
 - [x] Trị số PSS (KS1, P nhỏ nhất, điện áp, chờ vào, giới hạn, H, mức sụt áp), kiểm tra hợp lệ, test (F177)
-- [ ] Mô hình: dao động góc rotor / P sau hòa lưới, PSS bật sẵn, điều kiện tác động, ba sự kiện (F173–F175)
-- [ ] Giao diện: ô PSS on/off, thẻ Dao động P (10 s, lần trước nét đứt, số đo), Biên soạn nhóm PSS (F174, F176, F177)
-- [ ] Chạy thử C189–C194, build
+- [x] Mô hình: dao động góc rotor / P sau hòa lưới, PSS bật sẵn, điều kiện tác động, ba sự kiện (F173–F175)
+- [x] Giao diện: ô PSS on/off, thẻ Dao động P (10 s, lần trước nét đứt, số đo), Biên soạn nhóm PSS (F174, F176, F177)
+- [x] Chạy thử C189–C194, build

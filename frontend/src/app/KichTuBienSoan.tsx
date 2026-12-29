@@ -74,7 +74,18 @@ const O3: [SoKT, string, string][] = [
   ["vhzMax", "V/Hz: điện áp lớn nhất (1913)", "%"],
   ["vhzTre", "V/Hz: thời gian trễ (1914)", "s"],
 ]
-const TAT_CA = [...O, ...O2, ...O3]
+/** GĐ34 – PSS (sổ setting 2025) */
+const O4: [SoKT, string, string][] = [
+  ["pssKs1", "PSS: hệ số khuếch đại KS1 (2003)", ""],
+  ["pssPMin", "PSS: P nhỏ nhất để làm việc (2019)", "% S đm"],
+  ["pssUMin", "PSS: điện áp nhỏ nhất (2021)", "%"],
+  ["pssUMax", "PSS: điện áp lớn nhất (2020)", "%"],
+  ["pssTOn", "PSS: thời gian chờ vào (2032)", "s"],
+  ["pssGh", "PSS: giới hạn tín hiệu (2023)", "%"],
+  ["hQt", "Hằng số quán tính tổ máy H", "s"],
+  ["skSut", "Sự cố lưới thoáng qua: áp lưới còn", "%"],
+]
+const TAT_CA = [...O, ...O2, ...O3, ...O4]
 const vn = (x: number) => String(Math.round(x * 10000) / 10000).replace(".", ",")
 type Chu = { so: Record<string, string>; dt: [string, string][]; nguon: string }
 const sangChu = (t: TriSoKT): Chu => ({
@@ -157,6 +168,8 @@ export function KichTuBienSoan() {
           {oSo(O2)}
           <div className="t-muc">Các bộ giới hạn (đợt 3, sổ setting 2025)</div>
           {oSo(O3)}
+          <div className="t-muc">PSS (đợt 4, sổ setting 2025)</div>
+          {oSo(O4)}
           <div className="space-y-2">
             <div className="t-muc">Đặc tính không tải (điện áp đầu cực % – dòng kích từ A)</div>
             <div className="grid max-w-3xl grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">

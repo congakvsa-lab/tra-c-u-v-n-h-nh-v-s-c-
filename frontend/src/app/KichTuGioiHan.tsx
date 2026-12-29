@@ -10,7 +10,10 @@ import { bangGioiHan, type SuKien as LoaiSK, type ThaoTac, type TrangThaiGH, typ
 type Lam = (t: ThaoTac) => void
 
 // tên ngắn cho ô chọn (nhật ký vẫn ghi tên đầy đủ)
-const NGAN: Record<LoaiSK, string> = { sut: "Sụt áp lưới 60 % – 30 s", cao: "Áp lưới 250 kV – 60 s", tan: "Tần số thấp (không tải)" }
+const NGAN: Record<LoaiSK, string> = {
+  sut: "Sụt áp lưới 60 % – 30 s", cao: "Áp lưới 250 kV – 60 s", tan: "Tần số thấp (không tải)",
+  xung: "Xung áp +5 %/100 ms", buoc: "Bước áp ±3 %", thoang: "Sự cố lưới thoáng qua",
+}
 
 export function SuKien({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
   const [chon, setChon] = useState<LoaiSK>("sut")

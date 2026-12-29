@@ -58,7 +58,7 @@ export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const qp = useMemo(() => Array.from({ length: 21 }, (_, k) => [qpGioiHan(ts, k / 20, utQP), k / 20] as [number, number]), [ts, utQP])
   const CAM = "#ea580c"
   const nen = (dang: boolean, m: string) => (dang ? { stroke: CAM, strokeWidth: 3 } : { stroke: m, strokeWidth: 1.3 })
-  const P = s.p, Q = s.q
+  const P = s.pe, Q = s.q
   return (
     <div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Biểu đồ P–Q">

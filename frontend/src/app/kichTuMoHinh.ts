@@ -34,6 +34,9 @@ export type TriSoKT = {
   ghIeMin: number // 1507
   vhzDoc: number; vhzU: number; vhzMax: number; vhzTre: number // 1911, 1912, 1913, 1914
   qToc: number; qMin: number; qMax: number; qBuoc: number // GĐ33 MVar control: MVAr/s, MVAr, MVAr, MVAr mỗi lần bấm
+  // GĐ34 – PSS (sổ setting 2025) và dao động góc rotor
+  pssKs1: number; pssPMin: number; pssUMin: number; pssUMax: number; pssTOn: number; pssGh: number // 2003, 2019 (%), 2021, 2020 (%), 2032 (s), 2023 (%)
+  hQt: number; skSut: number // hằng số quán tính H (s); áp lưới còn lại khi sự cố thoáng qua (%)
   nguon: string
 }
 
@@ -49,22 +52,37 @@ export const MAC_DINH_KT: TriSoKT = {
   qp0: -40, qp25: -40, qp50: -36, qp75: -28, qp100: -20, ghIeMin: 0,
   vhzDoc: 105, vhzU: 105, vhzMax: 115, vhzTre: 0,
   qToc: 2, qMin: -104, qMax: 104, qBuoc: 5,
+  pssKs1: 14, pssPMin: 50, pssUMin: 90, pssUMax: 110, pssTOn: 5, pssGh: 5, hQt: 3.3, skSut: 60,
   nguon: "",
 }
 
 const TRAN = 688 // V, áp trần cầu chỉnh lưu khi điện áp đầu cực định mức
 const U_MOI_TU = 160 // V, áp mồi từ từ ắc quy (qua R01/R03) đặt vào cuộn kích từ
 const TC_AVR = 0.3 // s, độ nhanh bộ điều chỉnh khi chưa chạm trần
+// GĐ34 – dao động góc rotor (mô hình cổ điển: E' sau x'd, lưới vô cùng lớn sau xe)
+const XD_QD = 0.2548 // x'd, đvtđ (lý lịch máy phát)
+const ZETA_TN = 0.07 // độ tắt tự nhiên khi PSS không tác động (báo cáo 2020, hình 9: 5–6 nhịp, ~4 s)
+const ZETA_PSS = 0.15 // độ tắt PSS thêm vào ở KS1 = 14 (báo cáo 2020: 1–2 nhịp)
+const KP_PSS = 2 // đvtđ công suất ứng với 1 đvtđ tín hiệu PSS (để quy giới hạn ±5 % ra công suất)
+const TC_E = 1 // s, E' không đổi tức thời khi áp lưới đổi (từ thông rotor)
+const K_E = 2.5, TC_HP = 0.3 // E' đổi nhanh theo dòng kích từ mạnh hơn mô hình tĩnh (chỉnh theo báo cáo 2020: xung 5 % → ±6 MW)
+const PSS_KHOA_TRE = 0.5 // s, thiếu điều kiện liên tục bao lâu thì PSS khóa (không khóa vì sụt áp 100 ms)
 
 export type Noi = "Trung tâm" | "Tủ" | "Tự động"
 export type Dong = { t: number; noi: Noi; nd: string; loi?: boolean; vach?: string }
 /** các bộ giới hạn: r dòng kích từ lớn nhất, s dòng stator, u thiếu kích từ Q(P), m dòng kích từ nhỏ nhất, v V/Hz */
 export type GhKey = "r" | "s" | "u" | "m" | "v"
 export const GH_KEYS: GhKey[] = ["r", "s", "u", "m", "v"]
-export type SuKien = "sut" | "cao" | "tan"
+export type SuKien = "sut" | "cao" | "tan" | "xung" | "buoc" | "thoang"
 export const TEN_SU_KIEN: Record<SuKien, string> = {
   sut: "Sụt áp lưới còn 60 % trong 30 s", cao: "Áp lưới lên 250 kV trong 60 s", tan: "Tần số thấp khi không tải",
+  xung: "Xung điện áp +5 %/100 ms", buoc: "Bước điện áp ±3 %", thoang: "Sự cố lưới thoáng qua",
 }
+/** sự kiện của đợt 4 (PSS): ghi dao động P */
+export const SK_PSS: SuKien[] = ["xung", "buoc", "thoang"]
+const SK_XUNG = 5, SK_XUNG_T = 0.1, SK_BUOC = 3, SK_BUOC_T = 10, SK_THOANG_T = 0.1
+/** đoạn ghi dao động P (thẻ Dao động P) */
+export type DaoDong = { loai: SuKien; t0: number; dai: number; p0: number; pss: string; mau: [number, number][] } // mau: [s, P điện − P tuabin (MW)]
 export const TEN_GH: Record<GhKey, string> = {
   r: "Dòng kích từ lớn nhất", s: "Dòng stator", u: "Thiếu kích từ Q(P)", m: "Dòng kích từ nhỏ nhất", v: "V/Hz",
 }
@@ -123,6 +141,16 @@ export type TrangThaiKT = {
   suKien: null | { loai: SuKien; t0: number }
   apSK: number | null // kV, áp lưới do sự kiện đặt
   tocSK: number // %, tốc độ giảm do sự kiện
+  // GĐ34 – dao động góc rotor, PSS
+  pe: number // MW, công suất điện (dao động quanh P của tuabin)
+  gocR: number // rad, góc E' – lưới (−1: chưa khởi tạo)
+  dw: number // đvtđ, độ lệch tốc độ rotor
+  eLoc: number // E' đã lọc chậm (để lấy phần đổi nhanh)
+  ugCham: number // đvtđ, áp lưới "chậm" dùng tính E' (từ thông không đổi tức thời)
+  datSK: number // %, điểm đặt điện áp cộng thêm do sự kiện xung / bước
+  pssBat: boolean; pssTd: boolean; pssT: number; pssKhoaT: number; pssLyDo: string
+  pssRa: number // %, tín hiệu PSS (đã giới hạn)
+  dao: DaoDong | null; daoTruoc: DaoDong | null
   nhatKy: Dong[]
   mau: Mau[]
 }
@@ -272,6 +300,8 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     nhietR: 0, nhietS: 0, tangR: false, tangS: false, nongR: false, nongS: false,
     mucR: (ts.ghIeMax / 100) * ts.ieDm, mucS: MUC_S_TRAN, satS: false, ieCan: 0, iCan: 0, daNhietR: false, daNhietS: false, vhzT: 0, uVhz: ts.vhzU,
     suKien: null, apSK: null, tocSK: 0,
+    pe: 0, gocR: -1, dw: 0, eLoc: 0, ugCham: 1, datSK: 0,
+    pssBat: true, pssTd: false, pssT: 0, pssKhoaT: 0, pssLyDo: "", pssRa: 0, dao: null, daoTruoc: null,
     nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: nguồn mồi từ Q13 đang mở" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
     mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0 }],
   }
@@ -295,8 +325,38 @@ export function den(s: TrangThaiKT, ts: TriSoKT) {
     maxSp: s.excOn && (s.auto ? s.diemDat >= ts.spMax - 1e-6 : s.diemDatDong >= iMax - 1e-6),
     minSp: s.excOn && (s.auto ? s.diemDat <= ts.spMin + 1e-6 : s.diemDatDong <= iMin + 1e-6),
     ch1: s.kenh === 1, ch2: s.kenh === 2,
-    mvar: s.mvar,
+    mvar: s.mvar, pss: s.pssBat,
   }
+}
+
+/** trạng thái PSS để ghi dưới đồ thị Dao động P */
+export function pssTrangThai(s: TrangThaiKT, ts: TriSoKT) {
+  if (!s.pssBat) return "tắt"
+  if (s.pssTd) return "đang tác động"
+  return `bật nhưng khóa – ${s.pssLyDo || `chờ đủ ${so(ts.pssTOn, 0)} s`}`
+}
+/** lý do PSS không được tác động ("" là đủ điều kiện) */
+function pssThieu(s: TrangThaiKT, ts: TriSoKT) {
+  if (!s.mc901 || s.tach) return "chưa hòa lưới"
+  if (!s.auto) return "AVR ở MANUAL"
+  if (s.p < (ts.pssPMin / 100) * ts.sDm - 1e-6) return `P dưới ${so((ts.pssPMin / 100) * ts.sDm, 0)} MW`
+  if (s.u < ts.pssUMin) return `điện áp dưới ${so(ts.pssUMin, 0)} %`
+  if (s.u > ts.pssUMax) return `điện áp trên ${so(ts.pssUMax, 0)} %`
+  return ""
+}
+/** số đo dao động trong 10 s đầu: biên độ lần đầu (MW), số nhịp, thời gian tắt (s) */
+export function soDao(d: DaoDong) {
+  const ds = d.mau.filter((m) => m[0] <= 10)
+  let bien = 0
+  for (const [, p] of ds) bien = Math.max(bien, Math.abs(p))
+  const nguong = Math.max(0.3, 0.1 * bien)
+  let tat = 0, nhip = 0
+  for (let i = 1; i < ds.length - 1; i++) {
+    const x = ds[i][1]
+    if (Math.abs(x) > nguong) tat = ds[i][0]
+    if (x > nguong && x >= ds[i - 1][1] && x > ds[i + 1][1]) nhip++
+  }
+  return { bien, nhip, tat, xong: (d.mau.at(-1)?.[0] ?? 0) >= Math.min(10, d.dai) - 0.03 }
 }
 
 // ---------- thao tác ----------
@@ -312,6 +372,7 @@ export type ThaoTac =
   | { loai: "reset"; giu: boolean }
   | { loai: "pDat"; huong: 1 | -1 } | { loai: "pDatSo"; mw: number } | { loai: "mvar" } | { loai: "qDatSo"; mvar: number } | { loai: "apLuoi"; kv: number; ghiLai?: boolean }
   | { loai: "ghBat"; k: GhKey; bat: boolean } | { loai: "suKien"; ten: SuKien } | { loai: "dungSuKien" }
+  | { loai: "pss" }
 
 const sai = (s: TrangThaiKT, noi: Noi, ten: string) =>
   ghi(s, noi, `${ten} – không đúng quyền điều khiển (đang ở ${s.local ? "LOCAL" : "REMOTE"})`, true)
@@ -437,6 +498,16 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       s.qDat = moi; s.mvarBien = false; ghi(s, TT, `Q settings ${so(moi, 0)} MVAr`)
       break
     }
+    case "pss": {
+      if (s.local) { sai(s, TT, "PSS on/off"); break }
+      s.pssBat = !s.pssBat
+      if (!s.pssBat) { s.pssTd = false; s.pssT = 0; s.pssRa = 0; ghi(s, TT, "PSS off – tắt bộ ổn định hệ thống điện") }
+      else {
+        const ly = pssThieu(s, ts)
+        ghi(s, TT, `PSS on – bật bộ ổn định hệ thống điện${ly ? ` (đang khóa: ${ly})` : ` (vào làm việc sau ${so(ts.pssTOn, 0)} s)`}`)
+      }
+      break
+    }
     case "ghBat": {
       if (s.ghBat[tt.k] === tt.bat) break
       s.ghBat = { ...s.ghBat, [tt.k]: tt.bat }
@@ -445,12 +516,23 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     }
     case "suKien": {
       if (s.suKien) { ghi(s, "Tự động", `Đang có sự kiện "${TEN_SU_KIEN[s.suKien.loai]}" – bấm Dừng sự kiện trước`); break }
-      if (tt.ten !== "tan") {
+      if (SK_PSS.includes(tt.ten)) {
+        if (!s.mc901 || s.tach || !s.auto || !s.excOn) { ghi(s, "Tự động", `Sự kiện "${TEN_SU_KIEN[tt.ten]}" chỉ dùng khi đã hòa lưới, AUTO`, true); break }
+      } else if (tt.ten !== "tan") {
         if (!s.mc901 || s.tach) { ghi(s, "Tự động", `Sự kiện "${TEN_SU_KIEN[tt.ten]}" chỉ dùng khi đã hòa lưới`, true); break }
       } else if (s.mc901 || s.hoa || !s.auto || !(s.excOn && !s.dangMoiTu && !s.dapTu && s.lenh === "noLoad" && s.pha >= 1)) {
         ghi(s, "Tự động", `Sự kiện "${TEN_SU_KIEN.tan}" chỉ dùng khi không tải, 901 mở, AUTO`, true); break
       }
       s.suKien = { loai: tt.ten, t0: s.t }
+      if (SK_PSS.includes(tt.ten)) {
+        s.daoTruoc = s.dao
+        s.dao = { loai: tt.ten, t0: s.t, dai: tt.ten === "buoc" ? 2 * SK_BUOC_T : 10, p0: s.p, pss: pssTrangThai(s, ts), mau: [[0, s.pe - s.p]] }
+        const nd = tt.ten === "xung" ? `Xung điện áp: điểm đặt +${SK_XUNG} % trong ${so(SK_XUNG_T * 1000)} ms`
+          : tt.ten === "buoc" ? `Bước điện áp: điểm đặt +${SK_BUOC} % giữ ${SK_BUOC_T} s rồi về`
+          : `Sự cố lưới thoáng qua: áp lưới còn ${so(ts.skSut)} % (${so((s.apLuoi * ts.skSut) / 100)} kV) trong ${so(SK_THOANG_T * 1000)} ms`
+        ghi(s, "Tự động", `Bắt đầu sự kiện: ${nd} (PSS ${pssTrangThai(s, ts)})`, false, "Sự kiện")
+        break
+      }
       const nd = tt.ten === "sut" ? `Sụt áp lưới còn 60 % (${so(SK_SUT * ts.uLuoiChuan)} kV) trong ${SK_SUT_T} s`
         : tt.ten === "cao" ? `Áp lưới lên ${SK_CAO} kV trong ${SK_CAO_T} s` : `Tần số thấp khi không tải (tốc độ xuống ${100 - SK_TAN} %, giữ ${SK_TAN_GIU} s)`
       ghi(s, "Tự động", `Bắt đầu sự kiện: ${nd}`, false, "Sự kiện")
@@ -592,7 +674,9 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
 function ketThucSuKien(s: TrangThaiKT, ts: TriSoKT, ly_do = "Hết sự kiện") {
   if (!s.suKien) return
   const loai = s.suKien.loai
-  s.suKien = null; s.apSK = null; s.tocSK = 0
+  s.suKien = null; s.apSK = null; s.tocSK = 0; s.datSK = 0
+  if (loai === "xung" || loai === "buoc") { ghi(s, "Tự động", `${ly_do} – điểm đặt điện áp trở về ${so(s.diemDat, 1)} %`); return }
+  if (loai === "thoang") { ghi(s, "Tự động", `${ly_do} – áp lưới phục hồi ${so(s.apLuoi)} kV`); return }
   ghi(s, "Tự động", loai === "tan" ? `${ly_do} – tốc độ về 100 %` : `${ly_do} – áp lưới trở về ${so(s.apLuoi)} kV`, false, "Hết sự kiện")
   void ts
 }
@@ -602,7 +686,13 @@ function chaySuKien(s: TrangThaiKT, ts: TriSoKT) {
   const sk = s.suKien
   if (!sk) return
   const el = s.t - sk.t0
-  if (sk.loai === "sut" || sk.loai === "cao") {
+  if (SK_PSS.includes(sk.loai)) {
+    if (!s.mc901) { ketThucSuKien(s, ts); return }
+    const dai = sk.loai === "xung" ? SK_XUNG_T : sk.loai === "buoc" ? SK_BUOC_T : SK_THOANG_T
+    if (el > dai + 1e-9) { ketThucSuKien(s, ts); return }
+    if (sk.loai === "thoang") s.apSK = (s.apLuoi * ts.skSut) / 100
+    else s.datSK = sk.loai === "xung" ? SK_XUNG : SK_BUOC
+  } else if (sk.loai === "sut" || sk.loai === "cao") {
     if (!s.mc901) { ketThucSuKien(s, ts); return }
     s.apSK = sk.loai === "sut" ? SK_SUT * ts.uLuoiChuan : SK_CAO
     if (el >= (sk.loai === "sut" ? SK_SUT_T : SK_CAO_T)) ketThucSuKien(s, ts)
@@ -714,6 +804,58 @@ function apGioiHan(s: TrangThaiKT, ts: TriSoKT, iRef0: number, ug: number, P: nu
 
 // ---------- chạy theo thời gian ----------
 const cong = (x: number) => { const k = Math.min(1, Math.max(0, x)); return 100 * (3 * k * k - 2 * k * k * k) }
+
+/** dao động góc rotor khi nối lưới (F173): 2H·dω/dt = Pm − Pe − D·ω, dδ/dt = ω0·ω; PSS thêm độ tắt */
+function dongGoc(s: TrangThaiKT, ts: TriSoKT, dt: number, ug: number, P: number, ut: number, Q: number, mep: [number, number]) {
+  s.ugCham += (ug - s.ugCham) * Math.min(1, dt / TC_E)
+  // E' sau x'd tính ở áp lưới "chậm" (từ thông rotor không đổi tức thời khi lưới sụt)
+  let uC = ut, qC = Q
+  if (Math.abs(s.ugCham - ug) > 1e-4) { uC = utTheoDong(ts, s.ie, s.ugCham, P); qC = diemLuoi(ts, uC, s.ugCham, P).Q }
+  const E = Math.hypot(uC + (XD_QD * qC) / uC, (XD_QD * P) / uC)
+  const Xt = XD_QD + ts.xe, w0 = 2 * Math.PI * 50, H = Math.max(ts.hQt, 0.5)
+  if (s.gocR < 0) { s.gocR = Math.asin(Math.min(1, (P * Xt) / (E * s.ugCham))); s.dw = 0; s.eLoc = E }
+  s.eLoc += (E - s.eLoc) * Math.min(1, dt / TC_HP)
+  const Ed = E + K_E * (E - s.eLoc)
+  const n = 4, h = dt / n
+  let pe = P
+  for (let k = 0; k < n; k++) {
+    const pe0 = (Ed * ug * Math.sin(s.gocR)) / Xt
+    const ks = Math.max(0.05, (Ed * ug * Math.cos(s.gocR)) / Xt)
+    const wn = Math.sqrt((w0 * ks) / (2 * H))
+    const dn = 4 * H * ZETA_TN * wn
+    const dp = s.pssTd ? 4 * H * ZETA_PSS * (ts.pssKs1 / 14) * wn : 0
+    const gh = (KP_PSS * ts.pssGh) / 100
+    const pp = Math.max(-gh, Math.min(gh, dp * s.dw))
+    s.pssRa = (pp / KP_PSS) * 100
+    pe = pe0 + dn * s.dw + pp
+    s.dw += (h * (P - pe)) / (2 * H)
+    s.gocR += h * w0 * s.dw
+  }
+  s.pe = pe * ts.sDm
+  void mep
+}
+
+/** điều kiện PSS (F174): đủ liên tục pssTOn s thì vào; thiếu liên tục PSS_KHOA_TRE s thì khóa */
+function chayPss(s: TrangThaiKT, ts: TriSoKT, dt: number) {
+  if (!s.pssBat) { s.pssTd = false; s.pssT = 0; s.pssLyDo = ""; s.pssRa = 0; return }
+  const ly = pssThieu(s, ts)
+  if (!ly) {
+    s.pssKhoaT = 0; s.pssLyDo = ""
+    if (!s.pssTd) {
+      s.pssT += dt
+      if (s.pssT >= ts.pssTOn - 1e-9) {
+        s.pssTd = true
+        ghi(s, "Tự động", `PSS vào làm việc (P ≥ ${so((ts.pssPMin / 100) * ts.sDm, 0)} MW, điện áp ${so(ts.pssUMin, 0)}–${so(ts.pssUMax, 0)} % đủ ${so(ts.pssTOn, 0)} s)`)
+      }
+    }
+    return
+  }
+  s.pssT = 0
+  if (!s.pssTd) { s.pssLyDo = ly; s.pssRa = 0; return }
+  if (ly === "chưa hòa lưới") { s.pssTd = false; s.pssLyDo = ly; s.pssRa = 0; return }
+  s.pssKhoaT += dt
+  if (s.pssKhoaT >= PSS_KHOA_TRE) { s.pssTd = false; s.pssLyDo = ly; s.pssRa = 0; ghi(s, "Tự động", `PSS khóa – ${ly}`) }
+}
 
 function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   const t0 = s.t
@@ -878,7 +1020,7 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     s.uVhz = vhzGioiHan(ts, s.toc)
     const vhzCo = s.auto && s.ghBat.v && s.diemDat > s.uVhz
     s.vhzT = vhzCo ? s.vhzT + dt : 0
-    const uDat = vhzCo && s.vhzT >= ts.vhzTre ? s.uVhz : s.diemDat
+    const uDat = (vhzCo && s.vhzT >= ts.vhzTre ? s.uVhz : s.diemDat) + (s.auto ? s.datSK : 0)
     let iRef = s.auto ? diemLuoi(ts, uDat / 100, ug, P).ie : s.diemDatDong
     if (s.auto) { s.ieCan = iRef; s.iCan = dongStator(ts, uDat / 100, ug, P) } else { s.ieCan = s.diemDatDong; s.iCan = s.iMF / ts.iDm }
     if (s.auto) {
@@ -894,6 +1036,7 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     const d = diemLuoi(ts, ut, ug, P)
     s.q = d.Q * ts.sDm
     s.iMF = (Math.hypot(P, d.Q) / ut) * ts.iDm
+    dongGoc(s, ts, dt, ug, P, ut, d.Q, mep)
     const [iMin, iMax] = gioiHanDong(ts, s)
     if (s.auto) s.diemDatDong = Math.min(iMax, Math.max(iMin, s.ie))
     else s.diemDat = Math.min(ts.spMax, Math.max(ts.spMin, s.u))
@@ -936,13 +1079,16 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     s.ie = Math.max(0, s.ie - (R * s.ie) / L * dt)
   }
   if (!(s.excOn && !s.dangMoiTu && !s.dapTu)) capNhatDang(s, ts, tatCa(false), dt, {})
+  if (!(s.excOn && s.mc901)) { s.pe = s.p; s.gocR = -1; s.dw = 0; s.ugCham = ugPu(s, ts) }
+  chayPss(s, ts, dt)
+  if (s.dao && s.t - s.dao.t0 <= s.dao.dai + 1e-9) s.dao = { ...s.dao, mau: [...s.dao.mau, [s.t - s.dao.t0, s.pe - s.p]] }
   if (!s.mc901) { s.ieCan = s.ie; s.iCan = 0 }
   chayNhiet(s, ts, dt)
   s.ue = s.xaF02 ? 0 : uf
   if (!s.mc901) s.u = Math.max(apTheoDong(ts, s.ie), ts.uDu) * s.toc / 100
   // ghi mẫu đồ thị mỗi 0,25 s
   if (Math.floor(s.t * 4) !== Math.floor(t0 * 4)) {
-    s.mau.push({ t: s.t, toc: s.toc, u: s.u, ie: s.ie, ue: s.ue, p: s.p, q: s.q })
+    s.mau.push({ t: s.t, toc: s.toc, u: s.u, ie: s.ie, ue: s.ue, p: s.pe, q: s.q })
     if (s.mau.length > 4 * 600) s.mau.splice(0, s.mau.length - 4 * 600)
   }
 }
@@ -979,7 +1125,7 @@ export function bangGioiHan(s: TrangThaiKT, ts: TriSoKT) {
 /** 8 giá trị LCP */
 export function giaTriLCP(s: TrangThaiKT, ts: TriSoKT) {
   return {
-    uMF: (ts.uDm * s.u) / 100, iMF: s.iMF, ie: s.ie, ue: s.ue, p: s.p, q: s.q, f: (50 * s.toc) / 100,
+    uMF: (ts.uDm * s.u) / 100, iMF: s.iMF, ie: s.ie, ue: s.ue, p: s.pe, q: s.q, f: (50 * s.toc) / 100,
     sp: s.auto ? s.diemDat : apTheoDong(ts, s.diemDatDong),
   }
 }
