@@ -8,7 +8,7 @@ def test_tri_so_mac_dinh(client):
     assert [100, 785] in d["dacTinh"] and d["dacTinh"][0] == [0, 0]
     assert d["rKt"] == 0.18 and d["td0"] == 6.0 and d["khoiDongMem"] == 8.0
     assert d["spMin"] == 90.0 and d["spMax"] == 105.0 and d["buoc"] == 1.0
-    assert d["moiTuNguong"] == 30.0 and d["moiTuToiDa"] == 10.0 and d["uDu"] == 0.6
+    assert d["moiTuNguong"] == 10.0 and d["moiTuToiDa"] == 10.0 and d["uDu"] == 0.6
     assert "2020" in d["nguon"]
 
 
@@ -41,6 +41,9 @@ def test_sua_bao_loi(client, bs):
         (("docTai", 0), "Tốc độ tăng giảm tải"),
         (("buocLuoi", 0), "Bước tăng giảm khi đã hòa"),
         (("uLuoiChuan", 50), "Áp lưới quy chuẩn"),
+        (("manMax", 0), "Dải điểm đặt MANUAL"),
+        (("manMax", 30), "Giới hạn trên MANUAL"),
+        (("docGiuMan", 1), "MANUAL khi giữ phím"),
     ]:
         d = dict(goc)
         d[sua[0]] = sua[1]
@@ -55,6 +58,7 @@ def test_tri_so_hoa_luoi_gd31(client, bs):
     d = client.get("/api/kich-tu/tri-so").json()
     assert d["uLuoiChuan"] == 230.0 and d["hoaGoc"] == 30.0 and d["hoaDf"] == 0.25 and d["hoaDu"] == 10.0
     assert d["docTai"] == 3.0 and d["buocLuoi"] == 0.45 and d["pMax"] == 170.0 and d["xd"] == 1.0
+    assert d["manMin"] == 0.0 and d["manMax"] == 110.0 and d["docGiuMan"] == 300.0
     d["docTai"] = 5
     assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
     assert client.get("/api/kich-tu/tri-so").json()["docTai"] == 5.0

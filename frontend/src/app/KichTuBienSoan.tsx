@@ -16,7 +16,7 @@ const O: [SoKT, string, string][] = [
   ["uDm", "Điện áp định mức máy phát", "kV"],
   ["rKt", "Điện trở cuộn kích từ", "Ω"],
   ["td0", "Hằng số thời gian cuộn kích từ khi không tải (T'd0)", "s"],
-  ["moiTuNguong", "Ngắt mồi từ khi điện áp đạt", "%"],
+  ["moiTuNguong", "Ngắt mồi từ khi điện áp đạt (304 FLASH OFF LEVEL)", "%"],
   ["moiTuToiDa", "Mồi từ tối đa (quá thì báo lỗi 28)", "s"],
   ["khoiDongMem", "Khởi động mềm (SOFTSTART RAMP)", "s"],
   ["spMin", "Giới hạn dưới điểm đặt", "%"],
@@ -25,6 +25,9 @@ const O: [SoKT, string, string][] = [
   ["docGiu", "Giữ phím: chạy hết dải điểm đặt trong", "s"],
   ["uDu", "Điện áp dư sau dập từ", "%"],
   ["tLenToc", "Tuabin từ 0 lên tốc độ định mức", "s"],
+  ["manMin", "MANUAL: điểm đặt dòng thấp nhất (2105, % dòng kích từ định mức)", "%"],
+  ["manMax", "MANUAL: điểm đặt dòng cao nhất (2106)", "%"],
+  ["docGiuMan", "MANUAL: giữ phím chạy hết dải trong (2103)", "s"],
 ]
 /** GĐ31 – hòa lưới và điều khiển Q */
 const O2: [SoKT, string, string][] = [

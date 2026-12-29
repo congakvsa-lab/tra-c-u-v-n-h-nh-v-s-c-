@@ -1617,6 +1617,9 @@ class TriSoKichTuIn(BaseModel):
     truotHoa: float = 0.1
     docTai: float = 3.0
     buocLuoi: float = 0.45
+    manMin: float = 0.0
+    manMax: float = 110.0
+    docGiuMan: float = 300.0
     nguon: str = ""
 
 

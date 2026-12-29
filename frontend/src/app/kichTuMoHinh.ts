@@ -21,16 +21,17 @@ export type TriSoKT = {
   sDm: number; pMax: number; iDm: number; ieDm: number; xd: number; xq: number; xe: number; heSoIe: number
   uLuoiChuan: number; hoaGoc: number; hoaDf: number; hoaDu: number; tDongMC: number; truotHoa: number
   docTai: number; buocLuoi: number
+  manMin: number; manMax: number; docGiuMan: number // MANUAL: % dòng kích từ định mức, s chạy hết dải
   nguon: string
 }
 
 export const MAC_DINH_KT: TriSoKT = {
   dacTinh: [[0, 0], [10, 68], [20, 137], [30, 202], [40, 270], [50, 340], [60, 411], [70, 492],
     [80, 566], [90, 659], [100, 785], [105, 865], [110, 942], [120, 1186], [125, 1389]],
-  uDm: 15.75, rKt: 0.18, td0: 6, moiTuNguong: 30, moiTuToiDa: 10, khoiDongMem: 8,
+  uDm: 15.75, rKt: 0.18, td0: 6, moiTuNguong: 10, moiTuToiDa: 10, khoiDongMem: 8,
   spMin: 90, spMax: 105, buoc: 1, docGiu: 60, uDu: 0.6, tLenToc: 33,
   sDm: 200, pMax: 170, iDm: 7331, ieDm: 1430, xd: 1.0, xq: 0.6147, xe: 0.18, heSoIe: 881,
-  uLuoiChuan: 230, hoaGoc: 30, hoaDf: 0.25, hoaDu: 10, tDongMC: 0.1, truotHoa: 0.1, docTai: 3, buocLuoi: 0.45,
+  uLuoiChuan: 230, hoaGoc: 30, hoaDf: 0.25, hoaDu: 10, tDongMC: 0.1, truotHoa: 0.1, docTai: 3, buocLuoi: 0.45, manMin: 0, manMax: 110, docGiuMan: 300,
   nguon: "",
 }
 
@@ -101,9 +102,8 @@ export function dongTheoAp(ts: TriSoKT, u: number) {
   return a1 + ((u - u1) / (u1 - u0)) * (a1 - a0)
 }
 export const dongKhongTai = (ts: TriSoKT) => dongTheoAp(ts, 100)
-/** giới hạn điểm đặt dòng (MANUAL): khi không tải theo dải điểm đặt điện áp; khi nối lưới rộng hơn để mang tải */
-const gioiHanDong = (ts: TriSoKT, s?: TrangThaiKT): [number, number] =>
-  s?.mc901 ? [0.3 * dongKhongTai(ts), 1.2 * ts.ieDm] : [dongTheoAp(ts, ts.spMin), dongTheoAp(ts, ts.spMax)]
+/** giới hạn điểm đặt dòng (MANUAL) theo tủ: 2105 / 2106 tính theo dòng kích từ định mức (0–110 % = 0–1573 A) */
+const gioiHanDong = (ts: TriSoKT, _s?: TrangThaiKT): [number, number] => [(ts.manMin / 100) * ts.ieDm, (ts.manMax / 100) * ts.ieDm]
 
 // ---------- nối lưới (GĐ31) ----------
 /** sức điện động ngang trục máy cực lồi, đvtđ, theo P, Q, điện áp đầu cực U (đvtđ) */
@@ -493,7 +493,7 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     if (s.auto) s.diemDat = Math.min(ts.spMax, Math.max(ts.spMin, s.diemDat + s.giuPhim * toc_sp * dt))
     else {
       const [iMin, iMax] = gioiHanDong(ts, s)
-      s.diemDatDong = Math.min(iMax, Math.max(iMin, s.diemDatDong + s.giuPhim * (toc_sp / 100) * dongKhongTai(ts) * dt))
+      s.diemDatDong = Math.min(iMax, Math.max(iMin, s.diemDatDong + s.giuPhim * ((iMax - iMin) / ts.docGiuMan) * dt))
     }
   }
 

@@ -18,7 +18,7 @@ MAC_DINH = {
     "uDm": 15.75,        # kV
     "rKt": 0.18,         # Ω, điện trở cuộn kích từ (thí nghiệm ngắn mạch 124 V / 687 A)
     "td0": 6.0,          # s, hằng số thời gian cuộn kích từ khi không tải (chưa bão hòa)
-    "moiTuNguong": 30.0,  # %, điện áp đầu cực ngắt mồi từ
+    "moiTuNguong": 10.0,  # %, điện áp đầu cực ngắt mồi từ (tham số 304 FLASH OFF LEVEL trên tủ)
     "moiTuToiDa": 10.0,   # s, quá thời gian này chưa đạt ngưỡng thì báo lỗi 28
     "khoiDongMem": 8.0,   # s, SOFTSTART RAMP
     "spMin": 90.0,        # %, giới hạn dưới điểm đặt
@@ -44,6 +44,10 @@ MAC_DINH = {
     "truotHoa": 0.1,      # Hz, độ trượt đích của bộ hòa
     "docTai": 3.0,        # MW/s
     "buocLuoi": 0.45,     # %, mỗi lần bấm khi đã hòa lưới (≈ 5 MVAr)
+    # MANUAL theo tủ: 2105 LL REF MANUAL 0 %, 2106 HL REF MANUAL 110 % (theo dòng kích từ định mức), 2103 RAMP 300 s
+    "manMin": 0.0,
+    "manMax": 110.0,
+    "docGiuMan": 300.0,
     "nguon": "Biên bản thí nghiệm hở mạch / ngắn mạch H1 3/2012; phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 "
              "(SOFTSTART RAMP 8 s, REF UMAX fNOM 105 %, RAMP TIME REF 60 s); hướng dẫn vận hành HD-QT-VH4-04-06; "
              "T'd0 6 s tính từ thử bước −5 % năm 2020",
@@ -51,7 +55,7 @@ MAC_DINH = {
 
 SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
       "sDm", "pMax", "iDm", "ieDm", "xd", "xq", "xe", "heSoIe", "uLuoiChuan", "hoaGoc", "hoaDf", "hoaDu", "tDongMC",
-      "truotHoa", "docTai", "buocLuoi")
+      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan")
 
 
 def doc(db: Session) -> dict:
@@ -134,7 +138,23 @@ def kiem_tra(gt: dict) -> str | None:
         return "Tốc độ tăng giảm tải ghi bằng MW/s, từ 0,1 đến 50, ví dụ 3"
     if not 0.05 <= gt["buocLuoi"] <= 5:
         return "Bước tăng giảm khi đã hòa lưới ghi theo %, từ 0,05 đến 5, ví dụ 0,45"
+    if not (0 <= gt["manMin"] < gt["manMax"] <= 200):
+        return "Dải điểm đặt MANUAL ghi theo % dòng kích từ định mức: dưới từ 0, trên lớn hơn dưới, tối đa 200 % (ví dụ 0 và 110)"
+    if gt["manMax"] / 100 * gt["ieDm"] < dong_khong_tai(d):
+        return "Giới hạn trên MANUAL phải đủ đưa máy lên không tải định mức"
+    if not 10 <= gt["docGiuMan"] <= 3600:
+        return "Thời gian chạy hết dải MANUAL khi giữ phím ghi bằng giây, từ 10 đến 3600, ví dụ 300"
     return None
+
+
+def dong_khong_tai(d: list) -> float:
+    for u, a in d:
+        if u == 100:
+            return a
+    for (u1, a1), (u2, a2) in zip(d, d[1:]):
+        if u1 < 100 < u2:
+            return a1 + (a2 - a1) * (100 - u1) / (u2 - u1)
+    return d[-1][1]
 
 
 def ghi(db: Session, gt: dict) -> dict:
