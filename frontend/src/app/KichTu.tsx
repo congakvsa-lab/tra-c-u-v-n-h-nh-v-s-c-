@@ -77,7 +77,6 @@ function MayTinhTrungTam() {
           <DenLenh ten="Standstill" sang={T.den.standstill} />
           <DenLenh ten="GEN" sang={T.den.gen} khoa />
         </div>
-        <p className="t-ghichu">Bấm ô vuông cạnh đèn để ra lệnh: NO VOLT – lên tốc độ, chưa kích từ; NO LOAD – lên không tải có kích từ; Standstill – dừng máy.</p>
       </KhoiCon>
       <KhoiCon ten="GOVERNOR">
         <OSo ten="Unit speed" gt={so(T.tocDo)} dv="%" />
@@ -323,18 +322,8 @@ function BangLCP() {
 function TaiTu() {
   return (
     <Khung ten="Tại tủ kích từ" phu="Bảng LCP">
-      <div className="space-y-3 p-3">
+      <div className="p-3">
         <BangLCP />
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-(--khung-vien) bg-(--khung-nen) px-3 py-2">
-          <div>
-            <div className="t-muc">Công tắc FCB tại tủ</div>
-            <div className="t-ghichu">Chỉ dùng được khi tủ ở LOCAL</div>
-          </div>
-          <div className="flex overflow-hidden rounded-md border border-slate-300 text-[13px]">
-            <button className={cn("px-3 py-1.5", T.fcb ? "bg-red-600 text-white" : "bg-white")}>ĐÓNG</button>
-            <button className={cn("px-3 py-1.5", !T.fcb ? "bg-green-600 text-white" : "bg-white")}>CẮT</button>
-          </div>
-        </div>
       </div>
     </Khung>
   )
