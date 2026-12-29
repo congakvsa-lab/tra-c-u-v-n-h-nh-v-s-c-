@@ -47,6 +47,10 @@ const O2: [SoKT, string, string][] = [
   ["truotHoa", "Độ trượt đích của bộ hòa", "Hz"],
   ["docTai", "Tốc độ tăng / giảm tải", "MW/s"],
   ["buocLuoi", "Mỗi lần bấm tăng / giảm khi đã hòa lưới", "%"],
+  ["qToc", "MVar control: tốc độ giữ Q", "MVAr/s"],
+  ["qMin", "MVar control: Q đặt nhỏ nhất", "MVAr"],
+  ["qMax", "MVar control: Q đặt lớn nhất", "MVAr"],
+  ["qBuoc", "MVar control: bước Q mỗi lần ▲▼", "MVAr"],
 ]
 const O3: [SoKT, string, string][] = [
   ["ghIeTh", "Dòng kích từ: mức bắt đầu tích nhiệt (1301)", "% Ie đm"],

@@ -1,6 +1,6 @@
 // GĐ31 – các khung của đợt 2 (hòa lưới, điều khiển Q): biểu đồ P–Q, đồng bộ kế, P settings.
 // Mọi tính toán ở kichTuMoHinh.ts.
-import { useMemo } from "react"
+import { useMemo, useRef, useState } from "react"
 import { ChevronUp, ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { qpGioiHan, sucDienDong, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
@@ -138,14 +138,39 @@ export function DongBoKe({ goc, dU, dF, du, ts }: { goc: number; dU: number; dF:
 }
 
 /** P settings ▲▼ của khối GOVERNOR */
-export function PSettings({ pDat, p, doi }: { pDat: number; p: number; doi: (d: number) => void }) {
+/** ô số gõ được (P settings, Q settings): bấm vào ô, gõ số, Enter hoặc bấm ra ngoài thì gửi; Esc thì bỏ */
+export function OGo({ ten, gt, le = 0, dv, mo, nhan, goiY }: { ten: string; gt: number | null; le?: number; dv: string; mo: boolean; nhan: (v: number) => void; goiY: string }) {
+  const [sua, setSua] = useState<string | null>(null)
+  const dangGo = useRef<string | null>(null) // giữ số đang gõ, gửi một lần dù Enter hay bấm ra ngoài
+  const xong = () => {
+    const v = dangGo.current; dangGo.current = null
+    if (v != null && v.trim() !== "") nhan(Number(v.replace(",", ".").replace("−", "-")))
+    setSua(null)
+  }
+  return (
+    <label className={cn("flex items-center justify-between gap-2 rounded-md border bg-(--khung-nen) px-2.5 py-1 text-[13px]", mo ? "border-[#1D5FBF]/50 bg-white focus-within:ring-2 focus-within:ring-[#1D5FBF]/30" : "border-(--khung-vien)")} title={goiY}>
+      <span className="text-(--chu-phu)">{ten}</span>
+      <span className="flex items-center gap-1 font-mono tabular-nums">
+        {mo ? (
+          <input value={sua ?? (gt == null ? "" : so(gt, le))} onFocus={(e) => { setSua(gt == null ? "" : String(Math.round(gt))); e.target.select() }}
+            onChange={(e) => { dangGo.current = e.target.value; setSua(e.target.value) }} onBlur={xong}
+            onKeyDown={(e) => { if (e.key === "Enter") { xong(); (e.target as HTMLInputElement).blur() } if (e.key === "Escape") { dangGo.current = null; setSua(null); (e.target as HTMLInputElement).blur() } }}
+            inputMode="numeric" aria-label={ten} className="w-14 bg-transparent text-right outline-none" />
+        ) : <span>{gt == null ? "—" : so(gt, le)}</span>}
+        <span className="text-(--chu-nhat)">{dv}</span>
+      </span>
+    </label>
+  )
+}
+
+export function PSettings({ pDat, p, doi, mo, nhan }: { pDat: number; p: number; doi: (d: number) => void; mo: boolean; nhan: (v: number) => void }) {
   const nut = "grid h-4 w-7 place-items-center border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200"
   const o = "flex items-center justify-between gap-2 rounded-md border border-(--khung-vien) bg-(--khung-nen) px-2.5 py-1 text-[13px]"
   return (
     <>
       <div className={o}><span className="text-(--chu-phu)">Active power P</span><span className="font-mono tabular-nums">{so(p)} <span className="text-(--chu-nhat)">MW</span></span></div>
       <div className="flex items-center gap-2">
-        <div className={cn(o, "flex-1")}><span className="text-(--chu-phu)">P settings</span><span className="font-mono tabular-nums">{so(pDat, 0)} <span className="text-(--chu-nhat)">MW</span></span></div>
+        <div className="flex-1"><OGo ten="P settings" gt={pDat} dv="MW" mo={mo} nhan={nhan} goiY={mo ? "Bấm vào ô, gõ số MW (0–170) rồi Enter" : "Chỉ dùng khi đã hòa lưới"} /></div>
         <div className="flex flex-col">
           <button onClick={() => doi(5)} className={cn(nut, "rounded-t")} aria-label="Tăng P"><ChevronUp className="size-3.5" /></button>
           <button onClick={() => doi(-5)} className={cn(nut, "rounded-b border-t-0")} aria-label="Giảm P"><ChevronDown className="size-3.5" /></button>

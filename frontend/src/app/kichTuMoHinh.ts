@@ -33,6 +33,7 @@ export type TriSoKT = {
   qp0: number; qp25: number; qp50: number; qp75: number; qp100: number // 1501–1505, % của S định mức
   ghIeMin: number // 1507
   vhzDoc: number; vhzU: number; vhzMax: number; vhzTre: number // 1911, 1912, 1913, 1914
+  qToc: number; qMin: number; qMax: number; qBuoc: number // GĐ33 MVar control: MVAr/s, MVAr, MVAr, MVAr mỗi lần bấm
   nguon: string
 }
 
@@ -47,6 +48,7 @@ export const MAC_DINH_KT: TriSoKT = {
   ghITh: 105, ghIEq: 130, ghIT: 10, ghITc: 1, ghINguoi: 100,
   qp0: -40, qp25: -40, qp50: -36, qp75: -28, qp100: -20, ghIeMin: 0,
   vhzDoc: 105, vhzU: 105, vhzMax: 115, vhzTre: 0,
+  qToc: 2, qMin: -104, qMax: 104, qBuoc: 5,
   nguon: "",
 }
 
@@ -95,6 +97,9 @@ export type TrangThaiKT = {
   mc901: boolean
   hoa: boolean // bộ hòa đồng bộ đang chạy
   choGen: boolean // lệnh GEN khi chưa không tải: tự lên NO VOLT → NO LOAD rồi hòa
+  mvar: boolean // MVar control on: tủ chỉnh điểm đặt điện áp để giữ Q = qDat
+  qDat: number // MVAr
+  mvarBien: boolean // đã ghi nhật ký điểm đặt chạm mép
   tocLech: number // %, độ lệch tốc độ bộ hòa đặt thêm
   goc: number // °, góc lệch máy phát – lưới
   choDong: number // s còn lại tới khi 901 đóng (−1: chưa ra lệnh)
@@ -261,7 +266,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     mem: 0, diemDat: 100, diemDatDong: dongKhongTai(ts),
     ie: 0, ue: 0, u: 0,
     loi: null, choTuDong: false, giuPhim: 0,
-    apLuoi: ts.uLuoiChuan, mc901: false, hoa: false, choGen: false, tocLech: 0, goc: 180, choDong: -1,
+    apLuoi: ts.uLuoiChuan, mc901: false, hoa: false, choGen: false, mvar: false, qDat: 0, mvarBien: false, tocLech: 0, goc: 180, choDong: -1,
     p: 0, pDat: 0, q: 0, iMF: 0, tach: null, canhBao: [], hoaKhop: 0,
     ghBat: tatCa(true), ghDang: tatCa(false), ghCho: tatCa(0),
     nhietR: 0, nhietS: 0, tangR: false, tangS: false, nongR: false, nongS: false,
@@ -290,6 +295,7 @@ export function den(s: TrangThaiKT, ts: TriSoKT) {
     maxSp: s.excOn && (s.auto ? s.diemDat >= ts.spMax - 1e-6 : s.diemDatDong >= iMax - 1e-6),
     minSp: s.excOn && (s.auto ? s.diemDat <= ts.spMin + 1e-6 : s.diemDatDong <= iMin + 1e-6),
     ch1: s.kenh === 1, ch2: s.kenh === 2,
+    mvar: s.mvar,
   }
 }
 
@@ -304,7 +310,7 @@ export type ThaoTac =
   | { loai: "kenh"; phim: "EXC.CH.SELECT" | "EXC.CH.OFF" | "CHANNEL ON" | "OTH.CH.ON" }
   | { loai: "quyen"; local: boolean } | { loai: "cosCont"; on: boolean } | { loai: "release" }
   | { loai: "reset"; giu: boolean }
-  | { loai: "pDat"; huong: 1 | -1 } | { loai: "apLuoi"; kv: number; ghiLai?: boolean }
+  | { loai: "pDat"; huong: 1 | -1 } | { loai: "pDatSo"; mw: number } | { loai: "mvar" } | { loai: "qDatSo"; mvar: number } | { loai: "apLuoi"; kv: number; ghiLai?: boolean }
   | { loai: "ghBat"; k: GhKey; bat: boolean } | { loai: "suKien"; ten: SuKien } | { loai: "dungSuKien" }
 
 const sai = (s: TrangThaiKT, noi: Noi, ten: string) =>
@@ -402,6 +408,35 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       else { s.pDat = moi; ghi(s, TT, `P settings ${so(moi)} MW`) }
       break
     }
+    case "pDatSo": {
+      if (!s.mc901) { ghi(s, TT, "P settings – chỉ dùng khi đã hòa lưới"); break }
+      if (s.tach) { ghi(s, TT, "P settings – đang tách lưới"); break }
+      if (!Number.isFinite(tt.mw) || tt.mw < 0 || tt.mw > ts.pMax) { ghi(s, TT, `P settings không nhận: ngoài dải 0–${so(ts.pMax, 0)} MW`, true); break }
+      const moi = Math.round(tt.mw)
+      if (moi === s.pDat) break
+      s.pDat = moi; ghi(s, TT, `P settings ${so(moi, 0)} MW`)
+      break
+    }
+    case "mvar": {
+      if (s.mvar) { s.mvar = false; ghi(s, TT, "MVar control off – AVR giữ áp ở điểm đặt đang có"); break }
+      const thieu: string[] = []
+      if (!s.mc901 || s.tach) thieu.push("chỉ dùng khi đã hòa lưới")
+      if (s.local) thieu.push("tủ kích từ đang ở LOCAL")
+      if (!s.auto) thieu.push("AVR đang ở MANUAL")
+      if (thieu.length) { ghi(s, TT, `MVar control on không thực hiện: ${thieu.join("; ")}`, true); break }
+      s.mvar = true; s.mvarBien = false
+      s.qDat = Math.min(ts.qMax, Math.max(ts.qMin, Math.round(s.q)))
+      ghi(s, TT, `MVar control on – giữ Q, Q đặt ${so(s.qDat, 0)} MVAr (lấy bằng Q đang có)`)
+      break
+    }
+    case "qDatSo": {
+      if (!s.mvar) { ghi(s, TT, "Q settings – bật MVar control on trước"); break }
+      if (!Number.isFinite(tt.mvar) || tt.mvar < ts.qMin || tt.mvar > ts.qMax) { ghi(s, TT, `Q settings không nhận: ngoài dải ${so(ts.qMin, 0)} đến ${so(ts.qMax, 0)} MVAr`, true); break }
+      const moi = Math.round(tt.mvar)
+      if (moi === s.qDat) break
+      s.qDat = moi; s.mvarBien = false; ghi(s, TT, `Q settings ${so(moi, 0)} MVAr`)
+      break
+    }
     case "ghBat": {
       if (s.ghBat[tt.k] === tt.bat) break
       s.ghBat = { ...s.ghBat, [tt.k]: tt.bat }
@@ -437,7 +472,7 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       if (tt.ghiLai) ghi(s, "Tự động", `Áp lưới 220 kV đổi thành ${so(tt.kv)} kV`)
       break
     }
-    case "khoa": ghi(s, TT, `${tt.ten} – dùng ở các đợt sau, chưa làm được`); break
+    case "khoa": ghi(s, TT, tt.ten.startsWith("COS-PHI") ? `${tt.ten} – không dùng ở Đồng Nai 4` : `${tt.ten} – dùng ở các đợt sau, chưa làm được`); break
     case "alarmReset": {
       if (s.local) { sai(s, TT, "Alarm reset"); break }
       if (s.loi == null) { ghi(s, TT, "Alarm reset – không có lỗi"); break }
@@ -465,6 +500,12 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       if (!s.excOn || s.dangMoiTu || s.dapTu) { ghi(s, tt.noi, `${ten} – chưa có kích từ, không đổi điểm đặt`); break }
       if (s.hoa) { ghi(s, tt.noi, `${ten} – bộ hòa đồng bộ đang chỉnh điện áp`); break }
       if (s.tach) { ghi(s, tt.noi, `${ten} – đang tách lưới`); break }
+      if (s.mvar && tt.noi === "Trung tâm") {
+        const moi = Math.min(ts.qMax, Math.max(ts.qMin, s.qDat + tt.huong * ts.qBuoc))
+        if (moi === s.qDat) ghi(s, tt.noi, `${ten} – Q đặt đã ở giới hạn ${so(moi, 0)} MVAr`)
+        else { s.qDat = moi; s.mvarBien = false; ghi(s, tt.noi, `${ten} – Q đặt ${so(moi, 0)} MVAr`) }
+        break
+      }
       const b = s.mc901 ? ts.buocLuoi : ts.buoc
       if (s.auto) {
         const moi = Math.round(Math.min(ts.spMax, Math.max(ts.spMin, s.diemDat + tt.huong * b)) * 1000) / 1000
@@ -766,6 +807,25 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
       if (s.tach === "dung") { s.lenh = "dung"; dapTu(s, "Tự động", "Standstill") }
       else s.lenh = "noLoad"
       s.tach = null
+    }
+  }
+
+  // MVar control: tự tắt khi không còn điều kiện; đang bật thì chỉnh dần điểm đặt điện áp để Q về Q đặt
+  if (s.mvar) {
+    const ly = !s.mc901 ? "cắt 901" : s.tach ? "tách lưới" : !s.auto ? "chuyển MANUAL" : s.local ? "chuyển LOCAL" : ""
+    if (ly) { s.mvar = false; ghi(s, "Tự động", `MVar control tự tắt (${ly}) – AVR giữ áp ở điểm đặt đang có`) }
+    else {
+      // độ nhạy ≈ qBuoc MVAr cho mỗi buocLuoi % điểm đặt; tốc độ tối đa qToc MVAr/s
+      const nhay = 5 / ts.buocLuoi // MVAr mỗi %
+      const dq = s.qDat - s.q
+      let v = Math.max(-ts.qToc, Math.min(ts.qToc, dq / 1.5)) // MVAr/s, chậm lại khi gần tới
+      // bộ giới hạn đang giữ: không đẩy điểm đặt sâu thêm vào giới hạn (chiều kéo ra vẫn chạy)
+      if ((s.ghDang.u || s.ghDang.m) && v < 0) v = 0
+      if ((s.ghDang.r || s.ghDang.s) && v > 0) v = 0
+      const moi = s.diemDat + (v / nhay) * dt
+      const kep = Math.min(ts.spMax, Math.max(ts.spMin, moi))
+      if (kep !== moi && Math.abs(dq) > 2 && !s.mvarBien) { s.mvarBien = true; ghi(s, "Tự động", "Điểm đặt điện áp đã ở giới hạn – Q chưa đạt Q đặt", true) }
+      s.diemDat = kep
     }
   }
 

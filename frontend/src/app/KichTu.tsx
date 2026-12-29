@@ -11,7 +11,7 @@ import {
   MAC_DINH_KT, apHL, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
-import { BieuDoPQ, DongBoKe, PSettings } from "./KichTuLuoi"
+import { BieuDoPQ, DongBoKe, OGo, PSettings } from "./KichTuLuoi"
 import { BoGioiHan, SuKien } from "./KichTuGioiHan"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
@@ -97,18 +97,20 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
       <KhoiCon ten="GOVERNOR">
         <OSo ten="Unit speed" gt={so(s.toc)} dv="%" />
         <OSo ten="Guide vane open degree" gt={so(s.canh)} dv="%" />
-        <PSettings pDat={s.pDat} p={s.p} doi={(x) => lam({ loai: "pDat", huong: x > 0 ? 1 : -1 })} />
+        <PSettings pDat={s.pDat} p={s.p} doi={(x) => lam({ loai: "pDat", huong: x > 0 ? 1 : -1 })} mo={s.mc901 && !s.tach} nhan={(mw) => lam({ loai: "pDatSo", mw })} />
       </KhoiCon>
       <KhoiCon ten="EXCITATION">
         <OSo ten="Reactive power Q" gt={so(s.q, 1)} dv="MVAr" />
         <div className="flex items-center gap-2">
-          <div className="flex-1"><OSo ten="Q settings" gt="—" dv="MVAr" /></div>
+          <div className="flex-1"><OGo ten="Q settings" gt={s.mvar ? s.qDat : null} dv="MVAr" mo={s.mvar} nhan={(v) => lam({ loai: "qDatSo", mvar: v })} goiY={s.mvar ? `Gõ Q đặt (${so(ts.qMin, 0)} đến ${so(ts.qMax, 0)} MVAr) rồi Enter` : "Bật MVar control on để đặt Q"} /></div>
           <div className="flex flex-col">
             <button onClick={() => lam({ loai: "tangGiam", huong: 1, noi: "Trung tâm" })} className="grid h-4 w-7 place-items-center rounded-t border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Tăng điểm đặt"><ChevronUp className="size-3.5" /></button>
             <button onClick={() => lam({ loai: "tangGiam", huong: -1, noi: "Trung tâm" })} className="grid h-4 w-7 place-items-center rounded-b border border-t-0 border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-200" aria-label="Giảm điểm đặt"><ChevronDown className="size-3.5" /></button>
           </div>
         </div>
-        <p className="t-ghichu">{s.mc901 ? `Đã hòa lưới: mỗi lần ▲▼ đổi điểm đặt ${so(ts.buocLuoi, 2)} % (Q đổi khoảng 5 MVAr), AVR giữ áp. Ô Q settings dùng ở đợt sau.` : `Chưa hòa lưới: mỗi lần ▲▼ đổi điểm đặt điện áp ${so(ts.buoc, 0)} %. Ô Q settings dùng ở đợt sau.`}</p>
+        <p className="t-ghichu">{s.mvar ? `MVar control on: tủ giữ Q bằng Q đặt (${so(ts.qToc, 0)} MVAr/s). Gõ số vào ô Q settings hoặc ▲▼ đổi ${so(ts.qBuoc, 0)} MVAr mỗi lần.`
+          : s.mc901 ? `Đã hòa lưới: mỗi lần ▲▼ đổi điểm đặt ${so(ts.buocLuoi, 2)} % (Q đổi khoảng 5 MVAr), AVR giữ áp. Bật MVar control on để đặt Q.`
+          : `Chưa hòa lưới: mỗi lần ▲▼ đổi điểm đặt điện áp ${so(ts.buoc, 0)} %.`}</p>
         <div className="grid grid-cols-[auto_auto] justify-between gap-x-2 gap-y-1.5 pt-1">
           <DenLenh ten="PSS on/off" onClick={() => lam({ loai: "khoa", ten: "PSS on/off" })} khoa="PSS dùng ở đợt 4" />
           <DenVuong ten="Local mode" sang={d.local} />
@@ -116,9 +118,9 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
           <DenVuong ten="A-M Trf ready" sang={d.amTrf} />
           <DenVuong ten="AVR manual" sang={d.manual} />
           <DenVuong ten="Max setpoint" sang={d.maxSp} />
-          <DenLenh ten="COS-PHI ctrl on" onClick={() => lam({ loai: "khoa", ten: "COS-PHI ctrl on" })} khoa="Dùng ở đợt sau" />
+          <DenLenh ten="COS-PHI ctrl on" onClick={() => lam({ loai: "khoa", ten: "COS-PHI ctrl on" })} khoa="Không dùng ở Đồng Nai 4" />
           <DenVuong ten="Min setpoint" sang={d.minSp} />
-          <DenLenh ten="MVar control on" onClick={() => lam({ loai: "khoa", ten: "MVar control on" })} khoa="Dùng ở đợt sau" />
+          <DenLenh ten="MVar control on" sang={d.mvar} onClick={() => lam({ loai: "mvar" })} />
           <DenVuong ten="Channel1 on" sang={d.ch1} />
           <span />
           <DenVuong ten="Channel2 on" sang={d.ch2} />

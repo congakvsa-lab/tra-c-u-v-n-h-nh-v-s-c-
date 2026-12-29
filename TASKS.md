@@ -185,6 +185,6 @@
 
 ## GĐ33. Kích từ – đặt P và Q trực tiếp — đang làm
 - [x] Trị số: tốc độ giữ Q, dải Q đặt, bước Q; kiểm tra hợp lệ, test (F172)
-- [ ] Mô hình: P đặt gõ số; MVar control giữ Q, tự tắt; COS-PHI khóa (F168–F171)
-- [ ] Giao diện: ô P settings, ô Q settings gõ được, ô lệnh MVar control on; Biên soạn (F168, F169, F172)
-- [ ] Chạy thử C184–C188, build
+- [x] Mô hình: P đặt gõ số; MVar control giữ Q, tự tắt; COS-PHI khóa (F168–F171)
+- [x] Giao diện: ô P settings, ô Q settings gõ được, ô lệnh MVar control on; Biên soạn (F168, F169, F172)
+- [x] Chạy thử C184–C188, build
