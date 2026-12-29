@@ -158,12 +158,12 @@ function MayCat({ x, y, mo, ngang, onClick }: { x: number; y: number; mo: boolea
 function MuiTenDong({ d, dai, ie }: { d: string; dai: number; ie: number }) {
   if (ie < 5) return null
   const v = Math.round((15 + 55 * Math.min(1, ie / 1430)) / 10) * 10 // px/s, làm tròn để không giật
-  const n = Math.max(3, Math.round(dai / 34))
+  const n = Math.max(3, Math.round(dai / 48))
   const dur = dai / v
   return (
     <g pointerEvents="none">
       {Array.from({ length: n }, (_, i) => (
-        <path key={`${d}-${v}-${i}`} d="M-4,-3.5 L3,0 L-4,3.5" fill="none" stroke="#b91c1c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path key={`${d}-${v}-${i}`} d="M-2.8,-3.2 L1.6,0 L-2.8,3.2" fill="none" stroke="#991b1b" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" opacity="0.9">
           <animateMotion path={d} dur={`${dur.toFixed(2)}s`} begin={`${(-(i * dur) / n).toFixed(2)}s`} repeatCount="indefinite" rotate="auto" />
         </path>
       ))}
