@@ -1,6 +1,6 @@
 // GĐ30 – Mô phỏng hệ thống kích từ UNITROL 5000, đợt 1 (lên máy đến không tải).
 // BẢN XEM THỬ BỐ CỤC: số liệu đứng yên ở trạng thái không tải (lấy trong kichTuMau.ts), các nút chưa chạy.
-import { Pause, FastForward, RotateCcw, Play, Square, ChevronUp, ChevronDown, Info } from "lucide-react"
+import { Pause, FastForward, RotateCcw, ChevronUp, ChevronDown, Info } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -36,6 +36,17 @@ function Den({ ten, sang, mau = "bg-green-600" }: { ten: string; sang?: boolean;
   )
 }
 
+/** đèn kèm ô lệnh vuông bên cạnh như màn hình H1 OVERVIEW: bấm ô lệnh để ra lệnh từ xa */
+function DenLenh({ ten, sang, khoa }: { ten: string; sang?: boolean; khoa?: boolean }) {
+  return (
+    <div className="flex items-center gap-2 text-[13px]">
+      <span className={cn("size-3 shrink-0 rounded-[2px] border", sang ? "border-transparent bg-green-600" : "border-slate-300 bg-slate-100")} />
+      <button disabled={khoa} title={khoa ? "Dùng ở đợt 2" : `Lệnh ${ten}`} className="size-4 shrink-0 rounded-[3px] border border-slate-400 bg-gradient-to-b from-white to-slate-200 shadow-sm hover:border-[#1D5FBF] disabled:opacity-40" />
+      <span className={sang ? "text-(--chu)" : "text-(--chu-nhat)"}>{ten}</span>
+    </div>
+  )
+}
+
 function OSo({ ten, gt, dv }: { ten: string; gt: string; dv: string }) {
   return (
     <div className="flex items-center justify-between gap-2 rounded-md border border-(--khung-vien) bg-(--khung-nen) px-2.5 py-1 text-[13px]">
@@ -59,17 +70,14 @@ function MayTinhTrungTam() {
     <Khung ten="Máy tính trung tâm" phu="H1 OVERVIEW">
       <KhoiCon ten="H1 CONTROL">
         <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-          <Den ten="Standstill" sang={T.den.standstill} />
-          <Den ten="NO VOLT" sang={T.den.noVolt} />
+          <DenLenh ten="Alarm reset" />
+          <DenLenh ten="NO VOLT" sang={T.den.noVolt} />
           <Den ten="Start ready" sang={T.den.startReady} />
-          <Den ten="NO LOAD" sang={T.den.noLoad} />
-          <span />
-          <Den ten="GEN" sang={T.den.gen} />
+          <DenLenh ten="NO LOAD" sang={T.den.noLoad} />
+          <DenLenh ten="Standstill" sang={T.den.standstill} />
+          <DenLenh ten="GEN" sang={T.den.gen} khoa />
         </div>
-        <div className="flex gap-2 pt-1">
-          <Button size="sm" variant="outline" className="flex-1"><Play /> Start</Button>
-          <Button size="sm" variant="outline" className="flex-1"><Square /> Stop</Button>
-        </div>
+        <p className="t-ghichu">Bấm ô vuông cạnh đèn để ra lệnh: NO VOLT – lên tốc độ, chưa kích từ; NO LOAD – lên không tải có kích từ; Standstill – dừng máy.</p>
       </KhoiCon>
       <KhoiCon ten="GOVERNOR">
         <OSo ten="Unit speed" gt={so(T.tocDo)} dv="%" />
@@ -86,15 +94,15 @@ function MayTinhTrungTam() {
         </div>
         <p className="t-ghichu">Chưa hòa lưới: ▲▼ tăng/giảm điểm đặt điện áp. Ô Q settings dùng khi đã hòa lưới (đợt 2).</p>
         <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-1">
-          <Den ten="PSS on/off" sang={T.den.pss} />
+          <DenLenh ten="PSS on/off" sang={T.den.pss} khoa />
           <Den ten="Local mode" sang={T.den.local} />
-          <Den ten="AVR auto" sang={T.den.auto} />
+          <DenLenh ten="AVR auto" sang={T.den.auto} />
           <Den ten="A-M Trf ready" sang={T.den.amTrf} />
           <Den ten="AVR manual" sang={T.den.manual} />
           <Den ten="Max setpoint" sang={T.den.maxSp} />
-          <Den ten="COS-PHI ctrl on" sang={T.den.cosPhi} />
+          <DenLenh ten="COS-PHI ctrl on" sang={T.den.cosPhi} khoa />
           <Den ten="Min setpoint" sang={T.den.minSp} />
-          <Den ten="MVar control on" sang={T.den.mvar} />
+          <DenLenh ten="MVar control on" sang={T.den.mvar} khoa />
           <Den ten="Channel1 on" sang={T.den.ch1} />
           <span />
           <Den ten="Channel2 on" sang={T.den.ch2} />
@@ -102,11 +110,6 @@ function MayTinhTrungTam() {
         <div className="grid grid-cols-2 gap-2 pt-1">
           <OSo ten="Ur" gt={so(T.ue, 0)} dv="V" />
           <OSo ten="Ir" gt={so(T.ie, 0)} dv="A" />
-        </div>
-        <div className="grid grid-cols-2 gap-1.5 pt-1">
-          {["FCB ON", "FCB OFF", "EXC ON", "EXC OFF", "AUTO", "MANUAL", "Channel 1", "Channel 2"].map((t) => (
-            <Button key={t} size="sm" variant="outline" className="h-8 text-[12px]">{t}</Button>
-          ))}
         </div>
       </KhoiCon>
     </Khung>
@@ -150,6 +153,7 @@ function SoDoMach() {
       <rect x="250" y="180" width="20" height="20" fill={T.fcb ? DO : "#fff"} stroke={T.fcb ? DO : "#16a34a"} strokeWidth="2" />
       <text x="260" y="174" textAnchor="middle" className="fill-(--chu) text-[13px] font-semibold">FCB</text>
       <text x="260" y="214" textAnchor="middle" className="fill-(--chu-nhat) text-[11px]">Q02</text>
+      <text x="260" y="228" textAnchor="middle" className="fill-[#1D5FBF] text-[10px]">bấm để đóng/cắt từ xa</text>
       <line x1="270" y1="190" x2="400" y2="190" stroke={cRotor} strokeWidth="2" />
       {/* crowbar F02 */}
       <line x1="340" y1="190" x2="340" y2="222" stroke={XAM} strokeWidth="1.6" />
