@@ -11,10 +11,12 @@ type Lam = (t: ThaoTac) => void
 
 // tên ngắn cho ô chọn (nhật ký vẫn ghi tên đầy đủ)
 const NGAN: Record<LoaiSK, string> = {
-  sut: "Sụt áp lưới 60 % – 30 s", cao: "Áp lưới 250 kV – 60 s", tan: "Tần số thấp (không tải)",
-  xung: "Xung áp +5 %/100 ms", buoc: "Bước áp ±3 %", thoang: "Sự cố lưới thoáng qua",
-  kenh1: "Hỏng kênh 1 (lỗi 120)", cau1: "Hỏng một cầu chỉnh lưu", cau2: "Hỏng nốt cầu 2 (lỗi 43)", apCao40: "Áp lưới 280 kV – 40 cắt 901", loi106: "Lỗi nặng kích từ (lỗi 106)",
-  nm78: "Ngắn mạch gần cắt chậm – 78 cắt 901",
+  sut: "Sụt áp lưới 60 % – 30 s (thử giới hạn quá kích từ)", cao: "Áp lưới 250 kV – 60 s (thử giới hạn thiếu kích từ)",
+  tan: "Tần số thấp (không tải) (thử giới hạn V/Hz)",
+  xung: "Xung áp +5 %/100 ms (thử PSS)", buoc: "Bước áp ±3 % (thử PSS)", thoang: "Sự cố lưới thoáng qua (thử PSS)",
+  kenh1: "Hỏng kênh 1 (lỗi 120) (thử chuyển kênh)", cau1: "Hỏng một cầu chỉnh lưu (thử dự phòng cầu)",
+  cau2: "Hỏng nốt cầu 2 (lỗi 43) (thử TRIP)", apCao40: "Áp lưới 280 kV – 40 cắt 901 (thử bảo vệ 40)",
+  loi106: "Lỗi nặng kích từ (lỗi 106) (thử TRIP)", nm78: "Ngắn mạch gần cắt chậm – 78 cắt 901 (thử dập từ)",
 }
 
 export function SuKien({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
