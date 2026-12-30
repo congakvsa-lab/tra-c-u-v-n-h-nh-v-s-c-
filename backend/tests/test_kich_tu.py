@@ -57,6 +57,9 @@ def test_sua_bao_loi(client, bs):
         (("pssKs1", 100), "KS1"),
         (("pssUMin", 120), "Dải điện áp PSS"),
         (("hQt", 0.5), "quán tính"),
+        (("scTocMax", 100), "Tốc độ vọt"),
+        (("scTocVe", 0), "kéo tốc độ"),
+        (("bv40Tre", 20), "bảo vệ 40"),
         (("skSut", 100), "sự cố lưới thoáng qua"),
     ]:
         d = dict(goc)
@@ -115,3 +118,13 @@ def test_tri_so_pss_gd34(client, bs):
     assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
     assert client.get("/api/kich-tu/tri-so").json()["pssKs1"] == 0.0
     assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["pssKs1"] == 14.0
+
+
+def test_tri_so_su_co_gd35(client, bs):
+    """GĐ35: trị số sự cố (C200), sửa và khôi phục được."""
+    d = client.get("/api/kich-tu/tri-so").json()
+    assert (d["scTocMax"], d["scTocVe"], d["bv40Tre"]) == (150.7, 30, 0.5)
+    d["scTocMax"] = 130
+    assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
+    assert client.get("/api/kich-tu/tri-so").json()["scTocMax"] == 130.0
+    assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["scTocMax"] == 150.7

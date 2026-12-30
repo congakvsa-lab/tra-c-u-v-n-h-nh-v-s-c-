@@ -1652,6 +1652,9 @@ class TriSoKichTuIn(BaseModel):
     pssGh: float = 5.0
     hQt: float = 3.3
     skSut: float = 60.0
+    scTocMax: float = 150.7
+    scTocVe: float = 30.0
+    bv40Tre: float = 0.5
     nguon: str = ""
 
 

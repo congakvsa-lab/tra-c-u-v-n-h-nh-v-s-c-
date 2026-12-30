@@ -83,6 +83,10 @@ MAC_DINH = {
     "pssGh": 5.0,     # 2023/2024 PSS UST MAX/MIN, %
     "hQt": 3.3,       # s, hằng số quán tính (tính ngược từ dao động 1,6 Hz năm 2020)
     "skSut": 60.0,    # %, áp lưới còn lại khi sự cố lưới thoáng qua 100 ms
+    # GĐ35 – sự cố (người dùng xác nhận 30/12/2026)
+    "scTocMax": 150.7,  # %, tốc độ vọt tối đa khi cắt 901 ở 170 MW (thử sa thải thật)
+    "scTocVe": 30.0,    # s, bộ điều tốc kéo tốc độ về 100 %
+    "bv40Tre": 0.5,     # s, trễ bảo vệ 40
     "nguon": "Biên bản thí nghiệm hở mạch / ngắn mạch H1 3/2012; phụ lục 1 báo cáo thử nghiệm kích từ 12/2020 "
              "(SOFTSTART RAMP 8 s, REF UMAX fNOM 105 %, RAMP TIME REF 60 s); hướng dẫn vận hành HD-QT-VH4-04-06; "
              "T'd0 6 s tính từ thử bước −5 % năm 2020; bộ giới hạn theo sổ so sánh setting hệ thống kích từ ĐN4 (2025)",
@@ -90,7 +94,7 @@ MAC_DINH = {
 
 SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
       "sDm", "pMax", "iDm", "ieDm", "xd", "xq", "xe", "heSoIe", "uLuoiChuan", "hoaGoc", "hoaDf", "hoaDu", "tDongMC",
-      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre", "qToc", "qMin", "qMax", "qBuoc", "pssKs1", "pssPMin", "pssUMin", "pssUMax", "pssTOn", "pssGh", "hQt", "skSut")
+      "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre", "qToc", "qMin", "qMax", "qBuoc", "pssKs1", "pssPMin", "pssUMin", "pssUMax", "pssTOn", "pssGh", "hQt", "skSut", "scTocMax", "scTocVe", "bv40Tre")
 
 
 def doc(db: Session) -> dict:
@@ -239,6 +243,12 @@ def kiem_tra_gioi_han(gt: dict) -> str | None:
         return "Hằng số quán tính H ghi bằng giây, từ 1 đến 15, ví dụ 3,3"
     if not 0 <= gt["skSut"] < 100:
         return "Mức áp lưới còn lại khi sự cố lưới thoáng qua ghi theo %, từ 0 đến dưới 100, ví dụ 60"
+    if not 100 < gt["scTocMax"] <= 200:
+        return "Tốc độ vọt tối đa khi cắt 901 ghi theo %, trên 100 đến 200, ví dụ 150,7"
+    if not 1 <= gt["scTocVe"] <= 300:
+        return "Thời gian bộ điều tốc kéo tốc độ về 100 % ghi bằng giây, từ 1 đến 300, ví dụ 30"
+    if not 0 <= gt["bv40Tre"] <= 10:
+        return "Trễ bảo vệ 40 ghi bằng giây, từ 0 đến 10, ví dụ 0,5"
     return None
 
 
