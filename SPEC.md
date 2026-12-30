@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -309,6 +309,7 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
 - F181a. **Tốc độ khi 901 bị cắt lúc đang phát** (lỗi 43, mất kích từ): tốc độ vọt lên rồi bộ điều tốc kéo về 100 % (mất kích từ) hoặc giảm về 0 (lỗi 43, dừng máy). Mức vọt tối đa lấy theo thử sa thải thật **150,7 %**, tính tỉ lệ theo P lúc cắt (160 MW → khoảng 148 %).
 - F182. **Thẻ "Xử lý sự cố"** (khung dưới bên phải có hai thẻ: Bộ giới hạn | Xử lý sự cố): tên sự cố, mã lỗi, danh sách các bước; bước làm đúng tích xanh, thao tác sai ghi đỏ kèm lý do (ví dụ "GEN lại ngay sau mất kích từ", "chuyển về kênh 1 khi lỗi còn – lỗi 107", "tách lưới / dừng máy không cần"). Chỉ chấm đúng / sai từng bước (người dùng chọn), không tính thời gian. Bước "kiểm tra" / "xác nhận" có nút "Đã kiểm tra" để học viên tự xác nhận; có nút "Đã sửa xong" (giả lập thợ sửa) cho hỏng kênh và hỏng cầu.
 - F183. **Biên soạn → Kích từ** thêm nhóm "**Sự cố (đợt 5)**": tốc độ vọt tối đa khi cắt 901 ở 170 MW (%), thời gian bộ điều tốc kéo về 100 % (s), trễ bảo vệ 40 (s).
+- F184. **Dòng từng cầu chỉnh lưu** (người dùng chọn 30/12/2026): sơ đồ mạch kích từ vẽ **hai cầu song song** (cầu 1, cầu 2), mỗi cầu ghi dòng của nó; bình thường hai cầu chia đều (mỗi cầu một nửa dòng kích từ); hỏng cầu 1 thì cầu 1 có dấu X đỏ, 0 A, cầu 2 gánh toàn bộ; lỗi 43 cả hai cầu X đỏ. Đồ thị diễn biến (ô giữa, cùng chỗ dòng kích từ) thêm hai đường **Dòng cầu 1**, **Dòng cầu 2**, chỉ hiện khi trong khoảng thời gian đang xem có lúc hai cầu không chia đều (để đồ thị không đông khi bình thường). Tổng dòng kích từ và áp kích từ không giật (không thêm giật giả định).
 
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
@@ -740,6 +741,7 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C198. (GĐ35) 160 MW, một cầu đang hỏng: sự kiện "Hỏng nốt cầu thứ hai (lỗi 43)" → lỗi 43, cắt 901, FCB mở, dừng máy; tốc độ vọt khoảng 148 % rồi giảm về 0; đèn Standstill nhấp nháy rồi sáng đứng; thẻ có 3 bước, đủ khi tổ máy đứng yên; bấm GEN trong lúc này → ghi thao tác sai.
 - [ ] C199. (GĐ35) 160 MW: sự kiện "Mất kích từ (FCB nhảy)" → FCB mở, sơ đồ thấy dòng xả qua F02/R02, Q về âm, điểm P–Q ra ngoài đường ổn định, nhật ký ghi bảo vệ 40 tác động và cắt 901 (thời gian ghi trong bảng kết quả); tốc độ vọt rồi về 100 %; bấm Alarm reset → Đã kiểm tra → NO VOLT → đủ 3 bước xanh; làm lại và bấm GEN hoặc Standstill → ghi thao tác sai.
 - [ ] C200. (GĐ35) Biên soạn → Kích từ: nhóm Sự cố (đợt 5) hiện tốc độ vọt 150,7 %, thời gian kéo về 30 s, trễ bảo vệ 40 0,5 s; sửa tốc độ vọt thành 130 % rồi lưu → làm lại C199 thấy tốc độ chỉ vọt khoảng 128 %; khôi phục giá trị gốc được.
+- [ ] C201. (GĐ35) 160 MW: sơ đồ ghi cầu 1 khoảng 524 A, cầu 2 khoảng 524 A. Sự kiện "Hỏng một cầu chỉnh lưu" → cầu 1 X đỏ 0 A, cầu 2 khoảng 1048 A, tổng dòng kích từ không đổi; đồ thị diễn biến hiện hai đường Dòng cầu 1 / Dòng cầu 2 tách nhau đúng lúc sự cố. Đã sửa xong + Reset LCP → hai cầu lại khoảng 524 A, hai đường nhập lại.
 - [x] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự về khoảng 97,8 % (15,40 kV); sau khi đóng Q ≈ 0 MVAr (nếu giữ 100 % thì sau hòa Q khoảng 24 MVAr).
 - [x] C169. (GĐ31) Đã hòa, 230 kV: P settings ▲ đến 170 MW → P tăng dần 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q màu xanh.
 - [x] C170. (GĐ31) Ở 170 MW, 230 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 101,35 %) → Q tăng mỗi lần khoảng 5 MVAr, lên khoảng 28 MVAr, Ie khoảng 1150 A; về 100 % rồi kéo áp lưới lên 235 kV → Q khoảng −11 MVAr (nhận Q), Ie khoảng 990 A.
@@ -892,8 +894,8 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Hoàn thành khi: C189, C190, C191, C192, C193, C194
 
 ### GĐ35. Kích từ – đợt 5: sự cố (Đồng Nai 4)
-- Chức năng: F178, F179, F180, F181, F181a, F182, F183
-- Hoàn thành khi: C195, C196, C197, C198, C199, C200
+- Chức năng: F178, F179, F180, F181, F181a, F182, F183, F184
+- Hoàn thành khi: C195, C196, C197, C198, C199, C200, C201
 
 ## Để sau
 - (GĐ31) Hòa lưới bằng tay. (GĐ33) Giữ cos φ (COS-PHI ctrl on) – ca trực không dùng. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: (GĐ34) PSS: đổi KS1 bằng thanh kéo trên trang; bộ lọc đầy đủ PSS2A (T1–T11, TW1–TW4, N, M) và APSS (2025–2029) – đợt 4 làm dạng giản lược (KS1 quy ra độ tắt dao động); dao động liên khu vực tần số thấp; thay đổi P nhanh gây dao động. (GĐ35) Sự cố: mất TU làm tình huống riêng (lỗi 120 đang dùng làm nguyên nhân hỏng kênh 1); sa thải tải; chạm đất rotor; các lỗi 35, 106, 127; giới hạn thời gian và kết luận đạt / chưa đạt khi chấm.
