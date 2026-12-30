@@ -570,12 +570,12 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
             ))}
             {k === 0 ? (
               <>
-                {truc([0, 50, 100], 0, 130, "trai", "#64748b")}
+                {truc([0, 50, 100, 150], 0, 150, "trai", "#64748b")}
                 {/* trục phải kV: 230 kV ngang hàng 100 % */}
-                {truc([0, 140, 230, 280], 0, 2.99 * 100, "phai", M_UL)}
-                <path d={duong("toc", 0, 130)} fill="none" stroke="#64748b" strokeWidth="1.6" />
-                <path d={duong("ul", 0, 299)} fill="none" stroke={M_UL} strokeWidth="1.8" strokeDasharray="5 3" />
-                <path d={duong("u", 0, 130)} fill="none" stroke="#1D5FBF" strokeWidth="2" />
+                {truc([0, 140, 230, 280], 0, 345, "phai", M_UL)}
+                <path d={duong("toc", 0, 150)} fill="none" stroke="#64748b" strokeWidth="1.6" />
+                <path d={duong("ul", 0, 345)} fill="none" stroke={M_UL} strokeWidth="1.8" strokeDasharray="5 3" />
+                <path d={duong("u", 0, 150)} fill="none" stroke="#1D5FBF" strokeWidth="2" />
               </>
             ) : k === 2 ? (
               <>
