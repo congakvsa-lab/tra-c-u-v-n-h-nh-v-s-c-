@@ -317,10 +317,11 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <rect x="458" y="262" width="56" height="62" rx="3" fill="#fff" stroke={cF02} strokeWidth="1.4" />
       <text x="492" y="257" className={chu}>F02</text>
       <g stroke={cF02} strokeWidth="1.4" fill="none">
-        <line x1="486" y1="262" x2="486" y2="274" />
-        <line x1="474" y1="274" x2="500" y2="274" />
-        <line x1="474" y1="306" x2="500" y2="306" />
-        <line x1="486" y1="306" x2="486" y2="324" />
+        {/* thanh nối khít đầu hai thyristor (thyristor dài từ y 279 đến 301) */}
+        <line x1="486" y1="262" x2="486" y2="279" />
+        <line x1="474" y1="279" x2="500" y2="279" />
+        <line x1="474" y1="301" x2="500" y2="301" />
+        <line x1="486" y1="301" x2="486" y2="324" />
       </g>
       {thyr(474, 290, cF02)}
       <g transform="rotate(180 500 290)">{thyr(500, 290, cF02)}</g>
