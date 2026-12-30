@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 ---
 # Tra cứu xử lý sự cố tổ máy
 
