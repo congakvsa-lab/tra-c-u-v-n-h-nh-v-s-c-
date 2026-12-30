@@ -120,7 +120,7 @@ export const TEN_GH: Record<GhKey, string> = {
 }
 const SK_SUT = 0.6, SK_SUT_T = 30, SK_CAO = 250, SK_CAO_T = 60, SK_TAN = 10, SK_TAN_GIU = 30 // sự kiện (F165)
 const MUC_S_TRAN = 3.32 // mức giới hạn stator khi chưa đủ nhiệt (332 %, theo 1405)
-export type Mau = { t: number; toc: number; u: number; ie: number; ue: number; p: number; q: number; c1: number; c2: number } // c1, c2: dòng cầu 1, cầu 2 (A)
+export type Mau = { t: number; toc: number; u: number; ie: number; ue: number; p: number; q: number; c1: number; c2: number; ul: number } // c1, c2: dòng cầu 1, cầu 2 (A); ul: điện áp lưới (kV)
 export type TinhHuong = "bt" | "mt"
 
 export type TrangThaiKT = {
@@ -346,7 +346,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     pssBat: true, pssTd: false, pssT: 0, pssKhoaT: 0, pssLyDo: "", pssRa: 0, dao: null, daoTruoc: null,
     hongK1: false, cauHong: 0, daSua: false, baoDong: null, sc: null, vot: null, mkt: null, t40: 0, mat106: false,
     nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: nguồn mồi từ Q13 đang mở" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
-    mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0, c1: 0, c2: 0 }],
+    mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0, c1: 0, c2: 0, ul: ts.uLuoiChuan }],
   }
 }
 
@@ -1374,7 +1374,7 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   // ghi mẫu đồ thị mỗi 0,25 s
   if (Math.floor(s.t * 4) !== Math.floor(t0 * 4)) {
     const [c1, c2] = dongCau(s)
-    s.mau.push({ t: s.t, toc: s.toc, u: s.u, ie: s.ie, ue: s.ue, p: s.pe, q: s.q, c1, c2 })
+    s.mau.push({ t: s.t, toc: s.toc, u: s.u, ie: s.ie, ue: s.ue, p: s.pe, q: s.q, c1, c2, ul: apHL(s) })
     if (s.mau.length > 4 * 600) s.mau.splice(0, s.mau.length - 4 * 600)
   }
 }

@@ -22,7 +22,7 @@ const TEN_KHUNG = "t-the text-(--khung-chu)"
 const DO = "#dc2626"
 // màu đồ thị Diễn biến: đỏ sẫm cho dòng kích từ (đỏ tươi để cho "có điện" và cảnh báo), nâu ô liu cho áp kích từ (cam để cho sự kiện / giới hạn)
 const M_IE = "#991b1b", M_UE = "#0891b2", M_P = "#15803d"
-const M_C1 = "#4f46e5", M_C2 = "#be185d" // dòng cầu 1, cầu 2 (F184)
+const M_UL = "#172554", M_C1 = "#4f46e5", M_C2 = "#be185d" // dòng cầu 1, cầu 2 (F184)
 const XAM = "#94a3b8"
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
 type Den = ReturnType<typeof den>
@@ -514,8 +514,8 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const x = (t: number) => L + ((t - t0) / (tMax - t0)) * (W - L - R)
   const ds = s.mau.filter((p) => p.t >= t0)
   const h = H - TP - B
-  const duong = (k: "toc" | "u" | "ie" | "ue" | "p" | "q" | "c1" | "c2", min: number, max: number) =>
-    ds.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${(TP + (1 - (Math.min(max, Math.max(min, p[k])) - min) / (max - min)) * h).toFixed(1)}`).join(" ")
+  const duong = (k: "toc" | "u" | "ie" | "ue" | "p" | "q" | "c1" | "c2" | "ul", min: number, max: number) =>
+    ds.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${(TP + (1 - (Math.min(max, Math.max(min, (p[k] ?? 230))) - min) / (max - min)) * h).toFixed(1)}`).join(" ")
   const truc = (nhan: number[], min: number, max: number, ben: "trai" | "phai", mau: string) =>
     nhan.map((v) => (
       <text key={ben + v} x={ben === "trai" ? L - 5 : W - R + 5} y={TP + (1 - (v - min) / (max - min)) * h + 4} textAnchor={ben === "trai" ? "end" : "start"} className="text-[10px]" fill={mau}>{v}</text>
@@ -539,8 +539,8 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   return (
     <div className="space-y-1 p-3">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
-        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], ["Dòng kích từ (A)", M_IE], ["Áp kích từ (V)", M_UE], ...(coCau ? [["Dòng cầu 1 (A)", M_C1], ["Dòng cầu 2 (A)", M_C2]] : []), ...(coLuoi ? [["P (MW)", M_P], ["Q (MVAr)", "#7c3aed"]] : [])].map(([t, m]) => (
-          <span key={t} className="flex items-center gap-1.5"><span className="h-0.5 w-4" style={{ background: m }} />{t}</span>
+        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], [`Điện áp lưới (kV) ${so(apHL(s), 0)}`, M_UL, "dut"], ["Dòng kích từ (A)", M_IE], ["Áp kích từ (V)", M_UE], ...(coCau ? [["Dòng cầu 1 (A)", M_C1], ["Dòng cầu 2 (A)", M_C2]] : []), ...(coLuoi ? [["P (MW)", M_P], ["Q (MVAr)", "#7c3aed"]] : [])].map(([t, m, dut]) => (
+          <span key={t} className="flex items-center gap-1.5"><span className="h-0 w-4 border-t-2" style={{ borderColor: m, borderStyle: dut ? "dashed" : "solid" }} />{t}</span>
         ))}
       </div>
       <div className="grid gap-x-6 @min-[900px]:grid-cols-2">
@@ -570,9 +570,12 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
             ))}
             {k === 0 ? (
               <>
-                {truc([0, 60, 120], 0, 120, "trai", "#64748b")}
-                <path d={duong("toc", 0, 120)} fill="none" stroke="#64748b" strokeWidth="1.6" />
-                <path d={duong("u", 0, 120)} fill="none" stroke="#1D5FBF" strokeWidth="2" />
+                {truc([0, 50, 100], 0, 130, "trai", "#64748b")}
+                {/* trục phải kV: 230 kV ngang hàng 100 % */}
+                {truc([0, 140, 230, 280], 0, 2.99 * 100, "phai", M_UL)}
+                <path d={duong("toc", 0, 130)} fill="none" stroke="#64748b" strokeWidth="1.6" />
+                <path d={duong("ul", 0, 299)} fill="none" stroke={M_UL} strokeWidth="1.8" strokeDasharray="5 3" />
+                <path d={duong("u", 0, 130)} fill="none" stroke="#1D5FBF" strokeWidth="2" />
               </>
             ) : k === 2 ? (
               <>
