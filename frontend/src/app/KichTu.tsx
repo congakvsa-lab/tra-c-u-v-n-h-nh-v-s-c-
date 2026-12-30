@@ -8,7 +8,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  MAC_DINH_KT, TEN_LOI, apHL, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
+  MAC_DINH_KT, TEN_LOI, apHL, chay, den, dongCau, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, OGo, PSettings } from "./KichTuLuoi"
@@ -22,6 +22,7 @@ const TEN_KHUNG = "t-the text-(--khung-chu)"
 const DO = "#dc2626"
 // màu đồ thị Diễn biến: đỏ sẫm cho dòng kích từ (đỏ tươi để cho "có điện" và cảnh báo), nâu ô liu cho áp kích từ (cam để cho sự kiện / giới hạn)
 const M_IE = "#991b1b", M_UE = "#854d0e", M_P = "#15803d"
+const M_C1 = "#0e7490", M_C2 = "#be185d" // dòng cầu 1, cầu 2 (F184)
 const XAM = "#94a3b8"
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
 type Den = ReturnType<typeof den>
@@ -246,9 +247,20 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <circle cx="130" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
       <line x1="142" y1="232" x2="182" y2="232" stroke={cAC} strokeWidth="2" />
       {/* cầu chỉnh lưu +EG.1 */}
+      {/* hai cầu song song (F184): cầu 1 trên, cầu 2 dưới; cầu hỏng gạch chéo đỏ */}
       <rect x="182" y="194" width="84" height="76" rx="3" fill="#fff" stroke={tuNuoi ? DO : XAM} strokeWidth="1.6" />
-      {[200, 224, 248].map((x) => [thyr(x, 214, tuNuoi ? DO : XAM), thyr(x, 250, tuNuoi ? DO : XAM)])}
+      <line x1="182" x2="266" y1="232" y2="232" stroke="#cbd5e1" strokeDasharray="3 2" />
+      {[200, 224, 248].map((x) => [thyr(x, 213, tuNuoi && s.cauHong < 1 ? DO : XAM), thyr(x, 251, tuNuoi && s.cauHong < 2 ? DO : XAM)])}
+      {[s.cauHong >= 1 && 213, s.cauHong >= 2 && 251].map((y) => y && (
+        <g key={y} stroke={DO} strokeWidth="2.2"><line x1="190" y1={y - 13} x2="258" y2={y + 13} /><line x1="258" y1={y - 13} x2="190" y2={y + 13} /></g>))}
+      <text x="176" y="217" textAnchor="end" className="fill-(--chu-nhat) text-[11px]">1</text>
+      <text x="176" y="255" textAnchor="end" className="fill-(--chu-nhat) text-[11px]">2</text>
       <text x="224" y="188" textAnchor="middle" className={chu}>+EG.1</text>
+      {(() => { const [c1, c2] = dongCau(s); return (
+        <text x="224" y="290" textAnchor="middle" className="fill-(--chu-phu) text-[12px]">
+          Cầu 1 <tspan className={cn("font-mono font-semibold", s.cauHong >= 1 ? "fill-red-700" : "fill-(--chu)")}>{so(c1, 0)} A</tspan>
+          {"  ·  "}Cầu 2 <tspan className={cn("font-mono font-semibold", s.cauHong >= 2 ? "fill-red-700" : "fill-(--chu)")}>{so(c2, 0)} A</tspan>
+        </text>) })()}
       <line x1="266" y1="232" x2="416" y2="232" stroke={cCau} strokeWidth="2" />
       <line x1="266" y1="258" x2="417" y2="258" stroke={cCau} strokeWidth="2" />
       <text x="272" y="226" className="fill-(--chu) text-[13px] font-bold">+</text>
@@ -501,7 +513,7 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const x = (t: number) => L + ((t - t0) / (tMax - t0)) * (W - L - R)
   const ds = s.mau.filter((p) => p.t >= t0)
   const h = H - TP - B
-  const duong = (k: "toc" | "u" | "ie" | "ue" | "p" | "q", min: number, max: number) =>
+  const duong = (k: "toc" | "u" | "ie" | "ue" | "p" | "q" | "c1" | "c2", min: number, max: number) =>
     ds.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${(TP + (1 - (Math.min(max, Math.max(min, p[k])) - min) / (max - min)) * h).toFixed(1)}`).join(" ")
   const truc = (nhan: number[], min: number, max: number, ben: "trai" | "phai", mau: string) =>
     nhan.map((v) => (
@@ -521,10 +533,12 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const coLuoi = s.mau.some((m) => m.t >= t0 && (m.p > 0.01 || Math.abs(m.q) > 0.01)) || s.mc901
   const ieMax = coLuoi ? (ds.some((m) => m.ie > 1900) || s.suKien?.loai === "sut" ? 3000 : 2000) : 1000
   const yIe = (a: number) => TP + (1 - a / ieMax) * h
+  // hai cầu không chia đều trong khoảng đang xem thì hiện thêm dòng từng cầu (F184)
+  const coCau = ds.some((m) => Math.abs((m.c1 ?? 0) - (m.c2 ?? 0)) > 1)
   return (
     <div className="space-y-1 p-3">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
-        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], ["Dòng kích từ (A)", M_IE], ["Áp kích từ (V)", M_UE], ...(coLuoi ? [["P (MW)", M_P], ["Q (MVAr)", "#7c3aed"]] : [])].map(([t, m]) => (
+        {[["Tốc độ (%)", "#64748b"], ["Điện áp đầu cực (%)", "#1D5FBF"], ["Dòng kích từ (A)", M_IE], ["Áp kích từ (V)", M_UE], ...(coCau ? [["Dòng cầu 1 (A)", M_C1], ["Dòng cầu 2 (A)", M_C2]] : []), ...(coLuoi ? [["P (MW)", M_P], ["Q (MVAr)", "#7c3aed"]] : [])].map(([t, m]) => (
           <span key={t} className="flex items-center gap-1.5"><span className="h-0.5 w-4" style={{ background: m }} />{t}</span>
         ))}
       </div>
@@ -575,6 +589,8 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
                     <text x={L - 5} y={yIe(a) + 3} textAnchor="end" className="text-[8.5px] font-semibold" fill={M_IE}>{so(a, 0)}</text></g>) })}
                 {truc([-500, 0, 500], -500, 500, "phai", M_UE)}
                 <path d={duong("ie", 0, ieMax)} fill="none" stroke={M_IE} strokeWidth="2" />
+                {coCau && <path d={duong("c1", 0, ieMax)} fill="none" stroke={M_C1} strokeWidth="1.6" strokeDasharray="5 3" />}
+                {coCau && <path d={duong("c2", 0, ieMax)} fill="none" stroke={M_C2} strokeWidth="1.6" strokeDasharray="5 3" />}
                 <path d={duong("ue", -500, 500)} fill="none" stroke={M_UE} strokeWidth="1.6" />
               </>
             )}

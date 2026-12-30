@@ -200,4 +200,4 @@
 - [x] Mô hình: hỏng kênh 1 (120/107), hỏng cầu (1 cầu / lỗi 43), mất kích từ + bảo vệ 40, tốc độ khi cắt 901, chấm các bước (F178–F181a)
 - [x] Giao diện: bốn sự cố trong ô Sự kiện, thẻ Xử lý sự cố, nút Đã kiểm tra / Đã sửa xong, Biên soạn nhóm Sự cố (F178, F182, F183)
 - [x] Chạy thử C195–C200, build
-- [ ] Dòng từng cầu chỉnh lưu: sơ đồ hai cầu ghi dòng, hai đường Dòng cầu 1 / 2 trên đồ thị (F184, C201)
+- [x] Dòng từng cầu chỉnh lưu: sơ đồ hai cầu ghi dòng, hai đường Dòng cầu 1 / 2 trên đồ thị (F184, C201)

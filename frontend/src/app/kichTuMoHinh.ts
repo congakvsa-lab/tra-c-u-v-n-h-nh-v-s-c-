@@ -115,7 +115,7 @@ export const TEN_GH: Record<GhKey, string> = {
 }
 const SK_SUT = 0.6, SK_SUT_T = 30, SK_CAO = 250, SK_CAO_T = 60, SK_TAN = 10, SK_TAN_GIU = 30 // sự kiện (F165)
 const MUC_S_TRAN = 3.32 // mức giới hạn stator khi chưa đủ nhiệt (332 %, theo 1405)
-export type Mau = { t: number; toc: number; u: number; ie: number; ue: number; p: number; q: number }
+export type Mau = { t: number; toc: number; u: number; ie: number; ue: number; p: number; q: number; c1: number; c2: number } // c1, c2: dòng cầu 1, cầu 2 (A)
 export type TinhHuong = "bt" | "mt"
 
 export type TrangThaiKT = {
@@ -339,7 +339,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     pssBat: true, pssTd: false, pssT: 0, pssKhoaT: 0, pssLyDo: "", pssRa: 0, dao: null, daoTruoc: null,
     hongK1: false, cauHong: 0, daSua: false, baoDong: null, sc: null, vot: null, mkt: null,
     nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: nguồn mồi từ Q13 đang mở" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
-    mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0 }],
+    mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0, c1: 0, c2: 0 }],
   }
 }
 
@@ -469,6 +469,11 @@ function catMay901(s: TrangThaiKT, ts: TriSoKT, nd: string) {
   s.vot = a > 0.05 ? { t0: s.t, a } : null
   s.mc901 = false; s.p = 0; s.pDat = 0; s.q = 0; s.iMF = 0; s.goc = 0; s.tach = null; s.mvar = false; s.mkt = null
   if (s.canhBao.length) s.canhBao = []
+}
+/** dòng qua cầu 1, cầu 2 (A) – hai cầu song song chia đều; hỏng cầu 1 thì cầu 2 gánh hết (F184) */
+export function dongCau(s: TrangThaiKT): [number, number] {
+  if (!s.excOn || s.dangMoiTu || s.xaF02 || s.ie < 0.5 || s.cauHong >= 2) return [0, 0]
+  return s.cauHong === 1 ? [0, s.ie] : [s.ie / 2, s.ie / 2]
 }
 /** % tốc độ vọt thêm ở thời điểm hiện tại */
 function tocVot(s: TrangThaiKT, ts: TriSoKT) {
@@ -1332,7 +1337,8 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   if (!s.mc901) s.u = Math.max(apTheoDong(ts, s.ie), ts.uDu) * s.toc / 100
   // ghi mẫu đồ thị mỗi 0,25 s
   if (Math.floor(s.t * 4) !== Math.floor(t0 * 4)) {
-    s.mau.push({ t: s.t, toc: s.toc, u: s.u, ie: s.ie, ue: s.ue, p: s.pe, q: s.q })
+    const [c1, c2] = dongCau(s)
+    s.mau.push({ t: s.t, toc: s.toc, u: s.u, ie: s.ie, ue: s.ue, p: s.pe, q: s.q, c1, c2 })
     if (s.mau.length > 4 * 600) s.mau.splice(0, s.mau.length - 4 * 600)
   }
 }
