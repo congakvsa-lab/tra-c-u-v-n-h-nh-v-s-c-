@@ -14,6 +14,7 @@ const NGAN: Record<LoaiSK, string> = {
   sut: "Sụt áp lưới 60 % – 30 s", cao: "Áp lưới 250 kV – 60 s", tan: "Tần số thấp (không tải)",
   xung: "Xung áp +5 %/100 ms", buoc: "Bước áp ±3 %", thoang: "Sự cố lưới thoáng qua",
   kenh1: "Hỏng kênh 1 (lỗi 120)", cau1: "Hỏng một cầu chỉnh lưu", cau2: "Hỏng nốt cầu 2 (lỗi 43)", apCao40: "Áp lưới 280 kV – 40 cắt 901", loi106: "Lỗi nặng kích từ (lỗi 106)",
+  nm78: "Ngắn mạch gần cắt chậm – 78 cắt 901",
 }
 
 export function SuKien({ s, lam }: { s: TrangThaiKT; lam: Lam }) {

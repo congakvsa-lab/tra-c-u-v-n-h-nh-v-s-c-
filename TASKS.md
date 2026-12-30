@@ -202,4 +202,4 @@
 - [x] Chạy thử C195–C200, build
 - [x] Dòng từng cầu chỉnh lưu: sơ đồ hai cầu ghi dòng, hai đường Dòng cầu 1 / 2 trên đồ thị (F184, C201)
 - [x] Thay Mất kích từ (FCB nhảy) bằng Áp lưới vọt cao – 40 cắt 901 (về không tải còn kích từ) và Lỗi nặng kích từ 106 (cắt 901 + FCB + dừng) (F181, F181b, C199, C202)
-- [ ] Ngắn mạch gần cắt chậm: trượt cực, F02 dẫn hai chiều (ngưỡng ±1000 V), bảo vệ 78 cắt 901, chấm 3 bước (F185, C203)
+- [x] Ngắn mạch gần cắt chậm: trượt cực, F02 dẫn hai chiều (ngưỡng ±1000 V), bảo vệ 78 cắt 901, chấm 3 bước (F185, C203)

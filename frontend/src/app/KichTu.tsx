@@ -145,6 +145,7 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
 }
 
 function trangThaiMach(s: TrangThaiKT) {
+  if (s.f02A > 0 || s.f02B > 0) return `F02 dẫn ${s.f02A > 0 && s.f02B > 0 ? "hai chiều" : s.f02A > 0 ? "chiều + (thyristor trái)" : "chiều − (thyristor phải)"} – quá áp rotor`
   if (s.xaF02) return "Xả dòng kích từ qua F02 / R02"
   if (s.dapTu) return "Dập từ: áp âm, dòng giảm dần (cùng chiều)"
   if (s.dangMoiTu) return s.q13 ? "Mồi từ từ ắc quy (Q13 → A03)" : "Mồi từ: không có nguồn (Q13 đang mở)"
@@ -204,9 +205,8 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
   // F02: hai thyristor song song ngược. Thanh trên (232) là +, thanh dưới (362) là −.
   // con trái (anot phía +, dẫn + → −): quá áp dương > 1000 V; con phải (anot phía −, dẫn − → +): cắt FCB,
   // cuộn rotor giữ chiều dòng, điện áp đảo chiều → dòng vòng rotor → R02 → con phải → rotor
-  const quaApF02 = s.ue > 1000
-  const cF02A = quaApF02 ? DO : XAM, cF02B = s.xaF02 ? DO : XAM
-  const cF02 = s.xaF02 || quaApF02 ? DO : XAM // khung, R02 và dây nối của bộ dập từ
+  const cF02A = s.f02A > 0 ? DO : XAM, cF02B = s.xaF02 || s.f02B > 0 ? DO : XAM
+  const cF02 = s.xaF02 || s.f02A > 0 || s.f02B > 0 ? DO : XAM // khung, R02 và dây nối của bộ dập từ
   const cCau = tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều từ cầu tới Q02 (hai cực)
   const cAm = cDC === DO || s.xaF02 ? DO : XAM // dây − phía rotor
   const cRotor = cDC === DO || s.xaF02 ? DO : XAM // cuộn rotor và dây + từ F02 xuống cuộn: có dòng cả khi xả
@@ -544,6 +544,7 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const yIe = (a: number) => TP + (1 - a / ieMax) * h
   // hai cầu không chia đều trong khoảng đang xem thì hiện thêm dòng từng cầu (F184)
   const coCau = ds.some((m) => Math.abs((m.c1 ?? 0) - (m.c2 ?? 0)) > 1)
+  const ueMax = ds.some((m) => Math.abs(m.ue) > 520) ? 1000 : 500 // F185: áp rotor tới ngưỡng F02 ±1000 V
   return (
     <div className="space-y-1 p-3">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
@@ -599,11 +600,11 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
                 {coLuoi && [ts.ghIeTh, ts.ghIeMax].map((pt) => { const a = (pt / 100) * ts.ieDm; return a <= ieMax && (
                   <g key={pt}><line x1={L} x2={W - R} y1={yIe(a)} y2={yIe(a)} stroke={M_IE} strokeOpacity="0.45" strokeDasharray="5 3" />
                     <text x={L - 5} y={yIe(a) + 3} textAnchor="end" className="text-[8.5px] font-semibold" fill={M_IE}>{so(a, 0)}</text></g>) })}
-                {truc([-500, 0, 500], -500, 500, "phai", M_UE)}
+                {truc([-ueMax, 0, ueMax], -ueMax, ueMax, "phai", M_UE)}
                 <path d={duong("ie", 0, ieMax)} fill="none" stroke={M_IE} strokeWidth="2" />
                 {coCau && <path d={duong("c1", 0, ieMax)} fill="none" stroke={M_C1} strokeWidth="1.6" strokeDasharray="5 3" />}
                 {coCau && <path d={duong("c2", 0, ieMax)} fill="none" stroke={M_C2} strokeWidth="1.6" strokeDasharray="5 3" />}
-                <path d={duong("ue", -500, 500)} fill="none" stroke={M_UE} strokeWidth="1.6" />
+                <path d={duong("ue", -ueMax, ueMax)} fill="none" stroke={M_UE} strokeWidth="1.6" />
               </>
             )}
             <line x1={x(s.t)} x2={x(s.t)} y1={TP} y2={TP + h} stroke="#0F172A" strokeWidth="1" />

@@ -11,6 +11,7 @@ const MA: Record<LoaiSC, string> = {
   cau1: "Converter alarm – cầu 1",
   cau2: "Lỗi 43 – Converter failure",
   apCao40: "Áp lưới 280 kV – bảo vệ 40",
+  nm78: "Ngắn mạch gần – bảo vệ 78",
   loi106: "Lỗi 106 – OC1 inverse time",
 }
 const so1 = (x: number) => x.toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
@@ -26,12 +27,12 @@ export function XuLySuCo({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
         <div className="min-w-0 flex-1">
           <div className="text-[13.5px] font-semibold text-(--chu)">{TEN_SU_KIEN[sc.loai]}</div>
           <div className="font-mono text-[12px] text-red-700">
-            {MA[sc.loai]}{sc.t40 != null && <span className="text-(--chu-phu)"> · 40 cắt 901 sau {so1(sc.t40)} s</span>}
+            {MA[sc.loai]}{sc.t40 != null && <span className="text-(--chu-phu)"> · {sc.loai === "nm78" ? 78 : 40} cắt 901 sau {so1(sc.t40)} s</span>}
           </div>
         </div>
         <span className={cn("h-5 shrink-0 rounded-full px-2 text-[11px] leading-5",
-          !sc.xong ? "bg-amber-100 text-amber-900" : nSai ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")}>
-          {!sc.xong ? "Đang xử lý" : nSai ? "Chưa đạt" : "Đạt"}
+          !sc.xong ? "bg-amber-100 text-amber-900" : sc.khongCham ? "bg-slate-100 text-slate-700" : nSai ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")}>
+          {!sc.xong ? "Đang xử lý" : sc.khongCham ? "Giữ đồng bộ – không chấm" : nSai ? "Chưa đạt" : "Đạt"}
         </span>
       </div>
       <ol className="space-y-1">
