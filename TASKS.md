@@ -197,6 +197,6 @@
 
 ## GĐ35. Kích từ – đợt 5: sự cố — đang làm
 - [x] Trị số sự cố (tốc độ vọt, thời gian kéo về, trễ bảo vệ 40), kiểm tra hợp lệ, test (F183)
-- [ ] Mô hình: hỏng kênh 1 (120/107), hỏng cầu (1 cầu / lỗi 43), mất kích từ + bảo vệ 40, tốc độ khi cắt 901, chấm các bước (F178–F181a)
+- [x] Mô hình: hỏng kênh 1 (120/107), hỏng cầu (1 cầu / lỗi 43), mất kích từ + bảo vệ 40, tốc độ khi cắt 901, chấm các bước (F178–F181a)
 - [ ] Giao diện: bốn sự cố trong ô Sự kiện, thẻ Xử lý sự cố, nút Đã kiểm tra / Đã sửa xong, Biên soạn nhóm Sự cố (F178, F182, F183)
 - [ ] Chạy thử C195–C200, build

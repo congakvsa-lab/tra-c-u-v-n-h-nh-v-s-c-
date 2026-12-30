@@ -17,6 +17,8 @@
 //   Thiếu kích từ Q(P) và dòng kích từ nhỏ nhất tác động ngay. Nhóm quá kích từ lấy nhỏ nhất, nhóm thiếu kích từ
 //   lấy lớn nhất và được ưu tiên. V/Hz hạ điện áp lớn nhất theo tần số (cả khi không tải).
 
+import { MAC_DINH_40 } from "./roLe40"
+
 export type TriSoKT = {
   dacTinh: [number, number][]
   uDm: number; rKt: number; td0: number
@@ -37,6 +39,8 @@ export type TriSoKT = {
   // GĐ34 – PSS (sổ setting 2025) và dao động góc rotor
   pssKs1: number; pssPMin: number; pssUMin: number; pssUMax: number; pssTOn: number; pssGh: number // 2003, 2019 (%), 2021, 2020 (%), 2032 (s), 2023 (%)
   hQt: number; skSut: number // hằng số quán tính H (s); áp lưới còn lại khi sự cố thoáng qua (%)
+  // GĐ35 – sự cố
+  scTocMax: number; scTocVe: number; bv40Tre: number // % tốc độ vọt khi cắt 901 ở 170 MW; s bộ điều tốc kéo về 100 %; s trễ bảo vệ 40
   nguon: string
 }
 
@@ -53,6 +57,7 @@ export const MAC_DINH_KT: TriSoKT = {
   vhzDoc: 105, vhzU: 105, vhzMax: 115, vhzTre: 0,
   qToc: 2, qMin: -104, qMax: 104, qBuoc: 5,
   pssKs1: 14, pssPMin: 50, pssUMin: 90, pssUMax: 110, pssTOn: 5, pssGh: 5, hQt: 3.3, skSut: 60,
+  scTocMax: 150.7, scTocVe: 30, bv40Tre: 0.5,
   nguon: "",
 }
 
@@ -73,11 +78,33 @@ export type Dong = { t: number; noi: Noi; nd: string; loi?: boolean; vach?: stri
 /** các bộ giới hạn: r dòng kích từ lớn nhất, s dòng stator, u thiếu kích từ Q(P), m dòng kích từ nhỏ nhất, v V/Hz */
 export type GhKey = "r" | "s" | "u" | "m" | "v"
 export const GH_KEYS: GhKey[] = ["r", "s", "u", "m", "v"]
-export type SuKien = "sut" | "cao" | "tan" | "xung" | "buoc" | "thoang"
+export type SuKien = "sut" | "cao" | "tan" | "xung" | "buoc" | "thoang" | LoaiSC
+export type LoaiSC = "kenh1" | "cau1" | "cau2" | "fcbNhay"
 export const TEN_SU_KIEN: Record<SuKien, string> = {
   sut: "Sụt áp lưới còn 60 % trong 30 s", cao: "Áp lưới lên 250 kV trong 60 s", tan: "Tần số thấp khi không tải",
   xung: "Xung điện áp +5 %/100 ms", buoc: "Bước điện áp ±3 %", thoang: "Sự cố lưới thoáng qua",
+  kenh1: "Hỏng kênh 1 (lỗi 120)", cau1: "Hỏng một cầu chỉnh lưu", cau2: "Hỏng nốt cầu thứ hai (lỗi 43)", fcbNhay: "Mất kích từ (FCB nhảy)",
 }
+/** sự cố của đợt 5 (GĐ35): học viên tự xử lý, thẻ Xử lý sự cố chấm từng bước */
+export const SK_SC: SuKien[] = ["kenh1", "cau1", "cau2", "fcbNhay"]
+/** tên lỗi hiện trên LCP (quy trình HD-QT-VH4-04-06) */
+export const TEN_LOI: Record<number, [string, string]> = {
+  28: ["FIELD FLASH FAILT", "Mồi từ thất bại"],
+  43: ["CONVERTER FAILURE", "Mất cả hai cầu chỉnh lưu – kích từ dừng"],
+  107: ["CH TRANSFER FAILED", "Không chuyển được kênh – kênh 1 còn lỗi"],
+  120: ["MACHINE PT FAIL", "Kênh 1 mất tín hiệu TU đo"],
+}
+export type BuocSC = { k: string; ten: string; xong: boolean; t?: number }
+export type SuCo = { loai: LoaiSC; t0: number; buoc: BuocSC[]; sai: { t: number; nd: string }[]; xong: boolean; t40?: number }
+const BUOC_SC: Record<LoaiSC, [string, string][]> = {
+  kenh1: [["ar", "Alarm reset – xác nhận báo động"], ["kt", "Kiểm tra U, P, Q ổn định (Đã kiểm tra)"],
+    ["sua", "Không chuyển về kênh 1 khi lỗi còn – báo sửa (Đã sửa xong)"], ["rs", "Reset tại LCP (giữ hơn 1 s)"], ["k1", "Chuyển về kênh 1 (OTH.CH.ON tại LCP)"]],
+  cau1: [["ar", "Alarm reset – xác nhận báo động"], ["kt", "Kiểm tra U, P, Q ổn định (Đã kiểm tra)"],
+    ["sua", "Báo sửa cầu hỏng (Đã sửa xong)"], ["rs", "Reset tại LCP (giữ hơn 1 s) – trở lại 2 cầu"]],
+  cau2: [["ar", "Alarm reset – xác nhận báo động"], ["kt", "Xác nhận lỗi 43, 901 và FCB đã mở (Đã kiểm tra)"], ["dung", "Theo dõi tổ máy dừng tới Standstill"]],
+  fcbNhay: [["ar", "Alarm reset – xác nhận báo động"], ["kt", "Xác nhận bảo vệ 40 tác động và FCB mở (Đã kiểm tra)"], ["nv", "NO VOLT – giữ tốc độ, chờ kiểm tra"]],
+}
+const VOT_LEN = 4 // s, tốc độ lên tới đỉnh sau khi cắt 901
 /** sự kiện của đợt 4 (PSS): ghi dao động P */
 export const SK_PSS: SuKien[] = ["xung", "buoc", "thoang"]
 const SK_XUNG = 5, SK_XUNG_T = 0.1, SK_BUOC = 3, SK_BUOC_T = 10, SK_THOANG_T = 0.1
@@ -151,6 +178,14 @@ export type TrangThaiKT = {
   pssBat: boolean; pssTd: boolean; pssT: number; pssKhoaT: number; pssLyDo: string
   pssRa: number // %, tín hiệu PSS (đã giới hạn)
   dao: DaoDong | null; daoTruoc: DaoDong | null
+  // GĐ35 – sự cố
+  hongK1: boolean // kênh 1 mất tín hiệu TU đo (lỗi 120), chưa Reset sau khi sửa
+  cauHong: number // số cầu chỉnh lưu hỏng (0, 1, 2), còn tới khi Reset sau khi sửa
+  daSua: boolean // thợ đã sửa xong, chờ Reset tại LCP
+  baoDong: string | null // báo động không có mã lỗi
+  sc: SuCo | null
+  vot: null | { t0: number; a: number } // tốc độ vọt khi cắt 901 lúc đang phát (a: % vọt thêm)
+  mkt: null | { epq: number; vb: number; t40: number } // đang nối lưới mà mất kích từ: E'q, áp lưới sau xe, thời gian Z nằm trong vòng 40
   nhatKy: Dong[]
   mau: Mau[]
 }
@@ -302,6 +337,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     suKien: null, apSK: null, tocSK: 0,
     pe: 0, gocR: -1, dw: 0, eLoc: 0, ugCham: 1, datSK: 0,
     pssBat: true, pssTd: false, pssT: 0, pssKhoaT: 0, pssLyDo: "", pssRa: 0, dao: null, daoTruoc: null,
+    hongK1: false, cauHong: 0, daSua: false, baoDong: null, sc: null, vot: null, mkt: null,
     nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: nguồn mồi từ Q13 đang mở" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
     mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0 }],
   }
@@ -321,7 +357,7 @@ export function den(s: TrangThaiKT, ts: TriSoKT) {
     noLoad: s.toc >= 95 && s.u >= 95 && !s.mc901,
     // đèn chế độ đã chọn nhấp nháy trong lúc đang chuyển tới (người dùng chốt 29/12/2026)
     nhapGen: s.loi == null && !s.mc901 && (s.choGen || s.hoa),
-    nhapNoLoad: s.loi == null && (s.tach === "noLoad" || (!s.mc901 && s.lenh === "noLoad" && !s.choGen && !s.hoa && !(s.toc >= 95 && s.u >= 95))),
+    nhapNoLoad: s.loi == null && (s.tach === "noLoad" || (!s.mc901 && s.lenh === "noLoad" && !s.choGen && !s.hoa && (s.choTuDong || (s.excOn && !s.dapTu) || s.local) && !(s.toc >= 95 && s.u >= 95))),
     nhapNoVolt: s.loi == null && !s.mc901 && s.lenh === "noVolt" && !(s.toc >= 95 && s.u < 95),
     nhapStandstill: s.tach === "dung" || (s.lenh === "dung" && s.toc >= 1),
     gen: s.mc901,
@@ -343,6 +379,7 @@ export function pssTrangThai(s: TrangThaiKT, ts: TriSoKT) {
 /** lý do PSS không được tác động ("" là đủ điều kiện) */
 function pssThieu(s: TrangThaiKT, ts: TriSoKT) {
   if (!s.mc901 || s.tach) return "chưa hòa lưới"
+  if (!s.excOn) return "mất kích từ"
   if (!s.auto) return "AVR ở MANUAL"
   if (s.p < (ts.pssPMin / 100) * ts.sDm - 1e-6) return `P dưới ${so((ts.pssPMin / 100) * ts.sDm, 0)} MW`
   if (s.u < ts.pssUMin) return `điện áp dưới ${so(ts.pssUMin, 0)} %`
@@ -377,7 +414,7 @@ export type ThaoTac =
   | { loai: "reset"; giu: boolean }
   | { loai: "pDat"; huong: 1 | -1 } | { loai: "pDatSo"; mw: number } | { loai: "mvar" } | { loai: "qDatSo"; mvar: number } | { loai: "apLuoi"; kv: number; ghiLai?: boolean }
   | { loai: "ghBat"; k: GhKey; bat: boolean } | { loai: "suKien"; ten: SuKien } | { loai: "dungSuKien" }
-  | { loai: "pss" }
+  | { loai: "pss" } | { loai: "daKiemTra" } | { loai: "daSua" }
 
 const sai = (s: TrangThaiKT, noi: Noi, ten: string) =>
   ghi(s, noi, `${ten} – không đúng quyền điều khiển (đang ở ${s.local ? "LOCAL" : "REMOTE"})`, true)
@@ -403,11 +440,114 @@ function dapTu(s: TrangThaiKT, noi: Noi, ly_do: string) {
   ghi(s, noi, `${ly_do} – cầu chỉnh lưu đảo chiều, dập từ`)
 }
 
+// ---------- sự cố (GĐ35) ----------
+/** ghi một thao tác sai vào thẻ Xử lý sự cố */
+function saiSC(s: TrangThaiKT, nd: string) {
+  if (!s.sc || s.sc.xong) return
+  s.sc = { ...s.sc, sai: [...s.sc.sai, { t: s.t - s.sc.t0, nd }] }
+  ghi(s, "Tự động", `Thao tác sai – ${nd}`, true)
+}
+/** tích xanh một bước; làm trước bước còn thiếu thì vẫn tích nhưng ghi sai thứ tự */
+function danhDau(s: TrangThaiKT, k: string) {
+  const sc = s.sc
+  if (!sc || sc.xong) return
+  const i = sc.buoc.findIndex((b) => b.k === k)
+  if (i < 0 || sc.buoc[i].xong) return
+  const thieu = sc.buoc.slice(0, i).find((b) => !b.xong)
+  s.sc = { ...sc, buoc: sc.buoc.map((b, j) => (j === i ? { ...b, xong: true, t: s.t - sc.t0 } : b)) }
+  if (thieu) saiSC(s, `Sai thứ tự: "${sc.buoc[i].ten}" làm trước "${thieu.ten}"`)
+  if (s.sc!.buoc.every((b) => b.xong)) {
+    s.sc = { ...s.sc!, xong: true }
+    const n = s.sc.sai.length
+    ghi(s, "Tự động", `Xử lý sự cố "${TEN_SU_KIEN[sc.loai]}" xong – ${n ? `Chưa đạt (${n} thao tác sai)` : "Đạt"}`, n > 0, "Xử lý xong")
+  }
+}
+/** cắt 901 khi đang phát (sự cố): tốc độ vọt theo P lúc cắt */
+function catMay901(s: TrangThaiKT, ts: TriSoKT, nd: string) {
+  const a = Math.max(0, ((ts.scTocMax - 100) * s.p) / ts.pMax)
+  ghi(s, "Tự động", `${nd} (P ${so(s.p, 0)} MW) – tốc độ vọt lên khoảng ${so(100 + a, 0)} %`, true)
+  s.vot = a > 0.05 ? { t0: s.t, a } : null
+  s.mc901 = false; s.p = 0; s.pDat = 0; s.q = 0; s.iMF = 0; s.goc = 0; s.tach = null; s.mvar = false; s.mkt = null
+  if (s.canhBao.length) s.canhBao = []
+}
+/** % tốc độ vọt thêm ở thời điểm hiện tại */
+function tocVot(s: TrangThaiKT, ts: TriSoKT) {
+  if (!s.vot) return 0
+  const el = s.t - s.vot.t0
+  if (el < VOT_LEN) return s.vot.a * Math.sin((Math.PI / 2) * (el / VOT_LEN))
+  const x = (el - VOT_LEN) / Math.max(ts.scTocVe, 1)
+  if (x >= 1) { s.vot = null; return 0 }
+  return s.vot.a * (1 - (3 * x * x - 2 * x * x * x))
+}
+function batDauSuCo(s: TrangThaiKT, ts: TriSoKT, ten: LoaiSC) {
+  const TD = "Tự động" as const
+  const tu = (m: string) => { ghi(s, TD, `Sự cố "${TEN_SU_KIEN[ten]}" ${m}`, true); return false }
+  const dangPhat = s.mc901 && !s.tach && s.excOn && !s.dapTu
+  if (s.sc && !s.sc.xong && !(ten === "cau2" && s.sc.loai === "cau1")) return tu(`chưa bắt đầu được: đang xử lý sự cố "${TEN_SU_KIEN[s.sc.loai]}"`)
+  if (!dangPhat) return tu("chỉ dùng khi đã hòa lưới, đang có kích từ")
+  if (ten === "kenh1" && (!s.auto || s.kenh !== 1 || s.hongK1)) return tu("cần AUTO, đang ở kênh 1")
+  if (ten === "cau1" && s.cauHong > 0) return tu("chưa bắt đầu được: đang có cầu hỏng")
+  if (ten === "cau2" && !(s.cauHong === 1 && !s.daSua)) return tu("chỉ dùng khi đang có một cầu hỏng chưa sửa")
+  if (ten === "fcbNhay" && !s.fcb) return tu("cần FCB đang đóng")
+  s.sc = { loai: ten, t0: s.t, buoc: BUOC_SC[ten].map(([k, t]) => ({ k, ten: t, xong: false })), sai: [], xong: false }
+  s.giuPhim = 0
+  ghi(s, TD, `Bắt đầu sự cố: ${TEN_SU_KIEN[ten]} (P ${so(s.p, 0)} MW)`, false, "Sự cố")
+  if (ten === "kenh1") {
+    s.hongK1 = true; s.daSua = false; s.loi = 120; s.kenh = 2
+    ghi(s, TD, "Lỗi 120 – Machine PT fail: kênh 1 mất tín hiệu TU đo (EXC SYS PT FAILT) – tủ tự chuyển sang kênh 2, vẫn AUTO, không giật", true)
+  } else if (ten === "cau1") {
+    s.cauHong = 1; s.daSua = false; s.baoDong = "CONVERTER ALARM – CẦU 1"
+    ghi(s, TD, "Báo động EXC SYS CONVERTER FAILT (Converter alarm – cầu 1): cầu 2 gánh toàn bộ dòng kích từ, tổ máy phát bình thường", true)
+  } else if (ten === "cau2") {
+    s.cauHong = 2; s.daSua = false; s.loi = 43; s.baoDong = null
+    ghi(s, TD, "Lỗi 43 – Converter failure: mất cả hai cầu chỉnh lưu, kích từ dừng. EXC MAJOR FAULT TRIP: cắt 901, mở FCB, dừng tổ máy", true)
+    s.excOn = false; s.dangMoiTu = false; s.dapTu = false; s.fcb = false; s.xaF02 = s.ie > 0.5
+    s.hoa = false; s.choGen = false; s.choTuDong = false; s.lenh = "dung"
+    catMay901(s, ts, "Cắt 901 do lỗi 43")
+  } else {
+    s.excOn = false; s.dangMoiTu = false; s.dapTu = false; s.fcb = false; s.xaF02 = true; s.mvar = false
+    s.baoDong = "FCB TRIP – MẤT KÍCH TỪ"
+    ghi(s, TD, "FCB nhảy khi đang phát – mất kích từ: dòng kích từ xả qua F02 / R02, máy phát nhận Q từ lưới", true)
+  }
+  return true
+}
+/** thao tác sai trước khi thực hiện (theo sự cố đang xử lý) */
+function chamTruoc(s: TrangThaiKT, tt: ThaoTac) {
+  const sc = s.sc
+  if (!sc || sc.xong) return
+  const L = tt.loai
+  if ((sc.loai === "kenh1" || sc.loai === "cau1") && s.mc901 && (L === "noLoad" || L === "standstill"))
+    saiSC(s, `${L === "noLoad" ? "NO LOAD (tách lưới)" : "Standstill (dừng máy)"} không cần – tổ máy vẫn phát bình thường`)
+  if (sc.loai === "cau2" && (L === "gen" || L === "noLoad" || L === "noVolt"))
+    saiSC(s, `${L === "gen" ? "GEN" : L === "noLoad" ? "NO LOAD" : "NO VOLT"} khi còn lỗi 43 – tổ máy phải dừng`)
+  if (sc.loai === "fcbNhay") {
+    if (L === "gen") saiSC(s, "GEN lại ngay sau mất kích từ – chưa kiểm tra")
+    if (L === "noLoad") saiSC(s, "NO LOAD (kích từ lại) khi chưa kiểm tra nguyên nhân mất kích từ")
+    if (L === "standstill") saiSC(s, "Standstill – không cần dừng máy, chỉ NO VOLT giữ tốc độ")
+  }
+}
+/** bước đúng sau khi thực hiện */
+function chamSau(s0: TrangThaiKT, s: TrangThaiKT, tt: ThaoTac) {
+  if (!s.sc || s.sc.xong) return
+  if (tt.loai === "alarmReset" && !s0.local && (s0.loi != null || s0.baoDong)) danhDau(s, "ar")
+  if (tt.loai === "kenh" && s0.kenh === 2 && s.kenh === 1) danhDau(s, "k1")
+  if (tt.loai === "noVolt" && s.sc.loai === "fcbNhay" && !s0.mc901 && s.lenh === "noVolt") danhDau(s, "nv")
+}
+/** mô tả điều đã kiểm tra (ghi nhật ký khi bấm Đã kiểm tra) */
+function moTaKiemTra(s: TrangThaiKT, ts: TriSoKT) {
+  const sc = s.sc!
+  if (sc.loai === "cau2") return `lỗi 43, 901 ${s.mc901 ? "đóng" : "đã mở"}, FCB ${s.fcb ? "đóng" : "đã mở"}, tốc độ ${so(s.toc, 0)} %`
+  if (sc.loai === "fcbNhay") return `bảo vệ 40 đã cắt 901${sc.t40 != null ? ` (sau ${so(sc.t40, 1)} s)` : ""}, FCB mở`
+  return `U ${so((ts.uDm * s.u) / 100, 2)} kV, P ${so(s.pe, 0)} MW, Q ${so(s.q, 0)} MVAr ổn định${s.cauHong === 1 ? ", chạy 1 cầu" : `, kênh ${s.kenh}`}`
+}
+
 export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT {
   const s: TrangThaiKT = { ...s0 }
   const TT = "Trung tâm" as const, TU = "Tủ" as const
+  chamTruoc(s, tt)
   switch (tt.loai) {
     case "noLoad": {
+      if (!s.mc901 && s.cauHong >= 2) { ghi(s, TT, "NO LOAD không thực hiện: lỗi 43 – mất cả hai cầu chỉnh lưu", true); break }
       if (s.mc901) {
         if (s.tach) { ghi(s, TT, "NO LOAD – đang tách lưới"); break }
         s.tach = "noLoad"; s.pDat = 0; s.giuPhim = 0
@@ -425,6 +565,7 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     }
     case "noVolt": {
       if (s.mc901) { ghi(s, TT, "NO VOLT không thực hiện: cần tách lưới trước (NO LOAD)", true); break }
+      if (s.cauHong >= 2) { ghi(s, TT, "NO VOLT không thực hiện: lỗi 43 – tổ máy đang dừng sau sự cố", true); break }
       if (s.hoa) { s.hoa = false; s.choDong = -1; ghi(s, "Tự động", "Dừng hòa đồng bộ") }
       ghi(s, TT, "Lệnh NO VOLT – tuabin giữ tốc độ định mức, không kích từ")
       s.lenh = "noVolt"; s.choTuDong = false
@@ -521,6 +662,7 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     }
     case "suKien": {
       if (s.suKien) { ghi(s, "Tự động", `Đang có sự kiện "${TEN_SU_KIEN[s.suKien.loai]}" – bấm Dừng sự kiện trước`); break }
+      if (SK_SC.includes(tt.ten)) { batDauSuCo(s, ts, tt.ten as LoaiSC); break }
       if (SK_PSS.includes(tt.ten)) {
         if (!s.mc901 || s.tach || !s.auto || !s.excOn) { ghi(s, "Tự động", `Sự kiện "${TEN_SU_KIEN[tt.ten]}" chỉ dùng khi đã hòa lưới, AUTO`, true); break }
       } else if (tt.ten !== "tan") {
@@ -562,8 +704,14 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     case "khoa": ghi(s, TT, tt.ten.startsWith("COS-PHI") ? `${tt.ten} – không dùng ở Đồng Nai 4` : `${tt.ten} – dùng ở các đợt sau, chưa làm được`); break
     case "alarmReset": {
       if (s.local) { sai(s, TT, "Alarm reset"); break }
-      if (s.loi == null) { ghi(s, TT, "Alarm reset – không có lỗi"); break }
-      ghi(s, TT, `Alarm reset – đã xóa lỗi ${s.loi}`); s.loi = null
+      if (s.loi == null && !s.baoDong) { ghi(s, TT, "Alarm reset – không có lỗi"); break }
+      if (s.hongK1 || s.cauHong > 0) {
+        // thiết bị còn hỏng: chỉ xác nhận báo động, lỗi còn tới khi sửa xong và Reset tại LCP
+        if (s.loi === 107) s.loi = 120
+        ghi(s, TT, `Alarm reset – đã xác nhận báo động (${s.loi != null ? `lỗi ${s.loi}` : s.baoDong}); lỗi còn tới khi sửa xong và Reset tại LCP`)
+        break
+      }
+      ghi(s, TT, `Alarm reset – đã xóa ${s.loi != null ? `lỗi ${s.loi}` : `báo động ${s.baoDong}`}`); s.loi = null; s.baoDong = null
       break
     }
     case "avrAuto": {
@@ -651,6 +799,12 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     }
     case "kenh": {
       if (!s.local) { sai(s, TU, tt.phim); break }
+      if (s.kenh === 2 && s.hongK1 && (tt.phim === "OTH.CH.ON" || tt.phim === "EXC.CH.SELECT")) {
+        s.loi = 107
+        ghi(s, TU, `${tt.phim} – Lỗi 107 – CH transfer failed: kênh 1 còn lỗi 120 (Machine PT fail), vẫn ở kênh 2`, true)
+        saiSC(s, "Chuyển về kênh 1 khi lỗi còn – lỗi 107")
+        break
+      }
       if (tt.phim === "OTH.CH.ON") { s.kenh = s.kenh === 1 ? 2 : 1; ghi(s, TU, `OTH.CH.ON – chuyển sang kênh ${s.kenh}, không giật (kênh dự phòng luôn bám theo)`) }
       else if (tt.phim === "EXC.CH.OFF") ghi(s, TU, s.excOn ? `EXC.CH.OFF – không tắt được kênh ${s.kenh} khi đang kích từ` : `EXC.CH.OFF – kênh ${s.kenh} tắt, bấm CHANNEL ON để bật lại`)
       else ghi(s, TU, `${tt.phim} – kênh ${s.kenh} đang được chọn`)
@@ -666,12 +820,38 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     case "cosCont": ghi(s, TU, `Cos.Cont.${tt.on ? "ON" : "OFF"} – giữ cos φ làm ở đợt sau`); break
     case "release": ghi(s, TU, "RELEASE – không có tác dụng ở chế độ này"); break
     case "reset": {
-      if (s.loi == null) { ghi(s, TU, "Reset – không có lỗi"); break }
-      if (!tt.giu) { ghi(s, TU, `Reset ngắn: chỉ xóa hiển thị; lỗi ${s.loi} trong bộ xử lý vẫn còn – giữ phím hơn 1 s`); break }
-      ghi(s, TU, `Reset (giữ hơn 1 s) – đã xóa lỗi ${s.loi}`); s.loi = null
+      const hong = s.hongK1 || s.cauHong > 0
+      if (s.loi == null && !s.baoDong && !hong) { ghi(s, TU, "Reset – không có lỗi"); break }
+      const ten = s.loi != null ? `lỗi ${s.loi}` : s.baoDong ? `báo động ${s.baoDong}` : "báo động"
+      if (!tt.giu) { ghi(s, TU, `Reset ngắn: chỉ xóa hiển thị; ${ten} trong bộ xử lý vẫn còn – giữ phím hơn 1 s`); break }
+      if (hong && !s.daSua) { ghi(s, TU, `Reset – ${ten} vẫn còn: thiết bị chưa sửa xong, không xóa được`, true); break }
+      if (hong) {
+        const ve = s.hongK1 ? "kênh 1 sẵn sàng, chuyển về được" : s.cauHong === 1 ? "trở lại 2 cầu làm việc song song" : "hai cầu chỉnh lưu sẵn sàng"
+        s.hongK1 = false; s.cauHong = 0; s.daSua = false
+        ghi(s, TU, `Reset (giữ hơn 1 s) – đã xóa ${ten}; ${ve}`); s.loi = null; s.baoDong = null
+        danhDau(s, "rs")
+        break
+      }
+      ghi(s, TU, `Reset (giữ hơn 1 s) – đã xóa ${ten}`); s.loi = null; s.baoDong = null
+      break
+    }
+    case "daKiemTra": {
+      if (!s.sc || s.sc.xong) { ghi(s, TT, "Đã kiểm tra – không có sự cố đang xử lý"); break }
+      if (s.sc.loai === "fcbNhay" && s.mc901) { saiSC(s, "Xác nhận khi bảo vệ 40 chưa tác động (901 còn đóng)"); break }
+      ghi(s, TT, `Đã kiểm tra – ${moTaKiemTra(s, ts)}`)
+      danhDau(s, "kt")
+      break
+    }
+    case "daSua": {
+      if (!(s.hongK1 || s.cauHong > 0)) { ghi(s, TT, "Đã sửa xong – không có thiết bị hỏng"); break }
+      if (s.daSua) { ghi(s, TT, "Đã sửa xong – thợ đã sửa, chờ Reset tại LCP"); break }
+      s.daSua = true
+      ghi(s, "Tự động", `Thợ sửa chữa báo đã sửa xong ${s.hongK1 ? "mạch TU đo kênh 1" : s.cauHong > 1 ? "hai cầu chỉnh lưu" : "cầu chỉnh lưu 1"} – Reset tại LCP (giữ hơn 1 s) để xóa lỗi`)
+      danhDau(s, "sua")
       break
     }
   }
+  chamSau(s0, s, tt)
   return s
 }
 
@@ -862,6 +1042,59 @@ function chayPss(s: TrangThaiKT, ts: TriSoKT, dt: number) {
   if (s.pssKhoaT >= PSS_KHOA_TRE) { s.pssTd = false; s.pssLyDo = ly; s.pssRa = 0; ghi(s, "Tự động", `PSS khóa – ${ly}`) }
 }
 
+/** vòng tròn bảo vệ 40 theo đơn vị tương đối (ZB 86,9 Ω thứ cấp ≈ Z cơ sở máy phát) */
+function vong40pu(ts: TriSoKT) {
+  const zb = MAC_DINH_40.zb / MAC_DINH_40.k / ((ts.uDm * ts.uDm) / ts.sDm)
+  const off = (zb * MAC_DINH_40.off) / 100, dk = (zb * MAC_DINH_40.dk) / 100
+  return { cy: -(off + dk / 2), r: dk / 2 }
+}
+/** đang nối lưới mà mất kích từ (F181): E'q giảm theo T'd0, mỗi bước tìm góc rotor để công suất điện bằng P tuabin
+ *  (cách tính như trang bảo vệ 40); tổng trở nằm trong vòng 40 đủ trễ thì cắt 901 */
+function matKichTu(s: TrangThaiKT, ts: TriSoKT, dt: number) {
+  const P = s.p / ts.sDm, xe = ts.xe, xdp = XD_QD, xq = ts.xq
+  if (!s.mkt) {
+    const ut = Math.max(s.u / 100, 0.3), Q = s.q / ts.sDm
+    const Ire = P / ut, Iim = -Q / ut
+    const VbRe = ut + xe * Iim, VbIm = -xe * Ire
+    const th = Math.atan2(VbIm, VbRe)
+    const rot = (re: number, im: number, a: number) => [re * Math.cos(a) - im * Math.sin(a), re * Math.sin(a) + im * Math.cos(a)]
+    const [iR, iI] = rot(Ire, Iim, -th), [vR, vI] = rot(ut, 0, -th)
+    const d0 = Math.atan2(vI + xq * iR, vR - xq * iI)
+    const [, idm] = rot(iR, iI, -d0), [vq] = rot(vR, vI, -d0)
+    s.mkt = { epq: vq - xdp * idm, vb: Math.hypot(VbRe, VbIm), t40: 0 }
+  }
+  const m = s.mkt
+  const pe = (dl: number) => {
+    const Id = (m.epq - m.vb * Math.cos(dl)) / (xdp + xe), Iq = (m.vb * Math.sin(dl)) / (xq + xe)
+    return { p: m.epq * Iq + (xq - xdp) * Id * Iq, Id, Iq }
+  }
+  let dl = -1, best = 0, pBest = -1
+  for (let k = 1; k < 900; k++) {
+    const x = (k * Math.PI) / 900, v = pe(x).p
+    if (v >= P) { dl = x; break }
+    if (v > pBest) { pBest = v; best = x }
+  }
+  if (dl < 0) dl = best // hết đồng bộ: lấy góc có công suất lớn nhất
+  const { Id, Iq } = pe(dl)
+  const Vd = xq * Iq, Vq = m.epq - xdp * Id
+  const ut = Math.hypot(Vd, Vq), Pe = Vq * Iq + Vd * Id, Q = Vq * Id - Vd * Iq
+  s.u = ut * 100; s.q = Q * ts.sDm; s.iMF = (Math.hypot(Pe, Q) / ut) * ts.iDm
+  const Eq = m.epq + (ts.xd - xdp) * Id
+  const epq = m.epq + (dt * (0 - Eq)) / Math.max(ts.td0, 0.1)
+  // tổng trở nhìn từ đầu cực Z = U² / (P − jQ)
+  const s2 = Pe * Pe + Q * Q, zr = (ut * ut * Pe) / s2, zi = (ut * ut * Q) / s2
+  const v = vong40pu(ts)
+  const trong = Math.hypot(zr, zi - v.cy) <= v.r
+  s.mkt = { ...m, epq, t40: trong ? m.t40 + dt : 0 }
+  if (trong && m.t40 === 0) ghi(s, "Tự động", "Tổng trở đi vào vùng tác động bảo vệ 40 – bắt đầu đếm trễ")
+  if (s.mkt.t40 >= ts.bv40Tre - 1e-9) {
+    const t = s.sc ? s.t - s.sc.t0 : 0
+    if (s.sc && !s.sc.xong && s.sc.loai === "fcbNhay") s.sc = { ...s.sc, t40: t }
+    ghi(s, "Tự động", `40 ACTION (U1 RJ1A / RJ1B 40 ACTION) – bảo vệ mất kích từ tác động sau ${so(t, 1)} s kể từ FCB mở`, true, "Bảo vệ 40")
+    catMay901(s, ts, "Bảo vệ 40 cắt 901")
+  }
+}
+
 function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   const t0 = s.t
   s.t = t0 + dt
@@ -873,7 +1106,9 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   const tocDich = s.hoa ? (ts.truotHoa / 50) * 100 : 0
   if (s.mc901) s.tocLech = 0
   else s.tocLech += Math.max(-0.05 * dt, Math.min(0.05 * dt, tocDich - s.tocLech))
-  s.toc = cong(s.pha) + s.tocLech - s.tocSK
+  const coVot = s.vot != null
+  s.toc = cong(s.pha) + s.tocLech - s.tocSK + tocVot(s, ts)
+  if (coVot && !s.vot && s.lenh !== "dung") ghi(s, "Tự động", "Bộ điều tốc đã kéo tốc độ về 100 %")
   // công suất P theo bộ điều tốc
   if (s.mc901) s.p += Math.max(-ts.docTai * dt, Math.min(ts.docTai * dt, s.pDat - s.p))
   else s.p = 0
@@ -1083,6 +1318,9 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   } else {
     s.ie = Math.max(0, s.ie - (R * s.ie) / L * dt)
   }
+  if (s.mc901 && !s.excOn) matKichTu(s, ts, dt)
+  else if (!s.mc901) s.mkt = null
+  if (s.sc && !s.sc.xong && s.sc.loai === "cau2" && s.toc < 1 && s.sc.buoc[0].xong && s.sc.buoc[1].xong) danhDau(s, "dung")
   if (!(s.excOn && !s.dangMoiTu && !s.dapTu)) capNhatDang(s, ts, tatCa(false), dt, {})
   if (!(s.excOn && s.mc901)) { s.pe = s.p; s.gocR = -1; s.dw = 0; s.ugCham = ugPu(s, ts) }
   chayPss(s, ts, dt)
