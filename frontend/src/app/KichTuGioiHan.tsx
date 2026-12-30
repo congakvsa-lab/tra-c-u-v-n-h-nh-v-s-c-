@@ -22,7 +22,7 @@ export function SuKien({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
   return (
     <div className="flex items-center gap-1.5">
       <NativeSelect value={dang ? s.suKien!.loai : chon} disabled={dang} onChange={(e) => setChon(e.target.value as LoaiSK)} size="sm" className="w-60" aria-label="Sự kiện">
-        {(Object.keys(NGAN) as LoaiSK[]).map((k) => <NativeSelectOption key={k} value={k}>Sự kiện: {NGAN[k]}</NativeSelectOption>)}
+        {(Object.keys(NGAN) as LoaiSK[]).map((k) => <NativeSelectOption key={k} value={k} disabled={k === "cau2" && !(s.cauHong === 1 && !s.daSua)}>Sự kiện: {NGAN[k]}</NativeSelectOption>)}
       </NativeSelect>
       {dang
         ? <Button size="sm" variant="default" onClick={() => lam({ loai: "dungSuKien" })}><Square /> Dừng sự kiện</Button>

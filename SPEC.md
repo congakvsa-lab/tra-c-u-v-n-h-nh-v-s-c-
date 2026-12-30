@@ -449,7 +449,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - R23 (`to_vang_lech`, GĐ29). Nếu trong file có ô phương án **tô vàng** mà ô tô vàng khác số ở cột Đáp án thì **lấy theo cột Đáp án** và ghi chú vàng "STT 18: cột Đáp án ghi 4 nhưng ô tô vàng là phương án 3". Hai câu giống hệt nhau (cả nội dung và các phương án) thì giữ một, ghi chú vàng. Độ khó gộp chữ hoa chữ thường (EASY = easy), ô trống ghi "—".
 
 ## Cần xác nhận
-- (GĐ35) Thời gian bảo vệ 40 cắt khi FCB nhảy ở 160 MW sẽ tính khi xây (dòng kích từ xả qua R02 nhanh hơn trường hợp tụt theo T'd0 của trang bảo vệ 40, dự kiến khoảng 2–4 s kể cả trễ 0,5 s); ghi số thật trong bảng kết quả.
+- (GĐ35) Thời gian bảo vệ 40 cắt khi FCB nhảy (tính khi xây, từ thông tụt theo T'd0 = 6 s như trang bảo vệ 40): **3,8 s ở 160 MW, 3,6 s ở 170 MW** (gồm trễ 0,5 s). Có đúng với thực tế không?
 - (GĐ29) Ký hiệu phương án khi hiện: Điều hành viên **1 2 3 4**, Trưởng ca **A B C D** (theo cách các phương án trong file nhắc nhau; đổi được trong cài đặt bộ đề). Chỉ là nhãn đứng trước phương án, **nội dung phương án giữ nguyên như file**. Mức đạt mặc định 80 % (sửa được).
 - (GĐ29) Bộ đề lấy theo chức danh: chức danh hiện ghi "ĐHV"; người chức danh Trưởng ca cần ghi "TC" hoặc "Trưởng ca" trong Biên soạn → Nhân viên.
 - (GĐ27) Dòng chạy vòng khi chập vòng là ước lượng: hệ số 520 A mỗi vòng chọn để ngưỡng 2 500 A ứng với 5 vòng (người dùng chọn); dòng lệch bình thường 50 A và 0,8 % dòng máy phát khi ngắn mạch ngoài là giả định, thay bằng số đo "G TRANSVERSE" khi có. Ngắn mạch ① ② trong cuộn dây coi như các nhánh còn cân bằng.

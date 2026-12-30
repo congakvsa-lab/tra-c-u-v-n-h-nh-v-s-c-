@@ -1227,7 +1227,8 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   let uf = 0
   if (s.xaF02) {
     // xả qua F02 / R02: tắt nhanh
-    s.ie = s.ie * Math.exp(-dt / 0.3)
+    // đang nối lưới: dòng cảm ứng từ stator giữ dòng rotor lâu hơn (thấy rõ đường xả qua F02 / R02)
+    s.ie = s.ie * Math.exp(-dt / (s.mc901 ? 1 : 0.3))
     if (s.ie < 0.5) { s.ie = 0; s.xaF02 = false }
     uf = 0
   } else if (s.excOn && s.dapTu) {

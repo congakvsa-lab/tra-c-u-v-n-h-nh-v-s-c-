@@ -8,10 +8,11 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  MAC_DINH_KT, apHL, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
+  MAC_DINH_KT, TEN_LOI, apHL, chay, den, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, OGo, PSettings } from "./KichTuLuoi"
+import { XuLySuCo } from "./KichTuSuCo"
 import { BoGioiHan, SuKien } from "./KichTuGioiHan"
 import { DaoDongP } from "./KichTuPss"
 
@@ -84,7 +85,7 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
     <Khung ten="Máy tính trung tâm" phu="H1 OVERVIEW" className="flex-1">
       <KhoiCon ten="H1 CONTROL">
         <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-          <DenLenh ten="Alarm reset" sang={s.loi != null} onClick={() => lam({ loai: "alarmReset" })} />
+          <DenLenh ten="Alarm reset" sang={s.loi != null || s.baoDong != null} onClick={() => lam({ loai: "alarmReset" })} />
           <DenLenh ten="NO VOLT" sang={d.noVolt} nhap={d.nhapNoVolt} onClick={() => lam({ loai: "noVolt" })} />
           <DenVuong ten="Start ready" sang={d.startReady} />
           <DenLenh ten="NO LOAD" sang={d.noLoad} nhap={d.nhapNoLoad} onClick={() => lam({ loai: "noLoad" })} />
@@ -146,7 +147,7 @@ function trangThaiMach(s: TrangThaiKT) {
   if (s.xaF02) return "Xả dòng kích từ qua F02 / R02"
   if (s.dapTu) return "Dập từ: áp âm, dòng giảm dần (cùng chiều)"
   if (s.dangMoiTu) return s.q13 ? "Mồi từ từ ắc quy (Q13 → A03)" : "Mồi từ: không có nguồn (Q13 đang mở)"
-  if (s.excOn) return "Tự nuôi: đầu cực → TE1 → +EG.1"
+  if (s.excOn) return s.cauHong === 1 ? "Tự nuôi: đầu cực → TE1 → +EG.1 · chạy 1 cầu" : "Tự nuôi: đầu cực → TE1 → +EG.1"
   return "Kích từ tắt"
 }
 
@@ -441,8 +442,12 @@ function BangLCP({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; ts: TriS
     <div className="rounded-xl bg-[#2f3437] p-3" onPointerUp={nha} onPointerLeave={nha}>
       <div className="rounded-md bg-[#9ccf6a] px-2.5 py-2 font-mono text-[12px] leading-[17px] text-[#1f3b14] shadow-inner">
         {xemLoi
-          ? (s.loi != null
-              ? <><div className="flex justify-between gap-2"><span>01 FAULT {s.loi}</span><span>FIELD FLASH FAILT</span></div><div>Mồi từ thất bại – giữ Reset hơn 1 s để xóa</div></>
+          ? (s.loi != null || s.baoDong
+              ? <>
+                  {s.loi != null && <div className="flex justify-between gap-2"><span>01 FAULT {s.loi}</span><span className="truncate">{TEN_LOI[s.loi]?.[0] ?? ""}</span></div>}
+                  {s.baoDong && <div className="flex justify-between gap-2"><span>{s.loi != null ? "02" : "01"} ALARM</span><span className="truncate">{s.baoDong}</span></div>}
+                  <div>{s.loi != null ? `${TEN_LOI[s.loi]?.[1] ?? "Có lỗi"} – giữ Reset hơn 1 s để xóa` : "Giữ Reset hơn 1 s để xóa"}</div>
+                </>
               : <div>Không có lỗi</div>)
           : tamDong
             ? dong.map(([ten, gt], i) => (
@@ -457,7 +462,7 @@ function BangLCP({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; ts: TriS
       </div>
       <div className="mt-2.5 grid grid-cols-10 gap-1">
         {phimMH.map((t) => {
-          const sang = thuDen || (t === "123" && tamDong && !xemLoi) || (t === "▬" && !tamDong && !xemLoi) || (t === "⚠" && s.loi != null)
+          const sang = thuDen || (t === "123" && tamDong && !xemLoi) || (t === "▬" && !tamDong && !xemLoi) || (t === "⚠" && (s.loi != null || s.baoDong != null))
           return (
             <button key={t} onClick={() => bam(t)} onPointerDown={() => nhan(t)} title={t === "Reset" ? "Bấm: xóa hiển thị lỗi; giữ hơn 1 s: xóa lỗi trong bộ xử lý" : undefined}
               className={cn("relative h-7 overflow-hidden rounded border border-[#b9bdb4] bg-[#e7e9e2] px-0 text-[9.5px] font-semibold tracking-tighter text-[#2f3437] hover:bg-white active:bg-[#cfd3c8]", t === "⚠" && "text-red-700")}>
@@ -610,6 +615,7 @@ export function KichTu() {
   const [dung, setDung] = useState(false)
   const [nhanh, setNhanh] = useState(1)
   const [the, setThe] = useState<"dt" | "pq" | "dao">("dt")
+  const [theDuoi, setTheDuoi] = useState<"gh" | "sc">("gh")
   const tsRef = useRef(ts)
   tsRef.current = ts
 
@@ -652,6 +658,9 @@ export function KichTu() {
   // bắt đầu sự kiện PSS: tắt chạy nhanh, mở thẻ Dao động P (F175, F176)
   const daoT0 = s.dao?.t0
   useEffect(() => { if (daoT0 != null) { setNhanh(1); setThe("dao") } }, [daoT0])
+  // bắt đầu sự cố (đợt 5): tắt chạy nhanh, mở thẻ Xử lý sự cố (F178)
+  const scT0 = s.sc?.t0
+  useEffect(() => { if (scT0 != null) { setNhanh(1); setTheDuoi("sc") } }, [scT0])
 
   return (
     <div className="min-w-0 space-y-3">
@@ -714,7 +723,16 @@ export function KichTu() {
       </div>
       <div className="grid gap-3 @min-[1080px]:grid-cols-[minmax(0,1.7fr)_minmax(360px,1fr)] [@media(min-width:1080px)]:grid-cols-[minmax(0,1.7fr)_minmax(360px,1fr)]">
         <Khung ten="Nhật ký sự kiện"><NhatKy s={s} /></Khung>
-        <Khung ten="Bộ giới hạn" phu="tham số 13xx, 14xx, 15xx, 19xx"><BoGioiHan s={s} ts={ts} lam={lam} /></Khung>
+        <Khung ten={theDuoi === "sc" ? "Xử lý sự cố" : "Bộ giới hạn"} phu={theDuoi === "sc" ? "chấm từng bước" : "tham số 13xx, 14xx, 15xx, 19xx"}>
+          <div className="flex gap-1 border-b border-(--khung-vien) px-3 pt-2">
+            {([["gh", "Bộ giới hạn"], ["sc", "Xử lý sự cố"]] as const).map(([k, t]) => (
+              <button key={k} onClick={() => setTheDuoi(k)} className={cn("relative rounded-t-md border border-b-0 px-3 py-1 text-[13px]", theDuoi === k ? "border-(--khung-vien) bg-white font-medium text-(--chu)" : "border-transparent text-(--chu-phu) hover:text-(--chu)")}>
+                {t}{k === "sc" && s.sc && !s.sc.xong && <span className="absolute right-0.5 top-1 size-1.5 rounded-full bg-red-500" />}
+              </button>
+            ))}
+          </div>
+          {theDuoi === "sc" ? <XuLySuCo s={s} lam={lam} /> : <BoGioiHan s={s} ts={ts} lam={lam} />}
+        </Khung>
       </div>
     </div>
   )

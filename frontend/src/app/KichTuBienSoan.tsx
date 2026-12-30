@@ -85,7 +85,13 @@ const O4: [SoKT, string, string][] = [
   ["hQt", "Hằng số quán tính tổ máy H", "s"],
   ["skSut", "Sự cố lưới thoáng qua: áp lưới còn", "%"],
 ]
-const TAT_CA = [...O, ...O2, ...O3, ...O4]
+/** GĐ35 – sự cố (đợt 5) */
+const O5: [SoKT, string, string][] = [
+  ["scTocMax", "Tốc độ vọt tối đa khi cắt 901 ở 170 MW", "%"],
+  ["scTocVe", "Thời gian bộ điều tốc kéo tốc độ về 100 %", "s"],
+  ["bv40Tre", "Trễ bảo vệ 40", "s"],
+]
+const TAT_CA = [...O, ...O2, ...O3, ...O4, ...O5]
 const vn = (x: number) => String(Math.round(x * 10000) / 10000).replace(".", ",")
 type Chu = { so: Record<string, string>; dt: [string, string][]; nguon: string }
 const sangChu = (t: TriSoKT): Chu => ({
@@ -170,6 +176,8 @@ export function KichTuBienSoan() {
           {oSo(O3)}
           <div className="t-muc">PSS (đợt 4, sổ setting 2025)</div>
           {oSo(O4)}
+          <div className="t-muc">Sự cố (đợt 5)</div>
+          {oSo(O5)}
           <div className="space-y-2">
             <div className="t-muc">Đặc tính không tải (điện áp đầu cực % – dòng kích từ A)</div>
             <div className="grid max-w-3xl grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">
