@@ -21,7 +21,7 @@ const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
 const TEN_KHUNG = "t-the text-(--khung-chu)"
 const DO = "#dc2626"
 // màu đồ thị Diễn biến: đỏ sẫm cho dòng kích từ (đỏ tươi để cho "có điện" và cảnh báo), nâu ô liu cho áp kích từ (cam để cho sự kiện / giới hạn)
-const M_IE = "#991b1b", M_UE = "#0f766e", M_P = "#15803d"
+const M_IE = "#991b1b", M_UE = "#0891b2", M_P = "#15803d"
 const M_C1 = "#4f46e5", M_C2 = "#be185d" // dòng cầu 1, cầu 2 (F184)
 const XAM = "#94a3b8"
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
