@@ -10,14 +10,15 @@ const MA: Record<LoaiSC, string> = {
   kenh1: "Lỗi 120 – Machine PT fail",
   cau1: "Converter alarm – cầu 1",
   cau2: "Lỗi 43 – Converter failure",
-  fcbNhay: "FCB trip – mất kích từ, bảo vệ 40",
+  apCao40: "Áp lưới 280 kV – bảo vệ 40",
+  loi106: "Lỗi 106 – OC1 inverse time",
 }
 const so1 = (x: number) => x.toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 export function XuLySuCo({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
   const sc = s.sc
   if (!sc) return <div className="t-ghichu px-4 py-3">Chưa có sự cố. Chọn sự cố trong ô Sự kiện khi đang phát.</div>
-  const hong = s.hongK1 || s.cauHong > 0
+  const hong = s.hongK1 || s.cauHong > 0 || s.mat106
   const nSai = sc.sai.length
   return (
     <div className="space-y-2.5 px-4 py-3">
