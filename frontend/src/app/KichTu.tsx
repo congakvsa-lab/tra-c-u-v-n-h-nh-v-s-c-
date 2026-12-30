@@ -201,12 +201,19 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
   // màu máy phát (người dùng chốt 29/12/2026): Standstill xanh lá; đang quay chưa kích từ (NO VOLT) trắng;
   // đã kích từ, xác lập không tải (NO LOAD) hồng nhạt; hòa lưới (901 đóng) đỏ như các trang khác
   const mf = mauMay(s, noLoad)
-  const cF02 = s.xaF02 ? DO : XAM // FCB mở khi còn dòng: xả qua F02
+  // F02: hai thyristor song song ngược. Thanh trên (232) là +, thanh dưới (362) là −.
+  // con trái (anot phía +, dẫn + → −): quá áp dương > 1000 V; con phải (anot phía −, dẫn − → +): cắt FCB,
+  // cuộn rotor giữ chiều dòng, điện áp đảo chiều → dòng vòng rotor → R02 → con phải → rotor
+  const quaApF02 = s.ue > 1000
+  const cF02A = quaApF02 ? DO : XAM, cF02B = s.xaF02 ? DO : XAM
+  const cF02 = s.xaF02 || quaApF02 ? DO : XAM // khung, R02 và dây nối của bộ dập từ
   const cCau = tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều từ cầu tới Q02 (hai cực)
   const cAm = cDC === DO || s.xaF02 ? DO : XAM // dây − phía rotor
+  const cRotor = cDC === DO || s.xaF02 ? DO : XAM // cuộn rotor và dây + từ F02 xuống cuộn: có dòng cả khi xả
+  const cAmQ02 = cDC // dây − từ tiếp điểm dưới Q02 xuống: FCB mở thì không có dòng
   // đường dòng một chiều: cầu (+) → Q02 → cuộn rotor → dây (−) → Q02 → cầu; khi xả: rotor → F02 / R02 → rotor
   const vongChinh = "M268,232 L526,232 L526,422 L84,422 L84,362 L444,362 L444,258 L268,258"
-  const vongXa = "M486,362 L486,232 L526,232 L526,422 L84,422 L84,362 Z"
+  const vongXa = "M486,362 L486,301 L500,301 L500,279 L486,279 L486,232 L526,232 L526,422 L84,422 L84,362 Z" // qua con thyristor phải
   const chu = "fill-(--chu) text-[14px] font-semibold"
   const phu = "fill-(--chu-nhat) text-[12.5px]"
   // thyristor: tam giác + vạch, cực điều khiển chéo
@@ -231,16 +238,16 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <line x1="40" y1="428" x2="60" y2="428" stroke={XAM} strokeWidth="1.6" />
       <text x="22" y="430" className={chu}>G</text>
       {/* cuộn kích từ cạnh máy phát */}
-      <path d="M84,377 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cDC} strokeWidth="2" />
-      <line x1="84" y1="407" x2="84" y2="422" stroke={cDC} strokeWidth="2" />
+      <path d="M84,377 c10,0 10,10 0,10 c10,0 10,10 0,10 c10,0 10,10 0,10" fill="none" stroke={cRotor} strokeWidth="2" />
+      <line x1="84" y1="407" x2="84" y2="422" stroke={cRotor} strokeWidth="2" />
       <line x1="84" y1="377" x2="84" y2="362" stroke={cAm} strokeWidth="2" />
       {/* dây (−): đầu − cuộn rotor → bộ dập từ → cực − của Q02 → cầu chỉnh lưu */}
       <line x1="84" y1="362" x2="486" y2="362" stroke={cAm} strokeWidth="2" />
-      <line x1="444" y1="362" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
+      <line x1="444" y1="362" x2="444" y2="258" stroke={cAmQ02} strokeWidth="2" />
       <circle cx="444" cy="362" r="3.5" fill={cAm} />
       <text x="94" y="374" className="fill-(--chu) text-[13px] font-bold">−</text>
       <text x="94" y="418" className="fill-(--chu) text-[13px] font-bold">+</text>
-      <line x1="84" y1="422" x2="526" y2="422" stroke={cDC} strokeWidth="2" />
+      <line x1="84" y1="422" x2="526" y2="422" stroke={cRotor} strokeWidth="2" />
       {/* rẽ sang MBA kích từ */}
       <line x1="50" y1="232" x2="100" y2="232" stroke={cAC} strokeWidth="2" />
       <circle cx="112" cy="232" r="12" fill="none" stroke={cAC} strokeWidth="2" />
@@ -308,10 +315,11 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
           : <line key={y} x1="422" y1={y + 6} x2="436" y2={y - 6} stroke="#16A34A" strokeWidth="2.4" />)}
       </g>
       <line x1="441" y1="232" x2="452" y2="232" stroke={cDC} strokeWidth="2" />
-      <line x1="441" y1="258" x2="444" y2="258" stroke={cAm} strokeWidth="2" />
+      <line x1="441" y1="258" x2="444" y2="258" stroke={cAmQ02} strokeWidth="2" />
       <text x="416" y="208" className={cn(chu, "cursor-pointer")} onClick={() => lam({ loai: "fcb" })}>Q02 (FCB)</text>
-      <line x1="452" y1="232" x2="526" y2="232" stroke={cDC} strokeWidth="2" />
-      <line x1="526" y1="232" x2="526" y2="422" stroke={cDC} strokeWidth="2" />
+      <line x1="452" y1="232" x2="486" y2="232" stroke={cDC} strokeWidth="2" />
+      <line x1="486" y1="232" x2="526" y2="232" stroke={cRotor} strokeWidth="2" />
+      <line x1="526" y1="232" x2="526" y2="422" stroke={cRotor} strokeWidth="2" />
       {/* bộ phóng điện F02 (thyristor T1 song song ngược) rẽ từ mạch kích từ, dưới là R02 để hở */}
       <line x1="486" y1="232" x2="486" y2="262" stroke={cF02} strokeWidth="1.6" />
       <rect x="458" y="262" width="56" height="62" rx="3" fill="#fff" stroke={cF02} strokeWidth="1.4" />
@@ -323,8 +331,8 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
         <line x1="474" y1="301" x2="500" y2="301" />
         <line x1="486" y1="301" x2="486" y2="324" />
       </g>
-      {thyr(474, 290, cF02)}
-      <g transform="rotate(180 500 290)">{thyr(500, 290, cF02)}</g>
+      <g><title>Thyristor dẫn từ + sang −: mở khi quá áp trên 1000 V, xả năng lượng qua R02</title>{thyr(474, 290, cF02A)}</g>
+      <g transform="rotate(180 500 290)"><title>Thyristor dẫn từ − sang +: mở khi cắt FCB, dòng kích từ giữ chiều cũ chạy vòng qua R02</title>{thyr(500, 290, cF02B)}</g>
       <text x="492" y="320" className="fill-(--chu-nhat) text-[11px]">T1</text>
       <line x1="486" y1="324" x2="486" y2="330" stroke={cF02} strokeWidth="1.6" />
       <rect x="480" y="330" width="12" height="24" fill="#fff" stroke={cF02} strokeWidth="1.4" />
@@ -332,9 +340,9 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <text x="500" y="346" className={phu}>R02</text>
       <line x1="486" y1="354" x2="486" y2="362" stroke={cF02} strokeWidth="1.6" />
       <circle cx="486" cy="362" r="3.5" fill={cAm} />
-      <circle cx="486" cy="232" r="3.5" fill={cDC} />
+      <circle cx="486" cy="232" r="3.5" fill={cRotor} />
       {/* mũi tên chiều dòng điện */}
-      {s.xaF02 ? <MuiTenDong d={vongXa} dai={1264} ie={s.ie} />
+      {s.xaF02 ? <MuiTenDong d={vongXa} dai={1292} ie={s.ie} />
         : (s.fcb && (s.excOn || s.ie > 0.5)) && <MuiTenDong d={vongChinh} dai={1590} ie={s.ie} />}
       {/* nhãn trạng thái */}
       <rect x="110" y="306" width="290" height="26" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
