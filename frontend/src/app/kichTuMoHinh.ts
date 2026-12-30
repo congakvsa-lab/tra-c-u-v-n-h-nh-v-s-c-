@@ -149,7 +149,7 @@ export type TrangThaiKT = {
   goc: number // °, góc lệch máy phát – lưới
   choDong: number // s còn lại tới khi 901 đóng (−1: chưa ra lệnh)
   p: number; pDat: number; q: number; iMF: number
-  tach: null | "noLoad" | "dung"
+  tach: null | "noLoad" | "noVolt" | "dung"
   canhBao: string[] // các cảnh báo P–Q đang có
   hoaKhop: number // bit 1: đã khớp áp, bit 2: đã khớp tần số (để ghi nhật ký một lần)
   // GĐ32 – bộ giới hạn
@@ -358,7 +358,7 @@ export function den(s: TrangThaiKT, ts: TriSoKT) {
     // đèn chế độ đã chọn nhấp nháy trong lúc đang chuyển tới (người dùng chốt 29/12/2026)
     nhapGen: s.loi == null && !s.mc901 && (s.choGen || s.hoa),
     nhapNoLoad: s.loi == null && (s.tach === "noLoad" || (!s.mc901 && s.lenh === "noLoad" && !s.choGen && !s.hoa && (s.choTuDong || (s.excOn && !s.dapTu) || s.local) && !(s.toc >= 95 && s.u >= 95))),
-    nhapNoVolt: s.loi == null && !s.mc901 && s.lenh === "noVolt" && !(s.toc >= 95 && s.u < 95),
+    nhapNoVolt: s.tach === "noVolt" || (s.loi == null && !s.mc901 && s.lenh === "noVolt" && !(s.toc >= 95 && s.u < 95)),
     nhapStandstill: s.tach === "dung" || (s.lenh === "dung" && s.toc >= 1),
     gen: s.mc901,
     auto: s.auto, manual: !s.auto, local: s.local,
@@ -467,6 +467,7 @@ function catMay901(s: TrangThaiKT, ts: TriSoKT, nd: string) {
   const a = Math.max(0, ((ts.scTocMax - 100) * s.p) / ts.pMax)
   ghi(s, "Tự động", `${nd} (P ${so(s.p, 0)} MW) – tốc độ vọt lên khoảng ${so(100 + a, 0)} %`, true)
   s.vot = a > 0.05 ? { t0: s.t, a } : null
+  if (s.tach === "noVolt") { s.lenh = "noVolt"; s.choTuDong = false } else if (s.tach === "dung") s.lenh = "dung"
   s.mc901 = false; s.p = 0; s.pDat = 0; s.q = 0; s.iMF = 0; s.goc = 0; s.tach = null; s.mvar = false; s.mkt = null
   if (s.canhBao.length) s.canhBao = []
 }
@@ -521,8 +522,8 @@ function chamTruoc(s: TrangThaiKT, tt: ThaoTac) {
   const sc = s.sc
   if (!sc || sc.xong) return
   const L = tt.loai
-  if ((sc.loai === "kenh1" || sc.loai === "cau1") && s.mc901 && (L === "noLoad" || L === "standstill"))
-    saiSC(s, `${L === "noLoad" ? "NO LOAD (tách lưới)" : "Standstill (dừng máy)"} không cần – tổ máy vẫn phát bình thường`)
+  if ((sc.loai === "kenh1" || sc.loai === "cau1") && s.mc901 && (L === "noLoad" || L === "noVolt" || L === "standstill"))
+    saiSC(s, `${L === "noLoad" ? "NO LOAD (tách lưới)" : L === "noVolt" ? "NO VOLT (tách lưới, dập từ)" : "Standstill (dừng máy)"} không cần – tổ máy vẫn phát bình thường`)
   if (sc.loai === "cau2" && (L === "gen" || L === "noLoad" || L === "noVolt"))
     saiSC(s, `${L === "gen" ? "GEN" : L === "noLoad" ? "NO LOAD" : "NO VOLT"} khi còn lỗi 43 – tổ máy phải dừng`)
   if (sc.loai === "fcbNhay") {
@@ -536,7 +537,7 @@ function chamSau(s0: TrangThaiKT, s: TrangThaiKT, tt: ThaoTac) {
   if (!s.sc || s.sc.xong) return
   if (tt.loai === "alarmReset" && !s0.local && (s0.loi != null || s0.baoDong)) danhDau(s, "ar")
   if (tt.loai === "kenh" && s0.kenh === 2 && s.kenh === 1) danhDau(s, "k1")
-  if (tt.loai === "noVolt" && s.sc.loai === "fcbNhay" && !s0.mc901 && s.lenh === "noVolt") danhDau(s, "nv")
+  if (tt.loai === "noVolt" && s.sc.loai === "fcbNhay" && (s.lenh === "noVolt" || s.tach === "noVolt")) danhDau(s, "nv")
 }
 /** mô tả điều đã kiểm tra (ghi nhật ký khi bấm Đã kiểm tra) */
 function moTaKiemTra(s: TrangThaiKT, ts: TriSoKT) {
@@ -569,7 +570,13 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       break
     }
     case "noVolt": {
-      if (s.mc901) { ghi(s, TT, "NO VOLT không thực hiện: cần tách lưới trước (NO LOAD)", true); break }
+      if (s.mc901) {
+        // như thực tế: đang phát bấm NO VOLT thì tự giảm P, Q, cắt 901, dập từ, tuabin giữ tốc độ
+        if (s.tach === "noVolt") { ghi(s, TT, "NO VOLT – đang tách lưới"); break }
+        s.tach = "noVolt"; s.pDat = 0; s.giuPhim = 0
+        ghi(s, TT, "Lệnh NO VOLT – giảm P và Q về gần 0, cắt 901, rồi dập từ (tuabin giữ tốc độ định mức)")
+        break
+      }
       if (s.cauHong >= 2) { ghi(s, TT, "NO VOLT không thực hiện: lỗi 43 – tổ máy đang dừng sau sự cố", true); break }
       if (s.hoa) { s.hoa = false; s.choDong = -1; ghi(s, "Tự động", "Dừng hòa đồng bộ") }
       ghi(s, TT, "Lệnh NO VOLT – tuabin giữ tốc độ định mức, không kích từ")
@@ -1192,6 +1199,7 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
       s.mc901 = false; s.p = 0; s.q = 0; s.iMF = 0; s.goc = 0
       if (s.canhBao.length) { s.canhBao = []; ghi(s, "Tự động", "Hết cảnh báo") }
       if (s.tach === "dung") { s.lenh = "dung"; dapTu(s, "Tự động", "Standstill") }
+      else if (s.tach === "noVolt") { s.lenh = "noVolt"; s.choTuDong = false; dapTu(s, "Tự động", "NO VOLT") }
       else s.lenh = "noLoad"
       s.tach = null
     }
