@@ -15,6 +15,7 @@ import { BieuDoPQ, DongBoKe, OGo, PSettings } from "./KichTuLuoi"
 import { XuLySuCo } from "./KichTuSuCo"
 import { BoGioiHan, SuKien } from "./KichTuGioiHan"
 import { DaoDongP } from "./KichTuPss"
+import { TruotCuc } from "./KichTuTruot"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -643,7 +644,7 @@ export function KichTu() {
   const [s, setS] = useState<TrangThaiKT>(() => khoiTao(MAC_DINH_KT, "bt"))
   const [dung, setDung] = useState(false)
   const [nhanh, setNhanh] = useState(1)
-  const [the, setThe] = useState<"dt" | "pq" | "dao">("dt")
+  const [the, setThe] = useState<"dt" | "pq" | "dao" | "truot">("dt")
   const [theDuoi, setTheDuoi] = useState<"gh" | "sc">("gh")
   const tsRef = useRef(ts)
   tsRef.current = ts
@@ -654,7 +655,7 @@ export function KichTu() {
       .catch((e: Error) => setLoiTai(e.message))
   }, [])
 
-  // đồng hồ mô phỏng: chạy đúng thời gian thật (×5 khi chạy nhanh)
+  // đồng hồ mô phỏng: chạy đúng thời gian thật (×5 khi chạy nhanh, ×0,1 khi chạy chậm trong sự cố ngắn mạch gần)
   useEffect(() => {
     if (dung) return
     let truoc = performance.now()
@@ -667,7 +668,11 @@ export function KichTu() {
     return () => window.clearInterval(id)
   }, [dung, nhanh])
 
-  const lam = useCallback<Lam>((t) => setS((x) => thaoTac(x, t, tsRef.current)), [])
+  const lam = useCallback<Lam>((t) => {
+    // ngắn mạch gần (F185): diễn biến chưa tới 1 s – chạy chậm ×0,1 ngay từ lúc bấm Bắt đầu, mở thẻ Trượt cực
+    if (t.loai === "suKien" && t.ten === "nm78") { setNhanh(0.1); setThe("truot") }
+    setS((x) => thaoTac(x, t, tsRef.current))
+  }, [])
   // phím cách: tạm dừng / chạy tiếp (như trang Rơ le bảo vệ); không bắt khi đang gõ vào ô
   useEffect(() => {
     const phim = (e: KeyboardEvent) => {
@@ -683,13 +688,18 @@ export function KichTu() {
   const d = den(s, ts)
   // đóng 901 thì tự chuyển sang biểu đồ P–Q, mở 901 thì về đặc tính không tải
   const mc901 = s.mc901
-  useEffect(() => { setThe(mc901 ? "pq" : "dt") }, [mc901])
+  useEffect(() => { setThe((t) => (t === "truot" ? t : mc901 ? "pq" : "dt")) }, [mc901]) // thẻ Trượt cực giữ tới khi bấm tay
   // bắt đầu sự kiện PSS: tắt chạy nhanh, mở thẻ Dao động P (F175, F176)
   const daoT0 = s.dao?.t0
   useEffect(() => { if (daoT0 != null) { setNhanh(1); setThe("dao") } }, [daoT0])
   // bắt đầu sự cố (đợt 5): tắt chạy nhanh, mở thẻ Xử lý sự cố (F178)
   const scT0 = s.sc?.t0
-  useEffect(() => { if (scT0 != null) { setNhanh(1); setTheDuoi("sc") } }, [scT0])
+  const scLoai = s.sc?.loai
+  useEffect(() => { if (scT0 != null) { if (scLoai !== "nm78") setNhanh(1); setTheDuoi("sc") } }, [scT0, scLoai])
+  // hết chạy chậm: 1 s sau khi 78 cắt 901, hoặc hết 3 s khi máy giữ được đồng bộ (hoặc sự cố không bắt đầu được)
+  const gt = s.truot, t78 = gt?.t78
+  const hetCham = !gt || s.sc?.loai !== "nm78" || s.sc.t0 !== gt.t0 || s.t - gt.t0 > (t78 != null ? t78 + 1 : 3)
+  useEffect(() => { if (hetCham) setNhanh((x) => (x < 1 ? 1 : x)) }, [hetCham])
 
   return (
     <div className="min-w-0 space-y-3">
@@ -715,6 +725,7 @@ export function KichTu() {
         </NativeSelect>
         <Button size="sm" variant="outline" onClick={() => setDung((x) => !x)}>{dung ? <><Play /> Tiếp tục</> : <><Pause /> Tạm dừng</>}</Button>
         <Button size="sm" variant="outline" className={cn(nhanh > 1 && "border-[#1D5FBF] bg-[#EEF4FC] text-[#1D5FBF] hover:bg-[#E2ECFA]")} aria-pressed={nhanh > 1} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Nhanh ×5</Button>
+        {nhanh < 1 && <Button size="sm" variant="outline" className="border-orange-400 bg-orange-50 text-orange-700 hover:bg-orange-100" onClick={() => setNhanh(1)} title="Bấm để chạy lại tốc độ thường">Chạy chậm ×0,1</Button>}
         <Button size="sm" variant="outline" onClick={() => lamLai()}><RotateCcw /> Làm lại</Button>
         <label className="flex h-7 items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-2.5 text-[12.5px]">
           Áp lưới
@@ -740,13 +751,13 @@ export function KichTu() {
           <Khung ten="Diễn biến theo thời gian">
             <div className="@container"><DoThiThoiGian s={s} ts={ts} /></div>
           </Khung>
-          <Khung ten={the === "pq" ? "Biểu đồ P–Q" : the === "dao" ? "Dao động công suất P" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : the === "dao" ? "quanh lúc nhiễu" : "thí nghiệm 3/2012"}>
+          <Khung ten={the === "pq" ? "Biểu đồ P–Q" : the === "dao" ? "Dao động công suất P" : the === "truot" ? "Trượt cực – F02, bảo vệ 78" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : the === "dao" ? "quanh lúc nhiễu" : the === "truot" ? "1,5 s đầu" : "thí nghiệm 3/2012"}>
             <div className="flex gap-1 border-b border-(--khung-vien) px-3 pt-2">
-              {([["dt", "Đặc tính không tải"], ["pq", "Biểu đồ P–Q"], ["dao", "Dao động P"]] as const).map(([k, t]) => (
-                <button key={k} onClick={() => setThe(k)} className={cn("rounded-t-md border border-b-0 px-3 py-1 text-[13px]", the === k ? "border-(--khung-vien) bg-white font-medium text-(--chu)" : "border-transparent text-(--chu-phu) hover:text-(--chu)")}>{t}</button>
+              {([["dt", "Đặc tính không tải"], ["pq", "Biểu đồ P–Q"], ["dao", "Dao động P"], ["truot", "Trượt cực"]] as const).map(([k, t]) => (
+                <button key={k} onClick={() => setThe(k)} className={cn("rounded-t-md border border-b-0 px-2 py-1 text-[13px] whitespace-nowrap", the === k ? "border-(--khung-vien) bg-white font-medium text-(--chu)" : "border-transparent text-(--chu-phu) hover:text-(--chu)")}>{t}</button>
               ))}
             </div>
-            <div className="p-3">{the === "pq" ? <BieuDoPQ s={s} ts={ts} /> : the === "dao" ? <DaoDongP s={s} ts={ts} /> : <DoThiDacTinh s={s} ts={ts} />}</div>
+            <div className="p-3">{the === "pq" ? <BieuDoPQ s={s} ts={ts} /> : the === "dao" ? <DaoDongP s={s} ts={ts} /> : the === "truot" ? <TruotCuc s={s} /> : <DoThiDacTinh s={s} ts={ts} />}</div>
           </Khung>
         </div>
       </div>

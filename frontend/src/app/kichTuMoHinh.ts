@@ -131,6 +131,9 @@ const SK_SUT = 0.6, SK_SUT_T = 30, SK_CAO = 250, SK_CAO_T = 60, SK_TAN = 10, SK_
 const MUC_S_TRAN = 3.32 // mức giới hạn stator khi chưa đủ nhiệt (332 %, theo 1405)
 export type Mau = { t: number; toc: number; u: number; ie: number; ue: number; p: number; q: number; c1: number; c2: number; ul: number } // c1, c2: dòng cầu 1, cầu 2 (A); ul: điện áp lưới (kV)
 export type TinhHuong = "bt" | "mt"
+/** ghi 1,5 s đầu của sự cố ngắn mạch gần (F185): [t (s), áp rotor (V), góc rotor (°, NaN sau khi cắt 901), P (MW), áp lưới (kV)] */
+export type GhiTruot = { t0: number; p0: number; mau: [number, number, number, number, number][]; t78?: number; gocMax: number }
+export const TRUOT_DAI = 1.5
 
 export type TrangThaiKT = {
   t: number
@@ -192,6 +195,7 @@ export type TrangThaiKT = {
   pssBat: boolean; pssTd: boolean; pssT: number; pssKhoaT: number; pssLyDo: string
   pssRa: number // %, tín hiệu PSS (đã giới hạn)
   dao: DaoDong | null; daoTruoc: DaoDong | null
+  truot: GhiTruot | null; truotTruoc: GhiTruot | null // thẻ "Trượt cực" (F185): lần này / lần trước
   // GĐ35 – sự cố
   hongK1: boolean // kênh 1 mất tín hiệu TU đo (lỗi 120), chưa Reset sau khi sửa
   cauHong: number // số cầu chỉnh lưu hỏng (0, 1, 2), còn tới khi Reset sau khi sửa
@@ -355,7 +359,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     mucR: (ts.ghIeMax / 100) * ts.ieDm, mucS: MUC_S_TRAN, satS: false, ieCan: 0, iCan: 0, daNhietR: false, daNhietS: false, vhzT: 0, uVhz: ts.vhzU,
     suKien: null, apSK: null, tocSK: 0,
     pe: 0, gocR: -1, dw: 0, eLoc: 0, ugCham: 1, datSK: 0,
-    pssBat: true, pssTd: false, pssT: 0, pssKhoaT: 0, pssLyDo: "", pssRa: 0, dao: null, daoTruoc: null,
+    pssBat: true, pssTd: false, pssT: 0, pssKhoaT: 0, pssLyDo: "", pssRa: 0, dao: null, daoTruoc: null, truot: null, truotTruoc: null,
     hongK1: false, cauHong: 0, daSua: false, baoDong: null, sc: null, vot: null, mkt: null, t40: 0, mat106: false, f02A: 0, f02B: 0, truot78: false, nmGoc: null,
     nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: nguồn mồi từ Q13 đang mở" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
     mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0, c1: 0, c2: 0, ul: ts.uLuoiChuan }],
@@ -537,6 +541,8 @@ function batDauSuCo(s: TrangThaiKT, ts: TriSoKT, ten: LoaiSC) {
     catMay901(s, ts, "Cắt 901 do lỗi 106")
   } else if (ten === "nm78") {
     s.suKien = { loai: "nm78", t0: s.t }; s.truot78 = false
+    s.truotTruoc = s.truot
+    s.truot = { t0: s.t, p0: s.p, mau: [[0, s.ue, s.gocR >= 0 ? (s.gocR * 180) / Math.PI : NaN, s.pe, apHL(s)]], gocMax: 0 }
     ghi(s, TD, `Ngắn mạch ba pha trên đường dây 220 kV gần nhà máy: áp lưới còn ${so(NM_CON * 100, 0)} %, máy cắt đầu đường dây cắt chậm sau ${so(NM_T, 1)} s`, true)
   } else {
     // áp lưới vọt cao: kích từ khỏe; coi như bộ giới hạn thiếu kích từ không kịp giữ (giả lập để thấy 40 cắt)
@@ -1453,6 +1459,12 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   s.ue = Math.max(-F02_NGUONG, Math.min(F02_NGUONG, uRotor))
   if (!s.mc901) s.u = Math.max(apTheoDong(ts, s.ie), ts.uDu) * s.toc / 100
   // ghi mẫu đồ thị mỗi 0,25 s
+  if (s.truot && s.t - s.truot.t0 <= TRUOT_DAI + 1e-9) {
+    const g = s.mc901 && s.gocR >= 0 ? (s.gocR * 180) / Math.PI : NaN
+    const t78 = s.sc?.loai === "nm78" && s.sc.t0 === s.truot.t0 ? s.sc.t40 : undefined
+    s.truot = { ...s.truot, mau: [...s.truot.mau, [s.t - s.truot.t0, s.ue, g, s.mc901 ? s.pe : 0, apHL(s)]],
+      gocMax: Number.isFinite(g) ? Math.max(s.truot.gocMax, g) : s.truot.gocMax, t78 }
+  }
   const day = !!s.sc && !s.sc.xong && s.sc.loai === "nm78" && s.t - s.sc.t0 < 3 // ghi mỗi bước: trượt cực chưa tới 1 s
   if (day || Math.floor(s.t * 4) !== Math.floor(t0 * 4)) {
     const [c1, c2] = dongCau(s)

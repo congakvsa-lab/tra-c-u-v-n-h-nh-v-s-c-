@@ -318,6 +318,7 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - **Bảo vệ 78** (N1 = 1, không trễ): góc rotor vượt 180° là đếm 1 lần trượt; cắt khi góc tới mức TripAngle 80° phía bên kia (khoảng 280°) để máy cắt không cắt lúc góc lệch lớn. Nhật ký "78 ACTION (U1 RJ1B 78 ACTION) – chỉ cắt 901 (FCB vẫn đóng)". Bảo vệ 40 (trễ 0,5 s) không kịp tác động trước 78.
   - Sau khi cắt 901: như sự cố áp lưới cao – tốc độ vọt (theo F181a) rồi về 100 %, máy về không tải **còn kích từ**, đèn NO LOAD; F02 thôi dẫn.
   - Các bước: (1) Alarm reset (báo động 78 ACTION); (2) Đã kiểm tra – xác nhận 78 tác động, 901 mở, kích từ còn, F02 đã dẫn; (3) GEN hòa lại. Thao tác sai: Standstill, NO VOLT (kích từ vẫn tốt, không cần dừng).
+  - Quan sát (người dùng chọn 31/12/2026): bấm Bắt đầu thì tự **chạy chậm ×0,1** (nút cam "Chạy chậm ×0,1", bấm để thôi), hết chậm 1 s sau khi 78 cắt hoặc hết 3 s khi giữ được đồng bộ; khung phải tự mở thẻ **"Trượt cực"** (1,5 s đầu: áp rotor với vạch ±1000 V và nền đỏ nhạt khi F02 dẫn, góc rotor với vạch 180° / 280°, P; khoảng ngắn mạch tô xám; lần trước nét đứt cam), thẻ giữ tới khi bấm tay.
   - Máy giữ được đồng bộ (tải thấp): sau 3 s nhật ký ghi "Máy giữ được đồng bộ – bảo vệ 78 không tác động", thẻ Xử lý sự cố ghi kết thúc, **không chấm** (người dùng đồng ý).
 
 ## Dữ liệu
