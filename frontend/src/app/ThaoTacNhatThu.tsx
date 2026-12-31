@@ -176,16 +176,16 @@ export function ThaoTacNhatThu() {
           <SoDuongDay x={990} y={48} gt={sd.dz["273"]} ten="ĐZ 273" />
           <SoDuongDay x={990} y={200} gt={sd.dz["274"]} ten="ĐZ 274" />
           {/* tổ máy */}
-          <NhanSo x={142} y={464} ten="" gt={sd.u.U2 ? "15,75 kV" : "0 kV"} />
-          <NhanSo x={902} y={464} ten="" gt={sd.u.U1 ? "15,75 kV" : "0 kV"} />
-          <SoMba x={142} y={425} ten="T2" gt={sd.mba.T2} />
-          <SoMba x={902} y={425} ten="T1" gt={sd.mba.T1} />
-          <MayPhat x={120} y={600} h="H2" s={s} sd={sd} mau={mauNut("nH2")} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
-          <MayPhat x={880} y={600} h="H1" s={s} sd={sd} mau={mauNut("nH1")} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
+          <NhanSo x={142} y={512} ten="" gt={sd.u.U2 ? "15,75 kV" : "0 kV"} />
+          <NhanSo x={902} y={512} ten="" gt={sd.u.U1 ? "15,75 kV" : "0 kV"} />
+          <SoMba x={142} y={445} ten="T2" gt={sd.mba.T2} />
+          <SoMba x={902} y={445} ten="T1" gt={sd.mba.T1} />
+          <MayPhat x={120} y={810} h="H2" s={s} sd={sd} mau={mauNut("nH2")} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
+          <MayPhat x={880} y={810} h="H1" s={s} sd={sd} mau={mauNut("nH1")} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
           {/* tự dùng */}
           <NhanSo x={312} y={632} ten="TC II" gt={sd.u.TCII ? "0,4 kV" : "0 kV"} />
           <NhanSo x={600} y={632} ten="TC I" gt={sd.u.TCI ? "0,4 kV" : "0 kV"} />
-          <NhanSo x={342} y={564} ten="TC III" gt={sd.u.TCIII ? "0,4 kV" : "0 kV"} />
+          <NhanSo x={358} y={566} ten="TC III" gt={sd.u.TCIII ? "0,4 kV" : "0 kV"} />
           {TU_TU.map((x, i) => {
             const n = `P_${TEN_TU[i]}`
             return (
@@ -422,7 +422,7 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
 /** Khung nhỏ cạnh thiết bị (đặt theo tọa độ sơ đồ, quy ra phần trăm) */
 function KhungNho({ chon, s, onDong, children }: { chon: Chon; s: TrangThai; onDong: () => void; children: React.ReactNode }) {
   void s
-  const [x, y] = chon.loai === "tb" ? [TB_THEO_ID.get(chon.id)!.x, TB_THEO_ID.get(chon.id)!.y] : chon.loai === "may" ? [chon.h === "H1" ? 880 : 120, 600] : [475, 488]
+  const [x, y] = chon.loai === "tb" ? [TB_THEO_ID.get(chon.id)!.x, TB_THEO_ID.get(chon.id)!.y] : chon.loai === "may" ? [chon.h === "H1" ? 880 : 120, 810] : [475, 488]
   const phai = x < KHUNG_W * 0.62
   const duoi = y < KHUNG_H * 0.55
   return (
