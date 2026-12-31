@@ -16,6 +16,7 @@ import { HocRoLe } from "./HocRoLe"
 import { useTieuDeRoLe } from "./tenBV"
 import { MoPhongLamViecMenu } from "./MoPhongLamViecMenu"
 import { KichTu } from "./KichTu"
+import { ThaoTacNhatThu } from "./ThaoTacNhatThu"
 
 const MAU = import.meta.env.MODE === "mockup"
 
@@ -37,6 +38,7 @@ export const config: AppConfig = {
     { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
     { id: "hoc-ro-le", label: "Mô phỏng nguyên lý – Rơ le bảo vệ", icon: Zap, component: HocRoLe, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", menuItem: MoPhongLamViecMenu, useTieuDe: useTieuDeRoLe },
     { id: "kich-tu", label: "Mô phỏng nguyên lý – Hệ thống kích từ", icon: Zap, component: KichTu, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", hidden: true },
+    { id: "nhat-thu", label: "Thao tác nhất thứ", icon: Factory, component: ThaoTacNhatThu, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
     ...(MAU ? [
       { id: "dien-tap-7", label: "Diễn tập 7 bước (mẫu)", icon: Activity, component: DienTap7Mau, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
       { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },

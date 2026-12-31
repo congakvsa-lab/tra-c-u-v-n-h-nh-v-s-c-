@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -336,6 +336,32 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - **Tiếng máy** (liên tục): tiếng ù tuabin, cao độ theo tốc độ (lên máy cao dần, dừng máy trầm dần rồi tắt), lẫn tiếng nước và tiếng rung. **Độ ồn theo thực tế (người dùng chốt 31/12/2026)**: lúc bắt đầu khởi động tiếng lớn, lên gần 100 % tốc độ êm dần; khi phát **0–90 MW tiếng máy lớn hơn** (vùng tải thấp, nước xoáy), từ **100 MW đến 170 MW êm dần**; có kích từ thêm tiếng rung điện từ trầm nhẹ. Cắt 901 lúc đang phát thì tiếng ù vọt cao theo tốc độ vọt rồi hạ.
   - **Thao tác, báo động**: tiếng "cạch" khi đóng / cắt 901, FCB, Q13, Q03, công tắc mồi từ (cắt mạnh hơn đóng); còi báo động khi có lỗi kích từ hoặc bảo vệ tác động, kêu đến khi bấm Alarm reset; tiếng "bụp" ngắn khi F02 dẫn.
   - Tạm dừng thì tắt tiếng; chạy chậm / nhanh thì tiếng đi theo tốc độ mô phỏng. Chế độ toàn màn hình vẫn có tiếng.
+### Thao tác nhất thứ – đợt 1 (GĐ36, thống nhất với người dùng 31/12/2026)
+- F188. **Trang "Thao tác nhất thứ"** (menu ĐÀO TẠO VÀ DIỄN TẬP): sơ đồ một sợi toàn Nhà máy Đồng Nai 4 trên một màn hình để nhân viên tập thao tác. Bố cục:
+  - ① **Trạm 220 kV Đồng Nai 4** (trên, bên trái): thanh cái nằm ngang, C22 ở trên, C21 ở dưới; hai cột máy cắt đứng: 272 – điểm rẽ – 273 (rẽ ra 273-7, ĐZ 273) và 274 – điểm rẽ – 271 (rẽ ra 274-7, ĐZ 274); đủ dao cách ly, dao nối đất, TU, chống sét như sơ đồ nối điện chính. Chỗ ĐZ 273 đi ngang qua cột 274 – 271 vẽ dấu cầu vượt.
+  - ② **Khung Trạm Đắk Nông** (bên phải): ĐZ 273 và ĐZ 274 (11,4 km) đi vào; thanh cái C21, C22, C29; ngăn **279 (ĐZ 273)** và **278 (ĐZ 274)**, mỗi ngăn có -1, -2, -15, máy cắt, TI, -75, -7, -76, -9, TU. Nút "Xem toàn trạm" hiện mờ, ghi "đợt sau".
+  - ③ **Tổ máy** (giữa): T2 dưới C22 qua 232-3, T1 dưới C21 qua 231-3; thanh 15,75 kV; 902-3, 902 → H2 và 901-3, 901 → H1; nhánh 942-3 → TD92 → QFB2 và 941-3 → TD91 → QFB1 đi xuống tự dùng. Khung tổ máy có nút mở trang Hệ thống kích từ.
+  - ④ **Tự dùng 0,4 kV** (dưới): TC II, TC I, TC III; QFB1 – QFB10; diesel (QFB3); BFT01 – QFB4 – MC 485 – ĐZ 470 (22 kV); hàng tủ 1BJA, 2BJA, BLA, BLB, BLC, BLD, BLF, BLH, mỗi tủ hai dây cấp (I-… từ TC I, II-… từ TC II).
+  - ⑤ **Dải dưới cùng**: Nhật ký thao tác | Cảnh báo.
+  - Chỉ ghi số hiệu thiết bị (không ghi mã phụ DS…, ES…). Có nút toàn màn hình như trang kích từ. Thanh công cụ một hàng: Tình huống ban đầu, Làm lại, Chú giải, toàn màn hình, tần số, đồng hồ.
+- F189. **Màu và ký hiệu** (học theo màn hình SCADA của nhà máy): nền **xám than ngả xanh rất tối** (riêng trang này); máy cắt là ô vuông tô **đỏ = đóng, xanh lá = mở**; dao cách ly và dao nối đất là vòng tròn có vạch, **đỏ = đóng, xanh lá = mở**. Dây có điện tô theo cấp điện áp: 500 kV xanh da trời sáng, 220 kV tím, 35 kV và 22 kV xanh ngọc, 15,75 kV hồng tím, 0,4 kV vàng; đoạn mất điện xám trung bình; đoạn đang nối đất có ký hiệu đất màu vàng cam. Tên thiết bị và số đo chữ trắng ngà; cảnh báo vàng cam. Nút "Chú giải" mở bảng nhỏ giải thích màu và ký hiệu.
+- F190. **Thao tác thiết bị**: bấm thiết bị → khung nhỏ cạnh thiết bị ghi tên (MC 271, DCL 271-1, DTĐ 271-15), trạng thái, chọn **Từ xa / Tại chỗ** (chỉ hiện với thiết bị mà bảng liên động có điều kiện khác nhau cho hai cách), nút **Đóng / Mở**. Rê chuột lên thiết bị hiện tên và trạng thái.
+  - Kiểm tra theo **bảng Liên động thiết bị** (Trạm 220kV và Tự dùng), đọc thẳng từ trang Liên động thiết bị: sửa ở Biên soạn thì mô phỏng đổi theo. Điều kiện dạng "Đường dây 273 không điện" tính theo trạng thái có điện trên sơ đồ.
+  - **Đạt**: máy cắt đổi ngay; dao cách ly, dao nối đất nhấp nháy 3 giây rồi đổi. **Không đạt**: không đổi, khung ghi từng điều kiện chưa thỏa (ví dụ "273-1, 273-3: đóng"), thiết bị gây vướng viền đỏ nhấp nháy 5 giây.
+  - Thiết bị **phía Đắk Nông** (chưa có bảng liên động) kiểm tra theo luật chung: dao cách ly chỉ thao tác khi máy cắt cùng ngăn đang mở; dao cách ly chỉ đóng khi các dao nối đất kề bên đang mở; dao nối đất chỉ đóng khi các dao cách ly kề bên đang mở và đoạn đó không điện.
+  - **Dây cấp tủ** (I-…, II-…) không có liên động, thao tác tự do.
+- F191. **Tô điện và tổ máy**: nguồn là lưới 500 kV qua trạm Đắk Nông (thanh cái C21, C22 Đắk Nông luôn có điện ở đợt này), tổ máy đang phát hoặc đang không tải, diesel đang chạy, ĐZ 470 khi có lưới 22 kV. Điện lan qua các thiết bị đang đóng; màu cả sơ đồ đổi ngay sau mỗi thao tác.
+  - Khung nhỏ cạnh H1 / H2 ghi trạng thái **Dừng / Không tải / Đang phát**, nút "Lên không tải" và "Dừng máy" (chỉ khi máy cắt đầu cực mở). Không tải: đầu cực có điện. Đóng 901 (902) khi tổ máy không tải và phía máy biến áp có điện lưới: coi như hòa đồng bộ đạt, chuyển Đang phát. Đóng khi phía máy biến áp không điện: bị chặn, ghi "Không có điện lưới để hòa". Mở máy cắt đầu cực khi đang phát: về Không tải.
+  - Tổ máy đang phát mà mất đường nối ra lưới (mọi đường từ thanh cái lên trạm Đắk Nông bị cắt): máy cắt đầu cực tự cắt, tổ máy về Không tải, cảnh báo "H1: mất lưới, 901 cắt".
+  - Diesel: bấm diesel có nút Khởi động / Dừng; khởi động sau 10 giây mới có điện.
+- F192. **Số đo nhỏ gắn sát thiết bị** (không có ô số đo riêng): ĐZ 273, ĐZ 274: U (kV), P (MW), Q (MVAr) và mũi tên chiều công suất, đặt trên đường dây; T1, T2: P, Q; H1, H2: U, I, P, Q; thanh cái C21, C22, thanh 15,75 kV, TC I, TC II, TC III: U. Tần số 50,00 Hz trên thanh công cụ.
+  - Cách tính đơn giản: tổ máy đang phát P = 160 MW, Q = 30 MVAr (sửa được trong khung tổ máy, P 0–170 MW); tự dùng lấy 1 MW mỗi nhánh TD đang cấp; tổng công suất phát ra chia đều cho các đường dây đang nối ra lưới; đoạn mất điện ghi 0. U: 230 kV, 15,75 kV, 0,4 kV khi có điện. I tính từ P, Q, U.
+- F193. **Tình huống ban đầu** (ô chọn trên thanh công cụ; đổi tình huống hoặc bấm Làm lại thì hỏi lại rồi đặt lại sơ đồ, xóa nhật ký):
+  - (1) **Vận hành bình thường**: mọi máy cắt và dao cách ly 220 kV đóng, dao nối đất mở; H1, H2 đang phát; tự dùng như trạng thái thường của sơ đồ mô phỏng sự cố (QFB1, QFB2, QFB4, 485 đóng; QFB3, QFB5 – QFB10 mở); hai dây cấp mỗi tủ đóng.
+  - (2) **H2 dừng**: 902 mở, H2 dừng.
+  - (3) **T1 đang sửa chữa**: H1 dừng; 901, 901-3, 231-3, 941-3, QFB1 mở; 231-38, 901-38 đóng; TC I được cấp từ TC II qua QFB6, QFB5.
+  - (4) **Mất lưới 22 kV**: ĐZ 470 mất điện, TC III mất điện.
+- F194. **Nhật ký và cảnh báo**: nhật ký mỗi dòng ghi giờ (đồng hồ của trang, tính từ lúc vào tình huống, dạng hh:mm:ss), thiết bị, Đóng / Mở, Từ xa / Tại chỗ, kết quả (Thực hiện / Bị chặn kèm điều kiện thiếu); dòng mới ở trên. Cảnh báo ghi khi một đoạn chuyển từ có điện sang mất điện (ví dụ "TC I mất điện", "ĐZ 274 mất điện") và khi tổ máy mất lưới. Nhật ký chỉ giữ trong buổi tập, tải lại trang thì mất (lưu và chấm theo phiếu để đợt sau).
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -441,6 +467,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - M14. **Hệ thống kích từ** (GĐ30, menu ĐÀO TẠO → Mô phỏng nguyên lý → Hệ thống kích từ): thanh công cụ một hàng trên cùng. Màn hình rộng: ba cột — trái **Máy tính trung tâm**; giữa **Mạch kích từ** (sơ đồ) và ngay dưới là **diễn biến theo thời gian** gồm hai đồ thị xếp chồng (tốc độ % và điện áp đầu cực %; dòng kích từ A và áp kích từ V); phải **Tại tủ kích từ** (LCP) và dưới là **đặc tính không tải** (chấm làm việc chạy theo thời gian). Hàng dưới trải hết chiều ngang: **nhật ký sự kiện** (giờ mô phỏng, nơi thao tác: Trung tâm / Tủ / Tự động, nội dung; thao tác bị từ chối ghi chữ đỏ). Các đồ thị nằm ngay trong màn hình đầu, không phải kéo trang mới thấy; sơ đồ thu vừa chiều cao bảng LCP để mép trên khung diễn biến và khung đặc tính thẳng hàng. Khung dùng cùng màu khung của màn hình diễn tập. Màn hình hẹp: các khung xếp chồng theo thứ tự trên. (GĐ35) Khung dưới bên phải có hai thẻ **Bộ giới hạn | Xử lý sự cố**; bắt đầu sự cố thì tự mở thẻ Xử lý sự cố.
   - (GĐ31) Thanh công cụ thêm thanh kéo Áp lưới 220 kV (210–245 kV); khối GOVERNOR thêm P settings ▲▼ và Active power P; khung đồng bộ kế hiện trong khung Máy tính trung tâm dưới H1 CONTROL khi đang hòa; khung đồ thị bên phải có 2 thẻ Đặc tính không tải | Biểu đồ P–Q; diễn biến thêm đồ thị P, Q.
   - (GĐ32) Thanh công cụ thêm ô chọn Sự kiện, nút Bắt đầu / Dừng sự kiện; hàng dưới cùng chia Nhật ký sự kiện | Bộ giới hạn; biểu đồ P–Q thêm đường các bộ giới hạn.
+- M15. **Thao tác nhất thứ** (GĐ36, menu ĐÀO TẠO VÀ DIỄN TẬP → Thao tác nhất thứ): theo F188 – F194; nền xám than cả vùng sơ đồ, thanh công cụ và dải nhật ký.
 ## Quy tắc kiểm tra
 - R1 (`khong_co_nguon`). Một dòng do AI soạn mà đoạn nguyên văn của nó không tìm thấy trong chữ của các trang được trích (so sánh bỏ qua khoảng trắng, xuống dòng và tiêu đề trang) thì đánh dấu **"Không thấy trong bản gốc"**.
 - R2 (`so_lieu_la`). Một con số, đơn vị hoặc mã thiết bị trong bản nháp (ví dụ 4,7 MPa, 55oC, 01D63-03, 87G) không có trong chữ của điều đó ở bản gốc thì đánh dấu **"Số liệu không khớp bản gốc"**.
@@ -505,6 +532,12 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ30) Giữ RAISE / LOWER trên LCP: hiểu RAMP TIME REF 60 s là thời gian chạy hết dải 90–105 % (khoảng 0,25 %/s); giới hạn dưới 90 % theo mặc định của hãng (phụ lục không ghi). Sửa được trong Biên soạn → Kích từ.
 - (GĐ31) Dòng kích từ khi phát tính theo sức điện động: Ie = Ie không tải ở điện áp đầu cực + 881 A cho mỗi đơn vị sức điện động vượt điện áp đầu cực (chỉnh để điểm định mức 170 MW, cos φ 0,85 ra đúng 1430 A). Sửa được hệ số trong Biên soạn.
 - (GĐ31) Điện kháng lưới tương đương 0,05 là giả định; nó quyết định Q đổi bao nhiêu khi đổi 1 % điểm đặt (0,18 tổng → khoảng 11 MVAr / 1 %, nên để mỗi lần bấm ra khoảng 5 MVAr thì bước là 0,45 %). Thời gian đóng 901 (0,1 s) và độ trượt đích +0,1 Hz của bộ hòa là giả định.
+- (GĐ36) Tổ máy đang phát lấy P = 160 MW, Q = 30 MVAr; tự dùng 1 MW mỗi nhánh TD. Công suất chia đều cho các đường dây đang nối ra lưới (chưa tính tổng trở đường dây).
+- (GĐ36) Dao cách ly, dao nối đất chạy 3 giây; diesel khởi động 10 giây.
+- (GĐ36) Thiết bị trạm Đắk Nông kiểm tra theo luật chung (F190) vì chưa có bảng liên động của trạm.
+- (GĐ36) Đóng máy cắt đầu cực khi phía máy biến áp không có điện lưới thì bị chặn (chưa tập khởi động đen).
+- (GĐ36) Mất hết đường nối ra lưới khi đang phát: máy cắt đầu cực tự cắt, tổ máy về không tải (chưa mô phỏng tốc độ vọt, bảo vệ cụ thể).
+- (GĐ36) Ở trạm Đắk Nông, tình huống ban đầu lấy hai ngăn 279, 278 làm việc trên thanh cái C21 (-1 đóng, -2 mở), dao vòng -9 mở, thanh cái vòng C29 không điện.
 ## Dùng AI
 - Đầu vào: file PDF quy trình (có lớp chữ), chỉ phần Chương VII và VIII (trang 83–162 của QT-VH-09 lần 4).
 - AI trả về: mỗi điều một sự cố, đủ các mục ở Dữ liệu, kèm đoạn nguyên văn làm nguồn cho từng dòng, số trang, hệ thống, mức, từ khóa gợi ý.
@@ -536,6 +569,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ14) Học rơ le: mọi tính toán (điểm làm việc, vùng cắt, diễn biến, máy cắt mở) chạy ngay trên trình duyệt, không cần gọi máy chủ mỗi lần bấm; máy chủ chỉ cấp và lưu trị số chỉnh định (F47). Sơ đồ, đồ thị vẽ bằng hình vẽ trên trang (SVG) như bản xem thử. Bản xem thử dùng làm mẫu bố cục và cách tính; làm lại bằng các thành phần của ứng dụng. Thanh chọn bảo vệ đọc từ một danh sách bảo vệ, mỗi bảo vệ có: tên, vùng trên sơ đồ, biến dòng, đặc tính, máy cắt bị cắt; thêm bảo vệ mới là thêm một mục vào danh sách.
 
 ### Đã thống nhất với người dùng
+- (GĐ36, người dùng xác nhận 31/12/2026) ĐZ 273 nối máy cắt 279, ĐZ 274 nối máy cắt 278 ở trạm Đắk Nông. Bố cục: thanh cái 220 kV nằm ngang, khung Đắk Nông bên phải, tổ máy giữa, tự dùng dưới vẽ tới tủ; chỉ học màu và ký hiệu trạng thái theo SCADA (không theo bố trí SCADA); số đo gắn nhỏ trên từng đường dây, không có ô riêng; nền xám than; 500 kV xanh da trời; không ghi mã phụ; tự dùng không tự chuyển nguồn, thao tác tay; phiếu thao tác để đợt sau.
 - (GĐ35, người dùng xác nhận 30/12/2026) Thử sa thải thật 150,7 % là ở 170 MW; tốc độ vọt tính tỉ lệ theo P lúc cắt (160 MW → khoảng 148 %); bộ điều tốc kéo về 100 % trong khoảng 30 s.
 - (GĐ35, người dùng xác nhận 30/12/2026) Hỏng một cầu: LCP ghi "Converter alarm – cầu 1", tín hiệu về trung tâm "EXC SYS CONVERTER FAILT".
 - (GĐ35, người dùng xác nhận 30/12/2026) Bảo vệ 40 chỉ cắt 901, tổ máy về không tải có kích từ; lỗi nặng kích từ (106) cắt 901 + FCB + dừng máy. Bỏ sự cố "Mất kích từ (FCB nhảy)".
@@ -573,6 +607,8 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ31, người dùng xác nhận 29/12/2026) Mỗi lần bấm tăng/giảm khi đã hòa lưới Q đổi khoảng 5 MVAr; T1 đang đặt nấc 230/15,75 kV; điều kiện hòa δ ≤ 30°, Δf ≤ 0,25 Hz, ΔU ≤ 10 %; tốc độ tăng tải 3 MW/s; đợt 2 chỉ cảnh báo khi ra ngoài biểu đồ P–Q, bộ giới hạn làm ở đợt 3.
 - (GĐ32, người dùng xác nhận 29/12/2026) Đợt 3 làm đủ bốn bộ: dòng kích từ lớn nhất, dòng stator (quá và thiếu kích từ), thiếu kích từ Q(P) (kèm dòng kích từ nhỏ nhất), V/Hz; dùng nút sẵn có cộng ba sự kiện (sụt áp lưới sâu, áp lưới lên cao, tần số thấp khi không tải); hiện đường giới hạn, thông báo và thanh nhiệt; MANUAL không giới hạn, chỉ cảnh báo; thời gian như thật, có Chạy nhanh ×5; có công tắc bật/tắt từng bộ (vì với số thật bộ stator làm việc trước bộ dòng kích từ khi sụt áp); P, Q của Q(P) tính % theo 200 MVA.
 - (GĐ32, người dùng xác nhận 29/12/2026) Hai nhóm cùng đòi thì nhóm thiếu kích từ thắng; bộ đang giới hạn ở đúng mức nhiệt thì nhiệt vẫn giảm, khoảng 100 s sau nhả rồi lại tích nhiệt nếu nguyên nhân còn (lặp); không mô phỏng trượt cực – thiếu dòng kích từ giữ đồng bộ thì điện áp đầu cực lấy ở mép ổn định, bộ stator kéo Q tới mép này thì dừng và nhật ký ghi "Bộ stator không kéo Q thêm được – sát giới hạn ổn định" (sụt 60 % ở 170 MW: Q khoảng 23 MVAr, điện áp khoảng 57 %).
+- (GĐ36) Thao tác nhất thứ dùng lại cách kiểm tra liên động của trang Mô phỏng sự cố (đã xử lý điều kiện "hoặc", dòng chỉ của Đồng Nai 3 bị bỏ qua, điều kiện ghi "[Đồng Nai 3]" bỏ qua) và dùng lại cách tính lan điện của sơ đồ mô phỏng sự cố, mở rộng thêm khung Đắk Nông và tủ tự dùng. Mọi tính toán chạy trên trang, không cần máy chủ ngoài việc đọc bảng liên động.
+
 ## Tiêu chí chấp nhận
 Dữ liệu thử: các sự cố AI soạn từ file mẫu QT-VH-09 lần 4 và đã duyệt. Riêng GĐ1 dùng 6 sự cố nhập tay: Điều 89, 112, 121, 133, 169, 187.
 
@@ -774,6 +810,14 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [x] C204. (GĐ35) Tình huống "Bình thường": NO LOAD → nhật ký ghi Fire all, điện áp tự lên bằng từ dư, không đóng công tắc mồi từ, Q13 và Q03 xám. Tình huống "Từ dư yếu": NO LOAD → Fire all, đúng 5 s sau Q13 và công tắc mồi từ tự đóng, nhánh Q13 – V03 đỏ có mũi tên; điện áp đạt 10 % thì ngắt mồi từ, Q13 mở lại, điện áp lên 100 %; đồ thị Diễn biến có các vạch Fire all / Đóng mồi từ (Q13) / Ngắt mồi từ.
 - [x] C205. (GĐ35) Tình huống "Từ dư yếu, mất nguồn DC": NO LOAD → 5 s sau Q13 đóng nhưng không có dòng; 10 s mồi từ sau đó lỗi 28, FCB mở. Bấm Q03 trên sơ đồ (đóng), Reset, NO LOAD lại → sau 5 s mồi từ qua Q03 – T03 – V01 (đỏ, có mũi tên), lên áp thành công. Tình huống "Mồi từ thất bại": làm như trên vẫn lỗi 28. Bấm tay Q13, Q03 đóng/mở được, nhật ký ghi lại.
 - [x] C206. (GĐ35) Mở trang: không có tiếng. Bấm nút loa, đánh dấu "Tiếng máy" → bấm NO LOAD nghe tiếng ù cao dần theo tốc độ, có kích từ thêm tiếng rung; bỏ đánh dấu "Tiếng máy", đánh dấu "Thao tác, báo động" → bấm GEN nghe tiếng cạch lúc đóng 901; chạy sự kiện "Lỗi nặng kích từ (lỗi 106)" nghe tiếng cạch cắt và còi, bấm Alarm reset thì còi tắt. Tạm dừng thì im lặng. Tải lại trang thì lựa chọn âm thanh vẫn giữ.
+- [ ] C207. (GĐ36) Mở menu ĐÀO TẠO VÀ DIỄN TẬP → Thao tác nhất thứ: thấy đủ 5 vùng (Trạm 220 kV, khung Trạm Đắk Nông, tổ máy, tự dùng có 8 tủ 1BJA … BLH, dải nhật ký | cảnh báo), nền xám than. Tình huống "Vận hành bình thường": thanh cái và dây 220 kV tím, đầu cực hồng tím, tự dùng vàng; máy cắt 271 – 274, 278, 279 ô đỏ; dao nối đất xanh lá; không có mã phụ DS…, ES….
+- [ ] C208. (GĐ36) Bấm MC 273 → Từ xa → Mở: ô chuyển xanh lá ngay, nhật ký "MC 273 – Mở – Từ xa – Thực hiện". Bấm DCL 273-1 → Mở: nhấp nháy 3 giây rồi xanh lá. Bấm MC 273 → Từ xa → Đóng: không đổi, khung ghi "273-1, 273-3: đóng" chưa thỏa, DCL 273-1 viền đỏ nhấp nháy; nhật ký ghi "Bị chặn".
+- [ ] C209. (GĐ36) Cắt điện ĐZ 274: mở MC 274, MC 271 → ĐZ 274 vẫn tím (còn điện từ Đắk Nông). Đóng DTĐ 274-76 → bị chặn ("274-7: mở", "Đường dây 274 không điện"). Mở 274-7, mở MC 278 ở Đắk Nông → ĐZ 274 chuyển xám, cảnh báo "ĐZ 274 mất điện". Đóng 274-76 → đạt, đầu đường dây có ký hiệu đất vàng cam.
+- [ ] C210. (GĐ36) Ở khung Đắk Nông, khi MC 279 đang đóng, bấm DCL 279-7 → Mở: bị chặn, ghi "Máy cắt 279 phải mở". Mở MC 279 rồi mở 279-7: đạt.
+- [ ] C211. (GĐ36) Tự dùng: mở QFB1 → TC I xám, cảnh báo "TC I mất điện"; 8 tủ vẫn vàng (còn dây cấp từ TC II). Đóng QFB6, QFB5 (đạt theo bảng liên động) → TC I vàng trở lại. Tình huống "Mất lưới 22 kV": TC III xám; đóng QFB3 → bị chặn ("QFB4, QFB9, QFB10: mở"); mở QFB4; bấm Diesel → Khởi động, sau 10 giây diesel có điện; đóng QFB3 → TC III vàng.
+- [ ] C212. (GĐ36) Tình huống "Vận hành bình thường": ĐZ 273 và ĐZ 274 mỗi đường ghi 159 MW, mũi tên chỉ sang Đắk Nông ((160 + 160 − 2) / 2). Mở MC 902 → H2 Không tải, P H2 = 0, mỗi đường dây ghi 79 MW. Bấm "Dừng máy" H2 → đầu cực H2 xám (đoạn 15,75 kV phía T2 vẫn hồng tím). Bấm "Lên không tải", đóng MC 902 → H2 Đang phát, đường dây trở lại 159 MW.
+- [ ] C213. (GĐ36) Tình huống "T1 đang sửa chữa": T1 và đoạn 15,75 kV phía H1 xám, có ký hiệu đất ở 231-38, 901-38; TC I vàng (cấp qua QFB6, QFB5). Đóng DCL 231-3 → bị chặn, ghi các điều kiện chưa thỏa ("271, 273: mở" và "231-38, 271-14, 273-14, 901-38: mở"). Đóng MC 901 (H1 dừng) → bị chặn.
+- [ ] C214. (GĐ36) Làm thêm vài thao tác rồi bấm Làm lại → hỏi lại → đồng ý: sơ đồ về đầu tình huống, nhật ký và cảnh báo trống, đồng hồ về 00:00:00. Sửa một điều kiện liên động trong Biên soạn (ví dụ bỏ điều kiện của MC 273 Đóng từ xa) rồi mở lại trang: thao tác ở C208 bước cuối đạt.
 - [x] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự về khoảng 97,8 % (15,40 kV); sau khi đóng Q ≈ 0 MVAr (nếu giữ 100 % thì sau hòa Q khoảng 24 MVAr).
 - [x] C169. (GĐ31) Đã hòa, 230 kV: P settings ▲ đến 170 MW → P tăng dần 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q màu xanh.
 - [x] C170. (GĐ31) Ở 170 MW, 230 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 101,35 %) → Q tăng mỗi lần khoảng 5 MVAr, lên khoảng 28 MVAr, Ie khoảng 1150 A; về 100 % rồi kéo áp lưới lên 235 kV → Q khoảng −11 MVAr (nhận Q), Ie khoảng 990 A.
@@ -929,7 +973,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Chức năng: F178, F179, F180, F181, F181a, F181b, F182, F183, F184, F185, F186, F187
 - Hoàn thành khi: C195, C196, C197, C198, C199, C200, C201, C202, C203, C204, C205, C206
 
+### GĐ36. Thao tác nhất thứ – đợt 1: Nhà máy Đồng Nai 4 và khung Trạm Đắk Nông
+- Chức năng: F188, F189, F190, F191, F192, F193, F194
+- Hoàn thành khi: C207, C208, C209, C210, C211, C212, C213, C214
+
 ## Để sau
+- (GĐ36) Thao tác nhất thứ các đợt sau: toàn trạm 500 kV Đắk Nông (phía 220 kV F01 – F18, ngăn vòng 200, ngăn nối 212; phía 500 kV AT1, AT2, C51 – C54, 571 – 574, kháng điện); phiếu thao tác mẫu và chấm theo phiếu; giảng viên cài tình huống (máy cắt kẹt, dao cách ly kẹt, sự cố đường dây); chiếu lại buổi tập; nút nền sáng khi trình chiếu; hệ thống một chiều, bộ nghịch lưu; tủ xưởng, cửa nhận nước, đập tràn; khởi động đen; Nhà máy Đồng Nai 3.
 - (GĐ31) Hòa lưới bằng tay. (GĐ33) Giữ cos φ (COS-PHI ctrl on) – ca trực không dùng. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: (GĐ34) PSS: đổi KS1 bằng thanh kéo trên trang; bộ lọc đầy đủ PSS2A (T1–T11, TW1–TW4, N, M) và APSS (2025–2029) – đợt 4 làm dạng giản lược (KS1 quy ra độ tắt dao động); dao động liên khu vực tần số thấp; thay đổi P nhanh gây dao động. (GĐ35) Sự cố: mất TU làm tình huống riêng (lỗi 120 đang dùng làm nguyên nhân hỏng kênh 1); sa thải tải; chạm đất rotor; các lỗi 35, 106, 127; giới hạn thời gian và kết luận đạt / chưa đạt khi chấm.
 - (GĐ29) Thống kê câu hay sai nhất; sửa từng câu trắc nghiệm ngay trên web; câu có hình ảnh; câu nhiều đáp án đúng.
 - Đánh dấu sự cố hay gặp.
