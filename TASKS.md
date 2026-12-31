@@ -204,3 +204,4 @@
 - [x] Thay Mất kích từ (FCB nhảy) bằng Áp lưới vọt cao – 40 cắt 901 (về không tải còn kích từ) và Lỗi nặng kích từ 106 (cắt 901 + FCB + dừng) (F181, F181b, C199, C202)
 - [x] Ngắn mạch gần cắt chậm: trượt cực, F02 dẫn hai chiều (ngưỡng ±1000 V), bảo vệ 78 cắt 901, chấm 3 bước (F185, C203)
 - [x] Lên điện áp bằng từ dư (Fire all), mồi từ DC Q13 tự động, AC Q03 bấm tay, bốn tình huống, sơ đồ A03 nối kín (F186, C204, C205)
+- [x] Âm thanh mô phỏng hai nhóm (tiếng máy; thao tác, báo động), mặc định tắt, độ ồn theo thực tế (F187, C206)

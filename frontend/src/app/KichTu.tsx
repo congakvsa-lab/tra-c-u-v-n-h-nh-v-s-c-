@@ -1,7 +1,7 @@
 // GĐ30–31 – Mô phỏng hệ thống kích từ UNITROL 5000, Đồng Nai 4: đợt 1 lên máy đến không tải, đợt 2 hòa lưới và điều khiển Q.
 // Chỉ để xem và thao tác trực quan; mọi tính toán ở kichTuMoHinh.ts, trị số lấy từ Biên soạn → Kích từ.
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Pause, Play, FastForward, RotateCcw, ChevronUp, ChevronDown, AlertTriangle, Maximize2, Minimize2 } from "lucide-react"
+import { Pause, Play, FastForward, RotateCcw, ChevronUp, ChevronDown, AlertTriangle, Maximize2, Minimize2, Volume2, VolumeX } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -16,6 +16,8 @@ import { XuLySuCo } from "./KichTuSuCo"
 import { BoGioiHan, SuKien } from "./KichTuGioiHan"
 import { DaoDongP } from "./KichTuPss"
 import { TruotCuc } from "./KichTuTruot"
+import { AmThanh, docCaiAm, luuCaiAm, type CaiAm } from "./KichTuAmThanh"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -728,6 +730,22 @@ export function KichTu() {
   const [tinhHuong, setTinhHuong] = useState<TinhHuong>("bt")
   const [s, setS] = useState<TrangThaiKT>(() => khoiTao(MAC_DINH_KT, "bt"))
   const [dung, setDung] = useState(false)
+  // F187: âm thanh – tạo khi bật lần đầu; theo dõi trạng thái trước để phát tiếng cạch, bụp, còi
+  const [cai, setCai] = useState<CaiAm>(docCaiAm)
+  const amRef = useRef<AmThanh | null>(null)
+  const sTruoc = useRef<TrangThaiKT | null>(null)
+  const doiCai = (c: CaiAm) => {
+    setCai(c); luuCaiAm(c)
+    if (!amRef.current && (c.may || c.thaoTac)) amRef.current = new AmThanh()
+    amRef.current?.moKhoa()
+  }
+  useEffect(() => {
+    // trình duyệt chỉ cho phát tiếng sau một cú bấm: mở khóa ở lần bấm đầu tiên trên trang
+    const mo = () => { if (!amRef.current && (cai.may || cai.thaoTac)) amRef.current = new AmThanh(); amRef.current?.moKhoa() }
+    document.addEventListener("pointerdown", mo, { once: true })
+    return () => document.removeEventListener("pointerdown", mo)
+  }, [cai.may, cai.thaoTac])
+  useEffect(() => () => { amRef.current?.dong(); amRef.current = null }, [])
   const [nhanh, setNhanh] = useState(1)
   const [the, setThe] = useState<"dt" | "pq" | "dao" | "truot">("dt")
   const [theDuoi, setTheDuoi] = useState<"gh" | "sc">("gh")
@@ -796,6 +814,17 @@ export function KichTu() {
   const hetCham = !gt || s.sc?.loai !== "nm78" || s.sc.t0 !== gt.t0 || s.t - gt.t0 > (t78 != null ? t78 + 1 : 3)
   useEffect(() => { if (hetCham) setNhanh((x) => (x < 1 ? 1 : x)) }, [hetCham])
 
+  useEffect(() => {
+    const am = amRef.current
+    am?.datCai(cai, dung)
+    const p = sTruoc.current; sTruoc.current = s
+    if (!am || dung) return
+    am.capNhat(s)
+    am.coi(s.loi != null || s.baoDong != null)
+    if (!p || s.t < p.t) return // vừa làm lại: không phát tiếng thao tác
+    for (const k of ["mc901", "fcb", "q13", "q03", "cMoi"] as const) if (p[k] !== s[k]) am.cach(!s[k])
+    if ((s.f02A > 0 && p.f02A <= 0) || (s.f02B > 0 && p.f02B <= 0) || (s.xaF02 && !p.xaF02)) am.bup()
+  }, [s, dung, cai])
   const nutTo = (
     <div className="flex items-center gap-1 rounded-full bg-white/95 px-1.5 py-1 shadow-md ring-1 ring-slate-300">
       <button type="button" onClick={() => setDung((x) => !x)} title="Phím cách: tạm dừng / chạy tiếp"
@@ -836,6 +865,21 @@ export function KichTu() {
         <Button size="sm" variant="outline" className={cn(nhanh > 1 && "border-[#1D5FBF] bg-[#EEF4FC] text-[#1D5FBF] hover:bg-[#E2ECFA]")} aria-pressed={nhanh > 1} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Nhanh ×5</Button>
         {nhanh < 1 && <Button size="sm" variant="outline" className="border-orange-400 bg-orange-50 text-orange-700 hover:bg-orange-100" onClick={() => setNhanh(1)} title="Bấm để chạy lại tốc độ thường">Chạy chậm ×0,1</Button>}
         <Button size="sm" variant="outline" onClick={() => lamLai()}><RotateCcw /> Làm lại</Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button size="sm" variant="outline" aria-label="Âm thanh" title="Âm thanh mô phỏng"
+              className={cn((cai.may || cai.thaoTac) && "border-[#1D5FBF] bg-[#EEF4FC] text-[#1D5FBF] hover:bg-[#E2ECFA]")}>
+              {cai.may || cai.thaoTac ? <Volume2 /> : <VolumeX />}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className="w-60 gap-2 text-[13px]">
+            <label className="flex items-center gap-2"><input type="checkbox" checked={cai.may} onChange={(e) => doiCai({ ...cai, may: e.target.checked })} className="size-4 accent-[#1D5FBF]" /> Tiếng máy</label>
+            <label className="flex items-center gap-2"><input type="checkbox" checked={cai.thaoTac} onChange={(e) => doiCai({ ...cai, thaoTac: e.target.checked })} className="size-4 accent-[#1D5FBF]" /> Thao tác, báo động</label>
+            <label className="flex items-center gap-2">Âm lượng
+              <input type="range" min={0} max={1} step={0.05} value={cai.vol} onChange={(e) => doiCai({ ...cai, vol: +e.target.value })} className="flex-1 accent-[#1D5FBF]" aria-label="Âm lượng" />
+            </label>
+          </PopoverContent>
+        </Popover>
         <label className="flex h-7 items-center gap-2 rounded-md border border-(--khung-vien) bg-white px-2.5 text-[12.5px]">
           Áp lưới
           <input type="range" min={210} max={245} step={1} value={s.apLuoi} disabled={s.apSK != null} onChange={(e) => lam({ loai: "apLuoi", kv: +e.target.value })}
