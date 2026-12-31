@@ -333,7 +333,7 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - **Biên soạn → Kích từ** thêm "Thời gian Fire all trước khi mồi từ (311)" = 5 s, cạnh ngưỡng 10 % và 10 s đã có.
 - F187. **Âm thanh mô phỏng** trên trang Hệ thống kích từ (người dùng chọn 31/12/2026, bước 1: tiếng do trang tự tạo, chưa dùng ghi âm thật).
   - **Hai nhóm, bật / tắt riêng**, mặc định **tắt**: nút loa trên thanh công cụ mở ô nhỏ có hai ô đánh dấu "Tiếng máy" và "Thao tác, báo động" cùng thanh âm lượng. Trang nhớ lựa chọn trên máy đang dùng.
-  - **Tiếng máy** (liên tục): tiếng ù tuabin, cao độ theo tốc độ (lên máy cao dần, dừng máy trầm dần rồi tắt), lẫn tiếng nước to nhỏ theo độ mở cánh hướng; có kích từ thêm tiếng rung điện từ trầm, rõ hơn khi công suất lớn. Cắt 901 lúc đang phát thì tiếng ù vọt cao theo tốc độ vọt rồi hạ.
+  - **Tiếng máy** (liên tục): tiếng ù tuabin, cao độ theo tốc độ (lên máy cao dần, dừng máy trầm dần rồi tắt), lẫn tiếng nước và tiếng rung. **Độ ồn theo thực tế (người dùng chốt 31/12/2026)**: lúc bắt đầu khởi động tiếng lớn, lên gần 100 % tốc độ êm dần; khi phát **0–90 MW tiếng máy lớn hơn** (vùng tải thấp, nước xoáy), từ **100 MW đến 170 MW êm dần**; có kích từ thêm tiếng rung điện từ trầm nhẹ. Cắt 901 lúc đang phát thì tiếng ù vọt cao theo tốc độ vọt rồi hạ.
   - **Thao tác, báo động**: tiếng "cạch" khi đóng / cắt 901, FCB, Q13, Q03, công tắc mồi từ (cắt mạnh hơn đóng); còi báo động khi có lỗi kích từ hoặc bảo vệ tác động, kêu đến khi bấm Alarm reset; tiếng "bụp" ngắn khi F02 dẫn.
   - Tạm dừng thì tắt tiếng; chạy chậm / nhanh thì tiếng đi theo tốc độ mô phỏng. Chế độ toàn màn hình vẫn có tiếng.
 ## Dữ liệu
