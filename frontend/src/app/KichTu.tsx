@@ -1,7 +1,7 @@
 // GĐ30–31 – Mô phỏng hệ thống kích từ UNITROL 5000, Đồng Nai 4: đợt 1 lên máy đến không tải, đợt 2 hòa lưới và điều khiển Q.
 // Chỉ để xem và thao tác trực quan; mọi tính toán ở kichTuMoHinh.ts, trị số lấy từ Biên soạn → Kích từ.
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Pause, Play, FastForward, RotateCcw, ChevronUp, ChevronDown, AlertTriangle } from "lucide-react"
+import { Pause, Play, FastForward, RotateCcw, ChevronUp, ChevronDown, AlertTriangle, Maximize2, Minimize2 } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -29,14 +29,63 @@ const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDig
 type Den = ReturnType<typeof den>
 type Lam = (t: ThaoTac) => void
 
-function Khung({ ten, phu, children, className }: { ten: string; phu?: string; children: React.ReactNode; className?: string }) {
+function Khung({ ten, phu, children, className, phongTo }: { ten: string; phu?: string; children: React.ReactNode; className?: string; phongTo?: React.ReactNode }) {
+  // phongTo: có thì hiện nút toàn màn hình; nội dung là dải điều khiển hiện khi đang phóng to
+  const goc = useRef<HTMLDivElement>(null)
+  const noi = useRef<HTMLDivElement>(null)
+  const [toan, setToan] = useState(false)
+  const [w0, setW0] = useState(0)
+  const [k, setK] = useState(1)
+  const [h0, setH0] = useState(0)
+  useEffect(() => {
+    const doi = () => setToan(document.fullscreenElement === goc.current && goc.current != null)
+    document.addEventListener("fullscreenchange", doi)
+    return () => document.removeEventListener("fullscreenchange", doi)
+  }, [])
+  // phóng to: giữ nguyên bố cục (bề rộng cũ), rồi phóng đều cả hình lẫn chữ cho vừa màn hình
+  useEffect(() => {
+    if (!toan || !noi.current) return
+    const el = noi.current
+    const tinh = () => {
+      const dau = goc.current?.firstElementChild as HTMLElement | null
+      const rongMH = window.innerWidth - 32, caoMH = window.innerHeight - (dau?.offsetHeight ?? 50) - 40
+      setH0(el.offsetHeight)
+      setK(Math.max(1, Math.min(rongMH / el.offsetWidth, caoMH / el.offsetHeight)))
+    }
+    tinh()
+    const ro = new ResizeObserver(tinh); ro.observe(el)
+    window.addEventListener("resize", tinh)
+    return () => { ro.disconnect(); window.removeEventListener("resize", tinh) }
+  }, [toan, w0])
+  const bam = () => {
+    if (document.fullscreenElement) { document.exitFullscreen(); return }
+    setW0(noi.current?.offsetWidth ?? 0)
+    goc.current?.requestFullscreen().catch(() => {})
+  }
   return (
-    <Card className={cn(VIEN_KHUNG, "min-w-0 gap-0 overflow-hidden py-0", className)}>
+    <Card ref={goc} className={cn(VIEN_KHUNG, "min-w-0 gap-0 overflow-hidden py-0", toan && "group/toan relative overflow-auto rounded-none", className)}>
       <div className={cn(DAU_KHUNG, "flex items-baseline gap-2")}>
         <span className={TEN_KHUNG}>{ten}</span>
         {phu && <span className="t-ghichu">{phu}</span>}
+        {phongTo && (
+          <button type="button" onClick={bam} title={toan ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình"} aria-label={toan ? "Thoát toàn màn hình" : "Toàn màn hình"}
+            className="ml-auto self-center rounded-md p-1 text-(--chu-phu) hover:bg-slate-100 hover:text-(--chu)">
+            {toan ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
+          </button>
+        )}
       </div>
-      {children}
+      {toan ? (
+        <div className="flex flex-1 justify-center p-3">
+          <div style={{ width: w0 * k, height: h0 * k }}>
+            <div ref={noi} className="flex flex-col" style={{ width: w0, transform: `scale(${k})`, transformOrigin: "top left" }}>{children}</div>
+          </div>
+        </div>
+      ) : (
+        <div ref={noi} className="flex min-w-0 flex-1 flex-col">{children}</div>
+      )}
+      {toan && phongTo && (
+        <div className="fixed right-3 bottom-3 z-50 opacity-0 transition-opacity group-hover/toan:opacity-100 focus-within:opacity-100">{phongTo}</div>
+      )}
     </Card>
   )
 }
@@ -716,6 +765,18 @@ export function KichTu() {
   const hetCham = !gt || s.sc?.loai !== "nm78" || s.sc.t0 !== gt.t0 || s.t - gt.t0 > (t78 != null ? t78 + 1 : 3)
   useEffect(() => { if (hetCham) setNhanh((x) => (x < 1 ? 1 : x)) }, [hetCham])
 
+  const nutTo = (
+    <div className="flex items-center gap-1 rounded-full bg-white/95 px-1.5 py-1 shadow-md ring-1 ring-slate-300">
+      <button type="button" onClick={() => setDung((x) => !x)} title="Phím cách: tạm dừng / chạy tiếp"
+        className={cn("flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold", dung ? "bg-amber-400 text-amber-950" : "hover:bg-slate-100")}>
+        {dung ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}{dung ? "Chạy tiếp" : "Tạm dừng"}
+      </button>
+      {([[0.1, "×0,1"], [1, "×1"], [5, "×5"]] as const).map(([v, t]) => (
+        <button key={v} type="button" onClick={() => setNhanh(v)} aria-pressed={nhanh === v}
+          className={cn("rounded-full px-2.5 py-1 text-[13px]", nhanh === v ? "bg-[#1D5FBF] font-semibold text-white" : "hover:bg-slate-100")}>{t}</button>
+      ))}
+    </div>
+  )
   return (
     <div className="min-w-0 space-y-3">
       {!thayThanh && (dung || s.lenh !== "dung" || s.toc > 0.01) && (
@@ -757,16 +818,16 @@ export function KichTu() {
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @min-[1080px]:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)_minmax(330px,1fr)]">
           {/* hai hàng: sơ đồ | LCP ở trên, diễn biến | đặc tính ở dưới, mép trên hàng dưới thẳng nhau */}
           <div className="@min-[1080px]:row-span-2 flex min-w-0 flex-col"><MayTinhTrungTam s={s} d={d} lam={lam} ts={ts} /></div>
-          <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4">
+          <Khung ten="Mạch kích từ" phu="theo sơ đồ Đồng Nai 4" phongTo={nutTo}>
             <div className="flex flex-1 items-center justify-center p-2"><SoDoMach s={s} lam={lam} noLoad={d.noLoad} /></div>
           </Khung>
           <Khung ten="Tại tủ kích từ" phu="Bảng LCP">
             <div className="flex flex-1 flex-col justify-center p-3"><BangLCP s={s} d={d} lam={lam} ts={ts} /></div>
           </Khung>
-          <Khung ten="Diễn biến theo thời gian">
+          <Khung ten="Diễn biến theo thời gian" phongTo={nutTo}>
             <div className="@container"><DoThiThoiGian s={s} ts={ts} /></div>
           </Khung>
-          <Khung ten={the === "pq" ? "Biểu đồ P–Q" : the === "dao" ? "Dao động công suất P" : the === "truot" ? "Trượt cực – F02, bảo vệ 78" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : the === "dao" ? "quanh lúc nhiễu" : the === "truot" ? "1,5 s đầu" : "thí nghiệm 3/2012"}>
+          <Khung ten={the === "pq" ? "Biểu đồ P–Q" : the === "dao" ? "Dao động công suất P" : the === "truot" ? "Trượt cực – F02, bảo vệ 78" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : the === "dao" ? "quanh lúc nhiễu" : the === "truot" ? "1,5 s đầu" : "thí nghiệm 3/2012"} phongTo={nutTo}>
             <div className="flex gap-1 border-b border-(--khung-vien) px-3 pt-2">
               {([["dt", "Không tải"], ["pq", "P–Q"], ["dao", "Dao động P"], ["truot", "Trượt cực"]] as const).map(([k, t]) => (
                 <button key={k} onClick={() => setThe(k)} className={cn("rounded-t-md border border-b-0 px-2 py-1 text-[13px] whitespace-nowrap", the === k ? "border-(--khung-vien) bg-white font-medium text-(--chu)" : "border-transparent text-(--chu-phu) hover:text-(--chu)")}>{t}</button>
