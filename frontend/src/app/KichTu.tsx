@@ -368,7 +368,8 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <rect x="358" y="173.5" width="8" height="12.2" fill="#fff" stroke={cMT} strokeWidth="1.4" />
       <line x1="348" y1="185.7" x2="362" y2="185.7" stroke={cMT} strokeWidth="1.6" />
       <line x1="354" y1="185.7" x2="354" y2="193.9" stroke={cMT} strokeWidth="1.6" />
-      <g><title>Công tắc mồi từ: tự đóng sau Fire all khi từ dư yếu, mở khi điện áp đạt 10 %</title>
+      <g onClick={() => lam({ loai: "cMoi" })} className="cursor-pointer"><title>Công tắc mồi từ: tự đóng sau Fire all khi từ dư yếu, mở khi điện áp đạt 10 %; bấm để đóng / mở bằng tay</title>
+        <rect x="342" y="190" width="28" height="18" fill="transparent" />
         <line x1="354" y1="193.9" x2={s.cMoi ? 354 : 362} y2={s.cMoi ? 204.8 : 203.4} stroke={s.cMoi ? cMT : "#16A34A"} strokeWidth="2.2" /></g>
       <line x1="354" y1="204.8" x2="354" y2="232" stroke={cMT} strokeWidth="1.6" />
       <circle cx="354" cy="232" r="3.5" fill={tuNuoi || dangMoi ? DO : XAM} />
