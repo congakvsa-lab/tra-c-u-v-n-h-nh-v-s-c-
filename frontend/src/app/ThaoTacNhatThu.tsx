@@ -57,13 +57,13 @@ export function ThaoTacNhatThu() {
     coTruoc.current = co
     if (mat.length) setCanhBao((c) => [...mat.map((ndung) => ({ t: giayRef.current, ndung })), ...c])
   }, [co])
-  // tổ máy đang phát mà mất đường ra lưới: máy cắt đầu cực tự cắt, về không tải
+  // tổ máy đang phát mà mất đường ra lưới: máy cắt đầu cực tự cắt, tổ máy dừng
   useEffect(() => {
     for (const h of ["H1", "H2"] as const) {
       if (s.may[h] !== "phat" || conLuoi(s, h)) continue
       const mc = h === "H1" ? "901" : "902"
-      setS((x) => ({ ...x, tb: { ...x.tb, [mc]: "mo" }, may: { ...x.may, [h]: "khongTai" } }))
-      setCanhBao((c) => [{ t: giayRef.current, ndung: `${h}: mất lưới, ${mc} cắt` }, ...c])
+      setS((x) => ({ ...x, tb: { ...x.tb, [mc]: "mo" }, may: { ...x.may, [h]: "dung" } }))
+      setCanhBao((c) => [{ t: giayRef.current, ndung: `${h}: mất lưới, ${mc} cắt, tổ máy dừng` }, ...c])
     }
   }, [s])
 
@@ -101,7 +101,8 @@ export function ThaoTacNhatThu() {
     const lam = () => setS((x) => {
       const m = { ...x.may }
       if (h && tt === "dong") m[h] = "phat"
-      if (h && tt === "mo" && x.may[h] === "phat") m[h] = "khongTai"
+      // mở máy cắt đầu cực khi đang phát: tổ máy dừng (người dùng chốt 31/12/2026)
+      if (h && tt === "mo" && x.may[h] === "phat") m[h] = "dung"
       return { ...x, tb: { ...x.tb, [id]: tt }, may: m }
     })
     if (t.loai === "mc" || t.loai === "fco") { lam(); return }
@@ -483,7 +484,7 @@ function KhungMay({ h, s, onLam }: { h: "H1" | "H2"; s: TrangThai; onLam: (v: "k
         <button type="button" disabled={tt !== "khongTai" || mcDong} onClick={() => onLam("dung")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Dừng máy</button>
       </div>
       <button type="button" disabled={tt !== "dung"} onClick={() => onLam("suaChua")} className="w-full rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Đưa vào sửa chữa</button>
-      {tt === "phat" && <div style={{ color: MAU.chuPhu }}>Mở MC {mc} trước khi dừng máy.</div>}
+      {tt === "phat" && <div style={{ color: MAU.chuPhu }}>Mở MC {mc} thì tổ máy dừng.</div>}
       {tt === "suaChua" && <div style={{ color: MAU.chuPhu }}>Bấm Làm lại hoặc chọn tình huống khác để kết thúc sửa chữa.</div>}
       {tt === "khongTai" && <div style={{ color: MAU.chuPhu }}>Đóng MC {mc} để hòa lưới.</div>}
       <a href="#kich-tu" className="block underline" style={{ color: MAU.cap["500"] }}>Mở trang Hệ thống kích từ</a>
