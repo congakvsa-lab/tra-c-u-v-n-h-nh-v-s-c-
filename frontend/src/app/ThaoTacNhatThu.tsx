@@ -163,10 +163,10 @@ export function ThaoTacNhatThu() {
           <ChoSau x={236} y={850} w={604} h={42} t="Hệ thống điện một chiều · Hệ thống nghịch lưu (đợt sau)" />
 
           {/* dây */}
-          {/* dây có điện: màu theo cấp điện áp; mất điện: xám, mảnh, nét liền */}
+          {/* dây có điện: màu theo cấp điện áp; mất điện: xám, nét liền cùng độ to */}
           {DAY.map((d, i) => co.has(d.nut)
             ? <path key={i} d={d.d} fill="none" stroke={mauNut(d.nut)} strokeWidth={d.day ?? 2} strokeLinecap="round" />
-            : <path key={i} d={d.d} fill="none" stroke={MAU.dayMat} strokeWidth={Math.max(1, (d.day ?? 2) * 0.7)} strokeLinecap="round" />)}
+            : <path key={i} d={d.d} fill="none" stroke={MAU.dayMat} strokeWidth={d.day ?? 2} strokeLinecap="round" />)}
           {/* tên thanh cái, đường dây */}
           <NhanSo x={40} y={84} ten="C22" />
           <NhanSo x={796} y={104} ten="C21" />
