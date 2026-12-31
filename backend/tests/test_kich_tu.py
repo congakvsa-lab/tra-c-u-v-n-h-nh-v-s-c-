@@ -128,3 +128,15 @@ def test_tri_so_su_co_gd35(client, bs):
     assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
     assert client.get("/api/kich-tu/tri-so").json()["scTocMax"] == 130.0
     assert bs.delete("/api/bien-soan/tri-so-kich-tu").json()["scTocMax"] == 150.7
+
+
+def test_tri_so_fire_all_gd35(client, bs):
+    """F186: thời gian Fire all trước khi mồi từ (tham số 311) = 5 s, sửa được và có kiểm tra."""
+    d = client.get("/api/kich-tu/tri-so").json()
+    assert d["tFireAll"] == 5.0
+    d["tFireAll"] = 99
+    r = bs.put("/api/bien-soan/tri-so-kich-tu", json=d)
+    assert r.status_code == 400 and "Fire all" in r.json()["detail"]
+    d["tFireAll"] = 3
+    assert bs.put("/api/bien-soan/tri-so-kich-tu", json=d).status_code == 200
+    assert client.get("/api/kich-tu/tri-so").json()["tFireAll"] == 3.0

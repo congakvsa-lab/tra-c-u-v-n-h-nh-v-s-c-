@@ -8,7 +8,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  MAC_DINH_KT, TEN_LOI, apHL, chay, den, dongCau, dinhGio, giaTriLCP, gocLech, khoiTao, thaoTac, ugPu,
+  MAC_DINH_KT, TEN_LOI, apHL, chay, den, dongCau, dinhGio, giaTriLCP, gocLech, khoiTao, nguonMoi, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, OGo, PSettings } from "./KichTuLuoi"
@@ -198,7 +198,9 @@ function trangThaiMach(s: TrangThaiKT) {
   if (s.f02A > 0 || s.f02B > 0) return `F02 dẫn ${s.f02A > 0 && s.f02B > 0 ? "hai chiều" : s.f02A > 0 ? "chiều + (thyristor trái)" : "chiều − (thyristor phải)"} – quá áp rotor`
   if (s.xaF02) return "Xả dòng kích từ qua F02 / R02"
   if (s.dapTu) return "Dập từ: áp âm, dòng giảm dần (cùng chiều)"
-  if (s.dangMoiTu) return s.q13 ? "Mồi từ từ ắc quy (Q13 → A03)" : "Mồi từ: không có nguồn (Q13 đang mở)"
+  if (s.dangMoiTu) { const ng = nguonMoi(s)
+    return ng === "dc" ? "Mồi từ một chiều: Q13 → V03" : ng === "ac" ? "Mồi từ xoay chiều: Q03 → T03 → V01"
+      : s.cMoi ? "Đóng mồi từ nhưng mất nguồn" : "Fire all: tự kích bằng từ dư" }
   if (s.excOn) return s.cauHong === 1 ? "Tự nuôi: đầu cực → TE1 → +EG.1 · chạy 1 cầu" : "Tự nuôi: đầu cực → TE1 → +EG.1"
   return "Kích từ tắt"
 }
@@ -244,10 +246,12 @@ function mauMay(s: TrangThaiKT, noLoad: boolean) {
 }
 
 function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => void; noLoad: boolean }) {
-  const tuNuoi = s.excOn && !s.dangMoiTu
+  const tuNuoi = s.excOn && (!s.dangMoiTu || s.ufCau > 0) // cầu dẫn: tự nuôi, hoặc Fire all khi từ dư đủ (F186)
   const cAC = tuNuoi ? DO : XAM // nhánh tự nuôi: rẽ đầu cực → MBA kích từ → cầu chỉnh lưu
-  const cMT = s.dangMoiTu && s.q13 ? DO : XAM // nhánh mồi từ một chiều: Q13 → V03 → A03
-  const cDC = (s.excOn && s.fcb && s.ie > 0.5) || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều sau Q02 tới cuộn kích từ
+  // F186: mồi từ – nguồn một chiều Q13 → V03, xoay chiều Q03 → T03 → V01, chung qua R01/R03 và công tắc mồi từ vào thanh +
+  const ng = nguonMoi(s), dangMoi = ng != null
+  const cDCm = ng === "dc" ? DO : XAM, cACm = ng === "ac" ? DO : XAM, cMT = dangMoi ? DO : XAM
+  const cDC = (s.excOn && s.fcb && s.ie > 0.5) || dangMoi ? DO : XAM // mạch một chiều sau Q02 tới cuộn kích từ
   const cMF = s.u > 1 ? DO : XAM // máy phát có điện áp
   // màu máy phát (người dùng chốt 29/12/2026): Standstill xanh lá; đang quay chưa kích từ (NO VOLT) trắng;
   // đã kích từ, xác lập không tải (NO LOAD) hồng nhạt; hòa lưới (901 đóng) đỏ như các trang khác
@@ -257,7 +261,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
   // cuộn rotor giữ chiều dòng, điện áp đảo chiều → dòng vòng rotor → R02 → con phải → rotor
   const cF02A = s.f02A > 0 ? DO : XAM, cF02B = s.xaF02 || s.f02B > 0 ? DO : XAM
   const cF02 = s.xaF02 || s.f02A > 0 || s.f02B > 0 ? DO : XAM // khung, R02 và dây nối của bộ dập từ
-  const cCau = tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM // mạch một chiều từ cầu tới Q02 (hai cực)
+  const cCau = tuNuoi || dangMoi ? DO : XAM // mạch một chiều từ cầu tới Q02 (hai cực)
   const cAm = cDC === DO || s.xaF02 ? DO : XAM // dây − phía rotor
   const cRotor = cDC === DO || s.xaF02 ? DO : XAM // cuộn rotor và dây + từ F02 xuống cuộn: có dòng cả khi xả
   const cAmQ02 = cDC // dây − từ tiếp điểm dưới Q02 xuống: FCB mở thì không có dòng
@@ -331,36 +335,43 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       {/* tủ mồi từ A03 */}
       <rect x="300" y="132.7" width="108" height="76.2" rx="3" fill="none" stroke="#94a3b8" strokeDasharray="4 3" />
       <text x="412" y="139.5" className={chu}>A03</text>
-      {/* nhánh Q03 – T03 (xoay chiều) */}
-      <line x1="330" y1="81" x2="330" y2="89.2" stroke={XAM} strokeWidth="1.6" />
-      <line x1="330" y1="89.2" x2="340" y2="98.7" stroke={XAM} strokeWidth="1.6" />
-      <line x1="330" y1="100.1" x2="330" y2="106.9" stroke={XAM} strokeWidth="1.6" />
-      <text x="292" y="97.4" className={phu}>Q03</text>
-      <circle cx="330" cy="112.3" r="5.5" fill="none" stroke={XAM} strokeWidth="1.6" />
-      <circle cx="330" cy="119.1" r="5.5" fill="none" stroke={XAM} strokeWidth="1.6" />
+      {/* nhánh Q03 – T03 – V01 (xoay chiều), bấm tay đóng / mở (F186) */}
+      <line x1="330" y1="81" x2="330" y2="89.2" stroke={cACm} strokeWidth="1.6" />
+      <g onClick={() => lam({ loai: "q03" })} className="cursor-pointer"><title>Q03 – nguồn mồi từ xoay chiều: bấm để đóng / mở</title><rect x="284" y="80" width="56" height="22" fill="transparent" />
+        <line x1="330" y1="89.2" x2={s.q03 ? 330 : 340} y2={s.q03 ? 100.1 : 98.7} stroke={s.q03 ? cACm : "#16A34A"} strokeWidth="2.2" /></g>
+      <line x1="330" y1="100.1" x2="330" y2="106.8" stroke={cACm} strokeWidth="1.6" />
+      <text x="292" y="97.4" className={cn(phu, "cursor-pointer")} onClick={() => lam({ loai: "q03" })}>Q03</text>
+      <circle cx="330" cy="112.3" r="5.5" fill="none" stroke={cACm} strokeWidth="1.6" />
+      <circle cx="330" cy="119.1" r="5.5" fill="none" stroke={cACm} strokeWidth="1.6" />
       <text x="292" y="119.1" className={phu}>T03</text>
-      <line x1="330" y1="123.9" x2="330" y2="145" stroke={XAM} strokeWidth="1.6" />
-      {/* nhánh Q13 – V03 (một chiều, ắc quy) */}
-      <line x1="378" y1="81" x2="378" y2="89.2" stroke={cMT} strokeWidth="1.6" />
-      <g onClick={() => lam({ loai: "q13" })} className="cursor-pointer"><rect x="368" y="80" width="56" height="22" fill="transparent" /><line x1="378" y1="89.2" x2={s.q13 ? 378 : 388} y2="98.7" stroke={s.q13 ? cMT : "#16A34A"} strokeWidth="2.2" /></g>
-      <line x1="378" y1="100.1" x2="378" y2="109.6" stroke={cMT} strokeWidth="1.6" />
-      <text x="390" y="94.6" className={cn(chu, "cursor-pointer")} onClick={() => lam({ loai: "q13" })}>Q13</text>
-      <path d="M372,111 L384,111 L378,117.8 z M372,117.8 L384,117.8" fill="#fff" stroke={cMT} strokeWidth="1.6" />
-      <text x="390" y="117.8" className={phu}>V03</text>
-      <line x1="378" y1="117.8" x2="378" y2="169.4" stroke={cMT} strokeWidth="1.6" />
-      {/* V01, R01/R03, công tắc mồi từ */}
-      <rect x="318" y="145" width="24" height="12.2" fill="#fff" stroke={XAM} strokeWidth="1.4" />
-      <path d="M324,147.7 L336,147.7 L330,153.1 z M324,153.1 L336,153.1" fill="none" stroke={XAM} strokeWidth="1.2" />
+      <line x1="330" y1="124.6" x2="330" y2="145" stroke={cACm} strokeWidth="1.6" />
+      <rect x="318" y="145" width="24" height="12.2" fill="#fff" stroke={cACm} strokeWidth="1.4" />
+      <path d="M324,147.7 L336,147.7 L330,153.1 z M324,153.1 L336,153.1" fill="none" stroke={cACm} strokeWidth="1.2" />
       <text x="312" y="142.2" textAnchor="end" className={phu}>V01</text>
-      <line x1="330" y1="157.2" x2="330" y2="169.4" stroke={XAM} strokeWidth="1.6" />
-      <line x1="330" y1="169.4" x2="378" y2="169.4" stroke={s.dangMoiTu && s.q13 ? DO : XAM} strokeWidth="1.6" />
+      <line x1="330" y1="157.2" x2="330" y2="169.4" stroke={cACm} strokeWidth="1.6" />
+      {/* nhánh Q13 – V03 (một chiều, ắc quy), tự đóng khi mồi từ, bấm tay được */}
+      <line x1="378" y1="81" x2="378" y2="89.2" stroke={cDCm} strokeWidth="1.6" />
+      <g onClick={() => lam({ loai: "q13" })} className="cursor-pointer"><title>Q13 – nguồn mồi từ một chiều (ắc quy): tự đóng khi mồi từ, bấm để đóng / mở</title><rect x="368" y="80" width="56" height="22" fill="transparent" />
+        <line x1="378" y1="89.2" x2={s.q13 ? 378 : 388} y2={s.q13 ? 100.1 : 98.7} stroke={s.q13 ? cDCm : "#16A34A"} strokeWidth="2.2" /></g>
+      <line x1="378" y1="100.1" x2="378" y2="111" stroke={cDCm} strokeWidth="1.6" />
+      <text x="390" y="94.6" className={cn(chu, "cursor-pointer")} onClick={() => lam({ loai: "q13" })}>Q13</text>
+      <path d="M372,111 L384,111 L378,117.8 z M372,117.8 L384,117.8" fill="#fff" stroke={cDCm} strokeWidth="1.6" />
+      <text x="390" y="117.8" className={phu}>V03</text>
+      <line x1="378" y1="117.8" x2="378" y2="169.4" stroke={cDCm} strokeWidth="1.6" />
+      {/* hai nhánh gặp nhau, qua R01 / R03 và công tắc mồi từ vào thanh + */}
+      <line x1="330" y1="169.4" x2="354" y2="169.4" stroke={cACm} strokeWidth="1.6" />
+      <line x1="354" y1="169.4" x2="378" y2="169.4" stroke={cDCm} strokeWidth="1.6" />
+      <circle cx="354" cy="169.4" r="2.2" fill={cMT} />
       <line x1="354" y1="169.4" x2="354" y2="173.5" stroke={cMT} strokeWidth="1.6" />
+      <line x1="348" y1="173.5" x2="362" y2="173.5" stroke={cMT} strokeWidth="1.6" />
       <rect x="344" y="173.5" width="8" height="12.2" fill="#fff" stroke={cMT} strokeWidth="1.4" />
       <rect x="358" y="173.5" width="8" height="12.2" fill="#fff" stroke={cMT} strokeWidth="1.4" />
-      <line x1="354" y1="185.8" x2="354" y2="193.9" stroke={cMT} strokeWidth="1.6" />
-      <line x1="354" y1="193.9" x2={s.dangMoiTu ? 354 : 362} y2="203.4" stroke={cMT} strokeWidth="1.6" />
+      <line x1="348" y1="185.7" x2="362" y2="185.7" stroke={cMT} strokeWidth="1.6" />
+      <line x1="354" y1="185.7" x2="354" y2="193.9" stroke={cMT} strokeWidth="1.6" />
+      <g><title>Công tắc mồi từ: tự đóng sau Fire all khi từ dư yếu, mở khi điện áp đạt 10 %</title>
+        <line x1="354" y1="193.9" x2={s.cMoi ? 354 : 362} y2={s.cMoi ? 204.8 : 203.4} stroke={s.cMoi ? cMT : "#16A34A"} strokeWidth="2.2" /></g>
       <line x1="354" y1="204.8" x2="354" y2="232" stroke={cMT} strokeWidth="1.6" />
-      <circle cx="354" cy="232" r="3.5" fill={tuNuoi || (s.dangMoiTu && s.q13) ? DO : XAM} />
+      <circle cx="354" cy="232" r="3.5" fill={tuNuoi || dangMoi ? DO : XAM} />
       {/* Q02 – máy cắt kích từ */}
       <line x1="416" y1="232" x2="417" y2="232" stroke={cCau} strokeWidth="2" />
       {/* Q02 – một máy cắt (một ô), hai tiếp điểm trên dây + và dây − */}
@@ -408,6 +419,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       {/* mũi tên chiều dòng điện */}
       {s.xaF02 ? <MuiTenDong d={vongXa} dai={1292} ie={s.ie} />
         : (s.fcb && (s.excOn || s.ie > 0.5)) && <MuiTenDong d={vongChinh} dai={1590} ie={s.ie} />}
+      {ng && <MuiTenDong d={ng === "dc" ? "M378,81 L378,169.4 L354,169.4 L354,232" : "M330,81 L330,169.4 L354,169.4 L354,232"} dai={175} ie={Math.max(s.ie, 300)} />}
       {!s.xaF02 && cuc && <MuiTenDong d={cuc === "duong" ? nhanhA : nhanhB} dai={156} ie={Math.max(s.ie, 400)} />}
       {/* nhãn trạng thái */}
       <rect x="110" y="306" width="290" height="26" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
@@ -597,8 +609,10 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const nhanT = Array.from({ length: Math.floor((tMax - t0) / buocNhan) + 1 }, (_, i) => Math.ceil(t0 / buocNhan) * buocNhan + i * buocNhan).filter((t) => t <= tMax)
   const so_ = soMoc(s.nhatKy)
   const moc = s.nhatKy.map((d, i) => ({ d, n: so_[i] }))
-    .filter(({ d }) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901") || d.vach) && d.t >= t0)
-    .map(({ d, n }) => ({ t: d.t, ten: d.vach ? d.nd : d.nd.startsWith("EXC ON") ? "EXC ON" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901", gh: !!d.vach, n }))
+    .filter(({ d }) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901") || d.nd.includes("Đóng mồi từ") || d.nd.startsWith("Ngắt mồi từ") || d.vach) && d.t >= t0)
+    .map(({ d, n }) => ({ t: d.t, ten: d.vach ? d.nd : d.nd.startsWith("EXC ON") ? (d.nd.includes("Fire all") ? "Fire all" : "EXC ON")
+      : d.nd.includes("Đóng mồi từ") ? (d.nd.includes("Q03 → T03") ? "Mồi từ (Q03)" : d.nd.includes("không có dòng") ? "Mồi từ (mất nguồn)" : "Mồi từ (Q13)")
+      : d.nd.startsWith("Ngắt mồi từ") ? "Ngắt mồi từ" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901", gh: !!d.vach, n }))
   // dải số tròn phía trên đồ thị dòng kích từ: hai tầng so le khi các mốc sát nhau
   // nhãn mốc (EXC ON, Đóng 901, Cắt 901) ở ô trên: mốc sát nhau thì xuống dòng dưới để chữ không đè
   const hangNhan: number[] = []
@@ -810,8 +824,10 @@ export function KichTu() {
       )}
       {/* thanh công cụ */}
       <div ref={thanhRef} className="flex flex-wrap items-center gap-1.5">
-        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} size="sm" className="w-52" aria-label="Tình huống">
+        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} size="sm" className="w-72" aria-label="Tình huống">
           <NativeSelectOption value="bt">Tình huống: Bình thường</NativeSelectOption>
+          <NativeSelectOption value="duYeu">Tình huống: Từ dư yếu</NativeSelectOption>
+          <NativeSelectOption value="matDC">Tình huống: Từ dư yếu, mất nguồn DC</NativeSelectOption>
           <NativeSelectOption value="mt">Tình huống: Mồi từ thất bại</NativeSelectOption>
         </NativeSelect>
         <Button size="sm" variant="outline" onClick={() => setDung((x) => !x)}>{dung ? <><Play /> Tiếp tục</> : <><Pause /> Tạm dừng</>}</Button>

@@ -1593,6 +1593,7 @@ class TriSoKichTuIn(BaseModel):
     td0: float
     moiTuNguong: float
     moiTuToiDa: float
+    tFireAll: float
     khoiDongMem: float
     spMin: float
     spMax: float

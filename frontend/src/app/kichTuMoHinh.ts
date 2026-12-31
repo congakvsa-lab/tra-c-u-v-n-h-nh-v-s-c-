@@ -22,7 +22,7 @@ import { MAC_DINH_40 } from "./roLe40"
 export type TriSoKT = {
   dacTinh: [number, number][]
   uDm: number; rKt: number; td0: number
-  moiTuNguong: number; moiTuToiDa: number; khoiDongMem: number
+  moiTuNguong: number; moiTuToiDa: number; tFireAll: number; khoiDongMem: number
   spMin: number; spMax: number; buoc: number; docGiu: number; uDu: number; tLenToc: number
   // GĐ31
   sDm: number; pMax: number; iDm: number; ieDm: number; xd: number; xq: number; xe: number; heSoIe: number
@@ -47,7 +47,7 @@ export type TriSoKT = {
 export const MAC_DINH_KT: TriSoKT = {
   dacTinh: [[0, 0], [10, 68], [20, 137], [30, 202], [40, 270], [50, 340], [60, 411], [70, 492],
     [80, 566], [90, 659], [100, 785], [105, 865], [110, 942], [120, 1186], [125, 1389]],
-  uDm: 15.75, rKt: 0.18, td0: 6, moiTuNguong: 10, moiTuToiDa: 10, khoiDongMem: 8,
+  uDm: 15.75, rKt: 0.18, td0: 6, moiTuNguong: 10, moiTuToiDa: 10, tFireAll: 5, khoiDongMem: 8,
   spMin: 90, spMax: 105, buoc: 1, docGiu: 60, uDu: 0.6, tLenToc: 33,
   sDm: 200, pMax: 170, iDm: 7331, ieDm: 1430, xd: 1.0, xq: 0.6147, xe: 0.18, heSoIe: 881,
   uLuoiChuan: 230, hoaGoc: 30, hoaDf: 0.25, hoaDu: 10, tDongMC: 0.1, truotHoa: 0.1, docTai: 3, buocLuoi: 0.45, manMin: 0, manMax: 110, docGiuMan: 300,
@@ -62,7 +62,19 @@ export const MAC_DINH_KT: TriSoKT = {
 }
 
 const TRAN = 688 // V, áp trần cầu chỉnh lưu khi điện áp đầu cực định mức
-const U_MOI_TU = 160 // V, áp mồi từ từ ắc quy (qua R01/R03) đặt vào cuộn kích từ
+const U_MOI_TU = 25 // V (dòng mồi xác lập khoảng 140 A ≈ 20 % dòng không tải), áp mồi từ (ắc quy qua Q13/V03 hoặc xoay chiều qua Q03/T03/V01, qua R01/R03) đặt vào cuộn kích từ
+// F186: Fire all – cầu mở hết, áp ra = 1,35 × 700 V × U%/100 trừ sụt áp thyristor; từ dư đủ (0,6 %) thì tự kích,
+// từ dư yếu (dừng máy lâu) dưới sụt áp thì không lên được
+const K_FIRE_ALL = 1.35 * 700 / 100, SUT_THYR = 2, DU_YEU = 0.15
+/** điện áp dư theo tình huống (F186) */
+export const apDu = (s: TrangThaiKT, ts: TriSoKT) => s.tinhHuong === "bt" ? ts.uDu : DU_YEU
+/** nguồn mồi từ đang cấp dòng: một chiều (Q13) trước, rồi xoay chiều (Q03) */
+export function nguonMoi(s: TrangThaiKT): "dc" | "ac" | null {
+  if (!s.excOn || !s.dangMoiTu || !s.cMoi) return null
+  if (s.q13 && s.tinhHuong !== "matDC" && s.tinhHuong !== "mt") return "dc"
+  if (s.q03 && s.tinhHuong !== "mt") return "ac"
+  return null
+}
 const TC_AVR = 0.3 // s, độ nhanh bộ điều chỉnh khi chưa chạm trần
 // GĐ34 – dao động góc rotor (mô hình cổ điển: E' sau x'd, lưới vô cùng lớn sau xe)
 const XD_QD = 0.2548 // x'd, đvtđ (lý lịch máy phát)
@@ -130,7 +142,7 @@ export const TEN_GH: Record<GhKey, string> = {
 const SK_SUT = 0.6, SK_SUT_T = 30, SK_CAO = 250, SK_CAO_T = 60, SK_TAN = 10, SK_TAN_GIU = 30 // sự kiện (F165)
 const MUC_S_TRAN = 3.32 // mức giới hạn stator khi chưa đủ nhiệt (332 %, theo 1405)
 export type Mau = { t: number; toc: number; u: number; ie: number; ue: number; p: number; q: number; c1: number; c2: number; ul: number } // c1, c2: dòng cầu 1, cầu 2 (A); ul: điện áp lưới (kV)
-export type TinhHuong = "bt" | "mt"
+export type TinhHuong = "bt" | "duYeu" | "matDC" | "mt" // F186: từ dư đủ | từ dư yếu | từ dư yếu, mất DC | mất cả DC và AC
 /** ghi 1,5 s đầu của sự cố ngắn mạch gần (F185): [t (s), áp rotor (V), góc rotor (°, NaN sau khi cắt 901), P (MW), áp lưới (kV)] */
 export type GhiTruot = { t0: number; p0: number; mau: [number, number, number, number, number][]; t78?: number; gocMax: number }
 export const TRUOT_DAI = 1.5
@@ -144,7 +156,8 @@ export type TrangThaiKT = {
   toc: number; canh: number
   // kích từ
   local: boolean; auto: boolean; kenh: 1 | 2
-  fcb: boolean; q13: boolean
+  fcb: boolean; q13: boolean; q03: boolean; q13Tu: boolean // q13Tu: Q13 do tự động đóng khi mồi từ
+  cMoi: boolean; ufCau: number // công tắc mồi từ (dưới cùng A03); áp ra cầu khi Fire all (F186)
   excOn: boolean; dangMoiTu: boolean; tMoiTu: number; dapTu: boolean; tDap: number
   xaF02: boolean // FCB mở khi còn dòng: dòng xả qua F02 / R02
   mem: number // %, điểm đặt khởi động mềm đang chạy lên
@@ -347,7 +360,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     t: 0, tinhHuong,
     lenh: "dung", pha: 0, toc: 0, canh: 0,
     local: false, auto: true, kenh: 1,
-    fcb: false, q13: tinhHuong === "bt",
+    fcb: false, q13: false, q03: false, q13Tu: false, cMoi: false, ufCau: 0,
     excOn: false, dangMoiTu: false, tMoiTu: 0, dapTu: false, tDap: 0, xaF02: false,
     mem: 0, diemDat: 100, diemDatDong: dongKhongTai(ts),
     ie: 0, ue: 0, u: 0,
@@ -361,7 +374,7 @@ export function khoiTao(ts: TriSoKT, tinhHuong: TinhHuong = "bt"): TrangThaiKT {
     pe: 0, gocR: -1, dw: 0, eLoc: 0, ugCham: 1, datSK: 0,
     pssBat: true, pssTd: false, pssT: 0, pssKhoaT: 0, pssLyDo: "", pssRa: 0, dao: null, daoTruoc: null, truot: null, truotTruoc: null,
     hongK1: false, cauHong: 0, daSua: false, baoDong: null, sc: null, vot: null, mkt: null, t40: 0, mat106: false, f02A: 0, f02B: 0, truot78: false, nmGoc: null,
-    nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: nguồn mồi từ Q13 đang mở" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
+    nhatKy: [{ t: 0, noi: "Tự động", nd: tinhHuong === "duYeu" ? "Tình huống Từ dư yếu: dừng máy lâu, từ dư không đủ tự kích" : tinhHuong === "matDC" ? "Tình huống Từ dư yếu, mất nguồn DC: ắc quy mồi từ không có điện" : tinhHuong === "mt" ? "Tình huống Mồi từ thất bại: từ dư yếu, mất cả nguồn DC lẫn AC" : "Tổ máy H1 đứng yên, tủ kích từ ở REMOTE, AUTO, kênh 1" }],
     mau: [{ t: 0, toc: 0, u: 0, ie: 0, ue: 0, p: 0, q: 0, c1: 0, c2: 0, ul: ts.uLuoiChuan }],
   }
 }
@@ -430,7 +443,7 @@ export type ThaoTac =
   | { loai: "avrAuto" } | { loai: "khoa"; ten: string }
   | { loai: "tangGiam"; huong: 1 | -1; noi: "Trung tâm" | "Tủ" }
   | { loai: "giu"; huong: 1 | -1 | 0 }
-  | { loai: "fcb" } | { loai: "q13" }
+  | { loai: "fcb" } | { loai: "q13" } | { loai: "q03" }
   | { loai: "excOn" } | { loai: "excOff" } | { loai: "che"; auto: boolean }
   | { loai: "kenh"; phim: "EXC.CH.SELECT" | "EXC.CH.OFF" | "CHANNEL ON" | "OTH.CH.ON" }
   | { loai: "quyen"; local: boolean } | { loai: "cosCont"; on: boolean } | { loai: "release" }
@@ -452,8 +465,8 @@ function thieuDieuKien(s: TrangThaiKT) {
 }
 
 function batDauMoiTu(s: TrangThaiKT, noi: Noi) {
-  s.excOn = true; s.dangMoiTu = true; s.tMoiTu = 0; s.mem = 0; s.dapTu = false; s.xaF02 = false
-  ghi(s, noi, s.q13 ? "EXC ON – bắt đầu mồi từ (nguồn ắc quy qua Q13)" : "EXC ON – bắt đầu mồi từ (Q13 đang mở, không có nguồn mồi từ)")
+  s.excOn = true; s.dangMoiTu = true; s.tMoiTu = 0; s.mem = 0; s.dapTu = false; s.xaF02 = false; s.cMoi = false
+  ghi(s, noi, "EXC ON – Fire all: cầu chỉnh lưu mở hết, tự kích bằng từ dư")
 }
 
 function dapTu(s: TrangThaiKT, noi: Noi, ly_do: string) {
@@ -496,7 +509,7 @@ function catMay901(s: TrangThaiKT, ts: TriSoKT, nd: string) {
 }
 /** dòng qua cầu 1, cầu 2 (A) – hai cầu song song chia đều; hỏng cầu 1 thì cầu 2 gánh hết (F184) */
 export function dongCau(s: TrangThaiKT): [number, number] {
-  if (!s.excOn || s.dangMoiTu || s.xaF02 || s.ie < 0.5 || s.cauHong >= 2) return [0, 0]
+  if (!s.excOn || (s.dangMoiTu && s.ufCau <= 0) || s.xaF02 || s.ie < 0.5 || s.cauHong >= 2) return [0, 0]
   return s.cauHong === 1 ? [0, s.ie] : [s.ie / 2, s.ie / 2]
 }
 /** % tốc độ vọt thêm ở thời điểm hiện tại */
@@ -828,8 +841,13 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
       break
     }
     case "q13": {
-      s.q13 = !s.q13
-      ghi(s, s.local ? TU : TT, s.q13 ? "Đóng Q13 – có nguồn mồi từ (ắc quy)" : "Mở Q13 – mất nguồn mồi từ")
+      s.q13 = !s.q13; s.q13Tu = false
+      ghi(s, TU, s.q13 ? "Đóng Q13 bằng tay – nguồn mồi từ một chiều (ắc quy)" : "Mở Q13 bằng tay")
+      break
+    }
+    case "q03": {
+      s.q03 = !s.q03
+      ghi(s, TU, s.q03 ? "Đóng Q03 bằng tay – nguồn mồi từ xoay chiều (T03 → V01)" : "Mở Q03 bằng tay")
       break
     }
     case "excOn": {
@@ -1321,6 +1339,8 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     }
   }
 
+  // F186: hết mồi từ (dập từ, dừng, lỗi) thì mở công tắc mồi từ; Q13 do tự động đóng thì mở lại
+  if (!(s.excOn && s.dangMoiTu) && s.cMoi) { s.cMoi = false; if (s.q13Tu) { s.q13 = false; s.q13Tu = false } }
   // cuộn kích từ
   const R = ts.rKt, L = ts.td0 * ts.rKt
   const tran = TRAN * Math.max(s.u, 0) / 100
@@ -1341,15 +1361,27 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
       ghi(s, "Tự động", "Dòng kích từ về 0 – kích từ tắt, FCB vẫn đóng")
     }
   } else if (s.excOn && s.dangMoiTu) {
+    // F186: Fire all bằng từ dư; hết tFireAll mà chưa đạt ngưỡng thì tự đóng công tắc mồi từ và Q13 (DC trước)
     s.tMoiTu += dt
-    uf = s.q13 ? U_MOI_TU : 0
+    if (!s.cMoi && s.tMoiTu >= ts.tFireAll) {
+      s.cMoi = true
+      if (!s.q13) { s.q13 = true; s.q13Tu = true }
+      const ng = nguonMoi(s)
+      ghi(s, "Tự động", `Hết ${so(ts.tFireAll, 0)} s Fire all, điện áp chưa lên (từ dư yếu) – Đóng mồi từ: công tắc mồi từ${s.q13Tu ? " và Q13 tự đóng" : ""}${ng === "dc" ? ", nguồn một chiều (Q13 → V03)" : ng === "ac" ? ", nguồn một chiều không có – lấy nguồn xoay chiều (Q03 → T03 → V01)" : " – không có dòng mồi (mất nguồn)"}`)
+    }
+    s.ufCau = Math.max(0, K_FIRE_ALL * s.u - SUT_THYR)
+    uf = s.ufCau + (nguonMoi(s) ? U_MOI_TU : 0)
     s.ie = Math.max(0, s.ie + (uf - R * s.ie) / L * dt)
+    const tatMoi = () => { s.cMoi = false; if (s.q13Tu) { s.q13 = false; s.q13Tu = false } }
     if (s.u >= ts.moiTuNguong) {
-      s.dangMoiTu = false; s.mem = s.u
-      ghi(s, "Tự động", `Điện áp đầu cực đạt ${so(ts.moiTuNguong, 0)} % – ngắt mồi từ, cầu chỉnh lưu tự nuôi từ TE1`)
+      const coMoi = s.cMoi
+      s.dangMoiTu = false; s.mem = s.u; tatMoi()
+      ghi(s, "Tự động", coMoi
+        ? `Ngắt mồi từ – điện áp đầu cực đạt ${so(ts.moiTuNguong, 0)} %: mở công tắc mồi từ, cầu chỉnh lưu tự nuôi từ TE1`
+        : `Điện áp đầu cực đạt ${so(ts.moiTuNguong, 0)} % bằng từ dư – hết Fire all, cầu điều khiển 6 xung, không cần mồi từ`)
       ghi(s, "Tự động", `Khởi động mềm: điểm đặt lên ${so(s.auto ? s.diemDat : apTheoDong(ts, s.diemDatDong), 0)} % trong ${so(ts.khoiDongMem, 0)} s`)
-    } else if (s.tMoiTu >= ts.moiTuToiDa) {
-      s.loi = 28; s.excOn = false; s.dangMoiTu = false; s.fcb = false
+    } else if (s.tMoiTu >= ts.tFireAll + ts.moiTuToiDa) {
+      s.loi = 28; s.excOn = false; s.dangMoiTu = false; s.fcb = false; tatMoi()
       if (s.ie > 0.5) s.xaF02 = true
       ghi(s, "Tự động", "Lỗi 28 – Mồi từ thất bại (FIELD FLASH FAILT): cắt kích từ, mở FCB", true)
     }
@@ -1431,7 +1463,7 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
     if (s.auto) s.diemDatDong = Math.min(gioiHanDong(ts, s)[1], Math.max(gioiHanDong(ts, s)[0], s.ie))
     else if (s.toc >= 95) s.diemDat = Math.min(ts.spMax, Math.max(ts.spMin, (s.u * 100) / s.toc))
     const uTruoc = s.u
-    const uMoi = Math.max(apTheoDong(ts, s.ie), ts.uDu) * s.toc / 100
+    const uMoi = Math.max(apTheoDong(ts, s.ie), apDu(s, ts)) * s.toc / 100
     if (uTruoc < 99.5 && uMoi >= 99.5 && s.lenh !== "dung" && !s.suKien) ghi(s, "Tự động", `Điện áp đầu cực đạt ${so(ts.uDm * s.diemDat / 100, 2)} kV – NO LOAD`)
   } else {
     s.ie = Math.max(0, s.ie - (R * s.ie) / L * dt)
@@ -1457,7 +1489,7 @@ function buoc(s: TrangThaiKT, dt: number, ts: TriSoKT) {
   if (uRotor > F02_NGUONG) { if (s.f02A <= 0) ghi(s, "Tự động", `F02 dẫn (chiều +): áp rotor vượt +${F02_NGUONG} V – thyristor dẫn + → −, xả qua R02`, true); s.f02A = F02_GIU }
   if (uRotor < -F02_NGUONG) { if (s.f02B <= 0) ghi(s, "Tự động", `F02 dẫn (chiều −): áp rotor vượt −${F02_NGUONG} V – thyristor dẫn − → +, xả qua R02`, true); s.f02B = F02_GIU }
   s.ue = Math.max(-F02_NGUONG, Math.min(F02_NGUONG, uRotor))
-  if (!s.mc901) s.u = Math.max(apTheoDong(ts, s.ie), ts.uDu) * s.toc / 100
+  if (!s.mc901) s.u = Math.max(apTheoDong(ts, s.ie), apDu(s, ts)) * s.toc / 100
   // ghi mẫu đồ thị mỗi 0,25 s
   if (s.truot && s.t - s.truot.t0 <= TRUOT_DAI + 1e-9) {
     const g = s.mc901 && s.gocR >= 0 ? (s.gocR * 180) / Math.PI : NaN

@@ -19,7 +19,8 @@ MAC_DINH = {
     "rKt": 0.18,         # Ω, điện trở cuộn kích từ (thí nghiệm ngắn mạch 124 V / 687 A)
     "td0": 6.0,          # s, hằng số thời gian cuộn kích từ khi không tải (chưa bão hòa)
     "moiTuNguong": 10.0,  # %, điện áp đầu cực ngắt mồi từ (tham số 304 FLASH OFF LEVEL trên tủ)
-    "moiTuToiDa": 10.0,   # s, quá thời gian này chưa đạt ngưỡng thì báo lỗi 28
+    "moiTuToiDa": 10.0,   # s, quá thời gian này chưa đạt ngưỡng thì báo lỗi 28 (tham số 305 FLASH MAX TIME)
+    "tFireAll": 5.0,      # s, Fire all bằng từ dư trước khi tự đóng mồi từ (tham số 311 t FIREALL FLASH, sổ setting 2025)
     "khoiDongMem": 8.0,   # s, SOFTSTART RAMP
     "spMin": 90.0,        # %, giới hạn dưới điểm đặt
     "spMax": 105.0,       # %, REF UMAX fNOM
@@ -92,7 +93,7 @@ MAC_DINH = {
              "T'd0 6 s tính từ thử bước −5 % năm 2020; bộ giới hạn theo sổ so sánh setting hệ thống kích từ ĐN4 (2025)",
 }
 
-SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
+SO = ("uDm", "rKt", "td0", "moiTuNguong", "moiTuToiDa", "tFireAll", "khoiDongMem", "spMin", "spMax", "buoc", "docGiu", "uDu", "tLenToc",
       "sDm", "pMax", "iDm", "ieDm", "xd", "xq", "xe", "heSoIe", "uLuoiChuan", "hoaGoc", "hoaDf", "hoaDu", "tDongMC",
       "truotHoa", "docTai", "buocLuoi", "manMin", "manMax", "docGiuMan", "ghIeTh", "ghIeMax", "ghIeT", "ghIeTc", "ghIeNguoi", "ghITh", "ghIEq", "ghIT", "ghITc", "ghINguoi", "qp0", "qp25", "qp50", "qp75", "qp100", "ghIeMin", "vhzDoc", "vhzU", "vhzMax", "vhzTre", "qToc", "qMin", "qMax", "qBuoc", "pssKs1", "pssPMin", "pssUMin", "pssUMax", "pssTOn", "pssGh", "hQt", "skSut", "scTocMax", "scTocVe", "bv40Tre")
 
@@ -133,6 +134,8 @@ def kiem_tra(gt: dict) -> str | None:
         return "Ngưỡng ngắt mồi từ ghi theo % điện áp, từ 5 đến 80, ví dụ 30"
     if not 1 <= gt["moiTuToiDa"] <= 60:
         return "Thời gian mồi từ tối đa ghi bằng giây, từ 1 đến 60, ví dụ 10"
+    if not 0 <= gt["tFireAll"] <= 60:
+        return "Thời gian Fire all trước khi mồi từ ghi bằng giây, từ 0 đến 60, ví dụ 5"
     if not 0 <= gt["khoiDongMem"] <= 60:
         return "Thời gian khởi động mềm ghi bằng giây, từ 0 đến 60, ví dụ 8"
     if not (50 <= gt["spMin"] < 100 < gt["spMax"] <= 130):
