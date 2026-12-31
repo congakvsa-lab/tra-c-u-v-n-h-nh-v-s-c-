@@ -855,11 +855,11 @@ export function KichTu() {
       )}
       {/* thanh công cụ */}
       <div ref={thanhRef} className="flex flex-wrap items-center gap-1.5">
-        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lam({ loai: "tinhHuong", th }) }} size="sm" className="w-72" aria-label="Tình huống">
-          <NativeSelectOption value="bt">Tình huống: Bình thường</NativeSelectOption>
-          <NativeSelectOption value="duYeu">Tình huống: Từ dư yếu</NativeSelectOption>
-          <NativeSelectOption value="matDC">Tình huống: Từ dư yếu, mất nguồn DC</NativeSelectOption>
-          <NativeSelectOption value="mt">Tình huống: Mồi từ thất bại</NativeSelectOption>
+        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lam({ loai: "tinhHuong", th }) }} size="sm" className="w-52" title="Tình huống" aria-label="Tình huống">
+          <NativeSelectOption value="bt">Bình thường</NativeSelectOption>
+          <NativeSelectOption value="duYeu">Từ dư yếu</NativeSelectOption>
+          <NativeSelectOption value="matDC">Từ dư yếu, mất nguồn DC</NativeSelectOption>
+          <NativeSelectOption value="mt">Mồi từ thất bại</NativeSelectOption>
         </NativeSelect>
         <Button size="sm" variant="outline" onClick={() => setDung((x) => !x)}>{dung ? <><Play /> Tiếp tục</> : <><Pause /> Tạm dừng</>}</Button>
         <Button size="sm" variant="outline" className={cn(nhanh > 1 && "border-[#1D5FBF] bg-[#EEF4FC] text-[#1D5FBF] hover:bg-[#E2ECFA]")} aria-pressed={nhanh > 1} onClick={() => setNhanh((x) => (x > 1 ? 1 : 5))}><FastForward /> Nhanh ×5</Button>
