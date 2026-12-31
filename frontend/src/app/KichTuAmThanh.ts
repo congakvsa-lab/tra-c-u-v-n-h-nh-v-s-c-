@@ -112,12 +112,14 @@ export class AmThanh {
     const ctx = this.ctx, t = ctx.currentTime, k = 0.25
     const toc = Math.max(0, s.toc), on = doOn(s), quay = Math.min(1, toc / 12), r = toc / 100
     const fQ = F_QUAY * r, fC = SO_CANH * F_QUAY * r
+    // tiếng ù (cánh, gầm, rền) nhỏ dần trên 90 MW, từ 130 MW tới 170 MW hầu như không nghe (người dùng chốt 31/12/2026)
+    const em = s.mc901 && s.p > 90 ? Math.max(0.07, Math.min(1, 1 - 0.93 * (s.p - 90) / 40)) : 1
     // tuabin: cánh + gầm, nhịp vù vù rõ khi chưa hòa, êm và đều hơn khi đã hòa lưới
     this.oCanh.frequency.setTargetAtTime(Math.max(1, fC), t, k); this.oCanh2.frequency.setTargetAtTime(Math.max(3, 3 * fC), t, k)
     // tiếng cánh cao dần theo tốc độ; tiếng gầm (nước đẩy cánh) lớn theo độ ồn: lúc khởi động, tải thấp lớn hơn
-    this.gCanh.gain.setTargetAtTime(0.45 * Math.min(1, toc / 30) * (0.5 + 0.5 * on), t, k)
+    this.gCanh.gain.setTargetAtTime(0.45 * em * Math.min(1, toc / 30) * (0.5 + 0.5 * on), t, k)
     this.fGam.frequency.setTargetAtTime(320 + 220 * Math.min(1.5, r), t, k)
-    this.gGam.gain.setTargetAtTime(1.6 * Math.min(1, toc / 4) * (0.15 + 0.85 * on), t, k)
+    this.gGam.gain.setTargetAtTime(1.6 * em * Math.min(1, toc / 4) * (0.15 + 0.85 * on), t, k)
     this.lfo.frequency.setTargetAtTime(Math.max(0.3, fQ), t, k)
     this.gLfo.gain.setTargetAtTime(quay * (s.mc901 ? 0.12 : 0.3), t, k)
     this.fNuoc.frequency.setTargetAtTime(380 + 350 * Math.min(1.5, r), t, k)
@@ -127,7 +129,7 @@ export class AmThanh {
     this.gPhu.gain.setTargetAtTime(phu ? 0.12 : 0, t, 0.6)
     // rền rotor / stator
     const coKT = s.excOn && s.u > 5
-    this.gDien.gain.setTargetAtTime(coKT ? 0.05 * Math.min(1, s.u / 100) * (0.6 + 0.4 * Math.min(1, s.p / 170)) : 0, t, k)
+    this.gDien.gain.setTargetAtTime(coKT ? 0.04 * em * Math.min(1, s.u / 100) : 0, t, k)
     // xâm thực ở tải thấp và lúc khởi động: tiếng lách tách ngẫu nhiên, thưa dày theo độ ồn
     if (this.mayBat && quay > 0.3 && on > 0.6) {
       const nhip = 5 * (on - 0.6) / 0.4 // lần / s, chỉ lúc mới khởi động, thưa
