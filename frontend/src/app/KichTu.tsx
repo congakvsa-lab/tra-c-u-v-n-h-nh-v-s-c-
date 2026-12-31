@@ -536,6 +536,11 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
     .filter(({ d }) => (d.nd.startsWith("EXC ON") || d.nd.startsWith("Đóng 901") || d.nd.startsWith("Cắt 901") || d.vach) && d.t >= t0)
     .map(({ d, n }) => ({ t: d.t, ten: d.vach ? d.nd : d.nd.startsWith("EXC ON") ? "EXC ON" : d.nd.startsWith("Đóng") ? "Đóng 901" : "Cắt 901", gh: !!d.vach, n }))
   // dải số tròn phía trên đồ thị dòng kích từ: hai tầng so le khi các mốc sát nhau
+  // nhãn mốc (EXC ON, Đóng 901, Cắt 901) ở ô trên: mốc sát nhau thì xuống dòng dưới để chữ không đè
+  const hangNhan: number[] = []
+  { const cuoi: number[] = []; for (const m of moc) { if (m.gh) { hangNhan.push(0); continue }
+    const xx = x(m.t); let h = 0; while (h < 3 && cuoi[h] != null && xx - cuoi[h] < 60) h++
+    if (h === 3) h = 0; cuoi[h] = xx; hangNhan.push(h) } }
   const mocGh = moc.filter((m) => m.gh)
   const tang: number[] = []
   { const cuoi = [-1e9, -1e9]; for (const m of mocGh) { const xx = x(m.t); const l = xx - cuoi[0] >= 15 ? 0 : xx - cuoi[1] >= 15 ? 1 : 0; cuoi[l] = xx; tang.push(l) } }
@@ -575,7 +580,7 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
             {moc.map((m, i) => (
               <g key={i}>
                 <line x1={x(m.t)} x2={x(m.t)} y1={TP} y2={TP + h} stroke={m.gh ? "#fdba74" : "#94a3b8"} strokeDasharray="3 3" />
-                {k === 0 && !m.gh && <text x={x(m.t) + 4} y={TP + 12} className="fill-(--chu-nhat) text-[10px]">{m.ten}</text>}
+                {k === 0 && !m.gh && <text x={x(m.t) + 4} y={TP + 12 + hangNhan[i] * 12} className="fill-(--chu-nhat) text-[10px]">{m.ten}</text>}
               </g>
             ))}
             {k === 0 ? (
@@ -646,6 +651,16 @@ export function KichTu() {
   const [nhanh, setNhanh] = useState(1)
   const [the, setThe] = useState<"dt" | "pq" | "dao" | "truot">("dt")
   const [theDuoi, setTheDuoi] = useState<"gh" | "sc">("gh")
+  // nút Tạm dừng nổi chỉ hiện khi thanh công cụ (đã có nút Tạm dừng) cuộn khuất, để không che nội dung
+  const thanhRef = useRef<HTMLDivElement>(null)
+  const [thayThanh, setThayThanh] = useState(true)
+  useEffect(() => {
+    const el = thanhRef.current
+    if (!el) return
+    const ob = new IntersectionObserver(([e]) => setThayThanh(e.isIntersecting))
+    ob.observe(el)
+    return () => ob.disconnect()
+  }, [])
   const tsRef = useRef(ts)
   tsRef.current = ts
 
@@ -703,7 +718,7 @@ export function KichTu() {
 
   return (
     <div className="min-w-0 space-y-3">
-      {(dung || s.lenh !== "dung" || s.toc > 0.01) && (
+      {!thayThanh && (dung || s.lenh !== "dung" || s.toc > 0.01) && (
         <button type="button" onClick={() => setDung((x) => !x)} title="Phím cách: tạm dừng / chạy tiếp"
           className={cn("fixed right-2 bottom-2 z-40 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold shadow-md ring-1 transition-colors",
             dung ? "bg-amber-400 text-amber-950 ring-amber-500 hover:bg-amber-300" : "bg-white text-slate-800 ring-slate-300 hover:bg-slate-50")}>
@@ -718,7 +733,7 @@ export function KichTu() {
         </div>
       )}
       {/* thanh công cụ */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div ref={thanhRef} className="flex flex-wrap items-center gap-1.5">
         <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} size="sm" className="w-52" aria-label="Tình huống">
           <NativeSelectOption value="bt">Tình huống: Bình thường</NativeSelectOption>
           <NativeSelectOption value="mt">Tình huống: Mồi từ thất bại</NativeSelectOption>
