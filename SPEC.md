@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -251,7 +251,7 @@ Chỉ để xem và thao tác trực quan: không chấm điểm, không lưu k�
   - Chuyển AUTO ↔ MANUAL không giật: kênh đang không dùng luôn bám theo kênh đang dùng (đèn A-M Trf ready sáng khi đã bám xong).
   - Điện áp đầu cực luôn lấy theo đặc tính không tải thí nghiệm, nên người học thấy đoạn cong do bão hòa: từ 100 % lên 105 % cần thêm khoảng 80 A, trong khi từ 50 % lên 55 % chỉ cần khoảng 35 A.
 - F149. **Dừng kích từ**: EXC.OFF trên LCP (LOCAL) hoặc ô lệnh NO VOLT / Standstill ở máy tính trung tâm (REMOTE) → cầu chỉnh lưu đảo chiều để dập từ nhanh, dòng kích từ về 0; **FCB vẫn đóng** (dừng bình thường không mở FCB, FCB chỉ mở khi tổ máy bị sự cố – người dùng xác nhận 29/12/2026); điện áp đầu cực còn lại **điện áp dư** khoảng 0,6 % (khoảng 0,1 kV). Standstill còn đưa cánh hướng về 0 và tốc độ giảm dần; NO VOLT giữ tuabin ở tốc độ định mức.
-- F150. Tình huống **Mồi từ thất bại** (nguồn mồi từ Q13 bị mở): EXC.ON → dòng kích từ không lên, điện áp chỉ còn điện áp dư; sau **10 s** chưa đạt 10 % thì báo lỗi **28 – Mồi từ thất bại (FIELD FLASH FAILT)**, cắt kích từ, FCB mở; đèn lỗi trên LCP nhấp nháy, phím ⚠ hiện lỗi 28 ở dòng 1. Người học đóng Q13 trên khung Mạch kích từ, bấm reset (giữ hơn 1 s để xóa cả lỗi trong bộ xử lý như hướng dẫn) rồi lên máy lại được.
+- F150. (Thay bằng F186 ở GĐ35.) Tình huống **Mồi từ thất bại** (nguồn mồi từ Q13 bị mở): EXC.ON → dòng kích từ không lên, điện áp chỉ còn điện áp dư; sau **10 s** chưa đạt 10 % thì báo lỗi **28 – Mồi từ thất bại (FIELD FLASH FAILT)**, cắt kích từ, FCB mở; đèn lỗi trên LCP nhấp nháy, phím ⚠ hiện lỗi 28 ở dòng 1. Người học đóng Q13 trên khung Mạch kích từ, bấm reset (giữ hơn 1 s để xóa cả lỗi trong bộ xử lý như hướng dẫn) rồi lên máy lại được.
 - F151. Biên soạn → **Kích từ** (cần PIN, giống Biên soạn → Rơ le): sửa được các giá trị giả định và số liệu: các điểm đặc tính không tải, điện trở cuộn kích từ, hằng số thời gian cuộn kích từ, ngưỡng và thời gian mồi từ, thời gian khởi động mềm, giới hạn điểm đặt, bước tăng giảm, điện áp dư; nút **Khôi phục giá trị gốc**.
 
 ### Mô phỏng hệ thống kích từ UNITROL 5000 – đợt 2: hòa lưới và điều khiển Q (GĐ31, người dùng yêu cầu 29/12/2026)
@@ -321,6 +321,16 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - Quan sát (người dùng chọn 31/12/2026): bấm Bắt đầu thì tự **chạy chậm ×0,1** (nút cam "Chạy chậm ×0,1", bấm để thôi), hết chậm 1 s sau khi 78 cắt hoặc hết 3 s khi giữ được đồng bộ; khung phải tự mở thẻ **"Trượt cực"** (1,5 s đầu: áp rotor với vạch ±1000 V và nền đỏ nhạt khi F02 dẫn, góc rotor với vạch 180° / 280°, P; khoảng ngắn mạch tô xám; lần trước nét đứt cam), thẻ giữ tới khi bấm tay.
   - Máy giữ được đồng bộ (tải thấp): sau 3 s nhật ký ghi "Máy giữ được đồng bộ – bảo vệ 78 không tác động", thẻ Xử lý sự cố ghi kết thúc, **không chấm** (người dùng đồng ý).
 
+- F186. **Quá trình lên điện áp và mồi từ theo UNITROL 5000** (thay F150; người dùng chốt 31/12/2026 theo hình quá trình tạo điện áp của hãng và sổ setting 2025):
+  - **Bình thường không cần nguồn mồi.** EXC ON → cầu chỉnh lưu mở hết (**Fire all**), tự kích bằng **từ dư** của máy phát qua TE1 (điện áp vào cầu khoảng 4,5 V). Điện áp đầu cực tự lên; đạt **10 %** (tham số 304 FLASH OFF LEVEL) thì chuyển khởi động mềm như hiện nay. Q13, Q03 và công tắc mồi từ đều mở.
+  - **Từ dư yếu** (dừng máy lâu): Fire all **5 s** (tham số 311 t FIREALL FLASH) mà điện áp không lên → **tự đóng công tắc mồi từ** (công tắc dưới cùng trong A03) **và Q13** (nguồn một chiều ắc quy, dùng trước). Dòng mồi đi Q13 → V03 → công tắc mồi từ → thanh +. Đạt 10 % thì mở công tắc mồi từ; Q13 nếu do tự động đóng thì mở lại.
+  - Mồi từ quá **10 s** (tham số 305 FLASH MAX TIME) chưa đạt 10 % → **lỗi 28 – Mồi từ thất bại**, cắt kích từ, FCB mở (như C165).
+  - **Chuyển sang nguồn xoay chiều làm bằng tay** (người dùng chốt): sau lỗi 28 ca trực bấm **đóng Q03** trên sơ đồ, Reset, lên máy lại; lần mồi này dòng đi Q03 → T03 → V01 → công tắc mồi từ → thanh +.
+  - **Q13 và Q03 bấm tay được** trên sơ đồ (đóng/mở) để mô phỏng thao tác; khi công tắc mồi từ đóng, nguồn nào đang đóng và còn điện thì có dòng (cả hai cùng có thì lấy nguồn một chiều). Ghi nhật ký mỗi lần đóng/mở.
+  - **Sơ đồ**: nhánh đang mồi tô đỏ, có mũi tên chiều dòng; công tắc đóng vẽ liền nét; dây hai nhánh xuống công tắc mồi từ và vào thanh + nối kín, không còn khe hở.
+  - **Đồ thị Diễn biến** thêm vạch mốc: "Fire all", "Đóng mồi từ (Q13)" hoặc "(Q03)", "Ngắt mồi từ – 10 %".
+  - **Ô Tình huống** có bốn lựa chọn: **Bình thường** (từ dư đủ, không mồi); **Từ dư yếu** (mồi bằng Q13, thành công); **Từ dư yếu, mất nguồn DC** (Q13 đóng nhưng không có dòng → lỗi 28 → đóng Q03 bằng tay, Reset, lên lại thành công); **Mồi từ thất bại** (mất cả nguồn DC lẫn AC → lỗi 28 kể cả khi đã đóng Q03).
+  - **Biên soạn → Kích từ** thêm "Thời gian Fire all trước khi mồi từ (311)" = 5 s, cạnh ngưỡng 10 % và 10 s đã có.
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -524,6 +534,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ35, người dùng xác nhận 30/12/2026) Thử sa thải thật 150,7 % là ở 170 MW; tốc độ vọt tính tỉ lệ theo P lúc cắt (160 MW → khoảng 148 %); bộ điều tốc kéo về 100 % trong khoảng 30 s.
 - (GĐ35, người dùng xác nhận 30/12/2026) Hỏng một cầu: LCP ghi "Converter alarm – cầu 1", tín hiệu về trung tâm "EXC SYS CONVERTER FAILT".
 - (GĐ35, người dùng xác nhận 30/12/2026) Bảo vệ 40 chỉ cắt 901, tổ máy về không tải có kích từ; lỗi nặng kích từ (106) cắt 901 + FCB + dừng máy. Bỏ sự cố "Mất kích từ (FCB nhảy)".
+- (GĐ35, người dùng xác nhận 31/12/2026) Lên điện áp bình thường bằng từ dư (Fire all), không cần nguồn mồi; chỉ khi từ dư yếu mới mồi từ: tự động dùng nguồn một chiều Q13 trước; nguồn xoay chiều Q03 do ca trực chuyển bằng tay sau lỗi 28. Q13 và Q03 bấm tay được trên sơ đồ. Tham số theo sổ setting 2025: 311 = 5 s, 304 = 10 %, 305 = 10 s.
 - (GĐ29, người dùng xác nhận 28/12/2026) Ô tô vàng lệch cột Đáp án thì **lấy theo cột Đáp án** (ĐHV câu 18, 19 lấy phương án 4). Câu giống hệt nhau giữ một (Trưởng ca câu 7 và 22, còn 272 câu). Câu có phương án nhắc phương án khác thì không đảo dù Trộn = Yes. **Không sửa nội dung phương án**, hiện đúng như file. Mỗi bộ đề mặc định **50 câu, 20 phút** (sửa được trong Biên soạn).
 - (GĐ28, người dùng xác nhận 28/12/2026) Phần 6 và phần 7 lệch thứ tự thì lấy phần 7, ghi chú vàng chỗ lệch; dòng nền xám luôn bỏ qua, chữ trong dòng xám khác ví dụ gốc thì ghi chú vàng "dòng ví dụ đã bị sửa, không lấy"; nhập file Word chỉ tạo kịch bản mới, không sửa kịch bản đã có.
 - Liên động: bảng dùng cho Trạm 220kV Đồng Nai 3, Đồng Nai 4. Khi chép đã sửa 3 chỗ bản gốc ghi nhầm: dòng 902-3 "901: mở" thành "902: mở"; dòng 274-7 "272-44" thành "271-44"; "tại chổ" thành "tại chỗ". Bảng Tự dùng: 941-3, 942-3 thì cả hai điều kiện (QFB1/QFB2 mở và 941-38/942-38 mở) áp dụng cho cả đóng và mở, giống bảng Trạm 220kV; điều kiện đóng QFB4 hiểu theo từng nhà máy (Đồng Nai 3: 483, 483-38 mở; Đồng Nai 4: 485, QFB3 mở); hai bảng chọn bằng hai nút phía trên. Loại thiết bị xếp theo cách đánh số (không gạch nối: máy cắt; 1 chữ số sau gạch nối: dao cách ly; 2 chữ số: dao tiếp địa) đã được xác nhận. Trạng thái có màu theo quy ước SCADA: đóng đỏ, mở xanh lá (đã xác nhận). Đặt ở menu TÀI LIỆU; sửa trong Biên soạn có PIN; không hiện phần tra ngược (thiết bị khác cần thiết bị này).
@@ -755,6 +766,8 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C200. (GĐ35) Biên soạn → Kích từ: nhóm Sự cố (đợt 5) hiện tốc độ vọt 150,7 %, thời gian kéo về 30 s, trễ bảo vệ 40 0,5 s; sửa tốc độ vọt thành 130 % rồi lưu → làm lại C199 thấy tốc độ chỉ vọt khoảng 128 %; khôi phục giá trị gốc được.
 - [ ] C201. (GĐ35) 160 MW: sơ đồ ghi cầu 1 khoảng 524 A, cầu 2 khoảng 524 A. Sự kiện "Hỏng một cầu chỉnh lưu" → cầu 1 X đỏ 0 A, cầu 2 khoảng 1048 A, tổng dòng kích từ không đổi; đồ thị diễn biến hiện hai đường Dòng cầu 1 / Dòng cầu 2 tách nhau đúng lúc sự cố. Đã sửa xong + Reset LCP → hai cầu lại khoảng 524 A, hai đường nhập lại.
 - [ ] C203. (GĐ35) 160 MW: sự kiện "Ngắn mạch gần cắt chậm – 78 cắt 901" → áp lưới (đường nét đứt) tụt về 0 trong 0,3 s rồi về 230 kV; P dao động rồi máy trượt cực; sơ đồ F02 thấy thyristor trái và phải sáng luân phiên, nhật ký có "F02 dẫn (chiều +)" và "F02 dẫn (chiều −)"; nhật ký "78 ACTION" và 901 mở trong khoảng 1 s từ lúc ngắn mạch (khoảng 0,66 s), FCB vẫn đóng; tốc độ vọt rồi về 100 %, đèn NO LOAD; Alarm reset → Đã kiểm tra → GEN → đủ 3 bước xanh; bấm Standstill → ghi thao tác sai. Làm lại ở 120 MW → nhật ký "Máy giữ được đồng bộ – bảo vệ 78 không tác động", 901 vẫn đóng, thẻ ghi kết thúc không chấm.
+- [ ] C204. (GĐ35) Tình huống "Bình thường": NO LOAD → nhật ký ghi Fire all, điện áp tự lên bằng từ dư, không đóng công tắc mồi từ, Q13 và Q03 xám. Tình huống "Từ dư yếu": NO LOAD → Fire all, đúng 5 s sau Q13 và công tắc mồi từ tự đóng, nhánh Q13 – V03 đỏ có mũi tên; điện áp đạt 10 % thì ngắt mồi từ, Q13 mở lại, điện áp lên 100 %; đồ thị Diễn biến có các vạch Fire all / Đóng mồi từ (Q13) / Ngắt mồi từ.
+- [ ] C205. (GĐ35) Tình huống "Từ dư yếu, mất nguồn DC": NO LOAD → 5 s sau Q13 đóng nhưng không có dòng; 10 s mồi từ sau đó lỗi 28, FCB mở. Bấm Q03 trên sơ đồ (đóng), Reset, NO LOAD lại → sau 5 s mồi từ qua Q03 – T03 – V01 (đỏ, có mũi tên), lên áp thành công. Tình huống "Mồi từ thất bại": làm như trên vẫn lỗi 28. Bấm tay Q13, Q03 đóng/mở được, nhật ký ghi lại.
 - [x] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự về khoảng 97,8 % (15,40 kV); sau khi đóng Q ≈ 0 MVAr (nếu giữ 100 % thì sau hòa Q khoảng 24 MVAr).
 - [x] C169. (GĐ31) Đã hòa, 230 kV: P settings ▲ đến 170 MW → P tăng dần 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q màu xanh.
 - [x] C170. (GĐ31) Ở 170 MW, 230 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 101,35 %) → Q tăng mỗi lần khoảng 5 MVAr, lên khoảng 28 MVAr, Ie khoảng 1150 A; về 100 % rồi kéo áp lưới lên 235 kV → Q khoảng −11 MVAr (nhận Q), Ie khoảng 990 A.
@@ -907,8 +920,8 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Hoàn thành khi: C189, C190, C191, C192, C193, C194
 
 ### GĐ35. Kích từ – đợt 5: sự cố (Đồng Nai 4)
-- Chức năng: F178, F179, F180, F181, F181a, F181b, F182, F183, F184, F185
-- Hoàn thành khi: C195, C196, C197, C198, C199, C200, C201, C202, C203
+- Chức năng: F178, F179, F180, F181, F181a, F181b, F182, F183, F184, F185, F186
+- Hoàn thành khi: C195, C196, C197, C198, C199, C200, C201, C202, C203, C204, C205
 
 ## Để sau
 - (GĐ31) Hòa lưới bằng tay. (GĐ33) Giữ cos φ (COS-PHI ctrl on) – ca trực không dùng. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: (GĐ34) PSS: đổi KS1 bằng thanh kéo trên trang; bộ lọc đầy đủ PSS2A (T1–T11, TW1–TW4, N, M) và APSS (2025–2029) – đợt 4 làm dạng giản lược (KS1 quy ra độ tắt dao động); dao động liên khu vực tần số thấp; thay đổi P nhanh gây dao động. (GĐ35) Sự cố: mất TU làm tình huống riêng (lỗi 120 đang dùng làm nguyên nhân hỏng kênh 1); sa thải tải; chạm đất rotor; các lỗi 35, 106, 127; giới hạn thời gian và kết luận đạt / chưa đạt khi chấm.
