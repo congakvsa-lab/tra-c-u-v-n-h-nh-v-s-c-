@@ -9,14 +9,13 @@ import { cn } from "@/lib/utils"
 import { useLienDong } from "./lienDongData"
 import {
   DAY, DOAN_BAO, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
-  capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, tinhSoDo, trangThaiDau,
+  capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, trangThaiDau,
   type KetQuaLD, type TB, type TT, type TinhHuong, type TrangThai,
 } from "./nhatThuDN4"
 
 type Dong = { t: number; tb: string; viec: string; cach?: string; kq: "Thực hiện" | "Bị chặn"; loi?: string[] }
 type Chon = { loai: "tb"; id: string } | { loai: "may"; h: "H1" | "H2" } | { loai: "diesel" }
 
-const so = (x: number, n = 1) => x.toLocaleString("vi-VN", { minimumFractionDigits: n, maximumFractionDigits: n })
 const dinhGio = (s: number) => [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":")
 const THOI_GIAN_DAO = 3000, THOI_GIAN_DIESEL = 10000
 
@@ -42,7 +41,6 @@ export function ThaoTacNhatThu() {
   const giay = Math.max(0, Math.floor((bayGio - batDau) / 1000))
   const co = useMemo(() => lanDien(s), [s])
   const dat = useMemo(() => nutNoiDat(s), [s])
-  const sd = useMemo(() => tinhSoDo(s, co), [s, co])
 
   useEffect(() => { const id = window.setInterval(() => setBayGio(Date.now()), 500); return () => window.clearInterval(id) }, [])
   useEffect(() => {
@@ -167,24 +165,20 @@ export function ThaoTacNhatThu() {
           {/* dây */}
           {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={mauNut(d.nut)} strokeWidth={d.day ?? 2} strokeLinecap="round" />)}
           {/* tên thanh cái, đường dây */}
-          <NhanSo x={40} y={84} ten="C22" gt={sd.u.C22 ? "230 kV" : "0 kV"} />
-          <NhanSo x={796} y={104} ten="C21" gt={sd.u.C21 ? "230 kV" : "0 kV"} />
+          <NhanSo x={40} y={84} ten="C22" />
+          <NhanSo x={796} y={104} ten="C21" />
           <Chu x={1219} y={62} t="C21" /><Chu x={1219} y={92} t="C22" /><Chu x={1219} y={392} t="C29" />
           <Chu x={XB(279)} y={58} t="279 · ĐZ 273" giua dam /><Chu x={XB(278)} y={58} t="278 · ĐZ 274" giua dam />
           <Chu x={990} y={30} t="ĐZ 273 · 11,4 km" dam /><Chu x={990} y={182} t="ĐZ 274 · 11,4 km" dam />
-          <SoDuongDay x={990} y={48} gt={sd.dz["273"]} ten="ĐZ 273" />
-          <SoDuongDay x={990} y={200} gt={sd.dz["274"]} ten="ĐZ 274" />
           {/* tổ máy */}
-          <NhanSo x={142} y={512} ten="" gt={sd.u.U2 ? "15,75 kV" : "0 kV"} />
-          <NhanSo x={902} y={512} ten="" gt={sd.u.U1 ? "15,75 kV" : "0 kV"} />
-          <SoMba x={142} y={445} ten="T2" gt={sd.mba.T2} />
-          <SoMba x={902} y={445} ten="T1" gt={sd.mba.T1} />
-          <MayPhat x={120} y={810} h="H2" s={s} sd={sd} mau={mauNut("nH2")} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
-          <MayPhat x={880} y={810} h="H1" s={s} sd={sd} mau={mauNut("nH1")} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
+          <NhanSo x={142} y={445} ten="T2" />
+          <NhanSo x={902} y={445} ten="T1" />
+          <MayPhat x={120} y={810} h="H2" s={s} mau={mauNut("nH2")} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
+          <MayPhat x={880} y={810} h="H1" s={s} mau={mauNut("nH1")} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
           {/* tự dùng */}
-          <NhanSo x={312} y={632} ten="TC II" gt={sd.u.TCII ? "0,4 kV" : "0 kV"} />
-          <NhanSo x={600} y={632} ten="TC I" gt={sd.u.TCI ? "0,4 kV" : "0 kV"} />
-          <NhanSo x={358} y={566} ten="TC III" gt={sd.u.TCIII ? "0,4 kV" : "0 kV"} />
+          <NhanSo x={312} y={632} ten="TC II" />
+          <NhanSo x={600} y={632} ten="TC I" />
+          <NhanSo x={358} y={566} ten="TC III" />
           {TU_TU.map((x, i) => {
             const n = `P_${TEN_TU[i]}`
             return (
@@ -230,7 +224,7 @@ export function ThaoTacNhatThu() {
               <KhungTB id={chon.id} tt={s.tb[chon.id]} chay={dangChay[chon.id]} haiCach={coHaiCach(rows, chon.id)} cach={cach} setCach={setCach}
                 ketQua={ketQua} onLam={(tt) => thaoTac(chon.id, tt)} />
             )}
-            {chon.loai === "may" && <KhungMay h={chon.h} s={s} setP={(p) => setS((x) => ({ ...x, p: { ...x.p, [chon.h]: p } }))} onLam={(v) => lamMay(chon.h, v)} />}
+            {chon.loai === "may" && <KhungMay h={chon.h} s={s} onLam={(v) => lamMay(chon.h, v)} />}
             {chon.loai === "diesel" && <KhungDiesel s={s} onLam={lamDiesel} />}
           </KhungNho>
         )}
@@ -317,37 +311,12 @@ function ChoSau({ x, y, w, h, t }: { x: number; y: number; w: number; h: number;
   )
 }
 
-function NhanSo({ x, y, ten, gt }: { x: number; y: number; ten: string; gt: string }) {
-  return (
-    <text x={x} y={y} fontSize={12.5} fill={MAU.chu}>
-      {ten && <tspan fontWeight={600}>{ten} </tspan>}
-      <tspan fontFamily="JetBrains Mono, monospace" fontSize={11.5} fill={MAU.chuPhu}>{gt}</tspan>
-    </text>
-  )
+function NhanSo({ x, y, ten }: { x: number; y: number; ten: string }) {
+  return <text x={x} y={y} fontSize={12.5} fontWeight={600} fill={MAU.chu}>{ten}</text>
 }
 
-function SoDuongDay({ x, y, gt, ten }: { x: number; y: number; ten: string; gt: { u: number; p: number; q: number } }) {
-  const tx = `${so(gt.u, 0)} kV  ${so(gt.p)} MW${gt.p > 0 ? "  ▶" : ""}`
-  return (
-    <g>
-      <title>{ten}</title>
-      <rect x={x - 4} y={y - 12} width={124} height={16} rx={3} fill={MAU.nen} fillOpacity={0.9} />
-      <text x={x} y={y} fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={gt.u ? MAU.chu : MAU.matDien}>{tx}</text>
-    </g>
-  )
-}
-
-function SoMba({ x, y, ten, gt }: { x: number; y: number; ten: string; gt: { p: number; q: number } }) {
-  return (
-    <text x={x} y={y} fontSize={12.5} fill={MAU.chu}>
-      <tspan fontWeight={600}>{ten}</tspan>
-      <tspan x={x} dy={16} fontFamily="JetBrains Mono, monospace" fontSize={11.5} fill={MAU.chuPhu}>{`${so(gt.p)} MW`}</tspan>
-    </text>
-  )
-}
-
-function MayPhat({ x, y, h, s, sd, mau, onClick }: { x: number; y: number; h: "H1" | "H2"; s: TrangThai; sd: ReturnType<typeof tinhSoDo>; mau: string; onClick: () => void }) {
-  const tt = s.may[h], m = sd.may[h]
+function MayPhat({ x, y, h, s, mau, onClick }: { x: number; y: number; h: "H1" | "H2"; s: TrangThai; mau: string; onClick: () => void }) {
+  const tt = s.may[h]
   const ten = tt === "phat" ? "Đang phát" : tt === "khongTai" ? "Không tải" : "Dừng"
   return (
     <g className="cursor-pointer" onClick={onClick}>
@@ -355,8 +324,6 @@ function MayPhat({ x, y, h, s, sd, mau, onClick }: { x: number; y: number; h: "H
       <circle cx={x} cy={y} r={24} fill={MAU.nen} stroke={mau} strokeWidth={2.5} />
       <path d={`M${x - 12} ${y} q6 -10 12 0 t12 0`} fill="none" stroke={mau} strokeWidth={2.2} />
       <text x={x} y={y + 42} textAnchor="middle" fontSize={15} fontWeight={600} fill={MAU.chu}>{h} <tspan fontSize={12} fontWeight={400} fill={tt === "phat" ? MAU.dong : tt === "khongTai" ? MAU.canhBao : MAU.chuPhu}>{ten}</tspan></text>
-      <text x={x} y={y + 58} textAnchor="middle" fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.u, 2)} kV · ${so(m.i, 0)} A`}</text>
-      <text x={x} y={y + 73} textAnchor="middle" fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.p)} MW`}</text>
     </g>
   )
 }
@@ -499,19 +466,13 @@ function KhungTB({ id, tt, chay, haiCach, cach, setCach, ketQua, onLam }: {
   )
 }
 
-function KhungMay({ h, s, setP, onLam }: { h: "H1" | "H2"; s: TrangThai; setP: (p: number) => void; onLam: (v: "khongTai" | "dung") => void }) {
+function KhungMay({ h, s, onLam }: { h: "H1" | "H2"; s: TrangThai; onLam: (v: "khongTai" | "dung") => void }) {
   const tt = s.may[h], mc = h === "H1" ? "901" : "902"
   const mcDong = s.tb[mc] === "dong"
   return (
     <div className="space-y-2">
       <div className="pr-6 text-[15px] font-semibold">Tổ máy {h}</div>
       <div>Trạng thái: <b className="font-semibold">{tt === "phat" ? "Đang phát" : tt === "khongTai" ? "Không tải" : "Dừng"}</b></div>
-      {tt === "phat" && (
-        <label className="flex items-center gap-2">P đặt
-          <input type="number" min={0} max={170} step={5} value={s.p[h]} onChange={(e) => setP(Math.max(0, Math.min(170, Number(e.target.value) || 0)))}
-            className="w-20 rounded border bg-transparent px-1.5 py-0.5 text-right font-mono" style={{ borderColor: MAU.vien }} /> MW
-        </label>
-      )}
       <div className="flex gap-2">
         <button type="button" disabled={tt !== "dung"} onClick={() => onLam("khongTai")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Lên không tải</button>
         <button type="button" disabled={tt !== "khongTai" || mcDong} onClick={() => onLam("dung")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Dừng máy</button>
