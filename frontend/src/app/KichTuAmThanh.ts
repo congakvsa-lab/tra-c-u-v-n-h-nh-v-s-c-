@@ -39,6 +39,8 @@ export class AmThanh {
   private gNuoc: GainNode; private fNuoc: BiquadFilterNode
   // phụ trợ: bơm dầu, van; điện: rền rotor / stator khi có kích từ
   private gPhu: GainNode; private gDien: GainNode
+  // tiếng rít khi tốc độ vọt (sau khi cắt 901 lúc đang phát)
+  private oRit: OscillatorNode; private fRit: BiquadFilterNode; private gRit: GainNode
   private oCoi: OscillatorNode; private gCoi: GainNode; private coiBat = false; private hen: number | null = null
   private tLach = 0
 
@@ -87,6 +89,13 @@ export class AmThanh {
       const o = ctx.createOscillator(); o.frequency.value = f; const g = ctx.createGain(); g.gain.value = a
       o.connect(g); g.connect(this.gDien); o.start()
     }
+    // tiếng rít vọt tốc: răng cưa qua lọc dải hẹp, cao độ lên theo tốc độ, rung nhẹ
+    this.oRit = ctx.createOscillator(); this.oRit.type = "sawtooth"; this.oRit.frequency.value = 600
+    { const v = ctx.createOscillator(); v.frequency.value = 7; const gv = ctx.createGain(); gv.gain.value = 12
+      v.connect(gv); gv.connect(this.oRit.frequency); v.start() }
+    this.fRit = ctx.createBiquadFilter(); this.fRit.type = "bandpass"; this.fRit.frequency.value = 1200; this.fRit.Q.value = 6
+    this.gRit = ctx.createGain(); this.gRit.gain.value = 0
+    this.oRit.connect(this.fRit); this.fRit.connect(this.gRit); this.gRit.connect(this.gMay); this.oRit.start()
     // còi báo động
     this.oCoi = ctx.createOscillator(); this.oCoi.type = "square"; this.oCoi.frequency.value = 2400
     this.gCoi = ctx.createGain(); this.gCoi.gain.value = 0
@@ -124,6 +133,11 @@ export class AmThanh {
     this.gLfo.gain.setTargetAtTime(quay * (s.mc901 ? 0.12 : 0.3), t, k)
     this.fNuoc.frequency.setTargetAtTime(380 + 350 * Math.min(1.5, r), t, k)
     this.gNuoc.gain.setTargetAtTime(0.3 * Math.min(1, toc / 4) * on * on, t, k)
+    // vọt tốc 110 → 150 %: rít nhanh và rõ, cao độ lên theo tốc độ (người dùng chốt 31/12/2026)
+    const vot = Math.max(0, Math.min(1, (toc - 103) / 10))
+    const fR = 700 + 45 * Math.max(0, toc - 100) // 150 % → khoảng 2,9 kHz
+    this.oRit.frequency.setTargetAtTime(fR / 2, t, 0.05); this.fRit.frequency.setTargetAtTime(fR, t, 0.05)
+    this.gRit.gain.setTargetAtTime(1.1 * vot, t, 0.06)
     // phụ trợ chạy từ lúc có lệnh khởi động đến khi dừng hẳn
     const phu = s.lenh !== "dung" || toc > 0.5
     this.gPhu.gain.setTargetAtTime(phu ? 0.12 : 0, t, 0.6)
