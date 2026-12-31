@@ -88,7 +88,7 @@ export class AmThanh {
       o.connect(g); g.connect(this.gDien); o.start()
     }
     // còi báo động
-    this.oCoi = ctx.createOscillator(); this.oCoi.type = "square"; this.oCoi.frequency.value = 880
+    this.oCoi = ctx.createOscillator(); this.oCoi.type = "square"; this.oCoi.frequency.value = 2400
     this.gCoi = ctx.createGain(); this.gCoi.gain.value = 0
     this.oCoi.connect(this.gCoi); this.gCoi.connect(this.gTT); this.oCoi.start()
   }
@@ -172,20 +172,28 @@ export class AmThanh {
     n.connect(lp); lp.connect(g); g.connect(this.gTT); n.start(t); n.stop(t + 0.2)
   }
 
-  /** còi báo động: hai âm luân phiên, kêu đến khi tắt */
+  /** còi báo động: tiếng "tít tít tít" nhanh và đều (người dùng chốt), 5 tiếng / s, kêu đến khi tắt */
   coi(bat: boolean) {
     if (bat === this.coiBat) return
     this.coiBat = bat
-    const t = this.ctx.currentTime
+    const g = this.gCoi.gain
     if (bat) {
-      let cao = true
-      const nhip = () => { this.oCoi.frequency.setValueAtTime(cao ? 880 : 660, this.ctx.currentTime); cao = !cao }
-      nhip(); this.hen = window.setInterval(nhip, 380)
-      this.gCoi.gain.setTargetAtTime(0.12, t, 0.02)
+      let tb = this.ctx.currentTime + 0.02
+      const len = () => { // xếp lịch trước 0,3 s theo đồng hồ âm thanh để nhịp đều
+        const now = this.ctx.currentTime
+        if (tb < now) tb = now + 0.02
+        while (tb < now + 0.3) {
+          g.setValueAtTime(0, tb); g.linearRampToValueAtTime(0.07, tb + 0.004)
+          g.setValueAtTime(0.07, tb + 0.09); g.linearRampToValueAtTime(0, tb + 0.095)
+          tb += 0.2
+        }
+      }
+      len(); this.hen = window.setInterval(len, 100)
     } else {
       if (this.hen != null) window.clearInterval(this.hen)
       this.hen = null
-      this.gCoi.gain.setTargetAtTime(0, t, 0.02)
+      const t = this.ctx.currentTime
+      g.cancelScheduledValues(t); g.setValueAtTime(0, t)
     }
   }
 
