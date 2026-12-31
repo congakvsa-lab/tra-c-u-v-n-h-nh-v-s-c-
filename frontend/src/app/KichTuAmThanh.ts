@@ -23,43 +23,66 @@ export function doOn(s: Pick<TrangThaiKT, "toc" | "mc901" | "p" | "lenh">) {
   return s.toc < 99.5 ? 1 - 0.65 * s.toc / 100 : 0.35
 }
 
+// tốc độ định mức giả định 375 vòng/phút (6,25 Hz), bánh xe công tác 13 cánh → tần số cánh khoảng 81 Hz;
+// tiếng máy chủ yếu nằm ở các bậc 2–5 của tần số cánh (160–400 Hz) để loa laptop, loa máy chiếu phát được
+const F_QUAY = 6.25, SO_CANH = 13
+
 export class AmThanh {
   private ctx: AudioContext
   private master: GainNode; private gMay: GainNode; private gTT: GainNode
-  private osc1: OscillatorNode; private osc2: OscillatorNode; private gHum: GainNode
-  private gNuoc: GainNode; private fNuoc: BiquadFilterNode; private gRung: GainNode
-  private gDien: GainNode
+  private nhieu: AudioBuffer; private nhieuNau: AudioBuffer
+  // tuabin: tiếng cánh (răng cưa), tiếng gầm (nhiễu nâu), nhịp "vù vù" theo vòng quay
+  private oCanh: OscillatorNode; private oCanh2: OscillatorNode; private gCanh: GainNode
+  private gGam: GainNode; private fGam: BiquadFilterNode
+  private lfo: OscillatorNode; private gLfo: GainNode; private gVu: GainNode
+  private gNuoc: GainNode; private fNuoc: BiquadFilterNode
+  // phụ trợ: bơm dầu, van; điện: rền rotor / stator khi có kích từ
+  private gPhu: GainNode; private gDien: GainNode
   private oCoi: OscillatorNode; private gCoi: GainNode; private coiBat = false; private hen: number | null = null
-  private nhieu: AudioBuffer
+  private tLach = 0
 
   constructor() {
     const ctx = new AudioContext(); this.ctx = ctx
     this.master = ctx.createGain(); this.master.connect(ctx.destination)
     this.gMay = ctx.createGain(); this.gMay.connect(this.master)
     this.gTT = ctx.createGain(); this.gTT.connect(this.master)
-    // nhiễu trắng 2 s dùng chung
-    this.nhieu = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate)
-    const d = this.nhieu.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
-    // tiếng ù tuabin: răng cưa + tam giác bậc 3, lọc thấp
-    const loc = ctx.createBiquadFilter(); loc.type = "lowpass"; loc.frequency.value = 500
-    this.gHum = ctx.createGain(); this.gHum.gain.value = 0; loc.connect(this.gHum); this.gHum.connect(this.gMay)
-    this.osc1 = ctx.createOscillator(); this.osc1.type = "sawtooth"; this.osc1.frequency.value = 1
-    this.osc2 = ctx.createOscillator(); this.osc2.type = "triangle"; this.osc2.frequency.value = 3
-    const g2 = ctx.createGain(); g2.gain.value = 0.5
-    this.osc1.connect(loc); this.osc2.connect(g2); g2.connect(loc); this.osc1.start(); this.osc2.start()
-    // tiếng nước: nhiễu lọc dải
-    const n1 = ctx.createBufferSource(); n1.buffer = this.nhieu; n1.loop = true
-    this.fNuoc = ctx.createBiquadFilter(); this.fNuoc.type = "bandpass"; this.fNuoc.frequency.value = 600; this.fNuoc.Q.value = 0.6
+    const n = ctx.sampleRate * 2
+    this.nhieu = ctx.createBuffer(1, n, ctx.sampleRate)
+    this.nhieuNau = ctx.createBuffer(1, n, ctx.sampleRate)
+    { const d = this.nhieu.getChannelData(0), e = this.nhieuNau.getChannelData(0); let c = 0
+      for (let i = 0; i < n; i++) { d[i] = Math.random() * 2 - 1; c = (c + 0.02 * d[i]) / 1.02; e[i] = c * 3.5 } }
+    const lap = (buf: AudioBuffer, toc = 1) => { const x = ctx.createBufferSource(); x.buffer = buf; x.loop = true; x.playbackRate.value = toc; x.start(); return x }
+    // nhịp "vù… vù…": LFO theo vòng quay điều biên tiếng tuabin
+    this.gVu = ctx.createGain(); this.gVu.gain.value = 1; this.gVu.connect(this.gMay)
+    this.lfo = ctx.createOscillator(); this.lfo.frequency.value = 0.5
+    this.gLfo = ctx.createGain(); this.gLfo.gain.value = 0
+    this.lfo.connect(this.gLfo); this.gLfo.connect(this.gVu.gain); this.lfo.start()
+    // tiếng cánh tuabin: răng cưa tần số cánh + bậc 3, lọc dải 120–700 Hz
+    const fC = ctx.createBiquadFilter(); fC.type = "bandpass"; fC.frequency.value = 260; fC.Q.value = 0.7
+    this.gCanh = ctx.createGain(); this.gCanh.gain.value = 0; fC.connect(this.gCanh); this.gCanh.connect(this.gVu)
+    this.oCanh = ctx.createOscillator(); this.oCanh.type = "sawtooth"; this.oCanh.frequency.value = 1
+    this.oCanh2 = ctx.createOscillator(); this.oCanh2.type = "square"; this.oCanh2.frequency.value = 3
+    const g2 = ctx.createGain(); g2.gain.value = 0.25
+    this.oCanh.connect(fC); this.oCanh2.connect(g2); g2.connect(fC); this.oCanh.start(); this.oCanh2.start()
+    // tiếng gầm: nhiễu nâu lọc thấp, tần số cắt lên theo tốc độ
+    this.fGam = ctx.createBiquadFilter(); this.fGam.type = "lowpass"; this.fGam.frequency.value = 200; this.fGam.Q.value = 1.2
+    this.gGam = ctx.createGain(); this.gGam.gain.value = 0
+    const hpG = ctx.createBiquadFilter(); hpG.type = "highpass"; hpG.frequency.value = 90 // bỏ phần quá trầm loa nhỏ không phát được
+    lap(this.nhieuNau).connect(hpG); hpG.connect(this.fGam); this.fGam.connect(this.gGam); this.gGam.connect(this.gVu)
+    // xoáy nước: nhiễu lọc dải, nhỏ hơn tiếng máy
+    this.fNuoc = ctx.createBiquadFilter(); this.fNuoc.type = "bandpass"; this.fNuoc.frequency.value = 500; this.fNuoc.Q.value = 0.9
     this.gNuoc = ctx.createGain(); this.gNuoc.gain.value = 0
-    n1.connect(this.fNuoc); this.fNuoc.connect(this.gNuoc); this.gNuoc.connect(this.gMay); n1.start()
-    // tiếng rung trầm (nước xoáy vùng tải thấp, khởi động)
-    const n2 = ctx.createBufferSource(); n2.buffer = this.nhieu; n2.loop = true; n2.playbackRate.value = 0.7
-    const fR = ctx.createBiquadFilter(); fR.type = "lowpass"; fR.frequency.value = 140
-    this.gRung = ctx.createGain(); this.gRung.gain.value = 0
-    n2.connect(fR); fR.connect(this.gRung); this.gRung.connect(this.gMay); n2.start()
-    // rung điện từ 100 Hz (có kích từ), nhẹ
+    lap(this.nhieu, 0.8).connect(this.fNuoc); this.fNuoc.connect(this.gNuoc); this.gNuoc.connect(this.gMay)
+    // phụ trợ: bơm dầu (động cơ 1500 vòng/phút → 25 Hz, bậc 4–8) và tiếng van rì rào
+    this.gPhu = ctx.createGain(); this.gPhu.gain.value = 0; this.gPhu.connect(this.gMay)
+    { const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = 25
+      const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 150; f.Q.value = 1.5
+      const g = ctx.createGain(); g.gain.value = 0.5; o.connect(f); f.connect(g); g.connect(this.gPhu); o.start()
+      const fv = ctx.createBiquadFilter(); fv.type = "bandpass"; fv.frequency.value = 2200; fv.Q.value = 1
+      const gv = ctx.createGain(); gv.gain.value = 0.25; lap(this.nhieu, 1.1).connect(fv); fv.connect(gv); gv.connect(this.gPhu) }
+    // rền rotor / stator khi có kích từ: 100 Hz và các bậc 2, 3, 6 (nghe được trên loa nhỏ)
     this.gDien = ctx.createGain(); this.gDien.gain.value = 0; this.gDien.connect(this.gMay)
-    for (const [f, a] of [[100, 1], [200, 0.35]] as const) {
+    for (const [f, a] of [[100, 0.6], [200, 1], [300, 0.7], [600, 0.25]] as const) {
       const o = ctx.createOscillator(); o.frequency.value = f; const g = ctx.createGain(); g.gain.value = a
       o.connect(g); g.connect(this.gDien); o.start()
     }
@@ -74,25 +97,52 @@ export class AmThanh {
 
   datCai(c: CaiAm, dung: boolean) {
     const t = this.ctx.currentTime
-    this.master.gain.setTargetAtTime(c.vol * 0.7, t, 0.05)
+    this.master.gain.setTargetAtTime(c.vol * 0.8, t, 0.05)
     this.gMay.gain.setTargetAtTime(c.may ? 1 : 0, t, 0.05)
     this.gTT.gain.setTargetAtTime(c.thaoTac ? 1 : 0, t, 0.05)
+    this.mayBat = c.may
     if (dung || (!c.may && !c.thaoTac)) { if (this.ctx.state === "running") void this.ctx.suspend() }
     else this.moKhoa()
   }
+  private mayBat = false
 
   /** tiếng máy theo trạng thái tổ máy */
   capNhat(s: TrangThaiKT) {
-    const t = this.ctx.currentTime, k = 0.25
-    const toc = Math.max(0, s.toc), on = doOn(s), quay = Math.min(1, toc / 15)
-    const f = 6 + 64 * toc / 100 // Hz, ù theo tốc độ quay
-    this.osc1.frequency.setTargetAtTime(f, t, k); this.osc2.frequency.setTargetAtTime(3 * f, t, k)
-    this.gHum.gain.setTargetAtTime(0.22 * quay * (0.55 + 0.45 * on), t, k)
-    this.fNuoc.frequency.setTargetAtTime(350 + 450 * Math.min(1.5, toc / 100), t, k)
-    this.gNuoc.gain.setTargetAtTime(0.55 * quay * on, t, k)
-    this.gRung.gain.setTargetAtTime(0.9 * quay * on * on, t, k)
+    const ctx = this.ctx, t = ctx.currentTime, k = 0.25
+    const toc = Math.max(0, s.toc), on = doOn(s), quay = Math.min(1, toc / 12), r = toc / 100
+    const fQ = F_QUAY * r, fC = SO_CANH * F_QUAY * r
+    // tuabin: cánh + gầm, nhịp vù vù rõ khi chưa hòa, êm và đều hơn khi đã hòa lưới
+    this.oCanh.frequency.setTargetAtTime(Math.max(1, fC), t, k); this.oCanh2.frequency.setTargetAtTime(Math.max(3, 3 * fC), t, k)
+    // tiếng cánh cao dần theo tốc độ; tiếng gầm (nước đẩy cánh) lớn theo độ ồn: lúc khởi động, tải thấp lớn hơn
+    this.gCanh.gain.setTargetAtTime(0.45 * Math.min(1, toc / 30) * (0.5 + 0.5 * on), t, k)
+    this.fGam.frequency.setTargetAtTime(320 + 220 * Math.min(1.5, r), t, k)
+    this.gGam.gain.setTargetAtTime(1.6 * Math.min(1, toc / 4) * (0.15 + 0.85 * on), t, k)
+    this.lfo.frequency.setTargetAtTime(Math.max(0.3, fQ), t, k)
+    this.gLfo.gain.setTargetAtTime(quay * (s.mc901 ? 0.12 : 0.3), t, k)
+    this.fNuoc.frequency.setTargetAtTime(380 + 350 * Math.min(1.5, r), t, k)
+    this.gNuoc.gain.setTargetAtTime(0.3 * Math.min(1, toc / 4) * on * on, t, k)
+    // phụ trợ chạy từ lúc có lệnh khởi động đến khi dừng hẳn
+    const phu = s.lenh !== "dung" || toc > 0.5
+    this.gPhu.gain.setTargetAtTime(phu ? 0.12 : 0, t, 0.6)
+    // rền rotor / stator
     const coKT = s.excOn && s.u > 5
-    this.gDien.gain.setTargetAtTime(coKT ? 0.035 * (0.5 + 0.5 * Math.min(1, s.p / 170)) : 0, t, k)
+    this.gDien.gain.setTargetAtTime(coKT ? 0.05 * Math.min(1, s.u / 100) * (0.6 + 0.4 * Math.min(1, s.p / 170)) : 0, t, k)
+    // xâm thực ở tải thấp và lúc khởi động: tiếng lách tách ngẫu nhiên, thưa dày theo độ ồn
+    if (this.mayBat && quay > 0.3 && on > 0.5) {
+      const nhip = 14 * (on - 0.5) * 2 // lần / s
+      while (this.tLach < t) {
+        this.tLach = Math.max(this.tLach, t) + (-Math.log(1 - Math.random()) / nhip)
+        if (this.tLach < t + 0.2) this.lach(this.tLach, 0.12 + 0.25 * Math.random() * on)
+      }
+    } else this.tLach = t
+  }
+
+  private lach(t: number, a: number) {
+    const ctx = this.ctx
+    const x = ctx.createBufferSource(); x.buffer = this.nhieu; x.playbackRate.value = 0.6 + Math.random() * 0.8
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 2
+    const g = ctx.createGain(); g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.03)
+    x.connect(f); f.connect(g); g.connect(this.gMay); x.start(t, Math.random()); x.stop(t + 0.04)
   }
 
   /** tiếng "cạch" máy cắt; cắt mạnh hơn đóng */
