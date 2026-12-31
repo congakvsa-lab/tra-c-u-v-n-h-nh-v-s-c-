@@ -7,7 +7,7 @@ export const KHUNG_W = 1600
 export const KHUNG_H = 900
 
 export type TT = "dong" | "mo"
-export type LoaiTB = "mc" | "dcl" | "dtd" | "mba"
+export type LoaiTB = "mc" | "dcl" | "dtd" | "mba" | "fco"
 export type Khu = "dn4" | "dk" | "td"
 /** Thiết bị: nối nút a – b (dao nối đất chỉ có a). ngang: nằm trên dây ngang. nhanh: hướng nhánh dao nối đất.
  *  nhan: phía ghi tên (t trái, p phải, tr trên, d dưới) */
@@ -25,8 +25,8 @@ export const MAU = {
 }
 
 export function capCua(nut: string): Cap {
-  if (/^(TCI|TCII|TCIII|P_|nTD9.l|nTie|nT10|nT9|DIESEL|nBFTl)/.test(nut)) return "04"
-  if (/^(nBFTh|DZ470)/.test(nut)) return "22"
+  if (/^(TCI|TCII|TCIII|P_|nTD9.l|nTie|nT10|nT9|DIESEL|nBFTl|f\d+l|PT_)/.test(nut)) return "04"
+  if (/^(nBFTh|DZ470|n22|L22|f\d+h)/.test(nut)) return "22"
   if (/^(U1|U2|n90|nH|nTD9.h)/.test(nut)) return "15"
   return "220"
 }
@@ -38,6 +38,15 @@ const YA = 140, YB = 270 // hai hàng máy cắt
 const XTAP = 500
 const XT2 = XC22, XT1 = XC21, XTD2 = 300, XTD1 = 700
 const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
+// đường dây 22 kV (theo bản in): X22 = vị trí FCO 400-1, FCO 400-12, FCO 400-11, FCO 400-10
+const X22 = [780, 1210, 1290, 1535] as const
+export const Y22 = 540
+export const NHANH22 = [
+  { x: 1030, ma: "488", fco: "FCO-T488", mba: "T488", tai: "Xưởng cửa – CSBL", nut: "n22c" },
+  { x: 1150, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22c" },
+  { x: 1350, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22a" },
+  { x: 1465, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
+] as const
 export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
 export const TU_TU = [285, 359, 433, 507, 581, 655, 729, 803] // tâm 8 tủ
 export const TEN_TU = ["1BJA", "2BJA", "BLA", "BLB", "BLC", "BLD", "BLF", "BLH"]
@@ -94,7 +103,17 @@ export const DAY: Day[] = [
   { d: `M535 ${TU.y} V620`, nut: "TCI" }, { d: "M535 620 V590", nut: "nT9" }, { d: `M535 590 V${TU.yIII}`, nut: "TCIII" },
   { d: `M475 ${TU.y} V665`, nut: "TCII" }, { d: "M475 665 V702 H525 V665", nut: "nTie" }, { d: `M525 665 V${TU.y}`, nut: "TCI" },
   { d: `M475 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M475 540 V505", nut: "DIESEL" },
-  { d: `M525 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M525 540 V529", nut: "nBFTl" }, { d: "M525 495 V470", nut: "nBFTh" }, { d: "M525 470 V430 H620", nut: "DZ470" },
+  { d: `M525 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M525 540 V529", nut: "nBFTl" }, { d: "M525 495 V470", nut: "nBFTh" }, { d: `M525 470 V414 H${X22[0]}`, nut: "DZ470" },
+  // đường dây 22 kV: FCO 400-1 → vượt cột T1 → xuống trục 22 kV bên phải → FCO 400-12, 400-11, 400-10 → 22 kV Đắk Nông
+  { d: `M${X22[0]} 414 ${hopN(XC21, 414)} H960 V${Y22} H${X22[1]}`, nut: "n22c" },
+  { d: `M${X22[1]} ${Y22} H${X22[2]}`, nut: "n22b" }, { d: `M${X22[2]} ${Y22} H${X22[3]}`, nut: "n22a" },
+  { d: `M${X22[3]} ${Y22} H1590`, nut: "L22" },
+  ...NHANH22.flatMap(({ x, ma, nut }) => [
+    { d: `M${x} ${Y22} V${Y22 + 45}`, nut },
+    { d: `M${x} ${Y22 + 45} V${Y22 + 87}`, nut: `f${ma}h` },
+    { d: `M${x} ${Y22 + 113} V${Y22 + 150} M${x - 40} ${Y22 + 150} H${x + 40} M${x} ${Y22 + 150} V${Y22 + 180}`, nut: `f${ma}l` },
+  ]),
+  { d: `M${NHANH22[3].x + 30} ${Y22 + 150} V${Y22 + 135}`, nut: "f248l" },
   // dây cấp tủ: mỗi tủ một dây từ TC II, một dây từ TC I
   ...TU_TU.flatMap((c, k) => [
     { d: `M${RANH_II(k)} ${TU.y} V660`, nut: "TCII", day: 1.4 }, { d: `M${RANH_II(k)} 660 V${712 + 3 * (7 - k)} H${c - 9} V${Y_TU}`, nut: `P_${TEN_TU[k]}`, day: 1.2 },
@@ -173,6 +192,14 @@ export const THIET_BI: TB[] = [
   ct("QFB4", "mc", "TCIII", "nBFTl", 525, 540, "td"),
   ct("BFT01", "mba", "nBFTl", "nBFTh", 525, 512, "td", { nho: true }),
   ct("485", "mc", "nBFTh", "DZ470", 525, 470, "td"),
+  ct("FCO 400-1", "fco", "DZ470", "n22c", X22[0], 414, "td", { ngang: true, nhan: "tr" }),
+  ct("FCO 400-12", "fco", "n22c", "n22b", X22[1], Y22, "td", { ngang: true, nhan: "tr" }),
+  ct("FCO 400-11", "fco", "n22b", "n22a", X22[2], Y22, "td", { ngang: true, nhan: "tr" }),
+  ct("FCO 400-10", "fco", "n22a", "L22", X22[3], Y22, "td", { ngang: true, nhan: "tr" }),
+  ...NHANH22.flatMap(({ x, ma, fco, mba, nut }) => [
+    ct(fco, "fco", nut, `f${ma}h`, x, Y22 + 45, "td", { nhan: "t" }),
+    ct(mba, "mba", `f${ma}h`, `f${ma}l`, x, Y22 + 100, "td", { nho: true }),
+  ]),
   ...TU_TU.flatMap((_, k) => [
     ct(`II-${TEN_TU[k]}`, "mc", "TCII", `P_${TEN_TU[k]}`, RANH_II(k), 660, "td", { nho: true, anNhan: true }),
     ct(`I-${TEN_TU[k]}`, "mc", "TCI", `P_${TEN_TU[k]}`, RANH_I(k), 660, "td", { nho: true, anNhan: true }),
@@ -185,6 +212,7 @@ export function tenDayDu(id: string) {
   const t = TB_THEO_ID.get(id)
   if (!t) return id
   if (t.loai === "mba") return id
+  if (t.loai === "fco") return id
   if (t.loai === "mc") return id.startsWith("QFB") || id.includes("-") ? id : `MC ${id}`
   return (t.loai === "dcl" ? "DCL " : "DTĐ ") + id
 }
@@ -229,7 +257,7 @@ export function lanDien(s: TrangThai, chiLuoi = false): Set<string> {
     if (s.may.H1 !== "dung") co.add("nH1")
     if (s.may.H2 !== "dung") co.add("nH2")
     if (s.diesel === "chay") co.add("DIESEL")
-    if (s.luoi22) co.add("DZ470")
+    if (s.luoi22) co.add("L22")
   }
   let them = true
   while (them) {
@@ -387,5 +415,6 @@ export function conLuoi(s: TrangThai, h: "H1" | "H2") {
 /** Đoạn có tên để báo mất điện */
 export const DOAN_BAO: [string, string][] = [
   ["C21", "Thanh cái C21"], ["C22", "Thanh cái C22"], ["DZ273", "ĐZ 273"], ["DZ274", "ĐZ 274"],
-  ["nT1h", "T1"], ["nT2h", "T2"], ["TCI", "TC I"], ["TCII", "TC II"], ["TCIII", "TC III"],
+  ["nT1h", "T1"], ["nT2h", "T2"], ["TCI", "TC I"], ["TCII", "TC II"], ["TCIII", "TC III"], ["n22c", "ĐZ 22 kV phía nhà máy"],
+  ...NHANH22.map(({ ma, tai }) => [`f${ma}l`, tai] as [string, string]),
 ]

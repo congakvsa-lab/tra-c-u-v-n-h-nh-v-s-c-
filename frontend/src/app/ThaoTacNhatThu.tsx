@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils"
 import { useLienDong } from "./lienDongData"
 import {
-  DAY, DOAN_BAO, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
+  DAY, DOAN_BAO, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
   capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, tinhSoDo, trangThaiDau,
   type KetQuaLD, type TB, type TT, type TinhHuong, type TrangThai,
 } from "./nhatThuDN4"
@@ -106,7 +106,7 @@ export function ThaoTacNhatThu() {
       if (h && tt === "mo" && x.may[h] === "phat") m[h] = "khongTai"
       return { ...x, tb: { ...x.tb, [id]: tt }, may: m }
     })
-    if (t.loai === "mc") { lam(); return }
+    if (t.loai === "mc" || t.loai === "fco") { lam(); return }
     setDangChay((d) => ({ ...d, [id]: tt }))
     const x = window.setTimeout(() => { lam(); setDangChay((d) => { const n = { ...d }; delete n[id]; return n }) }, THOI_GIAN_DAO)
     hen.current.push(x)
@@ -163,7 +163,6 @@ export function ThaoTacNhatThu() {
           <KhungVung x={236} y={420} w={604} h={420} ten="" />
           <text x={828} y={438} textAnchor="end" fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TỰ DÙNG 0,4 kV</text>
           <ChoSau x={236} y={850} w={604} h={42} t="Hệ thống điện một chiều · Hệ thống nghịch lưu (đợt sau)" />
-          <ChoSau x={1040} y={560} w={420} h={70} t="Xưởng cửa van · Cửa nhận nước · Đập tràn (đợt sau)" />
 
           {/* dây */}
           {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={mauNut(d.nut)} strokeWidth={d.day ?? 2} strokeLinecap="round" />)}
@@ -201,7 +200,23 @@ export function ThaoTacNhatThu() {
             <text x={475} y={493} textAnchor="middle" fontSize={13} fontWeight={600} fill={mauNut("DIESEL")}>G</text>
             <text x={452} y={493} textAnchor="end" fontSize={12} fill={MAU.chu}>Diesel</text>
           </g>
-          <Chu x={628} y={434} t="ĐZ 470 · 22 kV" nho />
+          <Chu x={540} y={407} t="ĐZ 22 kV" nho />
+          <text x={1590} y={Y22 + 20} textAnchor="end" fontSize={12} fontWeight={600} fill={MAU.chu}>22 kV Đắk Nông ◀</text>
+          {NHANH22.map(({ x, ma, tai }) => {
+            const n = `f${ma}l`
+            return (
+              <g key={ma}>
+                <rect x={x - 58} y={Y22 + 180} width={116} height={32} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
+                <text x={x} y={Y22 + 200} textAnchor="middle" fontSize={12} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{tai}</text>
+              </g>
+            )
+          })}
+          <g>
+            <title>Diesel đập tràn</title>
+            <circle cx={NHANH22[3].x + 30} cy={Y22 + 123} r={12} fill={MAU.nen} stroke={MAU.matDien} strokeWidth={1.8} />
+            <text x={NHANH22[3].x + 30} y={Y22 + 127} textAnchor="middle" fontSize={11} fontWeight={600} fill={MAU.matDien}>G</text>
+            <text x={NHANH22[3].x + 47} y={Y22 + 127} fontSize={11.5} fill={MAU.chu}>Diesel</text>
+          </g>
           {/* thiết bị */}
           {THIET_BI.map((t) => (
             <KyHieu key={t.id} t={t} tt={s.tb[t.id]} chay={dangChay[t.id] != null} vuong={vuong.includes(t.id)} chon={chon?.loai === "tb" && chon.id === t.id}
@@ -405,7 +420,18 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
       {nhanh}
       {/* vùng bấm rộng hơn ký hiệu */}
       <rect x={x - 11} y={y - 11} width={22} height={22} fill="transparent" />
-      {t.loai === "mc"
+      {t.loai === "fco"
+        ? (
+          // cầu chì tự rơi: đóng = thân nằm dọc theo dây (tô đỏ), mở = thân rơi nghiêng (viền xanh)
+          <g transform={`translate(${x} ${y}) rotate(${t.ngang ? 90 : 0})`}>
+            <rect x={-8} y={-11} width={16} height={22} fill={MAU.nen} />
+            <circle cx={0} cy={-10} r={1.8} fill={mauTT} />
+            {tt === "dong"
+              ? <rect x={-3.5} y={-9} width={7} height={18} rx={1.5} fill={mauTT} />
+              : <rect x={-3.5} y={-9} width={7} height={18} rx={1.5} fill="none" stroke={mauTT} strokeWidth={1.6} transform="rotate(-35 0 -9)" />}
+          </g>
+        )
+        : t.loai === "mc"
         ? <rect x={x - ma} y={y - ma} width={ma * 2} height={ma * 2} fill={mauTT} className={nhap} />
         : (
           <g className={nhap}>
