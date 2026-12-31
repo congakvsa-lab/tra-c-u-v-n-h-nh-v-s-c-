@@ -16,5 +16,5 @@ export function useTenBV(ten: string) {
 /** Tiêu đề đầu trang cho màn hình Rơ le bảo vệ */
 export function useTieuDeRoLe() {
   const ten = useSyncExternalStore((f) => { nghe.add(f); return () => { nghe.delete(f) } }, () => tenHienTai)
-  return ["Đào tạo và diễn tập", "Mô phỏng nguyên lý", "Rơ le bảo vệ", ...(ten ? [ten] : [])]
+  return ["Đào tạo và diễn tập", "Mô phỏng", "Rơ le bảo vệ", ...(ten ? [ten] : [])]
 }

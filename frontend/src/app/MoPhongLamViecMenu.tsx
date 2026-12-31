@@ -1,4 +1,4 @@
-// Menu ĐÀO TẠO → "Mô phỏng nguyên lý" (mở ra các mục con). Hiện có: Rơ le, Kích từ.
+// Menu ĐÀO TẠO → "Mô phỏng" (mở ra các mục con). Hiện có: Rơ le, Kích từ, Thao tác nhất thứ.
 import { useEffect, useState } from "react"
 import { ChevronRight } from "lucide-react"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
@@ -9,6 +9,7 @@ import { go } from "@/shell/types"
 const MUC_CON: { id: string; ten: string }[] = [
   { id: "hoc-ro-le", ten: "Rơ le bảo vệ" },
   { id: "kich-tu", ten: "Hệ thống kích từ" },
+  { id: "nhat-thu", ten: "Thao tác nhất thứ" },
 ]
 
 export function MoPhongLamViecMenu() {
@@ -18,7 +19,7 @@ export function MoPhongLamViecMenu() {
   return (
     <SidebarMenuItem>
       <SidebarMenuButton className="cursor-pointer" data-cha={dangXem || undefined} onClick={() => setMo((v) => !v)} aria-expanded={mo}>
-        <span className="flex-1">Mô phỏng nguyên lý</span>
+        <span className="flex-1">Mô phỏng</span>
         <ChevronRight className={cn("chev transition-transform", mo && "rotate-90")} />
       </SidebarMenuButton>
       {mo && (
