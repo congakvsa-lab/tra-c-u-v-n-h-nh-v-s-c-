@@ -753,7 +753,7 @@ export function KichTu() {
           </Khung>
           <Khung ten={the === "pq" ? "Biểu đồ P–Q" : the === "dao" ? "Dao động công suất P" : the === "truot" ? "Trượt cực – F02, bảo vệ 78" : "Đặc tính không tải H1"} phu={the === "pq" ? "GENERATOR POWER CHART" : the === "dao" ? "quanh lúc nhiễu" : the === "truot" ? "1,5 s đầu" : "thí nghiệm 3/2012"}>
             <div className="flex gap-1 border-b border-(--khung-vien) px-3 pt-2">
-              {([["dt", "Đặc tính không tải"], ["pq", "Biểu đồ P–Q"], ["dao", "Dao động P"], ["truot", "Trượt cực"]] as const).map(([k, t]) => (
+              {([["dt", "Không tải"], ["pq", "P–Q"], ["dao", "Dao động P"], ["truot", "Trượt cực"]] as const).map(([k, t]) => (
                 <button key={k} onClick={() => setThe(k)} className={cn("rounded-t-md border border-b-0 px-2 py-1 text-[13px] whitespace-nowrap", the === k ? "border-(--khung-vien) bg-white font-medium text-(--chu)" : "border-transparent text-(--chu-phu) hover:text-(--chu)")}>{t}</button>
               ))}
             </div>
