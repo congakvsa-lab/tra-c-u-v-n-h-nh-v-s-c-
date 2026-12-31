@@ -8,7 +8,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { cn } from "@/lib/utils"
 import { api } from "./api"
 import {
-  MAC_DINH_KT, TEN_LOI, apHL, chay, den, dongCau, dinhGio, giaTriLCP, gocLech, khoiTao, nguonMoi, thaoTac, ugPu,
+  MAC_DINH_KT, TEN_LOI, apHL, chay, den, dongCau, dinhGio, giaTriLCP, gocLech, khoiTao, nguonMoi, apDu, thaoTac, ugPu,
   type ThaoTac, type TinhHuong, type TrangThaiKT, type TriSoKT,
 } from "./kichTuMoHinh"
 import { BieuDoPQ, DongBoKe, OGo, PSettings } from "./KichTuLuoi"
@@ -435,7 +435,7 @@ function DoThiDacTinh({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
   const aMax = Math.max(1400, Math.ceil(ts.dacTinh[ts.dacTinh.length - 1][1] / 200) * 200)
   const x = (a: number) => L + (Math.min(a, aMax) / aMax) * (W - L - R)
   const y = (u: number) => TP + (1 - Math.min(u, 130) / 130) * (H - TP - B)
-  const dau = [[ts.uDu, 0] as [number, number], ...ts.dacTinh.slice(1)]
+  const dau = [[apDu(s, ts), 0] as [number, number], ...ts.dacTinh.slice(1)]
   const d = dau.map(([u, a], i) => `${i ? "L" : "M"}${x(a).toFixed(1)},${y(u).toFixed(1)}`).join(" ")
   const ve = s.toc >= 1
   return (
@@ -463,7 +463,8 @@ function DoThiDacTinh({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
           <line x1={x(s.ie)} x2={x(s.ie)} y1={y(s.u)} y2={y(0)} stroke={DO} strokeDasharray="3 3" />
           <line x1={L} x2={x(s.ie)} y1={y(s.u)} y2={y(s.u)} stroke={DO} strokeDasharray="3 3" />
           <circle cx={x(s.ie)} cy={y(s.u)} r="6" fill={DO} stroke="#fff" strokeWidth="2" />
-          <text x={Math.min(x(s.ie) + 10, W - R - 90)} y={y(s.u) + 16} className="fill-(--chu) text-[12px] font-semibold">{so(s.u)} % · {so(s.ie, 0)} A</text>
+          {/* điện áp thấp (vùng mồi từ): ghi chữ phía trên điểm để không đè số trục */}
+          <text x={Math.min(x(s.ie) + 10, W - R - 90)} y={s.u < 20 ? y(s.u) - 10 : y(s.u) + 16} className="fill-(--chu) text-[12px] font-semibold" stroke="#fff" strokeWidth="3" paintOrder="stroke">{so(s.u)} % · {so(s.ie, 0)} A</text>
         </>
       )}
     </svg>
