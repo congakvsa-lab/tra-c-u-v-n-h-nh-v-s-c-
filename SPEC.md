@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 ---
 # Tra cứu xử lý sự cố tổ máy
 
@@ -331,6 +331,11 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - **Đồ thị Diễn biến** thêm vạch mốc: "Fire all", "Đóng mồi từ (Q13)" hoặc "(Q03)", "Ngắt mồi từ – 10 %".
   - **Ô Tình huống** có bốn lựa chọn: **Bình thường** (từ dư đủ, không mồi); **Từ dư yếu** (mồi bằng Q13, thành công); **Từ dư yếu, mất nguồn DC** (Q13 đóng nhưng không có dòng → lỗi 28 → đóng Q03 bằng tay, Reset, lên lại thành công); **Mồi từ thất bại** (mất cả nguồn DC lẫn AC → lỗi 28 kể cả khi đã đóng Q03).
   - **Biên soạn → Kích từ** thêm "Thời gian Fire all trước khi mồi từ (311)" = 5 s, cạnh ngưỡng 10 % và 10 s đã có.
+- F187. **Âm thanh mô phỏng** trên trang Hệ thống kích từ (người dùng chọn 31/12/2026, bước 1: tiếng do trang tự tạo, chưa dùng ghi âm thật).
+  - **Hai nhóm, bật / tắt riêng**, mặc định **tắt**: nút loa trên thanh công cụ mở ô nhỏ có hai ô đánh dấu "Tiếng máy" và "Thao tác, báo động" cùng thanh âm lượng. Trang nhớ lựa chọn trên máy đang dùng.
+  - **Tiếng máy** (liên tục): tiếng ù tuabin, cao độ theo tốc độ (lên máy cao dần, dừng máy trầm dần rồi tắt), lẫn tiếng nước to nhỏ theo độ mở cánh hướng; có kích từ thêm tiếng rung điện từ trầm, rõ hơn khi công suất lớn. Cắt 901 lúc đang phát thì tiếng ù vọt cao theo tốc độ vọt rồi hạ.
+  - **Thao tác, báo động**: tiếng "cạch" khi đóng / cắt 901, FCB, Q13, Q03, công tắc mồi từ (cắt mạnh hơn đóng); còi báo động khi có lỗi kích từ hoặc bảo vệ tác động, kêu đến khi bấm Alarm reset; tiếng "bụp" ngắn khi F02 dẫn.
+  - Tạm dừng thì tắt tiếng; chạy chậm / nhanh thì tiếng đi theo tốc độ mô phỏng. Chế độ toàn màn hình vẫn có tiếng.
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -768,6 +773,7 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C203. (GĐ35) 160 MW: sự kiện "Ngắn mạch gần cắt chậm – 78 cắt 901" → áp lưới (đường nét đứt) tụt về 0 trong 0,3 s rồi về 230 kV; P dao động rồi máy trượt cực; sơ đồ F02 thấy thyristor trái và phải sáng luân phiên, nhật ký có "F02 dẫn (chiều +)" và "F02 dẫn (chiều −)"; nhật ký "78 ACTION" và 901 mở trong khoảng 1 s từ lúc ngắn mạch (khoảng 0,66 s), FCB vẫn đóng; tốc độ vọt rồi về 100 %, đèn NO LOAD; Alarm reset → Đã kiểm tra → GEN → đủ 3 bước xanh; bấm Standstill → ghi thao tác sai. Làm lại ở 120 MW → nhật ký "Máy giữ được đồng bộ – bảo vệ 78 không tác động", 901 vẫn đóng, thẻ ghi kết thúc không chấm.
 - [ ] C204. (GĐ35) Tình huống "Bình thường": NO LOAD → nhật ký ghi Fire all, điện áp tự lên bằng từ dư, không đóng công tắc mồi từ, Q13 và Q03 xám. Tình huống "Từ dư yếu": NO LOAD → Fire all, đúng 5 s sau Q13 và công tắc mồi từ tự đóng, nhánh Q13 – V03 đỏ có mũi tên; điện áp đạt 10 % thì ngắt mồi từ, Q13 mở lại, điện áp lên 100 %; đồ thị Diễn biến có các vạch Fire all / Đóng mồi từ (Q13) / Ngắt mồi từ.
 - [ ] C205. (GĐ35) Tình huống "Từ dư yếu, mất nguồn DC": NO LOAD → 5 s sau Q13 đóng nhưng không có dòng; 10 s mồi từ sau đó lỗi 28, FCB mở. Bấm Q03 trên sơ đồ (đóng), Reset, NO LOAD lại → sau 5 s mồi từ qua Q03 – T03 – V01 (đỏ, có mũi tên), lên áp thành công. Tình huống "Mồi từ thất bại": làm như trên vẫn lỗi 28. Bấm tay Q13, Q03 đóng/mở được, nhật ký ghi lại.
+- [ ] C206. (GĐ35) Mở trang: không có tiếng. Bấm nút loa, đánh dấu "Tiếng máy" → bấm NO LOAD nghe tiếng ù cao dần theo tốc độ, có kích từ thêm tiếng rung; bỏ đánh dấu "Tiếng máy", đánh dấu "Thao tác, báo động" → bấm GEN nghe tiếng cạch lúc đóng 901; chạy sự kiện "Lỗi nặng kích từ (lỗi 106)" nghe tiếng cạch cắt và còi, bấm Alarm reset thì còi tắt. Tạm dừng thì im lặng. Tải lại trang thì lựa chọn âm thanh vẫn giữ.
 - [x] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự về khoảng 97,8 % (15,40 kV); sau khi đóng Q ≈ 0 MVAr (nếu giữ 100 % thì sau hòa Q khoảng 24 MVAr).
 - [x] C169. (GĐ31) Đã hòa, 230 kV: P settings ▲ đến 170 MW → P tăng dần 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q màu xanh.
 - [x] C170. (GĐ31) Ở 170 MW, 230 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 101,35 %) → Q tăng mỗi lần khoảng 5 MVAr, lên khoảng 28 MVAr, Ie khoảng 1150 A; về 100 % rồi kéo áp lưới lên 235 kV → Q khoảng −11 MVAr (nhận Q), Ie khoảng 990 A.
@@ -920,8 +926,8 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - Hoàn thành khi: C189, C190, C191, C192, C193, C194
 
 ### GĐ35. Kích từ – đợt 5: sự cố (Đồng Nai 4)
-- Chức năng: F178, F179, F180, F181, F181a, F181b, F182, F183, F184, F185, F186
-- Hoàn thành khi: C195, C196, C197, C198, C199, C200, C201, C202, C203, C204, C205
+- Chức năng: F178, F179, F180, F181, F181a, F181b, F182, F183, F184, F185, F186, F187
+- Hoàn thành khi: C195, C196, C197, C198, C199, C200, C201, C202, C203, C204, C205, C206
 
 ## Để sau
 - (GĐ31) Hòa lưới bằng tay. (GĐ33) Giữ cos φ (COS-PHI ctrl on) – ca trực không dùng. (GĐ32) Trị số cài thứ hai (REF2: 1302, 1304, 1402) và tín hiệu chọn bộ trị số 2; hệ số khuếch đại bộ giới hạn (1309, 1407, 1408, 1506, 1508) làm theo dạng đơn giản; bộ giám sát V/Hz 912–913; thông báo lỗi bộ giới hạn trên LCP (chờ chữ thật). (GĐ30) Kích từ các đợt sau: (GĐ34) PSS: đổi KS1 bằng thanh kéo trên trang; bộ lọc đầy đủ PSS2A (T1–T11, TW1–TW4, N, M) và APSS (2025–2029) – đợt 4 làm dạng giản lược (KS1 quy ra độ tắt dao động); dao động liên khu vực tần số thấp; thay đổi P nhanh gây dao động. (GĐ35) Sự cố: mất TU làm tình huống riêng (lỗi 120 đang dùng làm nguyên nhân hỏng kênh 1); sa thải tải; chạm đất rotor; các lỗi 35, 106, 127; giới hạn thời gian và kết luận đạt / chưa đạt khi chấm.
