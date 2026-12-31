@@ -264,6 +264,12 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
   // đường dòng một chiều: cầu (+) → Q02 → cuộn rotor → dây (−) → Q02 → cầu; khi xả: rotor → F02 / R02 → rotor
   const vongChinh = "M268,232 L526,232 L526,422 L84,422 L84,362 L444,362 L444,258 L268,258"
   const vongXa = "M486,362 L486,301 L500,301 L500,279 L486,279 L486,232 L526,232 L526,422 L84,422 L84,362 Z" // qua con thyristor phải
+  // nhánh riêng qua F02 khi FCB còn đóng (trượt cực): chỉ tô đoạn qua thyristor đang dẫn
+  const nhanhA = "M486,232 L486,279 L474,279 L474,301 L486,301 L486,362" // con trái, + → −
+  const nhanhB = "M486,362 L486,301 L500,301 L500,279 L486,279 L486,232" // con phải, − → +
+  // cực tính điện áp rotor lúc F02 dẫn (lấy lần dẫn gần nhất): "duong" = thanh trên +, "am" = thanh trên − (đảo chiều)
+  const cuc: "duong" | "am" | null = s.f02A > 0 && s.f02A > s.f02B ? "duong" : s.f02B > 0 || s.xaF02 ? "am" : null
+  const dauTren = cuc === "duong" ? "+" : "−", dauDuoi = cuc === "duong" ? "−" : "+"
   const chu = "fill-(--chu) text-[14px] font-semibold"
   const phu = "fill-(--chu-nhat) text-[12.5px]"
   // thyristor: tam giác + vạch, cực điều khiển chéo
@@ -295,8 +301,8 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <line x1="84" y1="362" x2="486" y2="362" stroke={cAm} strokeWidth="2" />
       <line x1="444" y1="362" x2="444" y2="258" stroke={cAmQ02} strokeWidth="2" />
       <circle cx="444" cy="362" r="3.5" fill={cAm} />
-      <text x="94" y="374" className="fill-(--chu) text-[13px] font-bold">−</text>
-      <text x="94" y="418" className="fill-(--chu) text-[13px] font-bold">+</text>
+      <text x="94" y="374" className={cn("text-[13px] font-bold", cuc ? "fill-red-700" : "fill-(--chu)")}>{cuc ? dauDuoi : "−"}</text>
+      <text x="94" y="418" className={cn("text-[13px] font-bold", cuc ? "fill-red-700" : "fill-(--chu)")}>{cuc ? dauTren : "+"}</text>
       <line x1="84" y1="422" x2="526" y2="422" stroke={cRotor} strokeWidth="2" />
       {/* rẽ sang MBA kích từ */}
       <line x1="50" y1="232" x2="100" y2="232" stroke={cAC} strokeWidth="2" />
@@ -391,9 +397,18 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <line x1="486" y1="354" x2="486" y2="362" stroke={cF02} strokeWidth="1.6" />
       <circle cx="486" cy="362" r="3.5" fill={cAm} />
       <circle cx="486" cy="232" r="3.5" fill={cRotor} />
+      {/* cực tính điện áp hai đầu F02 (cũng là hai đầu rotor) khi thyristor dẫn */}
+      {cuc && (
+        <g className="text-[15px] font-bold" fill="#b91c1c">
+          <title>{cuc === "duong" ? "Áp rotor dương: thanh trên +, thanh dưới − → thyristor trái dẫn" : "Áp rotor đảo chiều: thanh trên −, thanh dưới + → thyristor phải dẫn"}</title>
+          <text x="476" y="253" textAnchor="middle">{dauTren}</text>
+          <text x="466" y="358" textAnchor="middle">{dauDuoi}</text>
+        </g>
+      )}
       {/* mũi tên chiều dòng điện */}
       {s.xaF02 ? <MuiTenDong d={vongXa} dai={1292} ie={s.ie} />
         : (s.fcb && (s.excOn || s.ie > 0.5)) && <MuiTenDong d={vongChinh} dai={1590} ie={s.ie} />}
+      {!s.xaF02 && cuc && <MuiTenDong d={cuc === "duong" ? nhanhA : nhanhB} dai={156} ie={Math.max(s.ie, 400)} />}
       {/* nhãn trạng thái */}
       <rect x="110" y="306" width="290" height="26" rx="6" fill="var(--khung-nen)" stroke="var(--khung-vien)" />
       <text x="120" y="323.5" className="text-[12.5px]"><tspan className="fill-(--chu-phu)">Đang: </tspan><tspan className="fill-(--chu) font-semibold">{trangThaiMach(s)}</tspan></text>
