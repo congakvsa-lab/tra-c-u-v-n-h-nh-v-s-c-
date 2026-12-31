@@ -214,7 +214,7 @@ export function trangThaiDau(th: TinhHuong): TrangThai {
   const tb: Record<string, TT> = {}
   for (const t of THIET_BI) if (t.loai !== "mba") tb[t.id] = t.loai === "dtd" ? "mo" : "dong"
   for (const id of ["QFB3", "QFB5", "QFB6", "QFB7", "QFB8", "QFB9", "QFB10", "279-2", "278-2", "279-9", "278-9"]) tb[id] = "mo"
-  const s: TrangThai = { tb, may: { H1: "phat", H2: "phat" }, p: { H1: 160, H2: 160 }, diesel: "dung", luoi22: true }
+  const s: TrangThai = { tb, may: { H1: "phat", H2: "phat" }, p: { H1: 170, H2: 170 }, diesel: "dung", luoi22: true }
   if (th === "h2Dung") { tb["902"] = "mo"; s.may.H2 = "dung" }
   if (th === "t1SuaChua") {
     s.may.H1 = "dung"
@@ -360,12 +360,11 @@ function dzNoi(s: TrangThai, co: Set<string>, dz: "273" | "274") {
 }
 
 export function tinhSoDo(s: TrangThai, co: Set<string>): SoDo {
-  const tdLay = (["QFB1", "QFB2"] as const).filter((q) => s.tb[q] === "dong" && co.has(q === "QFB1" ? "nTD91l" : "nTD92l")).length
   const phat = (["H1", "H2"] as const).filter((h) => s.may[h] === "phat")
   const pTong = phat.reduce((a, h) => a + s.p[h], 0)
   const qTong = phat.length * Q_PHAT
   const noi = (["273", "274"] as const).filter((d) => dzNoi(s, co, d))
-  const pRa = Math.max(0, pTong - tdLay)
+  const pRa = pTong
   const dz = {} as SoDo["dz"]
   for (const d of ["273", "274"] as const) {
     const on = noi.includes(d) && noi.length > 0
@@ -376,8 +375,7 @@ export function tinhSoDo(s: TrangThai, co: Set<string>): SoDo {
     const p = s.may[h] === "phat" ? s.p[h] : 0, q = s.may[h] === "phat" ? Q_PHAT : 0
     const u = co.has(h === "H1" ? "nH1" : "nH2") ? 15.75 : 0
     may[h] = { u, p, q, i: u ? (Math.hypot(p, q) / (Math.sqrt(3) * u)) * 1000 : 0 }
-    const td = s.tb[h === "H1" ? "QFB1" : "QFB2"] === "dong" && co.has(h === "H1" ? "nTD91l" : "nTD92l") ? 1 : 0
-    mba[h === "H1" ? "T1" : "T2"] = { p: co.has(h === "H1" ? "nT1h" : "nT2h") ? p - td : 0, q }
+    mba[h === "H1" ? "T1" : "T2"] = { p: co.has(h === "H1" ? "nT1h" : "nT2h") ? p : 0, q }
   }
   const u: Record<string, number> = {}
   for (const n of ["C21", "C22", "U1", "U2", "TCI", "TCII", "TCIII"]) {
