@@ -163,10 +163,10 @@ export function ThaoTacNhatThu() {
           <ChoSau x={236} y={850} w={604} h={42} t="Hệ thống điện một chiều · Hệ thống nghịch lưu (đợt sau)" />
 
           {/* dây */}
-          {/* dây có điện: màu theo cấp điện áp; mất điện: xám tối, mảnh, nét đứt */}
+          {/* dây có điện: màu theo cấp điện áp; mất điện: xám, mảnh, nét liền */}
           {DAY.map((d, i) => co.has(d.nut)
             ? <path key={i} d={d.d} fill="none" stroke={mauNut(d.nut)} strokeWidth={d.day ?? 2} strokeLinecap="round" />
-            : <path key={i} d={d.d} fill="none" stroke={MAU.dayMat} strokeWidth={Math.max(1, (d.day ?? 2) * 0.7)} strokeDasharray="5 4" />)}
+            : <path key={i} d={d.d} fill="none" stroke={MAU.dayMat} strokeWidth={Math.max(1, (d.day ?? 2) * 0.7)} strokeLinecap="round" />)}
           {/* tên thanh cái, đường dây */}
           <NhanSo x={40} y={84} ten="C22" />
           <NhanSo x={796} y={104} ten="C21" />
@@ -520,7 +520,7 @@ function ChuGiai() {
       </div>
       <div className="flex items-center gap-2"><span className="h-1 w-6 rounded" style={{ background: MAU.dat }} />Đang nối đất</div>
       <div className="pt-1 font-semibold">Màu dây khi có điện</div>
-      {dong(MAU.cap["500"], "500 kV")}{dong(MAU.cap["220"], "220 kV")}{dong(MAU.cap["22"], "35 kV, 22 kV")}{dong(MAU.cap["15"], "15,75 kV")}{dong(MAU.cap["04"], "0,4 kV")}<div className="flex items-center gap-2"><svg width="24" height="6"><line x1="0" y1="3" x2="24" y2="3" stroke={MAU.dayMat} strokeWidth="1.6" strokeDasharray="5 4" /></svg>Mất điện (nét đứt)</div>
+      {dong(MAU.cap["500"], "500 kV")}{dong(MAU.cap["220"], "220 kV")}{dong(MAU.cap["22"], "35 kV, 22 kV")}{dong(MAU.cap["15"], "15,75 kV")}{dong(MAU.cap["04"], "0,4 kV")}<div className="flex items-center gap-2"><svg width="24" height="6"><line x1="0" y1="3" x2="24" y2="3" stroke={MAU.dayMat} strokeWidth="1.6" /></svg>Mất điện</div>
     </div>
   )
 }
