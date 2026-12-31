@@ -300,11 +300,11 @@ function NhanSo({ x, y, ten, gt }: { x: number; y: number; ten: string; gt: stri
 }
 
 function SoDuongDay({ x, y, gt, ten }: { x: number; y: number; ten: string; gt: { u: number; p: number; q: number } }) {
-  const tx = `${so(gt.u, 0)} kV  ${so(gt.p)} MW  ${so(gt.q)} MVAr${gt.p > 0 ? "  ▶" : ""}`
+  const tx = `${so(gt.u, 0)} kV  ${so(gt.p)} MW${gt.p > 0 ? "  ▶" : ""}`
   return (
     <g>
       <title>{ten}</title>
-      <rect x={x - 4} y={y - 12} width={178} height={16} rx={3} fill={MAU.nen} fillOpacity={0.9} />
+      <rect x={x - 4} y={y - 12} width={124} height={16} rx={3} fill={MAU.nen} fillOpacity={0.9} />
       <text x={x} y={y} fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={gt.u ? MAU.chu : MAU.matDien}>{tx}</text>
     </g>
   )
@@ -314,7 +314,7 @@ function SoMba({ x, y, ten, gt }: { x: number; y: number; ten: string; gt: { p: 
   return (
     <text x={x} y={y} fontSize={12.5} fill={MAU.chu}>
       <tspan fontWeight={600}>{ten}</tspan>
-      <tspan x={x} dy={16} fontFamily="JetBrains Mono, monospace" fontSize={11.5} fill={MAU.chuPhu}>{`${so(gt.p)} MW · ${so(gt.q)} MVAr`}</tspan>
+      <tspan x={x} dy={16} fontFamily="JetBrains Mono, monospace" fontSize={11.5} fill={MAU.chuPhu}>{`${so(gt.p)} MW`}</tspan>
     </text>
   )
 }
@@ -329,7 +329,7 @@ function MayPhat({ x, y, h, s, sd, mau, onClick }: { x: number; y: number; h: "H
       <path d={`M${x - 12} ${y} q6 -10 12 0 t12 0`} fill="none" stroke={mau} strokeWidth={2.2} />
       <text x={x + 34} y={y - 12} fontSize={15} fontWeight={600} fill={MAU.chu}>{h} <tspan fontSize={12} fontWeight={400} fill={tt === "phat" ? MAU.dong : tt === "khongTai" ? MAU.canhBao : MAU.chuPhu}>{ten}</tspan></text>
       <text x={x + 34} y={y + 5} fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.u, 2)} kV · ${so(m.i, 0)} A`}</text>
-      <text x={x + 34} y={y + 20} fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.p)} MW · ${so(m.q)} MVAr`}</text>
+      <text x={x + 34} y={y + 20} fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.p)} MW`}</text>
     </g>
   )
 }

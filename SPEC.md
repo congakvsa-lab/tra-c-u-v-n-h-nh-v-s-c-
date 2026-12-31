@@ -354,8 +354,8 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - Khung nhỏ cạnh H1 / H2 ghi trạng thái **Dừng / Không tải / Đang phát**, nút "Lên không tải" và "Dừng máy" (chỉ khi máy cắt đầu cực mở). Không tải: đầu cực có điện. Đóng 901 (902) khi tổ máy không tải và phía máy biến áp có điện lưới: coi như hòa đồng bộ đạt, chuyển Đang phát. Đóng khi phía máy biến áp không điện: bị chặn, ghi "Không có điện lưới để hòa". Mở máy cắt đầu cực khi đang phát: về Không tải.
   - Tổ máy đang phát mà mất đường nối ra lưới (mọi đường từ thanh cái lên trạm Đắk Nông bị cắt): máy cắt đầu cực tự cắt, tổ máy về Không tải, cảnh báo "H1: mất lưới, 901 cắt".
   - Diesel: bấm diesel có nút Khởi động / Dừng; khởi động sau 10 giây mới có điện.
-- F192. **Số đo nhỏ gắn sát thiết bị** (không có ô số đo riêng): ĐZ 273, ĐZ 274: U (kV), P (MW), Q (MVAr) và mũi tên chiều công suất, đặt trên đường dây; T1, T2: P, Q; H1, H2: U, I, P, Q; thanh cái C21, C22, thanh 15,75 kV, TC I, TC II, TC III: U. Tần số 50,00 Hz trên thanh công cụ.
-  - Cách tính đơn giản: tổ máy đang phát P = 170 MW (công suất định mức), Q = 30 MVAr (P sửa được trong khung tổ máy, 0–170 MW); không trừ tự dùng; tổng công suất phát ra chia đều cho các đường dây đang nối ra lưới; đoạn mất điện ghi 0. U: 230 kV, 15,75 kV, 0,4 kV khi có điện. I tính từ P, Q, U.
+- F192. **Số đo nhỏ gắn sát thiết bị** (không có ô số đo riêng): ĐZ 273, ĐZ 274: U (kV), P (MW) và mũi tên chiều công suất, đặt trên đường dây; T1, T2: P; H1, H2: U, I, P (không ghi công suất phản kháng, người dùng chốt 31/12/2026); thanh cái C21, C22, thanh 15,75 kV, TC I, TC II, TC III: U. Tần số 50,00 Hz trên thanh công cụ.
+  - Cách tính đơn giản: tổ máy đang phát P = 170 MW (công suất định mức, sửa được trong khung tổ máy, 0–170 MW); không trừ tự dùng; tổng công suất phát ra chia đều cho các đường dây đang nối ra lưới; đoạn mất điện ghi 0. U: 230 kV, 15,75 kV, 0,4 kV khi có điện. I tính từ P và U.
 - F193. **Tình huống ban đầu** (ô chọn trên thanh công cụ; đổi tình huống hoặc bấm Làm lại thì hỏi lại rồi đặt lại sơ đồ, xóa nhật ký):
   - (1) **Vận hành bình thường**: mọi máy cắt và dao cách ly 220 kV đóng, dao nối đất mở; H1, H2 đang phát; tự dùng như trạng thái thường của sơ đồ mô phỏng sự cố (QFB1, QFB2, QFB4, 485 đóng; QFB3, QFB5 – QFB10 mở); hai dây cấp mỗi tủ đóng.
   - (2) **H2 dừng**: 902 mở, H2 dừng.
@@ -532,7 +532,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
 - (GĐ30) Giữ RAISE / LOWER trên LCP: hiểu RAMP TIME REF 60 s là thời gian chạy hết dải 90–105 % (khoảng 0,25 %/s); giới hạn dưới 90 % theo mặc định của hãng (phụ lục không ghi). Sửa được trong Biên soạn → Kích từ.
 - (GĐ31) Dòng kích từ khi phát tính theo sức điện động: Ie = Ie không tải ở điện áp đầu cực + 881 A cho mỗi đơn vị sức điện động vượt điện áp đầu cực (chỉnh để điểm định mức 170 MW, cos φ 0,85 ra đúng 1430 A). Sửa được hệ số trong Biên soạn.
 - (GĐ31) Điện kháng lưới tương đương 0,05 là giả định; nó quyết định Q đổi bao nhiêu khi đổi 1 % điểm đặt (0,18 tổng → khoảng 11 MVAr / 1 %, nên để mỗi lần bấm ra khoảng 5 MVAr thì bước là 0,45 %). Thời gian đóng 901 (0,1 s) và độ trượt đích +0,1 Hz của bộ hòa là giả định.
-- (GĐ36) Tổ máy đang phát lấy Q = 30 MVAr. Công suất chia đều cho các đường dây đang nối ra lưới (chưa tính tổng trở đường dây).
+- (GĐ36) Công suất chia đều cho các đường dây đang nối ra lưới (chưa tính tổng trở đường dây).
 - (GĐ36) Thiết bị trạm Đắk Nông kiểm tra theo luật chung (F190) vì chưa có bảng liên động của trạm.
 ## Dùng AI
 - Đầu vào: file PDF quy trình (có lớp chữ), chỉ phần Chương VII và VIII (trang 83–162 của QT-VH-09 lần 4).

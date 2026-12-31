@@ -349,7 +349,7 @@ export type SoDo = {
   may: Record<"H1" | "H2", { u: number; i: number; p: number; q: number }>
   u: Record<string, number>
 }
-const Q_PHAT = 30
+const Q_PHAT = 0 // người dùng bỏ công suất phản kháng (31/12/2026)
 
 /** Đường dây đang nối ra lưới: có điện, đầu Đồng Nai 4 đóng (27x-7) và đầu Đắk Nông đóng (máy cắt, -7, -1 hoặc -2) */
 function dzNoi(s: TrangThai, co: Set<string>, dz: "273" | "274") {
