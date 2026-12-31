@@ -14,10 +14,11 @@ export function docCaiAm(): CaiAm {
 export function luuCaiAm(c: CaiAm) { try { localStorage.setItem(KHOA, JSON.stringify(c)) } catch { /* không lưu được thì thôi */ } }
 
 /** độ ồn tiếng nước, rung (0..1) theo thực tế (người dùng chốt 31/12/2026):
- *  khởi động lớn, gần 100 % tốc độ êm dần; phát 0–90 MW lớn, 100–170 MW êm dần; dừng máy nhỏ dần */
+ *  khởi động lớn, gần 100 % tốc độ êm dần; phát 0–90 MW lớn, từ 100 MW êm dần, 160–170 MW êm hẳn; dừng máy nhỏ dần */
 export function doOn(s: Pick<TrangThaiKT, "toc" | "mc901" | "p" | "lenh">) {
   if (s.toc < 0.5) return 0
-  if (s.mc901) return s.p <= 90 ? 1 : s.p < 100 ? 1 - 0.15 * (s.p - 90) / 10 : Math.max(0.3, 0.85 - 0.5 * (s.p - 100) / 70)
+  // đã hòa: 0–90 MW lớn; 100 MW êm dần, tới 160 MW thì êm hẳn (người dùng chốt), giữ êm tới 170 MW
+  if (s.mc901) return s.p <= 90 ? 1 : s.p < 100 ? 1 - 0.15 * (s.p - 90) / 10 : Math.max(0.22, 0.85 - 0.63 * (s.p - 100) / 60)
   if (s.toc > 100.5) return 0.8 // tốc độ vọt sau khi cắt 901
   if (s.lenh === "dung") return 0.25 * Math.min(1, s.toc / 100)
   return s.toc < 99.5 ? 1 - 0.65 * s.toc / 100 : 0.35
