@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils"
 import { useLienDong } from "./lienDongData"
 import {
-  DAY, DOAN_BAO, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU,
+  DAY, DOAN_BAO, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
   capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, tinhSoDo, trangThaiDau,
   type KetQuaLD, type TB, type TT, type TinhHuong, type TrangThai,
 } from "./nhatThuDN4"
@@ -156,49 +156,52 @@ export function ThaoTacNhatThu() {
         <svg viewBox={`0 0 ${KHUNG_W} ${KHUNG_H}`} className={cn("block w-full select-none", toan && "h-full")} preserveAspectRatio="xMidYMid meet" style={{ fontFamily: "Roboto, sans-serif" }}>
           <style>{`.nhap{animation:nt-nhap .5s steps(2,start) infinite}@keyframes nt-nhap{to{visibility:hidden}}`}</style>
           {/* khung các vùng */}
-          <KhungVung x={20} y={14} w={1160} h={438} ten="" />
-          <text x={1168} y={32} textAnchor="end" fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
+          <KhungVung x={20} y={14} w={1010} h={340} ten="" />
+          <text x={142} y={346} fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
           <KhungVung x={KHUNG_DK.x} y={KHUNG_DK.y} w={KHUNG_DK.w} h={KHUNG_DK.h} ten="TRẠM 500 kV ĐẮK NÔNG – phía 220 kV" />
           <Chu x={1392} y={488} t="Xem toàn trạm (đợt sau)" giua nho mo />
-          <KhungVung x={20} y={712} w={1300} h={194} ten="" />
-          <text x={1310} y={898} textAnchor="end" fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TỰ DÙNG 0,4 kV</text>
+          <KhungVung x={236} y={420} w={604} h={420} ten="" />
+          <text x={828} y={438} textAnchor="end" fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TỰ DÙNG 0,4 kV</text>
+          <ChoSau x={236} y={850} w={604} h={42} t="Hệ thống điện một chiều · Hệ thống nghịch lưu (đợt sau)" />
+          <ChoSau x={1040} y={560} w={420} h={70} t="Xưởng cửa van · Cửa nhận nước · Đập tràn (đợt sau)" />
+
           {/* dây */}
           {DAY.map((d, i) => <path key={i} d={d.d} fill="none" stroke={mauNut(d.nut)} strokeWidth={d.day ?? 2} strokeLinecap="round" />)}
           {/* tên thanh cái, đường dây */}
-          <NhanSo x={90} y={38} ten="C22" gt={sd.u.C22 ? "230 kV" : "0 kV"} />
-          <NhanSo x={262} y={444} ten="C21" gt={sd.u.C21 ? "230 kV" : "0 kV"} />
+          <NhanSo x={40} y={84} ten="C22" gt={sd.u.C22 ? "230 kV" : "0 kV"} />
+          <NhanSo x={796} y={104} ten="C21" gt={sd.u.C21 ? "230 kV" : "0 kV"} />
           <Chu x={1219} y={62} t="C21" /><Chu x={1219} y={92} t="C22" /><Chu x={1219} y={392} t="C29" />
           <Chu x={XB(279)} y={58} t="279 · ĐZ 273" giua dam /><Chu x={XB(278)} y={58} t="278 · ĐZ 274" giua dam />
-          <Chu x={985} y={174} t="ĐZ 273 · 11,4 km" dam /><Chu x={985} y={225} t="ĐZ 274 · 11,4 km" dam />
-          <SoDuongDay x={985} y={192} gt={sd.dz["273"]} ten="ĐZ 273" />
-          <SoDuongDay x={985} y={242} gt={sd.dz["274"]} ten="ĐZ 274" />
+          <Chu x={990} y={30} t="ĐZ 273 · 11,4 km" dam /><Chu x={990} y={182} t="ĐZ 274 · 11,4 km" dam />
+          <SoDuongDay x={990} y={48} gt={sd.dz["273"]} ten="ĐZ 273" />
+          <SoDuongDay x={990} y={200} gt={sd.dz["274"]} ten="ĐZ 274" />
           {/* tổ máy */}
-          <NhanSo x={140} y={541} ten="" gt={sd.u.U2 ? "15,75 kV" : "0 kV"} />
-          <NhanSo x={1070} y={541} ten="" gt={sd.u.U1 ? "15,75 kV" : "0 kV"} />
-          <SoMba x={136} y={506} ten="T2" gt={sd.mba.T2} />
-          <SoMba x={1066} y={506} ten="T1" gt={sd.mba.T1} />
-          <MayPhat x={110} y={680} h="H2" s={s} sd={sd} mau={mauNut("nH2")} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
-          <MayPhat x={1040} y={680} h="H1" s={s} sd={sd} mau={mauNut("nH1")} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
+          <NhanSo x={142} y={464} ten="" gt={sd.u.U2 ? "15,75 kV" : "0 kV"} />
+          <NhanSo x={902} y={464} ten="" gt={sd.u.U1 ? "15,75 kV" : "0 kV"} />
+          <SoMba x={142} y={425} ten="T2" gt={sd.mba.T2} />
+          <SoMba x={902} y={425} ten="T1" gt={sd.mba.T1} />
+          <MayPhat x={120} y={600} h="H2" s={s} sd={sd} mau={mauNut("nH2")} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
+          <MayPhat x={880} y={600} h="H1" s={s} sd={sd} mau={mauNut("nH1")} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
           {/* tự dùng */}
-          <NhanSo x={1160} y={738} ten="TC II" gt={sd.u.TCII ? "0,4 kV" : "0 kV"} />
-          <NhanSo x={1060} y={900} ten="TC I" gt={sd.u.TCI ? "0,4 kV" : "0 kV"} />
-          <NhanSo x={188} y={815} ten="TC III" gt={sd.u.TCIII ? "0,4 kV" : "0 kV"} />
+          <NhanSo x={312} y={632} ten="TC II" gt={sd.u.TCII ? "0,4 kV" : "0 kV"} />
+          <NhanSo x={600} y={632} ten="TC I" gt={sd.u.TCI ? "0,4 kV" : "0 kV"} />
+          <NhanSo x={342} y={564} ten="TC III" gt={sd.u.TCIII ? "0,4 kV" : "0 kV"} />
           {TU_TU.map((x, i) => {
             const n = `P_${TEN_TU[i]}`
             return (
               <g key={x}>
-                <rect x={x - 34} y={790} width={68} height={40} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
-                <text x={x} y={815} textAnchor="middle" fontSize={13} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{TEN_TU[i]}</text>
+                <rect x={x - 32} y={Y_TU} width={64} height={36} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
+                <text x={x} y={Y_TU + 23} textAnchor="middle" fontSize={13} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{TEN_TU[i]}</text>
               </g>
             )
           })}
           <g className="cursor-pointer" onClick={() => { setChon({ loai: "diesel" }); setKetQua(null) }}>
             <title>{`Diesel – ${s.diesel === "chay" ? "Đang chạy" : s.diesel === "khoiDong" ? "Đang khởi động" : "Dừng"}`}</title>
-            <circle cx={100} cy={790} r={17} fill={MAU.nen} stroke={mauNut("DIESEL")} strokeWidth={2} className={s.diesel === "khoiDong" ? "nhap" : undefined} />
-            <text x={100} y={795} textAnchor="middle" fontSize={13} fontWeight={600} fill={mauNut("DIESEL")}>G</text>
-            <text x={78} y={795} textAnchor="end" fontSize={12} fill={MAU.chu}>Diesel</text>
+            <circle cx={475} cy={488} r={17} fill={MAU.nen} stroke={mauNut("DIESEL")} strokeWidth={2} className={s.diesel === "khoiDong" ? "nhap" : undefined} />
+            <text x={475} y={493} textAnchor="middle" fontSize={13} fontWeight={600} fill={mauNut("DIESEL")}>G</text>
+            <text x={452} y={493} textAnchor="end" fontSize={12} fill={MAU.chu}>Diesel</text>
           </g>
-          <Chu x={28} y={828} t="ĐZ 470 · 22 kV" nho />
+          <Chu x={628} y={434} t="ĐZ 470 · 22 kV" nho />
           {/* thiết bị */}
           {THIET_BI.map((t) => (
             <KyHieu key={t.id} t={t} tt={s.tb[t.id]} chay={dangChay[t.id] != null} vuong={vuong.includes(t.id)} chon={chon?.loai === "tb" && chon.id === t.id}
@@ -290,6 +293,15 @@ function Chu({ x, y, t, giua, dam, nho, mo }: { x: number; y: number; t: string;
   return <text x={x} y={y} textAnchor={giua ? "middle" : "start"} fontSize={nho ? 11.5 : 13} fontWeight={dam ? 600 : 400} fill={mo ? MAU.matDien : MAU.chu}>{t}</text>
 }
 
+function ChoSau({ x, y, w, h, t }: { x: number; y: number; w: number; h: number; t: string }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={6} fill="none" stroke={MAU.vien} strokeDasharray="5 4" />
+      <text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" fontSize={12} fill={MAU.matDien}>{t}</text>
+    </g>
+  )
+}
+
 function NhanSo({ x, y, ten, gt }: { x: number; y: number; ten: string; gt: string }) {
   return (
     <text x={x} y={y} fontSize={12.5} fill={MAU.chu}>
@@ -327,9 +339,9 @@ function MayPhat({ x, y, h, s, sd, mau, onClick }: { x: number; y: number; h: "H
       <title>{`${h} – ${ten}`}</title>
       <circle cx={x} cy={y} r={24} fill={MAU.nen} stroke={mau} strokeWidth={2.5} />
       <path d={`M${x - 12} ${y} q6 -10 12 0 t12 0`} fill="none" stroke={mau} strokeWidth={2.2} />
-      <text x={x + 34} y={y - 12} fontSize={15} fontWeight={600} fill={MAU.chu}>{h} <tspan fontSize={12} fontWeight={400} fill={tt === "phat" ? MAU.dong : tt === "khongTai" ? MAU.canhBao : MAU.chuPhu}>{ten}</tspan></text>
-      <text x={x + 34} y={y + 5} fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.u, 2)} kV · ${so(m.i, 0)} A`}</text>
-      <text x={x + 34} y={y + 20} fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.p)} MW`}</text>
+      <text x={x} y={y + 42} textAnchor="middle" fontSize={15} fontWeight={600} fill={MAU.chu}>{h} <tspan fontSize={12} fontWeight={400} fill={tt === "phat" ? MAU.dong : tt === "khongTai" ? MAU.canhBao : MAU.chuPhu}>{ten}</tspan></text>
+      <text x={x} y={y + 58} textAnchor="middle" fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.u, 2)} kV · ${so(m.i, 0)} A`}</text>
+      <text x={x} y={y + 73} textAnchor="middle" fontSize={11.5} fontFamily="JetBrains Mono, monospace" fill={MAU.chuPhu}>{`${so(m.p)} MW`}</text>
     </g>
   )
 }
@@ -402,7 +414,7 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
           </g>
         )}
       {(vuong || chon) && <rect x={x - 11} y={y - 11} width={22} height={22} rx={3} fill="none" stroke={vuong ? MAU.dong : MAU.chu} strokeWidth={vuong ? 2.2 : 1.2} strokeDasharray={chon && !vuong ? "3 2" : undefined} className={vuong ? "nhap" : undefined} />}
-      <text x={nhan.x} y={nhan.y} textAnchor={nhan.a} fontSize={t.loai === "mc" && !t.nho ? 13.5 : 11.5} fontWeight={t.loai === "mc" && !t.nho ? 600 : 400} fill={MAU.chu}>{t.id}</text>
+      {!t.anNhan && <text x={nhan.x} y={nhan.y} textAnchor={nhan.a} fontSize={t.loai === "mc" && !t.nho ? 13.5 : 11.5} fontWeight={t.loai === "mc" && !t.nho ? 600 : 400} fill={MAU.chu}>{t.id}</text>}
     </g>
   )
 }
@@ -410,7 +422,7 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
 /** Khung nhỏ cạnh thiết bị (đặt theo tọa độ sơ đồ, quy ra phần trăm) */
 function KhungNho({ chon, s, onDong, children }: { chon: Chon; s: TrangThai; onDong: () => void; children: React.ReactNode }) {
   void s
-  const [x, y] = chon.loai === "tb" ? [TB_THEO_ID.get(chon.id)!.x, TB_THEO_ID.get(chon.id)!.y] : chon.loai === "may" ? [chon.h === "H1" ? 1040 : 110, 680] : [100, 790]
+  const [x, y] = chon.loai === "tb" ? [TB_THEO_ID.get(chon.id)!.x, TB_THEO_ID.get(chon.id)!.y] : chon.loai === "may" ? [chon.h === "H1" ? 880 : 120, 600] : [475, 488]
   const phai = x < KHUNG_W * 0.62
   const duoi = y < KHUNG_H * 0.55
   return (

@@ -4,7 +4,7 @@
 import type { DongLD } from "./lienDongData"
 
 export const KHUNG_W = 1600
-export const KHUNG_H = 910
+export const KHUNG_H = 900
 
 export type TT = "dong" | "mo"
 export type LoaiTB = "mc" | "dcl" | "dtd" | "mba"
@@ -13,7 +13,7 @@ export type Khu = "dn4" | "dk" | "td"
  *  nhan: phía ghi tên (t trái, p phải, tr trên, d dưới) */
 export type TB = {
   id: string; loai: LoaiTB; a: string; b?: string; x: number; y: number; khu: Khu
-  ngang?: boolean; nhanh?: "t" | "p" | "tr" | "d"; nhan?: "t" | "p" | "tr" | "d"; nho?: boolean; ten?: string
+  ngang?: boolean; nhanh?: "t" | "p" | "tr" | "d"; nhan?: "t" | "p" | "tr" | "d"; nho?: boolean; ten?: string; anNhan?: boolean
 }
 export type Day = { d: string; nut: string; day?: number }
 
@@ -31,33 +31,42 @@ export function capCua(nut: string): Cap {
   return "220"
 }
 
-// ---------- vị trí ----------
-const X1 = 430, X2 = 740 // hai cột máy cắt
-const YC22 = 50, YC21 = 420
-const XT2 = 110, XT1 = 1040, XTD2 = 320, XTD1 = 1300
+// ---------- vị trí (theo bản in "Sơ đồ nối điện chính" xoay cho tiêu đề đứng thẳng, giống màn hình SCADA) ----------
+// C22 đứng bên trái, C21 đứng bên phải; hàng trên 272 – điểm rẽ – 273, hàng dưới 274 – điểm rẽ – 271; đường dây ra bên phải.
+const XC22 = 120, XC21 = 880, YBT = 90, YBD = 330 // hai thanh cái đứng
+const YA = 140, YB = 270 // hai hàng máy cắt
+const XTAP = 500
+const XT2 = XC22, XT1 = XC21, XTD2 = 300, XTD1 = 700
 const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
-export const TU = { tren: 745, duoi: 880 } // TC II, TC I
-export const TU_TU = [430, 530, 630, 730, 830, 930, 1030, 1130]
+export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
+export const TU_TU = [285, 359, 433, 507, 581, 655, 729, 803] // tâm 8 tủ
 export const TEN_TU = ["1BJA", "2BJA", "BLA", "BLB", "BLC", "BLD", "BLF", "BLH"]
+export const Y_TU = 790
 export const KHUNG_DK = { x: 1200, y: 20, w: 385, h: 480 }
+const RANH_II = (k: number) => 300 + 20 * k, RANH_I = (k: number) => 560 + 20 * k
 
+/** cầu vượt trên dây ngang tại x (đi từ trái sang phải) */
+const hopN = (x: number, y: number) => `H${x - 8} A8 8 0 0 1 ${x + 8} ${y}`
 /** cầu vượt trên dây đứng đi lên tại (x, y) */
 const hopD = (x: number, y: number) => `V${y + 8} A8 8 0 0 1 ${x} ${y - 8}`
 
+/** vị trí x các thiết bị trên một hàng: dao nối đất – dao cách ly – dao nối đất – máy cắt – dao nối đất – dao cách ly – dao nối đất | điểm rẽ | … */
+const HX = { e1: 160, d1: 200, e2: 240, mc1: 285, e3: 330, d2: 370, e4: 410, e5: 590, d3: 630, e6: 670, mc2: 715, e7: 760, d4: 800, e8: 840 }
+
 export const DAY: Day[] = [
   // thanh cái 220 kV Đồng Nai 4
-  { d: `M90 ${YC22} H800`, nut: "C22", day: 4 }, { d: `M260 ${YC21} H1060`, nut: "C21", day: 4 },
-  // cột 1: C22 – 272 – điểm rẽ 273 – 273 – C21
-  { d: `M${X1} ${YC22} V90`, nut: "C22" }, { d: `M${X1} 90 V132`, nut: "n272b" }, { d: `M${X1} 132 V174`, nut: "n272c" },
-  { d: `M${X1} 174 V248`, nut: "T273" }, { d: `M${X1} 205 H${X2 - 8} A8 8 0 0 1 ${X2 + 8} 205 H900`, nut: "T273" },
-  { d: `M${X1} 248 V295`, nut: "n273c" }, { d: `M${X1} 295 V345`, nut: "n273b" }, { d: `M${X1} 345 V${YC21}`, nut: "C21" },
-  // cột 2: C22 – 274 – điểm rẽ 274 – 271 – C21
-  { d: `M${X2} ${YC22} V92`, nut: "C22" }, { d: `M${X2} 92 V140`, nut: "n274b" }, { d: `M${X2} 140 V190`, nut: "n274c" },
-  { d: `M${X2} 190 V297`, nut: "T274" }, { d: `M${X2} 255 H900`, nut: "T274" },
-  { d: `M${X2} 297 V343`, nut: "n271c" }, { d: `M${X2} 343 V383`, nut: "n271b" }, { d: `M${X2} 383 V${YC21}`, nut: "C21" },
+  { d: `M${XC22} ${YBT} V${YBD}`, nut: "C22", day: 4 }, { d: `M${XC21} ${YBT} V${YBD}`, nut: "C21", day: 4 },
+  // hàng trên: C22 – 272 – điểm rẽ – 273 – C21; đường dây 273 đi lên rồi ra phải
+  { d: `M${XC22} ${YA} H${HX.d1}`, nut: "C22" }, { d: `M${HX.d1} ${YA} H${HX.mc1}`, nut: "n272b" }, { d: `M${HX.mc1} ${YA} H${HX.d2}`, nut: "n272c" },
+  { d: `M${HX.d2} ${YA} H${HX.d3} M${XTAP} ${YA} V60 H940`, nut: "T273" },
+  { d: `M${HX.d3} ${YA} H${HX.mc2}`, nut: "n273c" }, { d: `M${HX.mc2} ${YA} H${HX.d4}`, nut: "n273b" }, { d: `M${HX.d4} ${YA} H${XC21}`, nut: "C21" },
+  // hàng dưới: C22 – 274 – điểm rẽ – 271 – C21; đường dây 274 đi lên, nhảy qua C21 rồi ra phải
+  { d: `M${XC22} ${YB} H${HX.d1}`, nut: "C22" }, { d: `M${HX.d1} ${YB} H${HX.mc1}`, nut: "n274b" }, { d: `M${HX.mc1} ${YB} H${HX.d2}`, nut: "n274c" },
+  { d: `M${HX.d2} ${YB} H${HX.d3} M${XTAP} ${YB} V210 ${hopN(XC21, 210)} H940`, nut: "T274" },
+  { d: `M${HX.d3} ${YB} H${HX.mc2}`, nut: "n271c" }, { d: `M${HX.mc2} ${YB} H${HX.d4}`, nut: "n271b" }, { d: `M${HX.d4} ${YB} H${XC21}`, nut: "C21" },
   // đường dây sang Đắk Nông (ĐZ 273 vào ngăn 279, ĐZ 274 vào ngăn 278)
-  { d: `M900 205 H1170 V455 H${XB279} ${hopD(XB279, 400)} V335`, nut: "DZ273" },
-  { d: `M900 255 H1150 V475 H${XB278} ${hopD(XB278, 400)} V335`, nut: "DZ274" },
+  { d: `M940 60 H1080 V455 H${XB279} ${hopD(XB279, 400)} V335`, nut: "DZ273" },
+  { d: `M940 210 H1060 V475 H${XB278} ${hopD(XB278, 400)} V335`, nut: "DZ274" },
   // Đắk Nông: thanh cái C21, C22, C29
   { d: "M1215 70 H1575", nut: "DKC21", day: 4 }, { d: "M1215 100 H1575", nut: "DKC22", day: 4 }, { d: "M1215 400 H1575", nut: "DKC29", day: 4 },
   ...[XB279, XB278].flatMap((X) => {
@@ -70,65 +79,51 @@ export const DAY: Day[] = [
       { d: `M${X + 40} 362 V400`, nut: "DKC29" },
     ]
   }),
-  // T2 – H2, TD92 (trái)
-  { d: `M${XT2} ${YC22} V440`, nut: "C22" }, { d: `M${XT2} 440 V490`, nut: "nT2h" },
-  { d: `M${XT2} 532 V585 M${XT2} 548 H${XTD2} V570`, nut: "U2" }, { d: `M${XT2} 585 V615`, nut: "n902" }, { d: `M${XT2} 615 V656`, nut: "nH2" },
-  { d: `M${XTD2} 570 V612`, nut: "nTD92h" }, { d: `M${XTD2} 644 V690`, nut: "nTD92l" }, { d: `M${XTD2} 690 V${TU.tren}`, nut: "TCII" },
-  // T1 – H1, TD91 (phải)
-  { d: `M${XT1} ${YC21} V440`, nut: "C21" }, { d: `M${XT1} 440 V490`, nut: "nT1h" },
-  { d: `M${XT1} 532 V585 M${XT1} 548 H${XTD1} V570`, nut: "U1" }, { d: `M${XT1} 585 V615`, nut: "n901" }, { d: `M${XT1} 615 V656`, nut: "nH1" },
-  { d: `M${XTD1} 570 V612`, nut: "nTD91h" }, { d: `M${XTD1} 644 V690`, nut: "nTD91l" }, { d: `M${XTD1} 690 V${TU.duoi}`, nut: "TCI" },
-  // tự dùng 0,4 kV
-  { d: `M300 ${TU.tren} H1250`, nut: "TCII", day: 3 }, { d: `M300 ${TU.duoi} H1300`, nut: "TCI", day: 3 },
-  { d: `M340 ${TU.tren} V778`, nut: "TCII" }, { d: "M340 778 V845", nut: "nTie" }, { d: `M340 845 V${TU.duoi}`, nut: "TCI" },
-  { d: `M180 ${TU.tren - 5} V${TU.duoi + 5}`, nut: "TCIII", day: 3 },
-  { d: `M300 ${TU.tren} H278`, nut: "TCII" }, { d: `M278 ${TU.tren} H222`, nut: "nT10" }, { d: `M222 ${TU.tren} H180`, nut: "TCIII" },
-  { d: `M300 ${TU.duoi} H278`, nut: "TCI" }, { d: `M278 ${TU.duoi} H222`, nut: "nT9" }, { d: `M222 ${TU.duoi} H180`, nut: "TCIII" },
-  { d: "M180 790 H150", nut: "TCIII" }, { d: "M150 790 H118", nut: "DIESEL" },
-  { d: "M180 840 H160", nut: "TCIII" }, { d: "M160 840 H152", nut: "nBFTl" }, { d: "M118 840 H100", nut: "nBFTh" }, { d: "M100 840 H58", nut: "DZ470" },
-  ...TU_TU.flatMap((x, i) => [
-    { d: `M${x} ${TU.tren} V765`, nut: "TCII" }, { d: `M${x} 765 V790 M${x} 830 V858`, nut: `P_${TEN_TU[i]}` }, { d: `M${x} 858 V${TU.duoi}`, nut: "TCI" },
+  // T2 – H2, TD92 (dưới C22)
+  { d: `M${XT2} ${YBD} V365`, nut: "C22" }, { d: `M${XT2} 365 V407`, nut: "nT2h" },
+  { d: `M${XT2} 451 V500 M${XT2} 470 H${XTD2} V490`, nut: "U2" }, { d: `M${XT2} 500 V530`, nut: "n902" }, { d: `M${XT2} 530 V576`, nut: "nH2" },
+  { d: `M${XTD2} 490 V527`, nut: "nTD92h" }, { d: `M${XTD2} 553 V590`, nut: "nTD92l" }, { d: `M${XTD2} 590 V${TU.y}`, nut: "TCII" },
+  // T1 – H1, TD91 (dưới C21)
+  { d: `M${XT1} ${YBD} V365`, nut: "C21" }, { d: `M${XT1} 365 V407`, nut: "nT1h" },
+  { d: `M${XT1} 451 V500 M${XT1} 470 H${XTD1} V490`, nut: "U1" }, { d: `M${XT1} 500 V530`, nut: "n901" }, { d: `M${XT1} 530 V576`, nut: "nH1" },
+  { d: `M${XTD1} 490 V527`, nut: "nTD91h" }, { d: `M${XTD1} 553 V590`, nut: "nTD91l" }, { d: `M${XTD1} 590 V${TU.y}`, nut: "TCI" },
+  // tự dùng 0,4 kV: TC II (trái), TC I (phải), TC III (giữa, phía trên) nhận diesel và lưới 22 kV
+  { d: `M${TU.II[0]} ${TU.y} H${TU.II[1]}`, nut: "TCII", day: 3 }, { d: `M${TU.I[0]} ${TU.y} H${TU.I[1]}`, nut: "TCI", day: 3 },
+  { d: `M${TU.III[0]} ${TU.yIII} H${TU.III[1]}`, nut: "TCIII", day: 3 },
+  { d: `M465 ${TU.y} V620`, nut: "TCII" }, { d: "M465 620 V590", nut: "nT10" }, { d: `M465 590 V${TU.yIII}`, nut: "TCIII" },
+  { d: `M535 ${TU.y} V620`, nut: "TCI" }, { d: "M535 620 V590", nut: "nT9" }, { d: `M535 590 V${TU.yIII}`, nut: "TCIII" },
+  { d: `M475 ${TU.y} V665`, nut: "TCII" }, { d: "M475 665 V702 H525 V665", nut: "nTie" }, { d: `M525 665 V${TU.y}`, nut: "TCI" },
+  { d: `M475 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M475 540 V505", nut: "DIESEL" },
+  { d: `M525 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M525 540 V529", nut: "nBFTl" }, { d: "M525 495 V470", nut: "nBFTh" }, { d: "M525 470 V430 H620", nut: "DZ470" },
+  // dây cấp tủ: mỗi tủ một dây từ TC II, một dây từ TC I
+  ...TU_TU.flatMap((c, k) => [
+    { d: `M${RANH_II(k)} ${TU.y} V660`, nut: "TCII", day: 1.4 }, { d: `M${RANH_II(k)} 660 V${712 + 3 * (7 - k)} H${c - 9} V${Y_TU}`, nut: `P_${TEN_TU[k]}`, day: 1.2 },
+    { d: `M${RANH_I(k)} ${TU.y} V660`, nut: "TCI", day: 1.4 }, { d: `M${RANH_I(k)} 660 V${RANH_I(k) > c + 9 ? 740 + 4 * k : 740 + 4 * (12 - k) - 20} H${c + 9} V${Y_TU}`, nut: `P_${TEN_TU[k]}`, day: 1.2 },
   ]),
 ]
 
 const ct = (id: string, loai: LoaiTB, a: string, b: string | undefined, x: number, y: number, khu: Khu, o: Partial<TB> = {}): TB => ({ id, loai, a, b, x, y, khu, ...o })
+const hang = (y: number, ds: [string, LoaiTB, number, string, string?][]): TB[] =>
+  ds.map(([id, loai, x, a, b]) => ct(id, loai, a, b, x, y, "dn4", loai === "dtd" ? { nhanh: "d" } : { ngang: true, nhan: "tr" }))
 
 export const THIET_BI: TB[] = [
-  // cột 1
-  ct("272-24", "dtd", "C22", undefined, X1, 70, "dn4", { nhanh: "t" }),
-  ct("272-2", "dcl", "C22", "n272b", X1, 90, "dn4"),
-  ct("272-25", "dtd", "n272b", undefined, X1, 110, "dn4", { nhanh: "t" }),
-  ct("272", "mc", "n272b", "n272c", X1, 132, "dn4"),
-  ct("272-35", "dtd", "n272c", undefined, X1, 154, "dn4", { nhanh: "t" }),
-  ct("272-3", "dcl", "n272c", "T273", X1, 174, "dn4"),
-  ct("272-34", "dtd", "T273", undefined, X1, 190, "dn4", { nhanh: "t" }),
-  ct("273-34", "dtd", "T273", undefined, X1, 226, "dn4", { nhanh: "t" }),
-  ct("273-3", "dcl", "T273", "n273c", X1, 248, "dn4"),
-  ct("273-35", "dtd", "n273c", undefined, X1, 270, "dn4", { nhanh: "t" }),
-  ct("273", "mc", "n273c", "n273b", X1, 295, "dn4"),
-  ct("273-15", "dtd", "n273b", undefined, X1, 320, "dn4", { nhanh: "t" }),
-  ct("273-1", "dcl", "n273b", "C21", X1, 345, "dn4"),
-  ct("273-14", "dtd", "C21", undefined, X1, 380, "dn4", { nhanh: "t" }),
-  // cột 2
-  ct("274-24", "dtd", "C22", undefined, X2, 70, "dn4", { nhanh: "t" }),
-  ct("274-2", "dcl", "C22", "n274b", X2, 92, "dn4"),
-  ct("274-25", "dtd", "n274b", undefined, X2, 114, "dn4", { nhanh: "t" }),
-  ct("274", "mc", "n274b", "n274c", X2, 140, "dn4"),
-  ct("274-45", "dtd", "n274c", undefined, X2, 166, "dn4", { nhanh: "t" }),
-  ct("274-4", "dcl", "n274c", "T274", X2, 190, "dn4"),
-  ct("274-44", "dtd", "T274", undefined, X2, 232, "dn4", { nhanh: "t" }),
-  ct("271-44", "dtd", "T274", undefined, X2, 276, "dn4", { nhanh: "t" }),
-  ct("271-4", "dcl", "T274", "n271c", X2, 297, "dn4"),
-  ct("271-45", "dtd", "n271c", undefined, X2, 320, "dn4", { nhanh: "t" }),
-  ct("271", "mc", "n271c", "n271b", X2, 343, "dn4"),
-  ct("271-15", "dtd", "n271b", undefined, X2, 364, "dn4", { nhanh: "t" }),
-  ct("271-1", "dcl", "n271b", "C21", X2, 383, "dn4"),
-  ct("271-14", "dtd", "C21", undefined, X2, 402, "dn4", { nhanh: "t" }),
+  ...hang(YA, [
+    ["272-24", "dtd", HX.e1, "C22"], ["272-2", "dcl", HX.d1, "C22", "n272b"], ["272-25", "dtd", HX.e2, "n272b"], ["272", "mc", HX.mc1, "n272b", "n272c"],
+    ["272-35", "dtd", HX.e3, "n272c"], ["272-3", "dcl", HX.d2, "n272c", "T273"], ["272-34", "dtd", HX.e4, "T273"],
+    ["273-34", "dtd", HX.e5, "T273"], ["273-3", "dcl", HX.d3, "T273", "n273c"], ["273-35", "dtd", HX.e6, "n273c"], ["273", "mc", HX.mc2, "n273c", "n273b"],
+    ["273-15", "dtd", HX.e7, "n273b"], ["273-1", "dcl", HX.d4, "n273b", "C21"], ["273-14", "dtd", HX.e8, "C21"],
+  ]),
+  ...hang(YB, [
+    ["274-24", "dtd", HX.e1, "C22"], ["274-2", "dcl", HX.d1, "C22", "n274b"], ["274-25", "dtd", HX.e2, "n274b"], ["274", "mc", HX.mc1, "n274b", "n274c"],
+    ["274-45", "dtd", HX.e3, "n274c"], ["274-4", "dcl", HX.d2, "n274c", "T274"], ["274-44", "dtd", HX.e4, "T274"],
+    ["271-44", "dtd", HX.e5, "T274"], ["271-4", "dcl", HX.d3, "T274", "n271c"], ["271-45", "dtd", HX.e6, "n271c"], ["271", "mc", HX.mc2, "n271c", "n271b"],
+    ["271-15", "dtd", HX.e7, "n271b"], ["271-1", "dcl", HX.d4, "n271b", "C21"], ["271-14", "dtd", HX.e8, "C21"],
+  ]),
   // đầu đường dây
-  ct("273-7", "dcl", "T273", "DZ273", 900, 205, "dn4", { ngang: true, nhan: "tr" }),
-  ct("273-76", "dtd", "DZ273", undefined, 935, 205, "dn4", { nhanh: "tr" }),
-  ct("274-7", "dcl", "T274", "DZ274", 900, 255, "dn4", { ngang: true, nhan: "tr" }),
-  ct("274-76", "dtd", "DZ274", undefined, 935, 255, "dn4", { nhanh: "d", nhan: "p" }),
+  ct("273-7", "dcl", "T273", "DZ273", 940, 60, "dn4", { ngang: true, nhan: "tr" }),
+  ct("273-76", "dtd", "DZ273", undefined, 975, 60, "dn4", { nhanh: "d" }),
+  ct("274-7", "dcl", "T274", "DZ274", 940, 210, "dn4", { ngang: true, nhan: "tr" }),
+  ct("274-76", "dtd", "DZ274", undefined, 975, 210, "dn4", { nhanh: "d" }),
   // Đắk Nông: ngăn 279 (ĐZ 273), ngăn 278 (ĐZ 274)
   ...[XB279, XB278].flatMap((X) => {
     const n = X === XB279 ? "279" : "278"; const dz = X === XB279 ? "DZ273" : "DZ274"
@@ -143,44 +138,44 @@ export const THIET_BI: TB[] = [
       ct(`${n}-9`, "dcl", dz, "DKC29", X + 40, 362, "dk"),
     ]
   }),
-  // T2 – H2
-  ct("232-3", "dcl", "C22", "nT2h", XT2, 440, "dn4"),
-  ct("232-38", "dtd", "nT2h", undefined, XT2, 464, "dn4", { nhanh: "p" }),
-  ct("T2", "mba", "nT2h", "U2", XT2, 511, "dn4"),
-  ct("902-38", "dtd", "U2", undefined, XT2, 566, "dn4", { nhanh: "t", nhan: "t" }),
-  ct("902-3", "dcl", "U2", "n902", XT2, 585, "dn4"),
-  ct("902", "mc", "n902", "nH2", XT2, 615, "dn4"),
-  ct("902-05", "dtd", "nH2", undefined, XT2, 638, "dn4", { nhanh: "t", nhan: "t" }),
-  ct("942-3", "dcl", "U2", "nTD92h", XTD2, 570, "dn4"),
-  ct("942-38", "dtd", "nTD92h", undefined, XTD2, 592, "dn4", { nhanh: "t", nhan: "t" }),
-  ct("TD92", "mba", "nTD92h", "nTD92l", XTD2, 628, "td", { nho: true }),
-  ct("QFB2", "mc", "nTD92l", "TCII", XTD2, 690, "td"),
-  // T1 – H1
-  ct("231-3", "dcl", "C21", "nT1h", XT1, 440, "dn4"),
-  ct("231-38", "dtd", "nT1h", undefined, XT1, 464, "dn4", { nhanh: "t", nhan: "t" }),
-  ct("T1", "mba", "nT1h", "U1", XT1, 511, "dn4"),
-  ct("901-38", "dtd", "U1", undefined, XT1, 566, "dn4", { nhanh: "t", nhan: "t" }),
-  ct("901-3", "dcl", "U1", "n901", XT1, 585, "dn4"),
-  ct("901", "mc", "n901", "nH1", XT1, 615, "dn4"),
-  ct("901-05", "dtd", "nH1", undefined, XT1, 638, "dn4", { nhanh: "t", nhan: "t" }),
-  ct("941-3", "dcl", "U1", "nTD91h", XTD1, 570, "dn4"),
-  ct("941-38", "dtd", "nTD91h", undefined, XTD1, 592, "dn4", { nhanh: "p" }),
-  ct("TD91", "mba", "nTD91h", "nTD91l", XTD1, 628, "td", { nho: true }),
-  ct("QFB1", "mc", "nTD91l", "TCI", XTD1, 690, "td"),
+  // T2 – H2, TD92
+  ct("232-3", "dcl", "C22", "nT2h", XT2, 365, "dn4"),
+  ct("232-38", "dtd", "nT2h", undefined, XT2, 386, "dn4", { nhanh: "t", nhan: "t" }),
+  ct("T2", "mba", "nT2h", "U2", XT2, 429, "dn4"),
+  ct("902-38", "dtd", "U2", undefined, XT2, 485, "dn4", { nhanh: "t", nhan: "t" }),
+  ct("902-3", "dcl", "U2", "n902", XT2, 500, "dn4"),
+  ct("902", "mc", "n902", "nH2", XT2, 530, "dn4"),
+  ct("902-05", "dtd", "nH2", undefined, XT2, 553, "dn4", { nhanh: "t", nhan: "t" }),
+  ct("942-3", "dcl", "U2", "nTD92h", XTD2, 490, "dn4"),
+  ct("942-38", "dtd", "nTD92h", undefined, XTD2, 509, "dn4", { nhanh: "p" }),
+  ct("TD92", "mba", "nTD92h", "nTD92l", XTD2, 540, "td", { nho: true }),
+  ct("QFB2", "mc", "nTD92l", "TCII", XTD2, 590, "td"),
+  // T1 – H1, TD91
+  ct("231-3", "dcl", "C21", "nT1h", XT1, 365, "dn4"),
+  ct("231-38", "dtd", "nT1h", undefined, XT1, 386, "dn4", { nhanh: "p" }),
+  ct("T1", "mba", "nT1h", "U1", XT1, 429, "dn4"),
+  ct("901-38", "dtd", "U1", undefined, XT1, 485, "dn4", { nhanh: "p" }),
+  ct("901-3", "dcl", "U1", "n901", XT1, 500, "dn4"),
+  ct("901", "mc", "n901", "nH1", XT1, 530, "dn4"),
+  ct("901-05", "dtd", "nH1", undefined, XT1, 553, "dn4", { nhanh: "p" }),
+  ct("941-3", "dcl", "U1", "nTD91h", XTD1, 490, "dn4", { nhan: "t" }),
+  ct("941-38", "dtd", "nTD91h", undefined, XTD1, 509, "dn4", { nhanh: "t", nhan: "t" }),
+  ct("TD91", "mba", "nTD91h", "nTD91l", XTD1, 540, "td", { nho: true }),
+  ct("QFB1", "mc", "nTD91l", "TCI", XTD1, 590, "td", { nhan: "t" }),
   // tự dùng
-  ct("QFB6", "mc", "TCII", "nTie", 340, 778, "td", { nhan: "p" }),
-  ct("QFB5", "mc", "nTie", "TCI", 340, 845, "td", { nhan: "p" }),
-  ct("QFB10", "mc", "TCII", "nT10", 278, TU.tren, "td", { ngang: true, nhan: "tr" }),
-  ct("QFB8", "mc", "nT10", "TCIII", 222, TU.tren, "td", { ngang: true, nhan: "d" }),
-  ct("QFB9", "mc", "TCI", "nT9", 278, TU.duoi, "td", { ngang: true, nhan: "tr" }),
-  ct("QFB7", "mc", "nT9", "TCIII", 222, TU.duoi, "td", { ngang: true, nhan: "tr" }),
-  ct("QFB3", "mc", "TCIII", "DIESEL", 152, 790, "td", { ngang: true, nhan: "tr" }),
-  ct("QFB4", "mc", "TCIII", "nBFTl", 160, 840, "td", { ngang: true, nhan: "d" }),
-  ct("BFT01", "mba", "nBFTl", "nBFTh", 135, 840, "td", { ngang: true, nho: true }),
-  ct("485", "mc", "nBFTh", "DZ470", 100, 840, "td", { ngang: true, nhan: "d" }),
-  ...TU_TU.flatMap((x, i) => [
-    ct(`II-${TEN_TU[i]}`, "mc", "TCII", `P_${TEN_TU[i]}`, x, 765, "td", { nho: true, nhan: "p" }),
-    ct(`I-${TEN_TU[i]}`, "mc", "TCI", `P_${TEN_TU[i]}`, x, 858, "td", { nho: true, nhan: "p" }),
+  ct("QFB10", "mc", "TCII", "nT10", 465, 620, "td", { nhan: "t" }),
+  ct("QFB8", "mc", "nT10", "TCIII", 465, 590, "td", { nhan: "t" }),
+  ct("QFB9", "mc", "TCI", "nT9", 535, 620, "td"),
+  ct("QFB7", "mc", "nT9", "TCIII", 535, 590, "td"),
+  ct("QFB6", "mc", "TCII", "nTie", 475, 665, "td", { nhan: "d" }),
+  ct("QFB5", "mc", "nTie", "TCI", 525, 665, "td", { nhan: "d" }),
+  ct("QFB3", "mc", "TCIII", "DIESEL", 475, 540, "td", { nhan: "t" }),
+  ct("QFB4", "mc", "TCIII", "nBFTl", 525, 540, "td"),
+  ct("BFT01", "mba", "nBFTl", "nBFTh", 525, 512, "td", { nho: true }),
+  ct("485", "mc", "nBFTh", "DZ470", 525, 470, "td"),
+  ...TU_TU.flatMap((_, k) => [
+    ct(`II-${TEN_TU[k]}`, "mc", "TCII", `P_${TEN_TU[k]}`, RANH_II(k), 660, "td", { nho: true, anNhan: true }),
+    ct(`I-${TEN_TU[k]}`, "mc", "TCI", `P_${TEN_TU[k]}`, RANH_I(k), 660, "td", { nho: true, anNhan: true }),
   ]),
 ]
 export const TB_THEO_ID = new Map(THIET_BI.map((t) => [t.id, t]))
