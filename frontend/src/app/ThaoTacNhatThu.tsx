@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 import { useLienDong } from "./lienDongData"
 import {
   DAY, DOAN_BAO, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
-  capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, trangThaiDau,
+  capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, trangThaiDau, TEN_TT_MAY,
   type KetQuaLD, type TB, type TT, type TinhHuong, type TrangThai,
 } from "./nhatThuDN4"
 
@@ -86,7 +86,7 @@ export function ThaoTacNhatThu() {
     // máy cắt đầu cực: hòa đồng bộ
     const h = id === "901" ? "H1" : id === "902" ? "H2" : null
     if (kq.dat && h && tt === "dong") {
-      if (s.may[h] === "dung") kq = { dat: false, loi: [`${h} đang dừng`], vuong: [] }
+      if (s.may[h] === "dung" || s.may[h] === "suaChua") kq = { dat: false, loi: [`${h} ${s.may[h] === "dung" ? "đang dừng" : "đang sửa chữa"}`], vuong: [] }
       else if (!conLuoi(s, h)) kq = { dat: false, loi: ["Không có điện lưới để hòa"], vuong: [] }
     }
     setKetQua(kq)
@@ -110,9 +110,9 @@ export function ThaoTacNhatThu() {
     hen.current.push(x)
   }
 
-  function lamMay(h: "H1" | "H2", viec: "khongTai" | "dung") {
+  function lamMay(h: "H1" | "H2", viec: "khongTai" | "dung" | "suaChua") {
     setS((x) => ({ ...x, may: { ...x.may, [h]: viec } }))
-    ghi({ tb: h, viec: viec === "khongTai" ? "Lên không tải" : "Dừng máy", kq: "Thực hiện" })
+    ghi({ tb: h, viec: viec === "khongTai" ? "Lên không tải" : viec === "dung" ? "Dừng máy" : "Đưa vào sửa chữa", kq: "Thực hiện" })
   }
   function lamDiesel(viec: "khoiDong" | "dung") {
     ghi({ tb: "Diesel", viec: viec === "khoiDong" ? "Khởi động" : "Dừng", kq: "Thực hiện" })
@@ -173,8 +173,8 @@ export function ThaoTacNhatThu() {
           {/* tổ máy */}
           <NhanSo x={142} y={445} ten="T2" />
           <NhanSo x={902} y={445} ten="T1" />
-          <MayPhat x={120} y={810} h="H2" s={s} mau={mauNut("nH2")} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
-          <MayPhat x={880} y={810} h="H1" s={s} mau={mauNut("nH1")} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
+          <MayPhat x={120} y={810} h="H2" s={s} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
+          <MayPhat x={880} y={810} h="H1" s={s} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
           {/* tự dùng */}
           <NhanSo x={312} y={632} ten="TC II" />
           <NhanSo x={600} y={632} ten="TC I" />
@@ -200,8 +200,8 @@ export function ThaoTacNhatThu() {
             const n = `f${ma}l`
             return (
               <g key={ma}>
-                <rect x={x - 58} y={Y22 + 180} width={116} height={32} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
-                <text x={x} y={Y22 + 200} textAnchor="middle" fontSize={12} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{tai}</text>
+                <rect x={x - 55} y={Y22 + 180} width={110} height={32} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
+                <text x={x} y={Y22 + 200} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{tai}</text>
               </g>
             )
           })}
@@ -315,15 +315,17 @@ function NhanSo({ x, y, ten }: { x: number; y: number; ten: string }) {
   return <text x={x} y={y} fontSize={12.5} fontWeight={600} fill={MAU.chu}>{ten}</text>
 }
 
-function MayPhat({ x, y, h, s, mau, onClick }: { x: number; y: number; h: "H1" | "H2"; s: TrangThai; mau: string; onClick: () => void }) {
+// màu máy phát theo trạng thái: chạy máy (không tải, đang phát) đỏ, dừng dự phòng xanh lá, sửa chữa trắng
+function MayPhat({ x, y, h, s, onClick }: { x: number; y: number; h: "H1" | "H2"; s: TrangThai; onClick: () => void }) {
   const tt = s.may[h]
-  const ten = tt === "phat" ? "Đang phát" : tt === "khongTai" ? "Không tải" : "Dừng"
+  const ten = TEN_TT_MAY[tt]
+  const mau = tt === "dung" ? MAU.mo : tt === "suaChua" ? "#f8fafc" : MAU.dong
   return (
     <g className="cursor-pointer" onClick={onClick}>
       <title>{`${h} – ${ten}`}</title>
       <circle cx={x} cy={y} r={24} fill={MAU.nen} stroke={mau} strokeWidth={2.5} />
       <path d={`M${x - 12} ${y} q6 -10 12 0 t12 0`} fill="none" stroke={mau} strokeWidth={2.2} />
-      <text x={x} y={y + 42} textAnchor="middle" fontSize={15} fontWeight={600} fill={MAU.chu}>{h} <tspan fontSize={12} fontWeight={400} fill={tt === "phat" ? MAU.dong : tt === "khongTai" ? MAU.canhBao : MAU.chuPhu}>{ten}</tspan></text>
+      <text x={x} y={y + 42} textAnchor="middle" fontSize={15} fontWeight={600} fill={MAU.chu}>{h}</text>
     </g>
   )
 }
@@ -466,18 +468,20 @@ function KhungTB({ id, tt, chay, haiCach, cach, setCach, ketQua, onLam }: {
   )
 }
 
-function KhungMay({ h, s, onLam }: { h: "H1" | "H2"; s: TrangThai; onLam: (v: "khongTai" | "dung") => void }) {
+function KhungMay({ h, s, onLam }: { h: "H1" | "H2"; s: TrangThai; onLam: (v: "khongTai" | "dung" | "suaChua") => void }) {
   const tt = s.may[h], mc = h === "H1" ? "901" : "902"
   const mcDong = s.tb[mc] === "dong"
   return (
     <div className="space-y-2">
       <div className="pr-6 text-[15px] font-semibold">Tổ máy {h}</div>
-      <div>Trạng thái: <b className="font-semibold">{tt === "phat" ? "Đang phát" : tt === "khongTai" ? "Không tải" : "Dừng"}</b></div>
+      <div>Trạng thái: <b className="font-semibold">{TEN_TT_MAY[tt]}</b></div>
       <div className="flex gap-2">
         <button type="button" disabled={tt !== "dung"} onClick={() => onLam("khongTai")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Lên không tải</button>
         <button type="button" disabled={tt !== "khongTai" || mcDong} onClick={() => onLam("dung")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Dừng máy</button>
       </div>
+      <button type="button" disabled={tt !== "dung"} onClick={() => onLam("suaChua")} className="w-full rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Đưa vào sửa chữa</button>
       {tt === "phat" && <div style={{ color: MAU.chuPhu }}>Mở MC {mc} trước khi dừng máy.</div>}
+      {tt === "suaChua" && <div style={{ color: MAU.chuPhu }}>Bấm Làm lại hoặc chọn tình huống khác để kết thúc sửa chữa.</div>}
       {tt === "khongTai" && <div style={{ color: MAU.chuPhu }}>Đóng MC {mc} để hòa lưới.</div>}
       <a href="#kich-tu" className="block underline" style={{ color: MAU.cap["500"] }}>Mở trang Hệ thống kích từ</a>
     </div>

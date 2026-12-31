@@ -45,7 +45,7 @@ export const NHANH22 = [
   { x: 1030, ma: "488", fco: "FCO-T488", mba: "T488", tai: "Xưởng cửa – CSBL", nut: "n22c" },
   { x: 1150, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22c" },
   { x: 1350, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22a" },
-  { x: 1465, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
+  { x: 1480, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
 ] as const
 export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
 export const TU_TU = [285, 359, 433, 507, 581, 655, 729, 803] // tâm 8 tủ
@@ -218,7 +218,8 @@ export function tenDayDu(id: string) {
 }
 
 // ---------- trạng thái ----------
-export type TTMay = "dung" | "khongTai" | "phat"
+export type TTMay = "dung" | "khongTai" | "phat" | "suaChua"
+export const TEN_TT_MAY: Record<TTMay, string> = { phat: "Đang phát", khongTai: "Không tải", dung: "Dừng dự phòng", suaChua: "Sửa chữa" }
 export type TTDiesel = "dung" | "khoiDong" | "chay"
 export type TrangThai = {
   tb: Record<string, TT>
@@ -240,7 +241,7 @@ export function trangThaiDau(th: TinhHuong): TrangThai {
   const s: TrangThai = { tb, may: { H1: "phat", H2: "phat" }, p: { H1: 170, H2: 170 }, diesel: "dung", luoi22: true }
   if (th === "h2Dung") { tb["902"] = "mo"; s.may.H2 = "dung" }
   if (th === "t1SuaChua") {
-    s.may.H1 = "dung"
+    s.may.H1 = "suaChua"
     for (const id of ["901", "901-3", "231-3", "941-3", "QFB1"]) tb[id] = "mo"
     for (const id of ["231-38", "901-38", "QFB6", "QFB5"]) tb[id] = "dong"
   }
@@ -254,8 +255,8 @@ const CANH = THIET_BI.filter((t) => t.b)
 export function lanDien(s: TrangThai, chiLuoi = false): Set<string> {
   const co = new Set<string>(["DKC21", "DKC22"])
   if (!chiLuoi) {
-    if (s.may.H1 !== "dung") co.add("nH1")
-    if (s.may.H2 !== "dung") co.add("nH2")
+    if (s.may.H1 === "phat" || s.may.H1 === "khongTai") co.add("nH1")
+    if (s.may.H2 === "phat" || s.may.H2 === "khongTai") co.add("nH2")
     if (s.diesel === "chay") co.add("DIESEL")
     if (s.luoi22) co.add("L22")
   }
