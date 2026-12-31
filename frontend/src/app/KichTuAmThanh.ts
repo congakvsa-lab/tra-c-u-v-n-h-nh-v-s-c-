@@ -23,9 +23,9 @@ export function doOn(s: Pick<TrangThaiKT, "toc" | "mc901" | "p" | "lenh">) {
   return s.toc < 99.5 ? 1 - 0.65 * s.toc / 100 : 0.35
 }
 
-// tốc độ định mức giả định 375 vòng/phút (6,25 Hz), bánh xe công tác 13 cánh → tần số cánh khoảng 81 Hz;
-// tiếng máy chủ yếu nằm ở các bậc 2–5 của tần số cánh (160–400 Hz) để loa laptop, loa máy chiếu phát được
-const F_QUAY = 6.25, SO_CANH = 13
+// tốc độ định mức 250 vòng/phút (người dùng cho 31/12/2026) → 4,17 Hz; số cánh bánh xe công tác chưa có, tạm 13
+// → tần số cánh khoảng 54 Hz; tiếng máy chủ yếu ở các bậc 3–8 (160–450 Hz) để loa laptop, loa máy chiếu phát được
+const F_QUAY = 250 / 60, SO_CANH = 13
 
 export class AmThanh {
   private ctx: AudioContext
