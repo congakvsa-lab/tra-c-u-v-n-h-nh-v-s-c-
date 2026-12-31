@@ -28,7 +28,7 @@ export function ThaoTacNhatThu() {
   const [vuong, setVuong] = useState<string[]>([])
   const [chon, setChon] = useState<Chon | null>(null)
   const [cach, setCach] = useState<"xa" | "tai">("xa")
-  const [ketQua, setKetQua] = useState<KetQuaLD | null>(null)
+  const [ketQua, setKetQua] = useState<{ id: string; tt: TT; kq: KetQuaLD } | null>(null)
   const [nhatKy, setNhatKy] = useState<Dong[]>([])
   const [canhBao, setCanhBao] = useState<{ t: number; ndung: string }[]>([])
   const [batDau, setBatDau] = useState(() => Date.now())
@@ -89,7 +89,7 @@ export function ThaoTacNhatThu() {
       if (s.may[h] === "dung" || s.may[h] === "suaChua") kq = { dat: false, loi: [`${h} ${s.may[h] === "dung" ? "đang dừng" : "đang sửa chữa"}`], vuong: [] }
       else if (!conLuoi(s, h)) kq = { dat: false, loi: ["Không có điện lưới để hòa"], vuong: [] }
     }
-    setKetQua(kq)
+    setKetQua({ id, tt, kq })
     if (!kq.dat) {
       setVuong(kq.vuong)
       const x = window.setTimeout(() => setVuong([]), 5000); hen.current.push(x)
@@ -143,6 +143,12 @@ export function ThaoTacNhatThu() {
           <PopoverTrigger asChild><NutToi><Info className="size-4" />Chú giải</NutToi></PopoverTrigger>
           <PopoverContent className="w-80 border-[#2b3746] bg-[#1a232e] text-[#e9e4d8]"><ChuGiai /></PopoverContent>
         </Popover>
+        <div className="flex overflow-hidden rounded-md border" style={{ borderColor: MAU.vien }} title="Cách thao tác (chỉ có tác dụng với thiết bị mà bảng liên động phân biệt từ xa / tại chỗ)">
+          {(["xa", "tai"] as const).map((c) => (
+            <button key={c} type="button" onClick={() => setCach(c)} className="px-2.5 py-1"
+              style={{ background: cach === c ? "#2f3d4f" : MAU.khung, color: cach === c ? MAU.chu : MAU.chuPhu, fontWeight: cach === c ? 600 : 400 }}>{c === "xa" ? "Từ xa" : "Tại chỗ"}</button>
+          ))}
+        </div>
         <NutToi onClick={phongTo} title={toan ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình"}>{toan ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}</NutToi>
         {loiLD && <span className="text-[13px]" style={{ color: MAU.canhBao }}>Chưa tải được bảng liên động: {loiLD}</span>}
         {!ld && !loiLD && <span className="text-[13px]" style={{ color: MAU.chuPhu }}>Đang tải bảng liên động…</span>}
@@ -150,10 +156,13 @@ export function ThaoTacNhatThu() {
         <span className="rounded-md border px-2.5 py-0.5 font-mono tabular-nums" style={{ borderColor: MAU.vien, background: MAU.khung }}>{dinhGio(giay)}</span>
       </div>
 
+      {/* dải trạng thái thao tác: không che sơ đồ */}
+      <DaiThaoTac chon={chon} s={s} ketQua={ketQua} dangChay={dangChay} onDong={() => setChon(null)} onMay={lamMay} onDiesel={lamDiesel} />
+
       {/* sơ đồ */}
       <div className={cn("relative", toan && "min-h-0 flex-1")}>
         <svg viewBox={`0 0 ${KHUNG_W} ${KHUNG_H}`} className={cn("block w-full select-none", toan && "h-full")} preserveAspectRatio="xMidYMid meet" style={{ fontFamily: "Roboto, sans-serif" }}>
-          <style>{`.nhap{animation:nt-nhap .5s steps(2,start) infinite}@keyframes nt-nhap{to{visibility:hidden}}`}</style>
+          <style>{`.nhap{animation:nt-nhap .5s steps(2,start) infinite}@keyframes nt-nhap{to{visibility:hidden}}.nt-tb:hover .nt-vung{stroke:#e9e4d8;stroke-opacity:.5}`}</style>
           {/* khung các vùng */}
           <KhungVung x={20} y={14} w={1010} h={340} ten="" />
           <text x={142} y={346} fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
@@ -219,19 +228,9 @@ export function ThaoTacNhatThu() {
           {THIET_BI.map((t) => (
             <KyHieu key={t.id} t={t} tt={s.tb[t.id]} chay={dangChay[t.id] != null} vuong={vuong.includes(t.id)} chon={chon?.loai === "tb" && chon.id === t.id}
               mauA={mauNut(t.a)} mauB={t.b ? mauNut(t.b) : MAU.matDien} datNut={dat.has(t.a)}
-              onClick={t.loai === "mba" ? undefined : () => { setChon({ loai: "tb", id: t.id }); setKetQua(null); setCach("xa") }} />
+              onClick={t.loai === "mba" ? undefined : () => { setChon(null); if (dangChay[t.id]) return; thaoTac(t.id, s.tb[t.id] === "dong" ? "mo" : "dong") }} />
           ))}
         </svg>
-        {chon && (
-          <KhungNho chon={chon} s={s} onDong={() => { setChon(null); setKetQua(null) }}>
-            {chon.loai === "tb" && (
-              <KhungTB id={chon.id} tt={s.tb[chon.id]} chay={dangChay[chon.id]} haiCach={coHaiCach(rows, chon.id)} cach={cach} setCach={setCach}
-                ketQua={ketQua} onLam={(tt) => thaoTac(chon.id, tt)} />
-            )}
-            {chon.loai === "may" && <KhungMay h={chon.h} s={s} onLam={(v) => lamMay(chon.h, v)} />}
-            {chon.loai === "diesel" && <KhungDiesel s={s} onLam={lamDiesel} />}
-          </KhungNho>
-        )}
       </div>
 
       {/* nhật ký | cảnh báo */}
@@ -388,11 +387,11 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
     d: { x, y: y + (t.loai === "dtd" && t.nhanh === "d" ? 40 : 22), a: "middle" as const },
   }[ben]
   return (
-    <g className={onClick ? "cursor-pointer" : undefined} onClick={onClick}>
-      <title>{ten}</title>
+    <g className={onClick ? "nt-tb cursor-pointer" : undefined} onClick={onClick}>
+      <title>{`${ten} – bấm để ${tt === "dong" ? "mở" : "đóng"}`}</title>
       {nhanh}
-      {/* vùng bấm rộng hơn ký hiệu */}
-      <rect x={x - 11} y={y - 11} width={22} height={22} fill="transparent" />
+      {/* vùng bấm rộng hơn ký hiệu; rê chuột thì hiện viền mờ */}
+      <rect className="nt-vung" x={x - 11} y={y - 11} width={22} height={22} rx={3} fill="transparent" stroke="none" strokeWidth={1} />
       {t.loai === "fco"
         ? (
           // cầu chì tự rơi: đóng = thân nằm dọc theo dây (tô đỏ), mở = thân rơi nghiêng (viền xanh)
@@ -418,89 +417,48 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
   )
 }
 
-/** Khung nhỏ cạnh thiết bị (đặt theo tọa độ sơ đồ, quy ra phần trăm) */
-function KhungNho({ chon, s, onDong, children }: { chon: Chon; s: TrangThai; onDong: () => void; children: React.ReactNode }) {
-  void s
-  const [x, y] = chon.loai === "tb" ? [TB_THEO_ID.get(chon.id)!.x, TB_THEO_ID.get(chon.id)!.y] : chon.loai === "may" ? [chon.h === "H1" ? 880 : 120, 810] : [475, 488]
-  const phai = x < KHUNG_W * 0.62
-  const duoi = y < KHUNG_H * 0.55
-  return (
-    <div className="absolute z-10 w-64 rounded-lg border p-3 text-[13px] shadow-xl"
-      style={{
-        borderColor: MAU.vien, background: "#202b38", color: MAU.chu,
-        left: phai ? `calc(${(x / KHUNG_W) * 100}% + 18px)` : undefined, right: phai ? undefined : `calc(${100 - (x / KHUNG_W) * 100}% + 18px)`,
-        top: duoi ? `${(y / KHUNG_H) * 100}%` : undefined, bottom: duoi ? undefined : `${100 - (y / KHUNG_H) * 100}%`,
-      }}>
-      <button type="button" onClick={onDong} aria-label="Đóng khung" className="absolute right-2 top-2 rounded p-0.5 hover:bg-white/10"><X className="size-4" /></button>
-      {children}
-    </div>
-  )
-}
-
-function KhungTB({ id, tt, chay, haiCach, cach, setCach, ketQua, onLam }: {
-  id: string; tt: TT; chay: TT | undefined; haiCach: boolean; cach: "xa" | "tai"; setCach: (c: "xa" | "tai") => void; ketQua: KetQuaLD | null; onLam: (tt: TT) => void
+/** Dải mảnh dưới thanh công cụ: kết quả thao tác gần nhất, hoặc nút của tổ máy / diesel đang chọn */
+function DaiThaoTac({ chon, s, ketQua, dangChay, onDong, onMay, onDiesel }: {
+  chon: Chon | null; s: TrangThai; ketQua: { id: string; tt: TT; kq: KetQuaLD } | null; dangChay: Record<string, TT>
+  onDong: () => void; onMay: (h: "H1" | "H2", v: "khongTai" | "dung" | "suaChua") => void; onDiesel: (v: "khoiDong" | "dung") => void
 }) {
-  const ttMoi: TT = tt === "dong" ? "mo" : "dong"
-  return (
-    <div className="space-y-2">
-      <div className="pr-6 text-[15px] font-semibold">{tenDayDu(id)}</div>
-      <div>Trạng thái: <b className="font-semibold" style={{ color: tt === "dong" ? MAU.dong : MAU.mo }}>{tt === "dong" ? "Đóng" : "Mở"}</b>
-        {chay && <span style={{ color: MAU.canhBao }}> · đang {chay === "dong" ? "đóng" : "mở"}…</span>}</div>
-      {haiCach && (
-        <div className="flex gap-1">
-          {(["xa", "tai"] as const).map((c) => (
-            <button key={c} type="button" onClick={() => setCach(c)} className="rounded-md border px-2 py-0.5"
-              style={{ borderColor: cach === c ? MAU.chu : MAU.vien, background: cach === c ? "#2f3d4f" : "transparent" }}>{c === "xa" ? "Từ xa" : "Tại chỗ"}</button>
-          ))}
-        </div>
-      )}
-      <div className="flex gap-2">
-        {(["dong", "mo"] as const).map((v) => (
-          <button key={v} type="button" disabled={v !== ttMoi || !!chay} onClick={() => onLam(v)}
-            className="flex-1 rounded-md px-3 py-1.5 font-semibold text-white disabled:opacity-30"
-            style={{ background: v === "dong" ? "#b91c1c" : "#15803d" }}>{v === "dong" ? "Đóng" : "Mở"}</button>
-        ))}
-      </div>
-      {ketQua && !ketQua.dat && (
-        <div className="rounded-md border p-2" style={{ borderColor: MAU.dong, background: "#3a1d22" }}>
-          <div className="font-semibold" style={{ color: "#fca5a5" }}>Bị chặn – điều kiện chưa thỏa:</div>
-          <ul className="mt-1 list-disc pl-4">{ketQua.loi.map((l) => <li key={l}>{l}</li>)}</ul>
-        </div>
-      )}
-      {ketQua?.dat && <div style={{ color: MAU.mo }}>Đạt liên động.</div>}
-    </div>
+  const nut = (ten: string, bat: boolean, lam: () => void) => (
+    <button type="button" disabled={!bat} onClick={lam} className="rounded border px-2 py-0.5 hover:bg-white/5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>{ten}</button>
   )
-}
-
-function KhungMay({ h, s, onLam }: { h: "H1" | "H2"; s: TrangThai; onLam: (v: "khongTai" | "dung" | "suaChua") => void }) {
-  const tt = s.may[h], mc = h === "H1" ? "901" : "902"
-  const mcDong = s.tb[mc] === "dong"
+  let noiDung: React.ReactNode
+  if (chon?.loai === "may") {
+    const h = chon.h, tt = s.may[h], mc = h === "H1" ? "901" : "902"
+    noiDung = <>
+      <b className="font-semibold">Tổ máy {h}</b>
+      <span style={{ color: tt === "dung" ? MAU.mo : tt === "suaChua" ? "#f8fafc" : MAU.dong }}>{TEN_TT_MAY[tt]}</span>
+      <span className="mx-1 h-4 w-px" style={{ background: MAU.vien }} />
+      {nut("Lên không tải", tt === "dung", () => onMay(h, "khongTai"))}
+      {nut("Dừng máy", tt === "khongTai" && s.tb[mc] !== "dong", () => onMay(h, "dung"))}
+      {nut("Đưa vào sửa chữa", tt === "dung", () => onMay(h, "suaChua"))}
+      <span style={{ color: MAU.chuPhu }}>{tt === "phat" ? `Mở MC ${mc} thì tổ máy dừng.` : tt === "khongTai" ? `Đóng MC ${mc} để hòa lưới.` : tt === "suaChua" ? "Làm lại hoặc chọn tình huống khác để kết thúc sửa chữa." : ""}</span>
+      <a href="#kich-tu" className="underline" style={{ color: MAU.cap["500"] }}>Trang Hệ thống kích từ</a>
+    </>
+  } else if (chon?.loai === "diesel") {
+    noiDung = <>
+      <b className="font-semibold">Máy phát diesel</b>
+      <span style={{ color: s.diesel === "dung" ? MAU.mo : MAU.dong }}>{s.diesel === "chay" ? "Đang chạy" : s.diesel === "khoiDong" ? "Đang khởi động…" : "Dừng"}</span>
+      <span className="mx-1 h-4 w-px" style={{ background: MAU.vien }} />
+      {nut("Khởi động", s.diesel === "dung", () => onDiesel("khoiDong"))}
+      {nut("Dừng", s.diesel !== "dung", () => onDiesel("dung"))}
+    </>
+  } else if (ketQua) {
+    const ten = `${tenDayDu(ketQua.id)} – ${ketQua.tt === "dong" ? "Đóng" : "Mở"}`
+    const chay = dangChay[ketQua.id]
+    noiDung = ketQua.kq.dat
+      ? <><span style={{ color: MAU.mo }}>✓</span><b className="font-semibold">{ten}</b><span style={{ color: chay ? MAU.canhBao : MAU.mo }}>{chay ? "đang thao tác…" : "Thực hiện"}</span></>
+      : <><span style={{ color: MAU.dong }}>✕</span><b className="font-semibold">{ten}</b><span style={{ color: MAU.dong }}>Bị chặn:</span><span>{ketQua.kq.loi.join("; ")}</span></>
+  } else {
+    noiDung = <span style={{ color: MAU.chuPhu }}>Bấm vào thiết bị để đổi trạng thái: đang đóng thì mở, đang mở thì đóng. Bấm máy phát hoặc diesel để khởi động, dừng.</span>
+  }
   return (
-    <div className="space-y-2">
-      <div className="pr-6 text-[15px] font-semibold">Tổ máy {h}</div>
-      <div>Trạng thái: <b className="font-semibold">{TEN_TT_MAY[tt]}</b></div>
-      <div className="flex gap-2">
-        <button type="button" disabled={tt !== "dung"} onClick={() => onLam("khongTai")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Lên không tải</button>
-        <button type="button" disabled={tt !== "khongTai" || mcDong} onClick={() => onLam("dung")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Dừng máy</button>
-      </div>
-      <button type="button" disabled={tt !== "dung"} onClick={() => onLam("suaChua")} className="w-full rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Đưa vào sửa chữa</button>
-      {tt === "phat" && <div style={{ color: MAU.chuPhu }}>Mở MC {mc} thì tổ máy dừng.</div>}
-      {tt === "suaChua" && <div style={{ color: MAU.chuPhu }}>Bấm Làm lại hoặc chọn tình huống khác để kết thúc sửa chữa.</div>}
-      {tt === "khongTai" && <div style={{ color: MAU.chuPhu }}>Đóng MC {mc} để hòa lưới.</div>}
-      <a href="#kich-tu" className="block underline" style={{ color: MAU.cap["500"] }}>Mở trang Hệ thống kích từ</a>
-    </div>
-  )
-}
-
-function KhungDiesel({ s, onLam }: { s: TrangThai; onLam: (v: "khoiDong" | "dung") => void }) {
-  return (
-    <div className="space-y-2">
-      <div className="pr-6 text-[15px] font-semibold">Máy phát diesel</div>
-      <div>Trạng thái: <b className="font-semibold">{s.diesel === "chay" ? "Đang chạy" : s.diesel === "khoiDong" ? "Đang khởi động…" : "Dừng"}</b></div>
-      <div className="flex gap-2">
-        <button type="button" disabled={s.diesel !== "dung"} onClick={() => onLam("khoiDong")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Khởi động</button>
-        <button type="button" disabled={s.diesel === "dung"} onClick={() => onLam("dung")} className="flex-1 rounded-md border px-2 py-1.5 disabled:opacity-30" style={{ borderColor: MAU.vien }}>Dừng</button>
-      </div>
+    <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 rounded-md border px-3 py-1 text-[13px]" style={{ borderColor: MAU.vien, background: MAU.khung }}>
+      {noiDung}
+      {chon && <button type="button" onClick={onDong} aria-label="Đóng" className="ml-auto rounded p-0.5 hover:bg-white/10"><X className="size-3.5" /></button>}
     </div>
   )
 }
