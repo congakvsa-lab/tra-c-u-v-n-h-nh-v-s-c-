@@ -14,11 +14,11 @@ export function docCaiAm(): CaiAm {
 export function luuCaiAm(c: CaiAm) { try { localStorage.setItem(KHOA, JSON.stringify(c)) } catch { /* không lưu được thì thôi */ } }
 
 /** độ ồn tiếng nước, rung (0..1) theo thực tế (người dùng chốt 31/12/2026):
- *  khởi động lớn, gần 100 % tốc độ êm dần; phát 0–90 MW lớn, từ 100 MW êm dần, 160–170 MW êm hẳn; dừng máy nhỏ dần */
+ *  khởi động lớn, gần 100 % tốc độ êm dần; phát 0–90 MW như lúc không tải, trên 90 MW êm dần, 160–170 MW êm hẳn; dừng máy nhỏ dần */
 export function doOn(s: Pick<TrangThaiKT, "toc" | "mc901" | "p" | "lenh">) {
   if (s.toc < 0.5) return 0
-  // đã hòa: 0–90 MW lớn; 100 MW êm dần, tới 160 MW thì êm hẳn (người dùng chốt), giữ êm tới 170 MW
-  if (s.mc901) return s.p <= 90 ? 1 : s.p < 100 ? 1 - 0.15 * (s.p - 90) / 10 : Math.max(0.22, 0.85 - 0.63 * (s.p - 100) / 60)
+  // đã hòa (người dùng chốt 31/12/2026): 0–90 MW tiếng như lúc 100 % tốc độ không tải; trên 90 MW êm dần, 160–170 MW êm hẳn
+  if (s.mc901) return s.p <= 90 ? 0.35 : Math.max(0.22, 0.35 - 0.13 * (s.p - 90) / 70)
   if (s.toc > 100.5) return 0.8 // tốc độ vọt sau khi cắt 901
   if (s.lenh === "dung") return 0.25 * Math.min(1, s.toc / 100)
   return s.toc < 99.5 ? 1 - 0.65 * s.toc / 100 : 0.35
@@ -79,8 +79,8 @@ export class AmThanh {
     { const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = 25
       const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 150; f.Q.value = 1.5
       const g = ctx.createGain(); g.gain.value = 0.5; o.connect(f); f.connect(g); g.connect(this.gPhu); o.start()
-      const fv = ctx.createBiquadFilter(); fv.type = "bandpass"; fv.frequency.value = 2200; fv.Q.value = 1
-      const gv = ctx.createGain(); gv.gain.value = 0.25; lap(this.nhieu, 1.1).connect(fv); fv.connect(gv); gv.connect(this.gPhu) }
+      const fv = ctx.createBiquadFilter(); fv.type = "bandpass"; fv.frequency.value = 1100; fv.Q.value = 1.2
+      const gv = ctx.createGain(); gv.gain.value = 0.08; lap(this.nhieu, 1.1).connect(fv); fv.connect(gv); gv.connect(this.gPhu) }
     // rền rotor / stator khi có kích từ: 100 Hz và các bậc 2, 3, 6 (nghe được trên loa nhỏ)
     this.gDien = ctx.createGain(); this.gDien.gain.value = 0; this.gDien.connect(this.gMay)
     for (const [f, a] of [[100, 0.6], [200, 1], [300, 0.7], [600, 0.25]] as const) {
@@ -129,11 +129,11 @@ export class AmThanh {
     const coKT = s.excOn && s.u > 5
     this.gDien.gain.setTargetAtTime(coKT ? 0.05 * Math.min(1, s.u / 100) * (0.6 + 0.4 * Math.min(1, s.p / 170)) : 0, t, k)
     // xâm thực ở tải thấp và lúc khởi động: tiếng lách tách ngẫu nhiên, thưa dày theo độ ồn
-    if (this.mayBat && quay > 0.3 && on > 0.5) {
-      const nhip = 14 * (on - 0.5) * 2 // lần / s
+    if (this.mayBat && quay > 0.3 && on > 0.6) {
+      const nhip = 5 * (on - 0.6) / 0.4 // lần / s, chỉ lúc mới khởi động, thưa
       while (this.tLach < t) {
         this.tLach = Math.max(this.tLach, t) + (-Math.log(1 - Math.random()) / nhip)
-        if (this.tLach < t + 0.2) this.lach(this.tLach, 0.12 + 0.25 * Math.random() * on)
+        if (this.tLach < t + 0.2) this.lach(this.tLach, 0.05 + 0.08 * Math.random() * on)
       }
     } else this.tLach = t
   }
@@ -141,7 +141,7 @@ export class AmThanh {
   private lach(t: number, a: number) {
     const ctx = this.ctx
     const x = ctx.createBufferSource(); x.buffer = this.nhieu; x.playbackRate.value = 0.6 + Math.random() * 0.8
-    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 2
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 500 + Math.random() * 700; f.Q.value = 1.5
     const g = ctx.createGain(); g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.03)
     x.connect(f); f.connect(g); g.connect(this.gMay); x.start(t, Math.random()); x.stop(t + 0.04)
   }
