@@ -20,8 +20,8 @@ export type Day = { d: string; nut: string; day?: number }
 export type Cap = "500" | "220" | "22" | "15" | "04"
 export const MAU = {
   nen: "#131a23", khung: "#1a232e", vien: "#2b3746", chu: "#e9e4d8", chuPhu: "#9aa5b4",
-  dong: "#ef4444", mo: "#22c55e", matDien: "#5b6573", dat: "#fb923c", canhBao: "#fbbf24",
-  cap: { "500": "#7dd3fc", "220": "#a78bfa", "22": "#2dd4bf", "15": "#e879f9", "04": "#c9a96e" } as Record<Cap, string>,
+  dong: "#ef4444", mo: "#22c55e", matDien: "#5b6573", dayMat: "#4f5866", dat: "#fb923c", canhBao: "#fbbf24",
+  cap: { "500": "#7dd3fc", "220": "#3b82f6", "22": "#2dd4bf", "15": "#ec4899", "04": "#c9a96e" } as Record<Cap, string>,
 }
 
 export function capCua(nut: string): Cap {
