@@ -26,8 +26,8 @@ export function XuLySuCo({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <div className="text-[13.5px] font-semibold text-(--chu)">{TEN_SU_KIEN[sc.loai]}</div>
-          <div className="font-mono text-[12px] text-red-700">
-            {MA[sc.loai]}{sc.t40 != null && <span className="text-(--chu-phu)"> · {sc.loai === "nm78" ? 78 : 40} cắt 901 sau {so1(sc.t40)} s</span>}
+          <div className={cn("font-mono text-[12px]", sc.khongCham ? "text-(--chu-phu)" : "text-red-700")}>
+            {sc.khongCham ? "Giữ đồng bộ – 901 vẫn đóng, bảo vệ 78 không tác động" : MA[sc.loai]}{sc.t40 != null && <span className="text-(--chu-phu)"> · {sc.loai === "nm78" ? 78 : 40} cắt 901 sau {so1(sc.t40)} s</span>}
           </div>
         </div>
         <span className={cn("h-5 shrink-0 rounded-full px-2 text-[11px] leading-5",
@@ -35,6 +35,11 @@ export function XuLySuCo({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
           {!sc.xong ? "Đang xử lý" : sc.khongCham ? "Giữ đồng bộ – không chấm" : nSai ? "Chưa đạt" : "Đạt"}
         </span>
       </div>
+      {sc.khongCham ? (
+        <div className="rounded-md border border-(--khung-vien) bg-(--khung-nen) px-2.5 py-2 text-[13px] text-(--chu-phu)">
+          Máy vẫn phát, không có bước nào phải làm. Muốn thấy trượt cực và bảo vệ 78 cắt 901 thì tăng P từ khoảng 155 MW trở lên rồi chạy lại sự cố.
+        </div>
+      ) : <>
       <ol className="space-y-1">
         {sc.buoc.map((b, i) => (
           <li key={b.k} className="flex items-start gap-2 text-[13px]">
@@ -60,6 +65,7 @@ export function XuLySuCo({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
           </Button>
         )}
       </div>
+      </>}
     </div>
   )
 }

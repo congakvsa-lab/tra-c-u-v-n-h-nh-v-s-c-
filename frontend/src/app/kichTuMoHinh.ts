@@ -85,7 +85,7 @@ export const TEN_SU_KIEN: Record<SuKien, string> = {
   xung: "Xung điện áp +5 %/100 ms", buoc: "Bước điện áp ±3 %", thoang: "Sự cố lưới thoáng qua",
   kenh1: "Hỏng kênh 1 (lỗi 120)", cau1: "Hỏng một cầu chỉnh lưu", cau2: "Hỏng nốt cầu thứ hai (lỗi 43)",
   apCao40: "Áp lưới vọt cao – bảo vệ 40 cắt 901", loi106: "Lỗi nặng kích từ (lỗi 106)",
-  nm78: "Ngắn mạch gần cắt chậm – bảo vệ 78 cắt 901",
+  nm78: "Ngắn mạch gần cắt chậm (lưới 0 %, 0,3 s)", // kết quả (78 cắt hay giữ đồng bộ) ghi riêng
 }
 /** sự cố của đợt 5 (GĐ35): học viên tự xử lý, thẻ Xử lý sự cố chấm từng bước */
 export const SK_SC: SuKien[] = ["kenh1", "cau1", "cau2", "apCao40", "loi106", "nm78"]
