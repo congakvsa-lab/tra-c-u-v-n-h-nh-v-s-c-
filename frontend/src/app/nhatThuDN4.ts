@@ -266,6 +266,8 @@ export function lanDien(s: TrangThai, chiLuoi = false): Set<string> {
     for (const t of CANH) {
       if (t.loai !== "mba" && s.tb[t.id] !== "dong") continue
       const a = co.has(t.a), b = co.has(t.b!)
+      // tủ tự dùng có bộ tự động chuyển đổi: chỉ nhận điện từ thanh cái, không cấp ngược sang thanh cái kia
+      if (!a && b && t.b!.startsWith("P_")) continue
       if (a !== b) { co.add(t.a); co.add(t.b!); them = true }
     }
   }
