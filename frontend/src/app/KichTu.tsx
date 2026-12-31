@@ -826,7 +826,7 @@ export function KichTu() {
       )}
       {/* thanh công cụ */}
       <div ref={thanhRef} className="flex flex-wrap items-center gap-1.5">
-        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lamLai(th) }} size="sm" className="w-72" aria-label="Tình huống">
+        <NativeSelect value={tinhHuong} onChange={(e) => { const th = e.target.value as TinhHuong; setTinhHuong(th); lam({ loai: "tinhHuong", th }) }} size="sm" className="w-72" aria-label="Tình huống">
           <NativeSelectOption value="bt">Tình huống: Bình thường</NativeSelectOption>
           <NativeSelectOption value="duYeu">Tình huống: Từ dư yếu</NativeSelectOption>
           <NativeSelectOption value="matDC">Tình huống: Từ dư yếu, mất nguồn DC</NativeSelectOption>

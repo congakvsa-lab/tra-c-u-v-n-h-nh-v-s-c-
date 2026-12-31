@@ -443,7 +443,7 @@ export type ThaoTac =
   | { loai: "avrAuto" } | { loai: "khoa"; ten: string }
   | { loai: "tangGiam"; huong: 1 | -1; noi: "Trung tâm" | "Tủ" }
   | { loai: "giu"; huong: 1 | -1 | 0 }
-  | { loai: "fcb" } | { loai: "q13" } | { loai: "q03" } | { loai: "cMoi" }
+  | { loai: "fcb" } | { loai: "q13" } | { loai: "q03" } | { loai: "cMoi" } | { loai: "tinhHuong"; th: TinhHuong }
   | { loai: "excOn" } | { loai: "excOff" } | { loai: "che"; auto: boolean }
   | { loai: "kenh"; phim: "EXC.CH.SELECT" | "EXC.CH.OFF" | "CHANNEL ON" | "OTH.CH.ON" }
   | { loai: "quyen"; local: boolean } | { loai: "cosCont"; on: boolean } | { loai: "release" }
@@ -843,6 +843,14 @@ export function thaoTac(s0: TrangThaiKT, tt: ThaoTac, ts: TriSoKT): TrangThaiKT 
     case "q13": {
       s.q13 = !s.q13; s.q13Tu = false
       ghi(s, TU, s.q13 ? "Đóng Q13 bằng tay – nguồn mồi từ một chiều (ắc quy)" : "Mở Q13 bằng tay")
+      break
+    }
+    case "tinhHuong": {
+      // đổi tình huống giữ nguyên tổ máy; chỉ có tác dụng ở lần kích từ tới (từ dư, nguồn mồi)
+      if (tt.th === s.tinhHuong) break
+      s.tinhHuong = tt.th
+      const TEN: Record<TinhHuong, string> = { bt: "Bình thường", duYeu: "Từ dư yếu", matDC: "Từ dư yếu, mất nguồn DC", mt: "Mồi từ thất bại" }
+      ghi(s, "Tự động", `Đổi tình huống: ${TEN[tt.th]} – áp dụng ở lần kích từ tới${s.excOn ? " (đang có kích từ: bấm NO VOLT để dập từ rồi NO LOAD lại để thử)" : ""}`)
       break
     }
     case "cMoi": {
