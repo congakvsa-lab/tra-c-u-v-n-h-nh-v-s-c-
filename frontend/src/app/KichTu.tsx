@@ -16,7 +16,7 @@ import { XuLySuCo } from "./KichTuSuCo"
 import { BoGioiHan, SuKien } from "./KichTuGioiHan"
 import { DaoDongP } from "./KichTuPss"
 import { TruotCuc } from "./KichTuTruot"
-import { AmThanh, docCaiAm, luuCaiAm, type CaiAm } from "./KichTuAmThanh"
+import { AmThanh, VONG_DM, docCaiAm, luuCaiAm, type CaiAm } from "./KichTuAmThanh"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
@@ -152,7 +152,7 @@ function MayTinhTrungTam({ s, d, lam, ts }: { s: TrangThaiKT; d: Den; lam: Lam; 
         </KhoiCon>
       )}
       <KhoiCon ten="GOVERNOR">
-        <OSo ten="Unit speed" gt={so(s.toc)} dv="%" />
+        <OSo ten="Unit speed" gt={`${so(s.toc)} % · ${so(s.toc * VONG_DM / 100, 0)}`} dv="v/ph" />
         <OSo ten="Guide vane open degree" gt={so(s.canh)} dv="%" />
         <PSettings pDat={s.pDat} p={s.pe} doi={(x) => lam({ loai: "pDat", huong: x > 0 ? 1 : -1 })} mo={s.mc901 && !s.tach} nhan={(mw) => lam({ loai: "pDatSo", mw })} />
       </KhoiCon>

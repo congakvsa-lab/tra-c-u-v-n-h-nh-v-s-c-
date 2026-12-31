@@ -26,7 +26,8 @@ export function doOn(s: Pick<TrangThaiKT, "toc" | "mc901" | "p" | "lenh">) {
 
 // tốc độ định mức 250 vòng/phút (người dùng cho 31/12/2026) → 4,17 Hz; số cánh bánh xe công tác chưa có, tạm 13
 // → tần số cánh khoảng 54 Hz; tiếng máy chủ yếu ở các bậc 3–8 (160–450 Hz) để loa laptop, loa máy chiếu phát được
-const F_QUAY = 250 / 60, SO_CANH = 13
+export const VONG_DM = 250 // vòng/phút ở 100 % (150 % = 375 vòng/phút)
+const F_QUAY = VONG_DM / 60, SO_CANH = 13
 
 export class AmThanh {
   private ctx: AudioContext
@@ -135,7 +136,7 @@ export class AmThanh {
     this.gNuoc.gain.setTargetAtTime(0.3 * Math.min(1, toc / 4) * on * on, t, k)
     // vọt tốc 110 → 150 %: rít nhanh và rõ, cao độ lên theo tốc độ (người dùng chốt 31/12/2026)
     const vot = Math.max(0, Math.min(1, (toc - 103) / 10))
-    const fR = 700 + 45 * Math.max(0, toc - 100) // 150 % → khoảng 2,9 kHz
+    const fR = 36 * fC // bậc 36 của tần số cánh, khớp vòng quay: 110 % (275 v/ph) ≈ 2,1 kHz, 150 % (375 v/ph) ≈ 2,9 kHz
     this.oRit.frequency.setTargetAtTime(fR / 2, t, 0.05); this.fRit.frequency.setTargetAtTime(fR, t, 0.05)
     this.gRit.gain.setTargetAtTime(1.1 * vot, t, 0.06)
     // phụ trợ chạy từ lúc có lệnh khởi động đến khi dừng hẳn
