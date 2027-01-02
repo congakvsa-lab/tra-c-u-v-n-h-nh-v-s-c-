@@ -39,6 +39,12 @@ export function KhungMoPhong({ cd, className, children, ...p }: { cd: CheDoMP } 
   return <div {...p} className={cn("mp-khung", cd === "toi" && "mp-toi dark", className)}>{children}</div>
 }
 
+/** Nút Sáng / Tối đặt trên thanh tiêu đề trang (góc phải trên cùng) */
+export function NutSangToiTieuDe() {
+  const [cd, dat] = useCheDoMP()
+  return <NutSangToi cd={cd} dat={dat} />
+}
+
 /** Nút Sáng / Tối trên thanh công cụ */
 export function NutSangToi({ cd, dat }: { cd: CheDoMP; dat: (c: CheDoMP) => void }) {
   const toi = cd === "toi"

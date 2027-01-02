@@ -1,5 +1,4 @@
 // Mô phỏng nguyên lý → Rơ le → 21 · Khoảng cách (GĐ15, F48–F53). Chỉ học trực quan: không chấm điểm, không lưu kết quả.
-import { NutSangToi, useCheDoMP } from "./mpGiaoDien"
 import { DiemTai, type CheDoTai } from "./diemTai"
 import * as DH from "./dongHoAo"
 import { useEffect, useReducer, useRef, useState } from "react"
@@ -142,7 +141,6 @@ function MatPhangRX({ s, z, mo, dv, onKeo, tai, toan }: { s: TriSo21; z: Z | nul
 /* ---------- Trang 21 ---------- */
 /** Khi có sự cố: chỉ bảo vệ đang chọn làm việc (học riêng từng bảo vệ) hay tất cả bảo vệ cùng làm việc */
 export function NutCheDo({ tatCa, onDoi, ten }: { tatCa: boolean; onDoi: (v: boolean) => void; ten: string }) {
-  const [cd, datCd] = useCheDoMP()
   return (
     <>
     <div className="inline-flex overflow-hidden rounded-lg border">
@@ -151,8 +149,6 @@ export function NutCheDo({ tatCa, onDoi, ten }: { tatCa: boolean; onDoi: (v: boo
             className={cn("whitespace-nowrap px-3 py-1 text-[13px] not-first:border-l", tatCa === v ? "bg-blue-100 font-semibold text-blue-800" : "bg-background text-muted-foreground hover:bg-muted")}>{t}</button>
         ))}
     </div>
-    {/* nút Sáng / Tối chung nhóm Mô phỏng: cạnh nút chọn chế độ trên mọi trang rơ le */}
-    <NutSangToi cd={cd} dat={datCd} />
     </>
   )
 }
