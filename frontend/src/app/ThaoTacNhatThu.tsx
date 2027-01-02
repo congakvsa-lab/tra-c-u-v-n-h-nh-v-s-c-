@@ -10,7 +10,7 @@ import { useLienDong } from "./lienDongData"
 import {
   DAY, DOAN_BAO, DS_TU, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
   capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, trangThaiDau, TEN_TT_MAY,
-  type KetQuaLD, type TB, type TUVe, type TT, type TinhHuong, type TrangThai,
+  type KetQuaLD, type TB, type TUVe, laTUPhanAp, TU_PA, type TT, type TinhHuong, type TrangThai,
 } from "./nhatThuDN4"
 
 type Dong = { t: number; tb: string; viec: string; cach?: string; kq: "Thực hiện" | "Bị chặn"; loi?: string[] }
@@ -338,28 +338,50 @@ function MayPhat({ x, y, h, s, onClick }: { x: number; y: number; h: "H1" | "H2"
 function KyHieuTU({ u, mau, mauTU }: { u: TUVe; mau: string; mauTU: string }) {
   const r = 5
   const vong = (cx: number, cy: number) => <circle cx={cx} cy={cy} r={r} fill={MAU.nen} stroke={mauTU} strokeWidth={1.5} />
-  const dat = (x: number, y: number) => (
-    <>
-      <line x1={x} y1={y} x2={x} y2={y + 5} stroke={MAU.matDien} strokeWidth={1.5} />
-      {[6, 4, 2].map((l, i) => <line key={i} x1={x - l} y1={y + 5 + i * 3} x2={x + l} y2={y + 5 + i * 3} stroke={MAU.matDien} strokeWidth={1.5} />)}
-    </>
-  )
-  if (u.huong === "d" || u.huong === "x") {
-    const o = u.cc ? 16 : 0 // có cầu chì thì nhánh dài thêm
+  if (u.huong === "d") {
+    // TU trung tính máy phát: nối thẳng, nối đất phía dưới
     const y0 = u.y
     return (
       <g>
         <title>{u.ten}</title>
-        <line x1={u.x} y1={y0} x2={u.x} y2={y0 + (u.cc ? 16 : 11)} stroke={mau} strokeWidth={1.6} />
-        {u.cc && <line x1={u.x} y1={y0 + 16} x2={u.x} y2={y0 + 27} stroke={mauTU} strokeWidth={1.6} />}
-        {vong(u.x, y0 + 16 + o)}
-        {vong(u.x, y0 + 24 + o)}
-        {u.huong === "d" && dat(u.x, y0 + 29 + o)}
-        <text x={u.x + 11} y={y0 + 24 + o} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+        <line x1={u.x} y1={y0} x2={u.x} y2={y0 + 11} stroke={mau} strokeWidth={1.6} />
+        {vong(u.x, y0 + 16)}
+        {vong(u.x, y0 + 24)}
+        <line x1={u.x} y1={y0 + 29} x2={u.x} y2={y0 + 34} stroke={MAU.matDien} strokeWidth={1.5} />
+        {[6, 4, 2].map((l, i) => <line key={i} x1={u.x - l} y1={y0 + 34 + i * 3} x2={u.x + l} y2={y0 + 34 + i * 3} stroke={MAU.matDien} strokeWidth={1.5} />)}
+        <text x={u.x + 11} y={y0 + 24} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
       </g>
     )
   }
   const k = u.huong === "p" ? 1 : -1
+  if (laTUPhanAp(u)) {
+    // TU phân áp: dây – tụ – điểm giữa – tụ – đất; từ điểm giữa lên cầu chì rồi cụm cuộn dây (ba vòng)
+    const X = (d: number) => u.x + k * d
+    const g = TU_PA.giua, yc = u.y - TU_PA.cum
+    const tu = (d: number) => (
+      <>
+        <line x1={X(d - 2.5)} y1={u.y - 6} x2={X(d - 2.5)} y2={u.y + 6} stroke={mau} strokeWidth={1.8} />
+        <line x1={X(d + 2.5)} y1={u.y - 6} x2={X(d + 2.5)} y2={u.y + 6} stroke={mau} strokeWidth={1.8} />
+      </>
+    )
+    return (
+      <g>
+        <title>{`${u.ten} – TU phân áp`}</title>
+        <line x1={u.x} y1={u.y} x2={X(11.5)} y2={u.y} stroke={mau} strokeWidth={1.6} />
+        {tu(14)}
+        <line x1={X(16.5)} y1={u.y} x2={X(35.5)} y2={u.y} stroke={mau} strokeWidth={1.6} />
+        {tu(38)}
+        <line x1={X(40.5)} y1={u.y} x2={X(47)} y2={u.y} stroke={MAU.matDien} strokeWidth={1.5} />
+        {[6, 4, 2].map((l, i) => <line key={i} x1={X(47 + i * 3)} y1={u.y - l} x2={X(47 + i * 3)} y2={u.y + l} stroke={MAU.matDien} strokeWidth={1.5} />)}
+        <line x1={X(g)} y1={u.y} x2={X(g)} y2={u.y - TU_PA.cc} stroke={mau} strokeWidth={1.6} />
+        <line x1={X(g)} y1={u.y - TU_PA.cc} x2={X(g)} y2={yc + 7} stroke={mauTU} strokeWidth={1.6} />
+        <circle cx={X(g) - 4} cy={yc + 2} r={4.5} fill={MAU.nen} stroke={mauTU} strokeWidth={1.4} />
+        <circle cx={X(g) + 4} cy={yc + 2} r={4.5} fill={MAU.nen} stroke={mauTU} strokeWidth={1.4} />
+        <circle cx={X(g)} cy={yc - 5} r={4.5} fill={MAU.nen} stroke={mauTU} strokeWidth={1.4} />
+        <text x={X(g + 10)} y={u.y - TU_PA.cc + 4} textAnchor={k > 0 ? "start" : "end"} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+      </g>
+    )
+  }
   const o = u.cc ? 18 : 0
   return (
     <g>

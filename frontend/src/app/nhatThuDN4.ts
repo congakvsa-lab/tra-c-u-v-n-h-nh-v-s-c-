@@ -47,25 +47,33 @@ export const Y22 = 540
 /** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; tô theo đoạn dây nối vào.
  *  huong: phía rẽ ra (t trái, p phải, x xuống từ đường dây, d xuống từ trung tính máy phát).
  *  cc: có cầu chì thao tác được (thiết bị "CC-<tên>", nối nút của TU sang nút riêng "TU_<tên>") */
-export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" | "p" | "x" | "d"; cc?: boolean }
+export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" | "p" | "d"; cc?: boolean }
+/** TU 220 kV là TU phân áp (tụ): hai tụ nối tiếp xuống đất, lấy điện ở điểm giữa lên cụm cuộn dây */
+export const laTUPhanAp = (u: TUVe) => capCua(u.nut) === "220"
+/** TU phân áp: khoảng cách từ dây đến điểm giữa hai tụ, và từ điểm giữa lên cầu chì */
+export const TU_PA = { giua: 26, cc: 20, cum: 44 }
 /** vị trí cầu chì trên nhánh rẽ của TU */
-export const viTriCC = (u: TUVe) =>
-  u.huong === "x" ? { x: u.x, y: u.y + 16 } : { x: u.x + (u.huong === "p" ? 18 : -18), y: u.y }
+export const viTriCC = (u: TUVe) => {
+  const k = u.huong === "p" ? 1 : -1
+  return laTUPhanAp(u)
+    ? { x: u.x + k * TU_PA.giua, y: u.y - TU_PA.cc, ngang: false }
+    : { x: u.x + k * 18, y: u.y, ngang: true }
+}
 export const DS_TU: TUVe[] = [
   // trạm 220 kV Đồng Nai 4: TU thanh cái, TU đường dây
   { ten: "TUC22", nut: "C22", x: XC22, y: 300, huong: "t", cc: true },
   { ten: "TUC21", nut: "C21", x: XC21, y: 300, huong: "p", cc: true },
-  { ten: "TU273", nut: "DZ273", x: 1020, y: 60, huong: "x", cc: true },
-  { ten: "TU274", nut: "DZ274", x: 1005, y: 210, huong: "x", cc: true },
+  { ten: "TU273", nut: "DZ273", x: 1080, y: 110, huong: "p", cc: true },
+  { ten: "TU274", nut: "DZ274", x: 1060, y: 330, huong: "t", cc: true },
   // tổ H1 (cột phải)
-  { ten: "TU2T1", nut: "nT1h", x: XT1, y: 390, huong: "t", cc: true },
+  { ten: "TU2T1", nut: "nT1h", x: XT1, y: 400, huong: "t", cc: true },
   { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true },
   { ten: "TU9H1", nut: "nH1", x: XT1, y: 738, huong: "p", cc: true },
   { ten: "TU901", nut: "nH1", x: XT1, y: 757, huong: "p", cc: true },
   { ten: "TE1", nut: "nH1", x: XT1, y: 776, huong: "p" },
   { ten: "TU0H1-0", nut: "nH1", x: XT1, y: 834, huong: "d" },
   // tổ H2 (cột trái)
-  { ten: "TU2T2", nut: "nT2h", x: XT2, y: 390, huong: "p", cc: true },
+  { ten: "TU2T2", nut: "nT2h", x: XT2, y: 400, huong: "p", cc: true },
   { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true },
   { ten: "TU9H2", nut: "nH2", x: XT2, y: 738, huong: "t", cc: true },
   { ten: "TU902", nut: "nH2", x: XT2, y: 757, huong: "t", cc: true },
@@ -189,7 +197,7 @@ export const THIET_BI: TB[] = [
     ]
   }),
   // T2 – H2, TD92
-  ct("232-3", "dcl", "C22", "nT2h", XT2, 365, "dn4"),
+  ct("232-3", "dcl", "C22", "nT2h", XT2, 365, "dn4", { nhan: "t" }),
   ct("232-38", "dtd", "nT2h", undefined, XT2, 395, "dn4", { nhanh: "t", nhan: "t" }),
   ct("T2", "mba", "nT2h", "U2", XT2, 450, "dn4", { noi: "YD" }), // YNd11
   ct("902-38", "dtd", "U2", undefined, XT2, 560, "dn4", { nhanh: "t", nhan: "t" }),
@@ -238,7 +246,7 @@ export const THIET_BI: TB[] = [
 ]
 THIET_BI.push(...DS_TU.filter((u) => u.cc).map((u) => {
   const v = viTriCC(u)
-  return ct(`CC-${u.ten}`, "fco", u.nut, `TU_${u.ten}`, v.x, v.y, "dn4", { ngang: u.huong !== "x", anNhan: true })
+  return ct(`CC-${u.ten}`, "fco", u.nut, `TU_${u.ten}`, v.x, v.y, "dn4", { ngang: v.ngang, anNhan: true })
 }))
 export const TB_THEO_ID = new Map(THIET_BI.map((t) => [t.id, t]))
 
