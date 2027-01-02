@@ -393,10 +393,10 @@ body[data-mp="toi"] [data-slot="popover-content"], body[data-mp="toi"] [data-slo
 .mp-khung .nhan-kq[class*="bg-orange-"] { --c: var(--sk-cam); --cc: var(--skc-cam); }
 
 /* Thanh kết luận, ô bước, nhãn trạng thái (rơ le): nền tối, viền mảnh, vạch màu; không khối màu đặc */
-.mp-khung .kl-bar { --c: var(--sk-do); background: color-mix(in srgb, var(--c) 7%, transparent); border-color: color-mix(in srgb, var(--c) 35%, transparent); box-shadow: inset 3px 0 0 var(--c); }
+.mp-khung .kl-bar { --c: var(--sk-do); background: color-mix(in srgb, var(--c) 7%, transparent); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
 .mp-khung .kl-bar[data-mau="xanh"] { --c: var(--sk-xanh); }
 .mp-khung .kl-bar > b { color: color-mix(in srgb, var(--c) 45%, var(--chu)); }
-.mp-khung .o-buoc { --c: var(--sk-vang); background: transparent; border-color: color-mix(in srgb, var(--c) 40%, transparent); box-shadow: inset 0 3px 0 var(--c); }
+.mp-khung .o-buoc { --c: var(--sk-vang); background: transparent; border-color: color-mix(in srgb, var(--c) 40%, transparent); }
 .mp-khung .o-buoc .o-buoc-ten { color: var(--skc-vang); font-weight: 600; }
 .mp-khung .o-buoc[data-mau="red"] { --c: var(--sk-do); }
 .mp-khung .o-buoc[data-mau="red"] .o-buoc-ten { color: var(--skc-do); }
