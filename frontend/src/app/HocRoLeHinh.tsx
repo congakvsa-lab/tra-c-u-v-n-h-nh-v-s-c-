@@ -1,5 +1,6 @@
 // Hình vẽ của trang Học rơ le 87G: sơ đồ một sợi, đồ thị đặc tính, véc tơ, thứ tự nghịch.
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
+import { soMayCat } from "./amMayCat"
 import { FAULTS, fmt, opLimit, vec, type DonVi, type Fault, type SoBV, type TinhSC } from "./roLe87"
 
 const INK = "var(--kt-0f172a)", XANH_CT = "var(--bd-chu)", DO = "var(--kt-dc2626)", XANH = "var(--bd-chu)"
@@ -165,6 +166,12 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
   cuon64?: { x: number | null; f: readonly [number, number]; n59: readonly [number, number]; h3: readonly [number, number]; onKeo: (p: number) => void; khoa: boolean }
   diem64?: { chon: string | null; onChon: (id: "3" | "td") => void }
 }) {
+  // tiếng máy cắt khi máy cắt trên sơ đồ đổi trạng thái (H1 trong tập "mo" không phải máy cắt)
+  const mcTruoc = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    const nay = new Set([...mo].filter((k) => k !== "H1"))
+    soMayCat(mcTruoc.current, nay); mcTruoc.current = nay
+  }) // chạy sau mỗi lần vẽ: trang giữ cùng một tập "mo" và chỉ sửa bên trong
   const la64 = tenKC === "64"
   const dungAp = bv21 && tenKC !== "46" && tenKC !== "51GN" // 46 chỉ dùng dòng, không lấy áp
   const dungDong = bv21 && !la64 && tenKC !== "51GN" && tenKC !== "59" && tenKC !== "27" && tenKC !== "81" && tenKC !== "24G" // 59, 27, 81 chỉ dùng áp, không lấy dòng

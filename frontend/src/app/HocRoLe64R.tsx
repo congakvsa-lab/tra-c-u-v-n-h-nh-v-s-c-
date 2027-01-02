@@ -2,6 +2,7 @@
 // Bộ bơm RXTTE4 + REG670: bơm áp xoay chiều 50 Hz vào cực âm rotor qua tụ, đo dòng bơm, tính ra điện trở chạm đất.
 import * as DH from "./dongHoAo"
 import { useEffect, useReducer, useRef } from "react"
+import { soMayCat } from "./amMayCat"
 import { useTenBV } from "./tenBV"
 import { RotateCcw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -41,6 +42,11 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
   nut: { so: string; on: boolean; bam: () => void; ten: string; x: number; y: number }[]
 }) {
   const keo = useRef(false)
+  const mcTruoc = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    const nay = new Set([...mo].filter((k) => k !== "H1"))
+    soMayCat(mcTruoc.current, nay); mcTruoc.current = nay
+  }) // chạy sau mỗi lần vẽ: trang giữ cùng một tập "mo" và chỉ sửa bên trong
   const yTren = 160, yDuoi = 280, xR = 300, yDat = 446
   const yF = vt.loai === "rotor" ? Math.max(168, Math.min(272, yTren + vt.p * (yDuoi - yTren))) : 0
   const fcbMo = mo.has("FCB"), dung = mo.has("H1")

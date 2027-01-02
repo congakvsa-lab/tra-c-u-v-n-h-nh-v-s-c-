@@ -8,6 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { NutSangToi, useCheDoMP } from "./mpGiaoDien"
+import { soMayCat } from "./amMayCat"
 import { useLienDong } from "./lienDongData"
 import {
   DAY, DOAN_BAO, DS_TU, Y_MP, Y_TE, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
@@ -51,6 +52,13 @@ export function ThaoTacNhatThu() {
     document.addEventListener("fullscreenchange", doi)
     return () => document.removeEventListener("fullscreenchange", doi)
   }, [])
+
+  // tiếng máy cắt: máy cắt (kể cả áp tô mát tủ tự dùng) vừa đổi trạng thái; dao cách ly, cầu chì không kêu
+  const mcTruoc = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    const nay = new Set(Object.entries(s.tb).filter(([id, v]) => v === "mo" && TB_THEO_ID.get(id)?.loai === "mc").map(([id]) => id))
+    soMayCat(mcTruoc.current, nay); mcTruoc.current = nay
+  }, [s.tb])
 
   // cảnh báo: đoạn chuyển từ có điện sang mất điện
   const coTruoc = useRef<Set<string>>(co)

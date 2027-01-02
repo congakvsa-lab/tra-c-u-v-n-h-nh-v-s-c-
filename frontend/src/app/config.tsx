@@ -1,4 +1,4 @@
-import { NutSangToiTieuDe } from "./mpGiaoDien"
+import { NutAmVaSangToiTieuDe, NutSangToiTieuDe } from "./mpGiaoDien"
 import { Activity, Factory, FilePenLine, FolderOpen, GraduationCap, ListChecks, FileText, Link2, Search, Siren, TriangleAlert, PenLine, Radio, Zap } from "lucide-react"
 import type { AppConfig } from "@/shell/types"
 import { IncidentPage, Lookup, LookupSubmenu, TraCuuMenuItem, useSubmenuMoTraCuu, useTieuDeTraCuu } from "./Lookup"
@@ -37,9 +37,9 @@ export const config: AppConfig = {
     { id: "tin-hieu", label: "Tín hiệu tổ máy", icon: Radio, component: TinHieu, menuGroup: "TÀI LIỆU THIẾT BỊ", menuItem: TinHieuMenu },
     { id: "mo-phong", label: "Diễn tập sự cố", icon: Activity, component: MoPhong, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
     { id: "sat-hach", label: "Sát hạch", icon: GraduationCap, component: SatHach, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
-    { id: "hoc-ro-le", label: "Mô phỏng – Rơ le bảo vệ", icon: Zap, component: HocRoLe, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", menuItem: MoPhongLamViecMenu, useTieuDe: useTieuDeRoLe, headerExtra: NutSangToiTieuDe },
+    { id: "hoc-ro-le", label: "Mô phỏng – Rơ le bảo vệ", icon: Zap, component: HocRoLe, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", menuItem: MoPhongLamViecMenu, useTieuDe: useTieuDeRoLe, headerExtra: NutAmVaSangToiTieuDe },
     { id: "kich-tu", label: "Mô phỏng – Hệ thống kích từ", icon: Zap, component: KichTu, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", hidden: true, headerExtra: NutSangToiTieuDe },
-    { id: "nhat-thu", label: "Mô phỏng – Thao tác nhất thứ", icon: Factory, component: ThaoTacNhatThu, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", hidden: true, headerExtra: NutSangToiTieuDe },
+    { id: "nhat-thu", label: "Mô phỏng – Thao tác nhất thứ", icon: Factory, component: ThaoTacNhatThu, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP", hidden: true, headerExtra: NutAmVaSangToiTieuDe },
     ...(MAU ? [
       { id: "dien-tap-7", label: "Diễn tập 7 bước (mẫu)", icon: Activity, component: DienTap7Mau, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
       { id: "kich-ban", label: "Soạn kịch bản (mẫu)", icon: ListChecks, component: KichBanMau, menuGroup: "ĐÀO TẠO VÀ DIỄN TẬP" },
