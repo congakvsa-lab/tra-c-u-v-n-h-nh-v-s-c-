@@ -41,8 +41,27 @@ const XTAP = 500
 const XT2 = XC22, XT1 = XC21, XTD2 = 300, XTD1 = 700
 const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
 // đường dây 22 kV (theo bản in): X22 = vị trí FCO 400-1, FCO 400-12, FCO 400-11, FCO 400-10
-const X22 = [780, 1210, 1290, 1535] as const
+const X22 = [690, 1210, 1290, 1535] as const
 export const Y22 = 540
+/** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; chỉ vẽ, tô theo đoạn dây nối vào.
+ *  huong: phía rẽ ra (t trái, p phải, d xuống từ trung tính máy phát) */
+export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" | "p" | "d" }
+export const DS_TU: TUVe[] = [
+  // tổ H1 (cột phải)
+  { ten: "TU2T1", nut: "nT1h", x: XT1, y: 390, huong: "t" },
+  { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p" },
+  { ten: "TU9H1", nut: "nH1", x: XT1, y: 738, huong: "p" },
+  { ten: "TU901", nut: "nH1", x: XT1, y: 757, huong: "p" },
+  { ten: "TE1", nut: "nH1", x: XT1, y: 776, huong: "p" },
+  { ten: "TU0H1-0", nut: "nH1", x: XT1, y: 834, huong: "d" },
+  // tổ H2 (cột trái)
+  { ten: "TU2T2", nut: "nT2h", x: XT2, y: 390, huong: "p" },
+  { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t" },
+  { ten: "TU9H2", nut: "nH2", x: XT2, y: 738, huong: "t" },
+  { ten: "TU902", nut: "nH2", x: XT2, y: 757, huong: "t" },
+  { ten: "TE2", nut: "nH2", x: XT2, y: 776, huong: "t" },
+  { ten: "TU0H2-0", nut: "nH2", x: XT2, y: 834, huong: "d" },
+]
 export const NHANH22 = [
   { x: 1030, ma: "488", fco: "FCO-T488", mba: "T488", tai: "Xưởng cửa – CSBL", nut: "n22c" },
   { x: 1150, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22c" },

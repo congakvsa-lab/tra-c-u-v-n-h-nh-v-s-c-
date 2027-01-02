@@ -8,9 +8,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils"
 import { useLienDong } from "./lienDongData"
 import {
-  DAY, DOAN_BAO, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
+  DAY, DOAN_BAO, DS_TU, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
   capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, trangThaiDau, TEN_TT_MAY,
-  type KetQuaLD, type TB, type TT, type TinhHuong, type TrangThai,
+  type KetQuaLD, type TB, type TUVe, type TT, type TinhHuong, type TrangThai,
 } from "./nhatThuDN4"
 
 type Dong = { t: number; tb: string; viec: string; cach?: string; kq: "Thực hiện" | "Bị chặn"; loi?: string[] }
@@ -186,6 +186,7 @@ export function ThaoTacNhatThu() {
           {/* tổ máy */}
           <NhanSo x={142} y={445} ten="T2" />
           <NhanSo x={902} y={445} ten="T1" />
+          {DS_TU.map((u) => <KyHieuTU key={u.ten} u={u} mau={mauNut(u.nut)} />)}
           <MayPhat x={120} y={810} h="H2" s={s} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
           <MayPhat x={880} y={810} h="H1" s={s} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
           {/* tự dùng */}
@@ -328,7 +329,36 @@ function MayPhat({ x, y, h, s, onClick }: { x: number; y: number; h: "H1" | "H2"
       <title>{`${h} – ${ten}`}</title>
       <circle cx={x} cy={y} r={24} fill={MAU.nen} stroke={mau} strokeWidth={2.5} />
       <path d={`M${x - 12} ${y} q6 -10 12 0 t12 0`} fill="none" stroke={mau} strokeWidth={2.2} />
-      <text x={x} y={y + 42} textAnchor="middle" fontSize={15} fontWeight={600} fill={MAU.chu}>{h}</text>
+      <text x={x + 30} y={y + 5} fontSize={15} fontWeight={600} fill={MAU.chu}>{h}</text>
+    </g>
+  )
+}
+
+/** TU / TE: nhánh rẽ ngắn, hai vòng tròn nhỏ chồng nhau, tên bên cạnh; TU trung tính có ký hiệu đất */
+function KyHieuTU({ u, mau }: { u: TUVe; mau: string }) {
+  const r = 5
+  if (u.huong === "d") {
+    const y0 = u.y
+    return (
+      <g>
+        <title>{u.ten}</title>
+        <line x1={u.x} y1={y0} x2={u.x} y2={y0 + 11} stroke={mau} strokeWidth={1.6} />
+        <circle cx={u.x} cy={y0 + 16} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
+        <circle cx={u.x} cy={y0 + 24} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
+        <line x1={u.x} y1={y0 + 29} x2={u.x} y2={y0 + 34} stroke={MAU.matDien} strokeWidth={1.5} />
+        {[6, 4, 2].map((l, i) => <line key={i} x1={u.x - l} y1={y0 + 34 + i * 3} x2={u.x + l} y2={y0 + 34 + i * 3} stroke={MAU.matDien} strokeWidth={1.5} />)}
+        <text x={u.x + 11} y={y0 + 24} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+      </g>
+    )
+  }
+  const k = u.huong === "p" ? 1 : -1
+  return (
+    <g>
+      <title>{u.ten}</title>
+      <line x1={u.x} y1={u.y} x2={u.x + k * 17} y2={u.y} stroke={mau} strokeWidth={1.6} />
+      <circle cx={u.x + k * 22} cy={u.y} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
+      <circle cx={u.x + k * 30} cy={u.y} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
+      <text x={u.x + k * 41} y={u.y + 4} textAnchor={k > 0 ? "start" : "end"} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
     </g>
   )
 }
