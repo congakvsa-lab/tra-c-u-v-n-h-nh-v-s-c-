@@ -391,3 +391,21 @@ body[data-mp="toi"] [data-slot="popover-content"], body[data-mp="toi"] [data-slo
 .mp-khung .nhan-kq[class*="bg-red-"] { --c: var(--sk-do); --cc: var(--skc-do); background: color-mix(in srgb, var(--c) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); font-weight: 700; }
 .mp-khung .nhan-kq[class*="bg-amber-"] { --c: var(--sk-vang); --cc: var(--skc-vang); }
 .mp-khung .nhan-kq[class*="bg-orange-"] { --c: var(--sk-cam); --cc: var(--skc-cam); }
+
+/* Thanh kết luận, ô bước, nhãn trạng thái (rơ le): nền tối, viền mảnh, vạch màu; không khối màu đặc */
+.mp-khung .kl-bar { --c: var(--sk-do); background: color-mix(in srgb, var(--c) 7%, transparent); border-color: color-mix(in srgb, var(--c) 35%, transparent); box-shadow: inset 3px 0 0 var(--c); }
+.mp-khung .kl-bar[data-mau="xanh"] { --c: var(--sk-xanh); }
+.mp-khung .kl-bar > b { color: color-mix(in srgb, var(--c) 45%, var(--chu)); }
+.mp-khung .o-buoc { --c: var(--sk-vang); background: transparent; border-color: color-mix(in srgb, var(--c) 40%, transparent); box-shadow: inset 0 3px 0 var(--c); }
+.mp-khung .o-buoc .o-buoc-ten { color: var(--skc-vang); font-weight: 600; }
+.mp-khung .o-buoc[data-mau="red"] { --c: var(--sk-do); }
+.mp-khung .o-buoc[data-mau="red"] .o-buoc-ten { color: var(--skc-do); }
+.mp-khung .o-buoc[data-mau="green"] { --c: var(--sk-xanh); }
+.mp-khung .o-buoc[data-mau="green"] .o-buoc-ten { color: var(--skc-xanh); }
+.mp-khung .o-buoc[data-mau="grey"] { border-color: color-mix(in srgb, var(--sk-xam) 35%, transparent); box-shadow: none; }
+.mp-khung .o-buoc[data-mau="grey"] .o-buoc-ten { color: var(--chu-nhat); font-weight: 400; }
+.mp-khung [data-slot="badge"][class*="bg-red-6"] { background: color-mix(in srgb, var(--sk-do) 22%, transparent); color: var(--skc-do); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-do) 60%, transparent); font-weight: 700; }
+.mp-khung [data-slot="badge"][class*="bg-red-1"] { background: color-mix(in srgb, var(--sk-do) 13%, transparent); color: var(--skc-do); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-do) 38%, transparent); }
+.mp-khung [data-slot="badge"][class*="bg-amber-"] { background: color-mix(in srgb, var(--sk-vang) 13%, transparent); color: var(--skc-vang); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-vang) 38%, transparent); }
+.mp-khung [data-slot="badge"][class*="bg-green-"] { background: color-mix(in srgb, var(--sk-xanh) 12%, transparent); color: var(--skc-xanh); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-xanh) 35%, transparent); }
+.mp-khung [data-slot="badge"][class*="bg-slate-"] { background: color-mix(in srgb, var(--sk-xam) 13%, transparent); color: var(--skc-xam); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-xam) 38%, transparent); }

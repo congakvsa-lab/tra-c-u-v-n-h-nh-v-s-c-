@@ -535,13 +535,13 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   </div>
 
                   {ng.vao == null
-                    ? <div className="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-[13px]"><b className="text-green-800">78 không tác động</b> · đường dao động đi ngoài hình thoi.</div>
+                    ? <div data-mau="xanh" className="kl-bar rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-[13px]"><b className="text-green-800">78 không tác động</b> · đường dao động đi ngoài hình thoi.</div>
                     : <div className="space-y-2">
                         {(() => {
                           const toi1 = m.dmax >= ng.vao, toi2 = m.dmax >= 180, toi3 = ng.ra != null && m.dmax >= ng.ra, dem = ng.qua === 1 || (ng.qua === 2 && s78.v2)
                           const the = (ten: string, gt: string, mau: "amber" | "red" | "green" | "grey") => (
-                            <li className={cn("min-w-0 flex-1 rounded-md border px-2 py-1.5", { amber: "border-amber-200 bg-amber-50", red: "border-red-200 bg-red-50", green: "border-green-200 bg-green-50", grey: "border-slate-200 bg-muted/40 text-muted-foreground" }[mau])}>
-                              <span className="block truncate text-[12px] text-muted-foreground">{ten}</span>
+                            <li data-mau={mau} className={cn("o-buoc min-w-0 flex-1 rounded-md border px-2 py-1.5", { amber: "border-amber-200 bg-amber-50", red: "border-red-200 bg-red-50", green: "border-green-200 bg-green-50", grey: "border-slate-200 bg-muted/40 text-muted-foreground" }[mau])}>
+                              <span className="o-buoc-ten block truncate text-[12px] text-muted-foreground">{mau !== "grey" && "✓ "}{ten}</span>
                               <span className="block truncate text-[13px] font-medium tabular-nums">{gt}</span>
                             </li>)
                           const mui = <li aria-hidden className="self-center text-muted-foreground">→</li>
@@ -562,8 +562,8 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                             : hang === 1 ? `δmax ${m.dmax}° chưa tới góc ra bên trái: đếm rồi quay đầu, bỏ số đếm, trở về`
                             : hang === 2 ? (s78.v2 ? "qua vùng 2 có đếm, ra bên trái" : "không đếm được lần trượt nào nên ra bên trái vẫn không cắt")
                             : "đủ ba điều kiện: khởi động, đếm, ra bên trái"
-                          return <div className={cn("rounded-lg border px-3 py-2 text-[13px]", catDuoc ? "border-red-200 bg-red-50" : "border-green-200 bg-green-50")}>
-                            <b className={catDuoc ? "text-red-800" : "text-green-800"}>{catDuoc ? "78 CẮT MC 901" : "78 không cắt"}</b> · {ly}</div>
+                          return <div data-mau={catDuoc ? "do" : "xanh"} className={cn("kl-bar rounded-lg border px-3 py-2 text-[13px]", catDuoc ? "border-red-200 bg-red-50" : "border-green-200 bg-green-50")}>
+                            <b className={catDuoc ? "text-red-800" : "text-green-800"}>{catDuoc ? "78 cắt MC 901" : "78 không cắt"}</b> <span className="text-(--chu-phu)">· {ly}</span></div>
                         })()}
                       </div>}
 
@@ -573,8 +573,8 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                     <tbody>
                       {([
                         ["Quay đầu", "qua B–C, δmax chưa tới góc ra", "Không cắt", false],
-                        ["Trượt cực ở lưới", "qua C–A, δmax 360°", s78.v2 ? "CẮT MC 901" : "Không cắt", s78.v2],
-                        ["Trượt cực trong tổ máy", "qua B–C, δmax 360°", "CẮT MC 901", true],
+                        ["Trượt cực ở lưới", "qua C–A, δmax 360°", s78.v2 ? "Cắt MC 901" : "Không cắt", s78.v2],
+                        ["Trượt cực trong tổ máy", "qua B–C, δmax 360°", "Cắt MC 901", true],
                         ["Dao động nhẹ", "δmax dưới 180°, hoặc đi trên A", "Không cắt", false],
                       ] as const).map(([t, x, kq2, cat], k) => (
                         <tr key={t} className={cn("border-b last:border-0", hang === (k === 3 ? 0 : k + 1) && "bg-blue-50")}>
