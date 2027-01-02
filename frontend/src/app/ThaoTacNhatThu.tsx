@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils"
 import { useLienDong } from "./lienDongData"
 import {
-  DAY, DOAN_BAO, DS_TU, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
+  DAY, DOAN_BAO, DS_TU, Y_MP, Y_TE, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
   capCua, coHaiCach, conLuoi, kiemTraBang, kiemTraDakNong, lanDien, nutNoiDat, tenDayDu, trangThaiDau, TEN_TT_MAY,
   type KetQuaLD, type TB, type TUVe, laTUPhanAp, TU_PA, type TT, type TinhHuong, type TrangThai,
 } from "./nhatThuDN4"
@@ -187,8 +187,10 @@ export function ThaoTacNhatThu() {
           <NhanSo x={142} y={445} ten="T2" />
           <NhanSo x={902} y={445} ten="T1" />
           {DS_TU.map((u) => <KyHieuTU key={u.ten} u={u} mau={mauNut(u.nut)} mauTU={mauNut(u.cc ? `TU_${u.ten}` : u.nut)} />)}
-          <MayPhat x={120} y={810} h="H2" s={s} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
-          <MayPhat x={880} y={810} h="H1" s={s} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
+          <KichTuTE x={120} ten="TE2" mau={mauNut("nH2")} />
+          <KichTuTE x={880} ten="TE1" mau={mauNut("nH1")} />
+          <MayPhat x={120} y={Y_MP} h="H2" s={s} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
+          <MayPhat x={880} y={Y_MP} h="H1" s={s} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
           {/* tự dùng */}
           <NhanSo x={312} y={632} ten="TC II" />
           <NhanSo x={600} y={632} ten="TC I" />
@@ -329,12 +331,42 @@ function MayPhat({ x, y, h, s, onClick }: { x: number; y: number; h: "H1" | "H2"
       <title>{`${h} – ${ten}`}</title>
       <circle cx={x} cy={y} r={24} fill={MAU.nen} stroke={mau} strokeWidth={2.5} />
       <path d={`M${x - 12} ${y} q6 -10 12 0 t12 0`} fill="none" stroke={mau} strokeWidth={2.2} />
-      <text x={x + 30} y={y + 5} fontSize={15} fontWeight={600} fill={MAU.chu}>{h}</text>
+      <text x={x - 28} y={y + 5} textAnchor="end" fontSize={15} fontWeight={600} fill={MAU.chu}>{h}</text>
     </g>
   )
 }
 
-/** TU / TE: nhánh rẽ ngắn, hai vòng tròn nhỏ chồng nhau, tên bên cạnh; TU trung tính có ký hiệu đất */
+/** Máy biến áp kích từ TE (theo bản in): rẽ từ thanh dẫn trên máy phát, đặt song song bên phải máy phát,
+ *  cuộn sao (15,75 kV) trên, tam giác (0,7 kV) dưới, xuống bộ chỉnh lưu, dây một chiều màu cam về cuộn kích từ cạnh máy phát */
+function KichTuTE({ x, ten, mau }: { x: number; ten: string; mau: string }) {
+  const co = mau !== MAU.matDien
+  const cam = co ? "#f97316" : MAU.matDien
+  const xt = x + 68, xc = x + 38 // cột TE, cột cuộn kích từ
+  const y1 = Y_MP - 7, y2 = Y_MP + 12, r = 9.5 // tâm cuộn sao, cuộn tam giác
+  const yCl = Y_MP + 32 // đỉnh bộ chỉnh lưu
+  const yDay = Y_MP + 56
+  const cuon = Array(3).fill("a6 6 0 0 0 0 -12").join(" ")
+  return (
+    <g>
+      <title>{`${ten} – máy biến áp kích từ 15,75/0,7 kV`}</title>
+      <circle cx={x} cy={Y_TE} r={2.4} fill={mau} />
+      <path d={`M${x} ${Y_TE} H${xt} V${y1 - r}`} fill="none" stroke={mau} strokeWidth={1.6} />
+      <circle cx={xt} cy={y1} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.6} />
+      <path d={`M${xt} ${y1 + 1} V${y1 + 4.5} M${xt} ${y1 + 1} L${xt - 3.5} ${y1 - 3} M${xt} ${y1 + 1} L${xt + 3.5} ${y1 - 3}`} stroke={mau} strokeWidth={1.4} strokeLinecap="round" />
+      <circle cx={xt} cy={y2} r={r} fill={MAU.nen} stroke={cam} strokeWidth={1.6} />
+      <path d={`M${xt} ${y2 - 4.5} L${xt + 4.5} ${y2 + 3.5} H${xt - 4.5} Z`} fill="none" stroke={cam} strokeWidth={1.4} strokeLinejoin="round" />
+      {/* bộ chỉnh lưu: tam giác chĩa xuống có vạch */}
+      <line x1={xt} y1={y2 + r} x2={xt} y2={yCl} stroke={cam} strokeWidth={1.6} />
+      <path d={`M${xt - 5.5} ${yCl} H${xt + 5.5} L${xt} ${yCl + 11} Z`} fill={MAU.nen} stroke={cam} strokeWidth={1.5} strokeLinejoin="round" />
+      <line x1={xt - 5.5} y1={yCl + 11} x2={xt + 5.5} y2={yCl + 11} stroke={cam} strokeWidth={1.5} />
+      {/* dây một chiều về cuộn kích từ */}
+      <path d={`M${xt} ${yCl + 11} V${yDay} H${xc} V${Y_MP + 18} ${cuon} V${Y_MP - 26}`} fill="none" stroke={cam} strokeWidth={1.6} strokeLinejoin="round" />
+      <text x={xt + 15} y={Y_MP + 6} fontSize={12} fontWeight={600} fill={MAU.chu}>{ten}</text>
+    </g>
+  )
+}
+
+/** TU: nhánh rẽ ngắn, hai vòng tròn nhỏ chồng nhau, tên bên cạnh; TU trung tính có ký hiệu đất */
 function KyHieuTU({ u, mau, mauTU }: { u: TUVe; mau: string; mauTU: string }) {
   const r = 5
   const vong = (cx: number, cy: number) => <circle cx={cx} cy={cy} r={r} fill={MAU.nen} stroke={mauTU} strokeWidth={1.5} />

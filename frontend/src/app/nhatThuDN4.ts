@@ -44,6 +44,8 @@ const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
 // đường dây 22 kV (theo bản in): X22 = vị trí FCO 400-1, FCO 400-12, FCO 400-11, FCO 400-10
 const X22 = [690, 1210, 1290, 1535] as const
 export const Y22 = 540
+/** tâm máy phát H1, H2 (cùng cao độ); máy biến áp kích từ TE vẽ song song bên phải máy phát, rẽ từ thanh dẫn tại Y_TE */
+export const Y_MP = 822, Y_TE = 780
 /** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; tô theo đoạn dây nối vào.
  *  huong: phía rẽ ra (t trái, p phải, x xuống từ đường dây, d xuống từ trung tính máy phát).
  *  nhan (TU 15,75 kV): mặc định ghi tên phía ngoài cụm cuộn dây; ben = phía bên kia thanh dẫn; duoi = dưới cụm.
@@ -71,15 +73,13 @@ export const DS_TU: TUVe[] = [
   { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true, nhan: "ben" },
   { ten: "TU9H1", nut: "nH1", x: XT1, y: 740, huong: "p", cc: true },
   { ten: "TU901", nut: "nH1", x: XT1, y: 765, huong: "t", cc: true, nhan: "duoi" },
-  { ten: "TE1", nut: "nH1", x: XT1, y: 781, huong: "p" },
-  { ten: "TU0H1-0", nut: "nH1", x: XT1, y: 834, huong: "d" },
+  { ten: "TU0H1-0", nut: "nH1", x: XT1, y: Y_MP + 24, huong: "d" },
   // tổ H2 (cột trái)
   { ten: "TU2T2", nut: "nT2h", x: XT2, y: 400, huong: "p", cc: true },
   { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true, nhan: "ben" },
   { ten: "TU9H2", nut: "nH2", x: XT2, y: 740, huong: "t", cc: true },
   { ten: "TU902", nut: "nH2", x: XT2, y: 765, huong: "p", cc: true },
-  { ten: "TE2", nut: "nH2", x: XT2, y: 781, huong: "t" },
-  { ten: "TU0H2-0", nut: "nH2", x: XT2, y: 834, huong: "d" },
+  { ten: "TU0H2-0", nut: "nH2", x: XT2, y: Y_MP + 24, huong: "d" },
 ]
 export const NHANH22 = [
   { x: 1030, ma: "488", fco: "FCO-T488", mba: "T488", tai: "Xưởng cửa – CSBL", nut: "n22c" },
@@ -88,7 +88,7 @@ export const NHANH22 = [
   { x: 1480, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
 ] as const
 export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
-export const TU_TU = [285, 359, 433, 507, 581, 655, 729, 803] // tâm 8 tủ
+export const TU_TU = [277, 351, 425, 499, 573, 647, 721, 795] // tâm 8 tủ
 export const TEN_TU = ["1BJA", "2BJA", "BLA", "BLB", "BLC", "BLD", "BLF", "BLH"]
 export const Y_TU = 790
 export const KHUNG_DK = { x: 1200, y: 20, w: 385, h: 480 }
@@ -130,11 +130,11 @@ export const DAY: Day[] = [
   }),
   // T2 – H2, TD92 (dưới C22)
   { d: `M${XT2} ${YBD} V365`, nut: "C22" }, { d: `M${XT2} 365 V428`, nut: "nT2h" },
-  { d: `M${XT2} 472 V600 M${XT2} 488 H${XTD2} V503`, nut: "U2" }, { d: `M${XT2} 600 V660`, nut: "n902" }, { d: `M${XT2} 660 V786`, nut: "nH2" },
+  { d: `M${XT2} 472 V600 M${XT2} 488 H${XTD2} V503`, nut: "U2" }, { d: `M${XT2} 600 V660`, nut: "n902" }, { d: `M${XT2} 660 V${Y_MP - 24}`, nut: "nH2" },
   { d: `M${XTD2} 503 V535`, nut: "nTD92h" }, { d: `M${XTD2} 561 V598`, nut: "nTD92l" }, { d: `M${XTD2} 598 V${TU.y}`, nut: "TCII" },
   // T1 – H1, TD91 (dưới C21)
   { d: `M${XT1} ${YBD} V365`, nut: "C21" }, { d: `M${XT1} 365 V428`, nut: "nT1h" },
-  { d: `M${XT1} 472 V600 M${XT1} 488 H${XTD1} V503`, nut: "U1" }, { d: `M${XT1} 600 V660`, nut: "n901" }, { d: `M${XT1} 660 V786`, nut: "nH1" },
+  { d: `M${XT1} 472 V600 M${XT1} 488 H${XTD1} V503`, nut: "U1" }, { d: `M${XT1} 600 V660`, nut: "n901" }, { d: `M${XT1} 660 V${Y_MP - 24}`, nut: "nH1" },
   { d: `M${XTD1} 503 V535`, nut: "nTD91h" }, { d: `M${XTD1} 561 V598`, nut: "nTD91l" }, { d: `M${XTD1} 598 V${TU.y}`, nut: "TCI" },
   // tự dùng 0,4 kV: TC II (trái), TC I (phải), TC III (giữa, phía trên) nhận diesel và lưới 22 kV
   { d: `M${TU.II[0]} ${TU.y} H${TU.II[1]}`, nut: "TCII", day: 3 }, { d: `M${TU.I[0]} ${TU.y} H${TU.I[1]}`, nut: "TCI", day: 3 },
