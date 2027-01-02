@@ -14,6 +14,8 @@ export type Khu = "dn4" | "dk" | "td"
 export type TB = {
   id: string; loai: LoaiTB; a: string; b?: string; x: number; y: number; khu: Khu
   ngang?: boolean; nhanh?: "t" | "p" | "tr" | "d"; nhan?: "t" | "p" | "tr" | "d"; nho?: boolean; ten?: string; anNhan?: boolean
+  /** tổ đấu dây máy biến áp: cuộn phía a / cuộn phía b (Y sao, D tam giác) */
+  noi?: "YD" | "DY"
 }
 export type Day = { d: string; nut: string; day?: number }
 
@@ -52,7 +54,7 @@ export const TU_TU = [285, 359, 433, 507, 581, 655, 729, 803] // tâm 8 tủ
 export const TEN_TU = ["1BJA", "2BJA", "BLA", "BLB", "BLC", "BLD", "BLF", "BLH"]
 export const Y_TU = 790
 export const KHUNG_DK = { x: 1200, y: 20, w: 385, h: 480 }
-const RANH_II = (k: number) => 300 + 20 * k, RANH_I = (k: number) => 560 + 20 * k
+const RANH_II = (k: number) => 310 + 19 * k, RANH_I = (k: number) => 555 + 19 * k // lệch khỏi cột QFB2, QFB1 để không trông như một nét xuyên thanh cái
 
 /** cầu vượt trên dây ngang tại x (đi từ trái sang phải) */
 const hopN = (x: number, y: number) => `H${x - 8} A8 8 0 0 1 ${x + 8} ${y}`
@@ -160,7 +162,7 @@ export const THIET_BI: TB[] = [
   // T2 – H2, TD92
   ct("232-3", "dcl", "C22", "nT2h", XT2, 365, "dn4"),
   ct("232-38", "dtd", "nT2h", undefined, XT2, 395, "dn4", { nhanh: "t", nhan: "t" }),
-  ct("T2", "mba", "nT2h", "U2", XT2, 450, "dn4"),
+  ct("T2", "mba", "nT2h", "U2", XT2, 450, "dn4", { noi: "YD" }), // YNd11
   ct("902-38", "dtd", "U2", undefined, XT2, 560, "dn4", { nhanh: "t", nhan: "t" }),
   ct("902-3", "dcl", "U2", "n902", XT2, 600, "dn4"),
   ct("902", "mc", "n902", "nH2", XT2, 660, "dn4"),
@@ -172,7 +174,7 @@ export const THIET_BI: TB[] = [
   // T1 – H1, TD91
   ct("231-3", "dcl", "C21", "nT1h", XT1, 365, "dn4"),
   ct("231-38", "dtd", "nT1h", undefined, XT1, 395, "dn4", { nhanh: "p" }),
-  ct("T1", "mba", "nT1h", "U1", XT1, 450, "dn4"),
+  ct("T1", "mba", "nT1h", "U1", XT1, 450, "dn4", { noi: "YD" }), // YNd11
   ct("901-38", "dtd", "U1", undefined, XT1, 560, "dn4", { nhanh: "p" }),
   ct("901-3", "dcl", "U1", "n901", XT1, 600, "dn4"),
   ct("901", "mc", "n901", "nH1", XT1, 660, "dn4"),
@@ -190,7 +192,7 @@ export const THIET_BI: TB[] = [
   ct("QFB5", "mc", "nTie", "TCI", 525, 665, "td", { nhan: "d" }),
   ct("QFB3", "mc", "TCIII", "DIESEL", 475, 540, "td", { nhan: "t" }),
   ct("QFB4", "mc", "TCIII", "nBFTl", 525, 540, "td"),
-  ct("BFT01", "mba", "nBFTl", "nBFTh", 525, 512, "td", { nho: true }),
+  ct("BFT01", "mba", "nBFTh", "nBFTl", 525, 512, "td", { nho: true }), // cuộn 22 kV ở trên
   ct("485", "mc", "nBFTh", "DZ470", 525, 470, "td"),
   ct("FCO 400-1", "fco", "DZ470", "n22c", X22[0], 414, "td", { ngang: true, nhan: "tr" }),
   ct("FCO 400-12", "fco", "n22c", "n22b", X22[1], Y22, "td", { ngang: true, nhan: "tr" }),

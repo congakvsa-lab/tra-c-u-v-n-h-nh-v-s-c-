@@ -191,7 +191,7 @@ export function ThaoTacNhatThu() {
           {/* tự dùng */}
           <NhanSo x={312} y={632} ten="TC II" />
           <NhanSo x={600} y={632} ten="TC I" />
-          <NhanSo x={358} y={566} ten="TC III" />
+          <NhanSo x={576} y={565} ten="TC III" />
           {TU_TU.map((x, i) => {
             const n = `P_${TEN_TU[i]}`
             return (
@@ -214,7 +214,7 @@ export function ThaoTacNhatThu() {
             return (
               <g key={ma}>
                 <rect x={x - 55} y={Y22 + 180} width={110} height={32} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
-                <text x={x} y={Y22 + 200} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{tai}</text>
+                <text x={x} y={Y22 + 200} textAnchor="middle" fontSize={11} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{tai}</text>
               </g>
             )
           })}
@@ -340,13 +340,33 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
   const mauTT = tt === "dong" ? MAU.dong : MAU.mo
   const ten = `${tenDayDu(t.id)} – ${tt === "dong" ? "Đóng" : "Mở"}`
   if (t.loai === "mba") {
-    const r = t.nho ? 10 : 15, d = t.nho ? 7 : 11
-    const [c1, c2] = t.ngang ? [[t.x + d, t.y], [t.x - d, t.y]] : [[t.x, t.y - d], [t.x, t.y + d]]
+    // hai vòng tròn chồng nhau, mỗi vòng có ký hiệu tổ đấu dây (Y sao, Δ tam giác);
+    // dây nối vẽ từ tâm ra quá mép vòng một đoạn ngắn để luôn khít với dây ngoài, phần trong vòng bị nền che
+    const r = t.nho ? 10 : 15, d = t.nho ? 7 : 11, le = 6
+    const noi = t.noi ?? "DY"
+    const [ux, uy] = t.ngang ? [-1, 0] : [0, -1] // hướng về phía a
+    const c1 = [t.x + ux * d, t.y + uy * d], c2 = [t.x - ux * d, t.y - uy * d]
+    const kh = (cx: number, cy: number, loai: string, mau: string) => {
+      const k = r * 0.52
+      if (loai === "Y") {
+        return <g stroke={mau} strokeWidth={1.3} strokeLinecap="round">
+          {[90, 210, 330].map((g) => <line key={g} x1={cx} y1={cy} x2={cx + k * Math.cos((g * Math.PI) / 180)} y2={cy - k * Math.sin((g * Math.PI) / 180)} />)}
+        </g>
+      }
+      const p = [90, 210, 330].map((g) => `${cx + k * Math.cos((g * Math.PI) / 180)},${cy - k * Math.sin((g * Math.PI) / 180)}`).join(" ")
+      return <polygon points={p} fill="none" stroke={mau} strokeWidth={1.3} strokeLinejoin="round" />
+    }
     return (
       <g>
-        <title>{t.id}</title>
+        <title>{`${t.id} – ${noi === "YD" ? "sao / tam giác" : "tam giác / sao"}`}</title>
+        <line x1={c1[0]} y1={c1[1]} x2={c1[0] + ux * (r + le)} y2={c1[1] + uy * (r + le)} stroke={mauA} strokeWidth={2} />
+        <line x1={c2[0]} y1={c2[1]} x2={c2[0] - ux * (r + le)} y2={c2[1] - uy * (r + le)} stroke={mauB} strokeWidth={2} />
+        <circle cx={c1[0]} cy={c1[1]} r={r} fill={MAU.nen} />
+        <circle cx={c2[0]} cy={c2[1]} r={r} fill={MAU.nen} />
         <circle cx={c1[0]} cy={c1[1]} r={r} fill="none" stroke={mauA} strokeWidth={2} />
         <circle cx={c2[0]} cy={c2[1]} r={r} fill="none" stroke={mauB} strokeWidth={2} />
+        {kh(c1[0], c1[1] - (t.nho ? 0 : 2), noi[0], mauA)}
+        {kh(c2[0], c2[1] + (t.nho ? 0 : 2), noi[1], mauB)}
         {!t.ngang && <text x={t.x + (t.nho ? 16 : 22)} y={t.y + 4} fontSize={t.nho ? 12 : 13} fontWeight={600} fill={MAU.chu}>{t.nho ? t.id : ""}</text>}
         {t.ngang && <text x={t.x} y={t.y - 16} textAnchor="middle" fontSize={11.5} fill={MAU.chu}>{t.id}</text>}
       </g>
