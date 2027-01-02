@@ -42,10 +42,10 @@ const XTAP = 500
 const XT2 = XC22, XT1 = XC21, XTD2 = 300, XTD1 = 700
 const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
 // đường dây 22 kV (theo bản in): X22 = vị trí FCO 400-1, FCO 400-12, FCO 400-11, FCO 400-10
-const X22 = [690, 1115, 1390, 1555] as const
-export const Y22 = 540
+const X22 = [690, 1115, 1400, 1560] as const
+export const Y22 = 615
 /** tâm máy phát H1, H2 (cùng cao độ); máy biến áp kích từ TE vẽ song song bên phải máy phát, rẽ từ thanh dẫn tại Y_TE */
-export const Y_MP = 812, Y_TE = 772
+export const Y_MP = 816, Y_TE = 776
 /** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; tô theo đoạn dây nối vào.
  *  huong: phía rẽ ra (t trái, p phải, x xuống từ đường dây, d xuống từ trung tính máy phát).
  *  nhan (TU 15,75 kV): mặc định ghi tên phía ngoài cụm cuộn dây; ben = phía bên kia thanh dẫn; duoi = dưới cụm.
@@ -54,7 +54,7 @@ export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" 
 /** TU 220 kV là TU phân áp (tụ): hai tụ nối tiếp xuống đất, lấy điện ở điểm giữa lên cụm cuộn dây */
 export const laTUPhanAp = (u: TUVe) => capCua(u.nut) === "220"
 /** TU phân áp: khoảng cách từ dây đến điểm giữa hai tụ, và từ điểm giữa lên cầu chì */
-export const TU_PA = { giua: 26, cc: 20, cum: 44 }
+export const TU_PA = { giua: 26, cc: 20, cum: 47 }
 /** vị trí cầu chì trên nhánh rẽ của TU */
 export const viTriCC = (u: TUVe) => {
   const k = u.huong === "p" ? 1 : -1
@@ -71,22 +71,22 @@ export const DS_TU: TUVe[] = [
   // tổ H1 (cột phải)
   { ten: "TU2T1", nut: "nT1h", x: XT1, y: 400, huong: "t", cc: true },
   { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true, nhan: "ben" },
-  { ten: "TU9H1", nut: "nH1", x: XT1, y: 735, huong: "p", cc: true },
-  { ten: "TU901", nut: "nH1", x: XT1, y: 758, huong: "t", cc: true, nhan: "duoi" },
+  { ten: "TU9H1", nut: "nH1", x: XT1, y: 738, huong: "p", cc: true },
+  { ten: "TU901", nut: "nH1", x: XT1, y: 762, huong: "t", cc: true, nhan: "duoi" },
   { ten: "TU0H1-0", nut: "nH1", x: XT1, y: Y_MP + 24, huong: "d" },
   // tổ H2 (cột trái)
   { ten: "TU2T2", nut: "nT2h", x: XT2, y: 400, huong: "p", cc: true },
   { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true, nhan: "ben" },
-  { ten: "TU9H2", nut: "nH2", x: XT2, y: 735, huong: "t", cc: true },
-  { ten: "TU902", nut: "nH2", x: XT2, y: 758, huong: "p", cc: true },
+  { ten: "TU9H2", nut: "nH2", x: XT2, y: 738, huong: "t", cc: true },
+  { ten: "TU902", nut: "nH2", x: XT2, y: 762, huong: "p", cc: true },
   { ten: "TU0H2-0", nut: "nH2", x: XT2, y: Y_MP + 24, huong: "d" },
 ]
 export const NHANH22 = [
   // theo bản in, tính từ nhà máy đi ra: 485 → 400-1 → Nhà nghỉ ca → 400-12 → Xưởng cưa, Cửa nhận nước → 400-11 → Đập tràn → 400-10 → Đắk Nông
   { x: 1040, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22c" },
   { x: 1195, ma: "460", fco: "FCO-T460", mba: "T460", tai: "Xưởng cưa – CSBL", nut: "n22b" },
-  { x: 1310, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22b" },
-  { x: 1480, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
+  { x: 1335, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22b" },
+  { x: 1500, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
 ] as const
 export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
 export const TU_TU = [277, 351, 425, 499, 573, 647, 721, 795] // tâm 8 tủ
@@ -142,7 +142,7 @@ export const DAY: Day[] = [
   { d: `M${TU.III[0]} ${TU.yIII} H${TU.III[1]}`, nut: "TCIII", day: 3 },
   { d: `M465 ${TU.y} V620`, nut: "TCII" }, { d: "M465 620 V590", nut: "nT10" }, { d: `M465 590 V${TU.yIII}`, nut: "TCIII" },
   { d: `M535 ${TU.y} V620`, nut: "TCI" }, { d: "M535 620 V590", nut: "nT9" }, { d: `M535 590 V${TU.yIII}`, nut: "TCIII" },
-  { d: `M475 ${TU.y} V665`, nut: "TCII" }, { d: "M475 665 V702 H525 V665", nut: "nTie" }, { d: `M525 665 V${TU.y}`, nut: "TCI" },
+  { d: `M475 ${TU.y} V665`, nut: "TCII" }, { d: "M475 665 V688 H525 V665", nut: "nTie" }, { d: `M525 665 V${TU.y}`, nut: "TCI" },
   { d: `M475 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M475 540 V505", nut: "DIESEL" },
   { d: `M525 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M525 540 V529", nut: "nBFTl" }, { d: "M525 495 V470", nut: "nBFTh" }, { d: `M525 470 V414 H${X22[0]}`, nut: "DZ470" },
   // đường dây 22 kV: FCO 400-1 → vượt cột T1 → xuống trục 22 kV bên phải → FCO 400-12, 400-11, 400-10 → 22 kV Đắk Nông
@@ -157,8 +157,8 @@ export const DAY: Day[] = [
   { d: `M${NHANH22[3].x + 30} ${Y22 + 150} V${Y22 + 135}`, nut: "f248l" },
   // dây cấp tủ: mỗi tủ một dây từ TC II, một dây từ TC I
   ...TU_TU.flatMap((c, k) => [
-    { d: `M${RANH_II(k)} ${TU.y} V660`, nut: "TCII", day: 1.4 }, { d: `M${RANH_II(k)} 660 V${712 + 3 * (7 - k)} H${c - 9} V${Y_TU}`, nut: `P_${TEN_TU[k]}`, day: 1.2 },
-    { d: `M${RANH_I(k)} ${TU.y} V660`, nut: "TCI", day: 1.4 }, { d: `M${RANH_I(k)} 660 V${RANH_I(k) > c + 9 ? 740 + 4 * k : 740 + 4 * (12 - k) - 20} H${c + 9} V${Y_TU}`, nut: `P_${TEN_TU[k]}`, day: 1.2 },
+    { d: `M${RANH_II(k)} ${TU.y} V660`, nut: "TCII", day: 1.4 }, { d: `M${RANH_II(k)} 660 V${726 + 3 * (7 - k)} H${c - 9} V${Y_TU}`, nut: `P_${TEN_TU[k]}`, day: 1.2 },
+    { d: `M${RANH_I(k)} ${TU.y} V660`, nut: "TCI", day: 1.4 }, { d: `M${RANH_I(k)} 660 V${RANH_I(k) > c + 9 ? 754 + 4 * k : 754 + 4 * (12 - k) - 20} H${c + 9} V${Y_TU}`, nut: `P_${TEN_TU[k]}`, day: 1.2 },
   ]),
 ]
 
@@ -227,8 +227,8 @@ export const THIET_BI: TB[] = [
   ct("QFB8", "mc", "nT10", "TCIII", 465, 590, "td", { nhan: "t" }),
   ct("QFB9", "mc", "TCI", "nT9", 535, 620, "td"),
   ct("QFB7", "mc", "nT9", "TCIII", 535, 590, "td"),
-  ct("QFB6", "mc", "TCII", "nTie", 475, 665, "td", { nhan: "d" }),
-  ct("QFB5", "mc", "nTie", "TCI", 525, 665, "td", { nhan: "d" }),
+  ct("QFB6", "mc", "TCII", "nTie", 475, 665, "td", { anNhan: true }),
+  ct("QFB5", "mc", "nTie", "TCI", 525, 665, "td", { anNhan: true }),
   ct("QFB3", "mc", "TCIII", "DIESEL", 475, 540, "td", { nhan: "t" }),
   ct("QFB4", "mc", "TCIII", "nBFTl", 525, 540, "td"),
   ct("BFT01", "mba", "nBFTh", "nBFTl", 525, 512, "td", { nho: true }), // cuộn 22 kV ở trên
