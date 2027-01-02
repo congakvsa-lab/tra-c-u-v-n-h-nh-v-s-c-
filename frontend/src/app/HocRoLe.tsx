@@ -267,7 +267,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
   const benA = m.rl === "g" ? "15" : "220"
 
   return (
-    <div className="mx-auto w-full max-w-[1500px] space-y-3">
+    <div className="w-full space-y-3">
       {/* Thanh chọn bảo vệ, đơn vị và dải diễn biến thời gian */}
       <Card className="gap-0 py-0">
         <CardContent className="flex items-start gap-x-3 gap-y-2 px-4 py-2.5">

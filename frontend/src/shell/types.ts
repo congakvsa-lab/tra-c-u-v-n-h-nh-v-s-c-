@@ -22,6 +22,8 @@ export type Screen = {
   headerExtra?: ComponentType
   /** Hiện trên menu trong một nhóm riêng có tiêu đề này (ví dụ "TÀI LIỆU"), không nằm ở nhóm chức năng */
   menuGroup?: string
+  /** Lề quanh nội dung hẹp (khoảng 8 điểm ảnh), cho các trang mô phỏng cần rộng chỗ */
+  sat?: boolean
   /** Đặt mục này ở dưới cùng thanh menu, sau mọi nhóm */
   menuBottom?: boolean
   /** Trong nhóm menu, thay nút thường bằng thành phần riêng (ví dụ cây mục con nhiều tầng) */

@@ -269,7 +269,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
   const daDi = m.sc === "6" && z ? Math.max(0, qd.findIndex((q) => q.z === z)) : 0
 
   return (
-    <div className="mx-auto w-full max-w-[1500px] space-y-3">
+    <div className="w-full space-y-3">
       <Card className="gap-0 py-0">
         <CardContent className="flex items-start gap-x-3 gap-y-2 px-4 py-2.5">
           <div className="flex min-w-0 flex-1 basis-[280px] flex-wrap items-center gap-1">

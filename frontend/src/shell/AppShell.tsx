@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils"
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react"
 import { ChevronRight, type LucideIcon } from "lucide-react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
@@ -110,7 +111,7 @@ export function AppShell({ config }: { config: AppConfig }) {
       </div>
     </div>
   )
-  const body = <main className="@container/main flex min-w-0 flex-1 flex-col gap-6 p-4 pb-[104px] lg:p-6 lg:pb-[104px]"><screen.component variant={variant} /></main>
+  const body = <main className={cn("@container/main flex min-w-0 flex-1 flex-col gap-6", screen.sat ? "p-2 pb-[104px]" : "p-4 pb-[104px] lg:p-6 lg:pb-[104px]")}><screen.component variant={variant} /></main>
 
   // Nút đổi phong cách nằm trên đầu trang để không che nội dung
   const switcher = config.variants.length > 1 && (
