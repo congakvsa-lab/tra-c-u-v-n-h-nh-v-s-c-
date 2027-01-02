@@ -67,44 +67,44 @@ function DoThi46({ s, i2, troi, xem, dv, onKeo }: {
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-card" role="img" aria-label="Đặc tính thời gian theo dòng thứ tự nghịch của bảo vệ 46"
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toI(e) }}
       onPointerMove={(e) => { if (keo.current) toI(e) }} onPointerUp={() => { keo.current = false }}>
-      <path d={vung} fill="var(--kt-fef2f2)" />
+      <path d={vung} fill="var(--bd-vung-cat)" />
       {xT.map((p) => <g key={"x" + p}>
-        <line x1={px(p)} y1={T} x2={px(p)} y2={H - B} stroke="var(--kt-f1f5f9)" />
-        <text x={px(p)} y={H - B + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{dv.so(aOf(p))}</text>
-        <text x={px(p)} y={H - B + 27} textAnchor="middle" fontSize={10} fill="var(--kt-cbd5e1)">{p} %</text>
+        <line x1={px(p)} y1={T} x2={px(p)} y2={H - B} stroke="var(--bd-luoi)" />
+        <text x={px(p)} y={H - B + 14} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)">{dv.so(aOf(p))}</text>
+        <text x={px(p)} y={H - B + 27} textAnchor="middle" fontSize={10} fill="var(--bd-chu-truc)" opacity={0.7}>{p} %</text>
       </g>)}
       {yT.map((t) => <g key={"y" + t}>
-        <line x1={L} y1={py(t)} x2={W - R} y2={py(t)} stroke="var(--kt-f1f5f9)" />
-        <text x={L - 6} y={py(t) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, t < 0.1 ? 2 : t < 1 ? 1 : 0)} s</text>
+        <line x1={L} y1={py(t)} x2={W - R} y2={py(t)} stroke="var(--bd-luoi)" />
+        <text x={L - 6} y={py(t) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">{fmt(t, t < 0.1 ? 2 : t < 1 ? 1 : 0)} s</text>
       </g>)}
       <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke="var(--kt-94a3b8)" />
       <line x1={L} y1={T} x2={L} y2={H - B} stroke="var(--kt-94a3b8)" />
-      <text x={W - R - 4} y={H - B - 6} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Dòng nghịch I2 ({dv.ten})</text>
-      <text x={L + 6} y={T + 12} fontSize={12} fill="var(--kt-475569)">Thời gian</text>
+      <text x={W - R - 4} y={H - B - 6} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">Dòng nghịch I2 ({dv.ten})</text>
+      <text x={L + 6} y={T + 12} fontSize={12} fill="var(--bd-chu-truc)">Thời gian</text>
 
       {/* Ngưỡng cấp 2 (tiệm cận) và đường cong cắt */}
-      <line x1={px(pA)} y1={T} x2={px(pA)} y2={H - B} stroke="var(--kt-1d4ed8)" strokeDasharray="4 4" opacity={0.6} />
-      <path d={cong} fill="none" stroke="var(--kt-1d4ed8)" strokeWidth={3} />
-      <text x={px(24)} y={T + 18} fontSize={12} fontWeight={600} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Cấp 2 cắt: từ {dv.A(c.tA)} ({fmt(s.tPct, 0)} % IB)</text>
-      <text x={px(24)} y={T + 34} fontSize={11} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">t = {fmt(s.A, 0)} / ((I2 / {fmt(c.tA, 3)})² − 1)</text>
-      <text x={px(90)} y={py(150)} fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Vùng cắt</text>
+      <line x1={px(pA)} y1={T} x2={px(pA)} y2={H - B} stroke="var(--bd-duong)" strokeDasharray="4 4" opacity={0.6} />
+      <path d={cong} fill="none" stroke="var(--bd-duong)" strokeWidth={3.2} />
+      <text x={px(24)} y={T + 18} fontSize={12} fontWeight={600} fill="var(--bd-duong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">Cấp 2 cắt: từ {dv.A(c.tA)} ({fmt(s.tPct, 0)} % IB)</text>
+      <text x={px(24)} y={T + 34} fontSize={11} fill="var(--bd-duong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">t = {fmt(s.A, 0)} / ((I2 / {fmt(c.tA, 3)})² − 1)</text>
+      <text x={px(90)} y={py(150)} fontSize={12} fontWeight={600} fill="var(--bd-chu-cat)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">Vùng cắt</text>
       {/* Cấp 1 báo động: độc lập thời gian */}
-      <line x1={px(pct(c.aA))} y1={py(s.aT)} x2={W - R} y2={py(s.aT)} stroke="var(--kt-d97706)" strokeWidth={2.5} />
-      <line x1={px(pct(c.aA))} y1={py(s.aT)} x2={px(pct(c.aA))} y2={T} stroke="var(--kt-d97706)" strokeWidth={1.5} strokeDasharray="3 3" />
-      <text x={W - R - 4} y={py(s.aT) + 15} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-b45309)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Cấp 1 báo động: từ {dv.A(c.aA)} ({fmt(s.aT, 0)} s)</text>
+      <line x1={px(pct(c.aA))} y1={py(s.aT)} x2={W - R} y2={py(s.aT)} stroke="var(--bd-nguong)" strokeWidth={2.5} />
+      <line x1={px(pct(c.aA))} y1={py(s.aT)} x2={px(pct(c.aA))} y2={T} stroke="var(--bd-nguong)" strokeWidth={1.5} strokeDasharray="3 3" />
+      <text x={W - R - 4} y={py(s.aT) + 15} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--bd-nguong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">Cấp 1 báo động: từ {dv.A(c.aA)} ({fmt(s.aT, 0)} s)</text>
 
       {/* Điểm làm việc: đường đứng tại I2, chấm thời gian đã trôi đi lên dần */}
       {xi != null && (
         <g opacity={xem ? 0.55 : 1}>
-          <line x1={xi} y1={T} x2={xi} y2={H - B} stroke="var(--kt-a16207)" strokeWidth={1.5} strokeDasharray="5 4" />
-          {bd && <circle cx={xi} cy={py(s.aT)} r={5} fill="var(--kt-fff)" stroke="var(--kt-d97706)" strokeWidth={2} />}
+          <line x1={xi} y1={T} x2={xi} y2={H - B} stroke="var(--bd-chu-truc)" strokeWidth={1.5} strokeDasharray="5 4" />
+          {bd && <circle cx={xi} cy={py(s.aT)} r={5} fill="var(--bd-vien-chu)" stroke="var(--bd-nguong)" strokeWidth={2} />}
           {tc != null && <>
-            <circle cx={xi} cy={py(tc)} r={6} fill="var(--kt-fff)" stroke="var(--kt-b91c1c)" strokeWidth={2.5} />
-            <text x={xi + 9} y={py(tc) - 8} fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">cắt sau {giay(tc)}</text>
+            <circle cx={xi} cy={py(tc)} r={6} fill="var(--bd-vien-chu)" stroke="var(--bd-chu-cat)" strokeWidth={2.5} />
+            <text x={xi + 9} y={py(tc) - 8} fontSize={12} fontWeight={600} fill="var(--bd-chu-cat)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">cắt sau {giay(tc)}</text>
           </>}
-          {tc == null && <text x={xi + 8} y={H - B - 22} fontSize={12} fill="var(--kt-15803d)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">dưới ngưỡng, không cắt</text>}
-          {troi != null && <circle cx={xi} cy={py(Math.max(y0, troi))} r={8} fill="var(--kt-f59e0b)" stroke="var(--kt-a16207)" strokeWidth={2} />}
-          {troi == null && <circle cx={xi} cy={H - B} r={7} fill="var(--kt-f59e0b)" fillOpacity={xem ? 0.5 : 1} stroke="var(--kt-a16207)" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />}
+          {tc == null && <text x={xi + 8} y={H - B - 22} fontSize={12} fill="var(--bd-chu-ham)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">dưới ngưỡng, không cắt</text>}
+          {troi != null && <circle cx={xi} cy={py(Math.max(y0, troi))} r={8} fill="var(--bd-diem)" stroke="var(--bd-diem-vien)" strokeWidth={2} />}
+          {troi == null && <circle cx={xi} cy={H - B} r={7} fill="var(--bd-diem)" fillOpacity={xem ? 0.5 : 1} stroke="var(--bd-diem-vien)" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />}
         </g>
       )}
     </svg>

@@ -420,45 +420,45 @@ export function DoThi({ s, diem, mo, dv, onKeo }: {
     <svg ref={ref} viewBox="0 24 640 348" className="h-auto w-full touch-none select-none" role="img" aria-label="Đặc tính so lệch"
       onPointerDown={(e) => { (e.target as Element).setPointerCapture?.(e.pointerId); keo(e) }}
       onPointerMove={(e) => { if (e.buttons) keo(e) }}>
-      <path d={`${duong} L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`} fill="var(--kt-fffbf5)" />
-      <path d={`${duong} L${cx(CH.xmax)} ${cy(0)} L${cx(0)} ${cy(0)} Z`} fill="var(--kt-f0fdf4)" />
-      <defs><pattern id="hrl-gach" width={8} height={8} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={8} height={8} fill="var(--kt-fef2f2)" /><line x1={0} y1={0} x2={0} y2={8} stroke="var(--kt-fecaca)" strokeWidth={3} /></pattern></defs>
+      <path d={`${duong} L${cx(CH.xmax)} ${cy(CH.ymax)} L${cx(0)} ${cy(CH.ymax)} Z`} fill="var(--bd-vung-cat-ham)" />
+      <path d={`${duong} L${cx(CH.xmax)} ${cy(0)} L${cx(0)} ${cy(0)} Z`} fill="var(--bd-vung-ham)" />
+      <defs><pattern id="hrl-gach" width={8} height={8} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={8} height={8} fill="var(--bd-vung-cat)" /><line x1={0} y1={0} x2={0} y2={8} stroke="var(--bd-gach)" strokeWidth={1.5} /></pattern></defs>
       {Array.from({ length: CH.xmax + 1 }, (_, i) => (
         <g key={"x" + i}>
-          <text x={cx(i)} y={cy(0) + 16} textAnchor="middle" fontSize={11} fill="var(--kt-64748b)">{nhanTruc(i)}</text></g>
+          <text x={cx(i)} y={cy(0) + 16} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)">{nhanTruc(i)}</text></g>
       ))}
       {Array.from({ length: CH.ymax + 1 }, (_, i) => (
-        <g key={"y" + i}><line x1={cx(0)} y1={cy(i)} x2={cx(CH.xmax)} y2={cy(i)} stroke="var(--kt-f1f5f9)" />
-          <text x={cx(0) - 8} y={cy(i) + 4} textAnchor="end" fontSize={11} fill="var(--kt-64748b)">{nhanTruc(i)}</text></g>
+        <g key={"y" + i}><line x1={cx(0)} y1={cy(i)} x2={cx(CH.xmax)} y2={cy(i)} stroke="var(--bd-luoi)" />
+          <text x={cx(0) - 8} y={cy(i) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">{nhanTruc(i)}</text></g>
       ))}
-      <text x={cx(CH.xmax)} y={cy(0) + 36} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Dòng hãm Ibias ({dv.ten === "× In" ? "× In" : dv.ten + ", quy về 15,75 kV"})</text>
-      <text x={16} y={cy(CH.ymax / 2)} transform={`rotate(-90 16 ${cy(CH.ymax / 2)})`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Dòng so lệch Id ({dv.ten})</text>
+      <text x={cx(CH.xmax)} y={cy(0) + 36} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">Dòng hãm Ibias ({dv.ten === "× In" ? "× In" : dv.ten + ", quy về 15,75 kV"})</text>
+      <text x={16} y={cy(CH.ymax / 2)} transform={`rotate(-90 16 ${cy(CH.ymax / 2)})`} textAnchor="middle" fontSize={12} fill="var(--bd-chu-truc)">Dòng so lệch Id ({dv.ten})</text>
       {U < CH.ymax ? (
         <>
           <rect x={cx(0)} y={cy(CH.ymax)} width={CH.w} height={cy(U) - cy(CH.ymax)} fill="url(#hrl-gach)" />
-          <line x1={cx(0)} y1={cy(U)} x2={cx(CH.xmax)} y2={cy(U)} stroke="var(--kt-dc2626)" strokeWidth={1.5} strokeDasharray="6 4" />
-          <text x={cx(0.15)} y={cy(U) - 6} fontSize={11} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Ngưỡng cắt không hãm {dv.D(U)}</text>
-          <text x={cx(CH.xmax / 2)} y={cy((U + CH.ymax) / 2) + 5} textAnchor="middle" fontSize={13} fill="var(--kt-b91c1c)" fontWeight={600} stroke="var(--kt-fef2f2)" strokeWidth={4} paintOrder="stroke">Vùng cắt không hãm</text>
+          <line x1={cx(0)} y1={cy(U)} x2={cx(CH.xmax)} y2={cy(U)} stroke="var(--bd-nguong)" strokeWidth={1.5} strokeDasharray="6 4" />
+          <text x={cx(0.15)} y={cy(U) - 6} fontSize={11} fill="var(--bd-nguong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">Ngưỡng cắt không hãm {dv.D(U)}</text>
+          <text x={cx(CH.xmax / 2)} y={cy((U + CH.ymax) / 2) + 5} textAnchor="middle" fontSize={13} fill="var(--bd-chu-cat)" fontWeight={600} stroke="var(--bd-vien-chu)" strokeWidth={4} paintOrder="stroke">Vùng cắt không hãm</text>
         </>
-      ) : <text x={cx(CH.xmax) - 4} y={cy(CH.ymax) + 14} textAnchor="end" fontSize={10.5} fill="var(--kt-9a4a44)">Cắt không hãm khi Id ≥ {dv.D(U)} (trên khung)</text>}
-      <path d={duong} fill="none" stroke="var(--kt-1d4ed8)" strokeWidth={3} strokeLinejoin="round" />
+      ) : <text x={cx(CH.xmax) - 4} y={cy(CH.ymax) + 14} textAnchor="end" fontSize={10.5} fill="var(--bd-chu-cat)">Cắt không hãm khi Id ≥ {dv.D(U)} (trên khung)</text>}
+      <path d={duong} fill="none" stroke="var(--bd-duong)" strokeWidth={3.2} strokeLinejoin="round" />
       {([[s.e1, "1"], [s.e2, "2"]] as const).map(([v, l]) => (
         <g key={l}><line x1={cx(v)} y1={cy(0)} x2={cx(v)} y2={cy(opLimit(s, v))} stroke="var(--kt-94a3b8)" strokeDasharray="3 3" />
-          <circle cx={cx(v)} cy={cy(opLimit(s, v))} r={4} fill="var(--kt-fff)" stroke="var(--kt-1d4ed8)" strokeWidth={2} />
-          <text x={cx(v) + 6} y={cy(opLimit(s, v)) + (l === "1" ? -20 : 18)} fontSize={11} fill="var(--kt-64748b)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">({dv.so(v)} ; {dv.so(opLimit(s, v))})</text></g>
+          <circle cx={cx(v)} cy={cy(opLimit(s, v))} r={4} fill="var(--bd-vien-chu)" stroke="var(--bd-duong)" strokeWidth={2} />
+          <text x={cx(v) + 6} y={cy(opLimit(s, v)) + (l === "1" ? -20 : 18)} fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">({dv.so(v)} ; {dv.so(opLimit(s, v))})</text></g>
       ))}
-      <text x={cx(0.1)} y={cy(s.idmin) - 6} fontSize={10.5} fill="var(--kt-334155)">IdMin {dv.so(s.idmin)}</text>
-      <text x={cx(s.e2) - 10} y={cy(opLimit(s, s.e2 - 0.3)) - 8} textAnchor="end" fontSize={10.5} fill="var(--kt-334155)">Độ dốc {Math.round(s.s2 * 100)}%</text>
-      <text x={cx(4.6)} y={cy(opLimit(s, 4.6)) - 8} textAnchor="end" fontSize={10.5} fill="var(--kt-334155)">Độ dốc {Math.round(s.s3 * 100)}%</text>
-      <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={13} fill="var(--kt-c2410c)" fontWeight={600}>Vùng cắt có hãm</text>
-      <text x={cx(4.5)} y={cy(0.3)} fontSize={13} fill="var(--kt-15803d)" fontWeight={600}>Vùng hãm</text>
+      <text x={cx(0.1)} y={cy(s.idmin) - 6} fontSize={10.5} fill="var(--bd-nguong)">IdMin {dv.so(s.idmin)}</text>
+      <text x={cx(s.e2) - 10} y={cy(opLimit(s, s.e2 - 0.3)) - 8} textAnchor="end" fontSize={10.5} fill="var(--bd-duong)" fontWeight={600}>Độ dốc {Math.round(s.s2 * 100)}%</text>
+      <text x={cx(4.6)} y={cy(opLimit(s, 4.6)) - 8} textAnchor="end" fontSize={10.5} fill="var(--bd-duong)" fontWeight={600}>Độ dốc {Math.round(s.s3 * 100)}%</text>
+      <text x={cx(0.6)} y={cy(Math.min(U, CH.ymax) * 0.6)} fontSize={13} fill="var(--bd-chu-cat-ham)" fontWeight={600}>Vùng cắt có hãm</text>
+      <text x={cx(4.5)} y={cy(0.3)} fontSize={13} fill="var(--bd-chu-ham)" fontWeight={600}>Vùng hãm</text>
       {diem && (
         <g opacity={mo ? 0.45 : 1}>
-          <line x1={cx(xx)} y1={cy(0)} x2={cx(xx)} y2={cy(yy)} stroke="var(--kt-d97706)" strokeDasharray="4 3" />
-          <line x1={cx(0)} y1={cy(yy)} x2={cx(xx)} y2={cy(yy)} stroke="var(--kt-d97706)" strokeDasharray="4 3" />
-          <circle cx={cx(xx)} cy={cy(yy)} r={8} fill={mo ? "var(--kt-fde68a)" : "var(--kt-f59e0b)"} stroke="var(--kt-92400e)" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
-          {diem.id > CH.ymax && <text x={cx(xx) - 12} y={cy(yy) + 4} textAnchor="end" fontSize={12} fill="var(--kt-92400e)">↑ Id {dv.D(diem.id)}</text>}
-          {diem.ib > CH.xmax && <text x={cx(xx) - 12} y={cy(yy) + 20} textAnchor="end" fontSize={12} fill="var(--kt-92400e)">→ Ibias {dv.D(diem.ib)}</text>}
+          <line x1={cx(xx)} y1={cy(0)} x2={cx(xx)} y2={cy(yy)} stroke="var(--bd-diem)" strokeDasharray="4 3" />
+          <line x1={cx(0)} y1={cy(yy)} x2={cx(xx)} y2={cy(yy)} stroke="var(--bd-diem)" strokeDasharray="4 3" />
+          <circle cx={cx(xx)} cy={cy(yy)} r={8} fill={mo ? "transparent" : "var(--bd-diem)"} stroke="var(--bd-diem-vien)" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
+          {diem.id > CH.ymax && <text x={cx(xx) - 12} y={cy(yy) + 4} textAnchor="end" fontSize={12} fill="var(--bd-diem)">↑ Id {dv.D(diem.id)}</text>}
+          {diem.ib > CH.xmax && <text x={cx(xx) - 12} y={cy(yy) + 20} textAnchor="end" fontSize={12} fill="var(--bd-diem)">→ Ibias {dv.D(diem.ib)}</text>}
         </g>
       )}
     </svg>
