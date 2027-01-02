@@ -3,7 +3,7 @@
 import { TRUOT_DAI, type GhiTruot, type TrangThaiKT } from "./kichTuMoHinh"
 
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
-const XANH = "#1D5FBF", XAM = "#94a3b8", CAM = "#ea580c", DO = "#DC2626", NGAN_MACH = 0.3
+const XANH = "var(--kt-1d5fbf)", XAM = "var(--kt-94a3b8)", CAM = "var(--kt-ea580c)", DO = "var(--kt-dc2626)", NGAN_MACH = 0.3
 
 type O = { ten: string; ct: number; min: number; max: number; vach: { v: number; nhan: string; mau: string }[]; nhan: number[] }
 const O_DS: O[] = [
@@ -47,22 +47,22 @@ export function TruotCuc({ s }: { s: TrangThaiKT }) {
     <div className="space-y-2">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Trượt cực: áp rotor, góc rotor, P">
         {/* khoảng ngắn mạch 0–0,3 s */}
-        <rect x={x(0)} y={TP} width={x(NGAN_MACH) - x(0)} height={H - TP - B} fill="#F1F5F9" />
+        <rect x={x(0)} y={TP} width={x(NGAN_MACH) - x(0)} height={H - TP - B} fill="var(--kt-f1f5f9)" />
         <text x={(x(0) + x(NGAN_MACH)) / 2} y={H - B + 24} textAnchor="middle" className="fill-(--chu-nhat) text-[9.5px]">ngắn mạch</text>
         {giay.map((t) => (
           <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={TP} y2={H - B} stroke="#E2E8F0" strokeDasharray={t ? undefined : "0"} />
+            <line x1={x(t)} x2={x(t)} y1={TP} y2={H - B} stroke="var(--kt-e2e8f0)" strokeDasharray={t ? undefined : "0"} />
             <text x={x(t)} y={H - B + 12} textAnchor="middle" className="fill-(--chu-nhat) text-[10px]">{so(t, 1)}</text>
           </g>
         ))}
         {O_DS.map((o, i) => (
           <g key={o.ten}>
-            <rect x={L} y={top(i)} width={W - L - R} height={H1} fill="none" stroke="#E2E8F0" />
+            <rect x={L} y={top(i)} width={W - L - R} height={H1} fill="none" stroke="var(--kt-e2e8f0)" />
             {i === 0 && doan.map(([a, b, c], k) => (
-              <rect key={k} x={x(a)} y={top(0)} width={Math.max(1.5, x(b) - x(a))} height={H1} fill={c > 0 ? "#FEE2E2" : "#FCE7F3"} opacity="0.9" />
+              <rect key={k} x={x(a)} y={top(0)} width={Math.max(1.5, x(b) - x(a))} height={H1} fill={c > 0 ? "var(--kt-fee2e2)" : "var(--kt-fce7f3)"} opacity="0.9" />
             ))}
             {o.nhan.map((v) => <text key={v} x={L - 4} y={y(o, i, v) + 3.5} textAnchor="end" className="fill-(--chu-nhat) text-[9.5px]">{v}</text>)}
-            {o.min < 0 && <line x1={L} x2={W - R} y1={y(o, i, 0)} y2={y(o, i, 0)} stroke="#CBD5E1" />}
+            {o.min < 0 && <line x1={L} x2={W - R} y1={y(o, i, 0)} y2={y(o, i, 0)} stroke="var(--kt-cbd5e1)" />}
             {o.vach.map((v) => (
               <g key={v.v}>
                 <line x1={L} x2={W - R} y1={y(o, i, v.v)} y2={y(o, i, v.v)} stroke={v.mau} strokeOpacity="0.55" strokeDasharray="4 3" />

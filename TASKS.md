@@ -214,11 +214,12 @@
 - [x] Không thông số; tình huống ban đầu; nhật ký, cảnh báo (F192, F193, F194, C207, C208, C212, C213)
 - [ ] Người dùng thử toàn bộ (C214)
 
-## GĐ37. Giao diện tối – nút chung, trang Hệ thống kích từ và Thao tác nhất thứ — chưa làm
-- [ ] Lựa chọn Sáng / Tối chung cho nhóm Mô phỏng, nhớ trên máy, mặc định tối (F195)
-- [ ] Bộ màu chung sáng / tối; trang kích từ: nền, khung, sơ đồ mạch, đồ thị, P–Q theo nền tối (F196, C215, C216)
-- [ ] Trang Thao tác nhất thứ có bản sáng (F196, C217)
-- [ ] Thống nhất thanh công cụ, ô nhật ký hai trang (F197, C218)
+## GĐ37. Giao diện tối – nút chung, trang Hệ thống kích từ và Thao tác nhất thứ — đang làm
+- [x] Lựa chọn Sáng / Tối chung cho nhóm Mô phỏng, nhớ trên máy, mặc định tối (F195)
+- [x] Bộ màu chung sáng / tối; trang kích từ: nền, khung, sơ đồ mạch, đồ thị, P–Q theo nền tối (F196, C215, C216)
+- [x] Trang Thao tác nhất thứ có bản sáng (F196, C217)
+- [x] Thống nhất thanh công cụ, ô nhật ký hai trang (F197, C218)
+- [ ] Người dùng thử cả hai trang ở hai chế độ
 
 ## GĐ38. Giao diện tối – các trang Rơ le bảo vệ — chưa làm
 - [ ] 14 trang rơ le: nút Sáng / Tối, hình và đồ thị theo nền tối, bố cục giữ nguyên (F195 – F197, C219)

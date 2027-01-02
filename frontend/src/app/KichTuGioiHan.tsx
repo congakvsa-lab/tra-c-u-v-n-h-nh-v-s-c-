@@ -39,7 +39,7 @@ const NHAN: Record<TrangThaiGH, [string, string]> = {
   tich: ["Đang tích nhiệt", "bg-amber-100 text-amber-900"],
   gh: ["Đang giới hạn", "bg-orange-500 text-white"],
   nguoi: ["Đang nguội", "bg-sky-100 text-sky-800"],
-  tat: ["Tắt", "bg-white text-slate-400 border border-slate-200"],
+  tat: ["Tắt", "bg-card text-slate-400 border border-slate-200"],
 }
 
 export function BoGioiHan({ s, ts, lam }: { s: TrangThaiKT; ts: TriSoKT; lam: Lam }) {

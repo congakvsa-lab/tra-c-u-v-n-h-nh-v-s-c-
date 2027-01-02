@@ -2,7 +2,7 @@
 import { pssTrangThai, soDao, TEN_SU_KIEN, type DaoDong, type TrangThaiKT, type TriSoKT } from "./kichTuMoHinh"
 
 const so = (v: number, le = 1) => v.toLocaleString("vi-VN", { minimumFractionDigits: le, maximumFractionDigits: le })
-const XANH = "#1D5FBF", XAM = "#94a3b8", CAM = "#ea580c"
+const XANH = "var(--kt-1d5fbf)", XAM = "var(--kt-94a3b8)", CAM = "var(--kt-ea580c)"
 
 function moTa(d: DaoDong) {
   const m = soDao(d)
@@ -30,13 +30,13 @@ export function DaoDongP({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Dao động công suất P">
         {vach.map((v) => (
           <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? XAM : "#F1F5F9"} />
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? XAM : "var(--kt-f1f5f9)"} />
             <text x={L - 4} y={y(v) + 4} textAnchor="end" className="fill-(--chu-nhat) text-[11px]">{v > 0 ? `+${v}` : v}</text>
           </g>
         ))}
         {giay.map((t) => (
           <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={TP} y2={H - B} stroke="#F1F5F9" />
+            <line x1={x(t)} x2={x(t)} y1={TP} y2={H - B} stroke="var(--kt-f1f5f9)" />
             <text x={x(t)} y={H - B + 14} textAnchor="middle" className="fill-(--chu-nhat) text-[11px]">{t}</text>
           </g>
         ))}

@@ -5,7 +5,9 @@ import { Info, Maximize2, Minimize2, RotateCcw, X } from "lucide-react"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { NutSangToi, useCheDoMP } from "./mpGiaoDien"
 import { useLienDong } from "./lienDongData"
 import {
   DAY, DOAN_BAO, DS_TU, Y_MP, Y_TE, KHUNG_DK, KHUNG_H, KHUNG_W, MAU, NHANH22, Y22, TB_THEO_ID, TEN_TINH_HUONG, TEN_TU, THIET_BI, TU_TU, Y_TU,
@@ -36,6 +38,7 @@ export function ThaoTacNhatThu() {
   const [hoi, setHoi] = useState<TinhHuong | null>(null)
   const [toan, setToan] = useState(false)
   const goc = useRef<HTMLDivElement>(null)
+  const [cd, datCd] = useCheDoMP()
   const hen = useRef<number[]>([])
 
   const giay = Math.max(0, Math.floor((bayGio - batDau) / 1000))
@@ -132,23 +135,24 @@ export function ThaoTacNhatThu() {
   const mauNut = (n: string) => (co.has(n) ? MAU.cap[capCua(n)] : MAU.matDien)
 
   return (
-    <div ref={goc} className={cn("flex flex-col gap-2 rounded-xl p-2", toan && "h-screen overflow-hidden rounded-none")} style={{ background: MAU.nen, color: MAU.chu }}>
+    <div ref={goc} className={cn("mp-khung flex flex-col gap-2 rounded-xl p-2", cd === "toi" && "mp-toi dark", toan && "h-screen overflow-hidden rounded-none")} style={{ background: MAU.nen, color: MAU.chu }}>
       {/* thanh công cụ */}
       <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
-        <NativeSelect value={th} onChange={(e) => setHoi(e.target.value as TinhHuong)} size="sm" className="w-52 border-[#2b3746] text-[12.5px] bg-[#1a232e] text-[#e9e4d8]" aria-label="Tình huống ban đầu" title="Tình huống ban đầu">
-          {(Object.keys(TEN_TINH_HUONG) as TinhHuong[]).map((k) => <NativeSelectOption key={k} value={k} className="bg-[#1a232e]">{TEN_TINH_HUONG[k]}</NativeSelectOption>)}
+        <NativeSelect value={th} onChange={(e) => setHoi(e.target.value as TinhHuong)} size="sm" className="w-52 bg-card text-[12.5px]" aria-label="Tình huống ban đầu" title="Tình huống ban đầu">
+          {(Object.keys(TEN_TINH_HUONG) as TinhHuong[]).map((k) => <NativeSelectOption key={k} value={k} >{TEN_TINH_HUONG[k]}</NativeSelectOption>)}
         </NativeSelect>
         <NutToi onClick={() => setHoi(th)}><RotateCcw className="size-4" />Làm lại</NutToi>
         <Popover>
           <PopoverTrigger asChild><NutToi><Info className="size-4" />Chú giải</NutToi></PopoverTrigger>
-          <PopoverContent className="w-80 border-[#2b3746] bg-[#1a232e] text-[#e9e4d8]"><ChuGiai /></PopoverContent>
+          <PopoverContent className="w-80"><ChuGiai /></PopoverContent>
         </Popover>
         <div className="flex overflow-hidden rounded-md border" style={{ borderColor: MAU.vien }} title="Cách thao tác (chỉ có tác dụng với thiết bị mà bảng liên động phân biệt từ xa / tại chỗ)">
           {(["xa", "tai"] as const).map((c) => (
             <button key={c} type="button" onClick={() => setCach(c)} className="px-2.5 py-0.5"
-              style={{ background: cach === c ? "#2f3d4f" : MAU.khung, color: cach === c ? MAU.chu : MAU.chuPhu, fontWeight: cach === c ? 600 : 400 }}>{c === "xa" ? "Từ xa" : "Tại chỗ"}</button>
+              style={{ background: cach === c ? MAU.nutChon : MAU.khung, color: cach === c ? MAU.chu : MAU.chuPhu, fontWeight: cach === c ? 600 : 400 }}>{c === "xa" ? "Từ xa" : "Tại chỗ"}</button>
           ))}
         </div>
+        <NutSangToi cd={cd} dat={datCd} />
         <NutToi onClick={phongTo} title={toan ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình"}>{toan ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}</NutToi>
         {loiLD && <span className="text-[13px]" style={{ color: MAU.canhBao }}>Chưa tải được bảng liên động: {loiLD}</span>}
         {!ld && !loiLD && <span className="text-[13px]" style={{ color: MAU.chuPhu }}>Đang tải bảng liên động…</span>}
@@ -162,7 +166,7 @@ export function ThaoTacNhatThu() {
       {/* sơ đồ */}
       <div className={cn("relative", toan && "min-h-0 flex-1")}>
         <svg viewBox={`0 0 ${KHUNG_W} ${KHUNG_H}`} className={cn("block w-full select-none", toan && "h-full")} preserveAspectRatio="xMidYMid meet" style={{ fontFamily: "Roboto, sans-serif" }}>
-          <style>{`.nhap{animation:nt-nhap .5s steps(2,start) infinite}@keyframes nt-nhap{to{visibility:hidden}}.nt-tb:hover .nt-vung{stroke:#e9e4d8;stroke-opacity:.5}`}</style>
+          <style>{`.nhap{animation:nt-nhap .5s steps(2,start) infinite}@keyframes nt-nhap{to{visibility:hidden}}.nt-tb:hover .nt-vung{stroke:var(--nt-chu);stroke-opacity:.5}`}</style>
           {/* khung các vùng */}
           <KhungVung x={20} y={14} w={1165} h={340} ten="" />
           <text x={32} y={33} fontSize={CO.khung} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
@@ -286,8 +290,7 @@ const XB = (n: 279 | 278) => (n === 279 ? 1310 : 1470)
 
 function NutToi({ children, className, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button type="button" {...p} className={cn("inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 hover:brightness-125 disabled:opacity-40", className)}
-      style={{ borderColor: MAU.vien, background: MAU.khung, color: MAU.chu }}>{children}</button>
+    <Button type="button" size="sm" variant="outline" {...p} className={cn("text-[12.5px]", className)}>{children}</Button>
   )
 }
 
@@ -322,7 +325,7 @@ function NhanSo({ x, y, ten }: { x: number; y: number; ten: string }) {
 function MayPhat({ x, y, h, s, onClick }: { x: number; y: number; h: "H1" | "H2"; s: TrangThai; onClick: () => void }) {
   const tt = s.may[h]
   const ten = TEN_TT_MAY[tt]
-  const mau = tt === "dung" ? MAU.mo : tt === "suaChua" ? "#f8fafc" : MAU.dong
+  const mau = tt === "dung" ? MAU.mo : tt === "suaChua" ? MAU.suaChua : MAU.dong
   return (
     <g className="cursor-pointer" onClick={onClick}>
       <title>{`${h} – ${ten}`}</title>
@@ -579,7 +582,7 @@ function DaiThaoTac({ chon, s, ketQua, dangChay, onDong, onMay, onDiesel }: {
     const h = chon.h, tt = s.may[h], mc = h === "H1" ? "901" : "902"
     noiDung = <>
       <b className="font-semibold">Tổ máy {h}</b>
-      <span style={{ color: tt === "dung" ? MAU.mo : tt === "suaChua" ? "#f8fafc" : MAU.dong }}>{TEN_TT_MAY[tt]}</span>
+      <span style={{ color: tt === "dung" ? MAU.mo : tt === "suaChua" ? MAU.suaChua : MAU.dong }}>{TEN_TT_MAY[tt]}</span>
       <span className="mx-1 h-4 w-px" style={{ background: MAU.vien }} />
       {nut("Lên không tải", tt === "dung", () => onMay(h, "khongTai"))}
       {nut("Dừng máy", tt === "khongTai" && s.tb[mc] !== "dong", () => onMay(h, "dung"))}

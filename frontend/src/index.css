@@ -152,3 +152,138 @@
 /* đèn chế độ đang chuyển tới: nhấp nháy tắt / sáng (trang Hệ thống kích từ) */
 @keyframes den-nhap { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0.12 } }
 .den-nhap { animation: den-nhap 1s linear infinite; }
+
+/* ===== Nhóm Mô phỏng: giao diện Sáng / Tối (F195 – F197), chỉ đổi màu =====
+   Màu trong hình vẽ trang kích từ viết dạng var(--kt-xxxxxx): tên là mã màu bản sáng, bản tối đổi giá trị.
+   Màu trang Thao tác nhất thứ: --nt-*. Bản tối cùng bảng màu xám than ngả xanh của trang Thao tác nhất thứ. */
+.mp-khung {
+  --kt-1d5fbf: #1D5FBF;
+  --kt-94a3b8: #94A3B8;
+  --kt-16a34a: #16A34A;
+  --kt-f1f5f9: #F1F5F9;
+  --kt-7c3aed: #7C3AED;
+  --kt-64748b: #64748B;
+  --kt-ea580c: #EA580C;
+  --kt-e2e8f0: #E2E8F0;
+  --kt-dc2626: #DC2626;
+  --kt-b45309: #B45309;
+  --kt-2f3437: #2F3437;
+  --kt-15803d: #15803D;
+  --kt-fef2f2: #FEF2F2;
+  --kt-fdba74: #FDBA74;
+  --kt-eef4fc: #EEF4FC;
+  --kt-ecfdf5: #ECFDF5;
+  --kt-e7e9e2: #E7E9E2;
+  --kt-e2ecfa: #E2ECFA;
+  --kt-cfd3c8: #CFD3C8;
+  --kt-cbd5e1: #CBD5E1;
+  --kt-b9bdb4: #B9BDB4;
+  --kt-991b1b: #991B1B;
+  --kt-1f3b14: #1F3B14;
+  --kt-0e7490: #0E7490;
+  --kt-fee2e2: #FEE2E2;
+  --kt-fce7f3: #FCE7F3;
+  --kt-fbd3dc: #FBD3DC;
+  --kt-fbbf24: #FBBF24;
+  --kt-eff6ff: #EFF6FF;
+  --kt-ef8a82: #EF8A82;
+  --kt-e0849a: #E0849A;
+  --kt-dcfce7: #DCFCE7;
+  --kt-c8554d: #C8554D;
+  --kt-be185d: #BE185D;
+  --kt-bbf7d0: #BBF7D0;
+  --kt-b91c1c: #B91C1C;
+  --kt-9f1239: #9F1239;
+  --kt-9ccf6a: #9CCF6A;
+  --kt-7fb34f: #7FB34F;
+  --kt-4f46e5: #4F46E5;
+  --kt-475569: #475569;
+  --kt-334155: #334155;
+  --kt-172554: #172554;
+  --kt-14532d: #14532D;
+  --kt-0f172a: #0F172A;
+  --kt-0891b2: #0891B2;
+  --nt-nen: #F4F6F9; --nt-khung: #FFFFFF; --nt-vien: #CBD5E1; --nt-chu: #0F172A; --nt-chu-phu: #475569;
+  --nt-dong: #DC2626; --nt-mo: #16A34A; --nt-mat-dien: #94A3B8; --nt-day-mat: #A3AEBB; --nt-dat: #EA580C; --nt-canh-bao: #B45309;
+  --nt-500: #0284C7; --nt-220: #1D4ED8; --nt-22: #0D9488; --nt-15: #DB2777; --nt-04: #A16207; --nt-sua-chua: #64748B; --nt-nut-chon: #E2E8F0;
+}
+.mp-toi {
+  --kt-1d5fbf: #60A5FA;
+  --kt-94a3b8: #7B8797;
+  --kt-16a34a: #22C55E;
+  --kt-f1f5f9: #223042;
+  --kt-7c3aed: #A78BFA;
+  --kt-64748b: #9AA5B4;
+  --kt-ea580c: #FB923C;
+  --kt-e2e8f0: #2B3746;
+  --kt-dc2626: #EF4444;
+  --kt-b45309: #FBBF24;
+  --kt-2f3437: #2F3437;
+  --kt-15803d: #4ADE80;
+  --kt-fef2f2: #3A1D1F;
+  --kt-fdba74: #C2703A;
+  --kt-eef4fc: #1E3A5F;
+  --kt-ecfdf5: #163326;
+  --kt-e7e9e2: #E7E9E2;
+  --kt-e2ecfa: #25466F;
+  --kt-cfd3c8: #CFD3C8;
+  --kt-cbd5e1: #3A4A5E;
+  --kt-b9bdb4: #B9BDB4;
+  --kt-991b1b: #F87171;
+  --kt-1f3b14: #1F3B14;
+  --kt-0e7490: #22D3EE;
+  --kt-fee2e2: #3F1D1D;
+  --kt-fce7f3: #3B1A2C;
+  --kt-fbd3dc: #4A2030;
+  --kt-fbbf24: #FBBF24;
+  --kt-eff6ff: #1A2A40;
+  --kt-ef8a82: #B4463F;
+  --kt-e0849a: #E0849A;
+  --kt-dcfce7: #14351F;
+  --kt-c8554d: #EF8A82;
+  --kt-be185d: #F472B6;
+  --kt-bbf7d0: #173A26;
+  --kt-b91c1c: #F87171;
+  --kt-9f1239: #FDA4AF;
+  --kt-9ccf6a: #9CCF6A;
+  --kt-7fb34f: #7FB34F;
+  --kt-4f46e5: #818CF8;
+  --kt-475569: #B4BDC9;
+  --kt-334155: #CBD5E1;
+  --kt-172554: #93C5FD;
+  --kt-14532d: #BBF7D0;
+  --kt-0f172a: #E9E4D8;
+  --kt-0891b2: #2DD4BF;
+  --nt-nen: #131A23; --nt-khung: #1A232E; --nt-vien: #2B3746; --nt-chu: #E9E4D8; --nt-chu-phu: #9AA5B4;
+  --nt-dong: #EF4444; --nt-mo: #22C55E; --nt-mat-dien: #5B6573; --nt-day-mat: #4F5866; --nt-dat: #FB923C; --nt-canh-bao: #FBBF24;
+  --nt-500: #7DD3FC; --nt-220: #3B82F6; --nt-22: #2DD4BF; --nt-15: #EC4899; --nt-04: #C9A96E; --nt-sua-chua: #F8FAFC; --nt-nut-chon: #2F3D4F;
+  color-scheme: dark;
+  --background: #131A23; --foreground: #E9E4D8; --card: #1A232E; --card-foreground: #E9E4D8;
+  --popover: #1A232E; --popover-foreground: #E9E4D8; --primary: #3B82F6; --primary-foreground: #FFFFFF;
+  --secondary: #223042; --secondary-foreground: #E9E4D8; --muted: #1F2A37; --muted-foreground: #9AA5B4;
+  --accent: #223042; --accent-foreground: #E9E4D8; --border: #2B3746; --input: #3A4A5E; --ring: #3B82F6;
+  --khung-dau: #1F2A37; --khung-chu: #E9E4D8; --khung-vien: #2B3746; --khung-nen: #161E28;
+  --color-chu: #E9E4D8; --color-chu-phu: #B4BDC9; --color-chu-nhat: #8D98A7;
+  --chu: #E9E4D8; --chu-phu: #B4BDC9; --chu-nhat: #8D98A7;
+  /* thang xám, các tông nhạt / đậm đảo chiều cho nền tối (nền nhạt thành nền tối, chữ đậm thành chữ sáng) */
+  --color-slate-50: #1C2530; --color-slate-100: #223042; --color-slate-200: #2B3746; --color-slate-300: #3A4A5E; --color-slate-400: #5B6B80;
+  --color-slate-500: #8D98A7; --color-slate-600: #A7B1BE; --color-slate-700: #C3CBD5; --color-slate-800: #DCE2E9; --color-slate-900: #EEF1F4;
+  --color-amber-50: #2E2614; --color-amber-100: #3A2F15; --color-amber-200: #5A4818; --color-amber-800: #FCD34D; --color-amber-900: #FDE68A; --color-amber-950: #1C1404;
+  --color-orange-50: #321F12; --color-orange-100: #412817; --color-orange-200: #5C3A1E; --color-orange-700: #FDBA74; --color-orange-800: #FED7AA;
+  --color-red-50: #331A1C; --color-red-100: #3F1D1F; --color-red-200: #5C2528; --color-red-700: #FCA5A5; --color-red-800: #FECACA; --color-red-900: #FEE2E2;
+  --color-green-50: #142B1D; --color-green-100: #173A26; --color-green-200: #1F4D33; --color-green-700: #86EFAC; --color-green-800: #BBF7D0; --color-green-900: #DCFCE7;
+  --color-emerald-50: #132B22; --color-emerald-100: #16382C; --color-emerald-700: #6EE7B7; --color-emerald-800: #A7F3D0;
+  --color-blue-50: #15253B; --color-blue-100: #1A2E4A; --color-blue-200: #1F3A5F; --color-blue-700: #93C5FD; --color-blue-800: #BFDBFE; --color-blue-900: #DBEAFE;
+  --color-white: #1A232E;
+  background: var(--background);
+  color: var(--foreground);
+}
+/* chữ trắng trên nền màu (nút đang chọn, nhãn trạng thái) vẫn trắng */
+.mp-toi .text-white { color: #FFFFFF; }
+/* hộp thoại, ô nổi hiện ngoài khung trang khi nhóm Mô phỏng đang tối */
+body[data-mp="toi"] [data-slot="popover-content"], body[data-mp="toi"] [data-slot="alert-dialog-content"], body[data-mp="toi"] [data-slot="select-content"] {
+  --popover: #1A232E; --popover-foreground: #E9E4D8; --background: #1A232E; --foreground: #E9E4D8; --border: #2B3746;
+  --muted-foreground: #9AA5B4; --input: #3A4A5E; --primary: #3B82F6; --primary-foreground: #FFFFFF; --accent: #223042; --accent-foreground: #E9E4D8;
+  --chu: #E9E4D8; --color-chu: #E9E4D8; --color-chu-phu: #B4BDC9;
+  color-scheme: dark; background: #1A232E; color: #E9E4D8; border-color: #2B3746;
+}
