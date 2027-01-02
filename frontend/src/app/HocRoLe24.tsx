@@ -69,40 +69,40 @@ function DoThi24({ s, yLo, yHi, tMax, fn, fu, troi, xem, lan, onKeo }: {
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-card" role="img" aria-label="Tỉ số điện áp trên tần số theo thời gian, ngưỡng bảo vệ 24G và tín hiệu"
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toX(e) }}
       onPointerMove={(e) => { if (keo.current) toX(e) }} onPointerUp={() => { keo.current = false }}>
-      <rect x={L} y={T} width={W - L - R} height={Math.max(0, py(s.vLo) - T)} fill="var(--kt-fee2e2)" opacity={0.35} />
-      <rect x={L} y={T} width={W - L - R} height={Math.max(0, py(s.vHi) - T)} fill="var(--kt-fee2e2)" opacity={0.8} />
+      <rect x={L} y={T} width={W - L - R} height={Math.max(0, py(s.vLo) - T)} fill="var(--bd-vung-cat)" opacity={0.35} />
+      <rect x={L} y={T} width={W - L - R} height={Math.max(0, py(s.vHi) - T)} fill="var(--bd-vung-cat)" opacity={0.8} />
       {vY.map((x) => <g key={x}>
-        <line x1={L} y1={py(x)} x2={W - R} y2={py(x)} stroke="var(--kt-f1f5f9)" />
-        <text x={L - 6} y={py(x) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{x}</text>
+        <line x1={L} y1={py(x)} x2={W - R} y2={py(x)} stroke="var(--bd-luoi)" />
+        <text x={L - 6} y={py(x) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">{x}</text>
       </g>)}
       {vT.map((t) => <g key={t}>
-        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="var(--kt-f1f5f9)" />
-        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, buocT < 1 ? 1 : 0)}</text>
+        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="var(--bd-luoi)" />
+        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)">{fmt(t, buocT < 1 ? 1 : 0)}</text>
       </g>)}
       <line x1={L} y1={PB} x2={W - R} y2={PB} stroke="var(--kt-94a3b8)" />
       <line x1={L} y1={T} x2={L} y2={PB} stroke="var(--kt-94a3b8)" />
-      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Thời gian (s)</text>
-      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">V/Hz (% UB/fđm)</text>
+      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">Thời gian (s)</text>
+      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--bd-chu-truc)">V/Hz (% UB/fđm)</text>
       {py(100) > T + 4 && py(100) < PB - 4 && <>
         <line x1={L} y1={py(100)} x2={W - R} y2={py(100)} stroke="var(--kt-cbd5e1)" strokeDasharray="4 4" />
-        <text x={L + 8} y={py(100) - 5} fontSize={11} fill="var(--kt-64748b)">Định mức 100 %</text></>}
-      <line x1={L} y1={py(s.vLo)} x2={W - R} y2={py(s.vLo)} stroke="var(--kt-1d4ed8)" strokeWidth={2.2} />
-      <text x={W - R - 6} y={py(s.vLo) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
+        <text x={L + 8} y={py(100) - 5} fontSize={11} fill="var(--bd-chu-truc)">Định mức 100 %</text></>}
+      <line x1={L} y1={py(s.vLo)} x2={W - R} y2={py(s.vLo)} stroke="var(--bd-duong)" strokeWidth={2.2} />
+      <text x={W - R - 6} y={py(s.vLo) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--bd-duong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">
         {fmt(s.vLo, 0)} %: cấp 1 báo động sau {fmt(s.t1, 0)} s · cấp 2 bắt đầu đếm</text>
-      <line x1={L} y1={py(s.vHi)} x2={W - R} y2={py(s.vHi)} stroke="var(--kt-1d4ed8)" strokeWidth={2.2} />
-      <text x={W - R - 6} y={py(s.vHi) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
+      <line x1={L} y1={py(s.vHi)} x2={W - R} y2={py(s.vHi)} stroke="var(--bd-duong)" strokeWidth={2.2} />
+      <text x={W - R - 6} y={py(s.vHi) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--bd-duong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">
         Từ {fmt(s.vHi, 0)} %: cấp 2 cắt sau {fmt(s.tMin, 0)} s</text>
-      <text x={L + 8} y={T + 16} fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)">Vùng tác động</text>
+      <text x={L + 8} y={T + 16} fontSize={12} fontWeight={600} fill="var(--bd-chu-cat)">Vùng tác động</text>
 
       {lan && lan.moc.filter((t) => t <= tCuoi).map((t, i) => <line key={i} x1={px(t)} y1={T} x2={px(t)} y2={LS + 2 * HL + 20} stroke="var(--kt-94a3b8)" strokeDasharray="3 3" />)}
       {fu && <path d={duong(fu, tCuoi)} fill="none" stroke="var(--kt-64748b)" strokeWidth={1.4} strokeDasharray="5 4" />}
-      {fu && troi != null && tCuoi > 1 && <text x={px(Math.min(tCuoi, tMax * 0.97)) - 4} y={py(fu(Math.min(tCuoi, tMax * 0.97))) + 16} textAnchor="end" fontSize={11} fill="var(--kt-475569)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">điện áp U (%)</text>}
+      {fu && troi != null && tCuoi > 1 && <text x={px(Math.min(tCuoi, tMax * 0.97)) - 4} y={py(fu(Math.min(tCuoi, tMax * 0.97))) + 16} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">điện áp U (%)</text>}
       {fn && <path d={duong(fn, tCuoi)} fill="none" stroke="var(--kt-c2410c)" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />}
-      {fn && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(fn(t))} r={6} fill="var(--kt-f59e0b)" stroke="var(--kt-a16207)" strokeWidth={2} /> })()}
+      {fn && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(fn(t))} r={6} fill="var(--bd-diem)" stroke="var(--bd-diem)" strokeWidth={2} /> })()}
 
       {DAI.map(([ten, k, mau], i) => <g key={k}>
         <text x={L - 6} y={LS + i * HL + 14} textAnchor="end" fontSize={10} fontWeight={600} fill={k === "tr" ? "var(--kt-b91c1c)" : "var(--kt-a16207)"}>{ten}</text>
-        <line x1={L} y1={LS + i * HL + 20} x2={W - R} y2={LS + i * HL + 20} stroke="var(--kt-e2e8f0)" />
+        <line x1={L} y1={LS + i * HL + 20} x2={W - R} y2={LS + i * HL + 20} stroke="var(--bd-luoi)" />
         {lan && troi != null && <path d={bac(lan[k] as [number, number][], LS + i * HL)} fill="none" stroke={mau} strokeWidth={2} />}
         {k === "c1" && lan && troi != null && lan.al.map(([a, b], j) => (
           <rect key={j} x={px(Math.min(a, tMax))} y={LS + 1} width={Math.max(2, px(Math.min(b, tMax)) - px(Math.min(a, tMax)))} height={18} fill="var(--kt-fcd34d)" opacity={0.6} />))}
@@ -131,20 +131,20 @@ function DacTuyen24({ s, xNay, acc }: { s: TriSo24; xNay: number | null; acc: nu
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-card" role="img" aria-label="Đặc tuyến thời gian cấp 2 của 24G">
       {[0.1, 1, 10, 100, 1000, 10000].map((t) => <g key={t}>
-        <line x1={L} y1={py(t)} x2={W - R} y2={py(t)} stroke="var(--kt-f1f5f9)" />
-        <text x={L - 6} y={py(t) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, t < 1 ? 1 : 0)}</text>
+        <line x1={L} y1={py(t)} x2={W - R} y2={py(t)} stroke="var(--bd-luoi)" />
+        <text x={L - 6} y={py(t) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">{fmt(t, t < 1 ? 1 : 0)}</text>
       </g>)}
       {[100, ...diem24(s).map(([x]) => x), 150].map((x) => <g key={x}>
-        <line x1={px(x)} y1={T} x2={px(x)} y2={B} stroke="var(--kt-f1f5f9)" />
-        <text x={px(x)} y={B + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{x}</text>
+        <line x1={px(x)} y1={T} x2={px(x)} y2={B} stroke="var(--bd-luoi)" />
+        <text x={px(x)} y={B + 14} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)">{x}</text>
       </g>)}
       <line x1={L} y1={B} x2={W - R} y2={B} stroke="var(--kt-94a3b8)" />
       <line x1={L} y1={T} x2={L} y2={B} stroke="var(--kt-94a3b8)" />
-      <text x={W - R} y={B + 28} textAnchor="end" fontSize={12} fill="var(--kt-475569)">V/Hz (% UB/fđm)</text>
-      <text transform={`translate(14 ${(T + B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Thời gian cắt (s)</text>
+      <text x={W - R} y={B + 28} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">V/Hz (% UB/fđm)</text>
+      <text transform={`translate(14 ${(T + B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--bd-chu-truc)">Thời gian cắt (s)</text>
       <line x1={L} y1={py(s.tMax)} x2={W - R} y2={py(s.tMax)} stroke="var(--kt-94a3b8)" strokeDasharray="4 4" />
-      <text x={W - R - 4} y={py(s.tMax) - 5} textAnchor="end" fontSize={11} fill="var(--kt-64748b)">tMax {fmt(s.tMax, 0)} s</text>
-      <text x={W - R - 4} y={py(s.tMin) - 5} textAnchor="end" fontSize={11} fill="var(--kt-64748b)">từ {fmt(s.vHi, 0)} %: {fmt(s.tMin, 0)} s</text>
+      <text x={W - R - 4} y={py(s.tMax) - 5} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">tMax {fmt(s.tMax, 0)} s</text>
+      <text x={W - R - 4} y={py(s.tMin) - 5} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">từ {fmt(s.vHi, 0)} %: {fmt(s.tMin, 0)} s</text>
       {d.map(([x, t], i) => <g key={i}>
         <line x1={L} y1={py(t)} x2={px(x)} y2={py(t)} stroke="var(--kt-64748b)" strokeWidth={0.8} strokeDasharray="5 4" />
         <line x1={px(x)} y1={py(t)} x2={px(x)} y2={B} stroke="var(--kt-64748b)" strokeWidth={0.8} strokeDasharray="5 4" />
@@ -159,14 +159,14 @@ function DacTuyen24({ s, xNay, acc }: { s: TriSo24; xNay: number | null; acc: nu
       <path d={pts.join(" ")} fill="none" stroke="var(--kt-dc2626)" strokeWidth={2.4} />
       {d.map(([x, t], i) => <g key={i}>
         <circle cx={px(x)} cy={py(t)} r={3} fill="var(--kt-fff)" stroke="var(--kt-0f172a)" strokeWidth={1.3} />
-        <text x={px(x) + 5} y={py(t) - 5} fontSize={10} fill="var(--kt-334155)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{fmt(t, 0)}</text>
+        <text x={px(x) + 5} y={py(t) - 5} fontSize={10} fill="var(--kt-334155)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{fmt(t, 0)}</text>
       </g>)}
       {xNay != null && <line x1={px(xNay)} y1={T} x2={px(xNay)} y2={B} stroke="var(--kt-c2410c)" strokeDasharray="3 3" />}
       {xNay != null && tNay != null && <>
-        <circle cx={px(xNay)} cy={py(tNay)} r={6} fill="var(--kt-f59e0b)" stroke="var(--kt-a16207)" strokeWidth={2} />
-        <text x={px(xNay) + (xNay > 135 ? -10 : 10)} y={py(tNay) + 18} textAnchor={xNay > 135 ? "end" : "start"} fontSize={12} fontWeight={600} fill="var(--kt-9a3412)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
+        <circle cx={px(xNay)} cy={py(tNay)} r={6} fill="var(--bd-diem)" stroke="var(--bd-diem)" strokeWidth={2} />
+        <text x={px(xNay) + (xNay > 135 ? -10 : 10)} y={py(tNay) + 18} textAnchor={xNay > 135 ? "end" : "start"} fontSize={12} fontWeight={600} fill="var(--kt-9a3412)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">
           {fmt(xNay, 1)} %: {ghiTG(tNay)}{acc != null ? ` · đã đếm ${fmt(Math.min(100, acc * 100), 0)} %` : ""}</text></>}
-      {xNay != null && tNay == null && <text x={px(xNay) + 6} y={B - 8} fontSize={12} fill="var(--kt-475569)">{fmt(xNay, 1)} %: dưới {fmt(s.vLo, 0)} %, không đếm</text>}
+      {xNay != null && tNay == null && <text x={px(xNay) + 6} y={B - 8} fontSize={12} fill="var(--bd-chu-truc)">{fmt(xNay, 1)} %: dưới {fmt(s.vLo, 0)} %, không đếm</text>}
     </svg>
   )
 }

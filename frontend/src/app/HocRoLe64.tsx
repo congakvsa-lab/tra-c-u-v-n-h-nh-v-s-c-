@@ -69,21 +69,21 @@ function MatPhangU3({ s, x, bomPt, onKeo }: { s: TriSo64; x: number | null; bomP
   const d = x != null ? doLuong64(s, x / 100) : null, bt = doLuong64(s, null)
   const pt = bomPt ?? (d ? { n: d.v3n, t: d.v3t } : null)
   const nhan = (xx: number, y: number, t: string, mau: string, anchor: "start" | "end" | "middle" = "start", dam = false) =>
-    <text x={xx} y={y} textAnchor={anchor} fontSize={11.5} fontWeight={dam ? 600 : 400} fill={mau} stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{t}</text>
+    <text x={xx} y={y} textAnchor={anchor} fontSize={11.5} fontWeight={dam ? 600 : 400} fill={mau} stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{t}</text>
   const tick = (p: number) => ({ x: px((p / 100) * A), y: py((1 - p / 100) * Bm) })
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none bg-card" role="img" aria-label="Đặc tuyến 64N hài bậc 3 trên mặt phẳng U3N – U3T"
       onPointerDown={(e) => { if (bomPt) return; keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); doi(e) }}
       onPointerMove={(e) => { if (keo.current) doi(e) }} onPointerUp={() => { keo.current = false }}>
       {Array.from({ length: xMax + 1 }, (_, i) => i).map((v) => <g key={"x" + v}>
-        <line x1={px(v)} y1={T} x2={px(v)} y2={T + h} stroke="var(--kt-f1f5f9)" />
-        <text x={px(v)} y={T + h + 15} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{v}</text></g>)}
+        <line x1={px(v)} y1={T} x2={px(v)} y2={T + h} stroke="var(--bd-luoi)" />
+        <text x={px(v)} y={T + h + 15} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)">{v}</text></g>)}
       {Array.from({ length: Math.floor(yMax / 2) + 1 }, (_, i) => i * 2).map((v) => <g key={"y" + v}>
-        <line x1={L} y1={py(v)} x2={L + w} y2={py(v)} stroke="var(--kt-f1f5f9)" />
-        <text x={L - 6} y={py(v) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{v}</text></g>)}
+        <line x1={L} y1={py(v)} x2={L + w} y2={py(v)} stroke="var(--bd-luoi)" />
+        <text x={L - 6} y={py(v) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">{v}</text></g>)}
       <line x1={L} y1={T + h} x2={L + w} y2={T + h} stroke="var(--kt-94a3b8)" /><line x1={L} y1={T} x2={L} y2={T + h} stroke="var(--kt-94a3b8)" />
-      <text x={L + w} y={H - 8} textAnchor="end" fontSize={12} fill="var(--kt-475569)">U3N – hài bậc 3 ở trung tính (V thứ cấp)</text>
-      <text x={14} y={T + h / 2} transform={`rotate(-90 14 ${T + h / 2})`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">U3T – hài bậc 3 ở đầu cực (V thứ cấp)</text>
+      <text x={L + w} y={H - 8} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">U3N – hài bậc 3 ở trung tính (V thứ cấp)</text>
+      <text x={14} y={T + h / 2} transform={`rotate(-90 14 ${T + h / 2})`} textAnchor="middle" fontSize={12} fill="var(--bd-chu-truc)">U3T – hài bậc 3 ở đầu cực (V thứ cấp)</text>
 
       {/* vùng tác động và hai đường ranh giới */}
       <path d={vungTren} fill="var(--kt-7c3aed)" fillOpacity={0.1} />
@@ -97,19 +97,19 @@ function MatPhangU3({ s, x, bomPt, onKeo }: { s: TriSo64; x: number | null; bomP
       {nhan(px(xMax) - 6, py(blk) + 15, `U3T < ${fmt(blk, 3)} V (${fmt(s.ut3blk, 0)} %): khóa`, "var(--kt-475569)", "end")}
 
       {/* đường đi khi điểm chạm đất dịch từ trung tính (trên trái) ra đầu cực (dưới phải) */}
-      <line x1={px(0)} y1={py(Bm)} x2={px(A)} y2={py(0)} stroke="var(--kt-a16207)" strokeDasharray="2 4" strokeWidth={1.5} />
+      <line x1={px(0)} y1={py(Bm)} x2={px(A)} y2={py(0)} stroke="var(--bd-diem)" strokeDasharray="2 4" strokeWidth={1.5} />
       {[0, 10, 20, 33, 70, 100].map((p) => { const q = tick(p); return <g key={p}>
         <circle cx={q.x} cy={q.y} r={2.5} fill="var(--kt-a16207)" />
         {nhan(q.x + 6, q.y - 5, `${p} %`, "var(--kt-a16207)")}</g> })}
 
       {/* điểm thử biên bản và điểm bình thường */}
-      <circle cx={px(DIEM_BB64.h3.u3n)} cy={py(DIEM_BB64.h3.u3t)} r={5} fill="var(--kt-fff)" stroke="var(--kt-1d4ed8)" strokeWidth={2} />
+      <circle cx={px(DIEM_BB64.h3.u3n)} cy={py(DIEM_BB64.h3.u3t)} r={5} fill="var(--kt-fff)" stroke="var(--bd-duong)" strokeWidth={2} />
       {nhan(px(DIEM_BB64.h3.u3n) + 8, py(DIEM_BB64.h3.u3t) + 16, "biên bản: 1,159 V; 4,43 V", "var(--kt-1d4ed8)")}
       <circle cx={px(bt.v3n)} cy={py(bt.v3t)} r={6} fill="var(--kt-16a34a)" stroke="var(--kt-15803d)" strokeWidth={1.5} />
       {nhan(px(bt.v3n) + 9, py(bt.v3t) + 4, `bình thường (ước lượng) ${fmt(bt.v3n, 2)} V; ${fmt(bt.v3t, 2)} V`, "var(--kt-15803d)", "start", true)}
 
       {pt && <g>
-        <circle cx={px(Math.min(pt.n, xMax))} cy={py(Math.min(pt.t, yMax))} r={8} fill="var(--kt-f59e0b)" stroke="var(--kt-a16207)" strokeWidth={2} />
+        <circle cx={px(Math.min(pt.n, xMax))} cy={py(Math.min(pt.t, yMax))} r={8} fill="var(--bd-diem)" stroke="var(--bd-diem)" strokeWidth={2} />
         {(() => { const qx = px(Math.min(pt.n, xMax)), trai = qx > L + 110
           return nhan(trai ? qx - 11 : qx + 11, py(Math.min(pt.t, yMax)) + (trai ? 4 : 18), bomPt ? "đang bơm" : `chạm đất ${x} %`, "var(--kt-92400e)", trai ? "end" : "start", true) })()}
       </g>}

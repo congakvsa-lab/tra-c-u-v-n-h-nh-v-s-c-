@@ -67,31 +67,31 @@ function DoThi59({ s, dv, tMax, ap, luoi, troi, xem, lan, zoom, onKeo }: {
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-card" role="img" aria-label="Điện áp máy phát theo thời gian, ngưỡng bảo vệ 59 và tín hiệu START, TRIP"
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toU(e) }}
       onPointerMove={(e) => { if (keo.current) toU(e) }} onPointerUp={() => { keo.current = false }}>
-      <rect x={L} y={T} width={W - L - R} height={Math.max(0, yT - T)} fill="var(--kt-fef2f2)" />
+      <rect x={L} y={T} width={W - L - R} height={Math.max(0, yT - T)} fill="var(--bd-vung-cat)" />
       {vU.map((u) => <g key={u}>
-        <line x1={L} y1={py(u)} x2={W - R} y2={py(u)} stroke="var(--kt-f1f5f9)" />
-        <text x={L - 6} y={py(u) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{fmt(dv.tu(u), 1)}</text>
+        <line x1={L} y1={py(u)} x2={W - R} y2={py(u)} stroke="var(--bd-luoi)" />
+        <text x={L - 6} y={py(u) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">{fmt(dv.tu(u), 1)}</text>
       </g>)}
       {vT.map((t) => <g key={t}>
-        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="var(--kt-f1f5f9)" />
-        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, buocT < 1 ? 2 : 0)}</text>
+        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="var(--bd-luoi)" />
+        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)">{fmt(t, buocT < 1 ? 2 : 0)}</text>
       </g>)}
       <line x1={L} y1={PB} x2={W - R} y2={PB} stroke="var(--kt-94a3b8)" />
       <line x1={L} y1={T} x2={L} y2={PB} stroke="var(--kt-94a3b8)" />
-      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Thời gian (s)</text>
-      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Điện áp ({dv.ten})</text>
+      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">Thời gian (s)</text>
+      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--bd-chu-truc)">Điện áp ({dv.ten})</text>
 
       {/* Ngưỡng 59 và mức trở về (hysteresis) */}
-      <line x1={L} y1={yT} x2={W - R} y2={yT} stroke="var(--kt-1d4ed8)" strokeWidth={2.5} />
-      <line x1={L} y1={yH} x2={W - R} y2={yH} stroke="var(--kt-1d4ed8)" strokeWidth={1} strokeDasharray="3 3" />
-      <text x={W - R - 6} y={yT - 8} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
+      <line x1={L} y1={yT} x2={W - R} y2={yT} stroke="var(--bd-duong)" strokeWidth={2.5} />
+      <line x1={L} y1={yH} x2={W - R} y2={yH} stroke="var(--bd-duong)" strokeWidth={1} strokeDasharray="3 3" />
+      <text x={W - R - 6} y={yT - 8} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--bd-duong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">
         U1&gt; {fmt(s.pct, 0)} % UB = {dv.U(s.pct)} · t1 = {fmt(s.t, 1)} s</text>
-      {zoom && <text x={W - R - 6} y={yH + 14} textAnchor="end" fontSize={11} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
+      {zoom && <text x={W - R - 6} y={yH + 14} textAnchor="end" fontSize={11} fill="var(--bd-duong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">
         mức trở về {fmt(s.pct - HYST59, 1)} % (hysteresis {fmt(HYST59, 1)} %)</text>}
-      <text x={W - R - 6} y={T + 16} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)">Vùng tác động</text>
+      <text x={W - R - 6} y={T + 16} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--bd-chu-cat)">Vùng tác động</text>
       {py(100) < PB - 4 && <>
         <line x1={L} y1={py(100)} x2={W - R} y2={py(100)} stroke="var(--kt-cbd5e1)" strokeDasharray="4 4" />
-        <text x={L + 8} y={py(100) + 14} fontSize={11} fill="var(--kt-64748b)">Định mức 100 %</text></>}
+        <text x={L + 8} y={py(100) + 14} fontSize={11} fill="var(--bd-chu-truc)">Định mức 100 %</text></>}
 
       {/* Mốc START, TRIP: nét đứt dọc xuyên qua đồ thị và hai dải tín hiệu */}
       {moc.filter((t) => t <= tCuoi).map((t, i) => <line key={i} x1={px(t)} y1={T} x2={px(t)} y2={LT + 22} stroke="var(--kt-94a3b8)" strokeDasharray="3 3" />)}
@@ -99,18 +99,18 @@ function DoThi59({ s, dv, tMax, ap, luoi, troi, xem, lan, zoom, onKeo }: {
       {/* Áp lưới 220 kV (chỉ tình huống ⑪): cùng thang % định mức, nét đứt xám */}
       {luoi && <>
         <path d={duong(luoi.f, tCuoi)} fill="none" stroke="var(--kt-94a3b8)" strokeWidth={1.8} strokeDasharray="6 4" />
-        {tCuoi > DD59.tDinh && <text x={px(DD59.tDinh)} y={py(luoi.dinh) - 6} textAnchor="middle" fontSize={11} fill="var(--kt-64748b)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Áp lưới {fmt(luoi.dinh, 0)} %</text>}
+        {tCuoi > DD59.tDinh && <text x={px(DD59.tDinh)} y={py(luoi.dinh) - 6} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">Áp lưới {fmt(luoi.dinh, 0)} %</text>}
       </>}
       {ap && <path d={duong(ap, tCuoi)} fill="none" stroke="var(--kt-c2410c)" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />}
-      {ap && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(ap(t))} r={6} fill="var(--kt-f59e0b)" stroke="var(--kt-a16207)" strokeWidth={2} /> })()}
+      {ap && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(ap(t))} r={6} fill="var(--bd-diem)" stroke="var(--bd-diem)" strokeWidth={2} /> })()}
 
       {/* Hai dải tín hiệu */}
-      <text x={L - 6} y={LS + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-a16207)">START</text>
-      <text x={L - 6} y={LT + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-b91c1c)">TRIP</text>
-      <line x1={L} y1={LS + 22} x2={W - R} y2={LS + 22} stroke="var(--kt-e2e8f0)" />
-      <line x1={L} y1={LT + 22} x2={W - R} y2={LT + 22} stroke="var(--kt-e2e8f0)" />
+      <text x={L - 6} y={LS + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--bd-diem)">START</text>
+      <text x={L - 6} y={LT + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--bd-chu-cat)">TRIP</text>
+      <line x1={L} y1={LS + 22} x2={W - R} y2={LS + 22} stroke="var(--bd-luoi)" />
+      <line x1={L} y1={LT + 22} x2={W - R} y2={LT + 22} stroke="var(--bd-luoi)" />
       {lan && troi != null && <>
-        <path d={bac(lan.st, LS)} fill="none" stroke="var(--kt-d97706)" strokeWidth={2} />
+        <path d={bac(lan.st, LS)} fill="none" stroke="var(--bd-nguong)" strokeWidth={2} />
         <path d={bac(lan.tr, LT)} fill="none" stroke="var(--kt-dc2626)" strokeWidth={2} />
         {/* t1: từ lúc START (lần dẫn tới cắt) tới TRIP */}
         {lan.tr.map(([a], i) => {
@@ -119,7 +119,7 @@ function DoThi59({ s, dv, tMax, ap, luoi, troi, xem, lan, zoom, onKeo }: {
           const y = LT - 12
           return <g key={i}>
             <line x1={px(b0) + 2} y1={y} x2={px(a) - 2} y2={y} stroke="var(--kt-475569)" strokeDasharray="2 2" markerEnd="url(#mt59)" markerStart="url(#md59)" />
-            <text x={px(a) + 8} y={y + 4} fontSize={11} fill="var(--kt-334155)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">t1 = {fmt(s.t, 1)} s</text>
+            <text x={px(a) + 8} y={y + 4} fontSize={11} fill="var(--kt-334155)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">t1 = {fmt(s.t, 1)} s</text>
           </g>
         })}
       </>}

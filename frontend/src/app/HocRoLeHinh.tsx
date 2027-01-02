@@ -219,7 +219,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {ln(X + 26, Y.hv, X + 94, Y.hv, 2, DO)}
       <circle cx={X + 55} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} /><circle cx={X + 65} cy={Y.hv} r={6} fill="none" stroke={XANH_CT} strokeWidth={1.8} />
       {ln(X + 94, Y.hv, X + 94, Y.hv + 10, 2, LINE)}{ln(X + 86, Y.hv + 10, X + 102, Y.hv + 10)}{ln(X + 89, Y.hv + 14, X + 99, Y.hv + 14)}{ln(X + 92, Y.hv + 18, X + 96, Y.hv + 18)}
-      <text x={X - 34} y={Y.hv - 14} textAnchor="end" fontSize={13} fontWeight={700}>T1</text>
+      <text x={X - 34} y={Y.hv - 14} textAnchor="end" fontSize={13} fontWeight={700} fill="var(--kt-0f172a)">T1</text>
       <text x={X + 34} y={Y.lv + 2} fontSize={12} fill={XAM}>200 MVA</text>
       <text x={X + 34} y={Y.lv + 16} fontSize={12} fill={XAM}>230/15,75 kV · YNd11</text>
       {ln(X, Y.lv + 26, X, Y.ct3 - 12)}
@@ -232,7 +232,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {ln(NH, Y.ctTD + 12, NH, 300)}
       <circle cx={NH} cy={308} r={8} fill="var(--kt-fff)" stroke={LINE} strokeWidth={1.6} />
       <circle cx={NH} cy={320} r={8} fill="var(--kt-fff)" stroke={LINE} strokeWidth={1.6} />
-      <text x={NH - 14} y={318} textAnchor="end" fontSize={13} fontWeight={700}>TD91</text>
+      <text x={NH - 14} y={318} textAnchor="end" fontSize={13} fontWeight={700} fill="var(--kt-0f172a)">TD91</text>
       {ln(NH, 328, NH, 342)}
       <MayCat x={NH} y={355} mo={mo.has("QFB1")} lbl="QFB1" />
       {ln(NH, 368, NH, 378)}{ln(NH - 15, 378, NH + 15, 378, 3)}
@@ -256,7 +256,7 @@ export function SoDo({ mo, vung, dong, dv, suCo, onSuCo, bv21, tenKC = "21", die
       {/* Máy phát: đỏ khi 901 đóng (đang phát), trắng khi 901 mở */}
       <circle cx={X} cy={Y.mf} r={26} fill={mf.nen} stroke={mf.vien} strokeWidth={2.5} />
       <path d={`M${X - 13} ${Y.mf} q6.5 -12 13 0 t13 0`} fill="none" stroke={mf.song} strokeWidth={2.2} />
-      <text x={X - 34} y={Y.mf - 14} textAnchor="end" fontSize={13} fontWeight={700}>H1</text>
+      <text x={X - 34} y={Y.mf - 14} textAnchor="end" fontSize={13} fontWeight={700} fill="var(--kt-0f172a)">H1</text>
       <text x={X + 34} y={Y.mf - 4} fontSize={12} fill={XAM}>170 MW</text>
       <text x={X + 34} y={Y.mf + 10} fontSize={12} fill={XAM}>15,75 kV</text>
       {ln(X, Y.mf + 26, X, Y.tt - 12)}

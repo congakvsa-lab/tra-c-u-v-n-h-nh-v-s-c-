@@ -85,26 +85,26 @@ function MatPhangRX({ s, z, mo, dv, onKeo, tai, toan }: { s: TriSo21; z: Z | nul
       onPointerMove={(e) => { if (keo.current) toZ(e) }} onPointerUp={() => { keo.current = false }}>
       {vach.map((v) => (
         <g key={v}>
-          <line x1={cx + v * sc} y1={0} x2={cx + v * sc} y2={H} stroke="var(--kt-f1f5f9)" />
-          <line x1={cx - v * sc} y1={0} x2={cx - v * sc} y2={H} stroke="var(--kt-f1f5f9)" />
-          <line x1={0} y1={cy - v * sc} x2={W} y2={cy - v * sc} stroke="var(--kt-f1f5f9)" />
-          <line x1={0} y1={cy + v * sc} x2={W} y2={cy + v * sc} stroke="var(--kt-f1f5f9)" />
-          <text x={cx + v * sc} y={cy + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{dv.so(v)}</text>
-          <text x={cx - 6} y={cy - v * sc + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{dv.so(v)}</text>
+          <line x1={cx + v * sc} y1={0} x2={cx + v * sc} y2={H} stroke="var(--bd-luoi)" />
+          <line x1={cx - v * sc} y1={0} x2={cx - v * sc} y2={H} stroke="var(--bd-luoi)" />
+          <line x1={0} y1={cy - v * sc} x2={W} y2={cy - v * sc} stroke="var(--bd-luoi)" />
+          <line x1={0} y1={cy + v * sc} x2={W} y2={cy + v * sc} stroke="var(--bd-luoi)" />
+          <text x={cx + v * sc} y={cy + 14} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{dv.so(v)}</text>
+          <text x={cx - 6} y={cy - v * sc + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{dv.so(v)}</text>
         </g>
       ))}
       <line x1={0} y1={cy} x2={W} y2={cy} stroke="var(--kt-94a3b8)" />
       <line x1={cx} y1={0} x2={cx} y2={H} stroke="var(--kt-94a3b8)" />
-      <text x={W - 8} y={cy - 6} textAnchor="end" fontSize={12} fill="var(--kt-475569)">R ({dv.ten})</text>
-      <text x={cx + 6} y={14} fontSize={12} fill="var(--kt-475569)">X ({dv.ten})</text>
+      <text x={W - 8} y={cy - 6} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">R ({dv.ten})</text>
+      <text x={cx + 6} y={14} fontSize={12} fill="var(--bd-chu-truc)">X ({dv.ten})</text>
       <text x={10} y={18} fontSize={12} fill="var(--kt-0f766e)">↑ phía lưới (qua MBA T1)</text>
       <text x={10} y={H - 10} fontSize={12} fill="var(--kt-9a3412)">↓ phía máy phát</text>
 
       {/* Hai vùng: vòng tròn tâm ở gốc (không hướng) */}
-      <circle cx={cx} cy={cy} r={s.z2 * sc} fill="var(--kt-fff7ed)" stroke="var(--kt-1d4ed8)" strokeWidth={2} />
-      <circle cx={cx} cy={cy} r={s.z1 * sc} fill="var(--kt-fef2f2)" stroke="var(--kt-1d4ed8)" strokeWidth={3} />
-      <text x={cx - s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-c2410c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{xa ? "Vùng 2" : <>Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</>}</text>
-      {!xa && <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>}
+      <circle cx={cx} cy={cy} r={s.z2 * sc} fill="var(--bd-vung-cat-ham)" stroke="var(--bd-duong)" strokeWidth={2} />
+      <circle cx={cx} cy={cy} r={s.z1 * sc} fill="var(--bd-vung-cat)" stroke="var(--bd-duong)" strokeWidth={3} />
+      <text x={cx - s.z2 * sc * 0.72} y={cy - s.z2 * sc * 0.72 - 4} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--bd-chu-cat-ham)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{xa ? "Vùng 2" : <>Vùng 2 · {dv.D(s.z2)} · {s.g2}° · {fmt(s.t2, 1)} s</>}</text>
+      {!xa && <text x={cx + s.z1 * sc * 0.45} y={cy + s.z1 * sc * 0.55 + 14} fontSize={12} fontWeight={600} fill="var(--bd-chu-cat)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">Vùng 1 · {dv.D(s.z1)} · {s.g1}° · {fmt(s.t1, 1)} s</text>}
 
       {/* Góc đặc tính: đường kính của vòng tròn nghiêng theo góc cài đặt. Vòng tròn tâm ở gốc (tầm với thuận = ngược)
           nên góc không làm đổi hình vùng; góc chỉ có tác dụng khi tầm với thuận khác tầm với ngược. */}
@@ -114,7 +114,7 @@ function MatPhangRX({ s, z, mo, dv, onKeo, tai, toan }: { s: TriSo21; z: Z | nul
           <g key={g + "" + zr}>
             <line x1={b.x} y1={b.y} x2={a.x} y2={a.y} stroke={mau} strokeWidth={2} strokeDasharray="7 4" />
             <path d={`M${cx + rc} ${cy} A${rc} ${rc} 0 0 0 ${c.x} ${c.y}`} fill="none" stroke={mau} strokeWidth={1.6} />
-            <text x={c.x + 8 + rc * 0.15} y={c.y + rc * 0.45} fontSize={12} fontWeight={700} fill={mau} stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{g}°</text>
+            <text x={c.x + 8 + rc * 0.15} y={c.y + rc * 0.45} fontSize={12} fontWeight={700} fill={mau} stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{g}°</text>
           </g>
         )
       })}
@@ -131,8 +131,8 @@ function MatPhangRX({ s, z, mo, dv, onKeo, tai, toan }: { s: TriSo21; z: Z | nul
       })()}
       {dot && (
         <g>
-          <circle cx={dot.x} cy={dot.y} r={8} fill="var(--kt-f59e0b)" fillOpacity={mo ? 0.45 : 1} stroke="var(--kt-a16207)" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
-          {dot.ngoai && <text x={dot.x - 12} y={dot.y - 12} textAnchor="end" fontSize={12} fill="var(--kt-a16207)">→ {dv.D(z!.m)} (ngoài đồ thị)</text>}
+          <circle cx={dot.x} cy={dot.y} r={8} fill="var(--bd-diem)" fillOpacity={mo ? 0.45 : 1} stroke="var(--bd-diem)" strokeWidth={2} strokeDasharray={mo ? "3 2" : undefined} />
+          {dot.ngoai && <text x={dot.x - 12} y={dot.y - 12} textAnchor="end" fontSize={12} fill="var(--bd-diem)">→ {dv.D(z!.m)} (ngoài đồ thị)</text>}
         </g>
       )}
     </svg>

@@ -61,40 +61,40 @@ function MatPhang32({ s, pq, duong, xem, dv, hep, onKeo }: {
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toPQ(e) }}
       onPointerMove={(e) => { if (keo.current) toPQ(e) }} onPointerUp={() => { keo.current = false }}>
       {/* Vùng cắt: bên trái đường thẳng đứng P = −ngưỡng */}
-      <rect x={0} y={0} width={Math.max(0, xT)} height={H} fill="var(--kt-fef2f2)" />
+      <rect x={0} y={0} width={Math.max(0, xT)} height={H} fill="var(--bd-vung-cat)" />
       {vX.map((a) => <g key={"x" + a}>
-        <line x1={px(a)} y1={0} x2={px(a)} y2={H} stroke="var(--kt-f1f5f9)" />
-        <text x={px(a)} y={py(0) + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
+        <line x1={px(a)} y1={0} x2={px(a)} y2={H} stroke="var(--bd-luoi)" />
+        <text x={px(a)} y={py(0) + 14} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
       </g>)}
       {vY.map((a) => <g key={"y" + a}>
-        <line x1={0} y1={py(a)} x2={W} y2={py(a)} stroke="var(--kt-f1f5f9)" />
-        <text x={px(0) - 6} y={py(a) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
+        <line x1={0} y1={py(a)} x2={W} y2={py(a)} stroke="var(--bd-luoi)" />
+        <text x={px(0) - 6} y={py(a) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
       </g>)}
       <line x1={0} y1={py(0)} x2={W} y2={py(0)} stroke="var(--kt-94a3b8)" />
       <line x1={px(0)} y1={0} x2={px(0)} y2={H} stroke="var(--kt-94a3b8)" />
-      <text x={W - 8} y={py(0) - 6} textAnchor="end" fontSize={12} fill="var(--kt-475569)">P ({dv.ten})</text>
-      <text x={px(0) + 6} y={14} fontSize={12} fill="var(--kt-475569)">Q ({dv.tenQ})</text>
+      <text x={W - 8} y={py(0) - 6} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">P ({dv.ten})</text>
+      <text x={px(0) + 6} y={14} fontSize={12} fill="var(--bd-chu-truc)">Q ({dv.tenQ})</text>
       <text x={W - 8} y={H - 10} textAnchor="end" fontSize={12} fill="var(--kt-0f766e)">Phát công suất lên lưới →</text>
       <text x={8} y={H - 10} fontSize={12} fill="var(--kt-9a3412)">← Nhận công suất từ lưới</text>
 
       {/* Đặc tính 32: đường thẳng đứng */}
-      <line x1={xT} y1={0} x2={xT} y2={H} stroke="var(--kt-1d4ed8)" strokeWidth={3} />
-      <text x={xT - 6} y={hep ? 22 : 36} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Vùng cắt 32</text>
-      <text x={xT - 6} y={hep ? 38 : 52} textAnchor="end" fontSize={11} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">sau {fmt(s.t, 1)} s</text>
-      <text x={xT + 6} y={hep ? 22 : py(0) + 32} fontSize={12} fontWeight={600} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">P = −{dv.P(c.pTrip)} ({fmt(s.pct, 1)} % SB)</text>
+      <line x1={xT} y1={0} x2={xT} y2={H} stroke="var(--bd-duong)" strokeWidth={3} />
+      <text x={xT - 6} y={hep ? 22 : 36} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--bd-chu-cat)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">Vùng cắt 32</text>
+      <text x={xT - 6} y={hep ? 38 : 52} textAnchor="end" fontSize={11} fill="var(--bd-chu-cat)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">sau {fmt(s.t, 1)} s</text>
+      <text x={xT + 6} y={hep ? 22 : py(0) + 32} fontSize={12} fontWeight={600} fill="var(--bd-duong)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">P = −{dv.P(c.pTrip)} ({fmt(s.pct, 1)} % SB)</text>
 
       {/* Đường đi (tình huống ⑧, ⑨) */}
-      {path && <path d={path} fill="none" stroke="var(--kt-a16207)" strokeWidth={2} strokeDasharray="5 4" opacity={0.6} />}
+      {path && <path d={path} fill="none" stroke="var(--bd-diem)" strokeWidth={2} strokeDasharray="5 4" opacity={0.6} />}
       {/* Điểm làm việc bình thường */}
       <g>
         <circle cx={tai.x} cy={tai.y} r={6} fill={pq ? "var(--kt-fff)" : "var(--kt-16a34a)"} stroke="var(--kt-16a34a)" strokeWidth={2} />
-        <text x={tai.x - 10} y={tai.y < 30 ? tai.y + 16 : tai.y - 10} textAnchor="end" fontSize={11} fill="var(--kt-15803d)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
+        <text x={tai.x - 10} y={tai.y < 30 ? tai.y + 16 : tai.y - 10} textAnchor="end" fontSize={11} fill="var(--bd-chu-ham)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">
           Làm việc bình thường · 170 MW{taiNgoai ? " (ngoài khung →)" : ""}</text>
       </g>
       {dot && (
         <g>
-          <circle cx={dot.x} cy={dot.y} r={8} fill="var(--kt-f59e0b)" fillOpacity={xem ? 0.45 : 1} stroke="var(--kt-a16207)" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
-          {dot.ngoai && <text x={dot.x - 12} y={dot.y + 18} textAnchor="end" fontSize={12} fill="var(--kt-a16207)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">P = {dv.P(pq!.p)} (ngoài khung)</text>}
+          <circle cx={dot.x} cy={dot.y} r={8} fill="var(--bd-diem)" fillOpacity={xem ? 0.45 : 1} stroke="var(--bd-diem)" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
+          {dot.ngoai && <text x={dot.x - 12} y={dot.y + 18} textAnchor="end" fontSize={12} fill="var(--bd-diem)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">P = {dv.P(pq!.p)} (ngoài khung)</text>}
         </g>
       )}
     </svg>

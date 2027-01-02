@@ -85,30 +85,30 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo, tai }: {
   const A = { x: px(0), y: py(h.A) }, B = { x: px(0), y: py(h.B) }, C = { x: px(0), y: py(h.C) }
   const E = { x: px(h.DE), y: py(h.D) }, F = { x: px(-h.DF), y: py(h.D) }
   const chu = (x: number, y: number, t: string, o: { a?: "start" | "end" | "middle"; c?: string; w?: number } = {}) =>
-    <text x={x} y={y} textAnchor={o.a ?? "start"} fontSize={12} fontWeight={o.w ?? 600} fill={o.c ?? "var(--kt-1e3a8a)"} stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{t}</text>
+    <text x={x} y={y} textAnchor={o.a ?? "start"} fontSize={12} fontWeight={o.w ?? 600} fill={o.c ?? "var(--kt-1e3a8a)"} stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{t}</text>
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-card" role="img" aria-label="Mặt phẳng tổng trở R–X của bảo vệ mất đồng bộ"
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toZ(e) }}
       onPointerMove={(e) => { if (keo.current) toZ(e) }} onPointerUp={() => { keo.current = false }}>
       {vachR.map((a) => <g key={"r" + a}>
-        <text x={px(a)} y={py(0) + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
+        <text x={px(a)} y={py(0) + 14} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
       </g>)}
       {vachX.map((a) => <g key={"x" + a}>
-        <line x1={0} y1={py(a)} x2={W} y2={py(a)} stroke="var(--kt-f1f5f9)" />
-        <text x={px(0) - 6} y={py(a) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
+        <line x1={0} y1={py(a)} x2={W} y2={py(a)} stroke="var(--bd-luoi)" />
+        <text x={px(0) - 6} y={py(a) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
       </g>)}
       <line x1={0} y1={py(0)} x2={W} y2={py(0)} stroke="var(--kt-94a3b8)" />
       <line x1={px(0)} y1={0} x2={px(0)} y2={H} stroke="var(--kt-94a3b8)" />
-      <text x={W - 8} y={py(0) - 24} textAnchor="end" fontSize={12} fill="var(--kt-475569)">R ({dv.ten})</text>
-      <text x={px(0) + 6} y={14} fontSize={12} fill="var(--kt-475569)">X ({dv.ten})</text>
+      <text x={W - 8} y={py(0) - 24} textAnchor="end" fontSize={12} fill="var(--bd-chu-truc)">R ({dv.ten})</text>
+      <text x={px(0) + 6} y={14} fontSize={12} fill="var(--bd-chu-truc)">X ({dv.ten})</text>
       <text x={W - 8} y={18} textAnchor="end" fontSize={12} fill="var(--kt-0f766e)">Tổ máy phát công suất (vùng tải) →</text>
       <text x={8} y={H - 10} fontSize={12} fill="var(--kt-9a3412)">← Trượt cực: điểm tổng trở đi từ phải sang trái</text>
 
       <defs><clipPath id={idCat}><rect x={0} y={0} width={W} height={H} /></clipPath></defs>
       {/* Hình thoi: nửa phải (khởi động) và nửa trái (cắt) */}
-      <path d={`M${A.x} ${A.y} L${E.x} ${E.y} L${B.x} ${B.y} Z`} fill="var(--kt-fff7ed)" />
-      <path d={`M${A.x} ${A.y} L${F.x} ${F.y} L${B.x} ${B.y} Z`} fill="var(--kt-fef2f2)" />
-      <path d={`M${A.x} ${A.y} L${E.x} ${E.y} L${B.x} ${B.y} L${F.x} ${F.y} Z`} fill="none" stroke="var(--kt-1d4ed8)" strokeWidth={3} strokeLinejoin="round" />
+      <path d={`M${A.x} ${A.y} L${E.x} ${E.y} L${B.x} ${B.y} Z`} fill="var(--bd-vung-cat-ham)" />
+      <path d={`M${A.x} ${A.y} L${F.x} ${F.y} L${B.x} ${B.y} Z`} fill="var(--bd-vung-cat)" />
+      <path d={`M${A.x} ${A.y} L${E.x} ${E.y} L${B.x} ${B.y} L${F.x} ${F.y} Z`} fill="none" stroke="var(--bd-duong)" strokeWidth={3} strokeLinejoin="round" />
       <line x1={F.x} y1={F.y} x2={E.x} y2={E.y} stroke="var(--kt-94a3b8)" strokeDasharray="4 3" />
       {/* Đoạn AB: B–C vùng 1 (đỏ), C–A vùng 2 */}
       <line x1={B.x} y1={B.y} x2={C.x} y2={C.y} stroke="var(--kt-dc2626)" strokeWidth={5} strokeLinecap="round" />
@@ -116,27 +116,27 @@ function MatPhang78({ s, z, duong, daDi, vet, xem, dv, onKeo, tai }: {
       {chu(A.x + 8, A.y - 4, `A · ${dv.D(h.A / s.k)} (ZA ${s.za} %)`)}
       {chu(B.x + 8, B.y + 14, `B · −${dv.D(-h.B / s.k)} (ZB ${s.zb} %)`)}
       {chu(C.x - 7, C.y + 4, "C", { a: "end", c: "var(--kt-b91c1c)", w: 700 })}
-      <text x={C.x - 7} y={C.y + 16} textAnchor="end" fontSize={10} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{dv.D(h.C / s.k)}</text>
+      <text x={C.x - 7} y={C.y + 16} textAnchor="end" fontSize={10} fill="var(--bd-chu-truc)" stroke="var(--bd-vien-chu)" strokeWidth={3} paintOrder="stroke">{dv.D(h.C / s.k)}</text>
       {chu(px(0) + 8, py(h.B * 0.62), "vùng 1", { c: "var(--kt-b91c1c)", w: 600 })}
       {chu(px(0) - 8, py((h.C + h.A) / 2) + 4, s.v2 ? "vùng 2" : "vùng 2 (tắt)", { a: "end", c: "var(--kt-c2410c)", w: 600 })}
       {chu(E.x + 6, E.y + 4, `E · ${s.sa}°`)}
       {chu(F.x - 6, F.y + 4, `F · ${s.ta}°`, { a: "end" })}
-      <circle cx={px(h.G)} cy={py(0)} r={4} fill="var(--kt-fff)" stroke="var(--kt-1d4ed8)" strokeWidth={2} />
-      <circle cx={px(-h.H)} cy={py(0)} r={4} fill="var(--kt-fff)" stroke="var(--kt-1d4ed8)" strokeWidth={2} />
+      <circle cx={px(h.G)} cy={py(0)} r={4} fill="var(--kt-fff)" stroke="var(--bd-duong)" strokeWidth={2} />
+      <circle cx={px(-h.H)} cy={py(0)} r={4} fill="var(--kt-fff)" stroke="var(--bd-duong)" strokeWidth={2} />
       {chu(px(h.G) + 6, py(0) - 24, `G ${dv.D(h.G / s.k)}`, { c: "var(--kt-64748b)", w: 500 })}
       {chu(px(-h.H) - 6, py(0) - 24, `H −${dv.D(h.H / s.k)}`, { a: "end", c: "var(--kt-64748b)", w: 500 })}
       {chu(px(h.DE * 0.4), py(h.D - h.DA * 0.45), "khởi động", { c: "var(--kt-c2410c)", w: 500 })}
       {chu(px(-h.DF * 0.5), py(h.D - h.DA * 0.45), "cắt khi ra khỏi", { a: "middle", c: "var(--kt-b91c1c)", w: 500 })}
 
       {/* Quỹ đạo: cả đường tính được (nét đứt mờ) và phần đã đi (nét liền) */}
-      {path && <path clipPath={`url(#${idCat})`} d={path} fill="none" stroke="var(--kt-a16207)" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
-      {pathDi && <path clipPath={`url(#${idCat})`} d={pathDi} fill="none" stroke="var(--kt-a16207)" strokeWidth={2.5} />}
-      {pathVet && <path clipPath={`url(#${idCat})`} d={pathVet} fill="none" stroke="var(--kt-a16207)" strokeWidth={2} strokeDasharray="6 3" />}
+      {path && <path clipPath={`url(#${idCat})`} d={path} fill="none" stroke="var(--bd-diem)" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
+      {pathDi && <path clipPath={`url(#${idCat})`} d={pathDi} fill="none" stroke="var(--bd-diem)" strokeWidth={2.5} />}
+      {pathVet && <path clipPath={`url(#${idCat})`} d={pathVet} fill="none" stroke="var(--bd-diem)" strokeWidth={2} strokeDasharray="6 3" />}
       <DiemTai p={kep(P(Z_TAI))} ngoai={(() => { const q = P(Z_TAI); return q.x < 10 || q.x > W - 10 || q.y < 10 || q.y > H - 10 })()} toi={dot} cheDo={tai} nhan={`170 MW · ${dv.D(Z_TAI.m)} ∠${fmt(Z_TAI.a, 0)}°`} />
       {dot && (
         <g>
-          <circle cx={dot.x} cy={dot.y} r={8} fill="var(--kt-f59e0b)" fillOpacity={xem ? 0.45 : 1} stroke="var(--kt-a16207)" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
-          {dot.ngoai && <text x={dot.x - 12} y={dot.y + 18} textAnchor="end" fontSize={12} fill="var(--kt-a16207)">{dv.D(z!.m)} ∠{fmt(z!.a, 0)}° (ngoài đồ thị)</text>}
+          <circle cx={dot.x} cy={dot.y} r={8} fill="var(--bd-diem)" fillOpacity={xem ? 0.45 : 1} stroke="var(--bd-diem)" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
+          {dot.ngoai && <text x={dot.x - 12} y={dot.y + 18} textAnchor="end" fontSize={12} fill="var(--bd-diem)">{dv.D(z!.m)} ∠{fmt(z!.a, 0)}° (ngoài đồ thị)</text>}
         </g>
       )}
     </svg>
@@ -165,9 +165,9 @@ function DienBien({ mau, den, tcl, moc }: { mau: Mau78[]; den: number; tcl: numb
         return (
           <g key={p.ten}>
             <text x={L} y={y0 - 4} fontSize={12} fontWeight={600} fill="var(--kt-334155)">{p.ten}</text>
-            {tcl > 0 && <rect x={tx(0)} y={y0} width={tx(tcl) - tx(0)} height={hP} fill="var(--kt-fef2f2)" />}
+            {tcl > 0 && <rect x={tx(0)} y={y0} width={tx(tcl) - tx(0)} height={hP} fill="var(--bd-vung-cat)" />}
             {p.vach.map((v) => <g key={v}><line x1={L} y1={ty(v)} x2={W - R} y2={ty(v)} stroke={v === 0 || v === 180 ? "var(--kt-cbd5e1)" : "var(--kt-f1f5f9)"} />
-              <text x={L - 6} y={ty(v) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{v}</text></g>)}
+              <text x={L - 6} y={ty(v) + 4} textAnchor="end" fontSize={11} fill="var(--bd-chu-truc)">{v}</text></g>)}
             {moc.map((m) => <line key={m.ten + m.t} x1={tx(m.t)} y1={y0} x2={tx(m.t)} y2={y0 + hP} stroke={m.mau} strokeDasharray="3 3" />)}
             <path d={dAll} fill="none" stroke={p.mau} strokeWidth={1.2} opacity={0.25} />
             <path d={d} fill="none" stroke={p.mau} strokeWidth={2.2} />
@@ -175,7 +175,7 @@ function DienBien({ mau, den, tcl, moc }: { mau: Mau78[]; den: number; tcl: numb
         )
       })}
       {moc.map((m, i) => <text key={m.ten + m.t} x={tx(m.t) + 3} y={top + 10 + (i % 2) * 12} fontSize={11} fill={m.mau}>{m.ten}</text>)}
-      {[0, 0.5, 1, 1.5, 2, 2.5, 3].filter((t) => t <= tMax).map((t) => <text key={t} x={tx(t)} y={Ht - 4} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, 1)} s</text>)}
+      {[0, 0.5, 1, 1.5, 2, 2.5, 3].filter((t) => t <= tMax).map((t) => <text key={t} x={tx(t)} y={Ht - 4} textAnchor="middle" fontSize={11} fill="var(--bd-chu-truc)">{fmt(t, 1)} s</text>)}
     </svg>
   )
 }
