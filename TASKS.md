@@ -205,3 +205,21 @@
 - [x] Ngắn mạch gần cắt chậm: trượt cực, F02 dẫn hai chiều (ngưỡng ±1000 V), bảo vệ 78 cắt 901, chấm 3 bước (F185, C203)
 - [x] Lên điện áp bằng từ dư (Fire all), mồi từ DC Q13 tự động, AC Q03 bấm tay, bốn tình huống, sơ đồ A03 nối kín (F186, C204, C205)
 - [x] Âm thanh mô phỏng hai nhóm (tiếng máy; thao tác, báo động), mặc định tắt, độ ồn theo thực tế (F187, C206)
+
+## GĐ36. Thao tác nhất thứ – đợt 1: Nhà máy Đồng Nai 4 và khung Trạm Đắk Nông — đang làm
+- [x] Trang, menu Mô phỏng → Thao tác nhất thứ, sơ đồ theo bản in, màu SCADA, nền xám than (F188, F189, F189a)
+- [x] Bấm thẳng thiết bị để đổi trạng thái, kiểm tra liên động theo bảng và luật chung Đắk Nông, dải kết quả (F190, C209, C210)
+- [x] Tô điện, tổ máy (chạy đỏ / dừng xanh / sửa chữa trắng), tủ tự dùng có tự động chuyển đổi, đường dây 22 kV và FCO (F191, C211)
+- [x] TU đủ theo bản in, cầu chì TU thao tác được, TE song song máy phát (F192a)
+- [x] Không thông số; tình huống ban đầu; nhật ký, cảnh báo (F192, F193, F194, C207, C208, C212, C213)
+- [ ] Người dùng thử toàn bộ (C214)
+
+## GĐ37. Giao diện tối – nút chung, trang Hệ thống kích từ và Thao tác nhất thứ — chưa làm
+- [ ] Lựa chọn Sáng / Tối chung cho nhóm Mô phỏng, nhớ trên máy, mặc định tối (F195)
+- [ ] Bộ màu chung sáng / tối; trang kích từ: nền, khung, sơ đồ mạch, đồ thị, P–Q theo nền tối (F196, C215, C216)
+- [ ] Trang Thao tác nhất thứ có bản sáng (F196, C217)
+- [ ] Thống nhất thanh công cụ, ô nhật ký hai trang (F197, C218)
+
+## GĐ38. Giao diện tối – các trang Rơ le bảo vệ — chưa làm
+- [ ] 14 trang rơ le: nút Sáng / Tối, hình và đồ thị theo nền tối, bố cục giữ nguyên (F195 – F197, C219)
+- [ ] Trang ngoài nhóm Mô phỏng vẫn sáng (C220)
