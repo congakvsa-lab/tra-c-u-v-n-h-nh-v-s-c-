@@ -88,7 +88,7 @@ export function BieuDoPQ({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         <line x1={x(-1.1)} x2={x(1.1)} y1={y(PMAX)} y2={y(PMAX)} stroke="var(--kt-15803d)" strokeWidth="1.5" strokeDasharray="6 3" />
         {s.mc901 && (
           <>
-            <circle cx={x(Q / SB)} cy={y(P / SB)} r="6" fill={mau} stroke="#fff" strokeWidth="2" />
+            <circle cx={x(Q / SB)} cy={y(P / SB)} r="6" fill={mau} stroke="var(--kt-fff)" strokeWidth="2" />
             {/* số của điểm làm việc ghi ở góc trên bên phải, ngoài vùng vẽ, để không che đường đặc tính */}
             <circle cx={W - R - 4} cy={TP - 9} r="4" fill={mau} />
             <text x={W - R - 12} y={TP - 5} textAnchor="end" className="fill-(--chu) text-[12px] font-semibold">{so(P, 0)} MW · {so(Q, 0)} MVAr</text>
@@ -114,14 +114,14 @@ export function DongBoKe({ goc, dU, dF, du, ts }: { goc: number; dU: number; dF:
   return (
     <div className="flex items-center gap-3">
       <svg viewBox="0 0 100 100" className="size-24 shrink-0" role="img" aria-label="Đồng bộ kế">
-        <circle cx="50" cy="50" r="44" fill="#fff" stroke="var(--kt-94a3b8)" strokeWidth="2" />
-        <path d="M50 50 L28 11.9 A44 44 0 0 1 72 11.9 Z" fill="var(--kt-dcfce7)" />
-        {Array.from({ length: 12 }, (_, k) => { const a = (k * 30 * Math.PI) / 180; return <line key={k} x1={50 + 38 * Math.sin(a)} y1={50 - 38 * Math.cos(a)} x2={50 + 44 * Math.sin(a)} y2={50 - 44 * Math.cos(a)} stroke="var(--kt-94a3b8)" /> })}
-        <text x="50" y="30" textAnchor="middle" className="fill-(--chu-nhat) text-[8px]">0°</text>
-        <text x="80" y="54" textAnchor="middle" className="fill-(--chu-nhat) text-[7px]">nhanh</text>
-        <text x="20" y="54" textAnchor="middle" className="fill-(--chu-nhat) text-[7px]">chậm</text>
-        <line x1="50" y1="50" x2={50 + 36 * Math.sin(r)} y2={50 - 36 * Math.cos(r)} stroke="var(--kt-dc2626)" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="50" cy="50" r="3.5" fill="var(--kt-334155)" />
+        <circle cx="50" cy="50" r="44" fill="#fff" stroke="#94a3b8" strokeWidth="2" />
+        <path d="M50 50 L28 11.9 A44 44 0 0 1 72 11.9 Z" fill="#dcfce7" />
+        {Array.from({ length: 12 }, (_, k) => { const a = (k * 30 * Math.PI) / 180; return <line key={k} x1={50 + 38 * Math.sin(a)} y1={50 - 38 * Math.cos(a)} x2={50 + 44 * Math.sin(a)} y2={50 - 44 * Math.cos(a)} stroke="#94a3b8" /> })}
+        <text x="50" y="30" textAnchor="middle" fill="#64748b" className="text-[8px]">0°</text>
+        <text x="80" y="54" textAnchor="middle" fill="#64748b" className="text-[7px]">nhanh</text>
+        <text x="20" y="54" textAnchor="middle" fill="#64748b" className="text-[7px]">chậm</text>
+        <line x1="50" y1="50" x2={50 + 36 * Math.sin(r)} y2={50 - 36 * Math.cos(r)} stroke="#dc2626" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="50" cy="50" r="3.5" fill="#334155" />
       </svg>
       <div className="min-w-0 flex-1 space-y-1 text-[13px]">
         <div className="flex justify-between"><span className="text-(--chu-phu)">Lệch áp</span><span className="font-mono tabular-nums">{so(dU)} %</span></div>

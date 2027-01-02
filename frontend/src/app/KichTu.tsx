@@ -242,10 +242,10 @@ function MuiTenDong({ d, dai, ie }: { d: string; dai: number; ie: number }) {
 
 // màu trạng thái tổ máy (máy phát trên sơ đồ)
 function mauMay(s: TrangThaiKT, noLoad: boolean) {
-  return s.mc901 ? { nen: "var(--kt-ef8a82)", vien: "var(--kt-c8554d)", chu: "#fff", ten: "Đang phát" }
-    : noLoad ? { nen: "var(--kt-fbd3dc)", vien: "var(--kt-e0849a)", chu: "var(--kt-9f1239)", ten: "Không tải" }
-    : s.toc < 1 ? { nen: "var(--kt-bbf7d0)", vien: "var(--kt-16a34a)", chu: "var(--kt-14532d)", ten: "Dừng" }
-    : { nen: "#fff", vien: "var(--kt-94a3b8)", chu: "var(--kt-475569)", ten: s.excOn ? "Đang lên áp" : s.toc >= 95 ? "Không kích từ" : "Đang lên tốc độ" }
+  return s.mc901 ? { vien: "var(--kt-dc2626)", ten: "Đang phát" }
+    : noLoad ? { vien: "var(--kt-db2777)", ten: "Không tải" }
+    : s.toc < 1 ? { vien: "var(--kt-16a34a)", ten: "Dừng" }
+    : { vien: "var(--kt-94a3b8)", ten: s.excOn ? "Đang lên áp" : s.toc >= 95 ? "Không kích từ" : "Đang lên tốc độ" }
 }
 
 function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => void; noLoad: boolean }) {
@@ -283,7 +283,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
   const thyr = (x: number, y: number, c: string) => (
     <g key={`${x}-${y}`} stroke={c} strokeWidth="1.4" fill="none">
       <line x1={x} y1={y - 11} x2={x} y2={y + 11} />
-      <path d={`M${x - 6},${y - 5} L${x + 6},${y - 5} L${x},${y + 5} z`} fill="#fff" />
+      <path d={`M${x - 6},${y - 5} L${x + 6},${y - 5} L${x},${y + 5} z`} fill="var(--kt-fff)" />
       <line x1={x - 6} y1={y + 5} x2={x + 6} y2={y + 5} />
       <line x1={x + 2} y1={y + 2} x2={x + 7} y2={y + 8} />
     </g>
@@ -295,8 +295,8 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <MayCat x={50} y={167} mo={!s.mc901} />
       <text x="70" y="172" className={chu}>901</text>
       <circle cx="50" cy="232" r="4" fill={cMF} />
-      <circle cx="50" cy="392" r="24" fill={mf.nen} stroke={mf.vien} strokeWidth="2.4" />
-      <text x="50" y="398" textAnchor="middle" className="text-[14px] font-semibold" fill={mf.chu}>3~</text>
+      <circle cx="50" cy="392" r="24" fill="var(--kt-fff)" stroke={mf.vien} strokeWidth="2.5"><title>{`Máy phát – ${mf.ten}`}</title></circle>
+      <path d="M38 392 q6 -10 12 0 t12 0" fill="none" stroke={mf.vien} strokeWidth="2.2" />
       <line x1="50" y1="416" x2="50" y2="428" stroke={XAM} strokeWidth="1.6" />
       <line x1="40" y1="428" x2="60" y2="428" stroke={XAM} strokeWidth="1.6" />
       <text x="22" y="430" className={chu}>G</text>
@@ -318,7 +318,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <line x1="142" y1="232" x2="182" y2="232" stroke={cAC} strokeWidth="2" />
       {/* cầu chỉnh lưu +EG.1 */}
       {/* hai cầu song song (F184): cầu 1 trên, cầu 2 dưới; cầu hỏng gạch chéo đỏ */}
-      <rect x="182" y="194" width="84" height="76" rx="3" fill="#fff" stroke={tuNuoi ? DO : XAM} strokeWidth="1.6" />
+      <rect x="182" y="194" width="84" height="76" rx="3" fill="var(--kt-fff)" stroke={tuNuoi ? DO : XAM} strokeWidth="1.6" />
       <line x1="182" x2="266" y1="232" y2="232" stroke="var(--kt-cbd5e1)" strokeDasharray="3 2" />
       {[200, 224, 248].map((x) => [thyr(x, 213, tuNuoi && s.cauHong < 1 ? DO : XAM), thyr(x, 251, tuNuoi && s.cauHong < 2 ? DO : XAM)])}
       {[s.cauHong >= 1 && 213, s.cauHong >= 2 && 251].map((y) => y && (
@@ -348,7 +348,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <circle cx="330" cy="119.1" r="5.5" fill="none" stroke={cACm} strokeWidth="1.6" />
       <text x="292" y="119.1" className={phu}>T03</text>
       <line x1="330" y1="124.6" x2="330" y2="145" stroke={cACm} strokeWidth="1.6" />
-      <rect x="318" y="145" width="24" height="12.2" fill="#fff" stroke={cACm} strokeWidth="1.4" />
+      <rect x="318" y="145" width="24" height="12.2" fill="var(--kt-fff)" stroke={cACm} strokeWidth="1.4" />
       <path d="M324,147.7 L336,147.7 L330,153.1 z M324,153.1 L336,153.1" fill="none" stroke={cACm} strokeWidth="1.2" />
       <text x="312" y="142.2" textAnchor="end" className={phu}>V01</text>
       <line x1="330" y1="157.2" x2="330" y2="169.4" stroke={cACm} strokeWidth="1.6" />
@@ -358,7 +358,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
         <line x1="378" y1="89.2" x2={s.q13 ? 378 : 388} y2={s.q13 ? 100.1 : 98.7} stroke={s.q13 ? cDCm : "var(--kt-16a34a)"} strokeWidth="2.2" /></g>
       <line x1="378" y1="100.1" x2="378" y2="111" stroke={cDCm} strokeWidth="1.6" />
       <text x="390" y="94.6" className={cn(chu, "cursor-pointer")} onClick={() => lam({ loai: "q13" })}>Q13</text>
-      <path d="M372,111 L384,111 L378,117.8 z M372,117.8 L384,117.8" fill="#fff" stroke={cDCm} strokeWidth="1.6" />
+      <path d="M372,111 L384,111 L378,117.8 z M372,117.8 L384,117.8" fill="var(--kt-fff)" stroke={cDCm} strokeWidth="1.6" />
       <text x="390" y="117.8" className={phu}>V03</text>
       <line x1="378" y1="117.8" x2="378" y2="169.4" stroke={cDCm} strokeWidth="1.6" />
       {/* hai nhánh gặp nhau, qua R01 / R03 và công tắc mồi từ vào thanh + */}
@@ -367,8 +367,8 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <circle cx="354" cy="169.4" r="2.2" fill={cMT} />
       <line x1="354" y1="169.4" x2="354" y2="173.5" stroke={cMT} strokeWidth="1.6" />
       <line x1="348" y1="173.5" x2="362" y2="173.5" stroke={cMT} strokeWidth="1.6" />
-      <rect x="344" y="173.5" width="8" height="12.2" fill="#fff" stroke={cMT} strokeWidth="1.4" />
-      <rect x="358" y="173.5" width="8" height="12.2" fill="#fff" stroke={cMT} strokeWidth="1.4" />
+      <rect x="344" y="173.5" width="8" height="12.2" fill="var(--kt-fff)" stroke={cMT} strokeWidth="1.4" />
+      <rect x="358" y="173.5" width="8" height="12.2" fill="var(--kt-fff)" stroke={cMT} strokeWidth="1.4" />
       <line x1="348" y1="185.7" x2="362" y2="185.7" stroke={cMT} strokeWidth="1.6" />
       <line x1="354" y1="185.7" x2="354" y2="193.9" stroke={cMT} strokeWidth="1.6" />
       <g onClick={() => lam({ loai: "cMoi" })} className="cursor-pointer"><title>Công tắc mồi từ: tự đóng sau Fire all khi từ dư yếu, mở khi điện áp đạt 10 %; bấm để đóng / mở bằng tay</title>
@@ -393,7 +393,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <line x1="526" y1="232" x2="526" y2="422" stroke={cRotor} strokeWidth="2" />
       {/* bộ phóng điện F02 (thyristor T1 song song ngược) rẽ từ mạch kích từ, dưới là R02 để hở */}
       <line x1="486" y1="232" x2="486" y2="262" stroke={cF02} strokeWidth="1.6" />
-      <rect x="458" y="262" width="56" height="62" rx="3" fill="#fff" stroke={cF02} strokeWidth="1.4" />
+      <rect x="458" y="262" width="56" height="62" rx="3" fill="var(--kt-fff)" stroke={cF02} strokeWidth="1.4" />
       <text x="492" y="257" className={chu}>F02</text>
       <g stroke={cF02} strokeWidth="1.4" fill="none">
         {/* thanh nối khít đầu hai thyristor (thyristor dài từ y 279 đến 301) */}
@@ -406,7 +406,7 @@ function SoDoMach({ s, lam, noLoad }: { s: TrangThaiKT; lam: (t: ThaoTac) => voi
       <g transform="rotate(180 500 290)"><title>Thyristor dẫn từ − sang +: mở khi cắt FCB, dòng kích từ giữ chiều cũ chạy vòng qua R02</title>{thyr(500, 290, cF02B)}</g>
       <text x="492" y="320" className="fill-(--chu-nhat) text-[11px]">T1</text>
       <line x1="486" y1="324" x2="486" y2="330" stroke={cF02} strokeWidth="1.6" />
-      <rect x="480" y="330" width="12" height="24" fill="#fff" stroke={cF02} strokeWidth="1.4" />
+      <rect x="480" y="330" width="12" height="24" fill="var(--kt-fff)" stroke={cF02} strokeWidth="1.4" />
       <line x1="476" y1="352" x2="496" y2="332" stroke={XAM} strokeWidth="1.2" />
       <text x="500" y="346" className={phu}>R02</text>
       <line x1="486" y1="354" x2="486" y2="362" stroke={cF02} strokeWidth="1.6" />
@@ -465,9 +465,9 @@ function DoThiDacTinh({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
         <>
           <line x1={x(s.ie)} x2={x(s.ie)} y1={y(s.u)} y2={y(0)} stroke={DO} strokeDasharray="3 3" />
           <line x1={L} x2={x(s.ie)} y1={y(s.u)} y2={y(s.u)} stroke={DO} strokeDasharray="3 3" />
-          <circle cx={x(s.ie)} cy={y(s.u)} r="6" fill={DO} stroke="#fff" strokeWidth="2" />
+          <circle cx={x(s.ie)} cy={y(s.u)} r="6" fill={DO} stroke="var(--kt-fff)" strokeWidth="2" />
           {/* điện áp thấp (vùng mồi từ): ghi chữ phía trên điểm để không đè số trục */}
-          <text x={Math.min(x(s.ie) + 10, W - R - 90)} y={s.u < 20 ? y(s.u) - 10 : y(s.u) + 16} className="fill-(--chu) text-[12px] font-semibold" stroke="#fff" strokeWidth="3" paintOrder="stroke">{so(s.u)} % · {so(s.ie, 0)} A</text>
+          <text x={Math.min(x(s.ie) + 10, W - R - 90)} y={s.u < 20 ? y(s.u) - 10 : y(s.u) + 16} className="fill-(--chu) text-[12px] font-semibold" stroke="var(--kt-fff)" strokeWidth="3" paintOrder="stroke">{so(s.u)} % · {so(s.ie, 0)} A</text>
         </>
       )}
     </svg>
@@ -652,7 +652,7 @@ function DoThiThoiGian({ s, ts }: { s: TrangThaiKT; ts: TriSoKT }) {
                 <g key={m.n} className="cursor-default">
                   <title>{`${m.n}. ${dinhGio(m.t)} – ${m.ten}`}</title>
                   <line x1={xx} x2={xx} y1={yy + 6} y2={HD} stroke="var(--kt-fdba74)" strokeDasharray="2 2" />
-                  <circle cx={xx} cy={yy} r="6.5" fill="#fff" stroke={MAU_MOC} strokeWidth="1.3" />
+                  <circle cx={xx} cy={yy} r="6.5" fill="var(--kt-fff)" stroke={MAU_MOC} strokeWidth="1.3" />
                   <text x={xx} y={yy + 3} textAnchor="middle" className="text-[8.5px] font-semibold" fill={MAU_MOC}>{m.n}</text>
                 </g>) })}
             </svg>
