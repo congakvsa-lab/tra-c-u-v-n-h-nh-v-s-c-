@@ -385,7 +385,7 @@ function KyHieuTU({ u, mau, mauTU }: { u: TUVe; mau: string; mauTU: string }) {
   const o = u.cc ? 18 : 0
   if (u.cc) {
     // TU 15,75 kV theo bản in: chấm nối, ba vòng chồng nhau; hai vòng dưới sao, vòng trên tam giác hở
-    const R = 7, d1 = 17 + o + R, X = (d: number) => u.x + k * d
+    const R = 7, d1 = 27 + R, X = (d: number) => u.x + k * d
     const c1 = { x: X(d1), y: u.y }, c2 = { x: X(d1 + 10.5), y: u.y }, c3 = { x: X(d1 + 5.25), y: u.y - 9.1 }
     const sao = (c: { x: number; y: number }) => {
       const l = 4
@@ -403,14 +403,17 @@ function KyHieuTU({ u, mau, mauTU }: { u: TUVe; mau: string; mauTU: string }) {
       <g>
         <title>{u.ten}</title>
         <circle cx={u.x} cy={u.y} r={2.4} fill={mau} />
-        <line x1={u.x} y1={u.y} x2={X(18)} y2={u.y} stroke={mau} strokeWidth={1.6} />
-        <line x1={X(18)} y1={u.y} x2={X(d1 - R)} y2={u.y} stroke={mauTU} strokeWidth={1.6} />
+        <line x1={u.x} y1={u.y} x2={X(14)} y2={u.y} stroke={mau} strokeWidth={1.6} />
+        <line x1={X(14)} y1={u.y} x2={X(d1 - R)} y2={u.y} stroke={mauTU} strokeWidth={1.6} />
         {[c1, c2, c3].map((c, i) => <circle key={i} cx={c.x} cy={c.y} r={R} fill="none" stroke={mauTU} strokeWidth={1.4} />)}
         {sao(c1)}
         {sao(c2)}
         {/* tam giác hở ở vòng trên */}
         <path d={`M${c3.x + l * 0.9} ${c3.y - l * 0.75} H${c3.x - l * 0.6} L${c3.x - l * 0.6} ${c3.y + l * 0.75} H${c3.x + l * 0.5}`} fill="none" stroke={mauTU} strokeWidth={1.2} strokeLinejoin="round" />
-        <text x={u.x - k * 7} y={u.y + 4} textAnchor={k > 0 ? "end" : "start"} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+        <text
+          x={u.nhan === "ben" ? u.x - k * 7 : u.nhan === "duoi" ? X(d1 + 5.25) : X(d1 + 10.5 + R + 4)}
+          y={u.nhan === "duoi" ? u.y + 21 : u.y + 4}
+          textAnchor={u.nhan === "duoi" ? "middle" : (u.nhan === "ben") === k > 0 ? "end" : "start"} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
       </g>
     )
   }

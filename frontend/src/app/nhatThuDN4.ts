@@ -46,8 +46,9 @@ const X22 = [690, 1210, 1290, 1535] as const
 export const Y22 = 540
 /** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; tô theo đoạn dây nối vào.
  *  huong: phía rẽ ra (t trái, p phải, x xuống từ đường dây, d xuống từ trung tính máy phát).
+ *  nhan (TU 15,75 kV): mặc định ghi tên phía ngoài cụm cuộn dây; ben = phía bên kia thanh dẫn; duoi = dưới cụm.
  *  cc: có cầu chì thao tác được (thiết bị "CC-<tên>", nối nút của TU sang nút riêng "TU_<tên>") */
-export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" | "p" | "d"; cc?: boolean }
+export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" | "p" | "d"; cc?: boolean; nhan?: "ben" | "duoi" }
 /** TU 220 kV là TU phân áp (tụ): hai tụ nối tiếp xuống đất, lấy điện ở điểm giữa lên cụm cuộn dây */
 export const laTUPhanAp = (u: TUVe) => capCua(u.nut) === "220"
 /** TU phân áp: khoảng cách từ dây đến điểm giữa hai tụ, và từ điểm giữa lên cầu chì */
@@ -57,7 +58,7 @@ export const viTriCC = (u: TUVe) => {
   const k = u.huong === "p" ? 1 : -1
   return laTUPhanAp(u)
     ? { x: u.x + k * TU_PA.giua, y: u.y - TU_PA.cc, ngang: false }
-    : { x: u.x + k * 18, y: u.y, ngang: true }
+    : { x: u.x + k * (u.cc ? 14 : 18), y: u.y, ngang: true }
 }
 export const DS_TU: TUVe[] = [
   // trạm 220 kV Đồng Nai 4: TU thanh cái, TU đường dây
@@ -67,16 +68,16 @@ export const DS_TU: TUVe[] = [
   { ten: "TU274", nut: "DZ274", x: 1060, y: 330, huong: "t", cc: true },
   // tổ H1 (cột phải)
   { ten: "TU2T1", nut: "nT1h", x: XT1, y: 400, huong: "t", cc: true },
-  { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true },
-  { ten: "TU9H1", nut: "nH1", x: XT1, y: 737, huong: "p", cc: true },
-  { ten: "TU901", nut: "nH1", x: XT1, y: 762, huong: "p", cc: true },
+  { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true, nhan: "ben" },
+  { ten: "TU9H1", nut: "nH1", x: XT1, y: 740, huong: "p", cc: true },
+  { ten: "TU901", nut: "nH1", x: XT1, y: 765, huong: "t", cc: true, nhan: "duoi" },
   { ten: "TE1", nut: "nH1", x: XT1, y: 781, huong: "p" },
   { ten: "TU0H1-0", nut: "nH1", x: XT1, y: 834, huong: "d" },
   // tổ H2 (cột trái)
   { ten: "TU2T2", nut: "nT2h", x: XT2, y: 400, huong: "p", cc: true },
-  { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true },
-  { ten: "TU9H2", nut: "nH2", x: XT2, y: 737, huong: "t", cc: true },
-  { ten: "TU902", nut: "nH2", x: XT2, y: 762, huong: "t", cc: true },
+  { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true, nhan: "ben" },
+  { ten: "TU9H2", nut: "nH2", x: XT2, y: 740, huong: "t", cc: true },
+  { ten: "TU902", nut: "nH2", x: XT2, y: 765, huong: "p", cc: true },
   { ten: "TE2", nut: "nH2", x: XT2, y: 781, huong: "t" },
   { ten: "TU0H2-0", nut: "nH2", x: XT2, y: 834, huong: "d" },
 ]
