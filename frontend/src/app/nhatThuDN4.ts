@@ -68,16 +68,16 @@ export const DS_TU: TUVe[] = [
   // tổ H1 (cột phải)
   { ten: "TU2T1", nut: "nT1h", x: XT1, y: 400, huong: "t", cc: true },
   { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true },
-  { ten: "TU9H1", nut: "nH1", x: XT1, y: 738, huong: "p", cc: true },
-  { ten: "TU901", nut: "nH1", x: XT1, y: 757, huong: "p", cc: true },
-  { ten: "TE1", nut: "nH1", x: XT1, y: 776, huong: "p" },
+  { ten: "TU9H1", nut: "nH1", x: XT1, y: 737, huong: "p", cc: true },
+  { ten: "TU901", nut: "nH1", x: XT1, y: 762, huong: "p", cc: true },
+  { ten: "TE1", nut: "nH1", x: XT1, y: 781, huong: "p" },
   { ten: "TU0H1-0", nut: "nH1", x: XT1, y: 834, huong: "d" },
   // tổ H2 (cột trái)
   { ten: "TU2T2", nut: "nT2h", x: XT2, y: 400, huong: "p", cc: true },
   { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true },
-  { ten: "TU9H2", nut: "nH2", x: XT2, y: 738, huong: "t", cc: true },
-  { ten: "TU902", nut: "nH2", x: XT2, y: 757, huong: "t", cc: true },
-  { ten: "TE2", nut: "nH2", x: XT2, y: 776, huong: "t" },
+  { ten: "TU9H2", nut: "nH2", x: XT2, y: 737, huong: "t", cc: true },
+  { ten: "TU902", nut: "nH2", x: XT2, y: 762, huong: "t", cc: true },
+  { ten: "TE2", nut: "nH2", x: XT2, y: 781, huong: "t" },
   { ten: "TU0H2-0", nut: "nH2", x: XT2, y: 834, huong: "d" },
 ]
 export const NHANH22 = [

@@ -168,9 +168,9 @@ export function ThaoTacNhatThu() {
           <text x={142} y={346} fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
           <KhungVung x={KHUNG_DK.x} y={KHUNG_DK.y} w={KHUNG_DK.w} h={KHUNG_DK.h} ten="TRẠM 500 kV ĐẮK NÔNG – phía 220 kV" />
           <Chu x={1392} y={488} t="Xem toàn trạm (đợt sau)" giua nho mo />
-          <KhungVung x={236} y={420} w={604} h={420} ten="" />
-          <text x={828} y={438} textAnchor="end" fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TỰ DÙNG 0,4 kV</text>
-          <ChoSau x={236} y={850} w={604} h={42} t="Hệ thống điện một chiều · Hệ thống nghịch lưu (đợt sau)" />
+          <KhungVung x={236} y={420} w={594} h={420} ten="" />
+          <text x={818} y={438} textAnchor="end" fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TỰ DÙNG 0,4 kV</text>
+          <ChoSau x={236} y={850} w={594} h={42} t="Hệ thống điện một chiều · Hệ thống nghịch lưu (đợt sau)" />
 
           {/* dây */}
           {/* dây có điện: màu theo cấp điện áp; mất điện: xám, nét liền cùng độ to */}
@@ -383,6 +383,37 @@ function KyHieuTU({ u, mau, mauTU }: { u: TUVe; mau: string; mauTU: string }) {
     )
   }
   const o = u.cc ? 18 : 0
+  if (u.cc) {
+    // TU 15,75 kV theo bản in: chấm nối, ba vòng chồng nhau; hai vòng dưới sao, vòng trên tam giác hở
+    const R = 7, d1 = 17 + o + R, X = (d: number) => u.x + k * d
+    const c1 = { x: X(d1), y: u.y }, c2 = { x: X(d1 + 10.5), y: u.y }, c3 = { x: X(d1 + 5.25), y: u.y - 9.1 }
+    const sao = (c: { x: number; y: number }) => {
+      const l = 4
+      return (
+        <g stroke={mauTU} strokeWidth={1.2} strokeLinecap="round">
+          <line x1={c.x} y1={c.y} x2={c.x - l} y2={c.y} />
+          <line x1={c.x} y1={c.y} x2={c.x + l * 0.5} y2={c.y - l * 0.87} />
+          <line x1={c.x} y1={c.y} x2={c.x + l * 0.5} y2={c.y + l * 0.87} />
+          <line x1={c.x - l} y1={c.y - 1.8} x2={c.x - l} y2={c.y + 1.8} />
+        </g>
+      )
+    }
+    const l = 3.8
+    return (
+      <g>
+        <title>{u.ten}</title>
+        <circle cx={u.x} cy={u.y} r={2.4} fill={mau} />
+        <line x1={u.x} y1={u.y} x2={X(18)} y2={u.y} stroke={mau} strokeWidth={1.6} />
+        <line x1={X(18)} y1={u.y} x2={X(d1 - R)} y2={u.y} stroke={mauTU} strokeWidth={1.6} />
+        {[c1, c2, c3].map((c, i) => <circle key={i} cx={c.x} cy={c.y} r={R} fill="none" stroke={mauTU} strokeWidth={1.4} />)}
+        {sao(c1)}
+        {sao(c2)}
+        {/* tam giác hở ở vòng trên */}
+        <path d={`M${c3.x + l * 0.9} ${c3.y - l * 0.75} H${c3.x - l * 0.6} L${c3.x - l * 0.6} ${c3.y + l * 0.75} H${c3.x + l * 0.5}`} fill="none" stroke={mauTU} strokeWidth={1.2} strokeLinejoin="round" />
+        <text x={u.x - k * 7} y={u.y + 4} textAnchor={k > 0 ? "end" : "start"} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+      </g>
+    )
+  }
   return (
     <g>
       <title>{u.ten}</title>
