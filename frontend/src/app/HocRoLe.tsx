@@ -15,6 +15,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { NutBom } from "./nutBom"
+import { KhungMoPhong, useCheDoMP } from "./mpGiaoDien"
 import { api } from "./api"
 import {
   BV, CAT, FAULTS, LAMPS, NHAN_SO, TENMC, TMO, T_RELAY, T_UNR, donVi, fmt, judge, tinhSuCo, dongSuCo,
@@ -75,12 +76,13 @@ function NhanVung({ j }: { j: { trip: boolean; kind: string } }) {
     : j.trip ? <Badge className={cn("text-[13px]", MAU.red)}>Vùng cắt có hãm</Badge>
     : <Badge className={cn("text-[13px]", MAU.green)}>Vùng hãm</Badge>
 }
-const Z_MAU = { g: "#2563EB", t: "#0D9488", gt: "#9333EA" }
+const Z_MAU = { g: "var(--kt-2563eb)", t: "var(--kt-0d9488)", gt: "var(--kt-9333ea)" }
 const NHAN_SO_GON: [keyof SoBV, string][] = [["idmin", "IdMin"], ["e1", "Hết đoạn 1"], ["e2", "Hết đoạn 2"], ["s2", "Độ dốc 2"], ["s3", "Độ dốc 3"], ["unr", "Cắt không hãm"]]
 
 /** Trang Rơ le: nội dung theo bảo vệ đang chọn, kèm nút Tạm dừng / Chạy tiếp dùng chung */
 export function HocRoLe() {
-  return <><HocRoLeTrang /><DH.NutTamDung /></>
+  const [cd] = useCheDoMP()
+  return <KhungMoPhong cd={cd} className="min-w-0 rounded-xl bg-background p-2 text-foreground"><HocRoLeTrang /><DH.NutTamDung /></KhungMoPhong>
 }
 
 function HocRoLeTrang() {
@@ -282,7 +284,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
             <div className="inline-flex h-7 overflow-hidden rounded-full border bg-muted/40 p-0.5">
               {([["so", "A sơ cấp"], ["th", "A thứ cấp"]] as const).map(([k, t]) => (
                 <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
-                  className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-white font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
+                  className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-card font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
               ))}
             </div>
           </div>
@@ -320,7 +322,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
                     className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.fault?.id === f.id && "border-red-600 bg-red-50")}>
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
                     <span className="min-w-0 flex-1 truncate">{f.ten}</span>
-                    {cat.length ? cat.map(([t, , c]) => <span key={t} className="rounded px-1.5 py-0.5 text-[12px] font-semibold" style={{ color: c, background: c + "1A" }}>{t}</span>)
+                    {cat.length ? cat.map(([t, , c]) => <span key={t} className="rounded px-1.5 py-0.5 text-[12px] font-semibold" style={{ color: c, background: `color-mix(in srgb, ${c} 10%, transparent)` }}>{t}</span>)
                       : <span className="text-[12px] text-muted-foreground">{tatCa ? "không bảo vệ so lệch nào cắt" : tenNhom() + " không cắt"}</span>}
                   </button>
                 )
@@ -380,7 +382,7 @@ function TrangHoc({ ts, rl0, onDoiBV, tatCa, onTatCa }: { ts: TriSo; rl0: RL; on
                   <>
                     {([["a", m.rl === "g" ? "Trung tính" : "Phía 220 kV", benA], ["b", m.rl === "g" ? "Đầu cực" : "Phía 15,75 kV", "15"]] as const).map(([k, t, ben]) => (
                       <div key={k} className="flex items-start gap-3 text-[14px]">
-                        <span className="flex w-28 shrink-0 items-center gap-1.5 pt-1.5"><span className="size-2.5 shrink-0 rounded-full" style={{ background: k === "a" ? "#2563EB" : "#EA580C" }} />{t}</span>
+                        <span className="flex w-28 shrink-0 items-center gap-1.5 pt-1.5"><span className="size-2.5 shrink-0 rounded-full" style={{ background: k === "a" ? "var(--kt-2563eb)" : "var(--kt-ea580c)" }} />{t}</span>
                         <div className="min-w-0 flex-1 pt-2.5">
                           <Slider min={0} max={gioiHan} step={0.01} value={[m[k]]} onValueChange={([x]) => doiBom({ [k]: x })} />
                           <div className="mt-1 flex justify-between text-[12px] text-slate-400"><span>0</span><span>{gioiHan} × In</span></div>

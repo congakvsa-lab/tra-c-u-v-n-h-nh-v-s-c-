@@ -33,7 +33,7 @@ const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠ
 const SC19 = "Chập vòng dây trong một nhánh"
 const SC20 = "Chạm giữa hai nhánh cùng pha"
 const T_F = 0.5 // sự cố xảy ra lúc 0,5 s (trước đó tổ máy phát bình thường)
-const DO = "#DC2626", CAM = "#EA580C", XAM = "#64748B", LINE = "#334155"
+const DO = "var(--kt-dc2626)", CAM = "var(--kt-ea580c)", XAM = "var(--kt-64748b)", LINE = "var(--kt-334155)"
 
 /* ---------- Hình cuộn stato: 3 pha × 3 nhánh, 3 điểm trung tính, 4 TI ---------- */
 const xPha: Record<string, number> = { A: 120, B: 320, C: 520 }
@@ -81,12 +81,12 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
     return duongDi([[x - 9, y1], [x + 9, y1], [x + 9, y2], [x - 9, y2], [x - 9, y1]], false) })() : null
   const ti = (x: number, y: number, ten: string, la51: boolean, trai: boolean) => (
     <g>
-      <circle cx={x} cy={y} r={9} fill="#fff" stroke={la51 ? CAM : "#0EA5E9"} strokeWidth={la51 ? 2.5 : 1.8} />
+      <circle cx={x} cy={y} r={9} fill="var(--kt-fff)" stroke={la51 ? CAM : "var(--kt-0ea5e9)"} strokeWidth={la51 ? 2.5 : 1.8} />
       <text x={trai ? x + 14 : x - 14} y={y + 4} textAnchor={trai ? "start" : "end"} fontSize={11} fontWeight={la51 ? 700 : 400} fill={la51 ? CAM : XAM}>{ten}</text>
     </g>
   )
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-white" role="img" aria-label="Cuộn stato ba pha, mỗi pha ba nhánh song song, ba điểm trung tính và các biến dòng">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-card" role="img" aria-label="Cuộn stato ba pha, mỗi pha ba nhánh song song, ba điểm trung tính và các biến dòng">
       {(["A", "B", "C"] as const).map((p) => (
         <g key={p}>
           <line x1={xPha[p]} y1={10} x2={xPha[p]} y2={yT - 14} stroke={LINE} strokeWidth={2} />
@@ -98,7 +98,7 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
               <path d={cuon(xNh(p, k))} fill="none" stroke={mauNh(p, k)} strokeWidth={coDong && p === "A" ? 2.6 : 2} />
               <line x1={xNh(p, k)} y1={yB} x2={xNh(p, k)} y2={yBus[k]} stroke={mauNh(p, k)} strokeWidth={2} />
               <circle cx={xNh(p, k)} cy={yBus[k]} r={3} fill={LINE} />
-              {p === "A" && <text x={xNh(p, k) + 6} y={yB + 16} fontSize={10.5} fontWeight={600} fill={XAM} stroke="#fff" strokeWidth={3} paintOrder="stroke">nh.{k}</text>}
+              {p === "A" && <text x={xNh(p, k) + 6} y={yB + 16} fontSize={10.5} fontWeight={600} fill={XAM} stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">nh.{k}</text>}
             </g>
           ))}
         </g>
@@ -124,8 +124,8 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
       <line x1={320} y1={YDAY} x2={320} y2={YDAY + 12} stroke={LINE} strokeWidth={2} />
       <line x1={320} y1={YDAY + 12} x2={330} y2={YDAY + 28} stroke={LINE} strokeWidth={2} />
       <line x1={320} y1={YDAY + 30} x2={320} y2={YDAY + 38} stroke={LINE} strokeWidth={2} />
-      <circle cx={320} cy={YDAY + 47} r={9} fill="#fff" stroke={LINE} strokeWidth={1.6} />
-      <circle cx={320} cy={YDAY + 59} r={9} fill="#fff" stroke={LINE} strokeWidth={1.6} />
+      <circle cx={320} cy={YDAY + 47} r={9} fill="var(--kt-fff)" stroke={LINE} strokeWidth={1.6} />
+      <circle cx={320} cy={YDAY + 59} r={9} fill="var(--kt-fff)" stroke={LINE} strokeWidth={1.6} />
       <line x1={312} y1={YDAY + 74} x2={328} y2={YDAY + 74} stroke={LINE} strokeWidth={2} />
       <line x1={315} y1={YDAY + 78} x2={325} y2={YDAY + 78} stroke={LINE} strokeWidth={2} />
       <text x={334} y={YDAY + 24} fontSize={10.5} fill={XAM}>DS12(22)</text>
@@ -134,23 +134,23 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
       {sc === "19" && (() => { const x = xNh("A", nhanh); return (
         <g>
           <line x1={x} y1={yOf(v0)} x2={x} y2={yOf(v0 + n)} stroke={DO} strokeWidth={7} strokeLinecap="round" opacity={0.85} />
-          <text x={x - 14} y={(yOf(v0) + yOf(v0 + n)) / 2 + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">chập {n} vòng</text>
+          <text x={x - 14} y={(yOf(v0) + yOf(v0 + n)) / 2 + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={DO} stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">chập {n} vòng</text>
         </g>) })()}
       {sc === "20" && (() => { const x1 = xNh("A", TH20.nTren), x2 = xNh("A", TH20.nDuoi); return (
         <g>
           <line x1={x1} y1={yOf(TH20.vTren)} x2={x2} y2={yOf(TH20.vDuoi)} stroke={DO} strokeWidth={2} strokeDasharray="4 3" />
           <circle cx={x1} cy={yOf(TH20.vTren)} r={5} fill={DO} /><circle cx={x2} cy={yOf(TH20.vDuoi)} r={5} fill={DO} />
-          <text x={x2 + 10} y={yOf(TH20.vDuoi) + 4} fontSize={11} fontWeight={700} fill={DO} stroke="#fff" strokeWidth={3} paintOrder="stroke">chạm nhánh {TH20.nTren} – nhánh {TH20.nDuoi}</text>
+          <text x={x2 + 10} y={yOf(TH20.vDuoi) + 4} fontSize={11} fontWeight={700} fill={DO} stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">chạm nhánh {TH20.nTren} – nhánh {TH20.nDuoi}</text>
         </g>) })()}
       {/* Mũi tên dòng chạy vòng: vòng đi qua 21TA0 tô cam đậm, vòng không qua 21TA0 nhạt hơn */}
       {cacVong.map((v, j) => {
         const dur = v.dai / 110, nMui = Math.max(4, Math.round(v.dai / 70))
-        const mau = v.quaTI ? "#C2410C" : "#FDBA74"
+        const mau = v.quaTI ? "var(--kt-c2410c)" : "var(--kt-fdba74)"
         return (
           <g key={j} pointerEvents="none">
             <path d={v.d} fill="none" stroke={mau} strokeWidth={6} opacity={0.18} strokeLinejoin="round" />
             {Array.from({ length: nMui }, (_, k) => (
-              <path key={k} d="M-6 -4.5 L5 0 L-6 4.5 Z" fill={mau} stroke="#fff" strokeWidth={0.8}>
+              <path key={k} d="M-6 -4.5 L5 0 L-6 4.5 Z" fill={mau} stroke="var(--kt-fff)" strokeWidth={0.8}>
                 <animateMotion dur={`${dur.toFixed(2)}s`} repeatCount="indefinite" rotate="auto" begin={`${(-(k * dur) / nMui).toFixed(2)}s`} path={v.d} />
               </path>
             ))}
@@ -168,12 +168,12 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
         </g>
       )}
       {coDong && (
-        <text x={54} y={322} fontSize={11} fontWeight={700} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke" pointerEvents="none">
+        <text x={54} y={322} fontSize={11} fontWeight={700} fill="var(--kt-c2410c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke" pointerEvents="none">
           dòng chạy vòng qua 21TA0 · {cacVong.every((v) => v.quaTI) ? "toàn bộ dòng" : "chỉ một vòng đi qua (một nửa dòng)"}</text>
       )}
       {/* Dòng qua 21TA0 */}
       <g>
-        <rect x={64} y={340} width={178} height={46} rx={6} fill={iNay >= s.a ? "#FEF2F2" : "#F8FAFC"} stroke={iNay >= s.a ? DO : "#CBD5E1"} />
+        <rect x={64} y={340} width={178} height={46} rx={6} fill={iNay >= s.a ? "var(--kt-fef2f2)" : "var(--kt-f8fafc)"} stroke={iNay >= s.a ? DO : "var(--kt-cbd5e1)"} />
         <text x={74} y={358} fontSize={11} fill={XAM}>Dòng qua 21TA0</text>
         <text x={74} y={378} fontSize={14} fontWeight={700} fill={iNay >= s.a ? DO : LINE} className="tabular-nums">{fA(iNay)} A · {fmt(aTh51(s, iNay), 3)} A</text>
       </g>
@@ -212,28 +212,28 @@ function DoThi51({ s, kq, troi, tMax, xem }: { s: TriSo51; kq: KQ51 | null; troi
   }
   const now = troi != null && kq ? mauLuc51(kq, tCuoi) : null
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-white" role="img" aria-label="Dòng qua TI 21TA0 theo thời gian, ngưỡng 51GN và tín hiệu START, TRIP">
-      <rect x={L} y={T} width={W - L - R} height={py(s.a) - T} fill="#FEF2F2" />
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-card" role="img" aria-label="Dòng qua TI 21TA0 theo thời gian, ngưỡng 51GN và tín hiệu START, TRIP">
+      <rect x={L} y={T} width={W - L - R} height={py(s.a) - T} fill="var(--kt-fef2f2)" />
       {vI.map((i) => <g key={"i" + i}>
-        <line x1={L} y1={py(i)} x2={W - R} y2={py(i)} stroke="#F1F5F9" />
-        <text x={L - 6} y={py(i) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fA(i)}</text></g>)}
+        <line x1={L} y1={py(i)} x2={W - R} y2={py(i)} stroke="var(--kt-f1f5f9)" />
+        <text x={L - 6} y={py(i) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{fA(i)}</text></g>)}
       {vT.map((t) => <g key={t}>
-        <line x1={px(t)} y1={T} x2={px(t)} y2={B} stroke="#F1F5F9" />
-        <text x={px(t)} y={B + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 1 : 0)}</text></g>)}
-      <line x1={L} y1={B} x2={W - R} y2={B} stroke="#94A3B8" /><line x1={L} y1={T} x2={L} y2={B} stroke="#94A3B8" />
-      <text transform={`translate(16 ${(T + B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Dòng qua 21TA0 (A sơ cấp)</text>
-      <text x={W - R} y={B + 26} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
-      <line x1={L} y1={py(s.a)} x2={W - R} y2={py(s.a)} stroke="#B91C1C" strokeWidth={2} />
-      <text x={W - R - 6} y={py(s.a) - 6} textAnchor="end" fontSize={11.5} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">I&gt; {fA(s.a)} A ({fmt(aTh51(s, s.a), 1)} A thứ cấp) · cắt {fmt(tCat51(s) * 1000, 0)} ms</text>
+        <line x1={px(t)} y1={T} x2={px(t)} y2={B} stroke="var(--kt-f1f5f9)" />
+        <text x={px(t)} y={B + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, buocT < 1 ? 1 : 0)}</text></g>)}
+      <line x1={L} y1={B} x2={W - R} y2={B} stroke="var(--kt-94a3b8)" /><line x1={L} y1={T} x2={L} y2={B} stroke="var(--kt-94a3b8)" />
+      <text transform={`translate(16 ${(T + B) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Dòng qua 21TA0 (A sơ cấp)</text>
+      <text x={W - R} y={B + 26} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Thời gian (s)</text>
+      <line x1={L} y1={py(s.a)} x2={W - R} y2={py(s.a)} stroke="var(--kt-b91c1c)" strokeWidth={2} />
+      <text x={W - R - 6} y={py(s.a) - 6} textAnchor="end" fontSize={11.5} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">I&gt; {fA(s.a)} A ({fmt(aTh51(s, s.a), 1)} A thứ cấp) · cắt {fmt(tCat51(s) * 1000, 0)} ms</text>
       {xem != null && <line x1={L} y1={py(xem)} x2={W - R} y2={py(xem)} stroke={CAM} strokeWidth={2} strokeDasharray="5 4" opacity={0.6} />}
       {mau.length > 1 && <path d={duong} fill="none" stroke={CAM} strokeWidth={2.5} />}
-      {now && <circle cx={px(tCuoi)} cy={py(now.i)} r={5} fill="#FB923C" stroke="#9A3412" strokeWidth={2} />}
-      <text x={L - 6} y={LS + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="#A16207">START</text>
-      <text x={L - 6} y={LT + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="#B91C1C">TRIP</text>
-      {[LS, LT].map((y) => <line key={y} x1={L} y1={y + 22} x2={W - R} y2={y + 22} stroke="#E2E8F0" />)}
+      {now && <circle cx={px(tCuoi)} cy={py(now.i)} r={5} fill="var(--kt-fb923c)" stroke="var(--kt-9a3412)" strokeWidth={2} />}
+      <text x={L - 6} y={LS + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-a16207)">START</text>
+      <text x={L - 6} y={LT + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-b91c1c)">TRIP</text>
+      {[LS, LT].map((y) => <line key={y} x1={L} y1={y + 22} x2={W - R} y2={y + 22} stroke="var(--kt-e2e8f0)" />)}
       {troi != null && kq && <>
-        <path d={bac(st, LS)} fill="none" stroke="#D97706" strokeWidth={2} />
-        <path d={bac(tr, LT)} fill="none" stroke="#DC2626" strokeWidth={2} />
+        <path d={bac(st, LS)} fill="none" stroke="var(--kt-d97706)" strokeWidth={2} />
+        <path d={bac(tr, LT)} fill="none" stroke="var(--kt-dc2626)" strokeWidth={2} />
       </>}
     </svg>
   )

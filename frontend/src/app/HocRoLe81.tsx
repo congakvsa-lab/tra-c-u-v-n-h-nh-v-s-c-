@@ -71,68 +71,68 @@ function DoThi81({ l, ns, fLo, fHi, tMax, fn, troi, xem, lan, tachLuoi, onKeo }:
     ? [{ y0: T, y1: py(Math.min(...ns.map((g) => g.f))), o: 1 }]
     : [...ns].sort((a, b) => b.f - a.f).map((g, i) => ({ y0: py(g.f), y1: PB, o: 0.45 + i * 0.3 }))
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-white" role="img" aria-label={`Tần số theo thời gian, ngưỡng bảo vệ 81${l} và tín hiệu START, TRIP`}
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-card" role="img" aria-label={`Tần số theo thời gian, ngưỡng bảo vệ 81${l} và tín hiệu START, TRIP`}
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toF(e) }}
       onPointerMove={(e) => { if (keo.current) toF(e) }} onPointerUp={() => { keo.current = false }}>
-      {vung.map((v, i) => <rect key={i} x={L} y={v.y0} width={W - L - R} height={Math.max(0, v.y1 - v.y0)} fill="#FEE2E2" opacity={l === "H" ? 0.6 : v.o * 0.6} />)}
+      {vung.map((v, i) => <rect key={i} x={L} y={v.y0} width={W - L - R} height={Math.max(0, v.y1 - v.y0)} fill="var(--kt-fee2e2)" opacity={l === "H" ? 0.6 : v.o * 0.6} />)}
       {vF.map((f) => <g key={f}>
-        <line x1={L} y1={py(f)} x2={W - R} y2={py(f)} stroke="#F1F5F9" />
-        <text x={L - 6} y={py(f) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{fmt(f, buocF < 1 ? 1 : 0)}</text>
+        <line x1={L} y1={py(f)} x2={W - R} y2={py(f)} stroke="var(--kt-f1f5f9)" />
+        <text x={L - 6} y={py(f) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{fmt(f, buocF < 1 ? 1 : 0)}</text>
       </g>)}
       {vT.map((t) => <g key={t}>
-        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="#F1F5F9" />
-        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 1 : 0)}</text>
+        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="var(--kt-f1f5f9)" />
+        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, buocT < 1 ? 1 : 0)}</text>
       </g>)}
-      <line x1={L} y1={PB} x2={W - R} y2={PB} stroke="#94A3B8" />
-      <line x1={L} y1={T} x2={L} y2={PB} stroke="#94A3B8" />
-      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
-      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Tần số (Hz)</text>
+      <line x1={L} y1={PB} x2={W - R} y2={PB} stroke="var(--kt-94a3b8)" />
+      <line x1={L} y1={T} x2={L} y2={PB} stroke="var(--kt-94a3b8)" />
+      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Thời gian (s)</text>
+      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Tần số (Hz)</text>
       {fHi - fLo < 12 && py(F_DM) > T + 4 && py(F_DM) < PB - 4 && <>
-        <line x1={L} y1={py(F_DM)} x2={W - R} y2={py(F_DM)} stroke="#CBD5E1" strokeDasharray="4 4" />
-        <text x={L + 8} y={py(F_DM) - 5} fontSize={11} fill="#64748B">Định mức 50 Hz</text></>}
+        <line x1={L} y1={py(F_DM)} x2={W - R} y2={py(F_DM)} stroke="var(--kt-cbd5e1)" strokeDasharray="4 4" />
+        <text x={L + 8} y={py(F_DM) - 5} fontSize={11} fill="var(--kt-64748b)">Định mức 50 Hz</text></>}
 
       {tachLuoi && <>
-        <line x1={L} y1={py(F_DM)} x2={W - R} y2={py(F_DM)} stroke="#94A3B8" strokeWidth={1.8} strokeDasharray="6 4" />
-        <text x={W - R - 6} y={py(F_DM) + 15} textAnchor="end" fontSize={11} fill="#64748B" stroke="#fff" strokeWidth={3} paintOrder="stroke">Tần số lưới 500 kV vẫn 50 Hz</text>
-        <text x={W - R - 6} y={py(58)} textAnchor="end" fontSize={12} fontWeight={600} fill="#C2410C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Tần số máy phát H1 (tổ máy mất tải, tách khỏi lưới)</text>
+        <line x1={L} y1={py(F_DM)} x2={W - R} y2={py(F_DM)} stroke="var(--kt-94a3b8)" strokeWidth={1.8} strokeDasharray="6 4" />
+        <text x={W - R - 6} y={py(F_DM) + 15} textAnchor="end" fontSize={11} fill="var(--kt-64748b)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Tần số lưới 500 kV vẫn 50 Hz</text>
+        <text x={W - R - 6} y={py(58)} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-c2410c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Tần số máy phát H1 (tổ máy mất tải, tách khỏi lưới)</text>
       </>}
       {/* Ngưỡng từng nhóm cấp */}
       {ns.map((g, i) => {
         const y = py(g.f), duoi = l === "L"
         return <g key={i}>
-          <line x1={L} y1={y} x2={W - R} y2={y} stroke="#1D4ED8" strokeWidth={2.2} />
-          <text x={W - R - 6} y={duoi ? y + 15 : y - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="#1D4ED8" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+          <line x1={L} y1={y} x2={W - R} y2={y} stroke="var(--kt-1d4ed8)" strokeWidth={2.2} />
+          <text x={W - R - 6} y={duoi ? y + 15 : y - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-1d4ed8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
             {g.ten}: {hz(g.f, 1)} · {fmt(g.t, g.t < 1 ? 1 : 0)} s</text>
         </g>
       })}
-      <text x={L + 8} y={l === "H" ? T + 16 : PB - 8} fontSize={12} fontWeight={600} fill="#B91C1C">Vùng tác động</text>
+      <text x={L + 8} y={l === "H" ? T + 16 : PB - 8} fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)">Vùng tác động</text>
 
-      {moc.filter((t) => t <= tCuoi).map((t, i) => <line key={i} x1={px(t)} y1={T} x2={px(t)} y2={LT + 20} stroke="#94A3B8" strokeDasharray="3 3" />)}
-      {fn && <path d={duong(fn, tCuoi)} fill="none" stroke="#C2410C" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />}
-      {fn && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(fn(t))} r={6} fill="#F59E0B" stroke="#A16207" strokeWidth={2} /> })()}
+      {moc.filter((t) => t <= tCuoi).map((t, i) => <line key={i} x1={px(t)} y1={T} x2={px(t)} y2={LT + 20} stroke="var(--kt-94a3b8)" strokeDasharray="3 3" />)}
+      {fn && <path d={duong(fn, tCuoi)} fill="none" stroke="var(--kt-c2410c)" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />}
+      {fn && troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(fn(t))} r={6} fill="var(--kt-f59e0b)" stroke="var(--kt-a16207)" strokeWidth={2} /> })()}
 
       {ns.map((g, i) => <g key={i}>
-        <text x={L - 6} y={LS + i * HL + 14} textAnchor="end" fontSize={10} fontWeight={600} fill="#A16207">{ns.length > 1 ? `START ${g.cap.join(",")}` : "START"}</text>
-        <line x1={L} y1={LS + i * HL + 20} x2={W - R} y2={LS + i * HL + 20} stroke="#E2E8F0" />
-        {lan && troi != null && <path d={bac(lan.st[i] ?? [], LS + i * HL)} fill="none" stroke="#D97706" strokeWidth={2} />}
+        <text x={L - 6} y={LS + i * HL + 14} textAnchor="end" fontSize={10} fontWeight={600} fill="var(--kt-a16207)">{ns.length > 1 ? `START ${g.cap.join(",")}` : "START"}</text>
+        <line x1={L} y1={LS + i * HL + 20} x2={W - R} y2={LS + i * HL + 20} stroke="var(--kt-e2e8f0)" />
+        {lan && troi != null && <path d={bac(lan.st[i] ?? [], LS + i * HL)} fill="none" stroke="var(--kt-d97706)" strokeWidth={2} />}
       </g>)}
-      <text x={L - 6} y={LT + 14} textAnchor="end" fontSize={11} fontWeight={600} fill="#B91C1C">TRIP</text>
-      <line x1={L} y1={LT + 20} x2={W - R} y2={LT + 20} stroke="#E2E8F0" />
+      <text x={L - 6} y={LT + 14} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-b91c1c)">TRIP</text>
+      <line x1={L} y1={LT + 20} x2={W - R} y2={LT + 20} stroke="var(--kt-e2e8f0)" />
       {lan && troi != null && <>
-        <path d={bac(lan.tr, LT)} fill="none" stroke="#DC2626" strokeWidth={2} />
+        <path d={bac(lan.tr, LT)} fill="none" stroke="var(--kt-dc2626)" strokeWidth={2} />
         {lan.capCat != null && lan.tr.map(([a], i) => {
           const g = ns[lan.capCat!], b0 = [...(lan.st[lan.capCat!] ?? [])].reverse().find(([x]) => x <= a + 1e-6)?.[0]
           if (b0 == null || !g) return null
           const y = LT - 6
           return <g key={i}>
-            <line x1={px(b0) + 2} y1={y} x2={px(a) - 2} y2={y} stroke="#475569" strokeDasharray="2 2" markerEnd="url(#mt81)" markerStart="url(#md81)" />
-            <text x={px(a) + 8} y={y + 4} fontSize={11} fill="#334155" stroke="#fff" strokeWidth={3} paintOrder="stroke">t = {fmt(g.t, g.t < 1 ? 1 : 0)} s</text>
+            <line x1={px(b0) + 2} y1={y} x2={px(a) - 2} y2={y} stroke="var(--kt-475569)" strokeDasharray="2 2" markerEnd="url(#mt81)" markerStart="url(#md81)" />
+            <text x={px(a) + 8} y={y + 4} fontSize={11} fill="var(--kt-334155)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">t = {fmt(g.t, g.t < 1 ? 1 : 0)} s</text>
           </g>
         })}
       </>}
       <defs>
-        <marker id="mt81" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#475569" /></marker>
-        <marker id="md81" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" fill="#475569" /></marker>
+        <marker id="mt81" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--kt-475569)" /></marker>
+        <marker id="md81" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" fill="var(--kt-475569)" /></marker>
       </defs>
     </svg>
   )
@@ -395,7 +395,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
             <div className="inline-flex h-7 overflow-hidden rounded-full border bg-muted/40 p-0.5">
               {([["so", "kV sơ cấp"], ["th", "V thứ cấp"]] as const).map(([k, t]) => (
                 <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
-                  className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-white font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
+                  className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-card font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
               ))}
             </div>
           </div>

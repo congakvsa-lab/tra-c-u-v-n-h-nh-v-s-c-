@@ -67,56 +67,56 @@ function MatPhang40({ s, s21, z, duong, daDi, xem, dv, onKeo, tai }: {
   const r21 = s21.z2 * s21.k * sc
   const f1 = P(Z_SC["1"])
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-white" role="img" aria-label="Mặt phẳng tổng trở R–X của bảo vệ mất kích từ"
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-none select-none rounded-lg border bg-card" role="img" aria-label="Mặt phẳng tổng trở R–X của bảo vệ mất kích từ"
       onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); toZ(e) }}
       onPointerMove={(e) => { if (keo.current) toZ(e) }} onPointerUp={() => { keo.current = false }}>
       {vachR.map((a) => <g key={"r" + a}>
-        <line x1={px(a)} y1={0} x2={px(a)} y2={H} stroke="#F1F5F9" />
-        <text x={px(a)} y={py(0) + 14} textAnchor="middle" fontSize={11} fill="#94A3B8" stroke="#fff" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
+        <line x1={px(a)} y1={0} x2={px(a)} y2={H} stroke="var(--kt-f1f5f9)" />
+        <text x={px(a)} y={py(0) + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
       </g>)}
       {vachX.map((a) => <g key={"x" + a}>
-        <line x1={0} y1={py(a)} x2={W} y2={py(a)} stroke="#F1F5F9" />
-        <text x={px(0) - 6} y={py(a) + 4} textAnchor="end" fontSize={11} fill="#94A3B8" stroke="#fff" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
+        <line x1={0} y1={py(a)} x2={W} y2={py(a)} stroke="var(--kt-f1f5f9)" />
+        <text x={px(0) - 6} y={py(a) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{nhan(a)}</text>
       </g>)}
-      <line x1={0} y1={py(0)} x2={W} y2={py(0)} stroke="#94A3B8" />
-      <line x1={px(0)} y1={0} x2={px(0)} y2={H} stroke="#94A3B8" />
-      <text x={W - 8} y={py(0) - 6} textAnchor="end" fontSize={12} fill="#475569">R ({dv.ten})</text>
-      <text x={px(0) + 6} y={14} fontSize={12} fill="#475569">X ({dv.ten})</text>
-      <text x={W - 8} y={18} textAnchor="end" fontSize={12} fill="#0F766E">Phát công suất, phát vô công ↗</text>
-      <text x={W - 8} y={H - 10} textAnchor="end" fontSize={12} fill="#9A3412">Nhận vô công (thiếu kích từ) ↘</text>
+      <line x1={0} y1={py(0)} x2={W} y2={py(0)} stroke="var(--kt-94a3b8)" />
+      <line x1={px(0)} y1={0} x2={px(0)} y2={H} stroke="var(--kt-94a3b8)" />
+      <text x={W - 8} y={py(0) - 6} textAnchor="end" fontSize={12} fill="var(--kt-475569)">R ({dv.ten})</text>
+      <text x={px(0) + 6} y={14} fontSize={12} fill="var(--kt-475569)">X ({dv.ten})</text>
+      <text x={W - 8} y={18} textAnchor="end" fontSize={12} fill="var(--kt-0f766e)">Phát công suất, phát vô công ↗</text>
+      <text x={W - 8} y={H - 10} textAnchor="end" fontSize={12} fill="var(--kt-9a3412)">Nhận vô công (thiếu kích từ) ↘</text>
 
       {/* Vùng 2 của 21 để so (nét mờ) */}
-      <circle cx={px(0)} cy={py(0)} r={r21} fill="none" stroke="#94A3B8" strokeDasharray="4 3" />
-      <text x={px(0) - r21 * 0.72 - 4} y={py(0) - r21 * 0.72 - 4} textAnchor="end" fontSize={11} fill="#64748B">vùng 2 của 21</text>
+      <circle cx={px(0)} cy={py(0)} r={r21} fill="none" stroke="var(--kt-94a3b8)" strokeDasharray="4 3" />
+      <text x={px(0) - r21 * 0.72 - 4} y={py(0) - r21 * 0.72 - 4} textAnchor="end" fontSize={11} fill="var(--kt-64748b)">vùng 2 của 21</text>
 
       {/* Vòng tròn 40 */}
-      <circle cx={px(0)} cy={py(v.cy)} r={v.r * sc} fill="#FEF2F2" stroke="#1D4ED8" strokeWidth={3} />
-      <line x1={px(0) - 26} y1={py(-v.off)} x2={px(0) + 26} y2={py(-v.off)} stroke="#DC2626" strokeDasharray="3 3" />
-      <line x1={px(0) - 26} y1={py(-v.day)} x2={px(0) + 26} y2={py(-v.day)} stroke="#DC2626" strokeDasharray="3 3" />
-      <text x={px(0) + 30} y={py(-v.off) + 4} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Đỉnh · −{dv.D(v.off / s.k)} (offset {s.off} % ZB)</text>
-      <text x={px(0) + 30} y={py(-v.day) + 4} fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">Đáy · −{dv.D(v.day / s.k)}</text>
-      <text x={px(0)} y={py(v.cy) + 4} textAnchor="middle" fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">40 · đường kính {dv.D(v.dk / s.k)} · {fmt(s.t, 1)} s</text>
+      <circle cx={px(0)} cy={py(v.cy)} r={v.r * sc} fill="var(--kt-fef2f2)" stroke="var(--kt-1d4ed8)" strokeWidth={3} />
+      <line x1={px(0) - 26} y1={py(-v.off)} x2={px(0) + 26} y2={py(-v.off)} stroke="var(--kt-dc2626)" strokeDasharray="3 3" />
+      <line x1={px(0) - 26} y1={py(-v.day)} x2={px(0) + 26} y2={py(-v.day)} stroke="var(--kt-dc2626)" strokeDasharray="3 3" />
+      <text x={px(0) + 30} y={py(-v.off) + 4} fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Đỉnh · −{dv.D(v.off / s.k)} (offset {s.off} % ZB)</text>
+      <text x={px(0) + 30} y={py(-v.day) + 4} fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">Đáy · −{dv.D(v.day / s.k)}</text>
+      <text x={px(0)} y={py(v.cy) + 4} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">40 · đường kính {dv.D(v.dk / s.k)} · {fmt(s.t, 1)} s</text>
 
       {/* Xd và X'd trên trục −X để so với cách chỉnh định */}
       {([[xdpTh, "X'd"], [xdTh, "Xd"]] as const).map(([x, t]) => (
         <g key={t}>
-          <line x1={px(0) - 8} y1={py(-x)} x2={px(0)} y2={py(-x)} stroke="#7C3AED" strokeWidth={2} />
-          <text x={px(0) - 12} y={py(-x) + 4} textAnchor="end" fontSize={11} fill="#6D28D9" stroke="#fff" strokeWidth={3} paintOrder="stroke">−{t} {dv.D(x / s.k)}</text>
+          <line x1={px(0) - 8} y1={py(-x)} x2={px(0)} y2={py(-x)} stroke="var(--kt-7c3aed)" strokeWidth={2} />
+          <text x={px(0) - 12} y={py(-x) + 4} textAnchor="end" fontSize={11} fill="var(--kt-6d28d9)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">−{t} {dv.D(x / s.k)}</text>
         </g>
       ))}
 
       {/* Điểm sự cố ① (ngắn mạch trong stato) để thấy vì sao cần offset */}
-      <circle cx={f1.x} cy={f1.y} r={4} fill="#fff" stroke="#DC2626" strokeWidth={1.6} />
-      <text x={f1.x - 8} y={f1.y + 4} textAnchor="end" fontSize={11} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">① {dv.D(Z_SC["1"].m)}</text>
+      <circle cx={f1.x} cy={f1.y} r={4} fill="var(--kt-fff)" stroke="var(--kt-dc2626)" strokeWidth={1.6} />
+      <text x={f1.x - 8} y={f1.y + 4} textAnchor="end" fontSize={11} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">① {dv.D(Z_SC["1"].m)}</text>
 
       {/* Quỹ đạo mất kích từ: cả đường tính được (nét đứt mờ) và phần đã đi (nét liền) */}
-      {path && <path d={path} fill="none" stroke="#A16207" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
-      {pathDi && <path d={pathDi} fill="none" stroke="#A16207" strokeWidth={2.5} />}
+      {path && <path d={path} fill="none" stroke="var(--kt-a16207)" strokeWidth={1.5} strokeDasharray="5 4" opacity={0.45} />}
+      {pathDi && <path d={pathDi} fill="none" stroke="var(--kt-a16207)" strokeWidth={2.5} />}
       <DiemTai p={kep(P(Z_TAI))} ngoai={(() => { const q = P(Z_TAI); return q.x < 10 || q.x > W - 10 || q.y < 10 || q.y > H - 10 })()} toi={dot} cheDo={tai} nhan={`170 MW · ${dv.D(Z_TAI.m)} ∠${fmt(Z_TAI.a, 0)}°`} />
       {dot && (
         <g>
-          <circle cx={dot.x} cy={dot.y} r={8} fill="#F59E0B" fillOpacity={xem ? 0.45 : 1} stroke="#A16207" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
-          {dot.ngoai && <text x={dot.x - 12} y={dot.y + 18} textAnchor="end" fontSize={12} fill="#A16207">{dv.D(z!.m)} ∠{fmt(z!.a, 0)}° (ngoài đồ thị)</text>}
+          <circle cx={dot.x} cy={dot.y} r={8} fill="var(--kt-f59e0b)" fillOpacity={xem ? 0.45 : 1} stroke="var(--kt-a16207)" strokeWidth={2} strokeDasharray={xem ? "3 2" : undefined} />
+          {dot.ngoai && <text x={dot.x - 12} y={dot.y + 18} textAnchor="end" fontSize={12} fill="var(--kt-a16207)">{dv.D(z!.m)} ∠{fmt(z!.a, 0)}° (ngoài đồ thị)</text>}
         </g>
       )}
     </svg>
@@ -285,7 +285,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
             <div className="inline-flex h-7 overflow-hidden rounded-full border bg-muted/40 p-0.5">
               {([["so", "Ω sơ cấp"], ["th", "Ω thứ cấp"]] as const).map(([k, t]) => (
                 <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
-                  className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-white font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
+                  className={cn("rounded-full px-2.5 text-[12.5px] leading-none transition-colors", m.dv === k ? "bg-card font-semibold text-blue-800 shadow-sm ring-1 ring-blue-200" : "text-muted-foreground hover:text-foreground")}>{t}</button>
               ))}
             </div>
           </div>

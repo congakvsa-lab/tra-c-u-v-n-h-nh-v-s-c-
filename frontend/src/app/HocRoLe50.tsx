@@ -70,62 +70,62 @@ function DoThi50({ s, kq, troi, tMax, xem }: { s: TriSo50; kq: KQ50 | null; troi
   const cpDs = doan((p) => p.cp)
   const moc = [...st.map(([a]) => a), ...tr.map(([a]) => a)]
   const nhan = (x: number, y: number, chu: string, mau: string, w = 600) =>
-    <text x={x} y={y} textAnchor="end" fontSize={11.5} fontWeight={w} fill={mau} stroke="#fff" strokeWidth={3} paintOrder="stroke">{chu}</text>
+    <text x={x} y={y} textAnchor="end" fontSize={11.5} fontWeight={w} fill={mau} stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">{chu}</text>
   const now = troi != null && kq ? mauLuc50(kq, tCuoi) : null
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-white" role="img" aria-label="Điện áp và dòng máy phát theo thời gian, ngưỡng 27/50 và tín hiệu cho phép, START, TRIP">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-card" role="img" aria-label="Điện áp và dòng máy phát theo thời gian, ngưỡng 27/50 và tín hiệu cho phép, START, TRIP">
       {/* Vùng cho phép (dưới U<) và vùng khóa (trên U>) */}
-      <rect x={L} y={pu(s.uMo)} width={W - L - R} height={B1 - pu(s.uMo)} fill="#FFF7ED" />
-      <rect x={L} y={T1} width={W - L - R} height={pu(s.uKhoa) - T1} fill="#F8FAFC" />
-      <rect x={L} y={T2} width={W - L - R} height={pi(s.iPct) - T2} fill="#FEF2F2" />
+      <rect x={L} y={pu(s.uMo)} width={W - L - R} height={B1 - pu(s.uMo)} fill="var(--kt-fff7ed)" />
+      <rect x={L} y={T1} width={W - L - R} height={pu(s.uKhoa) - T1} fill="var(--kt-f8fafc)" />
+      <rect x={L} y={T2} width={W - L - R} height={pi(s.iPct) - T2} fill="var(--kt-fef2f2)" />
       {[0, 20, 40, 60, 80, 100].map((u) => <g key={"u" + u}>
-        <line x1={L} y1={pu(u)} x2={W - R} y2={pu(u)} stroke="#F1F5F9" />
-        <text x={L - 6} y={pu(u) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{u}</text></g>)}
+        <line x1={L} y1={pu(u)} x2={W - R} y2={pu(u)} stroke="var(--kt-f1f5f9)" />
+        <text x={L - 6} y={pu(u) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{u}</text></g>)}
       {[0, 100, 200, 300, 400].map((i) => <g key={"i" + i}>
-        <line x1={L} y1={pi(i)} x2={W - R} y2={pi(i)} stroke="#F1F5F9" />
-        <text x={L - 6} y={pi(i) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{i}</text></g>)}
+        <line x1={L} y1={pi(i)} x2={W - R} y2={pi(i)} stroke="var(--kt-f1f5f9)" />
+        <text x={L - 6} y={pi(i) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{i}</text></g>)}
       {vT.map((t) => <g key={t}>
-        <line x1={px(t)} y1={T1} x2={px(t)} y2={B1} stroke="#F1F5F9" /><line x1={px(t)} y1={T2} x2={px(t)} y2={B2} stroke="#F1F5F9" />
-        <text x={px(t)} y={B2 + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 1 : 0)}</text></g>)}
-      <line x1={L} y1={B1} x2={W - R} y2={B1} stroke="#94A3B8" /><line x1={L} y1={T1} x2={L} y2={B1} stroke="#94A3B8" />
-      <line x1={L} y1={B2} x2={W - R} y2={B2} stroke="#94A3B8" /><line x1={L} y1={T2} x2={L} y2={B2} stroke="#94A3B8" />
-      <text transform={`translate(16 ${(T1 + B1) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Áp dây lớn nhất (% UB)</text>
-      <text transform={`translate(16 ${(T2 + B2) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Dòng (% IB)</text>
-      <text x={W - R} y={B2 + 26} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
+        <line x1={px(t)} y1={T1} x2={px(t)} y2={B1} stroke="var(--kt-f1f5f9)" /><line x1={px(t)} y1={T2} x2={px(t)} y2={B2} stroke="var(--kt-f1f5f9)" />
+        <text x={px(t)} y={B2 + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, buocT < 1 ? 1 : 0)}</text></g>)}
+      <line x1={L} y1={B1} x2={W - R} y2={B1} stroke="var(--kt-94a3b8)" /><line x1={L} y1={T1} x2={L} y2={B1} stroke="var(--kt-94a3b8)" />
+      <line x1={L} y1={B2} x2={W - R} y2={B2} stroke="var(--kt-94a3b8)" /><line x1={L} y1={T2} x2={L} y2={B2} stroke="var(--kt-94a3b8)" />
+      <text transform={`translate(16 ${(T1 + B1) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Áp dây lớn nhất (% UB)</text>
+      <text transform={`translate(16 ${(T2 + B2) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Dòng (% IB)</text>
+      <text x={W - R} y={B2 + 26} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Thời gian (s)</text>
 
-      <line x1={L} y1={pu(s.uKhoa)} x2={W - R} y2={pu(s.uKhoa)} stroke="#64748B" strokeWidth={1.5} strokeDasharray="6 3" />
-      {nhan(W - R - 6, pu(s.uKhoa) - 6, `U> ${fmt(s.uKhoa, 0)} % UB: trên mức này rơ le khóa`, "#475569")}
-      <line x1={L} y1={pu(s.uMo)} x2={W - R} y2={pu(s.uMo)} stroke="#C2410C" strokeWidth={2} />
-      {nhan(W - R - 6, pu(s.uMo) + 15, `U< ${fmt(s.uMo, 0)} % UB: dưới mức này rơ le cho phép`, "#C2410C")}
-      <line x1={L} y1={pi(s.iPct)} x2={W - R} y2={pi(s.iPct)} stroke="#B91C1C" strokeWidth={2} />
-      {nhan(W - R - 6, pi(s.iPct) - 6, `I> ${fmt(s.iPct, 0)} % IB · t = ${fmt(s.t, 0)} s`, "#B91C1C")}
+      <line x1={L} y1={pu(s.uKhoa)} x2={W - R} y2={pu(s.uKhoa)} stroke="var(--kt-64748b)" strokeWidth={1.5} strokeDasharray="6 3" />
+      {nhan(W - R - 6, pu(s.uKhoa) - 6, `U> ${fmt(s.uKhoa, 0)} % UB: trên mức này rơ le khóa`, "var(--kt-475569)")}
+      <line x1={L} y1={pu(s.uMo)} x2={W - R} y2={pu(s.uMo)} stroke="var(--kt-c2410c)" strokeWidth={2} />
+      {nhan(W - R - 6, pu(s.uMo) + 15, `U< ${fmt(s.uMo, 0)} % UB: dưới mức này rơ le cho phép`, "var(--kt-c2410c)")}
+      <line x1={L} y1={pi(s.iPct)} x2={W - R} y2={pi(s.iPct)} stroke="var(--kt-b91c1c)" strokeWidth={2} />
+      {nhan(W - R - 6, pi(s.iPct) - 6, `I> ${fmt(s.iPct, 0)} % IB · t = ${fmt(s.t, 0)} s`, "var(--kt-b91c1c)")}
 
-      {moc.map((t, k) => <line key={k} x1={px(t)} y1={T1} x2={px(t)} y2={LT + 22} stroke="#94A3B8" strokeDasharray="3 3" />)}
+      {moc.map((t, k) => <line key={k} x1={px(t)} y1={T1} x2={px(t)} y2={LT + 22} stroke="var(--kt-94a3b8)" strokeDasharray="3 3" />)}
       {xem && <>
-        <line x1={L} y1={pu(xem.u)} x2={W - R} y2={pu(xem.u)} stroke="#2563EB" strokeWidth={2} strokeDasharray="5 4" opacity={0.6} />
-        <line x1={L} y1={pi(xem.i)} x2={W - R} y2={pi(xem.i)} stroke="#2563EB" strokeWidth={2} strokeDasharray="5 4" opacity={0.6} /></>}
+        <line x1={L} y1={pu(xem.u)} x2={W - R} y2={pu(xem.u)} stroke="var(--kt-2563eb)" strokeWidth={2} strokeDasharray="5 4" opacity={0.6} />
+        <line x1={L} y1={pi(xem.i)} x2={W - R} y2={pi(xem.i)} stroke="var(--kt-2563eb)" strokeWidth={2} strokeDasharray="5 4" opacity={0.6} /></>}
       {mau.length > 1 && <>
-        <path d={duong((p) => p.u, pu)} fill="none" stroke="#2563EB" strokeWidth={2.5} />
-        <path d={duong((p) => p.i, pi)} fill="none" stroke="#C2410C" strokeWidth={2.5} /></>}
+        <path d={duong((p) => p.u, pu)} fill="none" stroke="var(--kt-2563eb)" strokeWidth={2.5} />
+        <path d={duong((p) => p.i, pi)} fill="none" stroke="var(--kt-c2410c)" strokeWidth={2.5} /></>}
       {now && <>
-        <circle cx={px(tCuoi)} cy={pu(now.u)} r={5} fill="#60A5FA" stroke="#1D4ED8" strokeWidth={2} />
-        <circle cx={px(tCuoi)} cy={pi(now.i)} r={5} fill="#FB923C" stroke="#9A3412" strokeWidth={2} /></>}
+        <circle cx={px(tCuoi)} cy={pu(now.u)} r={5} fill="var(--kt-60a5fa)" stroke="var(--kt-1d4ed8)" strokeWidth={2} />
+        <circle cx={px(tCuoi)} cy={pi(now.i)} r={5} fill="var(--kt-fb923c)" stroke="var(--kt-9a3412)" strokeWidth={2} /></>}
 
-      <text x={L - 6} y={LC + 15} textAnchor="end" fontSize={10.5} fontWeight={600} fill="#C2410C">CHO PHÉP</text>
-      <text x={L - 6} y={LS + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="#A16207">START</text>
-      <text x={L - 6} y={LT + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="#B91C1C">TRIP</text>
-      {[LC, LS, LT].map((y) => <line key={y} x1={L} y1={y + 22} x2={W - R} y2={y + 22} stroke="#E2E8F0" />)}
+      <text x={L - 6} y={LC + 15} textAnchor="end" fontSize={10.5} fontWeight={600} fill="var(--kt-c2410c)">CHO PHÉP</text>
+      <text x={L - 6} y={LS + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-a16207)">START</text>
+      <text x={L - 6} y={LT + 15} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-b91c1c)">TRIP</text>
+      {[LC, LS, LT].map((y) => <line key={y} x1={L} y1={y + 22} x2={W - R} y2={y + 22} stroke="var(--kt-e2e8f0)" />)}
       {troi != null && kq && <>
-        <path d={bac(cpDs, LC)} fill="none" stroke="#EA580C" strokeWidth={2} />
-        <path d={bac(st, LS)} fill="none" stroke="#D97706" strokeWidth={2} />
-        <path d={bac(tr, LT)} fill="none" stroke="#DC2626" strokeWidth={2} />
+        <path d={bac(cpDs, LC)} fill="none" stroke="var(--kt-ea580c)" strokeWidth={2} />
+        <path d={bac(st, LS)} fill="none" stroke="var(--kt-d97706)" strokeWidth={2} />
+        <path d={bac(tr, LT)} fill="none" stroke="var(--kt-dc2626)" strokeWidth={2} />
         {tr.map(([a], k) => { const b0 = [...st].reverse().find(([x]) => x <= a + 1e-6)?.[0]; if (b0 == null) return null
-          return <g key={k}><line x1={px(b0) + 2} y1={LT - 10} x2={px(a) - 2} y2={LT - 10} stroke="#475569" strokeDasharray="2 2" markerEnd="url(#mt50)" markerStart="url(#md50)" />
-            <text x={px(a) + 6} y={LT - 6} fontSize={11} fill="#334155" stroke="#fff" strokeWidth={3} paintOrder="stroke">t = {fmt(s.t, 0)} s</text></g> })}
+          return <g key={k}><line x1={px(b0) + 2} y1={LT - 10} x2={px(a) - 2} y2={LT - 10} stroke="var(--kt-475569)" strokeDasharray="2 2" markerEnd="url(#mt50)" markerStart="url(#md50)" />
+            <text x={px(a) + 6} y={LT - 6} fontSize={11} fill="var(--kt-334155)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">t = {fmt(s.t, 0)} s</text></g> })}
       </>}
       <defs>
-        <marker id="mt50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#475569" /></marker>
-        <marker id="md50" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" fill="#475569" /></marker>
+        <marker id="mt50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--kt-475569)" /></marker>
+        <marker id="md50" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" fill="var(--kt-475569)" /></marker>
       </defs>
     </svg>
   )

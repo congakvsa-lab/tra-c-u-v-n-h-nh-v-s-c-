@@ -29,17 +29,17 @@ export function DiemTai({ p, toi, cheDo, ngoai, nhan }: {
     <g>
       <defs>
         <marker id={"mt" + id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#64748B" />
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--kt-64748b)" />
         </marker>
       </defs>
       {mui && (
         <g>
-          <line x1={mui.x1} y1={mui.y1} x2={mui.x2} y2={mui.y2} stroke="#64748B" strokeWidth={1.8} strokeDasharray="6 4" markerEnd={`url(#mt${id})`} />
-          <text x={mui.mx} y={mui.my + mui.co + 3} transform={`rotate(${mui.goc.toFixed(1)} ${mui.mx.toFixed(1)} ${mui.my.toFixed(1)})`} textAnchor="middle" fontSize={mui.co} fill="#475569" stroke="#fff" strokeWidth={3} paintOrder="stroke">nhảy tức thời khi ngắn mạch</text>
+          <line x1={mui.x1} y1={mui.y1} x2={mui.x2} y2={mui.y2} stroke="var(--kt-64748b)" strokeWidth={1.8} strokeDasharray="6 4" markerEnd={`url(#mt${id})`} />
+          <text x={mui.mx} y={mui.my + mui.co + 3} transform={`rotate(${mui.goc.toFixed(1)} ${mui.mx.toFixed(1)} ${mui.my.toFixed(1)})`} textAnchor="middle" fontSize={mui.co} fill="var(--kt-475569)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">nhảy tức thời khi ngắn mạch</text>
         </g>
       )}
-      <circle cx={p.x} cy={p.y} r={7} fill={nhay ? "#fff" : "#16A34A"} stroke="#15803D" strokeWidth={2}><title>{nhan}</title></circle>
-      <text x={p.x + (trai ? -12 : 12)} y={y1} textAnchor={trai ? "end" : "start"} fontSize={12} fontWeight={600} fill="#15803D" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+      <circle cx={p.x} cy={p.y} r={7} fill={nhay ? "var(--kt-fff)" : "var(--kt-16a34a)"} stroke="var(--kt-15803d)" strokeWidth={2}><title>{nhan}</title></circle>
+      <text x={p.x + (trai ? -12 : 12)} y={y1} textAnchor={trai ? "end" : "start"} fontSize={12} fontWeight={600} fill="var(--kt-15803d)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
         Làm việc bình thường{ngoai ? " (ngoài khung)" : ""}
       </text>
     </g>

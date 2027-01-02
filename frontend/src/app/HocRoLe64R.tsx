@@ -45,10 +45,10 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
   const yF = vt.loai === "rotor" ? Math.max(168, Math.min(272, yTren + vt.p * (yDuoi - yTren))) : 0
   const fcbMo = mo.has("FCB"), dung = mo.has("H1")
   /* Màu máy phát như sơ đồ sự cố các trang khác: đỏ đang phát, vàng khi MC 901 mở còn FCB đóng, trắng khi cả hai mở */
-  const mf = !mo.has("901") ? { nen: "#EF8A82", vien: "#C8554D", song: "#fff" }
-    : !fcbMo ? { nen: "#F6D77A", vien: "#C9A227", song: "#7A5C00" } : { nen: "#fff", vien: "#94A3B8", song: "#94A3B8" }
+  const mf = !mo.has("901") ? { nen: "var(--kt-fff)", vien: "var(--kt-dc2626)", song: "var(--kt-dc2626)" }
+    : !fcbMo ? { nen: "var(--kt-fff)", vien: "var(--kt-d97706)", song: "var(--kt-d97706)" } : { nen: "var(--kt-fff)", vien: "var(--kt-94a3b8)", song: "var(--kt-94a3b8)" }
   const coDC = !fcbMo // còn kích từ một chiều
-  const mauDC = coDC ? "#334155" : "#CBD5E1"
+  const mauDC = coDC ? "var(--kt-334155)" : "var(--kt-cbd5e1)"
   const i = iRL(s, rNay)
   const keoP = (e: React.PointerEvent<SVGRectElement>) => {
     if (!onKeo) return
@@ -66,118 +66,118 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
   return (
     <svg viewBox="0 0 670 470" className="h-auto w-full select-none" role="img" aria-label="Sơ đồ máy phát H1, MC 901, mạch rotor, bộ bơm RXTTE4 và rơ le REG670 của bảo vệ chạm đất rotor 64R">
       {/* Cột nhất thứ theo sơ đồ nhà máy: MBA T1 – TU9T1 – MC 901 – nhánh TE1 – máy phát H1 */}
-      <text x={8} y={16} fontSize={11} fill="#64748B">lên MBA T1 → 220 kV</text>
-      <circle cx={50} cy={32} r={10} fill="none" stroke="#334155" strokeWidth={1.6} />
-      <circle cx={50} cy={46} r={10} fill="none" stroke="#334155" strokeWidth={1.6} />
-      <text x={64} y={44} fontSize={11} fontWeight={600} fill="#334155">T1</text>
-      <line x1={50} y1={56} x2={50} y2={127} stroke="#334155" strokeWidth={2.2} />
-      <line x1={50} y1={84} x2={37} y2={84} stroke="#334155" strokeWidth={1.4} />
-      <circle cx={31} cy={80} r={5} fill="none" stroke="#B45309" strokeWidth={1.4} />
-      <circle cx={31} cy={88} r={5} fill="none" stroke="#B45309" strokeWidth={1.4} />
-      <text x={31} y={72} textAnchor="middle" fontSize={10} fontWeight={600} fill="#B45309">TU9T1</text>
-      <path d="M26 84 L12 84 L12 388 L150 388" fill="none" stroke="#D97706" strokeWidth={1.4} strokeDasharray="5 4" />
-      <text transform="translate(9 250) rotate(-90)" textAnchor="middle" fontSize={10} fill="#B45309">nguồn bơm 120 V (luôn có áp)</text>
+      <text x={8} y={16} fontSize={11} fill="var(--kt-64748b)">lên MBA T1 → 220 kV</text>
+      <circle cx={50} cy={32} r={10} fill="none" stroke="var(--kt-334155)" strokeWidth={1.6} />
+      <circle cx={50} cy={46} r={10} fill="none" stroke="var(--kt-334155)" strokeWidth={1.6} />
+      <text x={64} y={44} fontSize={11} fontWeight={600} fill="var(--kt-334155)">T1</text>
+      <line x1={50} y1={56} x2={50} y2={127} stroke="var(--kt-334155)" strokeWidth={2.2} />
+      <line x1={50} y1={84} x2={37} y2={84} stroke="var(--kt-334155)" strokeWidth={1.4} />
+      <circle cx={31} cy={80} r={5} fill="none" stroke="var(--kt-b45309)" strokeWidth={1.4} />
+      <circle cx={31} cy={88} r={5} fill="none" stroke="var(--kt-b45309)" strokeWidth={1.4} />
+      <text x={31} y={72} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--kt-b45309)">TU9T1</text>
+      <path d="M26 84 L12 84 L12 388 L150 388" fill="none" stroke="var(--kt-d97706)" strokeWidth={1.4} strokeDasharray="5 4" />
+      <text transform="translate(9 250) rotate(-90)" textAnchor="middle" fontSize={10} fill="var(--kt-b45309)">nguồn bơm 120 V (luôn có áp)</text>
       <g>
         <title>{"MC 901" + (mo.has("901") ? ": mở" : ": đóng")}</title>
-        <rect x={39} y={127} width={22} height={26} rx={2} fill={mo.has("901") ? "#ECFDF5" : "#FEF2F2"} stroke={mo.has("901") ? "#16A34A" : "#DC2626"} strokeWidth={2} />
-        {mo.has("901") ? <line x1={44} y1={148} x2={57} y2={131} stroke="#16A34A" strokeWidth={2.4} /> : <line x1={50} y1={131} x2={50} y2={149} stroke="#DC2626" strokeWidth={2.4} />}
-        <text x={66} y={138} fontSize={12} fontWeight={700} fill="#0F172A">901</text>
-        <text x={66} y={152} fontSize={10} fill={mo.has("901") ? "#16A34A" : "#DC2626"}>{mo.has("901") ? "mở" : "đóng"}</text>
+        <rect x={39} y={127} width={22} height={26} rx={2} fill={mo.has("901") ? "var(--kt-ecfdf5)" : "var(--kt-fef2f2)"} stroke={mo.has("901") ? "var(--kt-16a34a)" : "var(--kt-dc2626)"} strokeWidth={2} />
+        {mo.has("901") ? <line x1={44} y1={148} x2={57} y2={131} stroke="var(--kt-16a34a)" strokeWidth={2.4} /> : <line x1={50} y1={131} x2={50} y2={149} stroke="var(--kt-dc2626)" strokeWidth={2.4} />}
+        <text x={66} y={138} fontSize={12} fontWeight={700} fill="var(--kt-0f172a)">901</text>
+        <text x={66} y={152} fontSize={10} fill={mo.has("901") ? "var(--kt-16a34a)" : "var(--kt-dc2626)"}>{mo.has("901") ? "mở" : "đóng"}</text>
       </g>
-      <line x1={50} y1={153} x2={50} y2={276} stroke={dung ? "#94A3B8" : "#334155"} strokeWidth={2.2} />
-      <circle cx={50} cy={232} r={3.5} fill="#334155" />
-      <path d="M50 232 L96 232 L96 50 L180 50 L180 66" fill="none" stroke={dung ? "#94A3B8" : "#334155"} strokeWidth={2} />
-      <text x={100} y={226} fontSize={10} fill="#64748B">TE1</text>
-      <circle cx={50} cy={298} r={22} fill={mf.nen} stroke={mf.vien} strokeWidth={2.2} />
+      <line x1={50} y1={153} x2={50} y2={276} stroke={dung ? "var(--kt-94a3b8)" : "var(--kt-334155)"} strokeWidth={2.2} />
+      <circle cx={50} cy={232} r={3.5} fill="var(--kt-334155)" />
+      <path d="M50 232 L96 232 L96 50 L180 50 L180 66" fill="none" stroke={dung ? "var(--kt-94a3b8)" : "var(--kt-334155)"} strokeWidth={2} />
+      <text x={100} y={226} fontSize={10} fill="var(--kt-64748b)">TE1</text>
+      <circle cx={50} cy={298} r={22} fill={mf.nen} stroke={mf.vien} strokeWidth={2.5} />
       <path d="M38 298 q6 -10 12 0 t12 0" fill="none" stroke={mf.song} strokeWidth={2.2} />
-      <text x={50} y={336} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0F172A">H1</text>
+      <text x={50} y={336} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--kt-0f172a)">H1</text>
       <g transform="translate(110 0)">
 
       {/* MBA kích từ và cầu chỉnh lưu */}
       <circle cx={70} cy={78} r={12} fill="none" stroke={mauDC} strokeWidth={2} />
       <circle cx={70} cy={96} r={12} fill="none" stroke={mauDC} strokeWidth={2} />
-      <text x={90} y={84} fontSize={12} fontWeight={600} fill="#334155">MBA kích từ</text>
-      <text x={90} y={99} fontSize={11} fill="#64748B">TE1 · phía xoay chiều</text>
+      <text x={90} y={84} fontSize={12} fontWeight={600} fill="var(--kt-334155)">MBA kích từ</text>
+      <text x={90} y={99} fontSize={11} fill="var(--kt-64748b)">TE1 · phía xoay chiều</text>
       <line x1={70} y1={108} x2={70} y2={124} stroke={mauDC} strokeWidth={2} />
-      <rect x={35} y={124} width={70} height={48} rx={4} fill="#F8FAFC" stroke="#64748B" />
-      <text x={70} y={144} textAnchor="middle" fontSize={11} fontWeight={600} fill="#334155">Cầu chỉnh</text>
-      <text x={70} y={158} textAnchor="middle" fontSize={11} fontWeight={600} fill="#334155">lưu</text>
+      <rect x={35} y={124} width={70} height={48} rx={4} fill="var(--kt-f8fafc)" stroke="var(--kt-64748b)" />
+      <text x={70} y={144} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--kt-334155)">Cầu chỉnh</text>
+      <text x={70} y={158} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--kt-334155)">lưu</text>
 
       {/* Thanh cực dương qua FCB tới cuộn rotor */}
       <line x1={105} y1={136} x2={190} y2={136} stroke={mauDC} strokeWidth={2.5} />
       <circle cx={190} cy={136} r={3} fill={mauDC} />
-      <line x1={190} y1={136} x2={fcbMo ? 224 : 230} y2={fcbMo ? 118 : 136} stroke={fcbMo ? "#16A34A" : "#334155"} strokeWidth={2.5} />
+      <line x1={190} y1={136} x2={fcbMo ? 224 : 230} y2={fcbMo ? 118 : 136} stroke={fcbMo ? "var(--kt-16a34a)" : "var(--kt-334155)"} strokeWidth={2.5} />
       <circle cx={230} cy={136} r={3} fill={mauDC} />
-      <text x={210} y={126} textAnchor="middle" fontSize={12} fontWeight={600} fill={fcbMo ? "#16A34A" : "#334155"}>FCB</text>
+      <text x={210} y={126} textAnchor="middle" fontSize={12} fontWeight={600} fill={fcbMo ? "var(--kt-16a34a)" : "var(--kt-334155)"}>FCB</text>
       <line x1={230} y1={136} x2={xR} y2={136} stroke={mauDC} strokeWidth={2.5} />
       <line x1={xR} y1={136} x2={xR} y2={yTren} stroke={mauDC} strokeWidth={2.5} />
-      <text x={xR - 10} y={152} textAnchor="end" fontSize={13} fontWeight={700} fill="#DC2626">+</text>
-      <path d={cuon.join(" ")} fill="none" stroke={coDC ? "#B45309" : "#D6D3D1"} strokeWidth={3} />
-      <text x={xR - 12} y={216} textAnchor="end" fontSize={12} fontWeight={600} fill="#334155">Cuộn</text>
-      <text x={xR - 12} y={231} textAnchor="end" fontSize={12} fontWeight={600} fill="#334155">rotor</text>
+      <text x={xR - 10} y={152} textAnchor="end" fontSize={13} fontWeight={700} fill="var(--kt-dc2626)">+</text>
+      <path d={cuon.join(" ")} fill="none" stroke={coDC ? "var(--kt-b45309)" : "var(--kt-d6d3d1)"} strokeWidth={3} />
+      <text x={xR - 12} y={216} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-334155)">Cuộn</text>
+      <text x={xR - 12} y={231} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-334155)">rotor</text>
       <line x1={xR} y1={yDuoi} x2={xR} y2={292} stroke={mauDC} strokeWidth={2.5} />
-      <text x={xR - 10} y={290} textAnchor="end" fontSize={14} fontWeight={700} fill="#1D4ED8">−</text>
+      <text x={xR - 10} y={290} textAnchor="end" fontSize={14} fontWeight={700} fill="var(--kt-1d4ed8)">−</text>
       <line x1={xR} y1={292} x2={70} y2={292} stroke={mauDC} strokeWidth={2.5} />
       <line x1={70} y1={292} x2={70} y2={172} stroke={mauDC} strokeWidth={2.5} />
 
       {/* Điện dung rotor – đất (nét đứt, rơ le bù) */}
-      <path d={`M${xR} 150 L470 150 L470 296 M470 304 L470 ${yDat}`} fill="none" stroke="#94A3B8" strokeWidth={1.2} strokeDasharray="4 4" />
-      <line x1={458} y1={296} x2={482} y2={296} stroke="#94A3B8" strokeWidth={2} />
-      <line x1={458} y1={304} x2={482} y2={304} stroke="#94A3B8" strokeWidth={2} />
-      <text x={488} y={296} fontSize={11} fill="#64748B">C rotor–đất</text>
-      <text x={488} y={310} fontSize={11} fill="#64748B">(rơ le bù)</text>
+      <path d={`M${xR} 150 L470 150 L470 296 M470 304 L470 ${yDat}`} fill="none" stroke="var(--kt-94a3b8)" strokeWidth={1.2} strokeDasharray="4 4" />
+      <line x1={458} y1={296} x2={482} y2={296} stroke="var(--kt-94a3b8)" strokeWidth={2} />
+      <line x1={458} y1={304} x2={482} y2={304} stroke="var(--kt-94a3b8)" strokeWidth={2} />
+      <text x={488} y={296} fontSize={11} fill="var(--kt-64748b)">C rotor–đất</text>
+      <text x={488} y={310} fontSize={11} fill="var(--kt-64748b)">(rơ le bù)</text>
 
       {/* Nhánh bơm: Rp → RXTTE4 → 321 → trục máy */}
-      <circle cx={160} cy={292} r={3.5} fill="#334155" />
-      <line x1={160} y1={292} x2={160} y2={306} stroke="#334155" strokeWidth={2} />
-      <rect x={152} y={306} width={16} height={30} fill="#fff" stroke="#334155" strokeWidth={1.6} />
-      <text x={146} y={318} textAnchor="end" fontSize={11} fontWeight={600} fill="#334155">Rp {fmt(s.rp, 0)} Ω</text>
-      <text x={146} y={332} textAnchor="end" fontSize={10} fill="#64748B">(RJ1D)</text>
-      <line x1={160} y1={336} x2={160} y2={352} stroke="#334155" strokeWidth={2} />
-      <rect x={40} y={352} width={170} height={72} rx={6} fill="#EFF6FF" stroke="#1D4ED8" strokeWidth={1.4} />
-      <text x={125} y={370} textAnchor="middle" fontSize={12} fontWeight={700} fill="#1E3A8A">RXTTE4 · bộ bơm</text>
-      <text x={125} y={386} textAnchor="middle" fontSize={11} fill="#1E40AF">R {fmt(s.r, 0)} Ω · C {fmt(s.c, 1)} µF</text>
-      <text x={125} y={401} textAnchor="middle" fontSize={11} fill="#1E40AF">bơm ~{fmt(s.uBom, 0)} V, 50 Hz</text>
-      <text x={125} y={416} textAnchor="middle" fontSize={10} fill="#B45309">nguồn TU9T1 (luôn có áp)</text>
-      <line x1={125} y1={424} x2={125} y2={yDat} stroke="#334155" strokeWidth={2} />
-      <text x={131} y={439} fontSize={10} fill="#64748B">321</text>
-      <rect x={226} y={352} width={66} height={72} rx={6} fill="#F5F3FF" stroke="#6D28D9" strokeWidth={1.4} />
-      <text x={259} y={382} textAnchor="middle" fontSize={12} fontWeight={700} fill="#5B21B6">REG670</text>
-      <text x={259} y={398} textAnchor="middle" fontSize={11} fill="#6D28D9">64R</text>
-      <line x1={210} y1={376} x2={224} y2={376} stroke="#6D28D9" strokeWidth={1.4} markerEnd="url(#mt64r)" />
-      <line x1={210} y1={404} x2={224} y2={404} stroke="#6D28D9" strokeWidth={1.4} markerEnd="url(#mt64r)" />
-      <text x={217} y={372} textAnchor="middle" fontSize={9} fill="#6D28D9">U</text>
-      <text x={217} y={400} textAnchor="middle" fontSize={9} fill="#6D28D9">I</text>
-      <defs><marker id="mt64r" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#6D28D9" /></marker></defs>
+      <circle cx={160} cy={292} r={3.5} fill="var(--kt-334155)" />
+      <line x1={160} y1={292} x2={160} y2={306} stroke="var(--kt-334155)" strokeWidth={2} />
+      <rect x={152} y={306} width={16} height={30} fill="var(--kt-fff)" stroke="var(--kt-334155)" strokeWidth={1.6} />
+      <text x={146} y={318} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--kt-334155)">Rp {fmt(s.rp, 0)} Ω</text>
+      <text x={146} y={332} textAnchor="end" fontSize={10} fill="var(--kt-64748b)">(RJ1D)</text>
+      <line x1={160} y1={336} x2={160} y2={352} stroke="var(--kt-334155)" strokeWidth={2} />
+      <rect x={40} y={352} width={170} height={72} rx={6} fill="var(--kt-eff6ff)" stroke="var(--kt-1d4ed8)" strokeWidth={1.4} />
+      <text x={125} y={370} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--kt-1e3a8a)">RXTTE4 · bộ bơm</text>
+      <text x={125} y={386} textAnchor="middle" fontSize={11} fill="var(--kt-1e40af)">R {fmt(s.r, 0)} Ω · C {fmt(s.c, 1)} µF</text>
+      <text x={125} y={401} textAnchor="middle" fontSize={11} fill="var(--kt-1e40af)">bơm ~{fmt(s.uBom, 0)} V, 50 Hz</text>
+      <text x={125} y={416} textAnchor="middle" fontSize={10} fill="var(--kt-b45309)">nguồn TU9T1 (luôn có áp)</text>
+      <line x1={125} y1={424} x2={125} y2={yDat} stroke="var(--kt-334155)" strokeWidth={2} />
+      <text x={131} y={439} fontSize={10} fill="var(--kt-64748b)">321</text>
+      <rect x={226} y={352} width={66} height={72} rx={6} fill="var(--kt-f5f3ff)" stroke="var(--kt-6d28d9)" strokeWidth={1.4} />
+      <text x={259} y={382} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--kt-5b21b6)">REG670</text>
+      <text x={259} y={398} textAnchor="middle" fontSize={11} fill="var(--kt-6d28d9)">64R</text>
+      <line x1={210} y1={376} x2={224} y2={376} stroke="var(--kt-6d28d9)" strokeWidth={1.4} markerEnd="url(#mt64r)" />
+      <line x1={210} y1={404} x2={224} y2={404} stroke="var(--kt-6d28d9)" strokeWidth={1.4} markerEnd="url(#mt64r)" />
+      <text x={217} y={372} textAnchor="middle" fontSize={9} fill="var(--kt-6d28d9)">U</text>
+      <text x={217} y={400} textAnchor="middle" fontSize={9} fill="var(--kt-6d28d9)">I</text>
+      <defs><marker id="mt64r" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="var(--kt-6d28d9)" /></marker></defs>
 
       {/* Đất / trục máy phát */}
-      <line x1={14} y1={yDat} x2={546} y2={yDat} stroke="#475569" strokeWidth={2} />
-      {Array.from({ length: 27 }, (_, k) => <line key={k} x1={20 + k * 20} y1={yDat} x2={12 + k * 20} y2={yDat + 8} stroke="#94A3B8" />)}
-      <text x={546} y={466} textAnchor="end" fontSize={11} fill="#475569">Trục máy phát (đất)</text>
+      <line x1={14} y1={yDat} x2={546} y2={yDat} stroke="var(--kt-475569)" strokeWidth={2} />
+      {Array.from({ length: 27 }, (_, k) => <line key={k} x1={20 + k * 20} y1={yDat} x2={12 + k * 20} y2={yDat + 8} stroke="var(--kt-94a3b8)" />)}
+      <text x={546} y={466} textAnchor="end" fontSize={11} fill="var(--kt-475569)">Trục máy phát (đất)</text>
 
       {/* Dòng bơm chạy vòng: nhạt khi bình thường, đỏ đậm khi chạm đất */}
-      <path d={duongBom} fill="none" stroke={suCo ? "#DC2626" : "#60A5FA"} strokeWidth={suCo ? 3 : 1.6} opacity={suCo ? 0.85 : 0.6} strokeDasharray="8 6">
+      <path d={duongBom} fill="none" stroke={suCo ? "var(--kt-dc2626)" : "var(--kt-60a5fa)"} strokeWidth={suCo ? 3 : 1.6} opacity={suCo ? 0.85 : 0.6} strokeDasharray="8 6">
         <animate attributeName="stroke-dashoffset" from="28" to="0" dur={suCo ? "0.7s" : "2s"} repeatCount="indefinite" />
       </path>
 
       {/* Nhánh chạm đất */}
       {suCo && vt.loai === "rotor" && <g>
-        <line x1={xR} y1={yF} x2={390} y2={yF} stroke="#DC2626" strokeWidth={2} />
-        <line x1={390} y1={yF} x2={390} y2={360} stroke="#DC2626" strokeWidth={2} />
-        <rect x={382} y={360} width={16} height={40} fill="#FEF2F2" stroke="#DC2626" strokeWidth={1.6} />
-        <line x1={390} y1={400} x2={390} y2={yDat} stroke="#DC2626" strokeWidth={2} />
-        <text x={404} y={376} fontSize={12} fontWeight={700} fill="#B91C1C">Rf</text>
-        <text x={404} y={392} fontSize={11} fill="#B91C1C">{ghiR(rf)}</text>
-        <circle cx={xR} cy={yF} r={7} fill="#DC2626" stroke="#fff" strokeWidth={2} />
-        <text x={320} y={yF - 8} fontSize={11} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">điểm chạm đất</text>
+        <line x1={xR} y1={yF} x2={390} y2={yF} stroke="var(--kt-dc2626)" strokeWidth={2} />
+        <line x1={390} y1={yF} x2={390} y2={360} stroke="var(--kt-dc2626)" strokeWidth={2} />
+        <rect x={382} y={360} width={16} height={40} fill="var(--kt-fef2f2)" stroke="var(--kt-dc2626)" strokeWidth={1.6} />
+        <line x1={390} y1={400} x2={390} y2={yDat} stroke="var(--kt-dc2626)" strokeWidth={2} />
+        <text x={404} y={376} fontSize={12} fontWeight={700} fill="var(--kt-b91c1c)">Rf</text>
+        <text x={404} y={392} fontSize={11} fill="var(--kt-b91c1c)">{ghiR(rf)}</text>
+        <circle cx={xR} cy={yF} r={7} fill="var(--kt-dc2626)" stroke="var(--kt-fff)" strokeWidth={2} />
+        <text x={320} y={yF - 8} fontSize={11} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">điểm chạm đất</text>
       </g>}
       {suCo && vt.loai === "ac" && <g>
-        <line x1={70} y1={116} x2={22} y2={116} stroke="#DC2626" strokeWidth={2} />
-        <line x1={22} y1={116} x2={22} y2={360} stroke="#DC2626" strokeWidth={2} />
-        <rect x={14} y={360} width={16} height={40} fill="#FEF2F2" stroke="#DC2626" strokeWidth={1.6} />
-        <line x1={22} y1={400} x2={22} y2={yDat} stroke="#DC2626" strokeWidth={2} />
-        <text x={22} y={354} textAnchor="middle" fontSize={11} fontWeight={700} fill="#B91C1C">Rf</text>
-        <circle cx={70} cy={116} r={7} fill="#DC2626" stroke="#fff" strokeWidth={2} />
+        <line x1={70} y1={116} x2={22} y2={116} stroke="var(--kt-dc2626)" strokeWidth={2} />
+        <line x1={22} y1={116} x2={22} y2={360} stroke="var(--kt-dc2626)" strokeWidth={2} />
+        <rect x={14} y={360} width={16} height={40} fill="var(--kt-fef2f2)" stroke="var(--kt-dc2626)" strokeWidth={1.6} />
+        <line x1={22} y1={400} x2={22} y2={yDat} stroke="var(--kt-dc2626)" strokeWidth={2} />
+        <text x={22} y={354} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--kt-b91c1c)">Rf</text>
+        <circle cx={70} cy={116} r={7} fill="var(--kt-dc2626)" stroke="var(--kt-fff)" strokeWidth={2} />
       </g>}
       {onKeo && <rect x={xR - 24} y={yTren} width={60} height={yDuoi - yTren} fill="transparent" className="cursor-ns-resize"
         onPointerDown={(e) => { keo.current = true; e.currentTarget.setPointerCapture(e.pointerId); keoP(e) }}
@@ -187,16 +187,16 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
       {nut.map((n) => (
         <g key={n.so} className="cursor-pointer" onClick={n.bam}>
           <title>{n.ten}</title>
-          <circle cx={n.x} cy={n.y} r={n.on ? 11 : 9} fill={n.on ? "#DC2626" : "#fff"} stroke="#DC2626" strokeWidth={2} />
-          <text x={n.x} y={n.y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={n.on ? "#fff" : "#DC2626"}>{n.so}</text>
+          <circle cx={n.x} cy={n.y} r={n.on ? 11 : 9} fill={n.on ? "var(--kt-dc2626)" : "var(--kt-fff)"} stroke="var(--kt-dc2626)" strokeWidth={2} />
+          <text x={n.x} y={n.y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={n.on ? "var(--kt-fff)" : "var(--kt-dc2626)"}>{n.so}</text>
         </g>
       ))}
 
       {/* Số đo */}
-      <rect x={352} y={46} width={196} height={96} rx={8} fill="#fff" stroke="#E2E8F0" />
-      <text x={364} y={66} fontSize={12} fill="#64748B">Áp bơm U</text><text x={536} y={66} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill="#0F172A">{fmt(s.uBom, 1)} V</text>
-      <text x={364} y={90} fontSize={12} fill="#64748B">Dòng rơ le đo I</text><text x={364} y={102} fontSize={9.5} fill="#94A3B8">(qua biến dòng 1:10)</text><text x={536} y={90} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={suCo ? "#B91C1C" : "#0F172A"}>{fmt(i, i < 1 ? 2 : 1)} mA</text>
-      <text x={364} y={124} fontSize={12} fill="#64748B">R đo (rơ le tính)</text><text x={536} y={124} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={rNay <= s.r2 ? "#B91C1C" : rNay <= s.r1 ? "#B45309" : "#166534"}>{ghiR(rNay)}</text>
+      <rect x={352} y={46} width={196} height={96} rx={8} fill="var(--kt-fff)" stroke="var(--kt-e2e8f0)" />
+      <text x={364} y={66} fontSize={12} fill="var(--kt-64748b)">Áp bơm U</text><text x={536} y={66} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill="var(--kt-0f172a)">{fmt(s.uBom, 1)} V</text>
+      <text x={364} y={90} fontSize={12} fill="var(--kt-64748b)">Dòng rơ le đo I</text><text x={364} y={102} fontSize={9.5} fill="var(--kt-94a3b8)">(qua biến dòng 1:10)</text><text x={536} y={90} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={suCo ? "var(--kt-b91c1c)" : "var(--kt-0f172a)"}>{fmt(i, i < 1 ? 2 : 1)} mA</text>
+      <text x={364} y={124} fontSize={12} fill="var(--kt-64748b)">R đo (rơ le tính)</text><text x={536} y={124} textAnchor="end" fontSize={13} fontWeight={600} fontFamily="ui-monospace,monospace" fill={rNay <= s.r2 ? "var(--kt-b91c1c)" : rNay <= s.r1 ? "var(--kt-b45309)" : "var(--kt-166534)"}>{ghiR(rNay)}</text>
       </g>
     </svg>
   )
@@ -223,44 +223,44 @@ function DoThi64R({ s, tMax, fn, troi, lan, xem }: { s: TriSo64R; tMax: number; 
     pts.push(`L${px(tCuoi)} ${lo}`)
     return pts.join(" ")
   }
-  const DAI: [string, keyof Lan, string][] = [["CẤP 1", "c1", "#D97706"], ["CẤP 2", "c2", "#D97706"], ["TRIP", "tr", "#DC2626"]]
+  const DAI: [string, keyof Lan, string][] = [["CẤP 1", "c1", "var(--kt-d97706)"], ["CẤP 2", "c2", "var(--kt-d97706)"], ["TRIP", "tr", "var(--kt-dc2626)"]]
   const NHAN: [number, string][] = [[0.1, "0,1 kΩ"], [1, "1 kΩ"], [10, "10 kΩ"], [100, "100 kΩ"], [1000, "1 MΩ"], [10000, "10 MΩ"]]
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-white" role="img" aria-label="Điện trở cách điện rotor đo được theo thời gian, ngưỡng bảo vệ 64R và tín hiệu">
-      <rect x={L} y={py(s.r1)} width={W - L - R} height={PB - py(s.r1)} fill="#FEF3C7" opacity={0.6} />
-      <rect x={L} y={py(s.r2)} width={W - L - R} height={PB - py(s.r2)} fill="#FEE2E2" opacity={0.9} />
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-card" role="img" aria-label="Điện trở cách điện rotor đo được theo thời gian, ngưỡng bảo vệ 64R và tín hiệu">
+      <rect x={L} y={py(s.r1)} width={W - L - R} height={PB - py(s.r1)} fill="var(--kt-fef3c7)" opacity={0.6} />
+      <rect x={L} y={py(s.r2)} width={W - L - R} height={PB - py(s.r2)} fill="var(--kt-fee2e2)" opacity={0.9} />
       {NHAN.map(([r, t]) => <g key={r}>
-        <line x1={L} y1={py(r)} x2={W - R} y2={py(r)} stroke="#F1F5F9" />
-        <text x={L - 6} y={py(r) + 4} textAnchor="end" fontSize={11} fill="#94A3B8">{t}</text>
+        <line x1={L} y1={py(r)} x2={W - R} y2={py(r)} stroke="var(--kt-f1f5f9)" />
+        <text x={L - 6} y={py(r) + 4} textAnchor="end" fontSize={11} fill="var(--kt-94a3b8)">{t}</text>
       </g>)}
       {vT.map((t) => <g key={t}>
-        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="#F1F5F9" />
-        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="#94A3B8">{fmt(t, buocT < 1 ? 1 : 0)}</text>
+        <line x1={px(t)} y1={T} x2={px(t)} y2={PB} stroke="var(--kt-f1f5f9)" />
+        <text x={px(t)} y={PB + 14} textAnchor="middle" fontSize={11} fill="var(--kt-94a3b8)">{fmt(t, buocT < 1 ? 1 : 0)}</text>
       </g>)}
-      <line x1={L} y1={PB} x2={W - R} y2={PB} stroke="#94A3B8" />
-      <line x1={L} y1={T} x2={L} y2={PB} stroke="#94A3B8" />
-      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="#475569">Thời gian (s)</text>
-      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="#475569">Điện trở rotor – đất</text>
-      <line x1={L} y1={py(s.r1)} x2={W - R} y2={py(s.r1)} stroke="#D97706" strokeWidth={2.2} />
-      <text x={W - R - 6} y={py(s.r1) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="#B45309" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+      <line x1={L} y1={PB} x2={W - R} y2={PB} stroke="var(--kt-94a3b8)" />
+      <line x1={L} y1={T} x2={L} y2={PB} stroke="var(--kt-94a3b8)" />
+      <text x={W - R} y={PB + 28} textAnchor="end" fontSize={12} fill="var(--kt-475569)">Thời gian (s)</text>
+      <text transform={`translate(14 ${(T + PB) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fill="var(--kt-475569)">Điện trở rotor – đất</text>
+      <line x1={L} y1={py(s.r1)} x2={W - R} y2={py(s.r1)} stroke="var(--kt-d97706)" strokeWidth={2.2} />
+      <text x={W - R - 6} y={py(s.r1) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-b45309)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
         Cấp 1 · {fmt(s.r1, 0)} kΩ: báo tín hiệu sau {fmt(s.t1, 0)} s</text>
-      <line x1={L} y1={py(s.r2)} x2={W - R} y2={py(s.r2)} stroke="#DC2626" strokeWidth={2.2} />
-      <text x={W - R - 6} y={py(s.r2) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="#B91C1C" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+      <line x1={L} y1={py(s.r2)} x2={W - R} y2={py(s.r2)} stroke="var(--kt-dc2626)" strokeWidth={2.2} />
+      <text x={W - R - 6} y={py(s.r2) - 6} textAnchor="end" fontSize={12} fontWeight={600} fill="var(--kt-b91c1c)" stroke="var(--kt-fff)" strokeWidth={3} paintOrder="stroke">
         Cấp 2 · {fmt(s.r2, 0)} kΩ: cắt sau {fmt(s.t2, 0)} s</text>
-      <text x={L + 8} y={py(R_TOT) - 6} fontSize={11} fill="#166534">Cách điện tốt (giả định {ghiR(R_TOT)})</text>
+      <text x={L + 8} y={py(R_TOT) - 6} fontSize={11} fill="var(--kt-166534)">Cách điện tốt (giả định {ghiR(R_TOT)})</text>
 
-      {lan && lan.moc.filter((t) => t <= tCuoi).map((t, k) => <line key={k} x1={px(t)} y1={T} x2={px(t)} y2={LS + 2 * HL + 20} stroke="#94A3B8" strokeDasharray="3 3" />)}
-      <path d={duong(tCuoi)} fill="none" stroke="#1D4ED8" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />
-      {troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(fn(t))} r={6} fill="#F59E0B" stroke="#A16207" strokeWidth={2} /> })()}
+      {lan && lan.moc.filter((t) => t <= tCuoi).map((t, k) => <line key={k} x1={px(t)} y1={T} x2={px(t)} y2={LS + 2 * HL + 20} stroke="var(--kt-94a3b8)" strokeDasharray="3 3" />)}
+      <path d={duong(tCuoi)} fill="none" stroke="var(--kt-1d4ed8)" strokeWidth={2.5} opacity={xem ? 0.45 : 1} strokeDasharray={xem ? "5 4" : undefined} />
+      {troi != null && (() => { const t = Math.min(troi, tMax); return <circle cx={px(t)} cy={py(fn(t))} r={6} fill="var(--kt-f59e0b)" stroke="var(--kt-a16207)" strokeWidth={2} /> })()}
 
       {DAI.map(([ten, k, mau], j) => <g key={k}>
-        <text x={L - 6} y={LS + j * HL + 14} textAnchor="end" fontSize={10} fontWeight={600} fill={k === "tr" ? "#B91C1C" : "#A16207"}>{ten}</text>
-        <line x1={L} y1={LS + j * HL + 20} x2={W - R} y2={LS + j * HL + 20} stroke="#E2E8F0" />
+        <text x={L - 6} y={LS + j * HL + 14} textAnchor="end" fontSize={10} fontWeight={600} fill={k === "tr" ? "var(--kt-b91c1c)" : "var(--kt-a16207)"}>{ten}</text>
+        <line x1={L} y1={LS + j * HL + 20} x2={W - R} y2={LS + j * HL + 20} stroke="var(--kt-e2e8f0)" />
         {lan && troi != null && <path d={bac(lan[k] as [number, number][], LS + j * HL)} fill="none" stroke={mau} strokeWidth={2} />}
         {k === "c1" && lan && troi != null && lan.al.map(([a, b], q) => (
-          <rect key={q} x={px(Math.min(a, tMax))} y={LS + 1} width={Math.max(2, px(Math.min(b, tMax)) - px(Math.min(a, tMax)))} height={18} fill="#FCD34D" opacity={0.6} />))}
+          <rect key={q} x={px(Math.min(a, tMax))} y={LS + 1} width={Math.max(2, px(Math.min(b, tMax)) - px(Math.min(a, tMax)))} height={18} fill="var(--kt-fcd34d)" opacity={0.6} />))}
       </g>)}
-      {lan && troi != null && lan.al.length > 0 && <text x={px(Math.min(lan.al[0][0], tMax)) + 4} y={LS + 13} fontSize={10} fontWeight={600} fill="#92400E">64R ACTION</text>}
+      {lan && troi != null && lan.al.length > 0 && <text x={px(Math.min(lan.al[0][0], tMax)) + 4} y={LS + 13} fontSize={10} fontWeight={600} fill="var(--kt-92400e)">64R ACTION</text>}
     </svg>
   )
 }
