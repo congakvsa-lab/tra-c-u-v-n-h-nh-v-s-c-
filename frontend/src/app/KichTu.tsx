@@ -18,7 +18,7 @@ import { DaoDongP } from "./KichTuPss"
 import { TruotCuc } from "./KichTuTruot"
 import { AmThanh, VONG_DM, docCaiAm, luuCaiAm, type CaiAm } from "./KichTuAmThanh"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { KhungMoPhong, NutSangToi, useCheDoMP } from "./mpGiaoDien"
+import { KhungMoPhong, useCheDoMP } from "./mpGiaoDien"
 
 const VIEN_KHUNG = "[--vien-the:var(--khung-vien)]"
 const DAU_KHUNG = "border-b border-(--khung-vien) bg-(--khung-dau) px-4 py-2.5"
@@ -731,7 +731,7 @@ export function KichTu() {
   const [tinhHuong, setTinhHuong] = useState<TinhHuong>("bt")
   const [s, setS] = useState<TrangThaiKT>(() => khoiTao(MAC_DINH_KT, "bt"))
   const [dung, setDung] = useState(false)
-  const [cd, datCd] = useCheDoMP()
+  const [cd] = useCheDoMP()
   // F187: âm thanh – tạo khi bật lần đầu; theo dõi trạng thái trước để phát tiếng cạch, bụp, còi
   const [cai, setCai] = useState<CaiAm>(docCaiAm)
   const amRef = useRef<AmThanh | null>(null)
@@ -891,7 +891,6 @@ export function KichTu() {
           <span className={cn("w-12 font-mono tabular-nums", s.apSK != null && "font-semibold text-orange-700")}>{Math.round(apHL(s))} kV</span>
         </label>
         <SuKien s={s} lam={lam} />
-        <NutSangToi cd={cd} dat={datCd} />
         <span className={cn("ml-auto flex h-7 items-center rounded-md border border-(--khung-vien) bg-card px-2.5 font-mono text-[13.5px] tabular-nums", dung && "text-(--chu-nhat)")}>{dinhGio(s.t)}</span>
       </div>
       <div className="@container">

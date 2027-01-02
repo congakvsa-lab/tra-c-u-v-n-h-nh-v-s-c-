@@ -152,7 +152,8 @@ export function ThaoTacNhatThu() {
               style={{ background: cach === c ? MAU.nutChon : MAU.khung, color: cach === c ? MAU.chu : MAU.chuPhu, fontWeight: cach === c ? 600 : 400 }}>{c === "xa" ? "Từ xa" : "Tại chỗ"}</button>
           ))}
         </div>
-        <NutSangToi cd={cd} dat={datCd} />
+        {/* nút Sáng / Tối nằm trên thanh tiêu đề trang; khi toàn màn hình thanh tiêu đề bị che nên hiện tại đây */}
+        {toan && <NutSangToi cd={cd} dat={datCd} />}
         <NutToi onClick={phongTo} title={toan ? "Thoát toàn màn hình (Esc)" : "Toàn màn hình"}>{toan ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}</NutToi>
         {loiLD && <span className="text-[13px]" style={{ color: MAU.canhBao }}>Chưa tải được bảng liên động: {loiLD}</span>}
         {!ld && !loiLD && <span className="text-[13px]" style={{ color: MAU.chuPhu }}>Đang tải bảng liên động…</span>}
