@@ -211,13 +211,13 @@ export function ThaoTacNhatThu() {
             <text x={452} y={493} textAnchor="end" fontSize={12} fill={MAU.chu}>Diesel</text>
           </g>
           <Chu x={540} y={407} t="ĐZ 22 kV" nho />
-          <text x={1590} y={Y22 + 20} textAnchor="end" fontSize={12} fontWeight={600} fill={MAU.chu}>22 kV Đắk Nông ◀</text>
+          <text x={1590} y={Y22 - 10} textAnchor="end" fontSize={12} fontWeight={600} fill={MAU.chu}>22 kV Đắk Nông ◀</text>
           {NHANH22.map(({ x, ma, tai }) => {
             const n = `f${ma}l`
             return (
               <g key={ma}>
-                <rect x={x - 55} y={Y22 + 180} width={110} height={32} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
-                <text x={x} y={Y22 + 200} textAnchor="middle" fontSize={11} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{tai}</text>
+                <rect x={x - 54} y={Y22 + 157} width={108} height={32} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
+                <text x={x} y={Y22 + 177} textAnchor="middle" fontSize={11} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{tai}</text>
               </g>
             )
           })}
@@ -381,7 +381,7 @@ function KyHieuTU({ u, mau, mauTU }: { u: TUVe; mau: string; mauTU: string }) {
         {vong(u.x, y0 + 24)}
         <line x1={u.x} y1={y0 + 29} x2={u.x} y2={y0 + 34} stroke={MAU.matDien} strokeWidth={1.5} />
         {[6, 4, 2].map((l, i) => <line key={i} x1={u.x - l} y1={y0 + 34 + i * 3} x2={u.x + l} y2={y0 + 34 + i * 3} stroke={MAU.matDien} strokeWidth={1.5} />)}
-        <text x={u.x + 11} y={y0 + 24} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+        <text x={u.x} y={y0 + 53} textAnchor="middle" fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
       </g>
     )
   }

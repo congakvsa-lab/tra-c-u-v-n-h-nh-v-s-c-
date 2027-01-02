@@ -42,10 +42,10 @@ const XTAP = 500
 const XT2 = XC22, XT1 = XC21, XTD2 = 300, XTD1 = 700
 const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
 // đường dây 22 kV (theo bản in): X22 = vị trí FCO 400-1, FCO 400-12, FCO 400-11, FCO 400-10
-const X22 = [690, 1210, 1290, 1535] as const
+const X22 = [690, 1170, 1330, 1555] as const
 export const Y22 = 540
 /** tâm máy phát H1, H2 (cùng cao độ); máy biến áp kích từ TE vẽ song song bên phải máy phát, rẽ từ thanh dẫn tại Y_TE */
-export const Y_MP = 822, Y_TE = 780
+export const Y_MP = 812, Y_TE = 772
 /** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; tô theo đoạn dây nối vào.
  *  huong: phía rẽ ra (t trái, p phải, x xuống từ đường dây, d xuống từ trung tính máy phát).
  *  nhan (TU 15,75 kV): mặc định ghi tên phía ngoài cụm cuộn dây; ben = phía bên kia thanh dẫn; duoi = dưới cụm.
@@ -71,21 +71,22 @@ export const DS_TU: TUVe[] = [
   // tổ H1 (cột phải)
   { ten: "TU2T1", nut: "nT1h", x: XT1, y: 400, huong: "t", cc: true },
   { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true, nhan: "ben" },
-  { ten: "TU9H1", nut: "nH1", x: XT1, y: 740, huong: "p", cc: true },
-  { ten: "TU901", nut: "nH1", x: XT1, y: 765, huong: "t", cc: true, nhan: "duoi" },
+  { ten: "TU9H1", nut: "nH1", x: XT1, y: 735, huong: "p", cc: true },
+  { ten: "TU901", nut: "nH1", x: XT1, y: 758, huong: "t", cc: true, nhan: "duoi" },
   { ten: "TU0H1-0", nut: "nH1", x: XT1, y: Y_MP + 24, huong: "d" },
   // tổ H2 (cột trái)
   { ten: "TU2T2", nut: "nT2h", x: XT2, y: 400, huong: "p", cc: true },
   { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true, nhan: "ben" },
-  { ten: "TU9H2", nut: "nH2", x: XT2, y: 740, huong: "t", cc: true },
-  { ten: "TU902", nut: "nH2", x: XT2, y: 765, huong: "p", cc: true },
+  { ten: "TU9H2", nut: "nH2", x: XT2, y: 735, huong: "t", cc: true },
+  { ten: "TU902", nut: "nH2", x: XT2, y: 758, huong: "p", cc: true },
   { ten: "TU0H2-0", nut: "nH2", x: XT2, y: Y_MP + 24, huong: "d" },
 ]
 export const NHANH22 = [
-  { x: 1030, ma: "488", fco: "FCO-T488", mba: "T488", tai: "Xưởng cửa – CSBL", nut: "n22c" },
-  { x: 1150, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22c" },
-  { x: 1350, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22a" },
-  { x: 1480, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
+  // thứ tự tính từ lưới Đắk Nông: 400-10 → 400-11 → (Nhà nghỉ ca) → 400-12 → (Xưởng cưa) → 400-1 → 485
+  { x: 1070, ma: "488", fco: "FCO-T488", mba: "T488", tai: "Xưởng cưa – CSBL", nut: "n22c" },
+  { x: 1250, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22b" },
+  { x: 1390, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22a" },
+  { x: 1500, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
 ] as const
 export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
 export const TU_TU = [277, 351, 425, 499, 573, 647, 721, 795] // tâm 8 tủ
@@ -151,7 +152,7 @@ export const DAY: Day[] = [
   ...NHANH22.flatMap(({ x, ma, nut }) => [
     { d: `M${x} ${Y22} V${Y22 + 45}`, nut },
     { d: `M${x} ${Y22 + 45} V${Y22 + 87}`, nut: `f${ma}h` },
-    { d: `M${x} ${Y22 + 113} V${Y22 + 150} M${x - 40} ${Y22 + 150} H${x + 40} M${x} ${Y22 + 150} V${Y22 + 180}`, nut: `f${ma}l` },
+    { d: `M${x} ${Y22 + 113} V${Y22 + 150} M${x - 40} ${Y22 + 150} H${x + 40}`, nut: `f${ma}l` },
   ]),
   { d: `M${NHANH22[3].x + 30} ${Y22 + 150} V${Y22 + 135}`, nut: "f248l" },
   // dây cấp tủ: mỗi tủ một dây từ TC II, một dây từ TC I
@@ -235,7 +236,7 @@ export const THIET_BI: TB[] = [
   ct("FCO 400-1", "fco", "DZ470", "n22c", X22[0], 414, "td", { ngang: true, nhan: "tr" }),
   ct("FCO 400-12", "fco", "n22c", "n22b", X22[1], Y22, "td", { ngang: true, nhan: "tr" }),
   ct("FCO 400-11", "fco", "n22b", "n22a", X22[2], Y22, "td", { ngang: true, nhan: "tr" }),
-  ct("FCO 400-10", "fco", "n22a", "L22", X22[3], Y22, "td", { ngang: true, nhan: "tr" }),
+  ct("FCO 400-10", "fco", "n22a", "L22", X22[3], Y22, "td", { ngang: true, nhan: "d" }),
   ...NHANH22.flatMap(({ x, ma, fco, mba, nut }) => [
     ct(fco, "fco", nut, `f${ma}h`, x, Y22 + 45, "td", { nhan: "t" }),
     ct(mba, "mba", `f${ma}h`, `f${ma}l`, x, Y22 + 100, "td", { nho: true }),
