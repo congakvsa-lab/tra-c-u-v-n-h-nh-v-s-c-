@@ -397,13 +397,17 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
   const theoDay = t.loai === "dtd" ? (t.nhanh === "t" || t.nhanh === "p") : !!t.ngang
   const vachNgang = tt === "dong" ? theoDay : !theoDay
   const ma = t.nho ? 5 : 7
+  // máy cắt trạm, đầu cực, 22 kV: hình chữ nhật dài theo dây (QFB và máy cắt cấp tủ giữ ô vuông)
+  const lon = t.loai === "mc" && !t.nho && !t.id.startsWith("QFB")
+  const [hw, hh] = lon ? (t.ngang ? [13, 8] : [8, 13]) : [ma, ma]
+  const [vw, vh] = [Math.max(11, hw + 4), Math.max(11, hh + 4)] // nửa vùng bấm / viền
   // vị trí tên
   const ben = t.nhan ?? (t.loai === "dtd" ? (t.nhanh === "tr" ? "tr" : t.nhanh === "d" ? "d" : t.nhanh === "p" ? "p" : "t") : "p")
   const lechDat = t.loai === "dtd" ? 22 : 0
   const nhan = {
-    p: { x: x + (t.loai === "mc" ? 14 : 13) + (t.loai === "dtd" && t.nhanh === "p" ? lechDat : 0), y: y + 4, a: "start" as const },
-    t: { x: x - (t.loai === "mc" ? 14 : 13) - (t.loai === "dtd" && t.nhanh === "t" ? lechDat : 0), y: y + 4, a: "end" as const },
-    tr: { x, y: y - (t.loai === "dtd" && t.nhanh === "tr" ? 26 : 13), a: "middle" as const },
+    p: { x: x + (t.loai === "mc" ? hw + 7 : 13) + (t.loai === "dtd" && t.nhanh === "p" ? lechDat : 0), y: y + 4, a: "start" as const },
+    t: { x: x - (t.loai === "mc" ? hw + 7 : 13) - (t.loai === "dtd" && t.nhanh === "t" ? lechDat : 0), y: y + 4, a: "end" as const },
+    tr: { x, y: y - (t.loai === "dtd" && t.nhanh === "tr" ? 26 : lon ? hh + 6 : 13), a: "middle" as const },
     d: { x, y: y + (t.loai === "dtd" && t.nhanh === "d" ? 40 : 22), a: "middle" as const },
   }[ben]
   return (
@@ -411,7 +415,7 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
       <title>{`${ten} – bấm để ${tt === "dong" ? "mở" : "đóng"}`}</title>
       {nhanh}
       {/* vùng bấm rộng hơn ký hiệu; rê chuột thì hiện viền mờ */}
-      <rect className="nt-vung" x={x - 11} y={y - 11} width={22} height={22} rx={3} fill="transparent" stroke="none" strokeWidth={1} />
+      <rect className="nt-vung" x={x - vw} y={y - vh} width={vw * 2} height={vh * 2} rx={3} fill="transparent" stroke="none" strokeWidth={1} />
       {t.loai === "fco"
         ? (
           // cầu chì tự rơi: đóng = thân nằm dọc theo dây (tô đỏ), mở = thân rơi nghiêng (viền xanh)
@@ -424,14 +428,14 @@ function KyHieu({ t, tt, chay, vuong, chon, mauA, mauB, datNut, onClick }: {
           </g>
         )
         : t.loai === "mc"
-        ? <rect x={x - ma} y={y - ma} width={ma * 2} height={ma * 2} fill={mauTT} className={nhap} />
+        ? <rect x={x - hw} y={y - hh} width={hw * 2} height={hh * 2} rx={lon ? 1.5 : 0} fill={mauTT} className={nhap} />
         : (
           <g className={nhap}>
             <circle cx={x} cy={y} r={7.5} fill={MAU.nen} stroke={mauTT} strokeWidth={1.8} />
             {vachNgang ? <line x1={x - 7.5} y1={y} x2={x + 7.5} y2={y} stroke={mauTT} strokeWidth={1.8} /> : <line x1={x} y1={y - 7.5} x2={x} y2={y + 7.5} stroke={mauTT} strokeWidth={1.8} />}
           </g>
         )}
-      {(vuong || chon) && <rect x={x - 11} y={y - 11} width={22} height={22} rx={3} fill="none" stroke={vuong ? MAU.dong : MAU.chu} strokeWidth={vuong ? 2.2 : 1.2} strokeDasharray={chon && !vuong ? "3 2" : undefined} className={vuong ? "nhap" : undefined} />}
+      {(vuong || chon) && <rect x={x - vw} y={y - vh} width={vw * 2} height={vh * 2} rx={3} fill="none" stroke={vuong ? MAU.dong : MAU.chu} strokeWidth={vuong ? 2.2 : 1.2} strokeDasharray={chon && !vuong ? "3 2" : undefined} className={vuong ? "nhap" : undefined} />}
       {!t.anNhan && <text x={nhan.x} y={nhan.y} textAnchor={nhan.a} fontSize={t.loai === "mc" && !t.nho ? 13.5 : 11.5} fontWeight={t.loai === "mc" && !t.nho ? 600 : 400} fill={MAU.chu}>{t.id}</text>}
     </g>
   )
