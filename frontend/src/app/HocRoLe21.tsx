@@ -290,17 +290,17 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
   return (
     <div className="mx-auto w-full max-w-[1500px] space-y-3">
       <Card className="gap-0 py-0">
-        <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 px-4 py-2.5">
+        <CardContent className="flex items-start gap-x-3 gap-y-2 px-4 py-2.5">
           <div className="flex min-w-0 flex-1 basis-[280px] flex-wrap items-center gap-1">
             {BV.filter((b) => b.co).map((b) => (
-              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={b.id === "21" ? "default" : "outline"} className="h-7 rounded-full px-2 text-[13px]" onClick={() => onDoiBV(b.id)}>
+              <Button key={b.id} title={`${b.ten} · ${b.moTa}`} variant={b.id === "21" ? "default" : "outline"} className="h-7 rounded-full px-1.5 text-[13px] 2xl:px-2" onClick={() => onDoiBV(b.id)}>
                 <b>{b.ngan ?? b.ten}</b>
               </Button>
             ))}
             {BV.some((b) => !b.co) && <span className="text-[12px] text-muted-foreground">Sắp có: {BV.filter((b) => !b.co).map((b) => b.ten).join(", ")}</span>}
           </div>
           <div className="flex shrink-0 items-center gap-1.5 pt-px">
-            <span className="text-[12.5px] text-muted-foreground">Đơn vị:</span>
+            <span className="hidden text-[12.5px] text-muted-foreground 2xl:inline">Đơn vị:</span>
             <div className="inline-flex h-7 overflow-hidden rounded-full border bg-muted/40 p-0.5">
               {([["so", "Ω sơ cấp"], ["th", "Ω thứ cấp"]] as const).map(([k, t]) => (
                 <button key={k} type="button" onClick={() => { m.dv = k; ve() }}
@@ -308,6 +308,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
               ))}
             </div>
           </div>
+          <Button size="sm" variant="outline" className="h-7 shrink-0" onClick={lamLai} title="Đưa sơ đồ, máy cắt, đồ thị và nhật ký về ban đầu"><RotateCcw className="size-4" />Làm lại</Button>
         </CardContent>
       </Card>
 
@@ -462,8 +463,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                 {t}<span className="ml-1 rounded-full bg-black/10 px-1.5 text-[12px]">{n}</span></Button>
             })}
           </div>
-          <div className="flex-1" />
-          <Button size="sm" variant="outline" onClick={lamLai}><RotateCcw className="size-4" />Làm lại từ đầu</Button>
+          
         </CardHeader>
         <CardContent className="px-0">
           <Table className="table-fixed">
