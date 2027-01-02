@@ -333,7 +333,7 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
               })}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "10" && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={chon10} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold", t10 != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>10</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold", t10 != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>10</span>
                   <span className="min-w-0 flex-1">Hở một pha phía 220 kV</span>
                   {t10 != null
                     ? <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{b10 ? "báo động 3 s, " : ""}cắt sau {giay(t10)}</span>

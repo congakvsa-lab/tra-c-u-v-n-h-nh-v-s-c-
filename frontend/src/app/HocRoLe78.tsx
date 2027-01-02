@@ -421,7 +421,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "7" && "border-primary bg-blue-50")}>
                 <button type="button" onClick={chonSuCo7} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.cat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>7</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.cat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>7</span>
                   <span className="min-w-0 flex-1">Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm</span>
                   <span className={cn("shrink-0 nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", kq.cat != null ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")}>{ketQua7}</span>
                 </button>

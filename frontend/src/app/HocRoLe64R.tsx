@@ -67,11 +67,11 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
     <svg viewBox="0 0 670 470" className="h-auto w-full select-none" role="img" aria-label="Sơ đồ máy phát H1, MC 901, mạch rotor, bộ bơm RXTTE4 và rơ le REG670 của bảo vệ chạm đất rotor 64R">
       {/* Cột nhất thứ theo sơ đồ nhà máy: MBA T1 – TU9T1 – MC 901 – nhánh TE1 – máy phát H1 */}
       <text x={8} y={16} fontSize={11} fill="var(--bd-chu-truc)">lên MBA T1 → 220 kV</text>
-      <circle cx={50} cy={32} r={10} fill="none" stroke="var(--kt-334155)" strokeWidth={1.6} />
-      <circle cx={50} cy={46} r={10} fill="none" stroke="var(--kt-334155)" strokeWidth={1.6} />
+      <circle cx={50} cy={32} r={10} fill="none" stroke="var(--nt-220)" strokeWidth={1.6} />
+      <circle cx={50} cy={46} r={10} fill="none" stroke="var(--nt-15)" strokeWidth={1.6} />
       <text x={64} y={44} fontSize={11} fontWeight={600} fill="var(--kt-334155)">T1</text>
-      <line x1={50} y1={56} x2={50} y2={127} stroke="var(--kt-334155)" strokeWidth={2.2} />
-      <line x1={50} y1={84} x2={37} y2={84} stroke="var(--kt-334155)" strokeWidth={1.4} />
+      <line x1={50} y1={56} x2={50} y2={127} stroke="var(--nt-15)" strokeWidth={2.2} />
+      <line x1={50} y1={84} x2={37} y2={84} stroke="var(--nt-15)" strokeWidth={1.4} />
       <circle cx={31} cy={80} r={5} fill="none" stroke="var(--bd-nguong)" strokeWidth={1.4} />
       <circle cx={31} cy={88} r={5} fill="none" stroke="var(--bd-nguong)" strokeWidth={1.4} />
       <text x={31} y={72} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--bd-nguong)">TU9T1</text>
@@ -79,14 +79,13 @@ function SoDo64R({ s, mo, suCo, vt, rf, rNay, onKeo, nut }: {
       <text transform="translate(9 250) rotate(-90)" textAnchor="middle" fontSize={10} fill="var(--bd-nguong)">nguồn bơm 120 V (luôn có áp)</text>
       <g>
         <title>{"MC 901" + (mo.has("901") ? ": mở" : ": đóng")}</title>
-        <rect x={39} y={127} width={22} height={26} rx={2} fill={mo.has("901") ? "var(--kt-ecfdf5)" : "var(--kt-fef2f2)"} stroke={mo.has("901") ? "var(--kt-16a34a)" : "var(--kt-dc2626)"} strokeWidth={2} />
-        {mo.has("901") ? <line x1={44} y1={148} x2={57} y2={131} stroke="var(--kt-16a34a)" strokeWidth={2.4} /> : <line x1={50} y1={131} x2={50} y2={149} stroke="var(--kt-dc2626)" strokeWidth={2.4} />}
+        <rect x={40} y={127} width={20} height={26} rx={2} fill={mo.has("901") ? "var(--nt-mo)" : "var(--nt-dong)"} stroke={mo.has("901") ? "var(--nt-mo)" : "var(--nt-dong)"} strokeWidth={1.5} />
         <text x={66} y={138} fontSize={12} fontWeight={700} fill="var(--kt-0f172a)">901</text>
-        <text x={66} y={152} fontSize={10} fill={mo.has("901") ? "var(--kt-16a34a)" : "var(--kt-dc2626)"}>{mo.has("901") ? "mở" : "đóng"}</text>
+        <text x={66} y={152} fontSize={10} fill={mo.has("901") ? "var(--nt-mo)" : "var(--nt-dong)"}>{mo.has("901") ? "mở" : "đóng"}</text>
       </g>
-      <line x1={50} y1={153} x2={50} y2={276} stroke={dung ? "var(--kt-94a3b8)" : "var(--kt-334155)"} strokeWidth={2.2} />
-      <circle cx={50} cy={232} r={3.5} fill="var(--kt-334155)" />
-      <path d="M50 232 L96 232 L96 50 L180 50 L180 66" fill="none" stroke={dung ? "var(--kt-94a3b8)" : "var(--kt-334155)"} strokeWidth={2} />
+      <line x1={50} y1={153} x2={50} y2={276} stroke={dung ? "var(--kt-94a3b8)" : "var(--nt-15)"} strokeWidth={2.2} />
+      <circle cx={50} cy={232} r={3.5} fill={dung ? "var(--kt-94a3b8)" : "var(--nt-15)"} />
+      <path d="M50 232 L96 232 L96 50 L180 50 L180 66" fill="none" stroke={dung ? "var(--kt-94a3b8)" : "var(--nt-15)"} strokeWidth={2} />
       <text x={100} y={226} fontSize={10} fill="var(--bd-chu-truc)">TE1</text>
       <circle cx={50} cy={298} r={22} fill={mf.nen} stroke={mf.vien} strokeWidth={2.5} />
       <path d="M38 298 q6 -10 12 0 t12 0" fill="none" stroke={mf.song} strokeWidth={2.2} />
@@ -458,7 +457,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la16 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon16()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq16.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>16</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq16.tCat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>16</span>
                   <span className="min-w-0 flex-1">{SU_CO_16} (ẩm, bụi than, già hóa)</span>
                   <span className={cn("nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq16))}>{tomTat(kq16)}</span>
                 </button>
@@ -468,7 +467,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
               </div>
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la17 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon17()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq17.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>17</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq17.tCat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>17</span>
                   <span className="min-w-0 flex-1">{SU_CO_17} (chạm đất đột ngột)</span>
                   <span className={cn("nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq17))}>{tomTat(kq17)}</span>
                 </button>

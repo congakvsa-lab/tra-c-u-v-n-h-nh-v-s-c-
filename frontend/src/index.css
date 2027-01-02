@@ -384,7 +384,7 @@ body[data-mp="toi"] [data-slot="popover-content"], body[data-mp="toi"] [data-slo
 .mp-khung .nhan-sk[data-mau="cham"] { --c: var(--sk-cham); --cc: var(--skc-cham); }
 .mp-khung .hang-cat { background: color-mix(in srgb, var(--sk-do) 7%, transparent); box-shadow: inset 3px 0 0 var(--sk-do); }
 .mp-khung .hang-cat:hover { background: color-mix(in srgb, var(--sk-do) 11%, transparent); }
-.mp-khung .o-chon { background: color-mix(in srgb, var(--sk-do) 7%, transparent); border-color: color-mix(in srgb, var(--sk-do) 55%, transparent); box-shadow: inset 3px 0 0 var(--sk-do); }
+.mp-khung .o-chon { background: color-mix(in srgb, var(--sk-do) 7%, transparent); border-color: color-mix(in srgb, var(--sk-do) 55%, transparent); }
 
 /* Nhãn kết quả trong danh sách điểm sự cố (rơ le): cùng kiểu nhãn nhật ký; cắt đỏ đậm chữ, báo động/khởi động vàng, không cắt xám */
 .mp-khung .nhan-kq { --c: var(--sk-xam); --cc: var(--skc-xam); background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--cc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 38%, transparent); font-weight: 500; }
@@ -409,3 +409,6 @@ body[data-mp="toi"] [data-slot="popover-content"], body[data-mp="toi"] [data-slo
 .mp-khung [data-slot="badge"][class*="bg-amber-"] { background: color-mix(in srgb, var(--sk-vang) 13%, transparent); color: var(--skc-vang); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-vang) 38%, transparent); }
 .mp-khung [data-slot="badge"][class*="bg-green-"] { background: color-mix(in srgb, var(--sk-xanh) 12%, transparent); color: var(--skc-xanh); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-xanh) 35%, transparent); }
 .mp-khung [data-slot="badge"][class*="bg-slate-"] { background: color-mix(in srgb, var(--sk-xam) 13%, transparent); color: var(--skc-xam); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sk-xam) 38%, transparent); }
+
+/* số điểm sự cố trong danh sách: cùng kiểu vòng vàng cam, số tối như trên sơ đồ */
+.mp-khung .so-sc { background: var(--bd-diem); border-color: var(--bd-diem); color: #1C1917; }

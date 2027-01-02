@@ -322,7 +322,7 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
               ]).map((d) => (
                 <button key={d.so} type="button" onClick={d.bam}
                   className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", d.on && "o-chon border-red-600 bg-red-50")}>
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", d.cat ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>{d.so}</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", d.cat ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>{d.so}</span>
                   <span className="min-w-0 flex-1 truncate">{d.ten}</span>
                   <span className={cn("text-[12px]", d.cat ? "rounded bg-red-100 px-1.5 py-0.5 font-semibold text-red-800" : "text-muted-foreground")}>{d.kq}</span>
                 </button>
@@ -332,7 +332,7 @@ export function Trang50({ ts, s21, s50, onDoiBV, tatCa, onTatCa }: {
                 return (
                   <button key={f.id} type="button" onClick={() => chonNganMach(f)}
                     className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "o-chon border-red-600 bg-red-50")}>
-                    <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", k.cat ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>{f.id}</span>
+                    <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", k.cat ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>{f.id}</span>
                     <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                     <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fmt(k.i, 0)} % · {fmt(k.u, 0)} %</span>
                     <span className={cn("text-[12px]", k.cat ? "rounded bg-red-100 px-1.5 py-0.5 font-semibold text-red-800" : "text-muted-foreground")}>{k.t}</span>

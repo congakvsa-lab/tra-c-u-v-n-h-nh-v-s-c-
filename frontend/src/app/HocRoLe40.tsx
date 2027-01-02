@@ -307,7 +307,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
               {FAULTS.map((f) => (
                 <button key={f.id} type="button" onClick={() => chonNganMach(f)}
                   className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "o-chon border-red-600 bg-red-50")}>
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
+                  <span className="flex size-6 shrink-0 items-center justify-center so-sc rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
                   <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                   <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{dv.D(Z_SC[f.id].m)}</span>
                   <span className="text-[12px] text-muted-foreground">40 không cắt</span>
@@ -315,7 +315,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "6" && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={chonMatKichTu} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">6</span>
+                  <span className="flex size-6 shrink-0 items-center justify-center so-sc rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">6</span>
                   <span className="min-w-0 flex-1">Mất kích từ</span>
                   <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{tVao != null ? `40 cắt ~${fmt(tVao + s40.t, 1)} s` : "40 chưa cắt"}</span>
                 </button>

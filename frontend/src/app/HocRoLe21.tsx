@@ -331,7 +331,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                 return (
                   <button key={f.id} type="button" onClick={() => chonSuCo(f)}
                     className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.fault?.id === f.id && "o-chon border-red-600 bg-red-50")}>
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
+                    <span className="flex size-6 shrink-0 items-center justify-center so-sc rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
                     <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                     <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{dv.D(Z_SC[f.id].m)}</span>
                     {vv.v2 ? <span className="nhan-kq rounded bg-amber-100 px-1.5 py-0.5 text-[12px] font-semibold text-amber-900">21 khởi động</span>

@@ -428,7 +428,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
               })}
               <button type="button" onClick={() => chon12()}
                 className={cn("flex w-full items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left text-[14px] hover:border-primary", la12 && "o-chon border-red-600 bg-red-50")}>
-                <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq12.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>12</span>
+                <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq12.tCat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>12</span>
                 <span className="min-w-0 flex-1">{SU_CO_12} (mất cả hai đường dây)</span>
                 {kq12.tCat != null
                   ? <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">81H cắt ~{fmt(kq12.tCat, 2)} s</span>
@@ -436,7 +436,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
               </button>
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la13 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon13()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq13.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>13</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq13.tCat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>13</span>
                   <span className="min-w-0 flex-1">{SU_CO_13} (không ngắn mạch, máy cắt đều đóng)</span>
                   {kq13.tCat != null
                     ? <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{kq13.nhom!.ten} cắt ~{fmt(kq13.tCat, 1)} s</span>

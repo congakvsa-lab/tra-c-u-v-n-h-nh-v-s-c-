@@ -309,7 +309,7 @@ export function Trang32({ ts, s21, s32, onDoiBV, tatCa, onTatCa }: {
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "8" && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={chon8} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", tq8 != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>8</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", tq8 != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>8</span>
                   <span className="min-w-0 flex-1">Cánh hướng đóng khi MC 901 còn đóng</span>
                   {tq8 != null
                     ? <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">32 cắt ~{fmt(tq8 + s32.t, 1)} s</span>

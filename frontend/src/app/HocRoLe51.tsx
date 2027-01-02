@@ -33,7 +33,7 @@ const nhomEv = (e: Ev) => e.src === "Người học" ? "nh" : ["SỰ CỐ", "BƠ
 const SC19 = "Chập vòng dây trong một nhánh"
 const SC20 = "Chạm giữa hai nhánh cùng pha"
 const T_F = 0.5 // sự cố xảy ra lúc 0,5 s (trước đó tổ máy phát bình thường)
-const DO = "var(--kt-dc2626)", CAM = "var(--kt-ea580c)", XAM = "var(--kt-64748b)", LINE = "var(--kt-334155)"
+const DO = "var(--kt-dc2626)", CAM = "var(--kt-ea580c)", XAM = "var(--kt-64748b)", LINE = "var(--kt-334155)", C15 = "var(--nt-15)"
 
 /* ---------- Hình cuộn stato: 3 pha × 3 nhánh, 3 điểm trung tính, 4 TI ---------- */
 const xPha: Record<string, number> = { A: 120, B: 320, C: 520 }
@@ -55,7 +55,7 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
     for (let j = 0; j < k; j++) d += ` a ${h / 2} ${h / 2} 0 0 0 0 ${h}`
     return d
   }
-  const mauNh = (p: string, k: number) => (coDong && p === "A" && (sc === "19" || nhanhSC.includes(k)) ? (nhanhSC.includes(k) ? DO : CAM) : LINE)
+  const mauNh = (p: string, k: number) => (coDong && p === "A" && (sc === "19" || nhanhSC.includes(k)) ? (nhanhSC.includes(k) ? DO : CAM) : C15)
   const mauDay = coDong ? CAM : LINE
   /* Đường dòng chạy vòng: từ nhánh bị chập (f) xuống điểm trung tính của nó, qua thanh dẫn chung sang điểm
    * trung tính của nhánh lành (h), lên nhánh lành tới đầu cực pha A rồi quay về nhánh bị chập. */
@@ -81,7 +81,7 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
     return duongDi([[x - 9, y1], [x + 9, y1], [x + 9, y2], [x - 9, y2], [x - 9, y1]], false) })() : null
   const ti = (x: number, y: number, ten: string, la51: boolean, trai: boolean) => (
     <g>
-      <circle cx={x} cy={y} r={9} fill="var(--kt-fff)" stroke={la51 ? CAM : "var(--kt-0ea5e9)"} strokeWidth={la51 ? 2.5 : 1.8} />
+      <circle cx={x} cy={y} r={9} fill="var(--kt-fff)" stroke={la51 ? CAM : "var(--bd-chu)"} strokeWidth={la51 ? 2.5 : 1.8} />
       <text x={trai ? x + 14 : x - 14} y={y + 4} textAnchor={trai ? "start" : "end"} fontSize={11} fontWeight={la51 ? 700 : 400} fill={la51 ? CAM : XAM}>{ten}</text>
     </g>
   )
@@ -89,8 +89,8 @@ function CuonNgang({ s, sc, nhanh, n, iNay, chay }: { s: TriSo51; sc: string | n
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full select-none rounded-lg border bg-card" role="img" aria-label="Cuộn stato ba pha, mỗi pha ba nhánh song song, ba điểm trung tính và các biến dòng">
       {(["A", "B", "C"] as const).map((p) => (
         <g key={p}>
-          <line x1={xPha[p]} y1={10} x2={xPha[p]} y2={yT - 14} stroke={LINE} strokeWidth={2} />
-          <line x1={xNh(p, 1)} y1={yT - 14} x2={xNh(p, 3)} y2={yT - 14} stroke={LINE} strokeWidth={2} />
+          <line x1={xPha[p]} y1={10} x2={xPha[p]} y2={yT - 14} stroke={C15} strokeWidth={2} />
+          <line x1={xNh(p, 1)} y1={yT - 14} x2={xNh(p, 3)} y2={yT - 14} stroke={C15} strokeWidth={2} />
           <text x={xPha[p] + 8} y={20} fontSize={13} fontWeight={700} fill={LINE}>{p}</text>
           {[1, 2, 3].map((k) => (
             <g key={k}>
@@ -402,7 +402,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
             <div className="space-y-1">
               <button type="button" onClick={chon19}
                 className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la19 && "o-chon border-red-600 bg-red-50")}>
-                <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", i19 >= s.a ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>19</span>
+                <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", i19 >= s.a ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>19</span>
                 <span className="min-w-0 flex-1 truncate">{SC19}</span>
                 <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(i19)} A</span>
                 <span className={cn("text-[12px]", i19 >= s.a ? "rounded bg-red-100 px-1.5 py-0.5 font-semibold text-red-800" : "rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-900")}>{i19 >= s.a ? `cắt ${fmt(tCat51(s) * 1000, 0)} ms` : "không cắt · nguy hiểm"}</span>
@@ -427,7 +427,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
               </div>
               <button type="button" onClick={chon20}
                 className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la20 && "o-chon border-red-600 bg-red-50")}>
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">20</span>
+                <span className="flex size-6 shrink-0 items-center justify-center so-sc rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">20</span>
                 <span className="min-w-0 flex-1 truncate">{SC20}</span>
                 <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(iTh20())} A</span>
                 <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">cắt {fmt(tCat51(s) * 1000, 0)} ms</span>

@@ -424,7 +424,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la14 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon14()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq14.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>14</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq14.tCat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>14</span>
                   <span className="min-w-0 flex-1">{SU_CO_14} (MC 901 mở)</span>
                   <span className={cn("nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq14))}>{tomTat(kq14)}</span>
                 </button>
@@ -449,7 +449,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
               </div>
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la15 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon15()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq15.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>15</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq15.tCat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>15</span>
                   <span className="min-w-0 flex-1">{SU_CO_15} (không ngắn mạch, máy cắt đều đóng)</span>
                   <span className={cn("nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq15))}>{tomTat(kq15)}</span>
                 </button>

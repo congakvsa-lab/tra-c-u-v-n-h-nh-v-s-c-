@@ -350,7 +350,7 @@ export function Trang59({ ts, s21, s59, onDoiBV, tatCa, onTatCa }: {
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la11 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon11()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
-                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>11</span>
+                  <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.tCat != null ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>11</span>
                   <span className="min-w-0 flex-1">{SU_CO_11} (không ngắn mạch, máy cắt đều đóng)</span>
                   {kq.tCat != null
                     ? <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">59 cắt ~{fmt(kq.tCat, 1)} s</span>

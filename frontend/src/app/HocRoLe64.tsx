@@ -304,7 +304,7 @@ export function Trang64({ ts, s64, onDoiBV, tatCa, onTatCa }: {
                 return (
                   <button key={o.key} type="button" disabled={m.dangChay} onClick={() => chamDat(o.x, o.diem)} title={`${o.day} · ${kq.chu}`}
                     className={cn("flex h-9 min-w-0 items-center gap-2 rounded-lg border px-2 text-left text-[13px] hover:border-primary disabled:opacity-60", chon && "border-primary bg-blue-50")}>
-                    <span className={cn("flex h-5.5 min-w-10 shrink-0 items-center justify-center rounded-full border-2 px-1 font-mono text-[11px] font-bold tabular-nums", kq.cat ? "border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>{o.chip}</span>
+                    <span className={cn("flex h-5.5 min-w-10 shrink-0 items-center justify-center rounded-full border-2 px-1 font-mono text-[11px] font-bold tabular-nums", kq.cat ? "so-sc border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>{o.chip}</span>
                     <span className="min-w-0 flex-1 truncate">{o.ten}</span>{!kq.cat && <span className="shrink-0 text-[11px] text-amber-800">báo</span>}
                   </button>
                 )
