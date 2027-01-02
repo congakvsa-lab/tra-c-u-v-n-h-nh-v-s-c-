@@ -1,5 +1,6 @@
 // GĐ32 – các khung của đợt 3 (bộ giới hạn): ô chọn sự kiện, khung Bộ giới hạn. Mọi tính toán ở kichTuMoHinh.ts.
-import { Square } from "lucide-react"
+import { useState } from "react"
+import { Play, Square } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -18,16 +19,20 @@ const NGAN: Record<LoaiSK, string> = {
   loi106: "Lỗi nặng kích từ (lỗi 106) (thử TRIP)", nm78: "Ngắn mạch gần cắt chậm – 78 cắt 901 (thử dập từ)",
 }
 
-// ô gọn: chỉ ghi "Sự kiện: chọn"; chọn trong danh sách là bắt đầu ngay, đang chạy thì có nút dừng
+// ô gọn: lúc đầu ghi "Sự kiện: chọn"; chọn xong bấm Bắt đầu; đang chạy thì có nút dừng
 export function SuKien({ s, lam }: { s: TrangThaiKT; lam: Lam }) {
+  const [chon, setChon] = useState<LoaiSK | "">("")
   const dang = s.suKien != null
+  const gt = dang ? s.suKien!.loai : chon
   return (
     <div className="flex items-center gap-1.5">
-      <NativeSelect value="" disabled={dang} onChange={(e) => { if (e.target.value) lam({ loai: "suKien", ten: e.target.value as LoaiSK }) }} size="sm" className="w-36" aria-label="Sự kiện" title={dang ? `Đang chạy: ${NGAN[s.suKien!.loai]}` : "Chọn sự kiện để bắt đầu"}>
+      <NativeSelect value={gt} disabled={dang} onChange={(e) => setChon(e.target.value as LoaiSK)} size="sm" className="w-36" aria-label="Sự kiện" title={gt ? NGAN[gt] : "Chọn sự kiện"}>
         <NativeSelectOption value="" disabled hidden>Sự kiện: chọn</NativeSelectOption>
         {(Object.keys(NGAN) as LoaiSK[]).map((k) => <NativeSelectOption key={k} value={k} disabled={k === "cau2" && !(s.cauHong === 1 && !s.daSua)}>{NGAN[k]}</NativeSelectOption>)}
       </NativeSelect>
-      {dang && <Button size="sm" variant="default" onClick={() => lam({ loai: "dungSuKien" })} title={NGAN[s.suKien!.loai]}><Square /> Dừng sự kiện</Button>}
+      {dang
+        ? <Button size="sm" variant="default" onClick={() => lam({ loai: "dungSuKien" })}><Square /> Dừng sự kiện</Button>
+        : <Button size="sm" variant="outline" disabled={!chon} onClick={() => chon && lam({ loai: "suKien", ten: chon })}><Play /> Bắt đầu</Button>}
     </div>
   )
 }
