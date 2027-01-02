@@ -365,6 +365,11 @@ Nối tiếp trang Hệ thống kích từ (GĐ30–31), vẫn chỉ trực quan
   - (3) **T1 đang sửa chữa**: H1 sửa chữa (màu trắng); 901, 901-3, 231-3, 941-3, QFB1 mở; 231-38, 901-38 đóng; TC I được cấp từ TC II qua QFB6, QFB5.
   - (4) **Mất lưới 22 kV**: ĐZ 470 mất điện, TC III mất điện.
 - F194. **Nhật ký và cảnh báo**: nhật ký mỗi dòng ghi giờ (đồng hồ của trang, tính từ lúc vào tình huống, dạng hh:mm:ss), thiết bị, Đóng / Mở, Từ xa / Tại chỗ, kết quả (Thực hiện / Bị chặn kèm điều kiện thiếu); dòng mới ở trên. Cảnh báo ghi khi một đoạn chuyển từ có điện sang mất điện (ví dụ "TC I mất điện", "ĐZ 274 mất điện") và khi tổ máy mất lưới. Nhật ký chỉ giữ trong buổi tập, tải lại trang thì mất (lưu và chấm theo phiếu để đợt sau).
+### Giao diện tối cho nhóm Mô phỏng (GĐ37, GĐ38; thống nhất với người dùng 02/01/2027)
+- F195. **Nút Sáng / Tối** cho cả nhóm Mô phỏng: các trang Rơ le bảo vệ (87G … 51GN), Hệ thống kích từ, Thao tác nhất thứ. Mặc định **tối**; một lựa chọn chung cho cả nhóm (đổi ở trang này thì các trang mô phỏng khác cũng theo), máy nhớ cho lần sau. **Chỉ đổi màu, bố cục giữ nguyên hoàn toàn** (người dùng hỏi rõ 02/01/2027): không gộp, không chia lại khung, không dời nút, cỡ chữ và nội dung như cũ. Các trang ngoài nhóm Mô phỏng (tra cứu, tài liệu, diễn tập, sát hạch) giữ nền sáng.
+- F196. **Bộ màu chung** cho ba nhóm trang, cả sáng lẫn tối: đỏ = đóng, xanh lá = mở, xám = mất điện; màu cấp điện áp giống trang Thao tác nhất thứ (500 kV xanh da trời nhạt, 220 kV xanh dương, 22 kV xanh ngọc, 15,75 kV hồng đậm, 0,4 kV màu cát; bản sáng đậm hơn một chút cho đủ tương phản). Đồ thị (dòng / áp kích từ, điện áp, P, Q, đặc tính rơ le, quỹ đạo tổng trở…) chọn lại màu cho nền tối: mỗi đường phân biệt rõ, lưới và trục mờ, chữ trên đồ thị đọc rõ.
+- F197. **Thống nhất khung trang** ba nhóm: thanh công cụ cùng kiểu và cùng thứ tự nút (ô tình huống hoặc sự kiện, Làm lại, Chú giải, Sáng / Tối, toàn màn hình, đồng hồ; trang nào có nút nào thì hiện nút đó), ô nhật ký và cảnh báo cùng kiểu, ba bậc cỡ chữ như F189a. Không thay đổi cách chia khung của từng trang.
+
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
@@ -471,6 +476,7 @@ Danh mục hệ thống ban đầu, theo các chương của quy trình:
   - (GĐ31) Thanh công cụ thêm thanh kéo Áp lưới 220 kV (210–245 kV); khối GOVERNOR thêm P settings ▲▼ và Active power P; khung đồng bộ kế hiện trong khung Máy tính trung tâm dưới H1 CONTROL khi đang hòa; khung đồ thị bên phải có 2 thẻ Đặc tính không tải | Biểu đồ P–Q; diễn biến thêm đồ thị P, Q.
   - (GĐ32) Thanh công cụ thêm ô chọn Sự kiện, nút Bắt đầu / Dừng sự kiện; hàng dưới cùng chia Nhật ký sự kiện | Bộ giới hạn; biểu đồ P–Q thêm đường các bộ giới hạn.
 - M15. **Thao tác nhất thứ** (GĐ36, menu ĐÀO TẠO VÀ DIỄN TẬP → Mô phỏng → Thao tác nhất thứ): theo F188 – F194; nền xám than cả vùng sơ đồ, thanh công cụ và dải nhật ký.
+- M16. **Nhóm Mô phỏng – giao diện tối** (GĐ37, GĐ38): theo F195 – F197; nút Sáng / Tối đặt trên thanh công cụ của từng trang mô phỏng, cạnh nút toàn màn hình.
 ## Quy tắc kiểm tra
 - R1 (`khong_co_nguon`). Một dòng do AI soạn mà đoạn nguyên văn của nó không tìm thấy trong chữ của các trang được trích (so sánh bỏ qua khoảng trắng, xuống dòng và tiêu đề trang) thì đánh dấu **"Không thấy trong bản gốc"**.
 - R2 (`so_lieu_la`). Một con số, đơn vị hoặc mã thiết bị trong bản nháp (ví dụ 4,7 MPa, 55oC, 01D63-03, 87G) không có trong chữ của điều đó ở bản gốc thì đánh dấu **"Số liệu không khớp bản gốc"**.
@@ -819,6 +825,12 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 - [ ] C212. (GĐ36) Tình huống "Vận hành bình thường": sơ đồ không có số MW, kV, A nào. Mở MC 902 → H2 dừng (xanh lá), đầu cực H2 xám (đoạn 15,75 kV phía T2 vẫn hồng đậm). Bấm "Lên không tải", đóng MC 902 → H2 Đang phát; máy phát đỏ khi chạy, xanh lá khi dừng, bấm "Đưa vào sửa chữa" khi đang dừng → trắng, "Lên không tải" bị mờ. Mở FCO 400-11 → đoạn 22 kV phía nhà máy, Xưởng cửa – CSBL, Nhà nghỉ ca ĐN4 xám, có cảnh báo; Cửa nhận nước, Đập tràn vẫn có điện.
 - [ ] C213. (GĐ36) Tình huống "T1 đang sửa chữa": T1 và đoạn 15,75 kV phía H1 xám, có ký hiệu đất ở 231-38, 901-38; TC I vàng (cấp qua QFB6, QFB5). Đóng DCL 231-3 → bị chặn, ghi các điều kiện chưa thỏa ("271, 273: mở" và "231-38, 271-14, 273-14, 901-38: mở"). Đóng MC 901 (H1 dừng) → bị chặn.
 - [ ] C214. (GĐ36) Làm thêm vài thao tác rồi bấm Làm lại → hỏi lại → đồng ý: sơ đồ về đầu tình huống, nhật ký và cảnh báo trống, đồng hồ về 00:00:00. Sửa một điều kiện liên động trong Biên soạn (ví dụ bỏ điều kiện của MC 273 Đóng từ xa) rồi mở lại trang: thao tác ở C208 bước cuối đạt.
+- [ ] C215. (GĐ37) Mở trang Hệ thống kích từ lần đầu: nền tối. Bấm Sáng / Tối: chỉ màu thay đổi; chụp hai chế độ đặt cạnh nhau thì mọi khung, nút, đồ thị nằm đúng chỗ như nhau. Tải lại trang vẫn giữ chế độ đã chọn.
+- [ ] C216. (GĐ37) Trang kích từ nền tối, chạy tình huống lên máy – hòa lưới – tăng Q: các đường trên đồ thị diễn biến thời gian và biểu đồ P–Q phân biệt rõ từng đường; sơ đồ mạch kích từ đọc rõ; đèn trạng thái và máy cắt đỏ / xanh như trang Thao tác nhất thứ.
+- [ ] C217. (GĐ37) Trang Thao tác nhất thứ có nút Sáng / Tối; chọn Sáng ở trang này rồi mở trang kích từ thì trang kích từ cũng nền sáng; bản sáng dùng cùng màu cấp điện áp (đậm hơn).
+- [ ] C218. (GĐ37) Thanh công cụ trang kích từ và trang Thao tác nhất thứ cùng kiểu nút, cùng thứ tự; ô nhật ký cùng kiểu.
+- [ ] C219. (GĐ38) Mọi trang rơ le bảo vệ (87G, 21, 40, 78, 64S, 32, 46, 59, 27, 81, 24G, 64R, 27/50, 51GN) có nút Sáng / Tối, mặc định tối; hình sơ đồ, đặc tính và đồ thị đọc rõ trên nền tối; bố cục như bản sáng.
+- [ ] C220. (GĐ38) Khi nhóm Mô phỏng đang tối, mở trang Tra cứu hoặc Tài liệu thiết bị: vẫn nền sáng.
 - [x] C168. (GĐ31) Áp lưới 225 kV rồi bấm GEN: trước khi đóng 901 điểm đặt AVR tự về khoảng 97,8 % (15,40 kV); sau khi đóng Q ≈ 0 MVAr (nếu giữ 100 % thì sau hòa Q khoảng 24 MVAr).
 - [x] C169. (GĐ31) Đã hòa, 230 kV: P settings ▲ đến 170 MW → P tăng dần 3 MW/s, tới 170 MW sau khoảng 57 s; AVR giữ 15,75 kV, Q khoảng 13 MVAr, Ie khoảng 1080 A, dòng máy phát khoảng 6250 A; chấm làm việc trên biểu đồ P–Q màu xanh.
 - [x] C170. (GĐ31) Ở 170 MW, 230 kV, bấm ▲ ở EXCITATION 3 lần (điểm đặt 101,35 %) → Q tăng mỗi lần khoảng 5 MVAr, lên khoảng 28 MVAr, Ie khoảng 1150 A; về 100 % rồi kéo áp lưới lên 235 kV → Q khoảng −11 MVAr (nhận Q), Ie khoảng 990 A.
@@ -977,6 +989,14 @@ Dữ liệu thử cho GĐ12–13: kịch bản 50BF MC 271 hiện có (chưa có
 ### GĐ36. Thao tác nhất thứ – đợt 1: Nhà máy Đồng Nai 4 và khung Trạm Đắk Nông
 - Chức năng: F188, F189, F190, F191, F192, F193, F194
 - Hoàn thành khi: C207, C208, C209, C210, C211, C212, C213, C214
+
+### GĐ37. Giao diện tối – nút chung, trang Hệ thống kích từ và Thao tác nhất thứ
+- Chức năng: F195, F196, F197 (phần kích từ, thao tác nhất thứ)
+- Hoàn thành khi: C215, C216, C217, C218
+
+### GĐ38. Giao diện tối – các trang Rơ le bảo vệ
+- Chức năng: F195, F196, F197 (phần rơ le)
+- Hoàn thành khi: C219, C220
 
 ## Để sau
 - (GĐ36) Thao tác nhất thứ các đợt sau: toàn trạm 500 kV Đắk Nông (phía 220 kV F01 – F18, ngăn vòng 200, ngăn nối 212; phía 500 kV AT1, AT2, C51 – C54, 571 – 574, kháng điện); phiếu thao tác mẫu và chấm theo phiếu; giảng viên cài tình huống (máy cắt kẹt, dao cách ly kẹt, sự cố đường dây); chiếu lại buổi tập; nút nền sáng khi trình chiếu; hệ thống một chiều, bộ nghịch lưu; tủ xưởng, cửa nhận nước, đập tràn; khởi động đen; Nhà máy Đồng Nai 3.
