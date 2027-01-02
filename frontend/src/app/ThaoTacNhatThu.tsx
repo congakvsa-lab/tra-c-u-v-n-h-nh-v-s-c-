@@ -165,7 +165,7 @@ export function ThaoTacNhatThu() {
           <style>{`.nhap{animation:nt-nhap .5s steps(2,start) infinite}@keyframes nt-nhap{to{visibility:hidden}}.nt-tb:hover .nt-vung{stroke:#e9e4d8;stroke-opacity:.5}`}</style>
           {/* khung các vùng */}
           <KhungVung x={20} y={14} w={1010} h={340} ten="" />
-          <text x={142} y={346} fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
+          <text x={972} y={31} textAnchor="end" fontSize={12} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
           <KhungVung x={KHUNG_DK.x} y={KHUNG_DK.y} w={KHUNG_DK.w} h={KHUNG_DK.h} ten="TRẠM 500 kV ĐẮK NÔNG – phía 220 kV" />
           <Chu x={1392} y={488} t="Xem toàn trạm (đợt sau)" giua nho mo />
           <KhungVung x={236} y={420} w={594} h={420} ten="" />
