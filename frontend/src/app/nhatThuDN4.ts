@@ -42,7 +42,7 @@ const XTAP = 500
 const XT2 = XC22, XT1 = XC21, XTD2 = 300, XTD1 = 700
 const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
 // đường dây 22 kV (theo bản in): X22 = vị trí FCO 400-1, FCO 400-12, FCO 400-11, FCO 400-10
-const X22 = [690, 1170, 1330, 1555] as const
+const X22 = [690, 1115, 1390, 1555] as const
 export const Y22 = 540
 /** tâm máy phát H1, H2 (cùng cao độ); máy biến áp kích từ TE vẽ song song bên phải máy phát, rẽ từ thanh dẫn tại Y_TE */
 export const Y_MP = 812, Y_TE = 772
@@ -82,11 +82,11 @@ export const DS_TU: TUVe[] = [
   { ten: "TU0H2-0", nut: "nH2", x: XT2, y: Y_MP + 24, huong: "d" },
 ]
 export const NHANH22 = [
-  // thứ tự tính từ lưới Đắk Nông: 400-10 → 400-11 → (Nhà nghỉ ca) → 400-12 → (Xưởng cưa) → 400-1 → 485
-  { x: 1070, ma: "488", fco: "FCO-T488", mba: "T488", tai: "Xưởng cưa – CSBL", nut: "n22c" },
-  { x: 1250, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22b" },
-  { x: 1390, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22a" },
-  { x: 1500, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
+  // theo bản in, tính từ nhà máy đi ra: 485 → 400-1 → Nhà nghỉ ca → 400-12 → Xưởng cưa, Cửa nhận nước → 400-11 → Đập tràn → 400-10 → Đắk Nông
+  { x: 1040, ma: "249", fco: "FCO-T249", mba: "T249", tai: "Nhà nghỉ ca ĐN4", nut: "n22c" },
+  { x: 1195, ma: "460", fco: "FCO-T460", mba: "T460", tai: "Xưởng cưa – CSBL", nut: "n22b" },
+  { x: 1310, ma: "487", fco: "FCO-T487", mba: "BFT03", tai: "Cửa nhận nước", nut: "n22b" },
+  { x: 1480, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
 ] as const
 export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
 export const TU_TU = [277, 351, 425, 499, 573, 647, 721, 795] // tâm 8 tủ
