@@ -186,7 +186,7 @@ export function ThaoTacNhatThu() {
           {/* tổ máy */}
           <NhanSo x={142} y={445} ten="T2" />
           <NhanSo x={902} y={445} ten="T1" />
-          {DS_TU.map((u) => <KyHieuTU key={u.ten} u={u} mau={mauNut(u.nut)} />)}
+          {DS_TU.map((u) => <KyHieuTU key={u.ten} u={u} mau={mauNut(u.nut)} mauTU={mauNut(u.cc ? `TU_${u.ten}` : u.nut)} />)}
           <MayPhat x={120} y={810} h="H2" s={s} onClick={() => { setChon({ loai: "may", h: "H2" }); setKetQua(null) }} />
           <MayPhat x={880} y={810} h="H1" s={s} onClick={() => { setChon({ loai: "may", h: "H1" }); setKetQua(null) }} />
           {/* tự dùng */}
@@ -335,30 +335,40 @@ function MayPhat({ x, y, h, s, onClick }: { x: number; y: number; h: "H1" | "H2"
 }
 
 /** TU / TE: nhánh rẽ ngắn, hai vòng tròn nhỏ chồng nhau, tên bên cạnh; TU trung tính có ký hiệu đất */
-function KyHieuTU({ u, mau }: { u: TUVe; mau: string }) {
+function KyHieuTU({ u, mau, mauTU }: { u: TUVe; mau: string; mauTU: string }) {
   const r = 5
-  if (u.huong === "d") {
+  const vong = (cx: number, cy: number) => <circle cx={cx} cy={cy} r={r} fill={MAU.nen} stroke={mauTU} strokeWidth={1.5} />
+  const dat = (x: number, y: number) => (
+    <>
+      <line x1={x} y1={y} x2={x} y2={y + 5} stroke={MAU.matDien} strokeWidth={1.5} />
+      {[6, 4, 2].map((l, i) => <line key={i} x1={x - l} y1={y + 5 + i * 3} x2={x + l} y2={y + 5 + i * 3} stroke={MAU.matDien} strokeWidth={1.5} />)}
+    </>
+  )
+  if (u.huong === "d" || u.huong === "x") {
+    const o = u.cc ? 16 : 0 // có cầu chì thì nhánh dài thêm
     const y0 = u.y
     return (
       <g>
         <title>{u.ten}</title>
-        <line x1={u.x} y1={y0} x2={u.x} y2={y0 + 11} stroke={mau} strokeWidth={1.6} />
-        <circle cx={u.x} cy={y0 + 16} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
-        <circle cx={u.x} cy={y0 + 24} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
-        <line x1={u.x} y1={y0 + 29} x2={u.x} y2={y0 + 34} stroke={MAU.matDien} strokeWidth={1.5} />
-        {[6, 4, 2].map((l, i) => <line key={i} x1={u.x - l} y1={y0 + 34 + i * 3} x2={u.x + l} y2={y0 + 34 + i * 3} stroke={MAU.matDien} strokeWidth={1.5} />)}
-        <text x={u.x + 11} y={y0 + 24} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+        <line x1={u.x} y1={y0} x2={u.x} y2={y0 + (u.cc ? 16 : 11)} stroke={mau} strokeWidth={1.6} />
+        {u.cc && <line x1={u.x} y1={y0 + 16} x2={u.x} y2={y0 + 27} stroke={mauTU} strokeWidth={1.6} />}
+        {vong(u.x, y0 + 16 + o)}
+        {vong(u.x, y0 + 24 + o)}
+        {u.huong === "d" && dat(u.x, y0 + 29 + o)}
+        <text x={u.x + 11} y={y0 + 24 + o} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
       </g>
     )
   }
   const k = u.huong === "p" ? 1 : -1
+  const o = u.cc ? 18 : 0
   return (
     <g>
       <title>{u.ten}</title>
-      <line x1={u.x} y1={u.y} x2={u.x + k * 17} y2={u.y} stroke={mau} strokeWidth={1.6} />
-      <circle cx={u.x + k * 22} cy={u.y} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
-      <circle cx={u.x + k * 30} cy={u.y} r={r} fill={MAU.nen} stroke={mau} strokeWidth={1.5} />
-      <text x={u.x + k * 41} y={u.y + 4} textAnchor={k > 0 ? "start" : "end"} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
+      <line x1={u.x} y1={u.y} x2={u.x + k * (u.cc ? 18 : 17)} y2={u.y} stroke={mau} strokeWidth={1.6} />
+      {u.cc && <line x1={u.x + k * 18} y1={u.y} x2={u.x + k * (17 + o)} y2={u.y} stroke={mauTU} strokeWidth={1.6} />}
+      {vong(u.x + k * (22 + o), u.y)}
+      {vong(u.x + k * (30 + o), u.y)}
+      <text x={u.x + k * (41 + o)} y={u.y + 4} textAnchor={k > 0 ? "start" : "end"} fontSize={11.5} fill={MAU.chu}>{u.ten}</text>
     </g>
   )
 }

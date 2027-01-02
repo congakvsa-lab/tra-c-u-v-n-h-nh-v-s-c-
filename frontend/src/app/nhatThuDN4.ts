@@ -27,6 +27,7 @@ export const MAU = {
 }
 
 export function capCua(nut: string): Cap {
+  if (nut.startsWith("TU_")) return /^TU_TU9/.test(nut) ? "15" : "220"
   if (/^(TCI|TCII|TCIII|P_|nTD9.l|nTie|nT10|nT9|DIESEL|nBFTl|f\d+l|PT_)/.test(nut)) return "04"
   if (/^(nBFTh|DZ470|n22|L22|f\d+h)/.test(nut)) return "22"
   if (/^(U1|U2|n90|nH|nTD9.h)/.test(nut)) return "15"
@@ -43,22 +44,31 @@ const XB279 = 1310, XB278 = 1470 // hai ngăn ở Đắk Nông
 // đường dây 22 kV (theo bản in): X22 = vị trí FCO 400-1, FCO 400-12, FCO 400-11, FCO 400-10
 const X22 = [690, 1210, 1290, 1535] as const
 export const Y22 = 540
-/** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; chỉ vẽ, tô theo đoạn dây nối vào.
- *  huong: phía rẽ ra (t trái, p phải, d xuống từ trung tính máy phát) */
-export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" | "p" | "d" }
+/** Máy biến điện áp (TU) và máy biến áp kích từ (TE) theo bản in; tô theo đoạn dây nối vào.
+ *  huong: phía rẽ ra (t trái, p phải, x xuống từ đường dây, d xuống từ trung tính máy phát).
+ *  cc: có cầu chì thao tác được (thiết bị "CC-<tên>", nối nút của TU sang nút riêng "TU_<tên>") */
+export type TUVe = { ten: string; nut: string; x: number; y: number; huong: "t" | "p" | "x" | "d"; cc?: boolean }
+/** vị trí cầu chì trên nhánh rẽ của TU */
+export const viTriCC = (u: TUVe) =>
+  u.huong === "x" ? { x: u.x, y: u.y + 16 } : { x: u.x + (u.huong === "p" ? 18 : -18), y: u.y }
 export const DS_TU: TUVe[] = [
+  // trạm 220 kV Đồng Nai 4: TU thanh cái, TU đường dây
+  { ten: "TUC22", nut: "C22", x: XC22, y: 300, huong: "t", cc: true },
+  { ten: "TUC21", nut: "C21", x: XC21, y: 300, huong: "p", cc: true },
+  { ten: "TU273", nut: "DZ273", x: 1020, y: 60, huong: "x", cc: true },
+  { ten: "TU274", nut: "DZ274", x: 1005, y: 210, huong: "x", cc: true },
   // tổ H1 (cột phải)
-  { ten: "TU2T1", nut: "nT1h", x: XT1, y: 390, huong: "t" },
-  { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p" },
-  { ten: "TU9H1", nut: "nH1", x: XT1, y: 738, huong: "p" },
-  { ten: "TU901", nut: "nH1", x: XT1, y: 757, huong: "p" },
+  { ten: "TU2T1", nut: "nT1h", x: XT1, y: 390, huong: "t", cc: true },
+  { ten: "TU9T1", nut: "U1", x: XT1, y: 525, huong: "p", cc: true },
+  { ten: "TU9H1", nut: "nH1", x: XT1, y: 738, huong: "p", cc: true },
+  { ten: "TU901", nut: "nH1", x: XT1, y: 757, huong: "p", cc: true },
   { ten: "TE1", nut: "nH1", x: XT1, y: 776, huong: "p" },
   { ten: "TU0H1-0", nut: "nH1", x: XT1, y: 834, huong: "d" },
   // tổ H2 (cột trái)
-  { ten: "TU2T2", nut: "nT2h", x: XT2, y: 390, huong: "p" },
-  { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t" },
-  { ten: "TU9H2", nut: "nH2", x: XT2, y: 738, huong: "t" },
-  { ten: "TU902", nut: "nH2", x: XT2, y: 757, huong: "t" },
+  { ten: "TU2T2", nut: "nT2h", x: XT2, y: 390, huong: "p", cc: true },
+  { ten: "TU9T2", nut: "U2", x: XT2, y: 525, huong: "t", cc: true },
+  { ten: "TU9H2", nut: "nH2", x: XT2, y: 738, huong: "t", cc: true },
+  { ten: "TU902", nut: "nH2", x: XT2, y: 757, huong: "t", cc: true },
   { ten: "TE2", nut: "nH2", x: XT2, y: 776, huong: "t" },
   { ten: "TU0H2-0", nut: "nH2", x: XT2, y: 834, huong: "d" },
 ]
@@ -226,6 +236,10 @@ export const THIET_BI: TB[] = [
     ct(`I-${TEN_TU[k]}`, "mc", "TCI", `P_${TEN_TU[k]}`, RANH_I(k), 660, "td", { nho: true, anNhan: true }),
   ]),
 ]
+THIET_BI.push(...DS_TU.filter((u) => u.cc).map((u) => {
+  const v = viTriCC(u)
+  return ct(`CC-${u.ten}`, "fco", u.nut, `TU_${u.ten}`, v.x, v.y, "dn4", { ngang: u.huong !== "x", anNhan: true })
+}))
 export const TB_THEO_ID = new Map(THIET_BI.map((t) => [t.id, t]))
 
 /** Tên đầy đủ, ví dụ "MC 271", "DCL 271-1", "DTĐ 271-15", "QFB5", "I-BLA" */
@@ -233,6 +247,7 @@ export function tenDayDu(id: string) {
   const t = TB_THEO_ID.get(id)
   if (!t) return id
   if (t.loai === "mba") return id
+  if (id.startsWith("CC-")) return "Cầu chì " + id.slice(3)
   if (t.loai === "fco") return id
   if (t.loai === "mc") return id.startsWith("QFB") || id.includes("-") ? id : `MC ${id}`
   return (t.loai === "dcl" ? "DCL " : "DTĐ ") + id
