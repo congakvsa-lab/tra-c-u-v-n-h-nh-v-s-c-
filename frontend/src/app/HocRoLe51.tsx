@@ -430,7 +430,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">20</span>
                 <span className="min-w-0 flex-1 truncate">{SC20}</span>
                 <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(iTh20())} A</span>
-                <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">cắt {fmt(tCat51(s) * 1000, 0)} ms</span>
+                <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">cắt {fmt(tCat51(s) * 1000, 0)} ms</span>
               </button>
               {FAULTS.map((f) => (
                 <button key={f.id} type="button" onClick={() => chonNganMach(f)}

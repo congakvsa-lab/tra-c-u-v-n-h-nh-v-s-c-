@@ -317,7 +317,7 @@ export function Trang40({ ts, s21, s40, onDoiBV, tatCa, onTatCa }: {
                 <button type="button" onClick={chonMatKichTu} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">6</span>
                   <span className="min-w-0 flex-1">Mất kích từ</span>
-                  <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{tVao != null ? `40 cắt ~${fmt(tVao + s40.t, 1)} s` : "40 chưa cắt"}</span>
+                  <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{tVao != null ? `40 cắt ~${fmt(tVao + s40.t, 1)} s` : "40 chưa cắt"}</span>
                 </button>
                 <div className="flex items-center gap-3 text-[13px]">
                   <span className="w-36 shrink-0 text-muted-foreground">Công suất trước sự cố</span>

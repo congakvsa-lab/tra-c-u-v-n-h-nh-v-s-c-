@@ -385,3 +385,9 @@ body[data-mp="toi"] [data-slot="popover-content"], body[data-mp="toi"] [data-slo
 .mp-khung .hang-cat { background: color-mix(in srgb, var(--sk-do) 7%, transparent); box-shadow: inset 3px 0 0 var(--sk-do); }
 .mp-khung .hang-cat:hover { background: color-mix(in srgb, var(--sk-do) 11%, transparent); }
 .mp-khung .o-chon { background: color-mix(in srgb, var(--sk-do) 7%, transparent); border-color: color-mix(in srgb, var(--sk-do) 55%, transparent); box-shadow: inset 3px 0 0 var(--sk-do); }
+
+/* Nhãn kết quả trong danh sách điểm sự cố (rơ le): cùng kiểu nhãn nhật ký; cắt đỏ đậm chữ, báo động/khởi động vàng, không cắt xám */
+.mp-khung .nhan-kq { --c: var(--sk-xam); --cc: var(--skc-xam); background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--cc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 38%, transparent); font-weight: 500; }
+.mp-khung .nhan-kq[class*="bg-red-"] { --c: var(--sk-do); --cc: var(--skc-do); background: color-mix(in srgb, var(--c) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); font-weight: 700; }
+.mp-khung .nhan-kq[class*="bg-amber-"] { --c: var(--sk-vang); --cc: var(--skc-vang); }
+.mp-khung .nhan-kq[class*="bg-orange-"] { --c: var(--sk-cam); --cc: var(--skc-cam); }

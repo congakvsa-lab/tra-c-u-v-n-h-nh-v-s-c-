@@ -409,8 +409,8 @@ export function Trang27({ ts, s21, s27, onDoiBV, tatCa, onTatCa }: {
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>11</span>
                   <span className="min-w-0 flex-1">{SU_CO_11} (không ngắn mạch, máy cắt đều đóng)</span>
                   {kq.tCat != null
-                    ? <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">27 cắt ~{fmt(kq.tCat, 1)} s</span>
-                    : <span className="rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">27 không cắt</span>}
+                    ? <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">27 cắt ~{fmt(kq.tCat, 1)} s</span>
+                    : <span className="nhan-kq rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">27 không cắt</span>}
                 </button>
                 <label className="flex items-center gap-3 text-[13px]">
                   <span className="w-32 shrink-0 text-muted-foreground">Áp lưới thấp nhất</span>

@@ -334,7 +334,7 @@ export function Trang21({ ts, s21, onDoiBV, tatCa, onTatCa }: { ts: TriSo; s21: 
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">{f.id}</span>
                     <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                     <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{dv.D(Z_SC[f.id].m)}</span>
-                    {vv.v2 ? <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[12px] font-semibold text-amber-900">21 khởi động</span>
+                    {vv.v2 ? <span className="nhan-kq rounded bg-amber-100 px-1.5 py-0.5 text-[12px] font-semibold text-amber-900">21 khởi động</span>
                       : <span className="text-[12px] text-muted-foreground">ngoài vùng</span>}
                   </button>
                 )

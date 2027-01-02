@@ -460,7 +460,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                 <button type="button" onClick={() => chon16()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq16.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>16</span>
                   <span className="min-w-0 flex-1">{SU_CO_16} (ẩm, bụi than, già hóa)</span>
-                  <span className={cn("rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq16))}>{tomTat(kq16)}</span>
+                  <span className={cn("nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq16))}>{tomTat(kq16)}</span>
                 </button>
                 {thanhKeo(NAC_16, m.rMin, (x) => { m.rMin = x; if (la16) lamLai() }, "R thấp nhất")}
                 <p className="text-[12px] text-muted-foreground">Cách điện giảm từ {ghiR(R_TOT)} xuống {ghiR(m.rMin)} trong {fmt(T16, 0)} s (rút gọn).{" "}
@@ -470,7 +470,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                 <button type="button" onClick={() => chon17()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq17.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>17</span>
                   <span className="min-w-0 flex-1">{SU_CO_17} (chạm đất đột ngột)</span>
-                  <span className={cn("rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq17))}>{tomTat(kq17)}</span>
+                  <span className={cn("nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", mauNhan(kq17))}>{tomTat(kq17)}</span>
                 </button>
                 <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
                   <span className="w-32 shrink-0 text-[13px] text-muted-foreground">Vị trí</span>

@@ -336,8 +336,8 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold", t10 != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>10</span>
                   <span className="min-w-0 flex-1">Hở một pha phía 220 kV</span>
                   {t10 != null
-                    ? <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{b10 ? "báo động 3 s, " : ""}cắt sau {giay(t10)}</span>
-                    : <span className="rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">46 không tác động</span>}
+                    ? <span className="nhan-kq rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">{b10 ? "báo động 3 s, " : ""}cắt sau {giay(t10)}</span>
+                    : <span className="nhan-kq rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">46 không tác động</span>}
                 </button>
                 <div className="flex items-center gap-3 text-[13px]">
                   <span className="w-36 shrink-0 text-muted-foreground">Dòng nghịch I2</span>

@@ -416,14 +416,14 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-primary bg-blue-50")}>
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", "border-slate-400 text-slate-600")}>{f.id}</span>
                   <span className="min-w-0 flex-1 truncate">{f.ten}</span>
-                  <span className="shrink-0 rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">78 không cắt</span>
+                  <span className="shrink-0 nhan-kq rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">78 không cắt</span>
                 </button>
               ))}
               <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "7" && "border-primary bg-blue-50")}>
                 <button type="button" onClick={chonSuCo7} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq.cat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-600")}>7</span>
                   <span className="min-w-0 flex-1">Ngắn mạch 3 pha trên lưới 220 kV, cắt chậm</span>
-                  <span className={cn("shrink-0 rounded px-1.5 py-0.5 text-[12px] font-semibold", kq.cat != null ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")}>{ketQua7}</span>
+                  <span className={cn("shrink-0 nhan-kq rounded px-1.5 py-0.5 text-[12px] font-semibold", kq.cat != null ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")}>{ketQua7}</span>
                 </button>
                 <div className="flex items-center gap-3 text-[13px]">
                   <span className="w-40 shrink-0 text-muted-foreground">Thời gian loại trừ sự cố</span>
@@ -467,7 +467,7 @@ export function Trang78({ ts, s21, s40, s78, onDoiBV, tatCa, onTatCa }: {
                   ? <Badge className={cn("text-[13px]", vt === "phai" ? MAU.amber : vt === "trai" ? MAU.red : MAU.green)}>{vt === "phai" ? "Nửa phải hình thoi (khởi động)" : vt === "trai" ? "Nửa trái hình thoi" : "Ngoài hình thoi"}</Badge>
                   : null}
                 {z && <span className="tabular-nums">|Z| <span className="font-mono">{dv.D(z.m)}</span> · góc <span className="font-mono">{fmt(z.a, 0)}°</span> · R <span className="font-mono">{dv.so(z.m * Math.cos(rad(z.a)))}</span> · X <span className="font-mono">{dv.so(z.m * Math.sin(rad(z.a)))}</span></span>}
-                {(m.kd || m.dem > 0) && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[12px] font-semibold text-amber-900">Đếm trượt: {m.dem}/{s78.n1}</span>}
+                {(m.kd || m.dem > 0) && <span className="nhan-kq rounded bg-amber-100 px-1.5 py-0.5 text-[12px] font-semibold text-amber-900">Đếm trượt: {m.dem}/{s78.n1}</span>}
                 {m.sc === "7" && <span className="ml-auto font-mono text-[13px] tabular-nums text-muted-foreground">t = {fmt(m.tMo, 2)} s</span>}
               </div>
               <MatPhang78 s={s78} z={z} duong={duong} daDi={daDi} vet={m.vet} xem={xemTruoc} dv={dv} onKeo={(p) => { if (m.dangChay) return; m.sc = null; m.z = p; m.vet = []; ve() }}
