@@ -89,7 +89,7 @@ export const NHANH22 = [
   { x: 1500, ma: "248", fco: "FCO-T248", mba: "BFT04", tai: "Đập tràn", nut: "n22a" },
 ] as const
 export const TU = { y: 640, II: [250, 490] as const, I: [510, 750] as const, III: [430, 570] as const, yIII: 560 }
-export const TU_TU = [277, 351, 425, 499, 573, 647, 721, 795] // tâm 8 tủ
+export const TU_TU = [272, 344, 416, 488, 560, 632, 704, 776] // tâm 8 tủ
 export const TEN_TU = ["1BJA", "2BJA", "BLA", "BLB", "BLC", "BLD", "BLF", "BLH"]
 export const Y_TU = 790
 export const KHUNG_DK = { x: 1200, y: 20, w: 385, h: 480 }
@@ -146,7 +146,7 @@ export const DAY: Day[] = [
   { d: `M475 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M475 540 V505", nut: "DIESEL" },
   { d: `M525 ${TU.yIII} V540`, nut: "TCIII" }, { d: "M525 540 V529", nut: "nBFTl" }, { d: "M525 495 V470", nut: "nBFTh" }, { d: `M525 470 V414 H${X22[0]}`, nut: "DZ470" },
   // đường dây 22 kV: FCO 400-1 → vượt cột T1 → xuống trục 22 kV bên phải → FCO 400-12, 400-11, 400-10 → 22 kV Đắk Nông
-  { d: `M${X22[0]} 414 ${hopN(XC21, 414)} H960 V${Y22} H${X22[1]}`, nut: "n22c" },
+  { d: `M${X22[0]} 414 ${hopN(XC21, 414)} H1000 V${Y22} H${X22[1]}`, nut: "n22c" },
   { d: `M${X22[1]} ${Y22} H${X22[2]}`, nut: "n22b" }, { d: `M${X22[2]} ${Y22} H${X22[3]}`, nut: "n22a" },
   { d: `M${X22[3]} ${Y22} H1590`, nut: "L22" },
   ...NHANH22.flatMap(({ x, ma, nut }) => [

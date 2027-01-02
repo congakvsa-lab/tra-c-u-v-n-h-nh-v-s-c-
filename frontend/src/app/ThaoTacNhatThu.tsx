@@ -167,8 +167,8 @@ export function ThaoTacNhatThu() {
           <KhungVung x={20} y={14} w={1165} h={340} ten="" />
           <text x={32} y={33} fontSize={CO.khung} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TRẠM 220 kV ĐỒNG NAI 4</text>
           <KhungVung x={KHUNG_DK.x} y={KHUNG_DK.y} w={KHUNG_DK.w} h={KHUNG_DK.h} ten="TRẠM 500 kV ĐẮK NÔNG – PHÍA 220 kV" />
-          <KhungVung x={236} y={420} w={594} h={420} ten="" />
-          <text x={818} y={440} textAnchor="end" fontSize={CO.khung} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TỰ DÙNG 0,4 kV</text>
+          <KhungVung x={236} y={420} w={580} h={420} ten="" />
+          <text x={804} y={440} textAnchor="end" fontSize={CO.khung} fontWeight={600} letterSpacing={0.6} fill={MAU.chuPhu}>TỰ DÙNG 0,4 kV</text>
 
           {/* dây */}
           {/* dây có điện: màu theo cấp điện áp; mất điện: xám, nét liền cùng độ to */}
@@ -200,7 +200,7 @@ export function ThaoTacNhatThu() {
             const n = `P_${TEN_TU[i]}`
             return (
               <g key={x}>
-                <rect x={x - 32} y={Y_TU} width={64} height={36} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
+                <rect x={x - 30} y={Y_TU} width={60} height={36} rx={4} fill={MAU.khung} stroke={mauNut(n)} strokeWidth={1.6} />
                 <text x={x} y={Y_TU + 23} textAnchor="middle" fontSize={CO.giua} fontWeight={600} fill={co.has(n) ? MAU.chu : MAU.matDien}>{TEN_TU[i]}</text>
               </g>
             )
