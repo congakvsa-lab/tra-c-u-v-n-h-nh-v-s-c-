@@ -43,8 +43,8 @@ export function KhungMoPhong({ cd, className, children, ...p }: { cd: CheDoMP } 
 export function NutSangToi({ cd, dat }: { cd: CheDoMP; dat: (c: CheDoMP) => void }) {
   const toi = cd === "toi"
   return (
-    <Button size="icon-sm" variant="outline" onClick={() => dat(toi ? "sang" : "toi")} title={toi ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"} aria-label={toi ? "Giao diện sáng" : "Giao diện tối"}>
-      {toi ? <Sun /> : <Moon />}
+    <Button size="sm" variant="outline" className="w-[4.6rem]" onClick={() => dat(toi ? "sang" : "toi")} title={toi ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"} aria-label={toi ? "Giao diện sáng" : "Giao diện tối"}>
+      {toi ? <Sun /> : <Moon />}{toi ? "Sáng" : "Tối"}
     </Button>
   )
 }
