@@ -450,13 +450,13 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
             <div className="space-y-1">
               {FAULTS.map((f) => (
                 <button key={f.id} type="button" onClick={() => chonNganMach(f)}
-                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
+                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "o-chon border-red-600 bg-red-50")}>
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-slate-400 text-[12px] font-bold text-slate-500">{f.id}</span>
                   <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                   <span className="text-[12px] text-muted-foreground">64R không tác động</span>
                 </button>
               ))}
-              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la16 && "border-red-600 bg-red-50")}>
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la16 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon16()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq16.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>16</span>
                   <span className="min-w-0 flex-1">{SU_CO_16} (ẩm, bụi than, già hóa)</span>
@@ -466,7 +466,7 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                 <p className="text-[12px] text-muted-foreground">Cách điện giảm từ {ghiR(R_TOT)} xuống {ghiR(m.rMin)} trong {fmt(T16, 0)} s (rút gọn).{" "}
                   {kq16.tCat != null ? `Xuống dưới ${fmt(s.r2, 0)} kΩ: cấp 2 cắt ~${fmt(kq16.tCat, 2)} s.` : kq16.tAl != null ? `Xuống dưới ${fmt(s.r1, 0)} kΩ: báo tín hiệu ~${fmt(kq16.tAl, 2)} s, không cắt.` : `Chưa xuống tới ${fmt(s.r1, 0)} kΩ: không tác động.`}</p>
               </div>
-              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la17 && "border-red-600 bg-red-50")}>
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la17 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon17()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq17.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>17</span>
                   <span className="min-w-0 flex-1">{SU_CO_17} (chạm đất đột ngột)</span>
@@ -601,9 +601,9 @@ export function Trang64R({ ts, s21, s64r, onDoiBV, tatCa, onTatCa }: {
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
                   <TableRow key={i} className={hangSuKien(e.ev)}>
-                    <TableCell className="text-center font-mono tabular-nums"><span className="inline-block w-20 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
+                    <TableCell className="text-center font-mono tabular-nums text-(--chu-phu)"><span className="inline-block w-20 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
-                    <TableCell className="whitespace-normal">{e.det}</TableCell>
+                    <TableCell className="whitespace-normal text-(--chu-phu)">{e.det}</TableCell>
                   </TableRow>
                 ))
               })()}

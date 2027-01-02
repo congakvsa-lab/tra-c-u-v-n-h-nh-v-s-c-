@@ -416,13 +416,13 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
             <div className="space-y-1">
               {FAULTS.map((f) => (
                 <button key={f.id} type="button" onClick={() => chonNganMach(f)}
-                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
+                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "o-chon border-red-600 bg-red-50")}>
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-slate-400 text-[12px] font-bold text-slate-500">{f.id}</span>
                   <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                   <span className="text-[12px] text-muted-foreground">24G không tác động</span>
                 </button>
               ))}
-              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la14 && "border-red-600 bg-red-50")}>
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la14 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon14()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq14.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>14</span>
                   <span className="min-w-0 flex-1">{SU_CO_14} (MC 901 mở)</span>
@@ -447,7 +447,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                   Với mức đang chọn: {kq14.tAl != null ? `báo động ~${ghiTG(kq14.tAl)}; ` : ""}{kq14.tCat != null ? (kq14.boiAi === "24G" ? `cấp 2 cắt ~${ghiTG(kq14.tCat)} (FCB mở, tổ máy không dừng).` : `${kq14.boiAi} cắt trước ~${ghiTG(kq14.tCat)}.`) : kq14.tAl != null ? "AVR giảm kích từ, V/Hz về dưới ngưỡng, cấp 2 không cắt." : "chưa tới ngưỡng, không tác động."}
                   {kq14.tCat != null && kq14.tCat > 60 ? " Thời gian dài: chọn tốc độ ×10 hoặc ×60." : ""}</p>
               </div>
-              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la15 && "border-red-600 bg-red-50")}>
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la15 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon15()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq15.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>15</span>
                   <span className="min-w-0 flex-1">{SU_CO_15} (không ngắn mạch, máy cắt đều đóng)</span>
@@ -633,7 +633,7 @@ export function Trang24({ ts, s21, s24, onDoiBV, tatCa, onTatCa }: {
                   <TableRow key={i} className={hangSuKien(e.ev)}>
                     <TableCell className="text-center font-mono tabular-nums"><span className="inline-block w-20 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
-                    <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
+                    <TableCell className="whitespace-normal text-(--chu-phu)">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>
                 ))
               })()}

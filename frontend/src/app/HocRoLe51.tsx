@@ -401,7 +401,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
             </div>
             <div className="space-y-1">
               <button type="button" onClick={chon19}
-                className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la19 && "border-red-600 bg-red-50")}>
+                className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la19 && "o-chon border-red-600 bg-red-50")}>
                 <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", i19 >= s.a ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>19</span>
                 <span className="min-w-0 flex-1 truncate">{SC19}</span>
                 <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(i19)} A</span>
@@ -426,7 +426,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                 <p className="t-ghichu">Nhánh {m.nhanh}: 51GN cắt từ {v19 ?? "—"} vòng trở lên. Ngưỡng ước lượng khoảng 5–10 vòng (5 vòng ở nhánh nối N3, 10 vòng ở nhánh khác); thực tế còn tùy vị trí thanh dẫn trong rãnh.</p>
               </div>
               <button type="button" onClick={chon20}
-                className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la20 && "border-red-600 bg-red-50")}>
+                className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", la20 && "o-chon border-red-600 bg-red-50")}>
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-red-600 text-[12px] font-bold text-red-600">20</span>
                 <span className="min-w-0 flex-1 truncate">{SC20}</span>
                 <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(iTh20())} A</span>
@@ -434,7 +434,7 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
               </button>
               {FAULTS.map((f) => (
                 <button key={f.id} type="button" onClick={() => chonNganMach(f)}
-                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
+                  className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "o-chon border-red-600 bg-red-50")}>
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-slate-400 text-[12px] font-bold text-slate-500">{f.id}</span>
                   <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                   <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{fA(iNgoai(f.n[0] * 7331))} A</span>
@@ -565,9 +565,9 @@ export function Trang51({ ts, s21, s51, onDoiBV, tatCa, onTatCa }: {
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một tình huống hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
                   <TableRow key={i} className={hangSuKien(e.ev)}>
-                    <TableCell className="text-center font-mono tabular-nums"><span className="inline-block w-14 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
+                    <TableCell className="text-center font-mono tabular-nums text-(--chu-phu)"><span className="inline-block w-14 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
-                    <TableCell className="whitespace-normal">{e.det}</TableCell>
+                    <TableCell className="whitespace-normal text-(--chu-phu)">{e.det}</TableCell>
                   </TableRow>
                 ))
               })()}

@@ -248,7 +248,7 @@ export function ThaoTacNhatThu() {
           {nhatKy.map((d, i) => (
             <div key={i} className="flex gap-2">
               <span className="w-16 shrink-0 font-mono tabular-nums" style={{ color: MAU.chuPhu }}>{dinhGio(d.t)}</span>
-              <span className="min-w-0">
+              <span className="min-w-0" style={{ color: MAU.chuPhu }}>
                 {d.tb} – {d.viec}{d.cach ? ` – ${d.cach}` : ""} – <b className="font-semibold" style={{ color: d.kq === "Bị chặn" ? MAU.dong : MAU.mo }}>{d.kq}</b>
                 {d.loi && <span style={{ color: MAU.chuPhu }}>: {d.loi.join("; ")}</span>}
               </span>

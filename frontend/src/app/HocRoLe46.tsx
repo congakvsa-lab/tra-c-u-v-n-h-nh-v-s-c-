@@ -324,14 +324,14 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
                 const t = tCat46(s46, i2NganMach(s46, f.n[0]))
                 return (
                   <button key={f.id} type="button" onClick={() => chonNganMach(f)}
-                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
+                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "o-chon border-red-600 bg-red-50")}>
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-slate-400 text-[12px] font-bold text-slate-500">{f.id}</span>
                     <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                     <span className="text-[12px] text-muted-foreground">{t != null ? `46 cắt sau ${giay(t)}` : "46 không cắt"}</span>
                   </button>
                 )
               })}
-              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "10" && "border-red-600 bg-red-50")}>
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", m.sc === "10" && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={chon10} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold", t10 != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>10</span>
                   <span className="min-w-0 flex-1">Hở một pha phía 220 kV</span>
@@ -507,7 +507,7 @@ export function Trang46({ ts, s21, s46, onDoiBV, tatCa, onTatCa }: {
                   <TableRow key={i} className={hangSuKien(e.ev)}>
                     <TableCell className="text-center font-mono tabular-nums"><span className="inline-block w-16 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
-                    <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
+                    <TableCell className="whitespace-normal text-(--chu-phu)">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>
                 ))
               })()}

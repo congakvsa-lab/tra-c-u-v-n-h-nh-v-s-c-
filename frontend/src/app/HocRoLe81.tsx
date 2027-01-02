@@ -419,7 +419,7 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
                 const u = apSuCo27(f.id)
                 return (
                   <button key={f.id} type="button" onClick={() => chonNganMach(f)}
-                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "border-red-600 bg-red-50")}>
+                    className={cn("flex h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] hover:border-primary", m.sc === f.id && "o-chon border-red-600 bg-red-50")}>
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-slate-400 text-[12px] font-bold text-slate-500">{f.id}</span>
                     <span className="min-w-0 flex-1 truncate">{f.ten}</span>
                     <span className="text-[12px] text-muted-foreground">{u < s81.khoa ? "81 bị khóa" : "81 không tác động"}</span>
@@ -427,14 +427,14 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
                 )
               })}
               <button type="button" onClick={() => chon12()}
-                className={cn("flex w-full items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left text-[14px] hover:border-primary", la12 && "border-red-600 bg-red-50")}>
+                className={cn("flex w-full items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left text-[14px] hover:border-primary", la12 && "o-chon border-red-600 bg-red-50")}>
                 <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq12.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>12</span>
                 <span className="min-w-0 flex-1">{SU_CO_12} (mất cả hai đường dây)</span>
                 {kq12.tCat != null
                   ? <span className="rounded bg-red-100 px-1.5 py-0.5 text-[12px] font-semibold text-red-800">81H cắt ~{fmt(kq12.tCat, 2)} s</span>
                   : <span className="rounded bg-green-100 px-1.5 py-0.5 text-[12px] font-semibold text-green-800">81H không cắt</span>}
               </button>
-              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la13 && "border-red-600 bg-red-50")}>
+              <div className={cn("space-y-2 rounded-lg border px-2.5 py-2", la13 && "o-chon border-red-600 bg-red-50")}>
                 <button type="button" onClick={() => chon13()} className="flex w-full items-center gap-2.5 text-left text-[14px]">
                   <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[12px] font-bold", kq13.tCat != null ? "border-red-600 text-red-600" : "border-slate-400 text-slate-500")}>13</span>
                   <span className="min-w-0 flex-1">{SU_CO_13} (không ngắn mạch, máy cắt đều đóng)</span>
@@ -615,9 +615,9 @@ export function Trang81({ ts, s21, s81, onDoiBV, tatCa, onTatCa }: {
                 if (!ds.length) return <TableRow><TableCell colSpan={4} className="pl-4 text-muted-foreground">{m.events.length ? "Không có sự kiện nào thuộc nhóm này." : "Chưa có sự kiện. Bấm một điểm sự cố hoặc bơm thử."}</TableCell></TableRow>
                 return ds.map((e, i) => (
                   <TableRow key={i} className={hangSuKien(e.ev)}>
-                    <TableCell className="text-center font-mono tabular-nums"><span className="inline-block w-14 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
+                    <TableCell className="text-center font-mono tabular-nums text-(--chu-phu)"><span className="inline-block w-14 text-right">{fmt(e.t, 0)}</span></TableCell><TableCell className="whitespace-normal">{e.src}</TableCell>
                     <TableCell><NhanSuKien ev={e.ev} /></TableCell>
-                    <TableCell className="whitespace-normal">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
+                    <TableCell className="whitespace-normal text-(--chu-phu)">{typeof e.det === "function" ? e.det(dv) : e.det}</TableCell>
                   </TableRow>
                 ))
               })()}

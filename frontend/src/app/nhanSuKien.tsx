@@ -37,13 +37,16 @@ const CHU: Record<string, string> = { "BÁO ALARM": "Báo Alarm", "SHUT DOWN": "
 
 export const chuSuKien = (ev: string) => CHU[ev] ?? ev.charAt(0) + ev.slice(1).toLocaleLowerCase("vi")
 /** Hàng mốc chính (cắt) được tô nền đỏ nhạt cả hàng */
-export const hangSuKien = (ev: string) => (ev === "CẮT" || ev === "KHÓA" ? "bg-red-50 hover:bg-red-100/70 font-medium" : "")
+export const hangSuKien = (ev: string) => (ev === "CẮT" || ev === "KHÓA" ? "hang-cat bg-red-50 hover:bg-red-100/70" : "")
+
+// nhóm màu cho trang mô phỏng (index.css, lớp nhan-sk): nền tô nhạt cùng màu, chữ sáng cùng màu, Cắt nổi nhất
+const NHOM_MAU: Record<string, string> = {"CẮT": "cat", "KHÓA": "cat", "SỰ CỐ": "do", "SHUT DOWN": "do", "KHỞI ĐỘNG": "vang", "ĐẾM": "vang", "BÁO ALARM": "vang", "NGUY HIỂM": "vang", "MỞ": "tim", "TRỞ VỀ": "xanh", "KHÔNG TÁC ĐỘNG": "xam", "KHÔNG CẮT": "xam", "KHÔNG ĐẾM": "xam", "ĐANG TẮT": "xam", "BỊ KHÓA": "xam", "KẾT THÚC": "xam", "CHO PHÉP": "cam", "ĐÓNG": "hong", "KÍCH TỪ": "lam", "BƠM": "lam", "THÔI BƠM": "lam", "NGỪNG BƠM": "lam", "CẮT SỰ CỐ": "lam"}
 
 export function NhanSuKien({ ev }: { ev: string }) {
   const k = KIEU[ev] ?? NGUOI_HOC
   const I = k.icon
   return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[12px] font-semibold", k.mau)}>
+    <span data-mau={NHOM_MAU[ev] ?? "cham"} className={cn("nhan-sk inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[12px] font-semibold", k.mau)}>
       {I && <I className="size-3.5 shrink-0" aria-hidden />}{chuSuKien(ev)}
     </span>
   )

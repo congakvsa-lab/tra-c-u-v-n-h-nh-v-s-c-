@@ -715,7 +715,7 @@ function NhatKy({ s }: { s: TrangThaiKT }) {
         <div key={i} className="flex items-start gap-2">
           <span className="w-11 shrink-0 font-mono tabular-nums text-(--chu-nhat)">{dinhGio(d.t)}</span>
           <span className={cn("h-5 shrink-0 rounded-full px-2 text-[11px] leading-5", d.noi === "Tủ" ? "bg-amber-100 text-amber-900" : d.noi === "Trung tâm" ? "bg-blue-100 text-blue-800" : "bg-slate-100 text-slate-700")}>{d.noi}</span>
-          <span className={cn(d.loi && "text-red-700")}>
+          <span className={cn("text-(--chu-phu)", d.loi && "text-red-700")}>
             {so_[i] > 0 && <span className="mr-1.5 inline-flex size-[18px] items-center justify-center rounded-full border border-orange-500 align-[1px] text-[10px] font-semibold text-orange-600">{so_[i]}</span>}
             {d.nd}
           </span>
